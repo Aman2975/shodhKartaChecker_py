@@ -1,0 +1,453 @@
+Chapter 4
+BEAMFORMING ALGORITHMS FOR ADAPTIVE
+SMART ANTENNA
+4.1 Introduction
+In the previous chapter antenna arrays and smart antennas are described. In this chapter,
+algorithms, used for beam formation in smart antenna, are described. The term
+beamforming, often referred to as spatial filtering, relates to the capability of the
+antenna array to focus energy toward a specific direction in space and nulls in the
+undesired directions. Various beamforming algorithms are there with their advantages
+and disadvantages.
+4.2 Least Mean Square (LMS) Algorithm and Its Variants
+The error e(n) between desired signal and array output is minimized using adaptive
+algorithm. The reference signal is either identical to the desired signal S(n) or it is
+highly correlated with S(n) and uncorrelated with the interfering signals I(n). The error
+signal is given as [19, 53, 62, 120]
+ ( ) = ( ) ( ) (4.1)
+Output of adaptive beam-former, at time n, can be expressed as:
+ ( ) = ( ) (4.2)
+ = [ , , ] (4.3)
+1 2 
+Received signal by antenna elements is
+ ( ) = [ ( ), ( ), , ( )] (4.4)
+1 2 
+ 1 ( )
+ ( ) = 
+
+ ( )+[ 
+1
+
+2
+
+3
+
+].[ 2 ( )]+ ( ) = 
+
+( )+ 
+
+( )+n( ) (4.5)
+
+ ( )
+Where, H denotes Hermitian (complex conjugate) transpose.
+ ( ) = desired signal vector; ( ) = interfering signal vector; n( ) = zero mean
+
+Gaussian noise
+21
+
+ ( ) = ( ) ( ) (4.6)
+| ( )|2 = | ( )|2 2 ( ) ( )+ ( ) ( ) (4.7)
+The cost function is given as [62]
+ [| ( )|2] = [| ( )|2] 2 + (4.8)
+
+Where = [ ( ) . ( )] = [ ( ) .( ( )+ ( )+ )] (4.9)
+
+And
+ = [ ] = + (4.10)
+
+ = [ ] (4.11)
+
+ = + (4.12)
+
+Using Gradient method to locate the minimum of (4.8)
+ ( [| ( )|2]) = 2 2 (4.13)
+
+Then by applying the steepest descent method (4.13) can be approximated as
+ ( +1) = ( ) 1 ( [| ( )|2]) (4.14)
+
+2
+Where is the step size parameter and is the gradient of performance surface.
+
+ ( +1) = ( ) [ ]
+
+= ( ) ( ) ( ) (4.15)
+LMS algorithm is a steepest descent method, where iterative procedure is used to correct
+successively the weight vector in the direction of the negative of the gradient vector and
+the minimum mean square error is achieved in this way. LMS algorithm updates the
+weight vectors according to (4.15).
+Least Mean Square (LMS) Algorithm
+For each 
+{
+ ( ) = ( ) ( ) ( )
+ ( +1) = ( )+ ( ) ( )
+}
+22
+
+The weights in LMS algorithm would never reach the optimal weights in the absolute
+sense, but a convergence is possible in mean. That is, even though the weights may
+change by small amount, it changes about the optimal weights. If is chosen to be
+large, the amount with which the weights change depends heavily on the gradient
+estimate, and so the weights may change by a large value so that gradient which was
+negative at the first instant may now become positive. If is chosen to be too small,
+time to converge to the optimal weights will be too large.
+Thus bound for is given by
+1
+0 < <
+2 [ ]
+
+Figure 4.1 shows the flow chart for LMS algorithm and its variants.
+Figure 4.1 Flow chart for LMS algorithm and its variants
+4.2.1 Normalized Least Mean Square (NLMS) Algorithm
+In normalized least mean square (NLMS) step size is divided by the norm of the input
+signal and in this way gradient noise amplification due to x(n) is avoided.
+At time n, the parameter vector from w(n) to
+23
+w ( n 1 )
+ fulfilling the constraint w T ( n 1 ) x ( n ) d ( n )
+ with the "least modification" of w ( n ) ,i.e. with the least Euclidian norm of the
+difference
+w(n 1) w(n) w(n 1)
+Thus it is necessary to minimize
+
+24
+w ( n 1 )
+2
+
+M k 1
+ 0
+( w
+k
+( n 1 ) w
+k
+( n ) ) 2
+(4.16)
+with the constraint
+w T ( n 1 ) x ( n ) d ( n )
+(4.17)
+Using Lagrange multipliers method, the solution can be obtained:
+J ( w ( n 1 ) , ) w ( n 1 ) 2 ( d ( n ) w T ( n 1 ) x ( n ) ) 
+M 1 M 1 
+ (w (n 1) w (n))2 d(n) w(n 1)x(n i) 
+k k i
+
+k 0 i 0 (4.18)
+To obtain the minimum of ( ( 1 ) , ) J w n the zeros of criterion partial derivatives are
+checked:
+ J (
+
+w
+w
+(
+j
+n
+( n
+
+1 )
+1
+,
+)
+)
+ 0
+
+(4.19)
+ M 1 M 1 
+
+ (w (n 1) w (n))2 d(n) w(n 1)x(n i) 0
+ w j (n 1) k 0 k k i 0 i (4.20)
+2 ( w
+j
+( n 1 ) w
+j
+( n ) ) x ( n j ) 0 
+(4.21)
+thus
+w
+j
+( n 1 ) w
+j
+( n ) 
+1
+2
+x ( n j ) 
+(4.22)
+where will result from
+d ( n ) 
+M i 1
+0
+w
+i
+( n 1 ) x ( n i )
+(4.23)
+d ( n ) 
+M i 1
+0
+( w
+i
+( n ) 
+1
+2
+x ( n i ) ) x ( n i ) 
+(4.24)
+M 1 1 M 1
+d(n) w(n)x(n i) (x(n i))2
+i 2
+i 0 i 0 (4.25)
+
+2 ( d ( n )
+
+ M
+i 
+
+0
+M
+i 
+1 (
+
+0
+x
+1
+(
+w
+n
+(
+i
+
+n
+i
+)
+)
+x
+)
+(
+2
+n i ) )
+
+(4.26)
+2e(n)
+
+ M 1 (x(n i))2
+(4.27)
+i 0
+
+The minimum of the criterion
+25
+( ( 1 ) , ) J w n may be obtained using the weight
+updating equation
+2e(n)
+w (n 1) w (n) x(n j)
+j j M 1 (x(n i))2
+(4.28)
+i 0
+In the order to add an extra freedom degree to the adaptation strategy, one constant, ,
+the controlling the step size is introduced:
+w
+j
+( n 1 ) w
+j
+( n ) 
+ M
+i 
+
+0
+1 (
+1
+x ( n i ) ) 2
+e ( n ) x ( n j ) w
+j
+( n ) 
+x ( n ) 2
+e ( n ) x ( n j )
+
+(4.29)
+For normalized least mean square (NLMS) algorithm, the weight vector updating
+equation is [19]
+ ( +1) = ( )+ ( ) ( ) (4.30)
+ ( ) 2
+Normalized Least Mean Square (NLMS) Algorithm
+For each 
+{
+ ( ) = ( ) ( ) ( )
+ ( +1) = ( )+ ( ) ( )
+ ( ) 2
+}
+4.2.2 Sign Least Mean Square (SLMS) Algorithm
+In Sign LMS algorithm the polarity information of the error signal or data signal or both
+data and error is used for updating the error.
+In SLMS, weight updating equation is [14]
+ ( +1) = ( )+ ( ) ( ). [ ( )] (4.31)
+sgn[x(n)]=1; x(n) >0
+=0; x(n)=0
+=-1; x(n) <0
+
+Sign Least Mean Square (SLMS) Algorithm
+For each 
+{
+ ( ) = ( ) ( ) ( )
+ ( +1) = ( )+ ( ) ( ). [ ( )]
+}
+4.2.3 Constrained Stability Least Mean Square (CSLMS) Algorithm
+Constrained stability least mean square algorithm is one of the most commonly used
+linear-equality-constrained adaptive filtering algorithms. Constrained adaptive filtering
+algorithms are used for applications where a parameter vector need be estimated subject
+to a set of linear equality constraints. A constrained stability LMS (CSLMS) algorithm
+for filtering speech sounds is proposed by minimizing the squared Euclidean norm of
+the difference weight vector under a stability constraint defined over estimation error
+[111]. In CSLMS algorithm with adaptively adjusting step size based on error signal is
+used to improve filtering performance and convergence speed.
+In the CSLMS algorithm, the time-varying step-size is inversely proportional to the
+squared norm of the difference between two consecutive input vectors. The weight
+update equation of CSLMS algorithm is [111]
+26
+w
+
+n 1
+
+w
+
+n
+
+x n
+x
+
+n
+e *
+
+ 2 n 
+
+ (4.32)
+Where x(n) = x(n) -x(n -1) denotes the difference of the input vector; e(n) = e(n) - e(n
+-1) is the difference of error signal; and the error signal, e(n) = d(n) WH(n)x(n) ; d(n)
+is the desired signal, x(n) is the received signal and is the step size.
+
+A factor p may be introduced to make the algorithm more adaptive and by multiplying
+the weight increment by a constant step size to control the speed of the adaptation.
+Thus in this case weight updating equation for CSLMS algorithm is [111],
+ x(n) e*(n) 
+w(n 1) w(n) (4.33)
+ p x(n) 2 
+
+The step size in the CSLMS algorithm affects convergence speed and steady state
+maladjustment.
+Constrained Least Mean Square (CSLMS) Algorithm
+For each 
+{
+ ( ) = ( ) ( ) ( )
+27
+w
+
+n 1
+
+w
+
+n
+
+x n
+x
+
+n
+e *
+
+2
+n 
+
+}
+4.3 Sample Matrix Inversion (SMI) Algorithm
+Sample matrix inversion algorithm is discontinuous adaptive algorithm which is a time
+average estimate of the array correlation matrix using k-time samples. It s used in
+discontinuous transmission. SMI employs direct inversion of the covariance matrix and
+has faster convergence rate.
+Before satisfactory convergence, LMS adaptive scheme goes through a large number of
+iterations. SMI algorithm uses a block adaptive approach which would give a better
+performance than a continuous approach. In SMI algorithm time average estimate is
+equal to the real correlation matrix [126, 131]
+
+R 1 x(n) xH(n) (4.34)
+xx =1
+r = 1 d (n) x(n) (4.35)
+ =1
+The matrix ( )is defined as the n-th block of vectors x ranges over N -data snapshots:
+
+x (1+nN) x (2+nN) x (N+nN)
+1 1 1
+x (n) = [ ] (4.36)
+N
+x (1+nN) x (2+nN) x (N+nN)
+N N N
+Where, n represents the block number, and N is the block length. So, can be given
+
+by
+R ( ) = 1 x (n) xH(n) (4.37)
+xx N N
+
+If the desired signal is
+ ( ) = [ (1+ ) (2+ ) (3+ ) ( + ) ] (4.38)
+Then,r = 1 d (n) x (n) (4.39)
+N
+N
+The SMI weights of the n-th block is
+ ( ) = 1( ) ( ) = [ ( ) ( ) ] 1 ( ) ( ) (4.40)
+
+Sample Matrix Inversion (SMI) Algorithm
+For each 
+{
+ ( ) = ( ) ( ) ( )
+ ( ) = [ ( ) ( ) ] 1 ( ) ( )
+
+}
+28
+
+4.4 Recursive Least Square (RLS) Algorithm
+This problem can be overcome by Recursive Least Square (RLS) algorithm. Here the
+correlation matrix and correlation vector are calculated recursively.
+The correlation matrix and correlation vector is given by [53, 62, 101, 120]
+ ( ) = ( ) ( ) (4.41)
+ =1
+ ( ) = ( ) ( ) (4.42)
+ =1
+Where k is the block length.
+ ( ) = ( ) ( ) (4.43)
+ =1
+= 1 1 ( ) ( )+ ( ) ( ) (4.44)
+ =1
+ ( ) = ( ) ( ) (4.45)
+ =1
+= 1 1 ( ) ( )+ ( ) ( ) (4.46)
+ =1
+Recursive least square (RLS) algorithm is a deterministic algorithm, where weight
+vectors are updated recursively according to the equation [62, 101, 120].
+ ( ) = ( 1)+ ( )[ ( ) ( ) ( 1) (4.47)
+Where, ( ) = 1( ) ( ) is gain vector, is correlation matrix and given by
+
+ ( ) = ( 1)+ ( ) ( ) (4.48)
+
+and is forgetting factor or exponential weighting factor. is a positive constant, 0
+ 1.
+29
+
+Recursive Least Square (RLS) Algorithm
+For each 
+{
+ ( ) = ( 1)+ ( ) ( )
+
+ ( ) = 1( ) ( )
+
+ ( ) = ( ) ( ) ( )
+ ( ) = ( 1)+ ( )[ ( ) ( ) ( 1)
+}
+4.5 Conclusion
+The algorithms, described in this chapter, are used for beamforming and side lobe
+reduction of adaptive smart antenna. LMS algorithm is stochastic and a steepest
+descent method. CSLMS algorithm is a linear equality constrained adaptive filtering
+algorithm. In SLMS algorithm only the polarity information of the error signal or data
+signal or both data and error is used. RLS is a deterministic algorithm where recursive
+weight updation is done. SMI algorithm is a discontinuous adaptive algorithm.
+Advantage of LMS algorithm is its simplicity and ease of computation. But LMS
+algorithm is stable for a limited range of step size. NLMS is robust version of LMS.
+Another disadvantage of the LMS algorithm is the algorithm must go through many
+iterations before satisfactory convergence is achieved. SMI algorithm uses a block
+adaptive approach which would give a better performance than a continuous approach.
+The SMI has a faster convergence rate because it exploits the direct inversion of the
+covariance matrix. RLS algorithm does not require any matrix inversion computations
+as the inverse correlation matrix is computed directly.
+The direction of arrival estimation using MUSIC and improved MUSIC algorithms are
+presented in the next chapter.
+30

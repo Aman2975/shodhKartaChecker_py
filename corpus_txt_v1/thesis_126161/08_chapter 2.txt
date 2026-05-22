@@ -1,0 +1,1201 @@
+Chapter 2
+Theoretical Formulation
+In this chapter we present the framework that has been used for present calculation-
+s. The chapter begins with a brief introduction to density functional theory. The
+pseudopotential formalism with plane wave basis set is followed by the description
+of several traditional as well as statistical indicators used to analyzed the trajectory
+data. The chapter ends with a detailed discussion of different sources of errors. Apart
+from mentioning the precautions taken to minimize the errors we have also estimated
+the level of accuracy in our work.
+2.1 Pseudopotential Based Implementation of ab
+initio Molecular Dynamics
+2.1.1 The Total Electronic Energy
+Formally, we can write the Hamiltonian of a system with N ions and n electrons as,
+N n 7 n-1 n 2
+c
+2 1
++ E E^ + EE t - '
+/ j l*M xjl i j>i lrl rjl
+where, R {Ri},/ = 1, ....N, is the set of N nuclear coordinates and r = {rj},z =
+1..., n, is the set of n electronic coordinates. Z/ and Mj are the nuclear charge and mass
+of I"1 atom. The different terms in the above Hamiltonian H represents kinetic energy
+t
+of nuclei, kinetic energy of electrons, ion-ion interaction, electron-ion interaction and
+19
+
+electron-electron interaction, respectively and the names are self explanatory. Since
+electrons are fermions, the total electronic wavefunction should be antisymmetric with
+respect to the exchange of electrons. With this constrain on electronic wavefunction,
+in principle, all the properties can be derived by solving the following Schrodinger
+equation.
+W (r,R) = E%(r,R) (2.2)
+i i
+It is virtually impossible to solve such a complex equation with (3N+ 3n) coupled
+degrees of freedom. In practice, this is analytically solved only for few systems like
+Hydrogen atom, Hj molecule where electron-electron interactions are absent. Nu
+merically, it can be solved for very small systems but in general it is impossible to
+treat this problem in a full quantum mechanical framework.
+To simplify the problem several approximations have been made, the most cru
+cial ones are decoupling between ionic and electronic degrees of freedom (Born-
+Oppenheimer (BO) approximation) and the mean field treatment of fermionic de
+grees of freedom. The fact that, due to the large difference in the masses of nuclei
+and electrons their velocities differ by orders of magnitude has been exploited in BO
+approximation [107]. The motion of electrons is much faster than that of nuclei and
+hence it is assumed that electrons instantaneously follow the motion of nuclei. With
+this approximation, the electronic degrees of freedom get separated from those of nu
+clear degrees of freedom. Further, because of the massive nature of the nuclei, they
+are treated classically1. For carrying out molecular dynamics, the forces on these
+nuclei are derived from the total electronic energy, which is obtained by solving the
+electronic hamiltonian, written as,
+Ne-l N 2 N-\ N 7 7 9
+e (2 3)
++ E E^ + EEiir^Tn '
+i j>r lri-rjl / J>I l*M -KJ|
+'The de Broglie wavelength of most of the nuclei is much less than the mean nearest neighbor
+distance.
+20
+
+Although, with BO approximation the electronic wavefunction depends on ionic
+coordinates only parametrically, the problem is still complex because of the interactive
+nature of electrons. The formalism to solve this problem is proposed in early 60's by
+Hohenberg, Kohn, and Sham which is now known as density functional theory.
+Once we are through with the total energy calculation for fixed ionic positions,
+the next step consist of motion of ions to get the trajectories. For dynamics of ions
+we need forces which should be derived from the total electronic energy as,
+Fj = -V,(*o|#e|*0>
+(
+= -<V/*o|#e/|*o) - <tfo|V7# ,|tf > " <tfo|#el|V/tto>
+e 0
+= -<*o|V/#el|*0> (2-4)
+where, the last step follows if the the contributions from the variations of the ground
+state wavefunction vanish. This is the Hellmann-Feynman theorem2 [108].
+Density Functional Theory
+Development of density functional theory (DFT) by Hohenberg and Kohn [109] and
+later by Kohn and Sham [110] has provided a firm base and gave a practical realization
+for treating many electron systems. Hohenberg and Kohn proved that the total energy
+of the interacting electron gas is a unique functional of the electron density and the
+minimum value of the total energy functional is the ground state energy of the system.
+Although, the theorem assures one to one correspondence between the electron density
+and the external potential, the exact functional dependence is unknown, and hence
+this becomes an existence theorem. Kohn and Sham demonstrated how to use it
+in practice. They replaced the kinetic energy of interacting electrons by that of
+non-interacting ones having identical density and redefined the exchange correlation
+functional such that the difference because of this assumption is taken care of. In
+other words the Kohn and Sham equations represent a mapping of the interacting
+many electron system onto a system of non interacting electrons moving in an effective
+2If *o is expanded in some basis, then the theorem holds if the basis set is complete. This is
+particularly not the case in numerical calculations, where the basis sets are typically truncated.
+21
+
+potential due to all other electrons. Thus, in the Kohn-Sham (KS) formulation the
+total energy functional can be written as,
+E [p(r)} = T[p(v)} + Eu\p(T)] + EuW)\ + EcW)\ + E [p{v)\ (2.5)
+tot xc
+where T and E are the kinetic energy and the Coulomb energy respectively, of the
+c
+non-interacting electron system and are given by,
+T[p(r)] = E/<<^|V?|Vi> (2-6)
+i
+EM')] - [<&*$* (")
+J |r r |
+The other components of energy are,
+E [p(r)} = JVion(r)p(r)dr (2.8)
+ie
+E [P(T)] = J p(r)e (p)dr (2.9)
+XC xc
+EiMr)) = J,Zi I (2-10)
+I>J
+\Ki ~K^I
+with p(r) given by,
+p(r) = Y, MMr)f (2.11)
+where /, is the occupancy of the ith orbital and ipi being so called KS orbitals.
+The minimum of the functional, Eqn. (2.5), is obtained by varying the energy
+with respect to the orbitals subject to the orthonormality constraint. This gives the
+Kohn-Sham equations3 [111].
+{-^V2 + V (v) + V (r) + I4 (r)j ^(r) = t 0,(r) (2.12)
+ext H c x
+The electronic many body effects are captured in the exchange correlation potential
+Vxc{T) (2 13)
+_ 6E [~p] "w -
+xc
+3Henceforth unless specified, all quantities are expressed in atomic units, i.e. h = m = e2
+c
+ao = 1. ao being bohr radius.
+22
+:i!'
+
+The KS equations must be solved selfconsistently, i.e. the wavefunctions which we
+get as a solutions of KS equations should reproduce the same potential which is used
+to generate these wavefunctions4.
+There are several schemes devised to make this workable and we recommend the
+interested reader some extensive review articles [112, 113].
+The total energy can also be written as,
+E
+*, Mr)] = EM " Ill^-IT'^ { 'M ' (2.14)
+/PMVWT}
+where double counted terms have been subtracted.
+Let us remember that e* and ipi has been introduced as Lagrangian undetermined
+multipliers and thus e; and ipi has no physical meaning. Further, though the density
+is generated from the KS orbitals, the Slater determinant of these orbitals does not
+give the 'true' wavefunction.
+Local Density Approximation
+Computation of exchange-correlation energy is the tricky part in all these calculations.
+From its very definition it is a non local object. The most widely used framework for
+computing the exchange correlation energy is the local density approximation (LDA).
+In LDA, we assume that although the density is inhomogeneous in general, it is locally
+homogeneous. Thus the exchange correlation energy is given by,
+E [p{r)} = J e p(r)dr (2.15)
+xc xc
+with
+exc(r) = e h om[p(r)]. (2.16)
+x c
+LDA basically ignores the corrections to the exchange correlation energy at a point
+r due to the nearby inhomogeneities in the electron density. In spite of this, LDA
+4In practice, we start with random wavefunctions and potential, which is a superposition of (in
+our case pseudo) atomic potential. By solving the KS hamiltonian for this external potential we get
+improved wavefunctions which correspond to new density, which in turn gives new potential. Thus,
+'solving equations selfconsistently' means repeating this procedure till one gets the wavefunctions
+which will reproduce the identical potential from which they are generated.
+23
+
+has been one of the most successful approximations. A huge amount of efforts have
+been put in to improve the LDA. The commonly accepted one is generalized gradient
+approximation (GGA), in which the exchange-correlation functional is approximated
+by an integral over a function that depends on the electron density and its gradient
+at a given point,
+E ?AW)\ = /p(r)e (p(r); Vp(r))dr. (2.17)
+sc
+Evidently, this scheme incorporates the spatial variation of the density in the calcu
+lation of the exchange-correlation energy.
+There are several trends observed based on the work done using these approxima
+tions. In many cases, GGA gives better results than LDA as far as binding energies
+and bondlengths are concerned. LDA favors more homogeneous systems and the
+chemical trends are usually correct. It is also observed that, although the energy
+band gap in semiconductors turns out to be very small within LDA, it is marginally
+better for treating semiconductors than GGA (except for the binding energies). This
+is very important as far as our calculations are concerned. Although GGA gives bet
+ter results, they are computationally expensive than LDA. Since finite temperature
+calculations are computationally taxing, use of GGA adds to it which may results
+in compromise on the total simulation time. On the other hand, the chemical trend
+is picked up properly in LDA and it happens to be better for semiconductors which
+helps us to justify our calculations for Sn clusters within LDA.
+Pseudopotentials
+With DFT the complexity of the problem has reduced appreciably. However, for
+large systems it still remains computationally intractable. Pseudopotentials helped
+in a crucial way to make the calculations tractable. In the pseudopotential based
+method, the fact that the physical properties of solids depend mainly on valence elec
+trons is exploited to minimize the calculations considerably. In this approximation,
+the core electrons are removed and the strong ionic potential is replaced by the weak
+er pseudo potential that acts on a set of pseudo wavefunctions rather than the true
+valence wavefunctions. The pseudopotential and pseudo wavefunctions are generated
+24
+
+in such way that they are identical to the true potential and wavefunction beyond
+a certain radius known as cutoff radius. In the core region the pseudo wavefunction
+is constructed such that all the nodes are removed but the charge is conserved. S-
+ince the nodes (necessary for the orthogonalization of core states) are removed, the
+number of plane waves required to describe this wavefunction is much less and hence
+the computational cost is reduced considerably with this approximation. For better
+understanding of this subject the reader can refer to some books [114].
+There are several ways of constructing such pseudopotentials. Initially the effort-
+s were put in to fit some experimental quantities. In most of the cases, empirical
+pseudopotentials generated in this way were not transferable i.e. pseudopotentials
+generated in one environment are not necessarily suitable for some other environment.
+Phillips and Kleinman constructed the first non-empirical pseudopotentials [115]. Al
+though these potentials reproduced the same shape as the true wavefunction beyond
+the core radius, they have different amplitude and hence the charge is not conserved
+which lead to erroneous results. It turns out that, the pseudopotential with properties
+like norm conservation and transferability are considered as the most suitable pseu
+dopotentials. All these requirements are satisfied by the pseudopotentials proposed
+by Hamann, Schluler and Chiang [116]. Currently, these are the most widely used
+pseudopotentials. Bachelet et.al. [117] showed that the norm conserving condition
+implies that the pseudopotential and the all electron potential have the same energy
+variation to first order when transfered to different environments. This property is
+known as transferability and it is the one that makes pseudopotentials useful for elec
+tronic structure calculations. The norm conservation condition implies the continuity
+of the logarithmic derivative of the radial wavefunction at the cutoff radius r .
+c
+The pseudopotentials used in our simulations are constructed following the scheme
+of Hamann, Schliiter and Chiang [116] and Bachelet, Hamann and Schliiter [117] with
+the Kleinman and Bylander [118] construction. For generating pseudopotentials based
+on above description we have interpolated the numerical potentials and numerical
+wavefunctions provided by Stumpf, Gonze and Scheffler [119].
+25
+
+2.1.2 Density Functional Molecular Dynamics
+Born-Oppenheimer Molecular Dynamics
+Once we are through with computation of the total electronic energy, the forces are
+derived from the total electronic energy as has been already discussed and the ions
+are moved accordingly. For this new configuration, the energy and hence the forces
+on the ions are again computed by solving the Kohn-Sham equations selfconsistently.
+This is known as Born-Oppenheimer MD as electrons are brought back on the Born-
+Oppenheimer surface at every dynamic step. In other words, the Born-Oppenheimer
+dynamics consists of solving the electronic ground state problem to evaluate the
+classical potential energy and then integrating the classical equations of motion for
+ions. The basic equations for Born-Oppenheimer (BO) dynamics are:
+E ^ = H <H (2.18)
+0 0 el 0
+M/R,(t) = -Vmm# {( |JJe*l*o>}. (2.19)
+0 0
+The electronic ground state in the instantaneous ionic configuration is obtained com
+pletely and then the ions are propagated.
+Car-Parrinello Molecular Dynamics
+The Born-Oppenheimer dynamics is computationally very expensive and hence was
+not used very effectively for long simulations when the computational power was
+limited. The dynamics was made practical by a brilliant scheme proposed by Car
+and Parrinello (1985) to carry out coupled dynamics of ions and electrons [120].
+Car and Parrinello defined the following Lagrangian,
+L= Wdr/i^f + ^M,!^
+- ?tot[{^},{R/}] + i ; A y ( / r f r ^ ( r ) ^ ( r ) - ^) . (2.20)
+Here, the electronic wavefunctions are treated as dynamical variables with //,- as ficti
+tious masses associated with the electronic wavefunction. In actual calculations these
+Hi's are adjusted to get reliable dynamics.
+26
+
+The electronic degrees are propagated under the constraint that the states are
+orthonormal. Thus A is the constraint parameter in Eqn. (2.20). The Euler-Lagrange
+equations corresponding to this Lagrangian are
++ A i ( M ) (2 21)
+Mfc(M) = 4 ^ t ) * ' '
+M,R, = - ^. (2.22)
+Eqn. (2.21) and Eqn. (2.22) are solved numerically and the dynamical trajectories are
+generated.
+The ion dynamics described by Eqn. (2.22) is real whereas the dynamics of the
+electronic degrees of freedom (Eqn. (2.21)) is fictitious and should be regarded as a
+means of solving the KS equations.
+Comparing CPMD and BOMD
+Car Parrinello dynamics has accelerated the field of simulations by making the dy
+namics tractable and stable. Prior to CPMD, most of the reported calculations were
+fixed geometry calculations because of the limited computational power. In this sec
+tion we will compare these two methods of 'handling' electrons during dynamics.
+Apart from highlighting the differences between these two methods, one of the rea
+son for such comparison is our choice of using BOMD, a computationally demanding
+method rather than CPMD.
+In CPMD, one is constrained to work with rather small time steps, typically of the
+order of 10 to 15 a.u. because in this approach, the electronic orbitals are coupled with
+the ionic motion. Thus, no explicit minimization of electronic degrees of freedom is
+preformed. On the other hand, due to the explicit minimization performed, BOMD
+allows to have larger time steps. In BO dynamics the timesteps are independent
+of electronic orbitals and the limit is set by the algorithm used to time evolve the
+equations of motion for ions. However, for larger time step the number of SCF
+iterations in BO dynamics has to be increased to achieve the same accuracy. With
+the development of efficient algorithms for minimization of the total electronic energy,
+BOMD can be thought of as a better option to CPMD but for smaller systems. As
+27
+
+the size of the system increases BOMD proves to be taxing in terms of computational
+time. In CPMD the wavefunctions are orthogonalized only once whereas in BOMD
+the orthogonalization of the wavefunctions has to be done for every SCF iterations
+and hence the time gained via a larger time step is lost in the orthogonalization. Thus
+CPMD has provided a vital tool for molecular dynamics of large systems. However,
+there is a very crucial point regarding the accuracy achieved by both these methods.
+In CPMD, the accuracy in computation of the total electronic energy is decided by the
+adjustment of fictitious mass attached to each orbital (i.e. /i^) and the choice of time
+step. It is well known that typically the accuracy achieved by CPMD is of the order
+of 0.01 eV. This also sets a limit on the accuracy with which forces are calculated and
+hence can directly affect the trajectories. We will see later in this chapter that the
+lower accuracy in total energy computation can lead to erroneous results especially
+for thermodynamic quantities. Hence we believe that for such calculations BOMD is
+a better option as in this case by increasing the number of iterations we can achieve
+the desired accuracy. Since the systems we have considered are small the BOMD
+proved to be faster and more accurate compared to CPMD.
+The time step used in our calculations is of the order of 125 a.u. a much larger
+time step compared to the CPMD. The cost is also paid in terms of extra SCF
+iterations.
+2.1.3 Ion Dynamics: Verlet Algorithm
+The solutions for the above differential equations (Eqn. (2.21) and Eqn. (2.22)) are
+obtained by numerical integration. There are many ways based on finite differences
+of solving a set of differential equations step by step in time. The choice of the
+integration procedure has to be made by taking into account the number of times
+the forces need to be computed during the procedure, the allowed length of timestep,
+and a proper treatment of first derivatives of energy to avoid accumulating errors and
+instabilities in the solution.
+The Verlet algorithm [121] is the most widely used method for integrating equa
+tions of motion. It generates a new configuration from the previous one using the
+28
+
+equation,
+R/(< + St) = 2R (t) -Ri{t- 6t) + an(t)5t2 (2.23)
+7
+where aj(t) = F/M is the acceleration of the Ith particle at the current time instant.
+I I
+Note that the velocities do not appear in this equation. However, it is useful to
+calculate velocities for estimating the kinetic energy and monitoring or altering the
+temperature of the system during the simulation. They can be calculated as,
+28t
+This equation is subject to errors of order 5t2. The algorithm is properly centered
+and plays a symmetric role in making Eqn. 2.23 time reversible. The handling of
+velocities is a bit awkward. Further, it may introduce some numerical imprecision
+because a small term of 0(6t2) is added to a difference of large terms of 0(8t) to
+generate the trajectory. Modifications to the Verlet algorithm, like the leapfrog [122]
+and velocity Verlet [123], have been proposed to tackle this problem.
+2.1.4 Plane Wave Basis and Total Energy Calculation
+This section is very specific to the present implementation. The entire code has been
+developed in this laboratory by our group [124, 125, 33]. When the author began
+working on this code, symmetries were not implemented. The codes were substan
+tially revised by the author to incorporate G G symmetry (i.e p(G) = p*( G))
+and number of other optimization techniques. This modifications have significantly
+(about 25%) accelerated the calculations. The analysis codes were also develope-
+d and modified to suit the calculations of thermodynamic parameters. It is worth
+mentioning that the author has developed a suit of codes for local scaling with plane
+wave methods which does not form part of the present thesis. Occasionally we have
+used the package VASP [126] where ever it was warranted to verify the GGA based
+results or in some cases to compare our results with the results of VASP. For a review
+of different techniques used in such kind of simulations we refer to some excellent
+articles [112, 113, 127].
+We have chosen to work with plane wave (PW) basis set. There are many ad
+vantages of working with PW basis. For example, in this basis the expressions for
+29
+
+total energy and forces are very easy to handle. The actual expressions for the same
+are given in the next subsection. Further, the kinetic energy is diagonal in reciprocal
+space and potential energy is local in real space. This feature is exploited to speed
+up the calculations by using fast fourier transform (FFT) routines. FFT needs pe
+riodic boundary conditions which are automatically satisfied with plane wave basis
+set. Moreover this is a delocalized basis set and hence Puley forces arising due to the
+localized basis set are absent in this representation.
+Fourier Transforms
+It is computationally efficient to perform some of the calculations in real space and
+some in momentum space. Fourier transform is a very effective tool for transforming
+a function between these two representations. The following are conventions used for
+defining Fourier transforms of the charge density:
+p(r) = p(G)eiGr,
+G
+p(G) = 1/ p(T)e-iG'dr,
+ll J cell
+6(G - G') = i f e-^-^-'dr,
+\l J cell
+JW(r-r') = ]>>iG-(r-r'\ (2.25)
+G
+where Q, = L3 is the volume of the simulation cell. For any function F(r) having the
+periodicity of the crystal,
+/ F{r)dT-> N [ F{r)dr (2.26)
+cell
+Jcrystal J cell
+where N u is the number of unit cells in the crystal (in the thermodynamic limit
+ce
+Nceii > oo). This N u is used to define quantities per cell, so most integrals can
+ce
+be evaluated in a cell as J F(r)dr. The Fourier transforms are evaluated by the
+cell
+method of FFT which takes 0(N\ogN) operations, as compared to the convolution
+based algorithms which scale as 0{N2), N being the number of mesh points. The
+FFT mesh must be chosen sufficiently fine to describe the fastest density variation
+accurately.
+30
+
+Here we give plane wave representation of different quantities. The wavefunction
+can be written as,
+*fr) = -^ECGc*I(k+G)'r] (2-27)
+Vii G
+Representation of the Kohn-Sham Equations
+In momentum space the KS equations become,
+ { Rk + G)2 - ek] *(G - G') + V (G - G')} Cg = 0 (2.28)
+eff
+G'
+where the matrix element for the effective potential is given by
+V (G - G') = V (G - G') + VUG - G') + V (G - G') (2.29)
+eff C XC
+Hartree contribution to the potential is easily calculated by performing a fast Fourier
+transform of p(r) and it is given by,
+Vc(G) = ^p(G). (2.30)
+The ionic potential comprises the local ionic potential and the non-local contribution.
+The local contribution VJ (G) to ionic potential is,
+oc
+P i
+r
+VUG) = -y u (|r-R |)exp(iGT)dr
+/0C 7
+= ES.(G)C(G), (2.31)
+where, the sum is over the different atomic species (up to N ), vf (G) is the Fourier
+a 0C
+transform of the local component of the atomic pseudopotential, and S is the struc
+a
+ture factor for the specie a which contains all the information about the positions of
+the ionic cores and is given by,
+S (G) = exp(iG-R?). (2.32)
+Q
+7 = 1
+Here R" is the position of the Ith atom of species a and P is the total number of
+a
+atoms of species a.
+31
+
+The non-local contribution to potential is calculated by following Kleinman and By-
+lander [118] construction where the semi-nonlocal part of the potential is transformed
+into a fully non-local operator,
+|A a(r)^ ) ( ^ A<(r)[
+A a,KB t m m (2.33)
+i, (4fjto?\4t, )
+m m
+Here (j>f is the atomic pseudo wavefunction for species a. With this choice, the
+m
+Fourier components of the non-local pseudopotential can be written into a separable
+form such that,
+*max 1 '
+^(G,G') = F; (G)F , (G'), (2.34)
+m ( m
+1=0 m=-l
+where
+J^JAvTjGl
+*i,m(G)
+i(G. ) j- 2^,a () Avf(r)ji(Gr)dr
+e Rj r m r
+(2.35)
+y/jr^Jr^Avf^dr
+where Avi is obtained by chosing suitable angular momntum dependent potential
+as local part.
+Representation of Energies
+The electrostatic energy per unit cell is given by [128],
+ [MRn}] _ n
+M ZJZJ
+= i;EVc(G)p(-G)+nJ2V (G)p(-G) + Y:
+N ext R/ Rj
+I,Jw
+= n ^E'^|p'(G)-Pe(G)|2
+G
+4ire2ZN* A-ne2 \
+ '(<
+, Z2e2 _ , l-$(|d -R -d|/2a )
+J m I c
++ -5 z. eJ +
+|R + d, - d,
+m
+N- Z2P2
++ iV Z(a - 2-ne2o2 ) - "lon Z (2.36)
+Ion cPo
+2 2VTT^C '
+t
+32
+
+where ] ' indicates that G=0 component is excluded from calculation. $ is the error
+G
+function, and the auxiliary charge density p'(G) corresponding to a lattice of positive
+Gaussian ions is defined as,
+p'(G) - ZS(G)G{G). (2.37)
+Here, 5(G) is the structure factor as defined in Eqn. 2.32 and
+Q{G) = (JV*/Q)exp(a2G2/2). This density is superimposed on and compensat
+ed by the density of noninteracting electrons p (G). W(G) is taken as Vj (G) +
+e 0C
+4ne2ZN*/G2 l so that it has a finite contribution as G > 0. p = ZNion/Cl is the
+0
+uniform background introduced for charge neutrality. The parameter a is chosen as
+c
+CT = cr/\/2 where a is the width of the Gaussian. For most systems, 0.5 < a < 1.
+C c
+Note that N* = e2 = 1 for calculation purpose, R are the superlattice vectors, d,-
+m
+are the vectors representing the positions of ions in each simulation cell, Z is the
+valence charge on ions, Ni is the total number of ions in each cell and ft is the cell
+0n
+volume.
+The remaining contribution to the total energy comes from the non-local part of
+the pseudopotential and it is given by,
+Em = EfiH E e-iG^C^^(G,G')elG'^Q, (2.38)
+t / G,G'
+whereas the exchange-correlation energy is calculated as
+E [p] = / drp(r)e [p(T)] = ft e (G)p(G) (2.39)
+xc sc IC
+J G
+Representation of Forces
+The force acting on the Jth atom is formally given by,
+Fj = ~dR~j=~Vj Eu " / p{T)Vj v{T)dT " / JpV)Vj p{T)dT (2'40)
+The first two terms represent the variation in the electrostatic energy with respec-
+t to the displacement of the Jth atom against a fixed electron density. These are
+called as Hellmann-Feynman forces. The third term is the variational force which
+33
+
+vanishes when the variational condition of the total energy E is rigorously satisfied.
+This variational force generally does not vanish if the basis set is incomplete or the
+selfconsistency is insufficient. Use of the PW basis set and pseudopotentials is ad
+vantageous, since it reduces the variational force because of the independence of the
+atomic coordinates and the removal of the core electrons, which give the largest er
+ror in selfconsistency calculations. In the density functional molecular dynamics, the
+variational force vanishes exactly because the electronic coordinates and the atomic
+coordinates are independent variables. Even with a terminated PW basis set this
+independence is sustained despite the incompleteness of the basis set. Hence, the
+expression for force on Jth atom reduces to,
+t j~ dRj dRj- [ZA1)
+To get the actual force, we calculate the derivative of electrostatic energy, since both
+the above terms are embedded in it with respect to the target ion. Thus,
+pes _ 9E
+ea
+j
+ 4n Z 2
+= Ik Ze- ?G2/2Im(GeiGd'p' (G)) - ^ e ^2 Im{Go eiG^-^)
+e 3
+G
+- GIm(V (G) + Lze-*G'*e-iG-d')p (-G)
+l0C e
+G G
++ zj z -(i-*(|dj~Rro"dj'1)) d-'"R -d
+J
+mj 2ac '' \dj - Km - dj\3
++ ZJ Z J m 3e - 2.42
+j
+2.1.5 The Total Electronic Energy Minimization
+The energy minimization scheme is formulated in terms of an equation of motion for
+the wavefunction |$" ). We have implemented an efficient scheme based on second
+k
+order equations of motion given by,
+J ^ S) + 2 |0g) = fo - H s)\4$) (2.43)
+7 k K
+34
+
+where 7 is a damping parameter. These equations are integrated for a step length
+5t, using damped equations of motion. This approach is also known as Joannopoulos
+approach [129], which iteratively improves the initial wavefunctions.
+In the damped Joannopoulos algorithm the new wavefunction \<j>\|T ') is construct
+k
+ed from the wavefunctions of the last two time steps r and r 1 as,
+(G + k|^ +1)) = <G + k|^> + 0a (G + k | ^)
+k
++ (G + k|^ -1)> - ^ (G + k l ^ l ^ S) (2.44)
+7G k
+where the coefficients are
+ _ Wist) - 1) - (G + k\H \G + k)e-^
+KS
+e -(G + k|^s|G + k)
+iik
+7G = e~^st (2.46)
+h(6t) - e~i5t - 1
+TIG = 2.47
+s
+i -(G + k\H \G + k)
+iM KS
+with the damping parameter 7, the step length parameter St, and e^k = (</>- \H s\(j>iil)-
+t k K
+The function h(8t) is defined by,
+, , . I ei cos(w^) if w2>0 .
+r
+h{6t) = \ - I /TT\XA -f 2~ (2'48)
+[ es cosh(yJ\uj2\5t) if or < 0
+with w2 = i,k(G + k|^/c5|0| ) - ^j-. After each iteration wavefunctions have to be
+k
+ortho-normalized. Although, the damped Joannopoulos algorithm is at least twice as
+efficient as the first order scheme, additional storage for the wavefunction |<^]T _ ') is
+k
+needed.
+The other widely used technique is conjugate gradient (CG) technique. CG needs
+a smaller number of iterations to minimize the energy functional and it performs an
+accurate line minimization along the conjugate directions. However, the algorithm
+is rather costly compared to the steepest descent. Hence, the efforts to perform
+an iteration of a CG are substantially larger than those required for the damped
+Joannopoulos algorithm.
+35
+
+2.2 Techniques for Data Analysis
+In previous sections we briefly introduced the theoretical framework in which the
+calculations are done. In what follows we will study different tools used to analyze
+the phase space data.
+Search for the equilibrium structures include quenching of several configurations
+selected from high temperature runs. The stability and energetics of a series is inves
+tigated on the basis of the variation in the binding energies, the second differences in
+the energies, the HOMO-LUMO gap and the dissociation energies as a function of size
+of the cluster. Further, the bonding in these clusters is examined via electron local
+ization function (ELF) and the difference charge density. Analysis of the equilibrium
+geometries and the bonding helps to draw preliminary inferences about the melting
+temperature. For example, as we will see in the next chapter the significant difference
+in the total energies of the excited state structures with respect to the ground state
+of Snio provides an order of magnitude estimate for the melting temperature of that
+cluster.
+The thermodynamic data is analyzed by computing specific heat, caloric curves,
+entropy, etc. The traditional indicators like root mean square bond length fluctua
+tions, mean square displacements, power spectra are useful to gain some insight into
+the behavior of the cluster at different temperatures. In what follows we will briefly
+introduce all these tools used to analyzed the data.
+2.2.1 Investigation of the Nature of Bonding
+Nature of bonding in small clusters can be considerably different than their bulk
+counterparts. To investigate the bonding characteristics we have used electron local
+ization function (ELF) along with the total charge density and the difference charge
+density.
+The ELF has been found to be extremely useful for elucidating the bonding char
+acteristics of a variety of systems, especially in conjunction with the charge density.
+For a single determinantal wavefunction built from KS orbitals ?/>,, the ELF is defined
+36
+
+as
+XELF = [l+(^/^)2]-1, (2-49)
+where
+D = (3/10)(37r2)5/y/3, (2.50)
+h
+D = (l/2)X:|V^|2-(l/8)|Vp|2/p, (2-51)
+i
+with p = p(r) the valence-electron density. A value of XELF near 1 represents a perfect
+localization of the valence electron density [130].
+For effective visualization of charge transfer the difference charge density is also
+a very useful tool. The difference charge density is defined as the difference between
+the selfconsistent charge density and the superimposed atomic charge densities.
+2.2.2 Traditional Indicators
+Root Mean Square Bond-Length Fluctuations (8 )
+Tms
+As the name suggest 8 is a measure of fluctuations in the bondlengths averaged
+rms
+over all atoms and total time span. It is defined as
+i 2 4), - WW*
+' - J V ( J V - l )^ <r >, ' ,2'52)
+where N is the number of particles in the system, r^ is the distance between particles
+i and j, and (.. .) denotes a time average over the entire trajectory. A typical 5 for
+t Tms
+finite size system is shown in Fig. 2.1. It may be noted that there are three distinct
+regions, a solid-like region, a liquid-like region and in between these two regions
+a transition region. In the solid-like or liquid-like region the value of <5 increases
+rms
+linearly, consistent with our understanding that with rising temperatures fluctuations
+increase linearly in these regions whereas in the transition region the system hopes
+from solid-like state to liquid-like state which results into fluctuations in the value of
+8 . According to the Lindmann criteria the system is considered to be in liquid state
+Tms
+if the fluctuations in the bondlengths are more than 10% of the actual bondlength.
+However our results show that, this need not necessarily true for all clusters.
+37
+
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+Figure 2.1: A typical 5 for a small cluster. The region between arrows is transition
+Tms
+region.
+Mean Square Displacements
+Another widely used traditional parameter for determining phase transition is mean
+square displacements (MSD) defined as,
+1 M N a
+<r2W> = ^ri7 E E PMw +1) - R,(t )y (2.53)
+Qm
+The diffusion coefficient is the time derivative of the mean squared displacements,
+Eqn. (2.53), is defined as
+B = i | < )> (2.54)
+The mean square displacements of a cluster indicates the displacement of an atom in
+the cluster as a function of time. In the solid-like region, all atoms perform oscillatory
+motion resulting into negligible effective displacement of individual atoms from their
+equilibrium position whereas in the liquid-like state atoms diffuse in the cluster, and
+show a saturated value (of the order of square of the cluster size). In the transition
+region MSD rises with time.
+38
+
+50
+45 -
+Time (MSD calculated over 30 ps )
+Figure 2.2: A typical behavior seen in mean square displacements
+Velocity Autocorrelation Function and Power Spectra
+Mean square displacements give correlation between the position of an atom at time
+t and t + t whereas the velocity autocorrelation function gives correlation between
+0
+velocities at t and t + to and is denned as,
+(Wo+ *)-( )) Wo)-( )
+(2.55)
+<( (<o) - (^))2)
+and the power spectrum is
+rOO
+C{UJ) = 2 / C(t)cos{ut)dt (2.56)
+Jo
+For the oscillatory motion seen in the solid-like region the velocity autocorrelation
+function shows a periodic behavior which upon taking a Fourier transform (i.e. in the
+power spectra) show appearance of discrete frequencies. In the liquid-like region the
+long term correlations are lost and the velocity autocorrelation function shows almost
+zero value for all time scales giving rise to a continuous power spectra. Appearance
+39
+
+100 200 300 400 600
+time (t) (in arbitrary units)
+200 300 400 500 600
+time (t) (in arbitrary units)
+Figure 2.3: A typical behavior seen in velocity autocorrelation function. The upper
+graph indicate nice periodic correlations seen at low temperatures. The lower graph
+is that of typical uncorrelated motion seen at higher temperatures.
+40
+
+20 40 60 80
+Frequency (co)
+20 40 60 80 100
+Frequency (co)
+Figure 2.4: A typical behavior seen in power spectra in two different states. At low
+temperatures discrete spectrum is observed whereas a continuous spectrum with non
+zero value of the DC component is seen at higher temperatures.
+41
+
+of non-zero DC component in the power spectra is a signature of the diffusive motion
+and hence a liquid like state.
+2.2.3 Thermodynamical Indicators
+In the previous section we have discussed several traditional parameters and their
+behavior as a function of temperature. These parameters are devised for the bulk
+systems by examining the bulk behavior near transition region. Their interpretation
+based on the trajectory averages need not necessarily give qualitatively correct picture
+of melting in finite size systems. For example, in many cases we observe isomariza-
+tion (i.e. hoping from one potential well to another) before cluster getting totally
+transformed into a liquid-like state. This isomarization leads to diffusion of atoms in
+the cluster which may appear as a non zero value of DC component of power spectra.
+Moreover, all these parameters are qualitative in nature and we need to compute more
+realistic quantitative indicators for raising level of our confidence about the results.
+Before applying statistical mechanics to clusters it is desirable to discuss some
+issues. First, the system should be in equilibrium i.e. in this case properly thermal-
+ized. In our simulations we have ensured it by checking the convergence of various
+traditional parameters computed for different time slots leaving first few pico second-
+s of data for thermalization. Secondly, for an infinite system the type of ensemble
+does not matter in the final answers that one gets, but for finite size systems various
+thermodynamic ensembles give inequivalent predictions. Since the ion mobility exper
+iments were performed in canonical ensemble we have chosen to simulate a constant
+temperature simulations. Further, the statistical formulation relies on the system be
+ing small as compared to the heat bath, but still have a large number of microstates.
+The latter may not be true for finite sized systems and consequently basic quantities
+like entropy may be difficult to obtain reliably. We have done isokinetic simulation-
+s [131] for maintaining the constant temperature of the cluster. Although this is not
+a 'proper' canonical ensemble, it is well established fact that the velocity scaling also
+results into correct distribution in configuration space. The Nose thermostat or other
+more sophisticated methods are computationally costly and one has to chose between
+the total simulation time versus CPU time required for that.
+42
+
+With these isokinetic simulations we have probability distribution of configura-
+tional energy (E ) at hand for every temperature T that we simulate. For compu
+c {
+tation of different thermodynamic quantities we need the density of states (Cl(E)).
+Hence our aim is to extract the Q(E) from available data. For this we fit the numeri
+cal probability distribution to the theoretical probability distribution and the fit can
+then be used to compute the required thermodynamic quantities.
+Finite temperature simulations are computationally very demanding. Although,
+in principle we should simulate the maximum number of temperatures for maximum
+amount of time, in practice we would like to optimize the calculations as much as
+possible by reducing the total number of temperatures that are simulated and as
+well the amount of time for which each temperature is simulated. For reducing the
+number of temperatures we ought to search for an interpolating technique which will
+produce a reliable interpolation whereas for gauging the minimum time required for
+reliable trajectory averages one has to check the convergence by computing various
+quantities.
+Multiple Histogram Technique
+The multiple-histogram (MH) method is a technique which permits a better estima
+tion of the classical density of states and also makes reliable interpolations possible. It
+was developed independently by Bichara, Gaspard, and Mathieu [84], by Ferrenberg
+and Swendsen [85], and in the context of clusters by Labastie and Whetten [86].
+Given a finite number of data sets of some physical quantity, e.g., JV* potential
+energies per temperature and r temperatures, we would like to interpolate reliably
+the values over a range of temperatures including the ones for which simulations have
+not been performed. The contribution of a point in the phase space of a system
+to the statistical quantity being observed is, in the canonical ensemble, proportional
+to the Boltzmann factor at that temperature. Hence, given a data point from the
+simulations of one temperature point, its contribution at another temperature would
+be proportional to exj>(/3{E E )). This observation is the basis of the approach
+0
+proposed by Ferrenberg and Swendsen [85] to extract an estimate of the classical
+density of states. Another advantage of the MH method in the context of cluster
+43
+
+simulations is that it permits a separate treatment of the configurational and kinetic
+parts of the problem. This separation is desirable, because the kinetic part of the
+problem can be handled analytically; a numerical sampling of the phase space is really
+only required for the configuration space.
+The first step in extracting 0,c{E) is to construct a histogram of the potential
+energy at each of the r temperatures used for the sampling runs. For this purpose,
+the potential-energy scale, which ranges from Vo to some maximum observed value
+Vmax, is divided into N intervals (or bins) of width 5V = (V , V^/Ny. The same
+v ma x
+bins should be used for all temperatures. We shall denote each temperature by an
+index i satisfying 1 < i < r, and each bin by an index j satisfying 1 < j < Ny, with
+Vj the central value of the potential energy in the jth bin.
+Let riij be the number of times the potential energy assumes a value lying in the
+jth bin at a temperature i. Then the probability that the system takes a potential
+energy in the jth bin at an inverse temperature /?, = 1/(^7;) is estimated from the
+simulation as
+2-,j 'Hj
+On the other hand, in a canonical ensemble, the theoretical probability to find
+the cluster in a configuration with energy Vj at an inverse temperature /?,(= l/k^Ti)
+is given by,
+, M^m, ,
+m Tt)= ( 58)
+where Z (Pi) is the canonical partition function at temperature 7}, required for nor
+c
+malization.
+Equating pf and p-^eo and taking logarithms yields
+-^ + In I ]T mjj- In Z = PiVj + In n - (2.59)
+{ tJ
+which can be written as,
+Si
+-*- + (% = P^ + In riij , (2.60)
+Kg
+44
+
+with
+= In I 5^ Uij -InZi (2.61)
+OLi
+For each i and j, Eqn. (2.59) results in 7V x N equations which must be solved
+T v
+for Sj and Z . There are more equations than unknowns and the n^ are not sampled
+{
+uniformly. The estimates are poor at the extremes of each histogram and one does a
+least squares fit weighted by the number of configurations n^. One then minimizes
+E
++ In E riij In Z{ PiVj In n^ (2.62)
+n %^k
+}
+This simplifies to a system of JV equations with N unknown parameters after
+T T
+eliminating Sj and is numerically solved. Differentiation of Eqn. (2.62) with respect
+to j and Sj, where
+a, = In E n i] In Z h (2.63)
+and eliminating Sj we get,
+N
+v E nijni jai>
+<*i E n u E y^AV
+u=i t'=i j=l Z^i =i '* i")
+AV n^rii'j (In n^j + /%/Vj)
+E^iiOnnij + AV^)- E (2.64)
+.7 = 1 I t'=l l*t"=l W "j
+We have used Gauss elimination method to solve Eqns. (2.64). Since the equa
+tions are overdetermined, the a,- that are obtained are relative to one of them. Since
+our temperatures are ordered in ascending order, choosing a = 0 corresponds to the
+0
+choice of entropy reference. These parameters, a , then enable us to compute the
+%
+entropy Sj, the partition function Z(0i), the internal energy U(T) and the configu-
+rational specific heat C as follows:
+v
+EJ="i rijj (In Tijj + PJVJ - Qi)
+S, (2.65)
+Z^i=l nij
+45
+
+2 66
+Z{T) = I > ^ ( V f) ( - )
+U(T) ^ m ^ l , ^ ^ -^ (2,7)
+C = ^ =^ + {(V2) ~ (V)2) (2-68)
+v
+where {V) = U{T).
+We have presented the formalism used to compute the canonical specific heat in
+our codes [89, 132]. The precautions taken while handling a data spread over a larger
+range of temperatures will be discussed in Sec. 2.3.3.
+2.3 Error Analysis
+Any numerical calculation is subject to different kinds of errors and the aim should
+be to eliminate them completely, if possible, or atleast reduce them to an appreciable
+extent. The errors may be due to the approach taken to solve a problem or imple
+mentation of the method. Further, computation of thermodynamic quantities, which
+is the subject of our studies, also depends on the quantity and quality of the statis
+tical data. It is well known that in computation of statistical quantities, the error
+is proportional to -j= where N is total number of data points. This emphasizes the
+need to have long simulations to reduce the errors.
+This section deals with different types of errors, their effects on the actual results
+and possible ways to minimize them. First, we will investigate errors due to the
+implementation of the method followed by the discussion on the statistical errors.
+2.3.1 Numerical Implementation
+Errors due to the implementation reflect as a deviation from the 'actual' total energy
+of the system. As has been shown by Vichare et al. [103] choice of pseudopotential is
+very crucial. One of the ways to chose a pseudopotential is by comparing the results
+of bondlength and binding energies of dimer to an all electron calculation or to the
+experimental values. This gives us the "goodness" of the pseudopotential. Further,
+46
+
+there are several factors like mesh size, energy cutoff, boxlength that contribute to this
+type of errors. For example, solving any problem numerically implies discretization
+of all otherwise continuous quantities. Although this is unavoidable, to minimize the
+errors, choice of grid has to be made judiciously. A dense grid will be computationally
+very costly and may not improve the accuracy of the calculation appreciably over a
+lesser dense grid whereas a very coarse grid may give wrong results. Errors can
+further accumulate because of the insufficient energy cutoff and small simulation box.
+We note that these errors can be controlled and minimize by a proper choice of the
+relevant parameters. For example, the size of the box is chosen in such a way that,
+the cluster is completely isolated from its images. Similarly, E should be chosen
+cut
+such that the results are appreciably converged with respect to the further increase
+in the E . We have always performed several preliminary calculations to fix the size
+cut
+of the box and energy cutoff for every system of interest.
+Another very interesting source of erroneous results which is specific to the ab ini-
+2500 T 1 1 1 r
+B
+O
+' 2000
+ fi
+Q 1500
+ ?
+CO
+J-J1000
+."2
+Jl 500
+o
+0.
+0
+0 20 40 60 80 100 120
+Total Electronic Energy (in arbitrary units)
+Figure 2.5: Comparison of PED for 40 K and 175 K using different criteria for con
+vergence in the total electronic energy (A SCF)- (a) denotes AE CF = 0.00001 a.u.
+S
+and (b) denotes A SCF = 0.0001 a.u.
+tio calculations, is the accuracy with which electronic wavefunctions are maintained
+on the Born-Oppenheimer (BO) surface. Since such DFT simulations are quite ex
+pensive, a judicious choice of simulation time step (At), criteria for the convergence
+47
+
+in the total electronic energy during Born-Oppenheimer MD (A CF) and the total
+S
+simulation time has to be made. Some of these issues may not be very crucial for ge
+ometry optimization, since there the details of ion dynamics are secondary. However,
+for reliable extraction of thermodynamic data, the ion dynamics should be faithfully
+simulated using the accurate forces. Since the calculation of forces involves calculation
+of the total electronic energy (E ), the choice of A CF can turn out to be crucial.
+tot S
+It is worth examining this point in detail. Toward this end we demonstrate this point
+by showing potential energy distribution (PED) (shown in Fig. 2.5) calculated using
+two different A-ESCF criteria, 0.0001 and 0.00001 a.u., for two temperatures 40 K and
+175 K. Let us recall that PED(E,T) denotes accessible energy states between E and
+E + dE (where E is total electronic energy of the system). Fig. 2.5 clearly shows that
+two different AJESCF leads to considerably different PEDs. The height of the peak in
+curve (a) (i.e. A SCF = 0.00001 a.u.) is about 25% higher than the curve (b) (i.e.
+A-ESCF = 0-0001 a.u.) at 40 K. Further, it can be seen that the lower accuracy curve
+is seen to span a broader energy range and we have verified that this leads to the er
+roneous specific heat (shown in Fig. 2.6) in this range of temperatures. However, our
+experience shows that, as the temperature rises, lower criteria can be used without
+loss of accuracy.
+The ionic specific heat is calculated from the fluctuations in the internal energy
+of the system and is given by,
+C(T) = 3J^ ^ V2) - (V)*) (2.69)
++ t t
+where V is total electronic energy and ( -) denotes time averaged over the entire
+t
+trajectory. In Fig. 2.6, we show the canonical specific heat calculated directly from
+fluctuations (using Eqn. 2.69), for lower temperatures using the data generated with
+two different A-ESCF- We note that the specific heat computed with low AE$CF is
+drastically different than the one with higher AESCF-
+Requirement of better convergence at low temperatures is understood with the
+following argument. At low temperatures movement of ions in successive dynamic
+iterations is comparatively less than that at higher temperatures. This also suggest
+that change in total electronic energy is less at low temperature. In order to capture
+48
+
+3.5
+*
+2.5 -
+o
+2 -
+1/3
+1.5 - =
+1 1 I I I I I
+0 50 100 150 200 250 300
+Temperature (K)
+Figure 2.6: Comparison of canonical specific heat calculated using [Eqn.(2.69)] for
+different criteria for convergence in the total electronic energy (A-ESCF)- The upper
+curve denotes specific heat computed with A-E^CF = 0.00001 a.u. and the lower
+(flatter) curve denotes specific heat calculated with A-ESCF = 0.0001 a.u.
+this change, we need a higher BO accuracy. However, if the criteria for convergence
+is tuned for low temperatures then more SCF iterations are required for higher tem
+perature which adds to computation time. (We have checked that higher A SCF does
+not further improve the results for high temperatures.) Hence, we have chosen two
+different AE QF for two temperature ranges to optimize the computational efforts
+S
+without losing accuracy.
+2.3.2 Statistical Errors
+Above discussion highlights the necessity of maintaining the electronic wavefunction
+on BO surface as closely as possible. If the dynamics is simulated faithfully then
+the next source of errors is insufficient statistics. In this section, we will deal with
+some issues related to the computation of statistical quantities. As we know, errors
+in such calculations are inversely proportional to y/N, where N is the total number
+of data points. This suggest that for 'reliable' results 'sufficient' statistics is required.
+It is worth mentioning here that although the time scales of ab initio calculations
+are considerably small than any classical thermodynamic calculations, these are the
+49
+
+most accurate calculations and are known to produce reliable results for ground state
+properties. On the contrary, though extensive work has been reported with classical
+simulations and are used very successfully for bulk systems, for clusters these sim
+ulations have failed to reproduce results of some celebrated experiments in cluster
+melting field. As far as thermodynamic investigations are concern, the exhaustive
+nature of simulations puts up a limit on the maximum real time that can be achieved
+with these simulations. Hence, one has to gauge how much simulation time is required
+for getting quantitatively reliable results.
+In this section we focus on the issues like thermalization time and simulation
+time required to get 'reliable' trajectory averages. In our analysis we have used
+the traditional parameters to check the thermalization as well as convergence of the
+results. We would like to mention that time scales of our simulations are orders of
+magnitude more than any previous first principle simulations. With the help of this
+'huge' data we aim to gain an understanding of finite temperature behavior of small
+clusters.
+The Thermalization Time
+Thermalization period is the time required by the system to come to thermal equilib
+rium with the heat bath or in other words the time required to attain the Maxwell-
+Boltzmann distribution. Further, one cannot apriori determine the thermalization
+time required by the system as it depends on the system under consideration.
+To decide the time required for thermalization we divide total data in to small
+sets and compute the traditional indicators like 6 for these sets. If the system is
+Tms
+thermalized properly then the 6 computed using different sets will show similar be
+Tms
+havior whereas computation of such parameters with insufficiently thermalized data
+leads to erroneous results. We demonstrate this by computing <5 (shown in Fig.
+rms
+2.7) for two sets of data with different thermalization period. We note that these
+two sets show completely different behavior in transition region though the solid-like
+region and the liquid-like region exhibit similar behavior. According to the insuffi
+ciently thermalized data (Fig. 2.7a ) the transition region is above 450 K whereas the
+thermalized data (Fig. 2.7 b) indicates that it starts around 320 K.
+50
+
+0.3 T 1 1 1 1 1 1 r
+0 J L J 1 l i_
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+0.3 I 1 1 1 1 1 1 r
+0 j i ' J L
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+Figure 2.7: The figure shows 5 for Li as a function of temperature, (a): S
+Tms 7 Tms
+computed with 15 ps of insufficiently thermalized data, (b): 5 computed with
+Tms
+15 ps of data leaving first 15 ps for thermalization.
+51
+
+In this particular case we begin to see the fluctuation around 320 K after leaving
+first 15 ps for thermalization. However, our experience with other systems reveal that
+the time required for thermalization depends on the particular system under consid
+eration. Further, this has to be decided by taking averages on different sets of data.
+However, it is realized already and also in our investigations that the thermalization
+period for temperatures below and above transition region are considerably less than
+what is required in transition region. In fact, the thermalization period is crucial for
+the transition region.
+We elaborate this point further by showing specific heat calculated by multiple
+histogram technique for Lii2Sn with 27 ps of insufficiently thermalized data and
+2
+27 ps of thermalized data (First 30 ps are left for thermalization.). The specific heat
+1.8
+T 1 1 1 r
+y 1.7
+U
+^ 1.6
+ *- 
+J= 1.5
+o
+IE
+'o 1.4
+&
+ " 1.3
+15
+o
+ E 1.2
+o
+c
+_i 1 i i i i I
+200 400 600 800 1000 1200 1400
+Temperature (K)
+Figure 2.8: Specific heat of Lii Sn . The faint line indicates specific heat computed
+2 2
+with insufficiently thermalized data and the dark line indicates specific heat computed
+with thermalized data.
+computed with sufficiently thermalized data shows a hump around 450 K which is
+absent otherwise. As we will see later this hump is identified with the melting of
+Li atoms in Lii Sn cluster whereas the main peak observed around 900 K is due to
+2 2
+the evaporation of Li atoms. Thus insufficiently thermalized data may result into
+misleading picture and hence proper thermalization is very crucial for reliable results.
+52
+
+Simulation Time for Reliable Trajectory Averages
+Once we leave first few pico seconds of data for thermalization then the next ques
+tion is how much data is sufficient for quantitatively correct trajectory averages. To
+decide this the simplest way is to check for the convergence of one of the traditional
+parameters. In Fig. 2.9 (a) we compare 6 calculated for 15 ps and 75 ps. It is quite
+ITns
+evident from the figure that, although 15 ps are sufficient for low temperatures, we
+need more statistics in the transition region. Fig. 2.9(b) shows that <5 calculated
+rms
+for 60 ps and 75 ps are fairly converged.
+This is also evident from the mean square displacement (shown in Fig. 2.10)
+computed for 15 ps and 90 ps of LieSn cluster. The clear difference in the nature
+of MSD observed, underlines the importance of sufficient time required for reliable
+interpretation of the trajectory averages.
+2.3.3 Multi-Histogram Fit
+In our work, we have put more emphasize on the statistical indicators like specific
+heat than traditional parameters to understand the melting transition. Hence it is
+very crucial to discuss the confidence with which specific heat is being computed using
+multiple histogram technique.
+As has been discussed earlier, insufficient or insufficiently thermalized data will
+lead to erroneous results and care should be taken to overcome errors due to these
+factors. Effects of thermalization and statistics on the specific heat are shown in
+Fig. 2.11. Low statistics also give rise to numerical instabilities while solving the
+Eqns. (2.64) simultaneously.
+The specific heat should be stable against changes in the binwidth atleast for an
+appreciable range. This is illustrated in Fig. 2.12. In Fig. 2.12(a) we have computed
+specific heat with two different bin widths. The specific heat with lower bin width
+gives an impression that it peaks around 500 K whereas the specific heat with higher
+bin width indicates that the it is almost flat above 500 K. Fig. 2.12(b) indicates that
+AE = 0.0003 a.u. and AE = 0.0004 a.u. produce converged results.
+The MH technique is basically an interpolating technique. For realistic interpola-
+53
+
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+0.3
+i 1 1 1 1 1 1 r
+0 _l I L _l I L
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+Figure 2.9: 5 computed of Li . (a): shows unconverged results, (b): shows con
+Tms 7
+verged results.
+54
+
+^45 i 1 1 r
+^50 | 1 1 1 1 r
+9
+Time (total 90 ps)
+Figure 2.10: Mean square displacements computed for Li Sn. The upper figure shows
+6
+results computed on 15 ps of data. The lower figure represents the converged results
+computed on 90 ps of data.
+55
+
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+1.6
+o
+^1.5
+u
+N^
+^_ 
+w . .
+U 1.4
+JZ
+u
+iE
+ 5 1-3
+epS
+lac
+, , , , , , ,_
+r
+_
+-
+-
+- / (b) "
+c
+o , ,
+C 1.1 -
+w
+U
+i 1 I 1 1 1 1 1 1
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+Figure 2.11: The specific heat of Li . (a): computed with 15 ps and 60 ps;(b):
+7
+computed with 60 ps and 75 ps
+56
+
+1.6 -i r
+AE5O0004
+/
+AE=0.00005 a.u.
+(a)
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+100 200 300 400 500 600 700 800 900 1000
+Temperature (K)
+Figure 2.12: Specific heat computed for different binwidths. (a): denotes specific
+heat computed with AE = 0.000005 and AE = 0.0004; (b): denotes specific heat
+computed with AE = 0.0003 and AE = 0.0004
+57
+
+tion, the simulated temperatures should be properly spaced such that the histograms
+corresponding to these temperatures will have sufficient overlap. We have observed
+during our analysis that, histograms for low temperatures and high temperatures (e.g
+200 K and 3000 K in case of Sni ) have practically zero overlap. This makes it diffi
+0
+cult to solve the corresponding equations simultaneously. To resolve this problem, in
+such cases we have divided the whole range in two or more sets of temperatures and
+computed entropy for every set separately which is then joined up using overlapping
+segments to get the entropy for the whole range.
+58

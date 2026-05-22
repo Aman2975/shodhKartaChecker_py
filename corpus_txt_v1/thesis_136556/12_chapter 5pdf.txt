@@ -1,0 +1,2399 @@
+Chapter -5
+Proposed System to Move up Deserving Sites in
+Search Results
+5.1 Introduction
+Search engine is a popular tool to search any kind of information from WWW easily
+and efficiently. According to studies 91% of people use search engine to find
+information most of the time when they use internet [PBR12]. Normally people are
+interested in first page search results. So everyone wish their website to appear in top
+search results. For that they use the search engine optimization techniques. Search
+engine optimizers analyses the top search result pages, find out ranking factors
+preferred by search engine and then optimize the site to rank well in search engine
+result. If legal SEO techniques are used then it improves a ranking of websites and it
+becomes beneficial to user. But sometime unethical SEO techniques are used to
+mislead the search engine and push undeserving sites on top list of the search engine.
+In previous chapter we explained how SEO Guide system is developed to find out
+ranking terms used in top result pages. It determined which ranking terms are used to
+optimize the website and to let website having high ranking in search engine result.
+Sometimes websites are optimized in an unethical way to improve ranking of
+undeserving sites.
+In this chapter we propose the approach to find out such undeserving sites appeared in
+search engine s top results. In the first step, we performed manual analysis and extract
+ranking factors. From these ranking factors we obtained the optimal subset of
+features. We designed and developed an algorithm which assigns score to each feature
+and according to that total score is computed for each page. Once all scores are
+calculated, the set of pages are sorted by descending order according to their total
+score. This assigned a predicted ranking rank (k) to each page. Subsequently,
+predicted rankings and real positions are compared for all test pages. We have found
+that after applying the method developed by us the undeserving sites goes down from
+the top result list while deserving sites gets promoted in predicted search results.
+123
+
+This chapter defines an algorithm to compute ranking score for each test page. Section
+5.2 describes the different ranking factors found in manual evaluation of result pages.
+Section 5.3 presented the method of selection of best features. Experimental Results
+are discussed in section 5.4. Flowchart to compute total score of a page is shown in
+section 5.5. Proposed score computation algorithm is described in section 5.6. Precise
+values defined in task first are explained and the experimental results are discussed in
+section 5.7. Modified Precise values in task second are discussed and experimental
+results are shown in section 5.8. Algorithm assigning modified precise values in task
+third are illustrated and experimental results are discussed in section 5.9. Finally
+section 5.10 ends with conclusion
+5.2 Reason for Manual Evaluation of Result Pages
+A system to identify the various SEO techniques used by major search engine is
+discussed in chapter 4. We realized that system finds out the different ranking factors
+in a page where the search keywords exactly matched. e.g. We gave query 3d tv to
+system SEO Guide . The system checks where the search keyword 3d tv match
+with keywords in different html tags and find out how many times it occurs. When we
+manually check some top search results, we see the keywords like 3dtv, 3d_tv, 3dtvs,
+3_dtv, 3d_hdtv etc. are also present in pages. When we send query search engine
+optimization to search engines then sites which contain SEO also appeared in top
+search result. Another example is when we enter PSP query, top result pages contain
+sites related to PSP or Portable Play station appeared. Beside that sites not related to
+Portable play station but different meaning of PSP also appeared in top search results.
+From this we cleared that our system only checks the exact match of search keyword
+within the page.
+This means use of programming to find out ranking factors is not sufficient. So we
+decided to read and make analysis of HTML source code of result pages manually.
+One of the effective method of analysis of search engine algorithm is manually
+examining search engines result pages and their HTML source codes [MS11]. Even
+web content spam by human inspection is relatively easy and automated methods
+cannot, in any case, perform as good as human judgment [BCSU05]. We selected top
+20 result pages from result list of each search engine returned for each query. Total
+124
+
+1400 search results were selected for test data. The reason behind this selection was
+results which are not among top 10 are nearly invisible to general user [SJ04]. The
+tendency of user is to look often only at results set that can be seen without scrolling
+[Sin04]. To get top positions in search engines like Google, Yahoo and MSN, many
+strong companies spend lot of money. In fact, once achieved, they use these results in
+their advertising to indicate their superiority. Biggest indication of the success of the
+experiment lies in the results of the manual test [VKW08]. We manually done
+analysis first and extract the features found in top result pages. We manually observed
+each page with its source code and discover 52 different features used as shown in
+table 5.1.
+Table 5.1: Different ranking factors found in manual study
+Sr. Ranking factor Sr. Ranking factor
+No. No.
+1 Title tag 27 Links within
+2 Meta description tag 28 Outgoing links
+3 Meta keyword tag 29 Total links
+4 Keyword position in title 30 Keyword in meta title
+5 Keyword position in meta_desc 31 Keyword in em tag
+6 Keyword position in meta_keyword 32 Keyword in anchor alt
+7 Density of keyword in title tag 33 Keyword in meta headline
+8 Density of keyword in meta_desc tag 34 keyword in div title
+9 Density of keyword in meta_keyword tag 35 keyword in div alt
+10 Keyword in anchor text 36 keyword in TD
+11 Keyword in A-title 37 Keyword in span
+12 Keyword in alt text 38 Keyword in strong
+13 Keyword in div 39 Keyword in Bold
+14 Keyword in paragraph 40 Keyword in font
+15 Keyword in H1 41 Keyword in span
+16 Keyword in H2 42 Keyword in strong
+17 Keyword in H3 43 Keyword in Bold
+18 Keyword in H4 44 Keyword in Big
+19 Keyword in H5 45 Keyword in option
+20 Keyword in H6 46 Keyword in cufon text
+21 Keyword in link title 47 Keyword in cufon alt
+22 Keyword in label 48 Keyword in option
+23 Keyword in Remark 49 Google hints
+24 Keyword in img title 50 Facebook
+25 Keyword in area 51 Twitter
+26 Keyword in area alt 52 Ads by Google
+125
+
+Feature is a property of a web page such as number of links pointing to other pages,
+the number of words in the text or presence of keywords in title tag, meta description
+tag etc.[EKK11]. It may be number of times search keyword appear in title tag, body
+tag, in anchor text, in meta-description tag , in H1 tag etc. or it may be presence or
+absence of search keyword in title tag, meta description tag etc. or it may be number
+of links occur in page or number of outgoing links pointing to other pages. We
+investigated the different locations on the web page where search keyword is found.
+Content-based features, such as body, title, meta-description, anchor, or heading tags
+are considered. From these 52 features we have decided to obtain optimal subset of
+features which are important in ranking of pages.
+5.3 Selection of best features
+To select best features that are relevant for ranking, we performed reverse engineering
+on the ranking algorithm of search engine. We first examined web pages and the
+HTML source code of top search results of selected search engine for each query. We
+observed different locations on the page where search term matched. Content based
+features such as title, meta-description, heading, anchor text tags are considered as
+best features because these provide good description about information found on that
+page. These features are commonly used in top search results of each search engine.
+Anchor text terms are considered important because these typically occur in queries
+and more likely to be repeated in content [EM03]. Also, link of anchor text in can be
+used to classify spam [NNMF06]. Title is also considered as the most important
+feature. Location of keyword, density of keyword, outbound links are important
+features to get better ranking position in search engine result [WLZ11].
+Table 5.2: Optimal subset of page features
+Sr. No. Feature
+1 Keyword(s) present in title tag
+2 Keyword(s) present in meta-description tag
+3 Keyword(s) present in domain name
+4 Keyword(s) present in URL file path
+5 Keyword(s) present in H1 tag
+6 Position of keyword in title tag
+7 Density of keyword in title tag
+8 Keyword(s) present in Anchor text
+9 Number of links in a page
+10 Number of outgoing links in a page
+126
+
+Factors to improve ranking of results are keyword in URL, keyword in domain name,
+keyword in H1, H2 tag, keyword in title and density of title tag [FG09]. We also
+considered link based features into account. Link based featured are considered
+important because search engines like Google rely on incoming and outgoing links in
+a page.
+Together with these features there are some features which were not catch from page
+content like keyword in domain name, keyword in URL path. We stored the domain
+name and URL path separately with rank of page in excel file for future processing.
+Based on above strategy we identify an optimal subset of features from set of features
+in table 5.1. The subset of features shown in table 5.2 are considered as the most
+important features and are relevant for ranking of pages by search engines.
+5.4 Execution of Experiments and Results
+We considered important features for processing. Boolean value is assigned to a
+feature according to present or absent of feature in a page. We assigned value 0 to
+each feature absent in a page and value 1 to each feature present in a page. To define
+weight for each feature we performed some experiments.
+Initially we considered one of the important features as density of keyword in title tag.
+From literature survey we see that most of the researchers considered static values as
+ethical and unethical range. The density of keyword nearly within 2%-8% is
+considered as a better estimate for improving website ranking [WLZ11][Zho11].
+For our corpus of Google data, we take top twenty results of each query. We find out
+the density of keyword in title tag for each page. We follow the same range and
+compute precision, recall and classification accuracy using confusion matrix shown in
+table 5.3.
+Table 5.3: Confusion matrix for binary classification
+TEST RESULT
+0 1
+0 TRUE NEGATIVE(TN) FALSE POSITIVE(FP)
+TRUE
+SITUATION
+1 FALSE NEGATIVE(FN) TRUE POSITIVE(TP)
+127
+
+TP = Search keyword density of title tag in range 2% - 8% and siteis ethical.
+FP = Search keyword density of title tag is not in range 2% - 8% and site ethical.
+FN = Search keyword density of title tag is in range 2% - 8% and site not ethical.
+TN = Search keyword density of title tag is not in range 2% - 8% and site not ethical
+We compute classification Accuracy, Error Rate, Precision and Recall using
+following equations:
+Classification Accuracy (ACC) = (TP +TN) / (TP + TN + FP + FN)
+Error Rate (Err) = (FP+FN) / (TP + TN + FP + FN)
+Precision = TP / (TP+FP) and Recall = TP / (TP +FN)
+Using the above formulae, table 5.4 show resulting values of classification accuracy,
+error rate, precision and recall.
+Table 5.4: Computation Table for Precision and Recall
+Query TP FP FN TN ACC Err Precision Recall
+search engine optimization 4 16 0 0 0.2 0.8 0.2 1
+PSP 1 17 2 0 0.05 0.95 0.05 0.3
+Beauty 2 18 0 0 0.15 0.85 0.15 1
+Insurance 2 18 0 0 0.1 0.9 0.1 1
+pasta pizza 0 20 0 0 0 1 0 0
+3d tv 3 17 2 0 0.15 0.85 0.17 0.6
+iPod 1 19 0 0 0.05 0.95 0.05 1
+deluxe room 0 20 0 0 0 1 0 0
+graphic design 2 18 0 0 0.1 0.9 0.1 1
+house plan 3 17 0 0 0.15 0.85 0.15 1
+Table 5.5 shows the classification accuracy for different queries. The average
+accuracy is 0.118. Fig. 5.1 shows the behavior for different queries
+Table 5.5: Classification Accuracy for all queries
+Query Accuracy
+Search Engine optimization 0.2
+PSP 0.05
+Beauty 0.15
+Insurance 0.1
+pasta pizza 0
+3d tv 0.15
+iPod 0.05
+deluxe room 0
+graphic design 0.1
+house plan 0.15
+Average 0.118
+128
+
+Accurancy for original results
+0.25
+0.2
+n
+o 0.15
+is
+ic
+e 0.1
+r
+P
+0.05
+0
+Query
+Figure 5.1: Classification Accuracy for original results
+As decided criteria gives us very less accuracy. So we considered to take mean of title
+density and apply the same procedure again. The precision and recall are shown in
+table 5.6 and classification accuracy is shown in table 5.7.
+Table 5.6: Computation table for precision and recall after computing mean
+Query Mean TP FP FN ACC Err Precision Recall
+Search Engine Optimization 14.65 12 8 0 0.6 0.4 0.6 1
+Psp 24.91 5 13 2 0.35 0.65 0.35 0.75
+Beauty 29.32 9 11 0 0.45 0.55 0.45 1
+Insurance 23.97 12 8 0 0.6 0.4 0.6 1
+pasta pizza 9.58 0 20 0 0.35 0.65 0.35 1
+3d tv 27.27 13 5 2 0.65 0.35 0.72 0.86
+Ipod 15.25 4 15 1 0.2 0.8 0.21 0.8
+delux room 20.1 10 10 0 0.5 0.5 0.5 1
+graphic design 16.82 12 8 0 0.6 0.4 0.6 1
+house plan 18.93 9 11 0 0.45 0.55 0.45 1
+129
+
+Table 5.7: Classification accuracy after modification
+Query ACC
+Search Engine Optimization 0.6
+PSP 0.35
+Beauty 0.45
+Insurance 0.6
+pasta pizza 0.35
+3d tv 0.65
+iPod 0.2
+deluxe room 0.5
+graphic design 0.6
+house plan 0.45
+Average 0.47
+Accuracy after modification
+0.7
+0.6
+0.5
+n
+o 0.4
+is
+ic
+e 0.3
+r
+P
+0.2
+0.1
+0
+Query
+Figure 5.2: Classification Accuracy after modification
+Fig. 5.2 depicts the behavior of all queries regarding classification accuracy. From
+table 5.7 it is cleared that average classification accuracy is 0.47 which is better than
+previous criteria. Thus it is necessary to consider dynamic values for ranking terms. It
+gives us better result. We compared the precision and recall as shown in table 5.8 and
+table 5.9 resp.
+130
+
+Table 5.8: Comparison of precision for all queries
+Query Precision before Precision after
+Search Engine Optimization 0.2 0.6
+PSP 0.05 0.35
+Beauty 0.15 0.45
+Insurance 0.1 0.6
+pasta pizza 0 0.35
+3d tv 0.17 0.72
+iPod 0.05 0.21
+deluxe room 0 0.5
+graphic design 0.1 0.6
+house plan 0.15 0.45
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0
+Precision after
+Precision before
+Figure 5.3: Comparison of precision for all queries
+From fig. 5.3 we see that the precision value increased for results of each queries after
+considering mean title density as a better estimate for improving website ranking.
+131
+
+Table 5.9: Comparison of recall for all queries
+Recall in Recall in
+Query table 5.4 table 5.6
+Search Engine Optimization 1 1
+PSP 0.3 0.75
+Beauty 1 1
+Insurance 1 1
+pasta pizza 0 1
+3d tv 0.6 0.86
+iPod 1 0.8
+deluxe room 0 1
+graphic design 1 1
+house plan 1 1
+Comparison of recall
+1.2
+1
+0.8
+lla
+c 0.6
+e
+R 0.4
+0.2
+0
+Recall before
+Recall after
+Query
+Figure 5.4: Comparison of recall for all queries
+From table 5.9 we can say that the recall increased for most of the queries except for
+query iPod after considering mean title density as a better estimate for improving
+website ranking.
+Precision and recall values are improved than previous results. From this we can say
+that it is not possible to assume any static value as a threshold value for each of
+ranking factor. Once the features are selected we have to define precise values for
+132
+
+each feature according to its occurrence of frequency. Of course, there is no general
+rule to define precise value. We define weight to each feature according to its
+importance which remained unchanged during the whole experiment.
+5.5 Flowchart to compute total score of a page
+When search keyword match with the feature present in a page then we assigned
+value 1 to ith feature f else value 0 is assigned to f. Knowing all the feature values for
+i i
+a page k and observing its position pos (k) in the rankings, our aim is to assign
+optimal weight to each feature that best captures the features importance to the
+ranking algorithm. We assign weight of ith feature to w according to criteria. Then the
+i
+feature score is computed with formula f*w. When all the feature scores are
+i i
+computed then the total score for a page is computed by adding scores of all the
+features. Following flowchart shows how total score is computed for each page.
+Figure 5.5: Flowchart for total score computation
+133
+
+Total score for each of the search engine result page is calculated. These results are
+shuffled in descending order of total score. Ranks are assigned to each search result in
+increasing order starting from 1. This allows us to assign a predicted ranking to each
+page. Subsequently, predicted ranking and the original positions are compared for
+relevancy.
+5.6 Proposed Score Computation Algorithm
+Following proposed algorithm reads source code of page, feature and according to
+certain criteria score is computed for each feature of a page.
+Step 1 : Read source_code of page k,
+Read search_keyword q
+Step 3 : Repeat step 3 to 6 for all features
+Step 4 : Read feature i
+Step 5 : Check whether search_keyword match with keyword in that
+feature in given page
+Step 6 : If match found then
+Assign values to f and w according to given criteria
+i i
+[f = value 1 for presence or 0 for absence of feature in page]
+i
+[w = weight of feature]
+i
+score( i ) = f * w
+i i
+Step 7 :
+Step 8 : Stop
+These steps are repeated for each page from top 20 result pages. Once all scores are
+calculated, the set of pages are sorted by descending order according to their total
+score. This assigns a predicted ranking rank (k) to each page. We implemented this
+algorithm in C# with .NET environment and develop a system. Subsequently,
+predicted ranking and real positions are compared for all test pages.
+5.7 Task first to define Precise Values
+We define weight 10 to each feature if search keyword present in it one or more time.
+From manual study of top search results we found that search engine give preference
+134
+
+to web pages which contain search keyword at first, second position in title tag. If
+search keyword present at first position in title tag then we assigned value 10, at
+second position value 9 and if it not at these positions then we assigned value 0. From
+experiments we know that estimated mean density of title tag gives good results. We
+define weight 10 to density of search keyword in title tag with less than or equal to mean
+density and weight 0 to density of title tag greater than mean density. We apply same
+rule to number of anchor text, number of links in a page and number of outgoing links
+in a page. The feature with their calculated precise values is shown in table 5.10.
+Table 5.10: First task Precise values for each feature
+Sr. Feature Present Absent Weight
+No. value f Value f W
+i i i
+1 Search keyword in Title tag 1 0 10
+2 Search keyword in Meta description 1 0 10
+3 Search keyword in H1 tag 1 0 10
+4 Search keyword in URL path 1 0 10
+5 Search keyword in Domain name 1 0 10
+Search keyword at first Position in title tag 1 0 10
+Search keyword at second Position in title tag 1 0 9
+6
+Search keyword at Position greater than second
+1 0 0
+in title tag
+Density of search keyword in title tag with less
+1 0 10
+than or equal to mean density
+7
+Density of search keyword in title tag more than
+1 0 0
+mean density
+Count in anchor text less than or equal to mean
+1 0 10
+8 count
+Count in anchor text greater than mean count 1 0 0
+Total outgoing links less than or equal to mean
+1 0 10
+outgoing links
+9
+Total outgoing links greater than mean outgoing
+1 0 0
+links
+Total links in page less than or equal to total
+1 0 10
+10 mean links
+Total links in page greater than total mean links 1 0 0
+5.7.1 Experimental Results performing Task first
+In the following tables the column heading OR represents Original Rank and
+column heading PR represents Predicted Rank and in last column heading of each
+table, the symbol Y indicates the page is relevant and N indicates page is not
+relevant.
+135
+
+Table 5.11 shows original Google search results and table 5.12 shows result after re-
+ranking for query beauty .
+Table 5.11: Original results(OR) for beauty Table 5.12: Predicted results(PR) for
+ beauty 
+OR Site R PR Site Score R
+1 http://www.google.co.in/images Y 18 www.beautycarehealth.com/ 80 Y
+2 en.wikipedia.org/wiki/Beauty Y 13 www.beautyindia.in/ 70 Y
+en.wikipedia.org/wiki/American_Be
+3 auty_(film) N 12 http://www.hindustanlink.com 69 Y
+www.webindia123.com/women/tips/be
+4 auty.htm Y 16 beauty.about.com/ 60 Y
+www.webindia123.com/women/Beaut www.webindia123.com/women
+5 y/Skin/skintip.htm Y 4 /tips/beauty.htm 60 Y
+www.imdb.com/title/tt010141
+6 www.youtube.com Y 9 4/ 60 N
+www.indiaparenting.com/beauty/inde
+7 x.cgi Y 19 www.bwcindia.org/ 59 Y
+www.imdb.com/title/tt016954
+8 www.imdb.com/title/tt0169547/ N 8 7/ 59 N
+9 www.imdb.com/title/tt0101414/ N 14 beauty.iloveindia.com/ 59 Y
+beauty.iloveindia.com/basic-
+10 http://www.beautytipshub.com Y 15 tips/index.html 59 Y
+http://www.hindustanlink.com/beautyt http://www.hindustanlink.com/
+11 ex/beauty.htm Y 12 beautytex/beauty.htm 50 Y
+www.indiatogether.org/manush
+12 http://www.hindustanlink.com Y 20 i/issue145/lovely.htm 50 Y
+http://www.google.co.in/image
+13 www.beautyindia.in/ Y 1 s 50 Y
+14 beauty.iloveindia.com/ Y 2 en.wikipedia.org/wiki/Beauty 50 Y
+beauty.iloveindia.com/basic- www.webindia123.com/women
+15 tips/index.html Y 5 /Beauty/Skin/skintip.htm 50 Y
+16 beauty.about.com/ Y 10 http://www.beautytipshub.com 49 N
+17 www.mag4you.com/health/ Y 17 www.mag4you.com/health/ 49 Y
+en.wikipedia.org/wiki/Americ
+18 www.beautycarehealth.com/ Y 3 an_Beauty_(film) 40 N
+19 www.bwcindia.org/ Y 6 www.youtube.com 40 Y
+www.indiatogether.org/manushi/issue1 www.indiaparenting.com/beau
+20 45/lovely.htm Y 7 ty/index.cgi 30 Y
+Original result table 5.11 for query beauty contained 20 results, 3 non relevant sites at
+position 3rd , 8th and 9th among top 10 results. We apply our proposed algorithm and
+results after re-ranking according to total score are shown in table 5.12. It contains
+non relevant sites at position sixth, eighth and eighteenth means still 2 non relevant
+sites are there.
+136
+
+Table 5.13 shows original Google search results and table 5.14 shows these results
+after re-ranking for query Search Engine Optimization (SEO).
+Table 5.13: Original results(OR) for SEO Table 5.14: Predicted results(PR) for SEO 
+OR Site R PR Site Score R
+http://en.wikipedia.org/wiki/Search_ http://en.wikipedia.org/wiki/Searc
+1 engine_optimization Y 1 h_engine_optimization 86 Y
+2 http://en.wikipedia.org/wiki/SEO Y 2 http://en.wikipedia.org/wiki/SEO 86 Y
+http://www.google.com/support/web http://www.google.com/support/w
+masters/bin/answer.py?hl=en&answ ebmasters/bin/answer.py?hl=en
+3 er=35291 Y 3 &answer=35291 82 Y
+http://www.google.co.in/search?q=s http://www.google.co.in/search?q
+earch+engine+optimization&num=1 4 =search+engine+optimization&nu
+4 00&hl=en Y m=1 00 80 Y
+http://www .softsolutionsindia.net/
+5 http://www.deeho.co.uk/ Y 9 search_engine_optimization/ 80 Y
+6 http://www.1-hit.com/ Y 16 http://www.websquash.com/ 79 Y
+http://www.clearpathtechnology.co http://www.brainpulse.com/search
+7 m/ Y _engine_promotion_india/search_
+10 engine_promotion_india.php 70 Y
+8 http://www.softsolutionsindia.net/ Y
+14 http://www.topranker.in/ 70 Y
+http://www.softsolutionsindia.net/se
+9 arch_engine_optimization/ Y
+15 http://www.host4asia.com/ 70 Y
+http://www.brainpulse.com/search_e
+ngine_promotion_india/search_engi
+8 http://www.softsolutionsindia.net/ 69 Y
+10 ne_promotion_ india.php Y
+11 http://www.searchrankpros.org/ 60 Y
+11 http://www.searchrankpros.org/ Y
+12 http://www.jumpstartsearch.com/ 60 Y
+12 http://www.jumpstartsearch.com/ Y
+http://www.internetmarketingweb
+18 http://www.ddipro.com/ 60 Y
+13 sites.com/ N
+20 http://www.cyberwebglobal.com/ 60 Y
+14 http://www.topranker.in/ Y
+http://www.clearpathtechnology.c
+7 om/ 59 Y
+15 http://www.host4asia.com/ Y
+5 http://www.deeho.co.uk/ 50 Y
+16 http://www.websquash.com/ Y
+17 http://www.webpromotioner.com/ 50 Y
+17 http://www.webpromotioner.com/ Y
+http://www.neuroseoservices.com
+19 / 50 Y
+18 http://www.ddipro.com/ Y
+6 http://www.1-hit.com/ 49 Y
+19 http://www.neuroseoservices.com/ Y
+http://www.internetmarketingw
+13 ebsites.com/ 40 N
+20 http://www.cyberwebglobal.com/ Y
+Original result table 5.13 for query search engine optimization contain 20 results
+and non relevant site appear at position 13. We apply our proposed algorithm and
+results after re-ranking with total score are shown in second table. Non relevant site
+moves from position 13 to position 20 shown in table 5.14.
+137
+
+Table 5.15 shows search results of Google and table 5.16 shows the results after re-
+ranking for query PSP .
+Table 5.15: Original results(OR) for PSP Table 5.16: Predicted results(PR) for PSP 
+OR Site R PR Site Score R
+http://www.google.co.in/search?q= http://us.playstation.com/psp/fea
+1 psp&num=100&hl=en Y 10 tures 80 Y
+http://en.wikipedia.org/wiki/PlaySt
+2 ation_Portable Y 11 http://psp.88000.org/ 80 Y
+http://en.wikipedia.org/wiki/PSP_ http://in.playstation.com/psp/ga
+3 Go Y 12 mes/ 80 Y
+http://en.wikipedia.org/wiki/Pers http://www.soft82.com/downloa
+4 onal_Software_Process N d/windows/playstation-portable-
+http://en.wikipedia.org/wiki/Prog 17 psp-firmware/ 80 Y
+5 ressive_supranuclear_palsy N http://www.topshareware.com/
+http://en.wikipedia.org/wiki/Gran_ PSP-Video-Express-download-
+6 Turismo_(PSP) Y 19 39948.htm 80 N
+http://en.wikipedia.org/wiki/PlaySt
+7 ation_Portable_homebrew Y 18 http://www.ign.com/psp 79 Y
+http://www.google.co.in/search?q= http://en.wikipedia.org/wiki/PSP
+8 psp&num=100&hl=en Y 3 _Go 70 Y
+http://en.wikipedia.org/wiki/Play
+9 http://us.playstation.com/psp/ Y 7 Station_Portable_homebrew 70 Y
+http://us.playstation.com/psp/featur
+10 es/ Y 9 http://us.playstation.com/psp/ 70 Y
+http://www.gameguru.in/sony-
+11 http://psp.88000.org/ Y psp/2010/27/uncharted-psp-was-
+http://in.playstation.com/psp/games 15 in-development/ 59 Y
+12 / Y
+http://asia.gamespot.com/psp/index 16 http://www.dynamicpsp.com/ 59 N
+13 .html Y http://en.wikipedia.org/wiki/Play
+2 Station_Portable 50 Y
+14 http://www.gameguru.in/sony-psp/ Y http://en.wikipedia.org/wiki/Gra
+http://www.gameguru.in/sony- 6 n_Turismo_(PSP) 50 Y
+psp/2010/27/uncharted-psp-was-in- http://www.google.co.in/search?
+15 development/ Y 8 q=psp&num=100&hl=en& 50 Y
+http://www.topshareware.com/
+16 http://www.dynamicpsp.com/ N 20 005021-1-1.htm 50 N
+http://www.soft82.com/download/ http://www.gameguru.in/sony-
+windows/playstation-portable-psp- 14 psp/ 49 Y
+17 firmware/ Y http://www.google.co.in/search?
+q=psp&num=100&hl=en&new
+18 http://www.ign.com/psp Y 1 window=1& 40 Y
+http://www.topshareware.com/P http://en.wikipedia.org/wiki/Pe
+SP-Video-Express-download- 4 rsonal_Software_Process 40 N
+19 39948.htm N http://asia.gamespot.com/psp/ind
+http://www.topshareware.com/00 13 ex.html 30 Y
+20 5021-1-1.htm N http://en.wikipedia.org/wiki/Pr
+5 ogressive_supranuclear_palsy 20 N
+Original result table 5.15 contained non relevant sites are at position 4,5,16,19,20. The
+results after re-ranking are shown in table 5.16 which contained non relevant site
+moves to position 5,11,15,18,20. Now instead of two only one non relevant site
+remained in top search result.
+138
+
+Table 5.17 shows Google results for query 3d tv and table 5.18 shows these results
+after re-ranking.
+Table 5.17: Original results(OR) for 3d tv Table 5.18: Predicted results(PR) for 3d tv 
+OR Site R PR Site Score R
+http://www.dlp.com/hdtv/dlp-
+http://en.wikipedia.org/wiki/3D_tele
+18 features/3d-hdtv.aspx 80 Y
+1 vision Y
+http://en.wikipedia.org/wiki/File:
+http://en.wikipedia.org/wiki/WO 3 3D_TV.JPG 79 Y
+2 Wvx N http://econom ictimes.indiatimes.
+12 com/articleshow/5660635.cms 79 Y
+http://en.wikipedia.org/wiki/File:3D
+3 _TV.JPG Y
+4 http://3-dtv.org/ 60 Y
+http://www.3dtv.at/Index_en.asp
+4 http://3-dtv.org/ Y
+5 x 60 Y
+http://timesofindia.indiatimes.co
+5 http://www.3dtv.at/Index_en.aspx Y
+13 m/articleshow/5825165.cms 59 Y
+http://www.thinkdigit.com/Features/
+http://en.wikipedia.org/wiki/3D_
+How-3D-TV-works-Part-I-
+1 television 50 Y
+6 _3568.html Y
+9 http://www.3dmagic.com/ 50 Y
+7 http://www.thinkdigit.com/ N
+http://www.indiantelevision.com
+http://www.3dtv.at/movies/Index_en
+/headlines/y2k10/june/june175.p
+8 .aspx Y
+10 hp 50 Y
+9 http://www.3dmagic.com/ Y
+14 http://www.3dtv-research.org/ 50 Y
+http://www.indiantelevision.com/he
+http://www.topnews.in/world-
+10 adlines/y2k10/june/june175.php Y
+15 cup-3d-tv-sony-2264623 50 Y
+http://www.indiantelevision.com/he
+http://www.topnews.in/3d-tv-
+11 adlines/y2k10/june/june80.php Y
+17 blamed-pregnancy-2261584 50 Y
+http://economictimes.indiatimes.co
+http://www.3dtv.at/movies/Index
+12 m/articleshow/5660635.cms Y
+8 _en.aspx 40 Y
+http://timesofindia.indiatimes.com/a
+http://www.indiantelevision.com
+13 rticleshow/5825165.cms Y
+/headlines/y2k10/june/june80.ph
+11 p 40 Y
+14 http://www.3dtv-research.org/ Y
+http://www.honeytechblog.com/
+http://www.topnews.in/world-cup-
+19 samsung-3d-tv-lineup-review/ 40 Y
+15 3d-tv-sony-2264623 Y
+http://timesofindia.indiatimes.co
+http://timesofindia.indiatimes.com/a 16 m/articleshow/5825165.cms 39 Y
+16 rticleshow/5825165.cms Y
+http://en.wikipedia.org/wiki/W
+http://www.topnews.in/3d-tv-
+2 OWvx 30 N
+17 blamed-pregnancy-2261584 Y
+http://www.dlp.com/hdtv/dlp-
+20 http://www.moneycontrol.com/ 30 Y
+18 features/3d-hdtv.aspx Y
+http://www.thinkdigit.com/Featu
+http://www.honeytechblog.com/sam res/How-3D-TV-works-Part-I-
+19 sung-3d-tv-lineup-review/ Y 6 _3568.html 20 Y
+20 http://www.moneycontrol.com/ Y
+7 http://www.thinkdigit.com/ 10 N
+Table 5.17 contained non relevant sites are at position 2,7. Results after re-ranking
+contained non relevant sites at position 17, 20. In table 5.17, two non relevant sites
+appear among top 10 and after re-ranking non relevant sites moves down and all
+relevant sites appear among top 10.
+139
+
+Table 5.19 shows results of Google for query pasta pizza and then these results are
+re-rank using our proposed algorithm and shown in table 5.20.
+Table 5.19: Original results(OR) for Table 5.20: Predicted results(PR) for
+ pasta pizza pasta pizza 
+OR Site R PR Site Score R
+http://www.pizzahut.co.in/dinein/past http://www.buzzintown.com/allahaba
+1 as.php Y d/restaurant--pinos-pasta-and-pizza.
+http://w ww.pizzahut.co.in/dinein/Kin 14 html 83 Y
+2 g_size_meals.php Y http://www .pizzahut.co.in/dinein/past
+http://www.hindu .com/mag/2010/07 1 as.php 81 Y
+3 /25/stories/2010072550310700.htm N http://wikimapia.org/13144787/Pasta-
+https://www.google.co.in/search?q=p 10 andPizza-DHA-Y-Block 80 Y
+4 asta+pizza&num=100&hl=en Y http://wikimapia.org/16027468/Vapia
+http://en.wikipedia.org/wiki/P izza_H 11 no-Pasta-Pizza-Bar 80 Y
+5 ut Y http://www.tripadvisor.in/Restaurant_
+ht tp://en.wikipedia.org/wiki/CiCi's_Pi Review-g58019-d783335-
+6 zza Y ReviewsVinny_s_Pizza_and_Pasta.ht
+http ://www.justdial.com/Delhi/pizza- 18 ml 77 Y
+7 and-pasta Y http://www.tripadvisor.in/Restaurant_
+http://ww w.justdial.com/Delhi/pizza- Review-g60838-d540782-Reviews-
+8 and-pasta-%3Cnear%3E-gurgaon Y 16 Pizza_ Pasta_Co _Dornans.html 76 Y
+http://wikimapia.org/1955950/Roc k- http://www.tripadvisor.in/Restau rant_
+9 Pasta-Brick-Oven-Pizza Y Review-g58019-d783335-Reviews -
+http://wikimapia.org/131 44787/Pasta- 17 Vinny_s_ Pizza_and_Pasta.html 76 Y
+10 and-Pizza-DHA-Y-Block Y http://www.tripadvisor.in/Restaurant_
+http://wikimapia.org/1602 7468/Vapia Review-g60838-d540782-
+11 no-Pasta-Pizza-Bar Y ReviewsPizza_Pasta_Co_Dornans.ht
+15 ml 75 Y
+http://www.tarladalal.com/tdchomepa
+12 ge.aspx Y http://www.justdial.com/Delhi/pizza-
+8 and-pasta-%3Cnear%3E-gurgaon 68 Y
+13 http://www.oneclickdiner.com/ Y
+http://wikimapia.org/1955950/Rock-
+http://www.buzzintown.com/allahaba
+9 Pasta-Brick-Oven-Pizza 68 Y
+14 d/restaurant--pinos-pasta-and-pizza/ Y
+http://en.wikipedia.org/wiki/CiCi's_Pi
+http://www .tripadvisor.in/Restaurant_
+6 zza 65 Y
+Review-g60838-d540782-Reviews-
+http://www.pizzahut.co.in/dinein/Kin
+Pizza_ Pasta_ Co_ Dornans-Moose_
+2 g_size_meals.php 62 Y
+15 Jackson_ Hole_ Wyoming. html Y
+http://www.justdial.com/Delhi/pizza-
+http://www.tripadvisor.in/Restaurant_
+7 and-pasta 57 Y
+Review-g60838-d540782-Reviews-
+https://www.google.co.in/search?q=p
+Pizza_ Pasta_ Co_ Dornans-Moose_
+asta+pizza&num=100&hl=en&filter=
+16 Jackson_ Hole_ Wyoming. html Y
+4 0 54 Y
+http://www.tripadvisor.in/Restaurant_
+http://www.hindu.com/mag/2010/07
+Review-g58019-d783335-Reviews-
+3 /25/stories/2010072550310700.htm 43 N
+Vinny_ s_Pizza_ and_Pasta-
+http://www.tarladalal.com/tdchomepa
+17 Newport_News_Virginia.html Y
+12 ge.aspx 42 Y
+http://www.tripadvisor.in/Restaurant_
+http://www.tripadvisor.in/Restaura
+Review-g58019-d783335-Reviews-
+nts-g60403 Wisconsin Dells_
+Vinny_s_ Pizza_ and_ Pasta-
+20 Wisconsin. html 40 N
+18 Newport_News_Virginia.html Y
+http://www.tripadvisor.in/Restaura
+http://www.tripadvisor.in/Restaura
+nts-g60403-Wisconsin_ Dells_
+nts-g60403Wisconsin_ Dells_
+19 Wisconsin. html 39 N
+19 Wisconsin.html N
+http://en.wikipedia.org/wiki/Pizza_H
+http://www.tripadvisor.in/Restaura
+5 ut 35 Y
+nts-g60403 Wisconsin_ Dells_
+http://www.oneclickdiner.com/
+20 Wisconsin.html N 13 23 Y
+Table 5.20 contained non relevant sites are at position 3,19,20. Non relevant site
+move to position 15,17,18 shown in table 5.21.
+140
+
+Table 5.21 shows results of Google for query iPod . The system executed and
+generates predicted rank shown in table 5.22.
+Table 5.21: Original results(OR) for iPod Table 5.22: Predicted results(PR) for iPod 
+OR Site R PR Site Score R
+http://www.apple.com/ipodclassi
+1 http://www.apple.com/itunes/ Y 4 c/ 60 Y
+http://www.fabfurnish.com/bed- https://www.google.co.in/search
+2 bath/bed-sheet- N ?q=ipod&num=100&hl=en&ne
+12 wwindow=1 60 Y
+3 http://www.apple.com/in/itunes/ Y https://www.google.co.in/search
+13 ?q=ipod 60 Y
+4 http://www.apple.com/ipodclassic/ Y http://en.wikipedia.org/wiki/IPo
+18 d_game 60 Y
+5 http://www.apple.com/ipod-touch/ Y http://www.apple.com/ipod-
+5 touch/ 59 Y
+6 http://www.apple.com/ipod/ Y http://www.apple.com/ipod-
+7 nano/ 59 Y
+7 http://www.apple.com/ipod-nano/ Y
+6 http://www.apple.com/ipod/ 50 Y
+8 http://www.apple.com/ Y http://www.apple.com/ipod-
+http://www.apple.com/itunes/downlo 10 shuffle/ 50 Y
+9 ad/ Y http://www.labnol.org/gadgets/ip
+od/buy-apple-iopd-india-lowest-
+10 http://www.apple.com/ipod-shuffle/ Y 20 price-shop-online 49 Y
+11 http://www.apple.com/in/ipod/ Y 11 http://www.apple.com/in/ipod/ 40 Y
+https://www.google.co.in/search?q=ip http://en.wikipedia.org/wiki/IPo
+od&num=100&hl=en&newwindow= 14 d 40 Y
+12 1 Y http://en.wikipedia.org/wiki/IPo
+https://www.google.co.in/search?q=ip 15 d_Classi 40 Y
+od&num=100&hl=en&newwindow= http://en.wikipedia.org/wiki/IPo
+13 1 Y 16 d_Touch 40 Y
+http://en. wikipedia.org/wiki/IPo
+14 http://en.wikipedia.org/wiki/IPod Y 17 d_Nano 40 Y
+http://en.wikipedia.org/wiki/IPod_Cla http://www.naaptol.com/buy/con
+15 ssic Y sumer_electronics/mp3_players_
+http://en.wikipedia.org/wiki/IPod_To 19 and_ipods/ 40 Y
+16 uch Y
+http://en.wikipedia.org/wiki/IPod_Na 8 http://www.apple.com/ 30 Y
+17 no Y
+http://en.wikipedia.org/wiki/IPod_ga 1 http://www.apple.com/itunes/ 20 Y
+18 me Y
+http://www.naaptol.com/buy/consum 3 http://www.apple.com/in/itunes/ 20 Y
+er_electronics/mp3_players_and_ipod http://www.apple.com/itunes/do
+19 s/ipods.html Y 9 wnload 20 Y
+http://www.labnol.org/gadgets/ipod/b http://www.fabfurnish.com/be
+uy-apple-ipod-india-lowest-price- 2 d-bath/bed-sheet-sets/ 10 N
+20 shop-online/1486/ Y
+Original result table for query iPod contained non relevant site at position 2. We
+apply our proposed algorithm. Table 5.21 contain non relevant site are at position 2.
+Non relevant site moves to position 20 after re-ranking as shown in table 5.22.
+141
+
+Table 5.23 shows original results and table 5.24 shows predicted results for query
+ deluxe room on Google search engine.
+Table 5.23: Original results(OR) for Table 5.24: Predicted Results(PR) for
+ deluxe room deluxe room 
+OR Site R PR Site Score R
+http://www.google.co.in/images? http://www.keioplaza.com/room
+q=deluxe+room&num=100&hl= 9 s/deluxe.html 80 Y
+1 en&newwindow=1 Y http://www.ho telajanta.com/stan
+http://www .fourseasons.com/mila 20 dardroom.html 69 Y
+n/guest_rooms_and_suites/deluxe http://www.fourseasons.com/mil
+2 _room/ Y an/guest_rooms_and_suites/delu
+http://www.fourseasons.com/sing 2 xe_room/ 60 Y
+apore/guest_rooms_and_suites/de 18 http://ww w.deluxeroom.net 60 Y
+3 luxe_room/ Y
+16 http://www.dictionarist.com/de 59 N
+http://wiki.answers.com/Q/Wha
+luxe+room
+t_is_the_Diffrents_between_a_S
+19 http://www.hostelbookers.com/h 59 Y
+tandard_Room_and_a_Deluxe_
+ostels/
+4 Room N
+http://www.google.co.in/search?q http://www.google.co.in/search?
+=deluxe+room&num=100&hl=en q=deluxe+room&num=100&hl=
+5 &newwindow=1 Y 5 en&newwindo 50 Y
+http://www.theleel a.com/bangalor http://www.the leela.com/beach-
+6 e-deluxe-room.html Y 7 view-deluxe-room.html 50 Y
+http://www.theleela.com/beach- 17 http://www.hotelkohinoordiu.co 50 Y
+7 view-deluxe-room.html Y m
+http://www.okura.nl/en/rooms- http://www.theleela.com/bangal
+and-suites/rooms/deluxe- 6 ore-deluxe-room.html 49 Y
+8 room.html Y http://www.fourseasons.com/sin
+http://www .keioplaza.com/rooms/ gapore/guest_rooms_and_suites/
+9 deluxe.html Y 3 deluxe_room/ 40 Y
+http://www .hotelmetroheights.c http://wiki.an swers.com/Q/Wh
+10 om/accommodation.html N at_is_the_Diffrents_between_a
+_Standard_Room_
+http://www.fareasthospitality.com
+4 and_a_Deluxe_Room 40 N
+/hotels/orchardparade/index.aspx?
+11 page=home Y http://www.okura.nl/en/rooms-
+and-suites/rooms/deluxe-
+http://www.oberoihotels.com/ober
+8 room.html 40 Y
+12 oi_bangalore/rooms_suites.asp Y
+http://www.oberoihotels.com/ob
+http://www.hanoi-
+12 eroi_bangalore/rooms_suites.asp 40 Y
+daewoohotel.com/
+index.php?name=accommodation http://www.hanoi-
+13 &id=acc_deluxe Y daewoohotel.com/index.php?na
+me=accommodation&id=acc_de
+http://www.suncourthotelyatri.co
+13 luxe 40 Y
+14 m/super-deluxe-room.html Y
+http://www.hotelmetroheights.
+http://www.theplaza.com/hotel/ro Y
+10 com/accommodation.html 30 N
+15 oms-suites
+http://www.fareasthospitality.co
+http://www.dictionarist.com/del N
+m/hotels/orchardparade/index.as
+16 uxe+room
+11 px?page=home 30 Y
+17
+http://www.hotelkohinoordiu.com Y
+http://www.sun courthotelyatri.co
+18 http://www.deluxeroom.net Y 14 m/super-deluxe-room.html 30 Y
+http://www.hostelbookers.com/ho http://www.google.co.in/images
+19 stels/spain/valencia/18795 Y ?q=deluxe+room&num=100&hl
+1 =en& 20 Y
+http://www.hotelajanta.com/stand Y
+20 ardroom.html Y http://www.theplaza.com/hotel/r
+15 ooms-suites 20 Y
+Table 5.23 contain non relevant sites for query deluxe room are at position 4,10,16.
+Table 5.24 shows results after re-ranking and non relevant site moves to position
+5,12,16.
+142
+
+Table 5.25 shows original results and table 5.26 shows results with predicted ranking
+for query graphic design on Google search engine.
+Table 5.25: Original results(OR) for Table 5.26: Predicted results(PR) for
+ graphic design graphic design 
+OR Site R PR Site Score R
+http://www.google.co.in/images? http://www.scarletmultimedia.co
+hl=en&q=graphic+design&um=1 7 m/ 80 Y
+1 &ie=UTF- Y http://www.digitalarts.co.in/graph
+http://en.wikipedia.org/wiki/Grap 11 ic-design-company.html 80 Y
+2 hic_design Y http://www.sgdnetworks.com/web
+http://en.wikipedia.org/wiki/Grap -development/graphic-
+3 hic_designer Y 12 designing.html 80 Y
+4 http://graphicdesign.about.com/ Y 8 http://graphicdesign.com/ 70 Y
+http://www.google.co.in/search?q http://www.indiagraphicdesigner.
+=graphic+design&num=100&hl= 10 com 70 Y
+5 en&prmd=ivlb& Y
+http://www.freelancer.com/projec 14 http://www.graphic-design.com/ 70 Y
+6 ts/by-job/Graphic-Design.html Y
+http://www.scarletmultimedia.co 18 http://www.ishaenterprises.com/ 69 Y
+7 m/ Y http://www.hiringadesigner.co
+15 m/ 60 N
+8 http://graphicdesign.com/ Y
+http://www.graphicsdesignstudi 19 http://www.hatchdesign.org/ 60 Y
+9 o.com/ N http://en.wikipedia.org/wiki/Grap
+http://www.indiagraphicdesigner. 3 hic_designer 50 Y
+10 com/ Y
+http://www.digitalarts.co.in/graph 4 http://graphicdesign.about.com/ 50 Y
+11 ic-design-company.html Y http://www.freelancer.com/projec
+http://www.sgdnetworks.com/web 6 ts/by-job/Graphic-Design.html 50 Y
+-development/graphic- http://www.graphicsdesignstudi
+12 designing.html Y 9 o.com 50 N
+http://www.graphic-design-
+13 http://www.krishnadasan.com/ Y 16 india.com/ 50 Y
+14 http://www.graphic-design.com/ Y 17 http://www.webguru-india.com/ 50 Y
+http://www.hiringadesigner.co http://www.adams-graphic-
+15 m/ N 20 design-advertising-agency.com/ 50 Y
+http://www.graphic-design- http://en.wikipedia.org/wiki/Grap
+16 india.com/ Y 2 hi c_design 49 Y
+http://www.google.co.in/images?
+17 http://www.webguru-india.com/ Y hl=en&q=graphic+design&um=1
+1 &ie=UTF-8 40 Y
+18 http://www.ishaenterprises.com/ Y http://www.google.co.in/search?q
+=graphic+design&num=100&hl=
+19 http://www.hatchdesign.org/ Y 5 en&prmd=ivlb 30 Y
+http://www.adams-graphic-
+20 design-advertising-agency.com/ Y 13 http://www.krishnadasan.com/ 30 Y
+Table 5.25 contain top 20 results for query graphic design and non relevant sites are
+at position 9,15. We apply our proposed algorithm and results after re-ranking
+according to total score are shown in table 5.26. It contain non relevant sites to
+position 8,13. In this example after re-ranking non relevant sites moves upwards.
+143
+
+5.7.2 Comparative Evaluation and Discussion
+We summarize all this data in percentage in Table 5.27. It shows comparison of
+original results and results after re-ranking according to relevancy after defining
+precise weight in first task.
+Table 5.27: Comparative results for all queries
+Original Results After Precise weight 1
+Query Relevant Irrelevant Relevant Irrelevant
+beauty 70% 30% 80% 20%
+SEO 100% 0% 100% 0%
+PSP 80% 20% 90% 10%
+3d tv 80% 20% 100% 0%
+pasta pizza 90% 10% 100% 0%
+iPod 90% 10% 100% 0%
+deluxe room 80% 20% 90% 10%
+graphic design 90% 10% 90% 10%
+From table 5.27 we see that for query PSP performance improved from 80% to 90%
+and for deluxe room performance improved from 80% to 90%. For query 3d tv ,
+ pasta pizza , ipod all irrelevant sites removed from top 10 results. We still could
+not get 100% improvement. Some modifications in weight w are done according to
+i
+occurrence of frequency and are shown in table 5.28.
+5.8 Task second to define Precise Values
+We define weight 10 to each feature if search keyword present once in title, meta-
+description and H1 and if more than two times search keyword appears then value 9 is
+assign to weight otherwise value 0 is assign to feature weight. If search keyword
+present in URL path, domain name then value 10 is assign to feature weight. If search
+keyword present at first location in title tag then value 10 is assign to feature, if search
+keyword present at second position then value 9 is assigned else value 0 is assigned. If
+search keyword presents at first position in title tag then we assigned value 10, at
+second position value 9 and if it is not at these positions then we assigned value 0.
+From experiments we observed that estimated mean density of title tag gives good
+results. We define weight 10 to density of search keyword in title tag with less than or
+equal to mean density and weight 0 to density of title tag greater than mean density.
+144
+
+We apply same rule to number of anchor text, number of links in a page and number
+of outgoing links in a page. Feature with their precise values is shown in table 5.28.
+Table 5.28: Defining precise weights second time after modification
+Feature Present Absent Weight
+Sr.
+weight Weight W
+No. i
+f f
+i i
+S1earch keyword present one time in Title or 1 0 10
+1 meta description or H1 tag
+Search keyword present two times in Title, 1 0 9
+meta description or H1 tag
+Search keyword present more than two times in 1 0 0
+Title tag or meta description tag or H1 tag
+2 Search keyword in URL path 1 0 10
+3 Search keyword in Domain name 1 0 10
+4 Search keyword at first Position in title tag 1 0 10
+Search keyword at second Position in title tag 1 0 9
+Search keyword at Position greater than second 1 0 0
+in title tag
+5 Density of search keyword in title tag with less 1 0 10
+than or equal to mean density
+Density of search keyword in title tag more than 1 0 0
+mean density
+6 Count in anchor text less than or equal to mean 1 0 10
+count
+Count in anchor text greater than mean count 1 0 0
+7 Total outgoing links less than or equal to mean 1 0 10
+outgoing links
+Total outgoing links greater than mean outgoing 1 0 0
+links
+8 Total links in page less than or equal to total 1 0 10
+mean links
+Total links in page greater than total mean links 1 0 0
+After modification in weights of features we again re-rank the pages using our
+proposed algorithm. Some sample results are shown below.
+5.8.1 Experimental Results performing Task second
+In the following tables the column headings PR1 represents Predicted Rank after 1st
+modification and PR2 represents Predicted Rank after 2nd modification. For query
+145
+
+ beauty , table 5.29 shows results after performing first task and table 5.30 shows
+results after performing second task.
+Table 5.29: Task 1 results for query beauty Table 5.30: Task 2 results for query beauty 
+PR1 Site Score R PR2 Site Score R
+www.beautycarehealth.com http://www.beautycarehealth.c
+18 / 80 Y 18 om 80 Y
+13 www.beautyindia.in/ 70 Y 13 http://www.beautyindia.in/ 79 Y
+http://www.hindustanlink.c
+12 om 69 Y 12 http://www.hindustanlink.com 69 Y
+http://beauty.iloveindia.com/b
+16 beauty.about.com/ 60 Y 15 asic-tips/index. html 68 Y
+www.webindia123.com/wo 16 beauty.about.com/ 60 Y
+4 men/tips/beauty.htm 60 Y www.imdb.com/title/tt01014
+www.imdb.com/title/tt010 9 14/ 60 N
+9 1414 60 N
+19 www.bwcindia.org/ 60 Y
+19 www.bwcindia.org/ 59 Y
+www.imdb.com/title/tt01695
+www.imdb.com/title/tt016
+8 47/ 59 N
+8 9547 59 N
+http://beauty.iloveindia.com/b
+15 asic-tips/index. html 59 Y
+14 beauty.iloveindia.com/ 59 Y
+beauty.iloveindia.com/basic 14 http://beauty.iloveindia.com/ 59 Y
+15 -tips/index.html 59 Y http://www.mag4you.com/hea
+17 lth/ 58 Y
+http://www.hindustanlink.c
+12 om/beautytex/beauty.htm 50 Y http://www.indiaparenting.co
+7 m/beauty/index.cgi 58 Y
+www.indiatogether.org/man
+20 ushi/issue145/lovely.htm 50 Y http://www.hindustanlink.com
+http://www.google.co.in/i m 12 /beautytex/beauty.htm 50 Y
+1 ages 50 Y
+http://www.indiatogether.org/
+en.wikipedia.org/wiki/Beau 20 manushi/issue145/lovely.htm 50 Y
+2 ty 50 Y
+http://www.google.co.in/imag
+www.webindia123.com/wo 1 es 50 Y
+men/Beauty/Skin/skintip.ht
+http://en.wikipedia.org/wiki/B
+5 m 50 Y
+2 eauty 50 Y
+http://www.beautytipshub.c
+http://www.webindia123.com/
+10 om 49 N
+women/Beauty/Skin/skintip.h
+5 tm 50 Y
+17 www.mag4you.com/health/ 49 Y
+http://www.beautytipshub.co
+10 m 49 Y
+en.wikipedia.org/wiki/Am
+3 erican_Beauty_(film) 40 N http://en.wikipedia.org/wiki/
+3 American_Beauty_(film) 40 N
+6 www.youtube.com 40 Y
+6 http://www.youtube.com 40 Y
+www.indiaparenting.com/b
+http://www.webindia123.com/
+7 eauty/index.cgi 30 Y
+4 women/tips/beauty.htm 38 Y
+Table 5.29 contained non relevant sites moved at position 6,8,18. Table 5.30
+contained non relevant site moved to position 6,8,18. As there is no improvement we
+have to make some modifications in weight of feature weights, we should check the
+results for other queries.
+146
+
+Table 5.31 shows results for query PSP after defining first precise weight and table
+5.32 shows result after defining second precise weights.
+Table 5.31: Task 1 results for query PSP Table 5.32: Task 2 results for query PSP 
+R Site
+PR1 Site Score R PR2 Score R
+http://us.playstation.com/psp http://in.playstation.com/psp/
+10 /features 80 Y 12 games/ 80 Y
+http://www.soft82.com/down
+11 http://psp.88000.org/ 80 Y
+load/windows/playstation-
+http://in.playstation.com/psp/
+17 portable-psp-firmware/ 80 Y
+12 games/ 80 Y
+http://www.soft82.com/down 18 http://www.ign.com/psp 79 Y
+load/windows/playstation- http://en.wikipedia.org/w iki/
+17 portable-psp-firmware/ 80 Y 3 PSP_Go 70 Y
+http://www.topsharew are.c http://en. wikipedia.org/wiki/
+om/PSP-Video-Express- PlayStation_Portable_homeb
+19 download-39948.htm 80 N 7 rew 70 Y
+18 http://www.ign.com/psp 79 Y
+11 http://psp.88000.org/ 70 Y
+http://en.wikipedia.org/wiki/
+http://us.playstation.com/psp
+3 PSP_Go 70 Y
+10 /features/ 69 Y
+http://en.wikipedia.org/wiki/
+http://www.topshareware.c
+PlayStation_Portable_homeb
+om/PSP-Video-Express-
+7 rew 70 Y
+19 download-39948.htm 69 N
+http://us.playstation.com/psp
+http://us.playstation.com/psp
+9 / 70 Y
+9 / 59 Y
+http://www.gameguru.in/son
+http://www.gameguru.in/son
+y-psp/2010/27/uncharted-
+y-psp/2010/27/uncharted-
+15 psp-was-in-development/ 59 Y
+15 psp-was-in- 59 Y
+http://www.dynamicpsp.co
+http://en.wikipedia.org/wiki/
+16 m/ 59 N
+2 PlayStation_Portable 50 Y
+http://en.wikipedia.org/wiki/
+http://en.wikipedia.org/wiki/
+2 PlayStation_Portable 50 Y
+6 Gran_Turismo_(PSP) 50 Y
+http://en.wikipedia.org/wiki/
+http://www.google.co.in/sear
+6 Gran_Turismo_(PSP) 50 Y
+ch?q=psp&num=100&hl=en
+http://www.google.co.in/sear 8 &newwindow=1 50 Y
+ch?q=psp&num=100&hl=en
+http://www.topshareware.c
+8 & 50 Y
+20 om/005021-1-1.htm 50 N
+http://www.topshareware.c
+http://www.gameguru.in/son
+20 om/005021-1-1.htm 50 N
+14 y-psp/ 49 Y
+http://www.gameguru.in/son
+http://www.dynamicpsp.co
+14 y-psp/ 49 Y
+16 m/ 49 N
+http://www.google.co.in/sear
+http://www.google.co.in/sear
+ch?q=psp&num=100&hl=en
+1 ch?q=psp& 40 Y
+1 &newwindow=1& 40 Y
+http://en.wikipedia.org/wik
+http://en.wikipedia.org/wik
+i/Personal_Software_Proce
+i/Personal_Software_Proce
+4 ss 40 N
+4 ss 40 N
+http://en.wikipedia.org/wik
+http://asia.gamespot.com/psp
+i/Progressive_supranuclear
+13 /index.html 30 Y
+5 _palsy 20 N
+http://en.wikipedia.org/wik
+http://asia.gamespot.com/psp
+i/Progressive_supranuclear
+13 /index.html 20 Y
+5 _palsy 20 N
+Table 5.31 contained results after performing first task. Table 5.31 contain non
+relevant sites are moved at position 5,11,15,18,20 and table 5.32 contain non relevant
+sites at position 8,14,16,18,19.
+147
+
+Table 5.33 shows results after defining first precise weight and table 5.34 shows result
+after modification means after defining second precise weights for query 3d tv .
+Table 5.33: Task 1 results for query 3d tv Table 5.34: Task 2 results for query 3d tv 
+PR1 Site Score R Site
+PR2 Score R
+http://en.wikipedia.org/wi
+18 ki/3D_televison 80 Y http://www.dlp.com/hdtv/dlp
+http://en.wikiped ia.org/wi 20 -features/3d-hdtv.aspx 80 Y
+3 ki/WOWvx 79 Y http://en.wikipedia.org/wiki/
+http://en.wik ipedia.org/wi 12 File:3D_V.JPG 79 Y
+12 ki/File:3D_TV.JPG 79 Y http://economictimes.indiati
+mes.com/articleshow/566063
+4 http://3-dtv.org/ 60 Y 17 5.cms 79 Y
+http://www.3dtv.at/Index_
+5 en.aspx 60 Y 4 http://3-dtv.org/ 60 Y
+http://www.thinkdigit.com http://www.3dtv.at/Index_en
+/Features/How-3D-TV- 5 .aspx 60 Y
+13 works-Part-I-_3568.html 59 Y
+http://www.thinkdigit.com 10 http://www.3dmagic.com/ 59 Y
+1 / 50 Y http://timesofindia.indiatime
+http://www.3dtv.at/movies s.com/articleshow/5825165.c
+9 /Index_en.aspx 50 Y 16 ms 59 Y
+http://en.wikipedia.org/wiki/
+10 http://www.3dmagic.com/ 50 Y 1 3D_television 50 Y
+http://www.indiantelevisio http://www.ind iantelevision.
+n.com/headlines/y2k10/ju com/headlines/y2k10/june/ju
+14 ne/june175.php 50 Y 14 ne175.php 50 Y
+http://www.indi antelevisio http://www .3dtv-
+n.com/headlines/y2k10/ju 11 research.org/ 50 Y
+15 ne/june80.php 50 Y http://www.to pnews.in/world
+http://economictimes.india 19 -cup-3d-tv-sony-2264623 50 Y
+times.com/articleshow/56 http://www.topnews.in/3 d-
+17 60635.cms 50 Y tv-blamed-pregnancy-
+http://timesofindia.indiati 2 2261584 50 N
+mes.com/articleshow/5825 http://ww w.3dtv.at/movies/I
+8 165.cms 40 Y 9 ndex_en.aspx 40 Y
+http://ww w.3dtv- http://www.in diantelevision.
+11 research.org/ 40 Y com/headlines/y2k10/june/ju
+http://www.topnews.in/wo 14 ne80.php 40 Y
+rld-cup-3d-tv-sony- http://ww w.honeytechblog.c
+19 2264623 40 Y om/samsung-3d-tv-lineup-
+http://timesofindia.indiati 6 review/ 40 Y
+mes.com/articleshow/5825 http://tim esofindia.indiatime
+16 165.cms 39 Y s.com/articleshow/5825165.c
+http://www.topnews.in/3 8 ms 39 Y
+d-tv-blamed-pregnancy- http ://en.wikipedia.org/wiki/
+2 2261584 30 N 3 WOWvx 30 Y
+http://ww w.dlp.com/hdtv/ http://ww w.moneycontrol.c
+20 dlp-features/3d-hdtv.aspx 30 Y 7 om/ 30 N
+http://www.honeytechblog http: //www.thinkdigit.com/F
+.com/samsung-3d-tv- eatures/How-3D-TV-works-
+6 lineup-review/ 20 Y 13 Part-I-3568.html 20 Y
+http://www.m oneycontro
+7 l.com/ 10 N 1 http://www.thinkdigit.com/ 10 Y
+Table 5.33 contained non relevant sites at position 17 and 20. Table 5.34 contain
+predicted ranking where unfortunately non relevant sites moves upward.
+148
+
+5.8.2 Comparative Evaluation and Discussion
+In table 5.35 we show comparative performance among original results, relevancy in
+percentage in task first and task second.
+Table 5.35: Comparative results for all queries on Google search engine according to relevancy
+Query Original Results Task 1 Task 2
+Ethical Unethical Ethical Unethical Ethical Unethical
+Beauty 70% 30% 80% 20% 80% 20%
+Search Engine
+Optimization 100% 0% 100% 0% 100% 0%
+PSP 80% 20% 90% 10% 90% 10%
+3d tv 80% 20% 100% 0% 100% 0%
+Pasta Pizza 90% 10% 100% 0% 90% 10%
+iPod 90% 10% 100% 0% 90% 10%
+deluxe room 80% 20% 90% 10% 80% 20%
+graphic design 90% 10% 90% 10% 90% 10%
+At a first glance our predictions gives improvement in original results after applying
+algorithm in first task. But the results in task 2 are close to task 1. Our importance of
+feature is correct although precise values might be different. Even though our defined
+precise values are not perfectly correct, there is scope to make modification of weight
+of features so that we get 100% relevancy in top 10 search results. We should make
+modification in weight of feature weights. Proposed algorithm to assign modified
+precise values is as below.
+5.9 Proposed Algorithm to assign Precise values in task third
+To compute weight of each feature we use following algorithm.
+Algorithm Compute_weight
+int tagnum = 0;
+int cntkeywords = 0;
+int cnttotalwords = 0;
+int seocount = 0;
+double bdensity;
+string urlname;
+Step 1: Arrange XLS File as follows
+xlWorkSheet.Cells[1, 1] = "Rank";
+xlWorkSheet.Cells[1, 2] = "URL";
+xlWorkSheet.Cells[1, 3] = "URL Count";
+xlWorkSheet.Cells[1, 4] = "Scale";
+xlWorkSheet.Cells[1, 5] = "Domain Count";
+149
+
+xlWorkSheet.Cells[1, 6] = "Scale";
+xlWorkSheet.Cells[1, 7] = "Keyword Position in Title";
+xlWorkSheet.Cells[1, 8] = "Scale";
+xlWorkSheet.Cells[1, 9] = "Title Tag Count";
+xlWorkSheet.Cells[1, 10] = "Scale";
+xlWorkSheet.Cells[1, 11] = "Title Density";
+xlWorkSheet.Cells[1, 12] = "Scale";
+xlWorkSheet.Cells[1, 13] = "H1 Tag Count";
+xlWorkSheet.Cells[1, 14] = "Scale";
+xlWorkSheet.Cells[1, 15] = "anch count";
+xlWorkSheet.Cells[1, 16] = "Scale";
+xlWorkSheet.Cells[1, 17] = "Meta Count";
+xlWorkSheet.Cells[1, 18] = "Scale";
+xlWorkSheet.Cells[1, 19] = "Outbound count";
+xlWorkSheet.Cells[1, 20] = "Scale";
+xlWorkSheet.Cells[1, 21] = "Total Link";
+xlWorkSheet.Cells[1, 22] = "Scale";
+Step 2: For Each Search File Repeat
+i] If keyword present in URL filepath
+then
+weight=10
+else
+weight=0
+end If
+ii] If keyword present in domain
+then
+weight=10
+else
+weight=0
+end If
+iii] If Keyword present in title tag
+then
+weight =10
+end If
+If keyword present two times in title
+then
+weight =9
+end If
+If Keyword not present or count(Keyword ) >2 time
+then
+weight =0
+end If
+iv] If Keyword present in Meta Desc tag
+then
+weight =10
+150
+
+end If
+If keyword present two times in Meta Desc
+then
+weight =9
+end If
+If Keyword not present or count(Keyword ) >2 time
+then
+weight =0
+end If
+v] If Keyword present in H1 tag
+then
+weight =10
+end If
+If keyword present two times in H1 Tag
+then
+weight =9
+end If
+If Keyword not present or count(Keyword ) >2 time
+then
+weight =0
+end If
+vi] If Keyword is at first position in Title Tag
+then
+weight=10
+end If
+If Keyword is at Second position in Title Tag
+then
+weight=9
+end If
+If keyword is at position>2 or not present
+then
+weight=0
+end If
+vii] If keyword count in anchor text <= mean weight
+then
+weight =10
+end If
+If keyword count in anchor text>mean weight
+then
+weight=0
+end If
+viii] Calculate Mean Density of Title Tag
+If Density >Mean and Density <=Mean + factor
+then
+weight=10
+end If
+If Density >Mean-factor and Density <=Mean
+151
+
+then
+weight=9
+end If
+If Density >Mean-factor*2 and Density <=Mean-factor
+then
+weight=8
+end If
+If Density >Mean-factor*3 and Density <=Mean-factor*2
+then
+weight=7
+end If
+If Density >Mean-factor*4 and density <=Mean-factor*3
+then
+weight=6
+end If
+Repeat these conditions until we assign weight=1
+If Density >Mean+factor*2 and density <=Mean+factor
+then
+weight=-1
+end If
+If Density >Mean+factor*3 and density <=Mean+factor*2
+then
+weight=-2
+end If
+If Density >Mean+factor*4 & density <=Mean+factor*3
+then
+weight=-3
+end If
+Repeat these conditions until we assign weight=-10
+ix] Compute average of Total links
+We assign weights according to Total links present in a page as
+follows
+If TL >Avg & TL <=Avg + factor
+then
+weight=10
+end If
+If TL >Avg-factor and TL <=Avg
+then
+weight=9
+end If
+If TL >Avg-factor and TL <=Avg
+then
+weight=9
+end If
+If TL >Avg-factor*2 & TL <=Avg-factor
+then
+152
+
+weight=9
+end If
+If TL >Avg-factor*3 & TL <=Avg-factor*2
+then
+weight=8
+end If
+Repeat these conditions until weight=1
+If TL >Avg & TL <=Avg+factor
+then
+weight=-1
+end If
+If TL >Avg+factor & TL <=Avg+factor*2
+then
+weight=-2
+end If
+Repeat these conditions until weight=-10
+x] Compute average of outgoing links.
+We assign weights according to outgoing links present in a page as
+follows
+If OL >Avg & OL <=Avg + factor
+then
+weight=10
+end If
+If OL >Avg-factor & OL <=Avg
+then
+weight=9
+end If
+If OL >Avg-factor & OL <=Avg
+then
+weight=9
+end If
+If OL >Avg-factor*2 & OL <=Avg-factor
+then
+weight=9
+end If
+If OL >Avg-factor*3 & OL <=Avg-factor*2
+then
+weight=8
+end If
+Repeat these conditions until weight=1
+If OL >Avg & OL <=Avg+factor
+then
+weight=-1
+end If
+153
+
+If OL >Avg+factor & OL <=Avg+factor*2
+then
+weight=-2
+end If
+Repeat these conditions until weight=-100
+xi] Calculate the sum and average of each parameter.
+5.9.1 Defining Precise Values in Task third
+Precise weights are shown in table 5.36. Table 5.36 assign the features weight value 1
+if feature present in a page, feature weight value 0 if feature absent in a page and
+value assign to weight of feature according to conditions given in above algorithm.
+Table 5.36: Defining precise weights third time after modification
+Feature Present Absent Weight
+Sr.
+weight Weight W
+No. i
+f f
+i i
+Search keyword present once in Title or meta
+1 0 10
+description or H1 tag
+Search keyword present two times in Title, meta
+1 1 0 9
+description or H1 tag
+Search keyword present more than two times in
+1 0 0
+Title tag or meta description tag or H1 tag
+2 1 0 10
+Search keyword in URL path
+3 1 0 10
+Search keyword in Domain name
+1 0 10
+Search keyword at first Position in title tag
+4 Search keyword at second Position in title tag 1 0 9
+Search keyword at Position greater than second in
+1 0 0
+title tag
+Count in anchor text less than or equal to mean
+1 0 10
+count
+5
+1 0 0
+Count in anchor text greater than mean count
+Density of search keyword less than or equal to
+1 0 1 to 10
+Mean density of title tag
+6
+Density of search keyword greater than Mean
+1 0 -1 to -10
+density of title tag
+Total number of links less than or equal to average
+1 0 1 to 10
+of Total links
+7
+Total number of links greater than average of
+1 0 -1 to -10
+Total links
+Total number of outgoing links less than or equal
+1 0 1 to 10
+to average of outgoing links
+8
+Total number of outgoing links greater than
+1 0 -1 to -10
+average of outgoing links
+154
+
+5.9.2 Experimental Results performing task third
+As a sample, the results of Google for query beauty are shown in table 5.37 with computed score after modification in precise weights.
+Table 5.37: Results for query beauty after third modification in precise weights
+Rank Site A Score B Score C Score D Score E Score F Score G Score H Score I Score J Score
+http://www.google.co.in/images
+1
+0 0 0 0 1 10 1 10 33.33 -2 - 0 1 10 24 2 23 -4 - 0
+en.wikipedia.org/wiki/Beauty
+2
+0 0 1 10 1 10 1 10 25 9 - 0 12 0 403 -10 97 -10 1 10
+en.wikipedia.org/wiki/American_Beauty_(film)
+0 0 1 10 2 9 1 10 25 9 - 0 14 0 874 -10 86 -10 1 10
+3
+www.webindia123.com/women/tips/beauty.htm
+4
+0 0 1 10 1 10 1 10 50 -7 1 10 2 10 133 8 30 -7 0 0
+www.webindia123.com/women/Beauty/Skintiphtm
+5
+0 0 1 10 4 0 1 10 20 7 1 10 1 10 175 10 0 0 - 0
+www.youtube.com
+6
+0 0 0 0 1 10 1 10 33.33 -2 - 0 12 0 140 8 14 9 - 0
+www.indiaparenting.com/beauty/index.cgi
+7
+0 0 1 10 1 10 1 10 33.33 -2 6 0 5 10 489 -10 76 -10 - 0
+www.imdb.com/title/tt0169547/
+0 0 0 0 2 9 1 10 33.33 -2 - 0 4 10 246 -3 8 6 1 10
+8
+www.imdb.com/title/tt0101414/
+0 0 0 0 1 10 1 10 33.33 -2 - 0 3 10 224 -2 8 6 1 10
+9
+http://www.beautytipshub. com
+10
+1 10 0 0 1 10 3 0 33.33 -2 3 0 10 0 16 2 3 4 1 1
+http://www.hindustanlink.com/beautytex/ beauty.htm
+11
+0 0 1 10 2 9 4 0 26.67 9 2 9 8 0 162 9 8 6 0 0
+http://www.hindustanlink.com
+12
+0 0 0 0 2 9 1 10 8.33 3 1 10 5 10 161 9 18 -1 0 0
+www.beautyindia.in/
+13
+1 10 0 0 1 10 1 10 25 9 2 9 1 10 111 7 10 7 1 10
+beauty.iloveindia.com/
+1 10 0 0 2 9 5 0 35.71 -2 1 10 9 0 149 8 1 2 1 10
+14
+beauty.iloveindia.com/basic-tips/index.html
+1 0 0 0 2 9 4 0 30.77 -1 1 10 9 0 67 4 1 2 1 10
+15
+beauty.about.com/
+1 10 0 0 2 9 2 9 17 6 1 10 13 0 174 10 62 -10 1 10
+16
+www.mag4you.com/health
+17
+0 0 0 0 3 0 1 10 11.11 4 6 0 2 10 95 6 11 8 0 0
+www.beautycarehealth.com/
+1 10 0 0 1 10 1 10 11.11 4 1 10 13 0 153 9 15 10 1 10
+18
+www.bwcindia.org/
+19
+0 0 0 0 1 10 1 10 25 9 0 0 2 10 30 2 2 3 0 0
+www.indiatogether.org/manushi/issue145/ovely.htm
+20
+0 0 0 0 3 0 1 10 14 5 0 0 0 0 28 2 0 0 0 0
+155
+
+Ranking factors in table 5.37 are referred with alphabets. Their details as shown in
+table 5.38.
+Table 5.38: Ranking factors with its reference
+Ranking factors
+Reference
+A Search keyword in Domain
+B Search keyword in URL file path
+C Search Keyword position in title tag
+D Search Keyword in title tag
+E Density of Search keyword in title tag
+F Search Keyword in meta description tag
+G Search Keyword in Anchor text
+H Total number of links in page
+I Total number of outgoing links in page
+J Search Keyword in H1 tag
+5.9.3 Experimental Results and Discussion
+Before we perform comparison of original Google results with results after
+modification of precise weights, we compute precision weight of each query.
+Precision is fraction of documents retrieved which are relevant according to users
+need
+Total number of relevant document
+Precision= ------------------------------------------------
+Total Number of retrieved document
+Table 5.39 shows the precision computed and total number of 20 irrelevant results
+found in first 10 search results of each query for Google search results.
+156
+
+Table 5.39: Precision computed for results of all queries of Google search engine
+No. of Irrelevant
+Query results Precision
+3d tv 2 0.9
+Beauty 3 0.85
+deluxe room 3 0.85
+Graphic design 2 0.9
+house plan 0 1
+Insurance 0 1
+iPod 1 0.95
+pasta pizza 3 0.85
+PSP 5 0.75
+Search Engine Optimization 1 0.95
+Computed precision weight for query house plan and insurance for results of
+Google is 1 because all top 20 results are relevant. Excluding results for query house
+plan and insurance the highest precision weight for query iPod and query
+ Search Engine Optimization is 0.95 because only 1 irrelevant result is occurred but
+lowest precision weight for query PSP is 0.75. Graphical representation is shown in
+Fig. 5.6.
+6
+5
+4
+3
+2
+No. of Irrelevant
+1
+results
+0 Precision
+Figure 5.6: Number of irrelevant result retrieved for each query
+157
+
+The data represented in Table 5.39 and its graphical representation in fig. 5.6 reveal
+that in Google search engine return highest irrelevant results for query PSP . Out of
+top 20 results, 5 results are irrelevant. The lowest precision weight for query PSP is
+0.75. From manual inspection of each page we realize that the ambiguity is there in
+query PSP , the PSP term is used for multiple meaning. We insert query PSP for
+ Portable PlayStation but the results contain the documents regarding Personal
+Software Process (PSP), Progressive Supranuclear Palsy (PSP), Dynamic PSP for
+technology of Oracle 11g, Oracle 10g, PSP video express , for video to PSP
+converter software etc. Total 16 irrelevant results for query PSP occur out of 140 in
+top 20 result list of selected 07 search engines. All these 16 irrelevant results
+analysis, their rank, search engine and content is listed in table 5.40 below.
+Table 5.40: Undeserving results found for query PSP in major search engines
+Sr. Name of site Contents Search Rank
+No. Engine
+1 http://en.wikipedia.org/wiki/Persona Software related Google 4
+l_Software_Process
+2 http://en.wikipedia.org/wiki/Progres Progressive Supranuclear Google 5
+sive_supranuclear_palsy Palsy
+3 http://en.wikipedia.org/wiki/Gran_T PSP -Gram Turismo Google 6
+urismo_(PSP)
+4 http://www.dynamicpsp.com/ Software Google 16
+5 http://www.psp.state.pa.us/ Penroylvania State Police Ask 15
+6 http://www.psp.edu/ School of Psychology B i n g 1 2
+7 http://www.psp.co.nz/ PSP building architecture Bing 13
+8 http://www.psp.ge/?lng=eng Pharmaceutical Bing 14
+9 http://www.psp.ir/ Power conversion Bing 15
+10 http://www.pspeur.org/ Supranuclear Palsy Cuil 20
+association
+11 http://www.corel.com/corel/product/ PaintShop Pro X5 Photo Gigablast 3
+.. editor
+12 http://www.sei.cmu.edu/tsp/ TSP-team software Gigablast 10
+process
+13 http://pspevents.com/ Paintball Sports Cuil, 3,13
+Promotion Ask, 11
+Gigablast
+14 http://www.pspcentral.org/ Professional Scholarly Gigablast 18
+publish
+15 http://ec.europa.eu/information_soci Policy Support Program Gigablast 20
+ety/activities/ict_psp/index_en.htm
+16 http://www.pspfabricating.com/ PSP fabrication Yahoo 13
+158
+
+Current search engines deals well with informational and navigational queries.
+Informational queries refer to the queries where the user does not have a particular
+page in mind or intend to visit multiple pages to learn about a topic. Navigational
+queries refer to queries where user has a particular page in mind and interested in
+visiting the page [Bro02]. The performance of search engine gets low because of
+ambiguity of natural language words in document with one query having multiple
+meaning. Instead of desired meaning retrieved results include the results with wrong
+meaning. Better results will be achieved if web page will contain precise semantic
+annotations [Ink06] or search engine provide a list with multiple meanings to given
+query. User can choose appropriate meaning from list and search engine displays the
+result sites for selected meaning of keyword.
+We found the irrelevant results in top search result for other queries too. To remove
+the irrelevant results from top list we implemented the system. We give search
+keyword as input to system. System identify the features found in search results for
+given keyword. Using algorithm third precise weights score are computed for each
+feature. Total score is computed for each page. This total score is used to re-rank the
+result pages. Sample snapshot for query 3d tv is shown in fig. 5.7.
+After computing score the system returns the results. For query beauty predicted
+ranking of results of Google search engine with computed score is shown in table
+5.41.
+Table 5.41 shows the results after re-ranking. It shows total score computed for each
+page by summing score for each ranking term found in a page. Column A-score to J-
+score contain the ranking score for each term found in that page. Table 5.42 shows
+name of ranking factors with its reference.
+159
+
+Figure 5.7: Snapshot of system for query 3d tv 
+160
+
+Table 5.41: Results for query beauty after modification in precise weights
+Rank Site A B C D E F G H I J T R
+13 www.beautyindia.in/ 10 0 10 10 9 9 10 7 7 10 82 Y
+18 www.beautycarehealth.com/ 10 0 10 10 4 10 0 9 10 10 73 Y
+www.webindia123.com/women/Be
+5 auty/ Skin/skintip.htm 0 10 0 10 7 10 10 10 0 0 57 Y
+16 beauty.about.com/ 10 0 9 9 6 10 0 10 -10 10 54 Y
+http://www.hindustanlink.com/beau
+11 tytex/ beauty.htm 0 10 9 0 9 9 0 9 6 0 52 Y
+12 http://www.hindustanlink.com 0 0 9 10 3 10 10 9 -1 0 50 Y
+14 beauty.iloveindia.com/ 10 0 9 0 -2 10 0 8 2 10 47 Y
+www.webindia123.com/women/tip
+4 s/ beauty.htm 0 10 10 10 -7 10 10 8 -7 0 44 Y
+beauty.iloveindia.com/basic-
+15 tips/index.html 10 0 9 0 -1 10 0 4 2 10 44 Y
+9 www.imdb.com/title/tt0101414/ 0 0 10 10 -2 0 10 -2 6 10 44 N
+8 www.imdb.com/title/tt0169547/ 0 0 9 10 -2 0 10 -3 6 10 42 N
+19 www.bwcindia.org/ 0 0 10 10 9 0 10 2 3 0 40 Y
+17 www.mag4you.com/health 0 0 0 10 4 0 10 6 8 0 38 Y
+6 www.youtube.com 0 0 10 10 -2 0 0 8 9 0 35 Y
+10 http://www.beautytipshub.com 10 0 10 0 -2 0 0 2 4 10 34 Y
+2 en.wikipedia.org/wiki/Beauty 0 10 10 10 9 0 0 -10 -10 10 29 Y
+en.wikipedia.org/wiki/American_
+3 Beauty_(film) 0 10 9 10 9 0 0 -10 -10 10 28 N
+1 http://www.google.co.in/images 0 0 10 10 -2 0 10 2 -4 0 26 Y
+www.indiaparenting.com/beauty/in
+7 dex.cgi 0 10 10 10 -2 0 10 -10 -10 0 18 Y
+www.indiatogether.org/manushi/iss
+20 ue145/lovely.htm 0 0 0 10 5 0 0 2 0 0 17 Y
+The column T-score contained the total score of particular page after addition of score
+of ranking terms found in that page. Then the system arranged the pages in
+descending order of total score. The last column defines the relevancy of page. Table
+5.41 shows that all non relevant sites move down from top 10 search result and
+relevant site moves upwards. Now we compare the original results with results after
+modification in precise weights. OR in each table represents Original Rank and
+ PR3 represents Predicted Rank after 3rd modification.
+Table 5.42: Ranking factors with its reference details
+Reference Ranking factors Reference Ranking factors
+Search Keyword in meta
+A Search keyword in Domain F description tag
+B Search keyword in URL file path G Search Keyword in Anchor text
+C Search Keyword position in title tag H Total number of links in page
+Total number of outgoing links
+D Search Keyword in title tag I in page
+Density of Search keyword in title
+E tag J Search Keyword in H1 tag
+161
+
+Table 5.43 shows the original results and table 5.44 shows the results after
+modification means after defining third precise weights for query beauty on Google
+search engine.
+Table 5.43: Original Results(OR) for beauty Table 5.44: Task 3 Results for beauty 
+OR Site R PR3 Site Score R
+1 http://www.google.co.in/images Y 13 www.beautyindia.in/ 82 Y
+2 en.wikipedia.org/wiki/Beauty Y 18 www.beautycarehealth.com/ 73 Y
+en.wikipedia.org/wiki/American_ www.webindia123.com/women
+3 Beauty_(film) N 5 /Beauty 57 Y
+www.webindia123.com/women/tip
+4 s/beauty.htm Y 16 beauty.about.com/ 54 Y
+www.webindia123.com/women/Be http://www.hindustanlink.com/
+5 auty/Skin/skintip.htm Y 11 beautytexbeauty.htm 52 Y
+6 www.youtube.com Y 12 http://www.hindustanlink.com 50 Y
+www.indiaparentin g.com/beauty/in
+7 dex.cgi Y 14 beauty.iloveindia.com/ 47 Y
+www.webindia123.com/women
+8 www.imdb.com/title/tt0169547/ N 4 /tips/beauty.htm 44 Y
+beauty.iloveindia.com/basic-
+9 www.imdb.com/title/tt0101414/ N 15 tips/index.html 44 Y
+www.imdb.com/title/tt010141
+10 http://www.beautytipshub.com Y
+9 4 42 N
+http://www.hindustanlink.com/beau
+www.imdb.com/title/tt016954
+11 tytex/beauty.htm Y
+8 7 40 N
+12 http://www.hindustanlink.com Y
+19 www.bwcindia.org/ 40 Y
+13 www.beautyindia.in/ Y
+1 http://www.google.co.in/images 40 Y
+14 beauty.iloveindia.com/ Y
+17 www.mag4you.com/health/ 38 Y
+beauty.iloveindia.com/basic-
+15 tips/index.html Y
+6 www.youtube.com 35 Y
+16 beauty.about.com/ Y
+10 http://www.beautytipshub.com 34 Y
+en.wikipedia.org/wiki/Americ
+17 www.mag4you.com/health/ Y
+3 an_Beauty_(film) 31 N
+18 www.beautycarehealth.com/ Y
+2 en.wikipedia.org/wiki/Beauty 29 Y
+www.indiaparenting.com/beaut
+19 www.bwcindia.org/ Y
+7 y/index. 18 Y
+www.indiatogether.org/manushi/iss www.indiatogether.org/manushi
+20 ue145/lovely.htm Y 20 /issue145/lovely.htm 17 Y
+Table 5.43 contained original search results for query beauty . It contained non
+relevant sites at position 3,8,9. After experimental evaluation the results at position 3,
+8 and 9 moves to the position 17, 11 and 10 resp. as shown in table 5.44. We can see
+that initially 03 non relevant sites are appeared in top 10 search results but after
+executing the system using third precise weight we see the result contained only 01
+non relevant site remain in top 10 search results.
+162
+
+Table 5.45 shows the original results and table 5.46 shows the results after defining
+third precise weights for query 3d tv on Google search engine.
+Table 5.45: Original Results(OR) for 3d tv Table 5.46: Task 3 Results for 3d tv 
+OR Site R PR3 Site Score R
+http://en.wikipedia.org/wiki/3D_t http://en.wikipedia.org/wiki/3D
+1 elevision Y 1 _television 80 Y
+http://en.wikipedia.org/wiki/W http://en.wikipedia.org/wiki/Fil
+2 OWvx N 3 e:3D_TVJPG 76 Y
+http://e n.wikipedia.org/wiki/File:3 http://www.dl p.com/hdtv/dlp-
+3 D_TV.JPG Y 18 features/3d-hdtv.aspx 74 Y
+http://economictimes.indiatime
+4 http://3-dtv.org/ Y s.com/articleshow/5660635.cm
+12 s 72 Y
+5 http://www.3dtv.at/Index_en.aspx Y http://www.3dtv.at/Index_en.as
+http://www.thinkdigit.com/Featur 5 px 60 Y
+es/How-3D-TV-works-Part-I-
+6 _3568.html Y 4 http://3-dtv.org/ 56 Y
+http://timesofindia.indiatimes.c
+7 http://www.thinkdigit.com/ N 13 om/articleshow/5825165.cms 52 Y
+http://www.3dtv.at/movies/Index_
+8 en.aspx Y 9 http://www.3dmagic.com/ 50 Y
+http://www.topnews.in/world-
+9 http://www.3dmagic.com/ Y 15 cup-3d-tv-sony-2264623 48 Y
+http://www.indiantelevision.com/ http://www.topnews.in/3d-tv-
+headlines/y2k10/june/june175.ph 17 blamed-pregnancy-2261584 48 Y
+10 p Y http://timesofindia.indiatimes.c
+http://www.indiantelevision.com/ 16 om/articleshow/5825165.cms 47 Y
+11 headlines/y2k10/june/june80.php Y http://www.indiantelevision.co
+http://economictimes.indiatimes.c m/headlines/y2k10/june/june17
+12 om/articleshow/5660635.cms Y 10 5.php 41 Y
+http://timesofindia.indiatimes.com
+13 /articleshow/5825165.cms Y 14 http://www.3dtv-research.org/ 40 Y
+http://www.honeytechblog.com
+14 http://www.3dtv-research.org/ Y 19 /samung-3d-tv-lineup-review/ 36 Y
+http://www.topnews.in/world- http://www.3dtv.at/movies/Inde
+15 cup-3d-tv-sony-2264623 Y 8 x_en.aspx 30 Y
+http://www.indiantelevision.co
+http://timesofindia.indiatimes.com
+m/headlines/y2k10/june/june80
+16 /articleshow/5825165.cms Y
+11 .php 29 Y
+http://www.topnews.in/3d-tv-
+17 blamed-pregnancy-2261584 Y 20 http://www.moneycontrol.com/ 27 Y
+http://en.wikipedia.org/wiki/
+http://www.dlp.com/hdtv/dlp- 2 WOWvx 26 N
+18 features/3d-hdtv.aspx Y http://ww w.thinkdigit.com/Feat
+http://www.honeytechblog.com/sa ures/How-3D-TV-works-Part-
+19 msung-3d-tv-lineup-review/ Y 6 I-_3568.html 20 Y
+20 http://www.moneycontrol.com/ Y 7 http://www.thinkdigit.com/ 10 N
+Table 5.45 contained original search results for query 3d tv . It contained non
+relevant sites at position 2 and 7. After experimental evaluation re-ranking results are
+shown in table 5.46. The non relevant sites are moved from position 2 and 7 to
+positions 18 and 20 resp. After applying third precise weight the search engine result
+contained all relevant sites in top 10.
+163
+
+Table 5.47 shows the original results and table 5.48 shows the results after
+modification in second precise weights for query deluxe room on Google.
+Table 5.47: Original Results(OR) for Table 5.48: Task 3 Results for
+ deluxe room deluxe room 
+OR Site R PR3 Site Score R
+http://www.google.co.in/images? http://www.google.co.in/images?q
+1 q=deluxe+room&num=100&hl=e =deluxe+room&num=100&hl=en
+n&newwindow=1 1 &newwindow=1 3 Y
+http://www .fourseasons.com/mila http://www.googl e.co.in/search?q=
+2 n/guest_rooms_and_suites/deluxe deluxe+room&num=100&hl=en&
+_room/ Y 5 newwindow=1 28 Y
+http://www.fourseasons.com/sing http://www.keioplaza.com/rooms/d
+3 apore/guest_rooms_and_suites/de 9 eluxe.html 70 Y
+luxe_room/ Y http://www.oberoihotels.com/obero
+http://wiki.answers.com/Q/Wha 12 i_bangalore/rooms_suites.asp 61 Y
+t_is_the_Diffrents_between_a_S http://www.hotelajanta.com/standa
+4
+tandard_Room_and_a_Deluxe_ 20 rdroom.html 55 Y
+Room N http://www.fourseasons.com/milan
+http://www.google.co.in/search?q /guest_rooms_and_suites/deluxe_r
+5 =deluxe+room&num=100&hl=en 2 oom/ 52 Y
+&newwindow=1 Y
+18 http://www.deluxeroom.net 46 Y
+http://www.theleela.com/bangalor
+6 http://www.hostelbookers.com/host
+e-deluxe-room.html Y
+19 els/spain/valencia/18795 44 Y
+http://www.theleela.com/beach-
+7 http://www.theleela.com/beach-
+view-deluxe-room.html Y
+7 view-deluxe-room.html 41 Y
+http://www.okura.nl/en/rooms-
+8 and-suites/rooms/deluxe- 17 http://www.hotelkohinoordiu.com 38 Y
+room.html Y http://wiki.answers.com/Q/What_i
+http://www.keioplaza.com/rooms/ s_the_Diffrents_between_a_Stand
+9
+deluxe.html Y ard_Room_and_a_Deluxe_Room
+http://www.hotelmetroheights.c 4 and_a_Sperior_Room 35 N
+10
+om/accommodation.html N http://www.theleela.com/bangalore
+http://www.fareasthospitali ty.com 6 -deluxe-room.html 35 Y
+11 /hotels/orchardparade/index.aspx? http://www.hanoi-
+page=home Y daewoohotel.com/
+http://www.oberoihotels.com/ober index.php?name=accommodation
+12
+oi_bangalore/rooms_suites.asp Y 13 &id=acc_deluxe 29 Y
+http://www.hanoi- http://www.okura.nl/en/rooms-and-
+daewoohotel.com/index.php?nam 8 suites/rooms/deluxe-room.html 26 Y
+13
+e=accommodation&id=acc_delux http://www.dictionarist.com/delu
+e Y 16 xe+room 26 N
+http://www.suncourthotelyatri.co http://www.fourseasons.com/singa
+14
+m/super-deluxe-room.html Y pore/guest_rooms_and_suites/delu
+http://www.theplaza.com/hotel/ro Y 3 xe_room/ 22 Y
+15
+oms-suites http://www.fareasthospitality.com/
+http://www.dictionarist.com/del N hotels/orchardparade/index.aspx?p
+16
+uxe+room 11 age=home 18 Y
+17 http://www.hotelkohinoordiu.com Y http://www.hotelmetroheights.co
+18 http://www.deluxeroom.net Y 10 m/accommodation.html 16 N
+http://www.hostelbookers.co m/ho http://www.suncourthotelyatri.com
+19
+stels/spain/valencia/18795 Y 14 /super-deluxe-room.html 16 Y
+http://www.hotelajanta.com /stand Y http://www.theplaza.com/hotel/roo
+20
+ardroom.html Y 15 ms-suites -3 Y
+Table 5.47 contained original search results for query deluxe room . It contained non
+relevant sites at position 4,10,16. After modification in precise weights, irrelevant site
+at position 4,10,16 are moved down to position 11,18 and 15 resp. Now all relevant
+sites are present in top result list.
+164
+
+Table 5.49 shows the original results and table 5.50 shows the results after
+modification in precise weights third time for query graphic design on Google.
+Table 5.49: Original Results(OR) for graphic design Table 5.50: Task 3 Results for graphic design 
+OR Site R PR3 Site Score R
+http://www.google.co.in/images?hl= http://www.google.co.in/image
+en&q=graphic+design&um=1&ie= s?hl=en&q=graphic+design&u
+1 UTF- Y 1 m=1 24 Y
+http://en.wikipedia.org/wiki/Graphic http://en.wikipedia.org/wiki/Gr
+2 _design Y 2 aphic_design 24 Y
+http://en.wikipedia.org/wiki/Graphic http://en.wikipedia.org/wiki/Gr
+3 _designer Y 3 aphic_designer 30 Y
+http://www.google.co.in/search
+?q=graphic+design&num=100
+4 http://graphicdesign.about.com/ Y
+5 &hl=en 5 Y
+http://www.google.co.in/search?q=g
+http://www.sgdnetworks.com/
+raphic+design&num=100&hl=en&p
+web-development/graphic-
+5 rmd=ivlb& Y
+12 designing.html 77 Y
+http://www.freelancer.com/projects/
+http://www.adams-graphic-
+6 by-job/Graphic-Design.html Y
+design-advertising-
+20 agency.com/ 71 Y
+7 http://www.scarletmultimedia.com/ Y
+http://www.indiagraphicdesign
+8 http://graphicdesign.com/ Y 10 er.com/ 69 Y
+http://w ww.scarletmultimedia.c
+http://www.graphicsdesignstudio.c
+7 om/ 67 Y
+9 om/ N
+http://www.graphic-design-
+http://www.indiagraphicdesigner.co
+16 india.com/ 67 Y
+10 m/ Y
+http://www.digitalarts.co.in/graphic- http://www.digitalarts.co.in/gra
+11 design-company.html Y 11 phic-design-company.html 66 Y
+http://www.sgdnetworks.com/web- http://www.ishaenterprises.com
+12 development/graphic-designing.html Y 18 / 65 Y
+http://www.graphic-
+14 design.com/ 62 Y
+13 http://www.krishnadasan.com/ Y
+8 http://graphicdesign.com/ 59 Y
+14 http://www.graphic-design.com/ Y
+15 http://www.hiringadesigner.com/ N 17 http://www.webguru-india.com 59 Y
+http://www.graphic-design-
+19 http://www.hatchdesign.org 49 Y
+16 india.com/ Y
+http://www.hiringadesigner.c
+15 om/ 49 N
+17 http://www.webguru-india.com/ Y
+http://www.graphicsdesignstu
+9 dio.com/ 44 N
+18 http://www.ishaenterprises.com/ Y
+http://www.freelancer.com/proj
+ects/by-job/Graphic-
+19 http://www.hatchdesign.org/ Y 6 Design.html 38 Y
+13 http://www.krishnadasan.com/ 29 Y
+http://www.adams-graphic-design-
+20 advertising-agency.com/ Y
+4 http://graphicdesign.about.com/ 28 Y
+Table 5.49 contained original search results for query graphic design . We can see
+that non relevant sites occurred at positions 9 and15 in original table. We apply
+algorithm and after modification in precise weights the results after re-ranking are
+shown in table 5.50. We can see irrelevant site at position 9 and 15 are moved down
+to 17 and 16 resp.
+165
+
+Table 5.51 shows the original results and table 5.52 shows the results after
+modification means after defining third precise weights for query pasta pizza .
+,
+Table 5.51: Original Results(OR) for pasta pizza Table 5.52: Task 3 Results for pasta pizza 
+OR Site R PR3 Site Score R
+1 http://www.pizzahut.co.in/dinein/past Y
+http://www.tripadvisor.in/Rest
+as.php
+aurant_Review-g60838-d540
+2 http://www.pizzahut.co.in/dinein/Kin Y 782-Reviews-Pizza_Pastaco_
+g_size_meals.php 15 Dornans-Moose.html 76 Y
+3 http://www.hindu .com/mag/2010/07 N http://wikimapia.org/1 314478
+/25/stories/2010072550310700.htm 7/Pasta-and-Pizza-DHA-Y-
+4 https://www.google.co.in/search?q=p Y 10 Block 72 Y
+asta+pizza&num=100&hl=en 14 http:// www.buzzintown.com/a
+5 http://en.wikipedia.org/wiki/Pizza_H Y llahabad/restaurant--pinos-
+ut pasta-and-pizza .html 72 Y
+6 http://en.wikipedia.org/wiki/CiCi's_Pi Y http://www.tripadvisor.in/Rest
+zza aurant_ReviewVinny_s_Pizza
+7 http://www.justdial.com/Delhi/pizza- Y 18 _and_Pasta 72 Y
+and-pasta http://www.tripadvisor.in/Rest
+8 http://www.justdial.com/Delhi/pizza- Y aurant_Review-Vinny_s_
+and-pasta-%3Cnear%3E-gurgaon 17 Pizza_and_ Pasta .html 70 Y
+9 http://wikimapia.org/1955950/Roc k- Y http://www.tripadvisor. in/Rest
+Pasta-Brick-Oven-Pizza aurant_Review-g60838-
+10 http://wikimapia.org/13144787/Pasta- Y d540782-Reviews-
+and-Pizza-DHA-Y-Block 16 Pizza_Pasta_Co_Dornans 69 Y
+11 http://wikimapia.org/16027468/Vapia Y http://www.pizzahut.co.in/din
+no-Pasta-Pizza-Bar 1 ein/pastas.php 67 Y
+12 http://www.tarladalal.com/tdchomepa Y http://wikimapia.org/1602746
+ge.aspx 11 8/Vapiano-Pasta-Pizza-Bar 64 Y
+13 http://w ww.oneclickdiner.com/ Y http://wikimapia.org/19559 50/
+9 Rock-Pasta-Brick-Oven-Pizza 58 Y
+14 http://www.buzzintown.com/allahaba Y http://en.wikipedia.org/wiki/C
+d/restaurant--pinos-pasta-and-pizza/ 6 iCi's_Pizza 57 Y
+15 http://www.tripadvisor.in/Restaurant_ Y http://www.justdial.com/Delhi
+Review-g60838-d540782-Reviews- 8 /pizza-pasta 56 Y
+Pizza_ PastaCo_Dornans-Moose html http://www. pizzahut.co.in/din
+2 ein/King_size_meals.php 52 Y
+16 http://www.tripadvisor.in/Restaurant_ Y
+https://www.google.co.in/sear
+Review-g60838-d540782-Reviews-
+4 ch?q=pasta+pizza 39 Y
+Pizza_ Pasta_ Co_ Dornans-Moose_
+http://www.justdial.com/Delhi
+Jackson_ Hole_ Wyoming. html
+7 /pizza-and-pasta 38 Y
+17 http://www.tripadvisor.in/Restaurant_ Y http://www.tarla dalal.com/tdc
+Review-g58019-d783335-Reviews- 12 homepage.aspx 37 Y
+Vinny_ s_Pizza_ and_Pasta.html http://www.trip advisor.in/R
+18 http://www.tripadvisor.in/Restaurant_ Y estaurantsg60403Wisconsin
+Review-g58019-d783335-Reviews- 20 _Dells_Wisconsin.html 34 N
+Vinny_s_ Pizza_ and_ Pasta- http://www.tripadvisor.in/R
+Newport_News_Virginia.html estaurantsg60403Wisconsin
+19 _Dells_Wisconsin.html 27 N
+19 http://www.tripadvisor.in/Restaura
+http://www.hindu.com/mag/2
+nts-g60403Wisconsin_ Dells_
+010/07/25/stories/20100725503
+Wisconsin. html N
+3 10700.ht 25 N
+http://www.tripadvisor.in/Restaura 13 http://www.oneclickdiner.com 18 Y
+nts-g60403Wisconsin_ Dells_ http://en.wikipedia.org/wiki/Pi
+20 Wisconsin. html N 5 zza_Hut 12 Y
+Table 5.51 contained non relevant sites at position 3,19,20. Non relevant sites at
+position 3,19,20 are moved down to 18,17 and 16 position resp. shown in table 5.52.
+166
+
+Table 5.53 shows the original results and table 5.54 shows the results after
+modification means after defining third precise weights for query iPod on Google
+search engine.
+Table 5.53: Original Results(OR) for iPod Table 5.54: Task 3 Results for iPod 
+OR Site R PR3 Site Score R
+12 https://www.google.co.in/search
+1 http://www.apple.com/itunes/ Y ?q=ipod&num=100&hl=en&ne
+wwindow=1 81 Y
+http://www.fabfurnish.com/bed-
+13 https://www.google.co.in/search
+bath/bed-sheet-set/?source=
+?q=ipod&num=100&hl=en&ne
+2 facebook N
+wwindow=1 76 Y
+3 http://www.apple.com/in/itunes/ Y http://en.w ikipedia.org/wiki/IPo
+14 d 64 Y
+4 http://www.apple.com/ipodclassic/ Y 15 http://en.wikipedia.org/wiki/IPo
+d_Classic 69 Y
+5 http://www.apple.com/ipod-touch/ Y 16 http://en.wikipedia.org/wiki/IPo
+d_Touch 64 Y
+6 http://www.apple.com/ipod/ Y 17 http://en.wikipedia.org/wiki/IPo
+d_Nano 48 Y
+7 http://www.apple.com/ipod-nano/ Y 18 http://en.wikipedia.org/wiki/IPo
+d_game 48 Y
+8 http://www.apple.com/ Y 4 http://www.apple.com/ipodclassi
+c/ 42 Y
+http://www.apple.com/itunes/down
+9 load/ Y 7 http://www.apple.com/ipod-
+nano/ 45 Y
+http://www.apple.com/ipod-
+10 shuffle/ Y 5 http://www.apple.com/ipod-
+touch/ 49 Y
+11 http://www.apple.com/in/ipod/ Y 6
+http://www.apple.com/ipod/ 27 Y
+https://www.google.co.in/search?q
+=ipod&num=100&hl=en&newwin 20 http://www.labnol.org/gadgets/ip
+12 dow=1 Y od/buy-apple-ipod-india-lowest-
+price-shop-online/1486/ 26 Y
+https://www.google.co.in/search?q
+=ipod&num=100&hl=en&newwin
+13 dow=1 Y 10 http://www.apple.com/ipod- 34 Y
+shuffle/
+14 http://en.wikipedia.org/wiki/IPod Y 11
+http://www.apple.com/in/ipod/ 31 Y
+http://en.wikipedia.org/wiki/IPod_
+15 Classic Y http://www.naaptol.com/buy/con
+sumer_electronics/mp3_players_
+http://en.wikipedia.org/wiki/IPod_
+19 and_ipods/ipods.html 37 Y
+16 Touch Y
+http://en.wikipedia.org/wiki/IPod_
+8 http://www.apple.com/ 10 Y
+17 Nano Y
+http://en.wikipedia.org/wiki/IPod_
+1 http://www.apple.com/itunes/ 2 Y
+18 game Y
+http://www.apple.com/itunes/do
+http://www.naaptol.com/buy/consu
+9 wnload/ 3 Y
+mer_electronics/mp3_players_and_
+19 ipods/ipods.html Y
+3 http://www.apple.com/in/itunes/ 8 Y
+http://www.labnol.org/gadgets/ipod
+/buy-apple-ipod-india-lowest- http://www.fabfurnish.com/be
+20 price-shop-online/1486/ Y d-bath/bed-sheet-sets/
+2 ?source= facebook 6 N
+Table 5.53 contains original search results which include non relevant site at position
+2. But the results after third modification in precise weights the system return the
+search results as shown in table 5.54. It contain non relevant site are at position 20
+moved from position 2. Now top 10 search result contain all relevant sites.
+167
+
+Table 5.55 shows the original results and table 5.56 shows the results after
+modification means after defining third precise weights for query PSP on Google
+search engine.
+Table 5.55: Original Results(OR) for PSP Table 5.56: Task 3 Results for PSP 
+OR Site R PR3 Site Score R
+http://www.google.co.in/search
+http://www.google.co.in/search?q=ps
+?q=psp&num=100&hl=en&ne
+1 p&num=100&hl=en Y
+1 wwindow=1&safe 86 Y
+http://en.wikipedia.org/wiki/PlayStati
+http://en.wikipedia.org/wiki/Pla
+2 on_Portable Y
+2 yStation_Portable 84 Y
+http://www.google.co.in/search
+3 http://en.wikipedia.org/wiki/PSP_Go Y
+?q=psp&num=100&hl=en&ne
+http://en.wikipedia.org/wiki/Person 8 wwindow=1&safe 81 Y
+4 al_Software_Process N
+18 http://www.ign.com/psp 80 Y
+http://en.wikipedia.org/wiki/Progre
+http://in.playstation.com/psp/ga
+5 ssive_supranuclear_palsy N
+12 mes/ 73 Y
+http://en.wikipedia.org/wiki/Gran_Tu http://www.soft82.com/downlo
+6 rismo_(PSP Y ad/windows/playstation-
+http://en.wikipedia.org/wiki/PlayStati 17 portable-psp-firmware/ 71 Y
+7 on_Portable_homebrew Y http://en.wikipedia.org/wiki/Pla
+http://www.google.co.in/search?q=ps 7 yStation_Portable_homebrew 67 Y
+8 p&num= Y http://en.wikipedia.org/wiki/P S
+3 P_Go 64 Y
+9 http://us.playstation.com/psp/ Y
+1 http://psp.88000.org/ 63 Y
+10 http://us.playstation.com/psp/features/ Y http://www.gameguru.in/sony-
+psp/2010/27/uncharted-psp-
+11 http://psp.88000.org/ Y 5 was-in-dev/ 56 Y
+http://us.playstation.com/psp/fe
+12 http://in.playstation.com/psp/games/ Y 10 atures/ 53 Y
+http://asia.gamespot.com/psp/index.ht http://www.topshareware.co
+13 ml Y m/PSP-Video-Express-
+19 download-39948.htm 51 N
+14 http://www.gameguru.in/sony-psp/ Y
+http://www.gameguru.in/sonypsp/201 9 http://us.playstation.com/psp/ 47 Y
+0/27/uncharted-psp-was-in- http://en.wikipedia.org/wiki/Gr
+15 development/ Y 6 an_Turismo_(PSP) 43 Y
+16 http://www.dynamicpsp.com/ N 16 http://www.dynamicpsp.com/ 40 N
+http://www.soft82.com/download/win http://en.wikipedia.org/wiki/P
+dows/playstation-portable-psp- 4 ersonal_Software_Process 35 N
+17 firmware/ Y http://www.topshareware.co
+20 m/005021 34 N
+18 http://www.ign.com/psp Y http://www.gameguru.in/sony-
+http://www.topshareware.com/PSP 14 psp/ 33 Y
+-Video-Express-download- http://en.wikipedia.org/wiki/P
+19 39948.htm N rogressive_supranuclear_pals
+5 y 12 N
+http://www.topshareware.com/0050
+http://asia.gamespot.com/psp/in
+20 21- 1-1 N
+13 dex.ht -3 Y
+Table 5.55 contained original search results for query PSP . It contained non
+relevant sites at position 4,5,16,19,20. After modification in precise weights table 5.56
+contain non relevant sites moved from position 4,5,16,19 and 20 to position
+16,19,15,12,17 resp. Now all non relevant sites are remaining in top 10 results.
+168
+
+We summarized all the position of irrelevant sites occurred in original results of
+Google and position of these sites after executing the algorithm for third precise
+weight. Table 5.57 shows the comparative evaluation.
+Table 5.57: Comparison of Position of Irrelevant sites
+Sr. Query Original Results Result after re-ranking
+No.
+3 17
+1 Beauty 8 11
+9 10
+2 18
+2 3d tv
+7 20
+4 11
+3 deluxe room 10 18
+16 15
+9 17
+4 graphic design
+15 16
+3 18
+5 Pasta Pizza 19 17
+20 16
+6 iPod 2 20
+4 16
+5 19
+7 PSP 16 15
+19 12
+20 17
+8 Search Engine Optimization
+13 18
+Irrelevant results move downwards after re-ranking for most of the queries as shown
+in table 5.57. For example, in query 3d tv irrelevant result found at ranking position
+2 moves down to 18 and irrelevant result at position 7 moves down to position 20 and
+relevant results moves upwards. Also for query beauty irrelevant results at position
+3, 8 and 9 moves down at 17,11,10 position and same for other queries. For query
+ iPod the undeserving site occur at position 2 in original result moves down to
+position 18 after processing the system. We can represent the changes in ranking
+position of irrelevant results using graphical representation in fig. 5.8. It shows
+graphical representation of original position of irrelevant results and position of them
+after system execution for all queries on Google search engine.
+169
+
+Ranking of Irrelevant results
+25
+n
+o 20
+it
+is
+o 15
+P
+g n 10
+ik
+n 5
+a
+R
+0
+
+y v m n a d P e
+t t g z o S n
+u a e
+B
+d 3 o o r
+e
+x u
+is e
+d
+c ih
+z iP
+a
+t s a
+P i P ig n
+E
+h c
+le p P r a
+d a e
+r g S
+Query
+Original Results
+Result after re-ranking
+Figure 5.8: Representation of position of irrelevant results
+We observed that the graph in fig 5.8 shows that almost all the positions of irrelevant
+results increases than previous one, irrelevant results moves from top position to
+below. The total score computed of irrelevant pages is less than the score of relevant
+pages. The relevant pages get high score weight while the irrelevant pages get low
+score weight.
+5.9.4 Comparative Evaluation and Discussion
+Now we observed top 10 results relevancy for each query. We compared the
+performance of original top 10 search results of Google search engine and the same
+results after processing and re-ranking for all queries as shown in table 5.58. In table
+ R represents relevant results and IR represents irrelevant results in percentage.
+The graphical representation is shown in fig. 5.9. In table 5.58, we can see the
+occurrence of relevant results in top pages increases than original results. For query
+ beauty , 3d tv , deluxe room , PSP we observed the performance increased up
+to 20%. The performance increased up to 10% for results of query graphic design 
+and iPod and pasta pizza . The original results of queries House plan and
+ insurance already contained all relevant results in first page search results. For
+170
+
+query Search Engine Optimization the first page result list contained all relevant
+sites but the irrelevant site appeared in original result at position 13 moves down to
+position 20 in predicted results. The predicted results of all queries except for query
+ beauty contained all relevant results in first search engine result page.
+Table 5.58: Comparative Performance of relevancy of results
+Query Original Results Results after
+Re-ranking
+R IR R IR
+Beauty 70% 30% 90% 10%
+3d tv 80% 20% 100% -
+deluxe room 80% 20% 100% -
+graphic design 90% 10% 100% -
+House Plan 100% - 100% -
+Insurance 100% - 100% -
+iPod 90% 10% 100% -
+Pasta Pizza 90% 10% 100% -
+PSP 80% 20% 100% -
+Search Engine Optimization 100% 0% 100% -
+Average 88% 12% 99% 1%
+Relevancy of results of Google
+120%
+100%
+80%
+60%
+40%
+20%
+0%
+Relevant before Irrelevant before Relevant after Irrelevant after
+Figure 5.9: Comparative relevancy of results of Google
+171
+
+5.10 Conclusion
+We design and developed a system based on extracting the features from result pages,
+assigned precise weight to each feature, compute score of each page using formula
+and evaluated the performance after re-ranking of pages in order of score. The precise
+weights are defined to compute score of a page. We modified the weight of features,
+execute the system with modified weights and compare the relevancy of results with
+original results. Finally we have successfully developed the system where from results
+of total 8 queries, predicted results for 7 queries contain all relevant sites in top 10
+results and only results for query beauty contained 10% irrelevant result in top 10
+search list.
+In this chapter we discuss about the results of Google search engine only. The system
+nullified the effect of undeserving sites from top results. We found that the results of
+predicted ranking moves down irrelevant result from top result list while deserving
+websites gets promoted in predicted search results. Thus it will improve the accuracy
+of search engine from 88% to 99% for our corpus. This system effectively and
+efficiently improves the relevance ranking of web search results in top list.
+We also found some irrelevant result because of ambiguity of natural language words
+in document with one query having multiple meaning. Instead of desired meaning
+retrieval results include the results with non assured meaning. Better results will be
+achieved if web page contains precise semantic annotations. The other way we
+suggest is search engine to provide a list with multiple meanings to given query. User
+can choose appropriate meaning from list and search engine displays the sites for
+selected meaning of keyword from list. So when user enters query all terms related to
+query should appear in pop down box so that user can select from this list which term
+exactly he want to search.
+172

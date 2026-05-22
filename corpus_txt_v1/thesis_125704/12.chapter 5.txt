@@ -1,0 +1,1013 @@
+Chapter 5
+Discussion, Conclusion, Future
+Work, and Outlook
+This Chapter summarises the presented study and gives con-
+cluding remarks on the research carried out in the the-
+sis. It highlights the original contributions the proposed
+research conducted in this thesis extends the state of the
+art to elevate the ongoing research for realising a large
+scale neuromorphic system with capabilities close to that of
+brain. The chapter provides directions for future hardware.
+A hardware-software ecosystem is presented with various
+trade-off for the implementation of proposed learning rule
+which is STDP based hebbian learning rule with a modu-
+lating (reward) signal.The chapter also provides ideas for
+future research to further boost neuromorphic engineering.
+It also state the author s outlook of the field of neuromor-
+phic engineering in spiking neural systems.
+160
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+5.1 Discussion of main results
+Neuron Modelling is demonstrated as compared to perceptron modelling.
+The more realistic biological approach for neuron modelling is considered
+from which an abstraction is derived. Attention and perception modelling
+is done, based on which Memory is modelled into short term memory and
+long term memory. This modelling is embedded in the proposed decision
+making system.
+Figure 5.1: Summary of Chapter 2
+Page 161
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+5.1.1 Computational Cognitive Neuroscience based
+Reinforcement Learning
+(a) Epoch<50
+(b) RL output
+Figure 5.2: Implemetation of RL in Emergent tool
+Page 162
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+(a) Epoch>150
+(b) RL output
+Figure 5.3: Further Implemetation of RL in Emergent tool
+Page 163
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+Figure 5.4: Initializing weights(synaptic weights accoring to the reinforce-
+ment signal.)
+Page 164
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+(a) Raster representation
+(b) Bar Graph representation
+(c) Matrix representation
+Figure 5.5: Output representation in various forms
+Page 165
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+5.1.2 Neuroscience Architecture
+An hybrid abstract model for implementing neuromorphic systems is pro-
+posed as below:
+Table 5.1: Layers of abstraction in Biological systems
+(Levels)Hierarchy NeuroScience Electrical science
+(7) Behavior Level Mind Architecture
+(6) System Level Brain System Macro model
+(5) Circuit Level Local Neuronal Population Block/cell
+(4) Component Level Single Neuron Perceptron
+(3) Device Level Synapses CMOS, Memristors
+(2) Membrane Level Channel Ions Transistor
+(1) Protein/Genetic Genes 
+Modelling is a reductionist approach. Models reduce complexity and
+provide simplified representation of real systems. All neuronal dynamics is
+not yet understood, hence creating an exact replica is not under our grasp.
+Abstraction is done at every level to make our life simple.
+Figure 5.6: Summary of Chapter 3
+Brain being the most complex system, its implementation can be stud-
+ied in a hierarchy in Table 5.1.2. The interactions of different neuronal
+components give rise to behaviour. Since behaviour is a collective func-
+Page 166
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+tion of different neural components, its abstraction is placed above system
+level.
+5.1.3 Neuromorphic Learning
+Figure 5.7: Summary of Chapter 4
+Page 167
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+5.2 Directions for future hardware
+An understanding of various neuromorphic trade-off is much necessary
+while designing hardware. Mixed mode analog circuits are employed to
+exploit advantage of both domain. Silicon matches almost real-time per-
+formanceanddenseintegrationbutmajorissuespertainingtoneuromrphic
+hardware are the influence of circuit complexity and circuit heterogeneity.
+As circuit complexity increases the demand for more transistors in-
+creases, effectively decreasing the circuit density. As circuit complexity
+rises, heterogeneity of circuits increases which can be compensated by in-
+creasing size of transistors, thereby again increasing the demand for large
+space. Simplifying the implementable circuits is very critical for neuro-
+morphic hardware design, with an aim to reduce both circuit size and
+heterogeneity.
+InconstructionofVLSIspikingneuralnetworks, recenttrendistofocus
+on distributed multi-chip setups (Serrano-Gotarredona et al., 2006). These
+setups have hybrid (analog/digital) neuromorphic circuits embedded in
+neuron chips. These multi-neuron chips communicate between each other
+asynchronously using common communication protocols which are event
+based digital communication modules. AER is one best bet. Address
+events (called spikes) are routed from one chip to other through addressing
+schemes via custom digital boards, often consisting one or more FPGAs1.
+But this comes with a price of extra hardware overhead.
+Implementing delays in fast(no delay) neuromorphic neurons is pos-
+sible by holding, storing or buffering the events until a desired delay is
+reached. Once the expected delay is incurred events are routed to the de-
+fined destination. Though this approach is flexible and accurate but, since
+time is information, we are manipulating time (in essence we may alter
+information representation), it is not optimized or efficient approach.
+Inabovemethod,eventsareaccumulatedinpulsepackets,timestamped
+and sent to destination. If we create a hybrid (analog/digital) model which
+appreciates digital domain representation of events and the analog repre-
+1One can exploit the digital advantage due to event based communication across
+chips.
+Page 168
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+sentation of spikes in silicon neurons and synapses will potentially avoid
+time stamping. A common way of implementing delays in electrical engi-
+neering is by using filters(Low pass filters). If we design a neuron with Low
+pass filter then we can pass a spike through this neuron to achieve a time
+delay t. Hence every event in the communication that requires a delay
+has to pass this delay neuron .
+By exploiting the device mismatch present in analog neuromorphic cir-
+cuits, I have tried to implement axonal delays, and made best use of digital
+representation of AER communication for the placement of these delays.
+The transmission delay depends on a number of parameters such as
+synaptic time, spike firing time, firing threshold and synaptic strength.
+To introduce a delay we need to set weak synaptic strength and a large
+ (time constant). Here the challenge is despite sharing common biasing
+conditions, the transistors produce dissimilar (broadly distributed) output
+currents due to device mismatch. Though there may be large neurons
+available only few have to be selected and placed (in network) based on
+the expected delay.
+The mismatch and variations are a major concern while designing ana-
+log CMOS neuromorphic devices. The transistors are designed for the
+sub-threshold regime and in sub-micron scales. These sub-threshold tran-
+sistors not only imitate neuronal behaviour but also satisfies low power
+consumption demand. However, in the subthreshold region of operation
+many threshold variations and unavoidable mismatches. One option to
+avoid process variations is to use current mirrors.
+To identify a particular synapse in a particular neuron in a chip, unique
+addresses are assigned to each of them. Though increasing address space
+would be more flexible to incorporate more devices to be connected but
+it also presents the risk of flooding the AER bus with packets for events
+coming from all interconnected chips(in turn update from every synapse
+of every neuron). Another challenge worth mentioning here is: fanout
+capability. The maximum number of realisable fanout connections by look
+up table is defined by the storage and address space.
+Page 169
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+Totalstoragecapacity
+Fanout = (5.1)
+Totalnumberofaddresses
+The trade-off: If we want more address to accommodate more devices to
+be connected and high fan-out capability then we need a hell amount of
+storage space. One way this can be achieved is by localising the mapping
+schemes.
+5.2.1 Hardware-Software ecosystem
+To realise neuromorphic systems that can imitate human nervous sytem,
+there are different schemes with focus on some parameters while neglecting
+theothers. Herewewilldiscusstheissuesfacedbyneuromorphicengineers,
+especially while interfacing hardware with software.
+Many simulation packages have been introduced for simulation rang-
+ing from single neuron to large scale neuron netwoks. Initial attempts are
+based on compartmental modeling which exploits digital domain thereby
+simplifying equations in space and time2. However demand for supercom-
+puters and parallel processing is still not met.
+All the software simulations are designed on computers which follow
+Von-Neumann architecture. The portability and easy design are the key
+advantages of this approach. The signals are noise free, they are highly
+configurable as compared to physical hardware implementation. This was
+the basis to start the most ambitious project of IBM realising cat cortex .
+The IBM s supercomputer 3, is much faster than brain but is sequential
+machine which looks pathetic in-front of massive parallelism exhibited by
+cat sbrain. Thisiswherethechangeatarchitecturelevelhastobeincorpo-
+rated which is only possible by building new hardware (whose architecture
+is inspired by nervous system).
+Therearefewhybridapproacheswhereoff-chipsynapticplasticityrules
+are implemented using software and then implemented on hardware. Spin-
+naker, simulate thecomplete neuralsystem oncustomised neuralcomputer
+2space complexity and time complexity
+3this took 147,456 CPUs and 144TB of memory
+Page 170
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+architecture. The learning rule and neural network can be simulated on a
+neuromorphic chip. The higher level of learning mechanisms such as error
+evaluation and construction if perturbed error can be centralised and per-
+formed off-chip. Lower level of learning can be localised and performed in
+the chip.
+On the contrary, the neuromorphic systems can be implemented in
+hardware. The advantage of full custom dedicated hardware (neuromor-
+phic device) is it can exploit parallelism which enables the device to work
+accordingtobiologicaltimescalesbutcomeswithalargepricetagofpower
+consumption and silicon area (very much when tried to scale). Another
+issue with hardware implementations is the device mismatch4. A list of
+issues to be taken care while implementing a hardware or software or a
+hybrid system are as follows:
+ Power Consumption
+ Process variation and the device mismatch
+ Voltage and Temperature variation
+ Silicon Real Estate
+ Interconnection and Routing
+ Electronic design automation for Large-Scale Neuromorphic Systems
+ Bias generation for Neuromorphic Circuits
+ Synaptic weight storage and stabilization
+To verify the computational efficiency and level of matching with real
+neuroscience of my proposed learning model many experiments were con-
+ducted. Theseexperimentrequiredconsumedlargeamountoftimeandone
+has to control few parameters such as learning rate. This was not possible
+with whatever I had set-up. Therefore I selected a computational cogni-
+tive neuroscience based platform where RL-STDP based Hebbian learning
+algorithm can be realised on LEABRA framework.
+4But this has minimum effects on digital systems.
+Page 171
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+The weights were randomly selected and the training was done with
+Leabra batch. The network staryed learning with very few epochs. As
+these neurons and synapses were isolated from others, spike pattern could
+have been learnt with a single epoch (as these was no distraction).
+5.2.2 Setting up neuromorphic hardware
+I have proposed CCNs based RL which has been implemented in sec-
+tion 2.9. The abstraction level framework proposed in section 3.8, is a
+generalised model to implement neuromorphic engineering.
+In setting the resolution (weight), on learning performance, we may ob-
+serve that reducing the resolution will help us to achieve best performance,
+but the digital conversion errors will degrade the performance. Hence The
+resolution to be set based on network distribution, synaptic history and
+the learning rule. To boost performance of low resolution weights, one can
+use probabilistic rounding.
+A simple decision circuit with threshold arrangements is sufficient for
+interfacing processor and synapses5. As compared to long time constants,
+short time constants are more destructive.
+The processor frequency (for updates) need to be carefully selected
+as communication latency depends on it. This can be done by carefully
+selecting the acceleration factor and the time constant of eligibility trace.
+In systems with high acceleration i.e. 103 to 105 times, this is very crucial.
+Although neuromorphic hardware is good solution to realise biological
+mechanisms, it faces challenges like reliability of processing, resolution,
+design difficulty and programming.
+5instead of high resolution Analog to Digital converter.
+Page 172
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+5.3 Conclusion
+Machine Learning has been a vastly explored domain when it comes to
+Artificial intelligence. The attempts to design complex algorithms have
+incremental smartness (with a huge demand for storage space) but not
+intelligent. The empirical study of computational intelligence has provided
+us the idea of cognition. If we can incorporate cognition in computation,
+it would be more human like.
+To achieve this, a reinforcement learning algorithm is proposed and im-
+plemented. Attention and perception are modelled, based on which mem-
+ory is classified into working memory, short term and long term memory.
+The decision that a particular data/information will go to what kind of
+memory is done based on the reinforcement signal. This reinforcement sig-
+nal is generated based on cognitive components such as Belief, Desire and
+Intention. The reinforcement signal is now cognitive based and can modu-
+late the learning mechanism. The implementation results are encouraging
+and we can envision machines capable of behaving more near to humans
+in an isolated and strange environment too.
+The realization of changing the computing architecture has embarked
+a new set of investigation in Biological systems. The nervous system has
+manylessonswhichinspireustobuildmachinesonbio-basedarchitectures.
+Thisthesispresentsadetailedstudyregardingtheanatomyofbrain. Brain
+has been divided into different levels of hierarchy, with every level encapsu-
+latingthecomplexityofbrainandprovidingservicetothenexthigherlayer
+without showing the computational details. It also defines what services to
+be expected from the lower layer. This model has made components at ev-
+ery level independent and monopoly of any one approach has been avoided.
+Any neuron cam be modelled and any plasticity can be considered. The
+thesishighlights 7layersofabstraction forimplementingbiologicalsystems
+in custom VLSI chips.
+In this thesis, a number of synaptic plasticity rules that are of interests
+totheneuromorphicengineeringdomainwereexaminedandreviewed. The
+rules were divided into two groups of Phenomenological and biophysical
+plasticity rules. It was shown that these rules have different abilities and
+Page 173
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+performance in reproducing the outcomes of a variety of synaptic plasticity
+biological experiments. The investigations performed in this work provide
+us with a good understanding of timing and rate-based plasticity rules and
+their structures. This knowledge is useful in neuromorphic engineering for
+implementation of synaptic learning rules and the underlying mechanisms
+in VLSI, thereby giving rise to many intelligent applications.
+Most of the focus is provided for design and implementation of synaptic
+time-dependent plasticity based hebbian rule which is modulated by a re-
+inforcement signal. The methodology and scheme has been proposed, with
+the testing protocols along with directions for hardware implementation.
+Insummary, thisthesisprovidescriticalreviewofdifferentstreamsaris-
+ingbecauseofcognitivesciences, computationalsciences, Neuroscienceand
+Neuromorphic engineering. A review of various trade-off s to be considered
+in hardware implementation of bio-inspired computing architectures. The
+work brings out many open research issues pertaining to morphed circuits.
+Some milestones achieved are mentioned, and things yet to be achieved
+are explored. The gap between simulation and hardware implementation
+is analysed.
+5.4 Future Work
+Thepresentedlearningrulecanbeusedforimplementingvariousspiking
+neuralnetworkarchitectures. TheuseoftheAERrepresentationforreceiv-
+ing inputs, comuting with spikes and transmitting signals in output, makes
+this device ideal computational platform for building embedded neuromor-
+phic event-based computational systems that process events generated by
+neuromorphic sensory systems.
+It can also be proved that the neurons and synapses modelled here in
+the thesis are bio-physically plausible time-constants if required. Inves-
+tigations can also be carried out on how the neuron-synapse circuits on
+the chip can be tuned to respond approximately for different ranges of in-
+put firing rates. These features along with programmability, will create a
+useful platform for implementing various synaptic plasticity rules and for
+different applications, such as pattern classification, and general purpose
+Page 174
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+programmable neural learning ststems. VLSI implementation of synaptic
+plasticity rules and using them for appropriate engineering applications is
+the future work of this thesis.
+5.5 Outlook
+As already mentioned, Biological systems have many key answers for
+limitations faced in computational intelligence approach. Though we have
+input and output layer in neural networks the working of hidden layer
+is not yet defined. To model the learning behaviour of the hidden layer
+there have been many approaches such as supervised, unsupervised and
+reinforcement learning each with their own advantages and disadvantages.
+Yet we don t have a unit of intelligence. We don t know when we can say
+that intelligence is achieved absolutely (existing parameters are relative).
+As mentioned earlier, synaptic plasticity is believed to be responsible
+for acquiring computational capabilities, learning and memory in human
+nervous system. It is very much necessary to understand the underlying
+mechanisms of the plasticity rules and their impact in computations be-
+fore being used for learning in real-time scenarios. Recent developments
+in fabrication technology (VLSI), coupled with progress in experimental
+neuroscience and neuromorphic circuit design techniques, have led us to
+useful implementations of these rules in hardware. However, most of these
+implementations can only be applied to demonstrate proof of principles.
+To implement them succesfully in real-time, potentially replacing or en-
+hancing some of the conventional technology and approaches being used
+today, requires a great momentum in design and development of neuro-
+morphic chips that go beyond single chip or single core solutions (Hasler
+and Marr, 2013).
+One of the important and most challenging tasks that needs to be
+addressed to achieve this is therefore the inter-chip, or inter module com-
+munication. There are a few small research communities working towards
+single-wafer and multi-core or multi-chips based on asynchronous logic are
+being developed. In addition few new trends have been observed such as
+3D VLSI and memristors may provide solutions to some of the burning
+Page 175
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+issues in neuromorphic engineering.
+Another hindrance is the parallel growth of software and hardware do-
+main independently. There need to be a hardware and software ecosystem
+well defined so that the developments in each other domain can be best
+exploited, and the advancements go hand in hand. The biggest hurdle
+in design of large scale neuromorphic systems is lack of appropriate Elec-
+tronic Design Automation (EDA) tools to assist neuromrphic designers in
+design, verification and validation phases. There are currently some design
+automation tools but are limited to generating asynchronous logic circuits
+which may be helpful in interconnecting neuromorphic devices.
+A more steep investigation in hybrid models (analog/digital) or mixed
+modedesignisneeded. Thiscanbeansweredbyrecentapproachesinmem-
+ory realisation: memristors. Memristors are resistive memory elements
+which can be integrated with CMOS technology. The biggest advantage
+of memristors is being low power devices, compact (thereby saving silicon
+area) and can be easily scaled. However they suffer from low yields, which
+may be more pronounced when mass produced.
+All these challenges and trade-off are addressed by an enthusiastic, in-
+terconnected and active research community. The domain of intelligence
+which was just limited to fictitious novels, and hobby robotic projects
+has gained a tremendous momentum and finding its applications from au-
+tonomousrobotstoimplantablebio-systems. Thisdomainofneuromorphic
+engineering is now embraced by a large population of researchers who are
+looking for interdisciplinary research.
+There has been huge scope in India and abroad interms of funding
+and Post-Doctoral fellowships in the domain of Cognitive Sciences. In-
+dian government has a separate section for Cognitive science research ini-
+tiative (CSRI) and declared Cognitive Science as a thrust research area.
+Almost50% of IITs and Institutes of national importance have centres of
+excellence for Cognitive Sciences.
+Ingeneral,withsomanyeffortsandinitiativesthatarebeingincubated,
+the future of this field is very promising. The ongoing research in neuro-
+morphic learning systems is likely to lead the industry where automation
+is of much priority. It may also find its applications in bio-medicine with
+Page 176
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+real time applications involving pattern recognition, image segemntation,
+neuro-linguistics, speech and audio processing etc.. It may also help us to
+build brain and understand the root cause of neural disorders and paves a
+way for solving epilepsy, Alzheimer, Parkinson s disease, Neural infections
+and other dementias.
+5.6 List of Publications
+This research has systematically developed the Reinforcement Learning
+Algorithm based on Computational Cognitive Neuroscience, with a focus
+on Optimization of Memory requirement.
+It has resulted in a total of 7 article pubications out of which 6 are
+journals in which 2 articles are indexed by Google scholar and remaining
+4 articles are indexed by Scoupus.
+One international conference paper is published which is available on-
+line at IEEE Xplore.
+Publication List
+1. Indexed in Google Scholar:
+i. Mohammed Riyaz Ahmed, Dr. B. K. Sujatha, A Review of Re-
+inforcement Learning in Neuromorphic VLSI Chips using Computational
+Cognitive Neuroscience , International Journal of Advanced Research in
+Computer and Communication Engineering (IJARCCE), Vol. 2, Issue 8,
+August 2013, pp 3558-3563, ISSN: 2319-5940.
+ii. Mohammed Riyaz Ahmed, Dr. B. K. Sujatha, Reinforcement
+Learning based on Computational Cognitive Neuroscience in Neuromor-
+phic VLSI Chips , International Journal of Advanced Research in Com-
+puter Science and Software Engineering (IJARCSSE), Vol. 3, Issue 8,
+August 2013, pp 1144-1149, ISSN: 2277-128X.
+Page 177
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+2. Indexed in Scopus:
+i. Mohammed Riyaz Ahmed, Dr. B. K. Sujatha, Memory mod-
+elling schemes in Neuromorphic VLSI Chips using Reinforcement learning
+based on Cognition , International Journal of Applied Engineering Re-
+search (IJAER), Vol. 10, Issue 9 (2015), pp 23769-23778, ISSN: 0973-4562,
+(cid:13)c Research India Publications.
+ii. Mohammed Riyaz Ahmed, Dr. B. K. Sujatha, Learning and Mem-
+ory issues in Neuromorphic Engineering: A Review , International Journal
+of Applied Engineering Research (IJAER), Vol. 10, Issue 10 (2015), pp
+23769-23778, ISSN: 0973-4562, (cid:13)c Research India Publications.
+iii. Mohammed Riyaz Ahmed, Devalla Siva Bharath Reddy, Kotra Pa-
+van Kumar, Manasa. H, Kaushalya P.B. Modelling and Analysis of Brain
+waves for Real world Interaction , International Journal of Applied Engi-
+neering Research (IJAER), Vol. 10, Issue 8 (2015), pp 21305-21314, ISSN:
+0973-4562, (cid:13)c Research India Publications.
+iv. Mohammed Riyaz Ahmed, Dr. B. K. Sujatha, Levels of Ab-
+straction and Implementation Issues in Neuromorphic Engineering , In-
+ternational Journal of Engineering Technology (IJET), Vol. 7, Issue 4
+(Aug-Sept 2015), pp 555-563, ISSN: 0975-4024, (cid:13)c Engineering Journals
+Publications.
+3. IEEE xplore:
+i. Mohammed Riyaz Ahmed, Dr. B. K. Sujatha, A Review on Meth-
+ods, Issues and challenges in Neuromorphic Engineering , International
+Conference on Communication and Signal Processing, April 2-4, 2015,
+Adhiparasakthi Engineering College, Melmaruvathur, India. ISBN 978-
+1-4799-8080-2
+Page 178
+
+Appendix I
+Table 5.2: Memory types and Cognitive Processes
+Memory Cognitive functions Specific Cognitive functions
+type
+Declarative Pattern creations Probabilistic logic net-
+works, concept blending
+Procedural Pattern creation MOSES (A probabilistic
+evolutionary program learn-
+ing algorithm)
+Episodic association, pattern cre- internal simulation engine
+ation
+Attentional association and credit as- Economic attention
+signment networks
+Intentional credit assignment, pattern Probabilistic goal hierar-
+creation chy refined by PLAN and
+ECAN
+Sensory attention, association, al- supplied by DeSTIN
+location, pattern creation, integration
+credit assignment
+Table 5.3: Brains by numbers
+Species Neurons Synapses
+Nematode 302 103
+Fruit fly 100000 107
+Honeybee 960000 109
+Mouse 75000000 1011
+Cat 1000000000 1013
+Human 85000000000 1015
+179
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+seciveD
+erawdraH
+cihpromorueN
+:4.5
+elbaT
+sespanys
+xaM
+snoruen
+xaM
+citpanyS
+sledoM
+norueN
+noitpircseD
+erawdraH
+erawdraH
+-citsalP
+tcejorp
+yti
+rep
+sespanys
+k01
+snoruen
+000,1
+:seY
+-ekihzI
+gnikipS
+hcae
+,sedon
+fo
+syarra
+fo
+stsisnoC
+,
+rekaNNipS
+eroc
+9MRA
+eroc
+9MRA
+rep
+PDTS
+-non
+dna
+hciv
+:laog
+,seroc
+MRA
+81
+sah
+edon
+gnikips
+seroc
+008,630,1
+sespanys
+M573
+snoruen
+635,56
+oN
+owT
+:gnikipS
+draob
+lluf
+,dirbyh
+latigid/golanA
+dirgorueN
+pihcoruen
+rep
+pihcoruen
+rep
+tnemtrapmoC
+no
+setarepo
+,spihcoruen
+61
+sah
+snoruen
+W5
+ylno
+yranib
+k652
+rep
+snoruen
+652
+oN
+ynaM
+:gnikipS
+lacihcrareih
+,latigiD
+yletelpmoC
+htroNeurT
+rep
+sespanys
+citpanys-oruen
+sruoivaheb
+-ab
+si eroc
+citpanysoruen
+,ngised
+citpanys-oruen
+eroc
+FIL
+gnidulcni
+kcolb
+gnidliub
+,cis
+eroc
+lautriv
+k07
+rep
+snoruen
+675
+:seY
+hcivekihzI:gnikipS
+citpanys
+,dirbyh
+latigid/golanA
+-uen
+LRH
+rep
+sespanys
+pihc
+PDTS
+srotsirmem
+ni
+derots
+sthgiew
+pihc
+lar
+pihc
+sespanys
+K61
+rep
+snoruen
+215
+:seY
+pxEdA
+:gnikipS
+refaw
+hcae
+,dirbyh
+latigid/golanA
+NNACiH
+pihc
+rep
+pihc
+PDTS
+FI
+dna
+golana
+era
+snorueN
+,spihc
+483
+sah
+latigid
+era
+sespanys
+dna
+,noslraC
+sirK
+yb
+snoitacilppA
+cihpromorueN
+rof
+gninut
+retemarap
+dna
+noitalumis
+detarelecca
+UPGPG:morF
+.ramhcirK
+ffeJ
+dna
+ttuD
+likiN
+,releyeB
+leahciM
+Page 180
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+srotalumiS
+NNS
+:sloot
+erawtfoS
+cihpromorueN
+:5.5
+elbaT
+retemaraPnoitatnemelpmI
+-elpmi
+dezilellaraP
+serutaeF
+erawtfoS
+sloot
+gninut
+egaugnal
+snoitatnem
+tcejorP
+FEN
+:eroC:seY
+enoN
+,)FEN(krowemarf
+gnireenigne
+laruen
+sesu
+OGNEN
+nohtyP
+,avaJ
+,snoitatupmoc
+cfiiceps
+mrofrep
+ot
+sthgiewtes
+gnitpircS
+,snoruen
+gnikips
+dna
+desab-etar
+htob
+sesu
+llew
+sa
+PDTS
+sesu
+enoN
+,++C
+:eroC
+UPC
+IPM
+dezilellaraP
+,smroftalp
+elpitlum
+rof
+esab
+edoc
+erutaM
+TSEN
+-retni
+nohtyP
+noitatnemelpmi
+-dom
+yticitsalp
+dna
+noruen
+ynam
+sedulcni
+NNyP
+,ecaf
+,reterpretni
+egaugnal
+noitalumis
+ni-tliub
+,sle
+troppus
+skrowten
+xelpmoc
+gnitaerc
+rof
+eludom
+rof
+troppus
+,nohtyp:eroc
+UPC
+dezilellaraP
+-uen
+elpitlum
+,sdohtem
+noitargetni
+elpitluM
+niarB
+-uen
+gninut
+-pus
+NNyP
+dezilellaraP
+,troppus
+-tolp
+nohtyp
+sesu
+,sledom
+yticitsalp
+dna
+nor
+sledom
+nor
+trop
+rof
+ylno
+troppus
+UPG
+noitatnemucod
+doog
+,segakcap
+gnit
+tnenopmoc
+gninut
+lareneG
+++C
+:eroc
+ADUC
+dezilellaraP
+-atnemelpmi
+UPGADUC
+tneicffie
+dna
+tsaF
+misLRAC
+-emarf
+gnirut
+,ADUC
+dna
+noitatnemelpmi
+UPG
+-rap
+UPG
+,slennahc
+noi
+yek
+rof
+troppus
+,noit
+gnisu
+krow
+ralimisxatnys
+sedulcni
+,krowemarf
+gninut
+lareneg
+dezilella
+sAE
+NNyP
+ot
+dnetnorf
+noisiv
+ADUC
+dezimitpo
+ylhgih
+,noslraC
+sirK
+yb
+snoitacilppA
+cihpromorueN
+rof
+gninut
+retemarap
+dna
+noitalumis
+detarelecca
+UPGPG:morF
+.ramhcirK
+ffeJ
+dna
+ttuD
+likiN
+,releyeB
+leahciM
+Page 181
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+Table 5.6: Protocols to verify Synaptic Plasticity Rules
+Protocol Description
+Pairing 60 pairs of pre and post-synaptic spikes with delay of
+Protocol t = t t are conducted with repetition frequency
+post pre
+ = 1Hz
+FDPP altering the pairing repetition frequency alters the to-
+tal change in weight of synapse.
+Triplet 60 triplets of spikes that are repeated after = 1Hz.
+Protocol first pattern is composed of two pre and one post-
+synaptic spike in a pre-post-pre configuration. the two
+delays are t = t t and t = t t .
+1 post pre1 2 post pre2
+The second triplet pattern is analogous to the first
+but with two post synaptic spikes (post-pre-post) and
+the time delays are given by t = t t and
+1 post1 pre
+ t = t t
+2 post2 pre
+Extra A third spike is added either pre or post-synaptically to
+Triplet the pre-post spike pairs, to form a triplet. This triplet
+Protocol is repeated 60 times at 0.2 Hz to induce synaptic weight
+changes. t = t t which is the timing difference
+1 post pre
+between two most left pre-post or post-pre spike pairs,
+and t = t t which is the timing difference
+2 post pre
+between two most right pre-post or post-pre spike pairs.
+Quadruplet 60 quadruplets of spikes repeated at frequency of =
+Protocol 1Hz. The quadruplet is composed of either a post-pre
+pair with a delay of t = t t < 0 precedes
+1 post1 pre1
+a pre-post pair with a delay of t = t t > 0
+2 post2 pre2
+with a time T > 0, or pre-post pair with a delay of
+ t = t t > 0 precedes a post-pre pair with
+2 post2 pre2
+a delay of t = t t < 0 with a time T < 0,
+1 post1 pre1
+t +t t +t
+pre2 post2 pre1 post1
+where T = 
+2 2
+Poissonian Pre-synaptic and Post-synaptic spike trains are gen-
+Protocol erated as poissonian spike trains with fringe rate of
+ and , respectively. In these spike trains the Inter
+pre post
+Spike Interval (ISI) are random poissonian values.
+1 FDPP stands for Frequency-dependent Pairing Protocol.
+2 source: (Rahimi Azghadi et al., 2013)
+Page 182
+
+Appendix II
+The pseudocode for Leabra is given here, showing the pieces of
+the algorithm
+There is a single learning equation, derived from a very detailed model of
+spiketimingdependentplasticity(STDP)byUrakuboetal, 2008, thatpro-
+duces a combination of Hebbian associative and error-driven learning. For
+historical reasons, we call this the XCAL equation (eXtended Contrastive
+AttractorLearning), anditisfunctionallyverysimilartotheBCMlearning
+rule developed by Bienenstock, Cooper & Munro (Rahimi Azghadi et al.,
+2013).
+The essential learning dynamic involves a Hebbian co-product of send-
+ing neuron activation times receiving neuron activation, which biologically
+reflects the amount of calcium entering through NMDA channels, and this
+co-product is then compared against a floating threshold value. To pro-
+duce the Hebbian learning dynamic, this floating threshold is based on a
+long-term running average of the receiving neuron activation. This is the
+key idea for the BCM algorithm. To produce error-driven learning, the
+floating threshold is based on a much faster running average of activation
+co-products, which reflects an expectation or prediction, against which the
+instantaneous, later outcome is compared.
+ Iterate over minus ( ), plus (+), and update (++) phases of settling
+for each event.
+* At start of settling:
+- For non-PFC/BG units, initialize state variables (activa-
+tion, v , etc).
+m
+183
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+- Apply external patterns (clamp input in minus, input &
+output, external reward based on minus-phase outputs).
+- Computenetinputscalingterms(constants, computedhere
+so network can be dynamically altered).
+- Optimization: compute net input once from all static acti-
+vations (e.g., hard-clamped external inputs).
+* During each cycle of settling, for all non-clamped units:
+- Compute excitatory netinput (g (t), aka eta or net).
+e j
+ sender-based optimization by ignoring inactives.
+- Compute kWTA inhibition for each layer, based on gQ:
+i
+ Sort units into two groups based on gQ: top k and re-
+i
+maining k +1 > n.
+ If basic, find k and (k+1)th highest If avg-based, com-
+pute avg of 1 > k & k +1 > n.
+ Set inhibitory conductance g from gQ and gQ +1
+i k k
+- Compute point-neuron activation combining excitatory in-
+put and inhibition
+* After settling, for all units, record final settling activations as
+either minus or plus phase (y ory+)
+j j
+ After both phases update the weights (based on linear current weight
+values), for all connections:
+* Computeerror-drivenweightchangeswithCHLwithsoftweight
+bounding
+* Compute Hebbian weight changes with CPCA from plus-phase
+activations
+* Compute netweightchangeas weighted sumof error-driven and
+Hebbian
+* Increment the weights according to net weight change.
+Page 184
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+Table 5.7: Key parameters of the Leabra Unit
+Variable Description
+act activation sent to other units
+act nd non-depressed activation prior to application of any
+short-term plasticity
+net raw raw netinput, prior to time-averaging
+net time-averaged excitatory conductance (net input)
+gc i inhibitory conductance, computed from FFFB inhibi-
+tion function typically
+I net net current, combining excitatory, inhibitory, and leak
+channels
+v m membrane potential
+v m eq equilibrium membrane potential not reset by spikes 
+just keeps integrating
+adapt adaptation current
+avg ss super-short term running average activation
+avg s short-term running average activation, integrates over
+avg s, represents plus phase learning signal
+s
+avg m medium-term running average activation, integrates
+over avg , represents minus phase learning signal
+s
+avg l long-term running average activation, integrates over
+avg , drives long-term floating average for Hebbian
+m
+learning
+avg l lrn how much to use the avg based Hebbian learning for
+l
+this receiving unit s learning in addition to the ba-
+sic error-driven learning this is dynamically updated
+based on the avg factor, so that this Hebbian learning
+l
+constraint can be stronger as a unit gets too active and
+needs to be regulated more strongly.
+avg s eff effective avg value used in learning includes a small
+s
+fraction (.1) of the avg value, for reasons explained
+m
+below.
+Units are connected via synapses parameterized with the following vari-
+ables. These are actually stored in an optimized vector format, but the
+LeabraCon object contains the variables as a template.
+Page 185
+
+Chapter 5. Discussion, Conclusion, Future Work, and Outlook
+Table 5.8: Synapse Parameters
+Variable Description
+wt net effective synaptic weight between objects subject
+to contrast enhancement compared to fwt and swt
+dwt delta-wt change in synaptic weights due to learning
+fwt fast weight used for advanced fast and slow weight
+learning dynamic otherwise equal to swt stored as
+non-contrast enhanced value
+swt slow weight standard learning rate weight stored as
+non-contrast enhanced value
+Page 186

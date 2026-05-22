@@ -1,0 +1,1452 @@
+112
+CHAPTER 4
+DESIGN OF OPTIMIZED PID CONTROLLER - HALF CAR
+4.1 INTRODUCTION
+Previous chapters present the design of controllers to enhance the
+travel comfort to the passengers with a QC model which represents one
+quarter of a vehicle ( i.e., one wheel and it s associated parts). In order to
+analyze the system with increased complexity, in this chapter, half of the
+vehicle (i.e., two wheels one front and rear on the same side and associated
+parts) has been taken. Since the front and rear of a vehicle are connected with
+mechanical linkages, there will be dependent time responses both in front and
+rear. Next to QC, Half Car (HC) models are frequently used for suspension
+system analysis and design of controllers as they are simple and can capture
+many of the important characteristics of the full car model (Krtolica & Hrovat
+1990; Malcolm C. Smith & Fu-Cheng Wang 2002; ShinqJen Wn et al 2004;
+Kashtiban et al 2009; Chiou-Jye Huang et al 2010; Haiping Du et al 2012;
+Yanfei Jin & Xuan Luo 2013 and Weichao Sun et al 2014).
+4.2 MATHEMATICAL MODEL HALF CAR
+A simple HC semi active suspension model with two Degrees of
+Freedom (DOF) has been used by Ihsan et al (2009). In this study a HC active
+suspension model with 4 DOF (Yahaya & Jahari 2005) which represents the
+combination of two QC models ie. one front wheel, one rear wheel and the
+associated axle parts of a car as shown in Figure 4.1 has been taken. It 1
+2
+1
+
+113
+includes sprung mass m , front unsprung mass m , rear unsprung mass m ,
+s uf ur
+front suspension damping coefficient c , rear suspension damping coefficient
+sf
+c , front suspension stiffness k , rear suspension stiffness k , front tyre
+sr sf sr
+damping coefficient c , rear tyre damping coefficient c , front tyre stiffness
+tf tr
+k , rear tyre stiffness k , pitch moment of inertia I , distance of front axle to
+tf tr p
+sprung mass Center of Gravity (CG) L , distance of rear axle to sprung mass
+f
+CG L, front actuator force F and the rear actuator force F .
+r af ar
+Figure 4.1 Half car model
+y , are the vertical displacement and the pitch angle of the sprung
+s
+mass at the CG, y , y are the vertical displacement of front and rear
+sf sr
+suspensions, y , y are the unsprung mass displacements and y , y are the
+uf ur tf tr
+tyre displacements at the front and rear. It is assumed that the HC model
+system is linear, always the tyres having contact with road and the forces due
+1
+3
+to moment and backlash in various joints, linkages and gear are neglected.
+1
+
+114
+By applying force balancing equations on the HC model, the
+mathematical model of the system which describes the mathematical
+relationships among the elements can be written as,
+[ k (y y ) c (y y ) k (y y ) c (y y ) F ]
+y tr ur tr sr ur sr sr ur sr tr ur tr ar (4.1)
+ur m
+ur
+[ k (y y ) c (y y ) k (y y ) c (y y ) F ]
+y tf uf tf sf uf sf sf uf sf tf uf tf af (4.2)
+uf m
+uf
+ [k (y y ) k (y y ) c (y y ) c (y y ) F F ]
+y sr sr ur sf sf uf sr sr ur sf sf uf ar af (4.3)
+s m
+s
+ L [(c (y y ) k (y y )] L [k (y y ) c (y y )] L F L F
+ r sr sr ur sr sr ur f sf sf uf sf sf uf f af r ar
+I
+p
+(4.4)
+y y L (4.5)
+sr s r
+y y L (4.6)
+sf s f
+For passive suspension system, the control forces in the front and
+rearF and F are equal to 0. MATLAB Simulink software has been used to
+af ar
+develop the block diagram representation of the above mathematical model of
+HC.
+4.3 PID CONTROLLER
+In HC model, to reduce the effect of road disturbance input, as in
+case of the QC model, four HC suspension variables such as Suspension
+Deflection (SD) (y -y ), Sprung mass Velocity (SV) (y ) at the front,
+f sf uf f sf
+Suspension Deflection (SD) (y -y ) and Sprung mass Velocity (SV ) (y )
+r sr ur r sr
+at the rear are given as feedback to the controllers and the same is shown in
+Figure 4.2. The feedback gains at the front and rear are G ,G ,G and G
+ef vf er vr 1
+4
+1
+
+115
+respectively. The output control signals are amplified by the gains G ,G in
+uf ur
+the front and rear and then given as the input to the actuators. In this work, the
+nonlinear dynamics of actuator is not considered and the gain of the linear
+actuator is taken as G in the front and G in the rear. The actuator active
+af ar
+force F and F are the additional input to the system which are proportional to
+af ar
+the controller outputs in the front and rear to have better comfort.
+SV
+r
+SYSTEM
+SD
+r
+SV
+F f
+af
+SD
+f
+F
+ar
+PID 2r G vr
+G G
+ar ur
+P ID 1r G er
+PID 2f G vf
+G G
+af uf
+PID 1f G ef
+Figure 4.2 Block diagram representation with PID controller Half Car
+1
+5
+1
+
+116
+The transfer function representation of parallel form of PID
+controller with derivative filter (Sumit Kumar Pandey & Vijaya Laxmi 2014)
+is given by
+Gc (s) kp ki ( 1 ) kd ( Nd s ) (4.7)
+s s 
+Nd
+where Gc(s) is the controller output
+k is the proportional gain
+p
+k is the integral gain
+i
+k is the derivative gain
+d
+N is the filter coefficient
+d
+s is the Laplace operator
+4.4 OPTIMIZATION BASED CONTROLLERS
+For the optimization of RMS value of body acceleration (y ), both
+s
+in front and rear, the RMS value of body acceleration (ie.y andy ) are taken
+sf sr
+as the performance index and is shown in Figure 4.3. The objective is to find
+the tuning parameters of PID PID , PID and PID controllers to minimize
+1f, 2f 1r 2r
+the cumulative RMS value of body acceleration signal (y ). In other words,
+s
+1 T
+MinimizeJ (K)= y 2dt (4.8)
+s
+T
+0
+where T is the total time period.
+1
+6
+1
+
+117
+SV
+r
+SYSTEM SD
+r
+SV
+F f
+af
+SD
+f
+F
+ar
+PID 2r G vr
+OA
+G
+ar
+G
+ur
+PID 1r G er
+PID 2f G vf
+G G OA
+af uf
+PID 1f G ef
+Figure 4.3 Block diagram representation for closed loop system with
+optimization based PID controller
+The tuning parameters of the four PID controllers [ k k , k N , k k ,
+p1f, i1f d1f, 1f p2f, i2f
+k , N k k , k N ,k k , k N ] represent an individual K both in
+d2f 2f, p1r, i1r d1r, 1r p2r, i2r d2r, 2r
+front and rear suspensions.
+Hence there are sixteen members in a solution and totally sixteen
+parameters. The fitness function f is the performance index J (K).
+f = J(K) (4.9)
+The Hybrid optimization algorithms such as Differential Evolution
+based Biogeography Based Optimization (DEBBO) (Aniruddha Bhattacharya
+& Chattopadhyay 2011) and Fish Swarm based on Differential Evolution
+(FSDE) (Zhang Da-bin 2013) which accelerates the convergence speed of
+optimization and improves the accuracy of results in a QC active suspension
+1
+7
+1
+
+118
+system, have been used for the optimization in case of the HC active
+suspension system.
+4.5 SIMULATION RESULTS
+The parameters of the HC model taken from (Avesh & Srivastava
+2012) are listed below.
+Sprung mass (m ) : 430 kg
+s
+Pitch moment of inertia (I ) : 600 kgm2
+p
+Front unsprung mass (m ): 30 kg
+uf
+Rear unsprung mass (m ): 25 kg
+ur
+Front suspension damping coefficient (c ) : 500Ns/m
+sf
+Rear suspension damping coefficient (c ) : 400Ns/m
+sr
+Front tyre damping coefficient (c ) : 24Ns/m
+tf
+Rear tyre damping coefficient (c ) : 24Ns/m
+tr
+Front suspension stiffness (k ) : 6666.67N/m
+sf
+Rear suspension stiffness (k ) : 10000N/m
+sr
+Front tyre stiffness (k ) : 152N/m
+tf
+Rear tyre stiffness (k ) : 152N/m
+tr
+Distance of front axle to sprung mass CG (L) : 0.871m
+f
+Distance of rear axle to sprung mass CG (L ): 1.469m
+r
+The HC passive and active suspension systems described in section
+1
+4.2 with different controllers discussed in further sections are simulated using 8
+1
+
+119
+MATLAB Simulink environment with front road input y and a 0.84 sec time
+tf
+delayed (Avesh & Srivastava 2012) rear road input y when the vehicle
+tr
+moves at a speed of 10km/hr over the road input.
+The design of controller for the HC suspension system has been
+done with the dual bump road input having height 0.06m and 0.03m at the
+front and is shown in Figure 4.4. At the rear, the road input having a delay of
+0.84sec with respect to front has been taken. The system outputs such as body
+acceleration (m/s2), PSD of body acceleration (m2sec-4/Hz), suspension
+deflection of front (m), suspension deflection of rear (m), tyre deflection of
+front (m), tyre deflection of rear (m) and sprung mass displacement (m) have
+been compared and the RMS values of body acceleration also have been
+compared and tabulated.
+0.08
+Front Road Input
+Rear Road Input
+0.07
+0.06
+)m
+( edu 0.05
+tilpm
+A0.04
+tupnI
+dao 0.03
+R
+0.02
+0.01
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.4 Dual bump road input
+Design of PID controllers has been carried out using robust
+response tuning in MATLAB Simulink environment. The lower and upper
+bounds of PID controller tuning parameters are selected for performing the
+optimization based on this tuned values. For optimization using hybrid
+algorithms, the following parameters have been selected. 1
+9
+1
+
+120
+ Parameter Initialization for DEBBO
+Number of decision variables : 16
+Population size : 100
+The max. species count S : 2000
+max
+Migration probability : 1
+Mutation probability : 0.05
+Selectiveness parameter : 2
+Max migration rate I : 1
+Max emigration rate E : 1
+Step size used for numerical integration : 1
+Lower bound and Upper bound for immigration probability per
+gene: [0.01, 1]
+Number of trials : 100
+Scaling factor Fs : 0.5
+Crossover constant CR : 0.5
+ Parameter Initialization for FSDE
+The FS and DE parameters for optimization are selected as listed
+below.
+Number of decision variables : 16
+2
+Scaling factor Fs : 0.6 0
+1
+
+121
+Crossover constant CR : 0.6
+Visual : 300
+Step : 100
+Crowd factor : 0.05
+try_number : 5
+Number of parameter vectors in each population N : 100
+f
+The RMS value of body acceleration convergence characteristics
+for the best results with hybrid DEBBO and FSDE are shown in Figure 4.5.
+Compared to DEBBO, FSDE attains the minimum quickly.
+25
+n
+o
+it
+a r 20
+e
+le
+c
+c
+A 15
+y
+d
+o
+B FSDE
+f
+10
+o
+e DEBBO
+u
+la 5
+v
+S
+M
+R 0
+0 20 40 60 80 100 120
+No. of iterations
+Figure 4.5 Statistics of the search process
+The PID tuning parameter values obtained initially by robust
+response method of tuning, the selection of bounds for performing the
+optimization and the DEBBO tuned PID (DEBBOPID) and FSDE tuned PID
+(FSDEPID) controller tuning parameters are tabulated in Table 4.1. The
+corresponding simulated time responses of the system are shown in Figure 4.6
+2
+1
+- Figure 4.12. The RMS values are listed in Table 4.2.
+1
+
+122
+Table 4.1 Tuned PID controller parameters
+PID Robust response Bounds Tuning Algorithm
+Parameters tuning
+Lower Upper DEBBOPID FSDEPID
+k 894.574 600 1000 788.292 725.8891
+p1f
+k 0.03475 0.01 1 0.0648 0.76030
+i1f
+k 1.14198 1 5 1.2844 1.28723
+d1f
+N 11.2127 5 30 10.349 22.278
+1f
+k 1.0493 0.5 10 1.349 2.13170
+p2f
+k 0.0079 0.001 1 0.00234 0.02621
+i2f
+k 28.093 20 30 26.328 24.1329
+d2f
+N 154.931 100 200 162.29 101.8262
+2f
+k 688.134 400 750 620.373 533.4342
+p1r
+k 0.0267 0.01 1 0.0322 0.3017
+i1r
+k 0.8784 0.1 2 0.83465 0.52425
+d1r
+N 8.6252 5 10 9.67 6.28026
+1r
+k 0.8072 0.01 1 0.956 0.1271
+p2r
+k 0.0061 0.001 1 0.005324 0.0033
+i2r
+k 21.6100 20 50 25.67 27.182
+d2r
+N 119.1777 100 250 128.089 143.1904
+2r
+0.08
+Passive
+0.06 PID
+DEBBOPID
+2)
+FSDEPID
+c e 0.04
+s
+/m
+(
+n 0.02
+o
+ita
+re 0
+le
+c
+c
+A-0.02
+y
+d
+o
+B-0.04
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.6 Comparison of body acceleration with passive, PID, 2
+2
+DEBBOPID and FSDEPID controllers - bump input
+1
+
+123
+-3
+x 10
+6
+Passive
+5
+PID
+)m 4 DEBBOPID
+(
+tn 3
+FSDEPID
+e
+m
+2
+e
+c
+a
+lp 1
+s
+id
+s
+0
+s
+a m-1
+g
+n-2
+u
+rp
+S-3
+-4
+-5
+0 1 2 3 4 5 6 7 8 9 10
+Time (sec)
+Figure 4.7 Comparison of sprung mass displacement with passive, PID,
+DEBBOPID and FSDEPID controllers - bump input
+0
+)
+m
+(
+tn-0.01
+o
+r
+f
+fo
+n-0.02
+o
+itc
+e
+lfe -0.03
+D
+n
+o-0.04
+is
+n Passive
+e
+p su-0.05 PID
+S DEBBOPID
+FSDEPID
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.8 Comparison of suspension deflection of front with passive,
+PID, DEBBOPID and FSDEPID controllers - bump input
+0.05 Passive
+PID
+0.04
+DEBBOPID
+)m
+0.03 FSDEPID
+(
+ra
+e 0.02
+r
+fo
+n 0.01
+o
+itc
+e 0
+lfe
+D
+n
+-0.01
+o
+is
+n-0.02
+e
+p
+su-0.03
+S
+-0.04
+-0.05
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.9 Comparison of suspension deflection of rear with passive,
+2
+PID, DEBBOPID and FSDEPID controllers - bump input 3
+1
+
+124
+-3
+x 10
+1.5
+Passive
+1 PID
+DEBBOPID
+)m
+FSDEPID
+(
+tn
+0.5
+o
+rf
+fo 0
+n
+o
+itc
+e-0.5
+lfe
+D
+e
+ry -1
+T
+-1.5
+-2
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.10 Comparison of tyre deflection of front with passive, PID,
+DEBBOPID and FSDEPID controllers - bump input
+-3
+x 10
+2
+Passive
+1.5 PID
+DEBBOPID
+)m
+1 FSDEPID
+(
+ra
+e
+r
+fo
+0.5
+n
+o 0
+itc
+e
+lfe-0.5
+D
+e
+ry -1
+T
+-1.5
+-2
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.11 Comparison of tyre deflection of rear with passive, PID,
+DEBBOPID and FSDEPID controllers - bump input
+-3
+10
+)z Passive
+4
+H /10 -4 PID
+-c DEBBOPID
+2m e s 10 -5 FSDEPID
+(
+n
+o -6
+ita 10
+re
+le -7
+c10
+c
+A
+y d o10 -8
+B
+fo
+-9
+D10
+S
+P
+-10
+10
+1 5 10 15
+Frequency (Hz)
+Figure 4.12 Comparison of PSD of body acceleration with passive, PID, 2
+4
+DEBBOPID and FSDEPID controllers - bump input
+1
+
+125
+Table 4.2 RMS values of the time responses of half car model with
+bump input
+Controller Sprung Mass Displacement Body Acceleration
+x10-4 (m) x10-5(m/s2)
+Without 2.85 22.264
+Controller
+(Passive)
+PID 0.663 9.283
+DEBBOPID 0.512 8.571
+FSDEPID 0.247 8.094
+Figure 4.6 shows that the peak value of body acceleration with the
+FSDEPID controller is higher than as that with the PID and DEBBOPID
+controllers. Figure 4.7 shows the sprung mass displacement with the
+FSDEPID controller is considerably reduced than the passive system in
+which it is oscillatory till 10sec. Figure 4.8 and Figure 4.9 show the
+suspension deflection of front and suspension deflection of rear which are
+within the static limit 0.08m and are shown in Figure 4.10 and 4.11. The tyre
+deflection in the front and rear are also within 1.8m. The PSD of body
+acceleration plot Figure 4.12, shows sufficient improvement with the
+FSDEPID controller in the low frequency region. Table 4.2 shows that the
+PID, DEBBOPID and FSDEPID controllers reduce the RMS value of body
+acceleration by 58.31%, 61.5% and 63.65% respectively. Compared to PID
+controller, DEBBOPID and FSDEPID controllers reduce the same by 7.7%
+and 12.84%.
+Further for robustness analysis of FSDEPID controller, as in case of
+QC, three kinds of road inputs such as sinusoidal input with an amplitude
+0.03m and frequency 2rad/sec, random input with 0.02m peak amplitude and
+a trapezoidal input with peak amplitude 0.02m for the front wheel and 0.84sec
+2
+time delayed input for the rear wheel are considered. 5
+1
+
+126
+ Sinusoidal Input
+0.04
+Front Road Input Rear Road Input
+0.03
+)
+m
+( 0.02
+e
+d
+u
+tilp 0.01
+m
+A
+0
+tu
+p
+n
+I
+d
+-0.01
+a
+o
+R-0.02
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.13 Sinusoidal road input
+Figure 4.13 shows the sinusoidal input used for simulation.
+Figure 4.14 - Figure 4.20 show the simulation results such as the time
+responses of the system and PSD of body acceleration with this road input.
+The RMS values of sprung mass displacement and body acceleration are also
+tabulated in Table 4.3.
+0.03
+0.02
+2)
+c
+e
+s 0.01
+/m
+(
+n
+o 0
+ita
+re
+le
+c-0.01
+c
+A
+y
+d-0.02
+o
+B Passive
+-0.03 PID
+FSDEPID
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.14 Comparison of body acceleration with passive, PID and
+2
+FSDEPID controllers - sinusoidal input
+6
+1
+
+127
+-3
+x 10
+Passive
+15 PID
+)m
+FSDEPID
+(
+tn
+e m10
+e
+c
+a
+lp
+s iD 5
+s
+s
+a
+M
+g
+0
+n
+u
+rp
+S
+-5
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.15 Comparison of sprung mass displacement with passive, PID
+and FSDEPID controllers - sinusoidal input
+Passive
+0.05
+)m PID
+(
+tn
+0.04 FSDEPID
+o rf
+fo
+0
+0
+.
+.
+0
+0
+2
+3
+n
+o
+itc 0.01
+e
+lfe 0
+D
+n-0.01
+o
+is
+n-0.02
+e
+p
+su-0.03
+S
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.16 Comparison of suspension deflection of front with passive,
+PID and FSDEPID controllers - sinusoidal input
+0.015 Passive
+PID
+)m
+0.01
+FSDEPID
+(
+ra
+e
+r
+fo 0.005
+n
+o
+itc
+e 0
+lfe
+D
+n
+o is -0.005
+n
+e
+p
+su
+-0.01
+S
+-0.015
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.17 Comparison of suspension deflection of rear with passive,
+PID and FSDEPID controllers - sinusoidal input
+2
+7
+1
+
+128
+-3
+x 10
+1
+0.8
+)m 0.6
+(
+tn 0.4
+o
+rf
+fo
+0.2
+n o 0
+itc
+e lfe -0.2
+d
+e-0.4
+ry
+T-0.6
+Passive
+-0.8 PID
+FSDEPID
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.18 Comparison of tyre deflection of front with passive, PID and
+FSDEPID controllers - sinusoidal input
+-4
+x 10
+8
+Passive
+6 PID
+FSDEPID
+)m
+4
+(
+ra
+e
+r fo 2
+n
+o
+itce 0
+lfe
+D
+e-2
+ry
+T
+-4
+-6
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.19 Comparison of tyre deflection of rear with passive, PID and
+FSDEPID controllers - sinusoidal input
+-2
+10
+)z Passive
+4 -c H /10 -4 P FS ID DEPID
+e
+s
+2m
+-6
+(
+n
+10
+o
+ita
+re10 -8
+le
+c
+c
+A -10
+y10
+d
+o
+B
+fo10 -12
+D
+S
+P
+-14
+10
+1 5 10 15
+Frequency (Hz)
+Figure 4.20 Comparison of PSD of body acceleration with passive, PID 2
+8
+and FSDEPID controllers - sinusoidal input
+1
+
+129
+Table 4.3 RMS values of the time responses of half car model with
+sinusoidal input
+Controller Sprung Mass Displacement Body Acceleration
+x10-4 (m) x10-5(m/s2)
+Without 7.783 15.82
+Controller
+(Passive)
+PID 0.928 1.6606
+FSDEPID 0.0635 1.3921
+Figure 4.14 shows the reduction in body acceleration by the
+designed controllers. The sprung mass displacement of the system with
+FSDEPID controller is very much less than as that of a passive system and the
+same is shown in Figure 4.15. The suspension deflection in the front and rear
+suspensions shown in Figure 4.16 and 4.17 as well as the tyre deflection in the
+front and rear suspensions shown in Figure 4.18 and 4.19 are within the static
+limits. The travel comfort enhancement by the designed controllers is shown
+in Figure 4.20. Table 4.3 also shows the ability of controller to reduce the
+RMS value of body acceleration to a great extent. Compared to passive
+suspension system, body acceleration has been reduced by 89.9% and 91.2%
+by PID and FSDEPID controllers.
+2
+9
+1
+
+130
+ Random Input
+Front Road Input Rear Road Input
+0.025
+0.02
+0.015
+)m
+(
+e du 0.01
+tilp
+m 0.005
+A
+tu
+p nI
+d
+0
+ao
+R-0.005
+-0.01
+-0.015
+-0.02
+0 1 2 3 4 5 6 7 8 9 10
+Time (sec)
+Figure 4.21 Random road input
+The simulation results with random road input as shown in Figure
+4.21 are given in Figure 4.22 - 4.28. The corresponding RMS values are
+tabulated in Table 4.4.
+0.08 Passive
+PID
+FSDEPID
+0.06
+2c ) 0.04
+es/m
+(
+n 0.02
+o
+ita
+re
+lec 0
+c
+A
+y
+d o-0.02
+B
+-0.04
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.22 Comparison of body acceleration with passive, PID and
+FSDEPID controllers - random input
+3
+0
+1
+
+131
+-4
+x 10
+16
+14
+)m12
+(
+tn
+e m10
+e
+c
+a lp 8
+s
+id
+s 6
+sa
+m
+g 4
+n
+u
+rp
+S 2 Passive
+PID
+0 FSDEPID
+-2
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.23 Comparison of sprung mass displacement with passive, PID
+and FSDEPID controllers - random input
+-4
+x 10
+Passive
+6
+PID
+)m FSDEPID
+(
+tn
+4
+o
+rf
+fo 2
+n
+o
+itc
+e 0
+lfe
+D
+no-2
+is
+ne
+p
+su-4
+S
+-6
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.24 Comparison of suspension deflection of front with passive,
+PID and FSDEPID controllers - random input
+0.06
+Passive PID FSDEPID
+0.04
+)m
+(
+rae 0.02
+r
+fo
+n
+o 0
+itce
+lfe
+D-0.02
+no
+isne-0.04
+p
+su
+S
+-0.06
+-0.08
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.25 Comparison of suspension deflection of rear with passive,
+3
+PID and FSDEPID controllers - random input 1
+1
+
+132
+-4
+x 10
+6 Passive
+PID
+4 FSDEPID
+)m
+(
+tn
+o 2
+rf
+fo
+n o 0
+itce
+lfe
+D-2
+e
+ry
+T-4
+-6
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.26 Comparison of tyre deflection of front with passive, PID and
+FSDEPID controllers - random input
+-3
+x 10
+1.5 Passive
+PID
+FSDEPID
+1
+)m
+(
+ra 0.5
+e
+r
+fo
+n 0
+o
+itce
+lfe -0.5
+D
+e
+ry -1
+T
+-1.5
+-2
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.27 Comparison of tyre deflection of rear with passive, PID and
+FSDEPID controllers - random input
+10-3
+Passive
+10-4 P
+FS
+ID
+DEPID
+2
+4-
+m
+)
+c
+z
+e
+H
+s
+/10-5
+( noitareleccA1 1
+0
+0
+-
+-
+7
+6
+ydoB
+fo D10-8
+SP
+10-9
+10-10
+1 5 10 15
+Frequency (Hz)
+Figure 4.28 Comparison of PSD of body acceleration with passive, PID 3
+2
+and FSDEPID controllers - random input
+1
+
+133
+Table 4.4 RMS values of the time responses of half car model with
+random input
+Controller Sprung Mass Displacement Body Acceleration
+x10-4 (m) x10-5(m/s2)
+Without Controller
+1.524 34.68
+(Passive)
+PID 0.125 20.37
+FSDEPID 0.0892 16.64
+From the results of the system obtained with random input shown
+in Figure 4.22 - Figure 4.28, and RMS vales listed in Table 4.4, it is clear that
+the FSDEPID controller works well in improving the ride comfort by
+reducing the sprung mass displacement. Figure 4.22 shows the ability of
+FSDEPID controller in reducing the body acceleration. Figure 4.24 - Figure
+4.27 show the suspension and tyre deflections at the front and rear are within
+the static limits. The PSD of body acceleration with FSDEPID controller
+shown in Figure 4.28 is comparatively good and it indicates the ability of
+guaranteeing the travel comfort. Table 4.4 indicates the performance
+comparison of both the controllers. The RMS value of both sprung mass
+displacement and body acceleration are reduced by 28.64% and 18.31%
+compared to PID controller.
+ Trapezoidal Input
+Figure 4.29 shows the trapezoidal road input which imitate a road
+reflector paved on the road used for simulation.
+3
+3
+1
+
+134
+0.025
+Front Road Input Rear Road Input
+0.02
+)
+m
+(
+e
+d
+u0.015
+tilp
+m
+A
+tu
+p
+n 0.01
+I
+d
+a
+o
+R
+0.005
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.29 Trapezoidal road input
+0.03 Passive
+PID
+) FSDEPID
+2 c 0.02
+e
+s
+/
+m
+(
+n
+0.01
+o
+i
+ta
+re 0
+le
+c
+c
+A
+y
+-0.01
+d
+o
+B
+-0.02
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.30 Comparison of body acceleration with passive, PID and
+FSDEPID controllers trapezoidal input
+3
+4
+1
+
+135
+0.02
+Passive
+) 0.015 PID
+m FSDEPID
+(
+tn
+e 0.01
+m
+e
+c
+a lp 0.005
+s
+iD
+s 0
+s
+a
+M
+g-0.005
+n
+u
+rp
+S -0.01
+-0.015
+0 1 2 3 4 5 6 7 8 9 10
+Time (sec)
+Figure 4.31 Comparison of sprung mass displacement with passive, PID
+and FSDEPID controllers - trapezoidal input
+-4
+x 10
+8
+Passive
+)m 6 PID
+(
+tn
+FSDEPID
+o 4
+rf
+fo
+n 2
+o
+itc
+e lfe 0
+d
+n o-2
+is
+n
+e
+p-4
+su
+S
+-6
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.32 Comparison of suspension deflection of front with passive,
+PID and FSDEPID controllers - trapezoidal input
+-4
+x 10
+6
+Passive
+)m
+(
+ra
+4
+P
+FS
+ID
+DEPID
+e
+r
+fo 2
+n
+o
+itc
+e 0
+lfe
+D
+n o-2
+is
+n
+e
+p
+su-4
+S
+-6
+0 1 2 3 4 5 6 7 8 9 10
+Time (sec)
+Figure 4.33 Comparison of suspension deflection of rear with passive,
+PID and FSDEPID controllers - trapezoidal input
+3
+5
+1
+
+136
+0.02
+Passive
+0.015 PID
+)m FSDEPID
+(
+tn
+0.01
+o
+rf
+fo
+0.005
+n o 0
+itc
+e lfe -0.005
+D
+e -0.01
+ry
+T
+-0.015
+-0.02
+0 1 2 3 4 5 6 7 8 9 10
+Time (sec)
+Figure 4.34 Comparison of tyre deflection of front with passive, PID and
+FSDEPID controllers - trapezoidal input
+0.2 Passive
+PID
+0.15 FSDEPID
+)m
+0.1
+(
+ra
+e r
+fo
+0.05
+n
+o itc 0
+e
+lfe
+d-0.05
+e
+ry
+T -0.1
+-0.15
+-0.2
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 4.35 Comparison of tyre deflection of rear with passive, PID and
+FSDEPID controllers - trapezoidal input
+-2
+10
+)z
+H Passive
+4/ -4 PID
+-c
+e
+10
+FSDEPID
+s
+2m
+(
+n10
+-6
+o
+ita
+re
+le
+c10
+-8
+c
+A
+y
+d -10
+o10
+B
+fo
+D -12
+S10
+P
+1 5 10 15
+Frequency (Hz)
+Figure 4.36 Comparison of PSD of body acceleration with passive, PID
+3
+and FSDEPID controllers - trapezoidal input 6
+1
+
+137
+Table 4.5 RMS values of the time responses of half car model with
+trapezoidal input
+Sprung Mass Body Acceleration
+Controller
+Displacement x10-4 (m) x10-5(m/s2)
+Without Controller (Passive) 46.89 8.215
+PID 1.245 1.911
+FSDEPID 0.389 0.639
+Figure 4.30 shows that the FSDEPID controller reduces the peak
+value of body acceleration compared to passive system and active system
+with PID controllers with trapezoidal kind of road disturbance. Figure 4.31
+shows the sprung mass displacement with various controllers. Figure 4.32 and
+Figure 4.33 show the suspension defection at front and rear are within the
+static limits. Figure 4.34 and Figure 4.35 show the tyre defection at front and
+rear are within the static limits. Figure 4.36 shows the comparison of PSD of
+body acceleration with the two controllers and the best reduction is obtained
+with the FSDEPID controller in the human sensitive frequency range 4-8 Hz.
+Table 4.5 highlights the effectiveness of the FSDEPID controller in reducing
+the RMS value of the body acceleration by 66.56% compared to PID
+controller in enhancing the comfort to the passengers.
+4.6 CONCLUSION
+DEBBO and FSDE optimized PID controllers have been designed
+for HC model. Among them FSDEPID controller enhances the travel comfort
+with dual bump road input disturbance and further it has been robustness
+checked with sinusoidal, random and trapezoidal kind of road disturbances
+and proved so. The computational time for attaining the optimum is more as
+the system is complex compared to QC model and requires more effort to
+tune the controller. The next chapter deals with the intelligent approaches for
+3
+the design of controllers for HC model. 7
+1

@@ -1,0 +1,458 @@
+145
+CHAPTER 5
+EXPERIMENTATION OF DMDM MANIPULATOR
+5.1 INTRODUCTION
+A detailed experimental procedure adopted in this investigation is
+presented in this chapter. Further, realisation of mechanical and electronic
+hardware architecture of DMDM manipulator and control software for
+trajectory generation is also discussed. Unmanned Ground Vehicle (UGV) is
+controlled from base vehicle through WLAN. One of the major roles of UGV
+is to detect land mines in the battlefield. The main work of detecting mines is
+done by Ground penetrating radar (GPR). The analytical methods and
+numerical algorithms framed in this work for generating the required
+trajectory within constrained envelope, has been discussed in the previous
+chapters. This chapter focuses on realization of the DMDM mechanical and
+electronic hardware and embedded system for validating the developed
+straight line Cartesian trajectories.
+5.2 SYSTEM DESCRIPTION
+A single 5 DoF arm as shown in Figure 5.1 (a) is primarily consists
+of joints as below
+(cid:120) Turret joint assembly
+(cid:120) Back arm joint assembly:
+(cid:120) Fore arm joint assembly
+
+146
+(cid:120) Linear actuator joint assembly.
+(cid:120) Roll joint assembly
+(cid:120) Hinge joint based on kinematic analysis outcome a passive
+joint has been incorporated as shown in Figure 5.1 (b) and two
+such manipulators as shown in Figure 5.2 constitutes the
+DMDM manipulator developed based on the kinematic
+synthesis as discussed in earlier chapters.
+(a)
+(b)
+Figure 5.1 (a) DMDM manipulator Single 5 DoF arm (b) Inclusion of
+passive hinge joint for DMDM manipulator
+
+147
+Figure 5.2 DMDM manipulator hardware
+5.2.1 Description of Manipulator Joints
+5.2.1.1 Turret joint assembly
+The turret joint as in Figure 5.3 is that part of manipulator arm which
+is fixed to the UGV and which imparts yaw motion to manipulator assembly
+and in turn to the end effector (GPR).. A brief on the design parameters of
+turret :
+(cid:120) Mass to be actuated 250kg (arm self mass and pay load mass)
+(cid:120) Torque required 900N-m (max)
+(cid:120) Angular displacement +40 to -40 deg
+(cid:120) Time for displacement 8 to 10 secs
+(cid:120) The worm-worm wheel gear box used in this joint is fixed with a
+BLDC Servo motor as the prime mover. The feedback mechanism used is a
+rotary absolute encoder
+Figure 5.3 DMDM manipulator Turret joint
+
+148
+5.2.1.2 Back Arm (BA) assembly
+This assembly as in Figure 5.4 is a rotary actuator which imparts
+elevation to the back arm. This actuator takes the maximum load of the
+system. This assembly is also a worm -worm wheel gear box is fixed with a
+BLDC geared servo motor as the prime mover. The feedback mechanism used
+is a rotary absolute encoder. The net sweep for the BA is approximately 180 .
+This is because BA is responsible to bring the GPR, which is in home position
+on the top of the UGV, to the position deployed above the ground with a gap
+of 300mm. The gear box has ratio of 1:50 and has an efficiency of
+approximately 55-60%. BA assembly has angular displacement is 180 .
+Figure 5.4 DMDM manipulator Back arm joint
+5.2.1.3 Fore Arm (FA) assembly
+The construction of the FA as in Figure 5.5 is exactly similar to that
+of the BA actuator assembly. The FA is that part of manipulator arm which is
+fixed to the back arm, the other end of which is fixed to the BA actuator. The
+FA imparts elevation motion to the mine sensor, through the liner actuator
+which is coupled the FA.
+
+149
+5.2.1.4 Linear Actuator (LA) assembly
+As mentioned above the LA assembly as in Figure 5.5 is directly
+coupled with the FA gear box. The purpose of LA assembly is to impart
+relative translatory motion to the end effector payload of DMDM
+manipulator. This relative motion is required between the two LA to align the
+mine sensor with the ground profile and maintain ground clearance.
+The LA has a stroke of approx 400mm and is driven by BLDC
+Servo motor. The LA is made of ball screw nut assembly and the Ball Screw
+Size is M 25 x 5 P (Pitch) with a bush bearing in the front to take up any cross
+loads experienced by the LA. The outer body of the LA is made of aluminum
+casting. At the end of the LA, roll gear box assembly is fixed. A linear
+potentiometer is used for getting the necessary feedback of the linear
+movement of the LA joint.
+Figure 5.5 DMDM manipulator Fore arm and linear joint
+5.2.1.5 Roll joint assembly
+This roll joint assembly as shown in Figure 5.6 is fixed at the end of
+the LA assembly. The roll joint assembly ensures smooth operation of the
+
+150
+side scanning straight line motion. It is also a worm-worm wheel gear box
+assembly which is supported by angular contact bearings at either ends.
+Figure 5.6 DMDM manipulator Roll joint
+5.2.2 Working Principle of DMDM Manipulator for Mine Detection
+The DMDM manipulator is integrated with the GPR and generally
+will be in folded home position. When the GPR has to carry out the mine
+detection mission it is deployed using the generated trajectory. The back arm
+joint is used for deployment and folding back of DMDM manipulator. The
+turret joint is used for side scanning straight line trajectory of the DMDM
+manipulator to detect any mines within 750 mm on each side of the UGV and
+provides steer ability of the UGV for mine free safe path.
+5.2.3 Brushless DC (BLDC) Servo Motor Specifications
+The detailed specifications of the BLDC servo motors used and the
+features are shown in Figure 5.7 below and elaborated in forth coming
+manipulator actuation mechanism section.
+
+151
+Figure 5.7 BLDC servo motor with servo drive
+Brushless DC motors with Hall Feedback
+Capacity : 40 to 750 watts
+RPM : 3000 rpm
+Torque : 0.63 Nm to 2.8 Nm
+Frame Size : 40 mm to 80 mm
+5.3 EXPERIMENTATION
+Experimentation of DMDM arm is accomplished by a multi axes
+ARM processor based controller with pulse width modulation (PWM) by a
+servo control module. Figure 5.8 shows the interface details of ARM
+processor and FPGA for motor control, Figure 5.9 shows the DMDM
+manipulator with GPR integrated to UGV and Figure 5.10 shows the scheme
+of ARM processor based controller with Graphical User Interface (GUI). The
+inverse kinematic algorithm is ported to the controller. The current pose of
+each joint is obtained from absolute encoders in the joint actuator. Command
+is fed to processor to scan the right and left extremes at 750mm linearly.
+
+152
+Figure 5.8 Main control unit of Motor drive
+Figure 5.9 DMDM manipulator Integrated to UGV
+The joints angular position signals found using NIM algorithm are
+converted to digital signals by 16 bit Resolver and given to Field
+Programmable Gate Array (FPGA) in Motor control board. The motor control
+Board consists of the two LPC 2917 (ARM) controllers and FPGA. This
+
+153
+board is responsible for generating PWM signals for ensuring the trajectory
+generation. It also reads the absolute encoder data from the motor driver
+board and processes it for generating the proper sequence of the PWM for
+trajectory generation. The electronic hardware set up is shown in Figure 5.10.
+5.4 ELECTRONIC HARDWARE SETUP
+The Figure 5.10 (a) and (b) shows the hardware setup to control the
+joint motors of DMDM manipulator.
+(a)
+Figure 5.10 (Continued)
+
+154
+(b)
+Figure 5.10 DMDM manipulator (a) schematic of electronic controller
+(b) Electronic Hardware setup
+By varying the voltage across the motor, one can control the
+speed of the motor. Variation of the motor voltage can be achieved by
+changing the duty cycle of the PWM signal. Torque is controlled by the
+amount of the current through the stator coils.
+5.4.1 Arm Microcontroller
+The LPC2468 (ARM processor) microcontroller is as shown in
+Figure 5.11, is used for multi-purpose communication applications and multi
+axes control. It incorporates a 10/100 Ethernet Media Access Controller
+(MAC), a USB full- speed Device/Host/OTG Controller with 4 kb of
+endpoint RAM, four UARTs, two Controller Area Network (CAN)
+channels, an SPI interface, two Synchronous Serial Ports (SSP), three I2C
+interfaces, and an I2S interface. The development board of LPC2468 is shown
+below in Figure 5.11.
+
+155
+Figure 5.11 Electronic Hardware Development Board
+5.4.2 Pulse Width Modulator (PWM)
+The PWM is based on the standard Timer block and inherits
+all of its features, although only the PWM function is pinned out on the
+LPC2468. The Timer is designed to count cycles of the system derived clock
+and optionally switch pins, generate interrupts or perform other actions when
+specified timer values occur, based on seven match registers. The PWM
+function is in addition to these features and is based on match register events.
+The Figure 5.12 and 5.13 shows the developer board to CAN Stepper board
+pin connection and CAN Transreceiver interface. The CAN DB9 connector is
+wired such that Pin 2 provides the CANL signal and Pin 7 provides the
+CANH signal from the TJA1040 CAN driver IC.
+
+156
+Figure 5.12 Electronic Hardware with CAN Interface and Stepper board
+Figure 5.13 CAN trans receiver with Development Board
+
+157
+The Figure 5.14 shows the change in frequency and pulse direction.
+There are ten BLDC motors fixed on the DMDM manipulator arm, five
+motors in the right arm and another five motors in the left arm. Speed and
+Direction of the BLDC motor are controlled using Arm Controller. BLDC
+motors are controlled by varying the frequency, pulse count and direction by
+giving digital input from the arm controller.
+Figure 5.14 Digital input value to change the frequency and pulse
+direction
+5.5 DMDM MANIPULATOR ACTUATION MECHANISMS
+Figure 5.15 and Table 5.1 illustrates details of the motors, gear
+boxes and feedback sensors used in the joints of turret, back arm, fore arm
+linear joint and roll joint of each arm in DMDM manipulator.
+
+158
+Joint 1: Turret
+Joint 2: Back arm
+Joint 3: Fore arm
+Joint 4: Linear actuator
+Figure 5.15 (Continued)
+
+159
+Joint 5: Roll
+Figure 5.15 DMDM manipulator - Actuation Mechanisms details
+Table 5.1 Details of joint motors and feedback sensors of DMDM
+manipulator
+Back and fore Turret and
+Joint name Roll
+arm Linear
+Motor Model BS70-1.3E BS70-0.7E LSR0020/L1-060
+Specification
+Sensor Type Encoder Encoder Resolver
+Nominal torque (Nm) 1.27 0.64 0.18
+Nominal speed (rpm) 3000 3000 6000
+Power (W) 400 200 113.09
+Nominal Voltage(V) 35 24 24
+Nominal current (A) 7.7 5.7 6.88
+Torque constant Kt (Nm/A) 0.127 0.113 0.03
+R (Ohm Ph-Ph) 0.26 0.38 0.34
+L (mH Ph-Ph) 1.2e-03 1.4e-03 1e-04
+Polar MI J (kgcm ) 4.35e-05 3e-05 8e-06
+The turret joint motor torque constant is 0.113 and nominal torque
+is 0.64 N-m. In experiment to arrive the torque value of motor the current
+value is measured and torque of motor is calculated during the straight line
+trajectory validation for DMDM manipulator which is presented in following
+sections.
+
+160
+5.6 EXPERIMENTAL RESULTS AND DISCUSSION
+The DMDM manipulator with simulated mass equal to GPR fitted
+it been integrated on a mockup, depicting UGV contours for experimentation
+is as shown in Figure 5.16. As discussed in earlier sections the electronic
+controller, servo drives are interfaced through CAN bus to the BLDC motors
+and feedback sensors in the manipulator. The angular and linear
+displacements of joints are obtained from respective encoders and
+potentiometers. The joint torques is found using current to joint motors and
+torque constant of the respective motors. Results for turret joint trajectory are
+discussed below.
+Figure 5.16 DMDM manipulator - Hardware experimental setup
+5.6.1 Experimental Results of Straight Line Trajectory
+Turret joint space trajectory obtained through NIM algorithm has
+been validated by moving the turret from initial position as in figure 5.17 to
+final position as in Figure 5.18 and 5.19 for side scanning application.
+
+161
+Figure 5.17 DMDM manipulator - Turret joints initial position
+Figure 5.18 Turret joints final position top view
+
+162
+Figure 5.19 Turret joint final position isometric view
+Turret joint space trajectory found from absolute encoder values
+obtained through NIM algorithm has been realized by moving the turret from
+initial position as in Figure 5.17 to final position as in Figure 5.18 and 5.19
+for side scanning application. The results are tabulated in Table 5.2 for
+torques values of turret joint and turret joint space trajectory in Table 5.3.
+It is observed from the results in Figure 5.20 and 5.21 for finalized
+configuration of back arm length 1123 mm and NIM algorithm with DLS
+method that measured turret torque values are higher than the simulated
+values. It is noticed that the variation ranges in amplitude from 28.8 N-m to
+138.31 N-m, and in percentage it varied from 9.27 % to 36.24 %. The reason
+for this was that the unaccounted frictional torques in the joints was not
+accounted in the model. But the selection of motors is such that a higher
+capacity is being selected as listed DMDM manipulator actuation mechanism.
+
+163
+Table 5.2 Torque parameters of turret
+Experimental values Simulation result
+Difference in
+Turret motor Torque Output after gear box
+End effector Measured Turret motor % deviation
+torque
+N-m (B) * 0.113 Torque N-m (D) Motor
+displacement current in Torque N-m (G)
+(Current *torque torque *gear ratio ((C) * (F)
+in mm (A) Amp. (B) (E) #
+constant) (C) 1500)
+75.00 1.83 0.21 310.69 281.89 28.80 9.27
+150.00 1.83 0.21 310.31 281.72 28.59 9.21
+225.00 1.84 0.21 311.47 281.56 29.91 9.60
+300.00 1.86 0.21 315.23 281.32 33.91 10.76
+375.00 1.90 0.21 322.19 280.73 41.47 12.87
+450.00 1.96 0.22 332.37 279.26 53.11 15.98
+525.00 2.04 0.23 345.12 276.07 69.05 20.01
+600.00 2.12 0.24 359.06 269.99 89.07 24.81
+675.00 2.20 0.25 372.13 259.58 112.55 30.24
+750.00 2.25 0.25 381.70 243.39 138.31 36.24
+# found using MATLAB CODE given in APPENDIX II
+
+164
+Figure 5.20 Experimental results of Turret joint torques
+Figure 5.21 Experimental results of Turret joint current and torques
+
+165
+It is observed from the results given in Table 5.3 and Figure 5.22
+for finalized configuration of back arm length 1123 mm and NIM algorithm
+with DLS method that measured turret joint angle value is 40.0 o which is
+higher than 35.0o in magnitude and is higher in percentage by 14.28% when
+compared to results obtained in simulation by DLS method. The reason for
+this was that unaccounted friction and backlashes in bearings and gear trains
+in the joints which were not accounted in the model. The max torque value of
+0.25 N-m and max current value of 2,25 A are within the motor selection
+parameters as per Table 5.2 and Table 5.3 for practical application of straight
+line trajectory. Hence performance of turret motor is justified.
+Table 5.3 Turret joint position, velocity and acceleration
+End effector PWM Absolute Angular Angular Angular
+Current in
+displacement Duty Encoder Position velocity acceleration
+A
+in mm Cycle data deg deg/s deg/s/s
+75.00 35 132.8 0 0 0.800059 1.83
+150.00 35 140.79 0.400029 0.800059 0.800059 1.83
+225.00 35 142.998 1.600118 1.600118 0.800059 1.84
+300.00 35 147.7 3.600265 2.400177 0.800059 1.86
+375.00 35 148 14.00103 4.000295 0 1.90
+450.00 35 150.2051 18.00133 4.000295 0 1.96
+525.00 35 150.6445 22.00162 4.000295 0 2.04
+600.00 35 151 38.40283 1.600118 -0.80006 2.12
+675.00 35 151 39.60292 0.800059 -0.80006 2.20
+750.00 35 151.08 40.00295 0 -0.80006 2.25
+
+166
+Figure 5.22 Experimental results of turret joint space parameters
+5.6.2 Comparison of Results from Experimentation, NIM Simulation
+and GRM Simulation
+Comparison of results obtained through experimentation, NIM
+algorithm with DLS method, NIM algorithm with JT method and GRM
+algorithm are given in Table 5.4 and Figure 5.23 for finalized configuration of
+back arm length of 1123 mm for turret joint angle value is as below:
+It is observed from the results that to achieve 750mm on RHS of
+Right arm, through experimentation it is 40.0o which is higher than that
+obtained in simulation by GRM method which is 37.62o (this is for
+751.72mm) which is higher that by JT and DLS method in NIM algorithm
+which is 35.5o and 35.0o respectively. The experimental value is 12.5% more
+compared to that by NIM DLS method. The experimental value is higher only
+after 600mm task space value and turret joint angle is above 31.3o.
+
+167
+Table 5.4 Comparison of experimental and simulation results
+Turret joint angle in degrees for right arm, RHS, 750 mm
+straight line trajectory
+Task space Experimentation (joint Turret joint angle from
+trajectory in angle trough absolute simulation methods
+mm encoder data) NIM DLS NIM JT GRM
+75 0.2 0.45 0.465 4.25
+150 0.400029 1.064092 1.063997 7.1
+225 1.600118 4.262979 4.262905 13
+300 3.600265 9.576284 9.576214 17.07
+375 14.00103 15.82101 15.82091 21
+450 18.00133 21.80087 21.80078 24.29
+525 22.00162 27.41313 27.41305 28
+600 38.40283 31.75886 31.75875 31.3
+675 39.60292 34.21144 34.21131 34.5
+750 40.00295 35.00263 35.50251 37.67
+Figure 5.23 Comparison of experimentation and simulation results
+
+168
+It is noticed that the joint offset parameter of link 3 in real hardware
+for right arm is 142 mm and for left arm it is 166 mm. This due to constraint
+in the provisioning of the fore arm joint motor and linear joint motor in same
+envelop. For same joint offset value of 166 mm for both the arms in
+simulation, solution failed to converge .But simulation was carried with same
+joint offset value of 142 mm for both the arms. The result shows that in
+simulation the difference between turret joint angles for right arm and left arm
+found to be more in experiment than that found in simulation as given in
+Table 5.5. and in Figure 5.24 and 5.25.
+2.5000
+2.0000
+1.5000
+1.0000
+0.5000
+0.0000
+0 75 150 225 300 375 450 525 600 675 750
+-0.5000
+-1.0000
+-1.5000
+Figure 5.24 Effect of joint offset parameter
+eulav
+ciremun
+ni
+rorrE
+Effect of joint offset in turret joint
+angle
+Differnce in turret joint angle of both arms in Experiment
+in Simulation
+Deviation in expt and simulation
+End effector linear position in mm
+
+169
+Figure 5.25 Turret joint angle variation in experiment and in simulation
+Table 5.5 Effect of joint offset on joint space of turret joint
+Turret joint angle in degrees
+Task space Same joint offset (practically not Different joint offset (as per
+in mm possible only for simulation real hardware simulation)
+Right Arm Left Arm Right Arm Left Arm
+75 0.00 1.22 0.00 0.00
+150 1.06 2.28 1.06 1.06
+225 4.26 5.43 4.26 4.22
+300 9.58 10.57 9.58 9.39
+375 15.82 16.47 15.82 15.33
+450 21.80 21.99 21.80 20.90
+525 27.41 27.09 27.41 26.05
+600 31.76 31.00 31.76 30.01
+675 34.21 33.20 34.21 32.23
+750 35.00 33.91 35.00 32.95
+Cartesian co-ordinate of 750mm RHS for Back arm Link length of
+1.123m, NIM-DLS method
+
+170
+Table 5.6 Deviation in turret joint space due to influence of joint offset
+Deviation in turret joint values
+Task space Different joint Same joint Comparison of
+in mm offset as per offset in deviation for both joint
+hardware simulation offset parameters
+0 0.0000 -1.2233 1.2233
+75 0.002385357 -1.217768167 1.220153524
+150 0.037922358 -1.170617484 1.208539842
+225 0.187353772 -0.995179429 1.182533201
+300 0.494583395 -0.647565812 1.142149208
+375 0.90157948 -0.192864763 1.094444243
+450 1.360323594 0.318023017 1.042300577
+525 1.749570326 0.752233712 0.997336614
+600 1.976432205 1.006165579 0.970266626
+675 2.050109215 1.088830676 0.961278539
+750 2.050109215 1.088830676 0.961278539
+5.6.3 Experimental Results of Linear Joint Actuation
+As shown in Figure 5.26 to 5.27 the linear joint of DMDM
+manipulator is actuated from initial position to final position using NIM
+algorithm presented in chapter 3 under the title trajectory generation. The
+GPR image is shown in Figure 5.29 acquired after it is integrated to DMDM
+manipulator and fitted on UGV is shown in Figure 5.28 with different ground
+clearances. The image is enhanced by maintaining the required 300mm gap
+between the GPR and ground by controlling the linear joint by NIM algorithm
+as shown in Figure 5.29.
+
+171
+Figure 5.26 DMDM manipulator linear joint initial position
+Figure 5.27 DMDM manipulator linear joint displacement final position
+
+172
+Figure 5.28 DMDM manipulator deployed for mine detection
+Figure 5.29 Enhancement of GPR image by linear joint trajectory
+control
+
+173
+5.7 SUMMARY
+Dual arm manipulator hardware, electronic hardware and
+embedded software to carry out experiments have been realized and presented
+in this chapter. In this research work more emphasis is given for yaw based
+control of DMDM manipulator and straight line trajectory of its end effector
+using proposed algorithms. The ARM processor based embedded controller
+architecture with FPGA, PWM and absolute encoder feedback are also
+presented. The experimental and simulated results comparison is also
+discussed. The main objective of enhancement of GPR image by controlling
+the linear displacement of linear actuator to maintain required gap of 300mm
+between the GPR and the ground surface has been realized and presented.
+Future work scope exists to control the dual arm for pitch and roll axes with
+the help of the developed trajectory generation schemes.

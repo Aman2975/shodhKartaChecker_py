@@ -1,0 +1,544 @@
+Chapter 2
+ISAR Imaging
+High-range resolution inverse synthetic aperture radar (ISAR) imaging is a
+promisingtoolfornon-cooperativetargetidentificationandhasattractedwide
+interest within the scientific and military communities. Ideally, if the target
+has only uniform rotational motion and data is collected over a small angular
+aperture, then a simple Fourier transform process would bring a set of range
+profiles collected over a given dwell time (i.e., the coherent processing inter-
+val) into a focused two-dimensional image. However, actual targets observed
+by an operational radar rarely have such an ideal motion. Targets are often
+engaged in complicated maneuvers that combine the translational and rota-
+tional motions. For long imaging times i.e., long coherent integration time or
+for fast maneuvering targets, simple Fourier processing without compensation
+will lead to severe image blurring in cross-range. Unless a good motion com-
+pensation algorithm is implemented, serious blurring can result in the ISAR
+image formed by the Fourier transform.
+This chapter is basically organized into five sections. In section 2.1, the
+analytical continuous wave (CW) radar signal model is given. In Section 2.2,
+ISAR basic definitions and model are provided. In Section 2.3, Fourier trans-
+form based ISAR imaging and in section 2.4, S-method-based ISAR imaging,
+are presented. Adaptive S-method-based imaging is presented in Section 2.5.
+
+2.1 Analytic CW radar signal model 11
+2.1 Analytic CW radar signal model
+For the analytic model derivation, consider a continuous wave (CW) radar
+that transmits signal in a form of coherent series of chirps .
+
+ exp(j Bf t2), for 0 t T .
+r r
+ (t) = (2.1)
+p
+ 0, otherwise.
+where T is the repetition time, B is the emitted waveform bandwidth and f
+r r
+= 1/T is the repetition frequency,
+r
+In one revisit transmitted signal consists of M such chirps:
+M 1
+(cid:88)
+ (t) = exp( t) (t mT ) (2.2)
+0 p r
+m=0
+where is the radar operating frequency. Total signal duration is T = MT .
+0 c r
+It is called coherent integration time (CIT).
+Signal of form 2.2 is transmitted toward a target. If the target distance
+from radar is d (referred to as range), then the received signal is delayed with
+respect to the transmitted signal for = 2d/c,where c is the propagation rate,
+equal to the speed of light. Phase of the received signal is changed for:
+ = 2kd = 4 d/ = 4 df /c = 2 d/c (2.3)
+0 0
+k - circular wave number, - wave length of emitted electromagnetic wave
+ = c/f .
+0
+Thus, form of the received signal is
+M 1
+2d (cid:88) 2d
+u(t) = exp( [ (t )]) (t mT ) (2.4)
+0 p r
+c c
+m=0
+where is the reflection coefficient. The received signal is mixed (multiplied)
+with the complex-conjugate of the transmitted signal, shifted in time for a
+minimal delay T . We will assume that a constant distance is properly com-
+0
+pensated and assume T = 0. Without loss of generality, we can consider only
+0
+one component of the received signal:
+2d 2d
+q(m,t) = exp(j )exp( j2 Bf (t mT ) ).
+0 r r
+c c
+A two-dimensional discrete signal is obtained by sampling in time with
+t mT = nT
+r s
+2d 2d
+q(m,n) = exp(j )exp( j2 Bf nT ).
+0 r s
+c c
+
+2.2 ISAR model 12
+2.2 ISAR model
+In the ISAR systems, high-resolution image is obtained based on the an-
+gle changes relative to the fixed radar. Illustration of the ISAR system is
+presented in Figure 2.1. For origin of Descarte coordinate system in which
+resulting image will be depicted, center of target rotation is taken. The co-
+ordinate in the radar to target direction (range) is usually denotes as x while
+the coordinate perpendicular to line-of-sight (LOS) (cross-range) is denoted
+as y. If initial position at the beginning of the observation interval is defined
+by coordinates (x ,y ) and angular velocity of a target , target rotates in
+m m R
+during time for an angle (t) = t. New coordinates are:
+R R
+
+(cid:34) x(cid:48) (cid:35) cos( R (t)) sin( R (t)) (cid:34) x (cid:35)
+m = sin( (t)) cos( (t)) m
+y(cid:48) R R y
+m m
+Total range position, for small (t) = t 0, is
+R R
+d(t) = (cid:112) (R+x(cid:48) )2 +y(cid:48) = R+x(cid:48)
+m m m
+= R+x cos( (t)) y sin( (t))
+m R m R
+= R+x
+m
+The range contains information about coordinate x , since for (t) = t 
+m R R
+0, it is obtained: cos( (t)) 1,sin( (t)) (t), and d(t) = R + x 
+R R R m
+y t. Term y t can be omitted in this part of the radar signal and
+m R m R
+d(t) = R+x is obtained. Corresponding signal is exponential function with
+m
+frequency proportional to d(t). From the position of maximum in its FT, x
+m
+is obtained with resolution
+c
+R = (2.5)
+r
+2B
+Consider now Doppler part of the signal
+2d
+q (m,t) = exp( ) (2.6)
+Dopp 0
+c
+obtained as a result of Doppler shift, that is proportional to the velocity in
+the direction of radar-target line (line-of-sight LOS):
+2 d 2 d
+ 0 0
+(cid:52) = [d(t)] = [R+x cos( (t)) y sin( (t))] (2.7)
+d m R m R
+c dt c dt
+
+2.2 ISAR model 13
+Figure 2.1: Geometry of ISAR system.
+
+For (t) = t 0, again d(t) = R+x y t. Note that here the term
+R R m m R
+y t must not be neglected, since it is multiplied by a great number 2 /c
+m R 0
+in defining the phase of 2.6. Thus,
+2 
+ 0
+(cid:52) = y y (2.8)
+d m R m
+c
+Recall now that the 2D Fourier transform of q(m,t) is located, along the
+frequency in m, at the Doppler frequency (cid:52) , in the ISAR case proportional
+d
+to y . Of course, the other coordinate contains the range information. Thus,
+m
+2D Fourier transform of the received dechirped lowpass filtered signal can
+easily be transformed into a 2D image of the reflecting points coordinates in
+(x ,y ) system (range,cross-range coordinate system).
+m m
+Cross-range resolution directly follows from the relation (cid:52) =
+d
+2 y /c, the resolution in cross-range is obtained as R /2 /c,
+0 m R Dopp 0 R
+ c
+R = (2.9)
+cri
+ T 
+0 c R
+In the ISAR, the cross-range resolution depends on the target parameter 
+R
+2.2.1 Nonuniform Motion
+Ingeneral, thetargetmotionoverM chirpsinonerevisitcannotbeconsidered
+as linear with velocity v = y . Even in the simplest case when the target
+m R
+rotates with a constant angular velocity , for a longer period of time, the
+R
+
+2.2 ISAR model 14
+line-of-sight (LOS) projection of the point scatterer velocity is
+v (t) = r sin( t)
+s R m R
+(cid:112)
+where r = x2 +y2 . Obviously, from the same figure we have
+m m m
+y = r sin( t)
+m m R
+x = r cos( t).
+m m R
+Thus, for the interval [t,t+ t], the cross-range coordinate moves within
+[y ,y + y ] = [r sin( t),r sin( (t+ t))]
+m m m m R m R
+where
+y + y = r sin( (t+ t))
+m m m R
+= r sin( t)cos( t)+r cos( t)sin( t)
+m R R m R R
+= y cos( t)+x sin( t)
+m R m R
+For small t we can write:
+R
+( t)2 ( t)3
+ R R
+y + y = y +x t y x +... (2.10)
+m m m m R m m
+2 6
+
+= y +x t
+m m R
+Then, the LOS projection of the velocity changes within
+[v (t),v (t)+ v (t)] = [ y , y +x t] (2.11)
+s s s R m R m m R
+meaning that for intervals, such that x t can not be neglected with re-
+m R
+spect to y , the Doppler shift is a linear function of time with rate x .
+m m R
+Thus, instead of the delta pulse concentrated at one frequency, corresponding
+to y , we will obtain a function corresponding to a LFM (linear frequency
+R m
+modulated signal) signal whose instantaneous frequency changes according to
+equation (2.11). The same holds for the range coordinate x .
+m
+Iftheassumptionaboutsmallenough tdoesnotholdthenthechanges
+R
+of instantaneous frequency are not linear. In addition, if is not constant,
+R
+then high nonlinearity in the instantaneous frequency can be expected, (2.10).
+The result is that, instead of having a 2D Fourier transform concentrated at
+thepointcorrespondingto(x ,y ),wewillobtainaspreadFouriertransform,
+m m
+meaning a blurred radar image.
+
+2.3 Fourier Transform in ISAR imaging 15
+2.3 Fourier Transform in ISAR imaging
+The two-dimensional (2D) Fourier transform of the received signal is
+M 1N 1
+(cid:88) (cid:88)
+Q(m(cid:48),n(cid:48)) = q(m,n)exp( j[2 mm(cid:48)/M +2 nn(cid:48)/N])
+m=0 n=0
+where time is discretized such that t mT = nT . The periodogram
+r s
+P(m(cid:48),n(cid:48)) = |Q(m(cid:48),n(cid:48))|2
+represents an ISAR image.
+In order to analyze cross-range nonstationarities in the Fourier transform,
+we consider only the Doppler component part of the received signal (the p-th
+point scatterer), as it is usually done in the literature on ISAR,
+2 
+0
+e (t) = exp(j d (t)) (2.12)
+p p p
+c
+2 
+0
+= exp(j (x cos( (t))+y sin( (t)).
+p p R p R
+c
+The Fourier transform of e (t) produces
+p
+(cid:90) Tc/2 (cid:90) 
+E ( ) = e (t)exp( j t)dt = w(t)e (t)exp( j t)dt,
+p p p
+ Tc/2 
+where w(t) is the window defining the considered time interval (CIT). In order
+to simplify the notation we will just omit the index p.
+Fortime-varyingd(t),wecanwriteaTaylorseriesexpansionofd(t)around
+t = 0:
+1
+d(t) = d +d(cid:48)(0)t+ d(cid:48)(cid:48)(0)t2 +.... (2.13)
+0
+2
+
+(cid:88) 1
+= d(n)(0)tn,
+n!
+n=0
+where d(n)(0) is the n th derivative of the distance at t = 0 and 2 d(cid:48)(0)/c =
+0
+ .
+d
+Fourier transform of (2.12) with (2.13) is of the form
+(cid:90) 2 (cid:88) 1
+E( ) = w(t)exp(j 0 d(n)(0)tn)exp( j t)dt (2.14)
+c n!
+ n=0
+(cid:40) (cid:41)
+(cid:90) 2 (cid:88) 1
+= w(t)exp(j 0 [d(0)+d(cid:48)(0)t+ d(n)(0)tn )exp( j t)dt
+c n!
+ n=2
+
+2.4 S-Method-Based Improvement of the Radar Image 16
+Now, by omitting the constant term d(0) and shifting 2 d(cid:48)(0)/c = into
+0 d
+the second exponential term we get
+(cid:90) 2 (cid:88) 1
+E( ) = w(t)exp(j 0 d(n)(0)tn)exp( j[ 2 d(cid:48)(0)/c]t)dt.
+0
+c n!
+ n=2
+(2.15)
+This is a Fourier transform of a product of the window w(t) and the first
+exponential function, calculated at the frequency 2 d(cid:48)(0)/c = .
+0 d
+TheFouriertransformofaproductoftwofunctionsisequaltotheconvolution
+of their Fourier transforms, resulting in
+(cid:34) (cid:35)
+
+2 (cid:88) 1
+E( ) = W( ) FT exp(j 0 d(n)(0)tn) ,
+d 
+c n!
+n=2
+where denotes convolution in frequency. Thus, the Fourier transform is
+
+located at and around the Doppler shift = . It is spread by the factor
+d
+(cid:34) (cid:35)
+
+2 (cid:88) 1
+S ( ) = FT exp(j 0 d(n)(0)tn) .
+spread
+c n!
+n=2
+This factor depends on the derivatives of the distance, starting from the sec-
+ond order (first order derivative of the Doppler shift), i.e., the spread factor
+depends on
+1 1
+s (t) = d(cid:48)(cid:48)(0)t2 + d(cid:48)(cid:48)(cid:48)(0)t3 +.....
+f
+2 6
+It can significantly degrade the periodogram image:
+P( ) = |E( )|2.
+2.4 S-Method-Based Improvement of the
+Radar Image
+In this section, we will present a method for improvement of images blurred
+due to the long CIT and/or nonuniform movement. Instead of using the
+Fourier transform (periodogram), we use the S-method defined by [29]
+1 (cid:90) 
+SM( ) = E( + )E ( )d . (2.16)
+
+2.4 S-Method-Based Improvement of the Radar Image 17
+Thismethodcanimprovetheimageconcentrationinanumericallyverysimple
+and efficient way. Namely, by replacing E( ) from (2.14) into (2.16) we get
+1 (cid:90) (cid:90) (cid:90) 
+SM( ) = w(t )w (t )
+1 2
+
+2 (cid:88) 1 2 (cid:88) 1
+ exp(j 0 d(n)(0)tn)exp( j 0 d(n)(0)tn)
+c n! 1 c n! 2
+n=0 n=0
+ exp( j( + )t )exp(j( )t )dt dt d .
+1 2 1 2
+The part of integrand depending on is exp( j (t +t )). Integration over
+1 2
+ results in 2 (t + t ). Integration of a function g(t )g(t ) (t + t ) over
+1 2 1 2 1 2
+t results in the function g(t)g( t) for t = t = t. From the previous
+1 1 2
+equation it means that we obtain
+(cid:90) 
+SM( ) = 2 w(t)w ( t)
+
+2 (cid:88) 1
+ exp(j 0 d(n)(0)(tn ( t)n)exp( j2 t)dt
+c n!
+n=0
+(cid:20) (cid:21)
+2 1
+= W ( ) FT exp(j 0 ( d(cid:48)(cid:48)(cid:48)(0)t3 +...
+e d 
+c 3!
+where similar calculations as in (2.14)-(2.15) are performed.
+The S-method-based image is located at the same position in Doppler
+space as the Fourier transform image, = , but with the spreading term
+d
+(cid:20) (cid:21)
+2 1
+S ( ) = FT exp(j 0 ( d(cid:48)(cid:48)(cid:48)(0)t3 +...
+spread
+c 3!
+Its exponent starts from the third derivative d(cid:48)(cid:48)(cid:48)(0),
+1 1
+s (t) = d(cid:48)(cid:48)(cid:48)(0)t3 + d(5)(0)t5 +.....
+f
+6 120
+ThismeansthattheS-methodhastheabilitytoautomaticallycompensatefor
+quadratic and all even higher-order terms in phase. Recall that in the Fourier
+transform based image the spreading terms started from the second derivative
+d(cid:48)(cid:48)(0). It means that in the S-method, the points with linear Doppler changes,
+2 
+0 d(cid:48)(t) = (t) = +at
+d d
+c
+will be fully concentrated without any spread, since here s (t) = 0. Thus,
+f
+targets with constant acceleration will undergo full motion compensation and
+their point-scatterers will each be localized. Note that W ( ) is the Fourier
+e
+transform of window w(t/2)w ( t/2) while without argument denotes
+d
+the constant part of (t), i.e., = (0). It should also be noted
+d d d
+
+2.4 S-Method-Based Improvement of the Radar Image 18
+that the source of the quadratic term can come from not only acceleration,
+but also can come from non-uniform rotational motion and the cosine term in
+wide-angle imaging.
+The radar image can be obtained by using the 2D FT as:
+M 1N 1
+(cid:88) (cid:88)
+Q(m(cid:48),n(cid:48)) = w(m)q(m,n)exp( j[2 mm(cid:48)/M +2 nn(cid:48)/N]).
+m=0 n=0
+where w(m) is a window function used to reduce spectral leakage effects in
+the FT domain.
+As described in the previous section, the S-method (SM) can be defined
+for radar images as:
+(cid:88)
+SM (m(cid:48),n(cid:48)) = (k)Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48)), (2.17)
+1
+k
+where (k) is a window in the frequency domain. For fixed n(cid:48) this form is the
+1D SM for fixed range cell. In similar manner, the radar image based on the
+1D SM for fixed cross-range cell is:
+(cid:88)
+SM (m(cid:48),n(cid:48)) = (l)Q(m(cid:48),n(cid:48) +l)Q (m(cid:48),n(cid:48) l). (2.18)
+2
+l
+Also, the 2D SM is:
+(cid:88)(cid:88)
+SM (m(cid:48),n(cid:48)) = (k,l)Q(m(cid:48) +k,n(cid:48) +l)Q (m(cid:48) k,n(cid:48) l). (2.19)
+3
+k l
+Commonly, the frequency window function is rectangular, and for 1D SM
+given with (3.7) exhibits:
+(cid:40)
+1 |k| K
+ (k) = (2.20)
+0 elsewhere.
+Then, the corresponding SM form can be calculated as:
+(cid:40) (cid:41)
+K
+(cid:88)
+SM (m(cid:48),n(cid:48)) = |Q(m(cid:48),n(cid:48))|2+2Re Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48)) . (2.21)
+1
+k=1
+For K = 0 we obtain the standard radar image (defocused but without spu-
+rious terms), while for large K the radar image approaches the WVD-based
+image (focused but with interfering cross-terms). Fortunately, for relatively
+small K the radar image could be significantly improved without introducing
+the interference.
+
+2.5 Adaptive S-Method-Based improvement of the Radar Images 19
+2.5 Adaptive S-Method-Based improvement
+of the Radar Images
+2.5.1 Adaptive 1D SM
+Here, we give a form of the adaptive SM for fixed range cell, but in the same
+manner it can be evaluated for fixed cross-range cell. The adaptive SM is
+originally developed for improving the TF representation in [30].
+The adaptive 1D SM for radar images can be defined as:
+
+K(m(cid:48),n(cid:48))
+ (cid:88) 
+SM (m(cid:48),n(cid:48)) = |Q(m(cid:48),n(cid:48))|2 +2Re Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48)) .
+1
+
+k=1
+(2.22)
+The main problem here is the determination of K(m(cid:48),n(cid:48)). K(m(cid:48),n(cid:48))
+can simply be obtained as a maximal value of k for which the term
+Re{Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48))} used for the SM calculation is greater than a
+specific threshold R(m(cid:48),n(cid:48)), and where all Re{Q(m(cid:48) +k(cid:48),n(cid:48))Q (m(cid:48) k(cid:48),n(cid:48))}
+for|k(cid:48)| < |k| are greater than the threshold. This can be written as:
+k
+(cid:94)
+K(m(cid:48),n(cid:48)) = argmax (Re{Q(m(cid:48) +k(cid:48),n(cid:48))Q (m(cid:48) k(cid:48),n(cid:48))} R(m(cid:48),n(cid:48))),
+k
+k(cid:48)=1
+(2.23)
+k
+(cid:86)
+where represents logical operation and applied to logical expressions from
+k(cid:48)=1
+argument for various k(cid:48) = 1,...,k.
+The threshold value can be determined in various ways. The global thresh-
+old is proposed in [30] as:
+R = max|Q(m(cid:48),n(cid:48))|2, (2.24)
+m(cid:48),n(cid:48)
+where can be adopted as a small value, for example [0.1%,5%]. Of
+course, this threshold can be calculated in the same manner for considered
+range or cross-range cell. In this way, components having small energy are
+removed and they are indication of the end of the useful radar component. In
+the case of images corrupted by noise, we can select global threshold as:
+(cid:26) (cid:27)
+R = max max|Q(m(cid:48),n(cid:48))|2, 2 2(m(cid:48),n(cid:48)) , (2.25)
+m(cid:48),n(cid:48)
+where 2(m(cid:48),n(cid:48)) is variance of the radar image caused by the noise. An anal-
+ysis of noise in the SM can be found in [40]. In this case, we can remove all
+
+2.5 Adaptive S-Method-Based improvement of the Radar Images 20
+weak components, as well as the components influenced by noise. Parameter
+ is commonly selected to be around = 3 (three sigma rule).
+This thresholding approach can be applied locally for regions of the radar
+image. In addition, well-described techniques from the digital image pro-
+cessing can be used in this application. The procedure for the threshold
+determination based on the Otsu algorithm can be used here [42].
+2.5.2 Adaptive 2D SM
+The adaptive 2D SM can be evaluated as [31]:
+SM (m(cid:48),n(cid:48)) = |Q(m(cid:48),n(cid:48))|2+
+3
+
+K(m(cid:48),n(cid:48))L(m(cid:48),n(cid:48))
+ (cid:88) (cid:88) 
+2Re Q(m(cid:48) +k,n(cid:48) +l)Q (m(cid:48) k,n(cid:48) l) +
+
+k=0 l=1
+
+ K( (cid:88) m(cid:48),n(cid:48)) (cid:88) 0 
+2Re Q(m(cid:48) +k,n(cid:48) +l)Q (m(cid:48) k,n(cid:48) l) . (2.26)
+
+k=1 l= L(m(cid:48),n(cid:48))
+Here, we have to determine two adaptive values K(m(cid:48),n(cid:48)) and L(m(cid:48),n(cid:48)) for
+each pixel in the radar image. However, multiparameter optimization in this
+case is difficult and it could lead to non-optimal solutions. Instead, we will
+use I(m(cid:48),n(cid:48)) = K(m(cid:48),n(cid:48)) = L(m(cid:48),n(cid:48)), so just one adaptive value for width of
+the used square window has to be determined. The adaptive square window
+width I(m(cid:48),n(cid:48)) = I for the considered radar image pixel can be determined
+as a maximal value of I for which all terms Q(m(cid:48)+k,n(cid:48)+l)Q (m(cid:48) k,n(cid:48) l)
+for |k,l| I (inside and at the border of the used square window) are greater
+than a specific threshold R(m(cid:48),n(cid:48)). This can be written as:
+I
+(cid:94)
+I(m(cid:48),n(cid:48)) = argmax (Q(m(cid:48) +k,n(cid:48) +l)Q (m(cid:48) k,n(cid:48) l) R(m(cid:48),n(cid:48))).
+I
+k,l=1
+(2.27)
+The adaptive 2D SM can improve concentration of the radar image using
+information from both the range and cross-range cells and it can be useful in
+thecaseofimageswithsignificantspreadinginbothdirections. Thisspreading
+can occur in the case of very complicated maneuvers or in the case when radar
+and target are relatively close to each other, but also in some other setups.
+The adaptive SM is a postprocessing technique that modifies standard
+radar image calculated by using the 2D FT. Additional processing consists
+of two parts: threshold evaluation and adding terms to the standard radar
+
+2.5 Adaptive S-Method-Based improvement of the Radar Images 21
+image. Both these steps require just a moderate calculation burden, since
+they consist of simple multiplications, additions and logical operations.

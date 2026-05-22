@@ -1,0 +1,594 @@
+62
+CHAPTER 3
+CROSSTALK REDUCTION IN AMBA-AHB BASED
+SYSTEM ON CHIP (SoC)
+3.1 INTRODUCTION
+Signal Integrity (SI) optimization plays a vital role for high speed
+VLSI design. SI is a set of quality measures of an electric signal. The
+optimization design of the SI is to improve the integrity of the voltage signals.
+The SI optimization is performed in the time domain with error functions
+depends on the performances of transient responses namely, delay, rise/fall
+time, crosstalk and reflection. The major concern involved in the design of
+high performance VLSI digital circuit is crosstalk noise. If two wires are
+placed adjacent to each other, it is possible that two magnetic fields interact
+and cause a cross coupling of energy between signals defined as crosstalk.
+Due to mutual coupling capacitance between two neighboring wires, the
+unwanted crosstalk noise is produced. The interaction between two different
+electrical wires leads to crosstalk.
+The crosstalk noise mainly depends on the post layout verification
+by using the extracted interconnects models and several simplification
+methods to calculate the peak noise voltage. The following metrics such as
+noise sensitivity and noise stability were defined based on the peak values of
+noise waveforms. The dramatic increase in signal switching speed and density
+of ICs that leads to challenging design and test problems. The interconnection
+lines are electrically connected with each other that contain important impact
+
+63
+on system performance and correctness. The interaction is occurred between
+the wires by using a parasitic coupling. The logical errors in the circuit are
+occurred in the presence of crosstalk noise. The design of encoder and
+decoder for boundary shift codes is used to reduce the cross talk and also to
+correct the errors. It is used in different types of applications including
+nanotechnology, low-swing signaling and radiation-hardened circuits.
+Normally, in an IC design, the crosstalk refers a signal affecting
+another nearby signal. The circuit components contain shrunk in size while
+the total number of components within a fixed chip area is increased. Two
+terms such as substrate capacitance and cross coupling capacitance are mainly
+used to recognize the crosstalk. The enormous number of components along
+with small device features increases the proximity between different
+components and various effects of crosstalk noise are described below, the
+crosstalk is a specific concern, because it is a major contributor to the amount
+of jitter that present in a device. Here, the jitter is the deviation of an edge
+from its expected location.
+A large amount of jitter in a serial communication link produces bit
+errors in a received serial bit stream. The undesirable effects are caused in the
+crosstalk noise that contains excessive overshoot, undershoot, additional
+signal delay and reduction in signal delay while improving the logic speed,
+clock speed and transition times. The crosstalk may delay the settling of the
+signal to the correct value. This is often known as noise-on-delay. In this
+chapter, a novel methodology is proposed to compute the delay and the
+utilization of the devices.
+Ganguly et al (2009) developed a channel coding technique which
+was applied in NoC interconnects and crosstalk reduction was carried out by
+using triple error and quadruple error detection. The energy is efficiently
+coded by JTEC and JTEC-SQED schemes. Vittal et al (1997) illustrated the
+
+64
+coupling noise calculated in IC due to signal transition. Greedy channel
+routing was employed and accuracy, complete solution and fidelity were
+improved. Vittal et al (1999) developed for any arbitrary topology and the
+pulse width for peak noise was addressed. The experimental results show that
+by shifting the inverter locations along with a set of long lines, the worst
+delay can be reduced up to 30%. Crosstalk reduction can be reduced in layout
+techniques. Ly et al (2002) carried out his research to reduce the dynamic
+power consumption and eliminates crosstalk delay in SoC by bus encoding
+technique.
+Rao & Tilak (2011) illustrated the transition of signal in three nets.
+The transition of net A and net B changes the transition time of net B. The
+rising and falling edge transition of the above nets shows the violation of
+net B. Cross talk between wires of an on chip bus is becoming a significant
+problem in deep submicron IC design. Crosstalk can result in significant delay
+variations as well as SI problems. Here, they introduce the concept of using
+memoryless data encoding to mitigate crosstalk delay on buses, and present a
+practical framework for understanding crosstalk immune coding. The
+objective is to design an efficient encoder and decoder to reduce crosstalk in
+on chip buses. The proposed encoder and the decoder reduce the crosstalk
+delay about 14% to that of available techniques. Hirose & Yasuura (2002)
+developed a bus delay reduction technique by intentional skewing signal
+transition timing of adjacent wires. In this method, delay is reduced from 5%
+to 20%.
+Shu et al (2009) presented another concept in which the crosstalk
+effects are analyzed in interconnection buses. An adjustable pulse detection
+algorithm is addressed to detect glitches and Monto-Carlo simulations show
+the experimental result and it was implemented for a deep submicron SoC.
+Macchiarulo et al (2002) illustrated an energy reduction concept which was
+
+65
+analyzed on a bus and it saves upto 30%.Uniform and non uniform wire
+spacing was considered for a d =0.4 m. Two different DSP processing like
+min
+ARM processor and MIPS (Million Instructions Per Second) processor traces
+have been chosen. Sotiriadis & Chandrakasan (2001) introduced a distributed
+model and this method increases the speed of communication and the speed
+can be improved by a factor of two. Hunagund & Kalpana (2010) presented
+another method which measures the peak noise for the shielded interconnects.
+This methodology can be applied to any tree interconnect structure in order to
+reduce the signal delay variations at a tree node. Khatri et al (2000) was
+carried out in cross talk immune VLSI Design by using a Network of PLAs
+embedded in a regular layout fabric. Here layout area and timing are
+calculated for a PLA network. Power consumption of a PLA network is not
+calculated.
+Hasan et al (2010) developed an asynchronous handshake interface
+which is taken to reduce glitch propagation. Crosstalk-glitch gate control
+signals are generated at transistor level electrical simulation. Higher than 20%
+improvement was observed and this gate insertion method is limited to
+crosstalk glitch nodes. Ran et al (2003) developed the crosstalk induced
+slowdown and the speedup effects are considered separately, which means,
+the switching windows are always expanding at both the ends. In general
+situations, it is difficult to determine the correlation between slow down and
+speedup, but for some regular structures, like FPGA, they can be used in
+speeding up to cancel out some slowdown effects. This idea was originally
+introduced for buses and the performance measures of power and area were
+analyzed.
+3.2 CROSSTALK IN SoC
+The crosstalk is a coupling of energy from one line to another line
+through a mutual inductance and a mutual capacitance. Here, the mutual
+
+66
+induction is used to produce electromagnetic force in the circuit by varying
+current in an adjacent circuit. The mutual capacitance is intentional or
+unintentional capacitance that is occurred between two charge-holding objects
+or conductors. This adjacent circuit is connected with flux lines of a magnetic
+field. An SoC is an IC designed by switching together several VLSI designs
+to provide whole functionality for an application. The number of cores and
+modules is rapidly growing and therefore, the number of interconnects is
+intensively increased. The usage of the nanometer technology in the SoC
+magnifies the cross coupling effect between interconnects. The coupling
+effects are coupling capacitance and mutual capacitance. These effects affect
+the integrity of a signal by creating the noise and delay. The slowdown and
+performance degradation is considered as a result of the delayed effect. The
+SoC is used to implement a whole electronic subsystem on a single IC.
+Typically, the SoC consists of:
+1. Multiple microcontroller, microprocessor or Digital Signal
+Processor (DSP) core.
+2. A memory block consists of a selection of Read Only Memory
+(ROM), Random Access Memory (RAM), Electrically
+Erasable Programmable Read Only Memory (EEPROM) and
+flash.
+3. Timing sources contain oscillators and phase-locked loops.
+4. The peripheral contains counter timers, real-time timers and
+power-on reset generators.
+5. Voltage regulators and power management
+These blocks are connected by an industry standard bus such as the
+Advanced Microcontroller Bus Architecture (AMBA) bus from ARM. The
+
+67
+DMA controller routes the data between external interfaces and memory to
+improve the data throughout the SoC. The SoC is small in size, easy to design
+and inexpensive, and has better utilization rate. This SoC is little bit larger
+than the CPU and it has several useful functionalities and also decreases
+power consumption and increases the reliability.
+3.3 ADVANCED MICROCONTROLLER BUS ARCHITECTURE-
+ADVANCED HIGH-PERFORMANCE BUS (AMBA-AHB)
+Nowadays, the highest priority is given to the enhancement of SoC
+chips and the reusable Internet Protocol cores because of its less cost and
+reduction in the period of time-to-market. The on chip bus is used in the SoC
+design by enabling the efficient integration of heterogeneous system
+components such as CPUs, DSPs, application specific cores, memories and
+custom logic. AMBA bus is an open standard to define an on-chip
+specification for interconnection and management of several functional
+blocks. The AHB supports the efficient connection of processors, on-chip
+memories and off-chip external memory interfaces with low-power peripheral
+macro cell functions. The AMBA-AHB implements the features needed for
+high performance and high clock frequency system that includes burst
+transfers, split transactions, single cycle bus-handover and single clock edge
+operation. Table 3.1 describes the features about the bus architecture.
+Table 3.1 AMBA features
+AHB ASB APB
+High performance High performance Low power
+Pipelined operation Pipelined operation Latched address and control
+Multiple bus masters Multiple bus masters Simple interface
+Burst transfers Burst transfer Applicable for several
+peripherals
+
+68
+AMBA - APB architecture can transfer data only upto 32 bits but
+the AMBA-AHB is the latest generation of buses that can transfer data from
+32 bits to 128 bits. It has a capability to sustain the external memory
+bandwidth. This AMBA-AHB provides a high bandwidth interface between
+the elements for data transfer. The high performance bus acts as a bridge to
+the lower bandwidth APB. The benefits involved in the AMBA system are
+listed as follows, high performance, pipelined operation, multiple bus masters,
+burst transfers and split transactions. Generally, the AHB defines the choice
+of various bus width from 8 to 1024 bit. Normally, the implementation is
+done by 32 bit, but higher bandwidth requirements may be satisfied by using
+64 or 128 bit buses. AHB uses higher frequency along with the separate data
+buses that defines 128 bit and above to achieve the bandwidth needed for high
+performance bus applications. It also has a capability to access other protocols
+through the proper bridging converter. Hence, it supports the configuration of
+bridges for data transfer.
+An AHB bus matrix of the ARM consists of the input stage,
+decoder, multiplexor, arbiter, and output stage. The input stage consists of
+number of masters and the output stage contains number of slaves to perform
+an operation. The address and control information is located in the input
+stage. During the data transmission, the master grants permission to the bus.
+A request signal is transmitted to the arbiter. Then the arbiter indicates when
+the master will be granted for using the bus. The AMBA-AHB transfer is
+started by the granted bus master by driving the address and control signals.
+The result of the AMBA- AHB is presented in a single microchip that can be
+used in the first time design of microprocessors. It also integrated with the
+current high end processor i.e. ARM processors. The data can be permitted at
+a comparatively higher speed and minimum silicon infrastructure. The device
+is technology independent and processor independent.
+
+69
+High
+High Bandwidth UART Timer
+performance
+On-chip RAM
+ARM processor
+High Bandwidth Data bus
+Memory Bridge
+Interface
+DMA bus Master Keypad PIO
+Figure 3.1 AMBA AHB block diagram
+Figure 3.1 shows the general architecture of AMBA-AHB, where
+the AMBA is a technology independent on-chip protocol. In a normal bus
+transaction, the arbiter grants the bus to the master until the transfer
+completes. After the completion of data transfer, the bus can handover to
+another master. The arbiter will break up a burst to avoid excessive arbitration
+latencies. Because of this, the master must re-arbitrate for the bus to complete
+the remaining data transfers. Two different types of the burst transfers are
+allowed in the AMBA-AHB namely, incremental burst and wrapping burst.
+A data bus is classified into two types such as read data bus and write data
+bus. The write data bus is used to move data from the master to the slave. The
+read data bus is used to move data from the slave to the master. Every
+transmission between the slave and the master consist of an address and
+control cycle and multiple cycles for the data.
+Normally, the AHB transfer contains four clock cycles. During the
+first one, the request signal is asserted, and in the best case at the end of the
+second cycle a grant signal from the arbiter can be sampled by the master.
+Then, address and control signals are asserted for slave sampling on the next
+rising edge. During the last cycle the data phase is carried out i.e. read data
+bus driven or information on the write data bus sampled. A waiting state is
+inserted by the slave into any transfer to extend the data phase, and a ready
+signal is available for this purpose.
+
+70
+3.4 SIGNAL INTEGRITY
+SI is a major concern in a deep sub-micron VLSI designs. The
+issues available in the SI are classified into three types namely, chip level,
+package level and board level. The chip level contains improper Input/Output
+(I/O) buffer design and inadequate return current paths. The package level
+contains high package inductance, mismatched traces, improper routing,
+insufficient protection for critical paths and inadequate return current paths.
+The board level contains crosstalk, reflections, signal attenuation and EMI
+from the adjacent boards. In general, the crosstalk is significantly reduced by
+using the PCB design. The following steps are used to describe how to
+minimize the crosstalk in micro strip or micro line:
+ Large spacing between signal lines when compared with the
+routing conditions.
+ The transmission line is designed to make closest interaction
+between the conductor and the ground plane.
+ The differential routing techniques are used specifically for
+critical PCB traces.
+ Route signals on different layers are orthogonally connected
+with each other.
+ The parallel run length between the signals is minimized.
+Common SI issues in the high speed system are as follows:
+ Crosstalk noise This crosstalk is occurred between multiple
+parallel transmission lines by the significant electromagnetic
+couplings. The signals from the adjacent lines are coupled
+over and become disturbance in other lines.
+
+71
+ SSN This noise is caused by significant parasitic of the
+power/ground delivery system. The voltage fluctuation is
+caused by the driver switching transient and parasitic. The
+signals located on the signal plane are disturbed by the
+fluctuated power supply. This problem becomes apparent
+when the circuit has high switching frequency and low
+operating voltage and is connected with several I/Os. The SSN
+is further classified into two types of noise such as voltage
+noise and timing noise.
+ Reflection noise This process is caused by the impedance
+discontinuities along the signal transmission path. The
+mismatched impedance causes the signal reflection, overshoot,
+understand and ringing during the transmission.
+The main objective of the SI analysis is to ensure reliable high
+speed data transmission. Two important factors involved in the SI analysis are
+timing and signal quality. In general, the SI is one of the major tasks involved
+in a digital circuit design. It also involved in the quality degradation and
+timing errors of the digital signal waveforms. It acts as a parameter for
+determining the quality of the signal. The SI is evaluated according to the key
+parameters such as crosstalk, propagation delay, return loss, rise time
+degradation and power supply noise.
+3.5 CROSSTALK REDUCTION METHOD
+In this proposed approach, coupling effects occur among the wires
+on the bus result severe harms such as delay due to crosstalk noise and power
+consumption. In submicron technologies, several design techniques causes
+increase in coupling effect in interconnects. Because of this, the capacitive
+coupling, the noise is induced in higher extends that cannot ignore the noise
+
+72
+on the signal. The crosstalk delay and the crosstalk noise play a vital role to
+improve the coupling capacitance. This noise is referred as the crosstalk
+noise. The proposed work introduces novel delay reduction strategy to reduce
+the crosstalk delay. Here, the physical design methodology focuses on signal
+consistency by crosstalk noise investigation and restores the noise
+convergence at several stages of the design. When a crosstalk is caused with
+an aggressor net running parallel to another victim net it causes false
+switching noise or altered timing delay and this will affect the layout turn-
+around-time. A novel delay reduction mechanism is proposed to reduce
+crosstalk noise.
+In this section, arbitrary extracted networks have been considered
+for crosstalk analysis. A stimulate peak crosstalk noise amplitude and pulse
+width expressions have also been considered for the crosstalk analysis.
+A noise step response function in the s-domain is described as
+follows from Vittal et al (1999)
+1 a s a s2 ...a sm
+V S K 1 2 m (3.1)
+o 1 b s b s2 ...b sn
+1 2 n
+By following the definition of noise integral theorem, the noise
+amplitude pulse width product K for the frequency domain function is given
+by
+
+K dt (3.2)
+0
+o
+The effective noise pulse width is
+
+ t dt
+0
+b a o (3.3)
+1 1 
+ dt
+o
+0
+
+73
+In general case, b is expressed as
+1
+b C R (3.4)
+1 i i
+T
+i T
+Here, C represents the ith capacitance and R represents the
+i i
+resistance seen across the capacitor. The term a in the network with n nodes
+1
+takes O (n2) times to compute and is typically smaller than b . In the proposed
+1
+analysis, the term b is changed as the sum of product of delay and resistance
+1
+not capacitance resistance product. This change has been considered that
+using capacitance coupling introduces more delay. This delay causes more
+crosstalk in the circuit. In order to reduce the crosstalk in the circuit, delay
+elements like flip flop has been included. Normally, the flip flop is a
+synchronous bistable device, where the synchronous describes the output
+changes state only when the clock input is triggered. The modified expression
+b for the proposed system has been written as
+1
+b T R
+1 i i (3.5)
+T
+i T
+Here, T denotes the total value of delay caused by the set of flip
+flops. T is the delay value for the ith flip flop. R is the resistance of the ith
+i i
+node. The approximate peak noise using Equation (3.5) can be written as
+K
+V (Approx) (3.6)
+Max
+b
+1
+Substituting the values of K and b , peak noise has been modified
+1
+as
+
+ dt
+0
+V (Approx) o (3.7)
+Max 
+TR
+i i
+T
+i T
+
+74
+From the above equation, it is seen that the capacitance reduces the
+noise in the network. So there will be some reduction in the quantity of
+crosstalk and it becomes the great solution for the circuits for providing noise
+free. But the usage of capacitance increases the delay time present in the
+network. In addition to that it also consumes a specified area whereas the flip
+-flops occupies lesser area than the capacitance. To prevent the capacitance to
+avoid increased rate of delay time, the flip-flops are used. The flip-flops
+reduce the noise level, which is better than the normal capacitance used. From
+the equation (3.7) the product of noise and the delay depends on the
+interconnect resistance and the total delay time of the delay elements presents
+in the network. By using the flip-flops the time delay is reduced from 200ns
+to 125ns and the crosstalk noise is reduced from 3.2Watts to 1.73Watts. The
+resistance at the junction point of the lines can be considered as the driving
+point resistance. The driving point resistance can be seen only when circuit is
+open .When the signal is being passed the through it, then the change in
+voltage occurs and this results the negligence of resistance effect in the
+network. Thus equation (3.7) gives the peak noise voltage in volts.
+3.6 RESULTS AND DISCUSSIONS
+Here we considered two cases, with crosstalk and without crosstalk.
+ With crosstalk means that the crosstalk due to the usage of capacitance and
+ without crosstalk means that the crosstalk due to the usage of flip-flops.
+Moreover without crosstalk does not mean that the complete elimination of
+crosstalk, but minimization of crosstalk to some extent.
+Spartan S30PQ240, Spartan 2C15CS144, Spartan S305X1CS230
+and Virtex V50ECS144 devices have been considered for the analysis. The
+proposed crosstalk reduction method is applied into the above devices and
+implemented by using the Leonardo spectrum in Xilinx. The performances of
+the circuits have been studied for with and without crosstalk. Here, four types
+
+75
+of device parameters viz. Number of LUTs utilized, number of I/O bonds
+utilized, bonded I/O utilized and the number of device slices utilized have
+been considered for the analysis.
+SPARTAN S30PQ240
+100
+80
+Number 60
+of
+Devices with crosstalk
+40
+Utilized
+without crosstalk
+20
+0
+LUT I/O Bond Bonded Device
+I/O slices
+Figure 3.2 Variation of number of devices utilized for various
+parameters for Spartan S30PQ240
+Number of devices utilized by various device parameters for the
+Spartan S30PQ240 are described. Here, the Spartan S30PQ240 with crosstalk
+and without crosstalk is depicted in Figure 3.2. This figure describes the
+number of devices utilized by the LUTs for without crosstalk are 62 and with
+crosstalk are 81. The reduction in the number of LUTs is due to the
+introduction of delay element instead of using capacitive coupling in the
+circuits. The delay is introduced by the delay elements that are lesser noise
+than noise due to capacitive coupling. Similarly, the number of devices
+utilized by other device parameters such as bonded I/Os, device slices and I/O
+bonds for without crosstalk are also decreasing.
+
+76
+SPARTAN 2C15CS144
+120
+100
+80
+Number
+of
+60
+Devices with crosstalk
+Utilized
+40 without crosstalk
+20
+0
+LUT I/O Bond Bonded Device
+I/O slices
+Figure 3.3 Number of devices ulitized for SPARTAN 2C15CS144
+The number of devices utilized by various device parameters for
+the Spartan 2C15CS144 circuit with and without crosstalk are depicted in
+Figure 3.3. It is observed that the number of I/O bonds for without crosstalk
+are 68 and with crosstalk are 81. The delay in the network of the circuit is
+mainly introduced due to the coupling elements that is located between the
+input and output devices. The individual delay element in the circuit of the
+SoC contributes the total delay of the circuit in the network. Here, for Spartan
+2C15CS144 the number of I/O bonds required was only 68 for without
+crosstalk case. Less number of I/O bonds in the circuit produces less delay.
+Thus, by reducing the number of I/O bonds, the total delay produced in the
+SoC circuit also gets reduced. Similarly, the other device parameters utilized
+by the SoC processor namely LUTs, bonded I/O and device slices get reduced
+in the case of without crosstalk.
+
+77
+SPARTAN S305X1CS230
+100
+80
+Number
+60
+of
+Devices
+Utilized 40 with crosstalk
+without crosstalk
+20
+0
+LUT I/O Bond Bonded I/O Device slices
+Figure 3.4 Device utilization chart for SPARTAN S305X1CS230 with
+and without crosstalk for the device parameters LUT, IOB,
+Bonded IO and device slices
+Figure 3.4 illustrates the number of devices utilized by various
+device parameters in the SPARTAN S305X1CS230 for without and with
+crosstalk. Here, bonded I/O has utilized only 78 devices for the without
+crosstalk. With crosstalk, 93 devices are utilized. From the performance
+analysis, it acts as an evident that the device utilization for bonded I/O for
+with and without crosstalk is considerably reduced. The percentage of device
+utilization for the bonded I/O is 83.87%. That is 16.13% of devices get
+reduced for without crosstalk. The conventional capacitive coupling
+mechanism located in the SoC is replaced by the delay flip flop to reduce the
+crosstalk noise. An analysis is performed for the other device parameters
+through LUTs, I/O bond and device slices that can also give the same effect in
+crosstalk reduction.
+
+78
+VIRTEX V50ECS144
+100
+80
+Number 60
+of
+with crosstalk
+Devices
+Utilized 40 without crosstalk
+20
+0
+LUT I/O Bond Bonded I/O Device slices
+Figure 3.5 Device utilization for VIRTEX V50ECS144 for with and
+without crosstalk
+Figure 3.5 describes the variation of device parameters with and
+without crosstalk for the VIRTEX V50ECS144. Here, the number of devices
+utilized by the device parameter, device slices for without crosstalk and with
+crosstalk are 49 and 61 respectively. By comparing the performance for with
+and without crosstalk, the device utilization for the device slices is minimized
+to 19.67%, the device utilization for I/O bonds is minimized to 23.45%, the
+device utilization for bonded I/O devices is minimized to 21.62% and the
+device utilization for LUTs is reduced to 22.82%.
+
+79
+Table 3.2 Advanced HDL synthesis report-macro statistics
+S.No. Device Name Number of devices
+1 FSMs 8
+2 Adders/ Subtractors 1
+3 32-bit adder 7
+4 Counters 1
+5 10-bit down counter 1
+6 16-bit down counter 1
+7 2-bit down counter 2
+8 4-bit down counter 2
+9 8-bit down counter 1
+10 Registers 246
+11 Flip-Flops 246
+12 Latches 2
+13 32-bit latch 2
+14 Comparators 8
+15 10-bit comparator greater 1
+16 16-bit comparator greater 1
+17 8-bit comparator greater 5
+18 32-bit comparator less 1
+The total number of devices used in this synthesis is illustrated in the
+Table 3.2. Among all the devices, the number of IOB flip flops is taken into
+account for the synthesis to reduce crosstalk. The total number of available
+flip-flops is 246.Out of 246 flip-flops only 32 flip-flops are used which means
+that there is an effective device utilization performed thereby achieving high
+
+80
+degree of SI and the device utilization was calculated from the simulation
+result of area calculation.
+Table 3.3 Device utilization
+S.No Device Name Device Utilization
+(%)
+1 Slices 2
+2 Slice flip flop 1
+3 4 input LUT 2
+4 Bonded IOB 69
+5 GCLK 62
+6 DCM 50
+Table 3.3 shows the device utilization of the various devices. The
+percentage of slice flip flops used is 134 of 7168 is 2%.Likewise the
+percentage of slices is 99 of 3584 is 3% and the percentage of 4 input LUT is
+268 of 7168 is 4%. The percentage of bonded IOB is 67 of 97 is 69%. The
+percentage of GCLK is 5 of 8 is 62.5% and the percentage of DCM is 2 of 4
+is 50%. In this analysis, by comparing all the devices the utilization is found
+to be very less for without crosstalk.
+Table 3.4 Timing parameter
+S.No Timing parameter Time
+(ns)
+1 Minimum period 11.47
+2 Minimum input arrival time before clock 2.81
+3 Maximum output required time after clock 6.21
+4 Maximum combinational path delay 1.39
+
+81
+The information about the timing parameters for analysis is
+depicted in Table 3.4. The maximum frequency is 87.156 MHz and the
+maximum combinational path delay is 1.396 ns. This shows that the reduction
+in delay is occurred due to the reduction in the number of devices.
+3.7 CONCLUSION
+The capacitive effect in IC packaging is suitable for the high speed
+digital circuit that degrades the SI. Crosstalk is the most significant roadblock
+to design the future high speed system. Since, VLSI processes shrink and the
+crosstalk noise becomes more serious even in FPGA. A novel methodology is
+proposed corresponding to a new expression for peak noise and pulse width in
+arbitrary bus network in terms of delay element and resistive network instead
+of using capacitive and resistive network. The crosstalk reduction is
+performed in the AMBA-AHB based SoC and the simulation is done by
+utilizing a Leonardo spectrum tool. The rejection of crosstalk delay is
+obtained by reducing the number of delay elements i.e. flip flops. The
+utilization rate of various devices is reduced in terms of number of slices are
+2%, number of slice flip flop is 1%, number of 4 input LUTs are 2% , number
+of bonded IOBs are 69% and the crosstalk noise power is reduced to
+1.73Watts.

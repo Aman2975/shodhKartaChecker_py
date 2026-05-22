@@ -1,0 +1,448 @@
+25
+CHAPTER 3
+GENETIC ALGORITHM FOR MULTICAST ROUTING
+3.1 INTRODUCTION
+GA is a search heuristic that mimics the process of natural
+evolution. This heuristic is routinely used to generate useful solutions for
+optimization and search problems. GA belongs to the larger class of EA,
+which generates solutions for optimization problems using techniques inspired
+by natural evolution, such as natural selection and genetic inheritance
+(Goldberg 1989). Currently GA turns up as a dominant system for solving
+complex, nonlinear, non-smooth and optimization problems.
+In GA, a population of strings (called chromosomes), which
+encodes candidate solutions to an optimization problem, evolves towards
+better solutions. Traditionally, solutions are represented in binary as strings of
+0 s and 1 s, but other encodings such as integer, real, mixed integer are also
+possible. The evolution usually starts from a population of randomly generated
+individuals and happens in generations. In each generation, the fitness of every
+individual in the population is evaluated, multiple individuals are
+stochastically selected from the current population based on their fitness, and
+modified (recombined and possibly randomly mutated) to form a new
+population as offspring. The new population is then used in the next iteration
+of the algorithm. Commonly, the algorithm terminates when either a
+maximum number of generations has been reached, or a satisfactory fitness
+level has been attained for the population (Sivanandam & Deepa 2008).
+Figure 3.1 illustrates the steps of simple GA.
+
+26
+Initial Population
+Evaluation
+Selection
+Parents
+Reproduction
+Offspring
+No
+Is stopping
+criteria met?
+Yes
+Final Population
+Figure 3.1 Simple genetic algorithm (GA)
+Solution of the problem is also called as chromosome or individual.
+The chromosome consists of set of genes. The traditional representations
+consist of binary, integer and real values. The binary representation contains
+0 s and 1 s and the method of forming the individual solution is called as an
+encoding. An example for binary representation of a chromosome is illustrated
+in the Figure 3.2 and an integer representation is illustrated in the Figure 3.3.
+A set of solutions or chromosomes is called as a population.
+
+27
+1 1 0 0 1 0 1 1 0 1
+Figure 3.2 Binary representation
+2 4 3 8 1 7 5 9 6 1
+Figure 3.3 Integer representation
+Evaluation function or fitness function is defined based on the
+objective and constraint function associated with the problem. Each
+chromosome is properly decoded and evaluated through fitness function. The
+value obtained from the fitness function is called as fitness value. Fitness
+value indicates the quality of the solution.
+Each chromosome is evaluated in each generation. But a
+chromosome which is produced in every generation may or may not be
+feasible. If the chromosome violates constraint, it is infeasible. If the number
+of infeasible chromosomes increases, it leads the algorithm in wrong direction.
+So for increasing the search efficiency and to direct the algorithm towards
+right solution space, suitable constraint handling mechanism needs to be
+incorporated. This is achieved based on the nature of constraints for the
+selected problems. Constraints are classified as linear, non linear, equality and
+inequality (Coello 1999). Most of the researchers have employed different
+penalty factor approaches for handling the constraints. The taxonomy of
+various penalty factors is static penalties (Homaifar et al 1994), dynamic
+penalties (Joines & Houck 1994), annealing penalties (Michalewicz & Attian
+1994), adaptive penalties (Bean & Hadj-Alouane 1992), self-adaptive
+penalties (Michalewicz et al 1996), segregated GA (Richie et al 1995), penalty
+
+28
+function based on feasibility (Deb 1999) and death penalty (Morales &
+Quezada 1998).
+Selection is the process of choosing the fittest chromosomes for
+producing better offspring through genetic operation. There are many selection
+operators available in the literature. Some of the popular operators are roulette
+wheel, tournament and rank based selections. In roulette wheel selection,
+chromosomes are selected based on the proportionate probability of fitness
+values. It leads to premature convergence. Rank based selection slows down
+the convergence of GA but at the same time, it preserves the diversity which
+leads to successful search. The above selection schemes are working with the
+knowledge of the total population. If the population size increases, the time
+taken for obtaining knowledge of the population also increases. Tournament
+selection has an adjustment in chromosome selection pressure and population
+diversity. This selection doesn t require the knowledge of the population. This
+can be implemented through competition. This operator is easy and fast to
+apply (Eiben & Smith 2010).
+Crossover operator is also called as recombination operator which
+produces offspring from the two selected parents. There are various crossover
+operators available for simple GA. They are one point, two point, multipoint,
+uniform, ordered, partially mapped, edge and cycle crossover operators.
+Crossover probability P is an important parameter which describes how
+c
+frequently this process needs to be done. Basically the above methods are
+directly applicable for binary and real encoding techniques. Figure 3.4
+illustrates an example for one point crossover operator, where the offspring C1
+is produced from the two parents P1 and P2. Figure 3.5 illustrates an example
+for two point crossover operator, where the offspring C1 is produced from the
+two parents P1 and P2. Figure 3.6 illustrates an example for uniform crossover
+
+29
+operator, where the offspring C1 is produced from the two parents P1 and P2
+by copying some of the bits randomly.
+P1 1 1 0 0 1 0 1 1 0 1
+C1 1 1 0 0 1 1 0 0 0 1
+P2 1 0 1 0 1 1 0 0 0 1
+Figure 3.4 One point crossover
+P1 1 1 0 0 1 0 1 1 0 1
+C1 1 1 0 0 1 1 0 1 0 1
+P2 1 0 1 0 1 1 0 0 0 1
+Figure 3.5 Two point crossover
+P1 1 1 0 0 1 0 1 1 0 1
+C1 1 1 0 0 1 1 1 1 0 1
+P2 1 0 1 0 1 1 0 0 0 1
+Figure 3.6 Uniform crossover
+
+30
+Mutation is also a genetic operator. Basically mutation is applied after
+crossover operation. Mutations are preventing the algorithm in converging to
+the local minimum and also maintaining population diversity. Mutation
+probability P is an important parameter which describes how frequently this
+m
+operator needs to be performed. One of the well known mutation operators is
+to produce an offspring by interchanging of any two randomly selected genes
+of the parent chromosome. Figure 3.7 illustrates an example for swap mutation
+where two selected genes of parent P1 is swapped and the offspring C1 is
+produced.
+Bit inversion mutation is a mutation operator mainly for binary
+coding. In this, selected genes of the parent chromosome are inverted into its
+opposite bits during the offspring generation. Figure 3.8 illustrates an example
+for bit inverse mutation where selected genes of parent P1 are inversed and the
+offspring C1 is produced.
+P1 1 1 0 0 1 0 1 1 0 1
+C1 1 1 0 0 1 1 1 0 0 1
+Figure 3.7 Swap mutation
+P1 1 1 0 0 1 0 1 1 0 1
+C1 0 1 1 0 0 1 1 0 1 1
+Figure 3.8 Bit inversion mutation
+
+31
+Eiben & Smith (2010) have proposed inverse and insert mutations
+for integer encoding technique. The concept behind inverse mutation is, two
+positions are identified randomly and the order of genes between the two
+positions is reversed. Figure 3.9 illustrates an example of inverse mutation
+where the selected two genes of parent P1 are reversed and the offspring C1 is
+produced. In insert mutation, the number of random values is generated for
+picking the genes from the chromosome and they are inserted at the end of the
+chromosome in picked order. Figure 3.10 illustrates an example for insert
+mutation where the selected genes of parent P1 are inserted at the end and the
+offspring C1 are produced.
+P1 2 4 6 9 1 3 8 5
+C1 2 4 3 1 9 6 8 5
+Figure 3.9 Inverse mutation
+P1 2 4 6 9 1 3 8 5
+C1 2 4 9 8 6 1 3 5
+Figure 3.10 Insert mutation
+After generating offspring using the genetic operators, GA will
+check for stopping criteria and based on that either it will continue the next
+generation or terminate the process. The encodings and genetic operators
+employed in GA for multicasting routing problem are discussed in the
+subsequent section.
+
+32
+3.2 GA FOR MULTICAST ROUTING PROBLEM
+The GA for multicast routing problem requires specific encoding
+(representations) and specific genetic operators. Because, the solutions for
+multicast routing problem is represented as tree. So the tree based encoding
+schemes are needed for building a chromosome. Moreover if the conventional
+encoding schemes are adapted then it may produce more infeasible
+chromosomes during reproduction. If the encoding technique is designed
+specific to the problem then the genetic operators are also specific. The
+representations and genetic operators of GA for multicast routing problem are
+discussed below.
+3.2.1 Representations
+Representation is the most important part in designing a GA.
+Representation is also called as encoding which is used to indicate the
+individuals. The traditional encoding schemes include binary, real, integer/
+literal permutation and general data structure coding. Normally, solution to
+multicast routing problem is represented in a tree format which is
+implemented by different encoding schemes. They are edge encoding, vertex
+encoding, edge & vertex encoding (Palmer & Kershenbaum 1994),
+predecessor (Palmer 1994), steiner nodes vector (Esbensen 1995), prufer
+encoding (Zhou & Gen 1997), modified prufer encoding (Zhou & Gen 1998),
+characteristic vector (Zhang & Leung 1999), connectivity matrix of edges ,
+degree based permutation (Haghighat et al 2004), ST encoding (Chiang &
+Huang 2003), GAST (Huang et al 2007) and extended sequence and topology
+encoding (Chao et al 2008).
+Zhou & Gen (1997) have discussed the downside of the edge and
+vertex encoding and also proposed the prufer encoding scheme for Steiner tree
+problem. Prufer encoding is used by many researchers to solve multicast
+
+33
+routing problem with GA (Haghighat et al 2004; Chao et al 2008 and Huang et
+al 2007).
+Prufer encoding is an integer encoding. The prufer number P is
+n
+generated based on the encoding algorithm. There are two parts of strings in
+the chromosome. The first string part is the prufer number P and the second
+n
+string part is the leaf nodes P. From the multicast tree, select the lowest leaf
+l
+node and is added in P. The connected core node is added in P . By repeating
+l n
+these two process, the chromosome is created with P andP. If the number of
+n l
+nodes is m, then the length of the prufer number is m 2.
+The following example illustrates the prufer number encoding with
+more detail. (i) P = 3, P = 5. (ii) P = {3,2}, P = 5. (iii) P = {3,2,4}, P =
+n l n l n l
+{5,6}. (iv) P = {3,2,4,1}, P = {5,6,7}. (v) P = {3,2,4,1,2}, P = {5,6,7}. (vi)
+n l n l
+P = {3,2,4,1,2,4}, P = {5,6,7,8}. The Figure 3.11 illustrates the sample
+n l
+prufer encoding. The advantage of this technique is to save memory space. But
+implementation of this scheme is more complex when compared with the
+other schemes. The location of each node doesn t preserve in this scheme
+which leads to topology change in the network. If the topology changes, there
+may be a chance of link breaks among the nodes (Chao et al 2008).
+
+34
+2
+3 4 1
+5 6 8 7
+(a)
+P P
+n l
+3 2 4 1 2 4 5 6 7 8
+(b)
+Figure 3.11 Prufer encoding (b) of the given spanning tree (a)
+Haghighat et al (2004) have tested several encoding schemes with
+eight properties such as non-redundancy, legality, completeness, casualty, easy
+encoding/decoding, short low order schemata, Lamarckian property and
+unbiased representation of trees. They proposed a new encoding scheme called
+connectivity matrix of edges to represent the multicast tree.
+This encoding scheme is a binary encoding where the genes are
+represented as either 0 or 1. An asymmetric matrix of edges is considered for
+creating a chromosome. The chromosome is a single dimensional where the
+matrix of edges are added from left to right of each row started from the first.
+An example connectivity matrix of edges encoding is illustrated in the Figure
+3.12 for the given multicast tree. If the number of nodes is m then the elements
+of the chromosome is m (m -1) / 2.
+
+35
+2
+3 4 1
+5 6 8 7
+(a)
+1 0 0 0 0 1 0 1 1 0 0 0 0 0 1 0 0 0 0 1 0 1 0 0 0 0 0 0
+(b)
+Figure 3.12 Connectivity matrix of edges encoding (b) of the given spanning tree (a)
+35
+
+36
+Recently, an efficient tree based encoding technique, namely, ST
+encoding has been proposed by Chao et al (2008), Huang et al (2007) and
+Chiang &Huang (2003). In ST encoding, the chromosome contains sequence
+and topological parts. They proved that ST encoding is highly suitable for
+multicast routing problem, than any other coding including prufer encoding.
+The integer encoding is employed to represent nodes and location
+index of the parent node. In this encoding, a unique identification number is
+assigned using a preorder-visited method which is from top to bottom, and
+then from left to right in order to visit a multicast tree. The location index
+value ranges from 1 to the number of nodes present in the tree. There are two
+parts in the chromosome. The first part is the sequence part. The node
+identification numbers are continuously inserted until the last node is reached.
+The second part of the chromosome is the topological part in which the parent
+node s location index values of all the nodes are stored. The length of the
+sequence and topological parts are equal to the number of nodes present in the
+network. The first element of the topological part is always 0 because the
+parent node index value of the route node is 0. For example, Figure 3.13
+shows the ST encoding of the given spanning tree. Algorithm 1 explains the
+steps of ST encoding process.
+
+37
+L=1 2
+i
+2 4 7
+3 4 1
+3 5 5 6 6 8 8 7
+(a)
+Sequence Part Topological Part
+2 3 5 4 6 8 1 7 0 1 2 1 4 4 1 7
+(b)
+Figure 3.13 ST encoding (b) of the given spanning tree (a)
+
+38
+Algorithm 1 : ST Encoding
+Input : Node_ID,Node_Loc , Net and s
+size
+Output : ChromosomeCh of the multicast tree T(s,M)
+i i
+Step 1: Set k = 0;
+Step 2: Set S[k] = s;
+i
+Step 3: Set T[k] = 0;
+i
+Step 4: For k = 2 to Net
+size
+Step 5: S[k] = Node_ID[k];
+i
+Step 6: m= findParent( Node_ID[k]);
+Step 7: T[k]=Node_Loc[m];
+i
+Step 8: Increment k and goto step 4
+Step 9: Ch = [ S T ]
+i i i
+Step 10: Stop
+3.2.2 Genetic Operators
+Basically, genetic operators are the heart of GA and they produce
+different individuals during generations. The process of genetic operators is
+also called as breeding which include selection, crossover (recombination),
+mutation and other strategies such as elitism, immigrants etc.
+3.2.2.1 Crossover operators
+The chromosomes generated through this tree based encoding need
+specific genetic operators for producing better solutions. There are some
+specific crossover operators proposed by the researchers for multicast routing
+problem. They are Topology Crossover (TC) (Huang et al 2007) and Sequence
+Topology Crossover (STC) (Chao et al 2008).
+
+39
+In TC, the conventional one point crossover is applied only on the
+topological part of the two chromosomes. The offspring is produced by
+keeping the sequential part of first chromosome. The topological part of
+offspring is formed by obtaining the first half (from first gene into cut point
+gene) from first parent s topological part and second half (from cut point gene
+into last gene) from second parent s topological part. TC method is illustrated
+in Figure 3.14 where C1 and C2 are offspring of the parents P1 and P2.
+Sequence Part Topological Part
+P1 2 5 3 4 1 6 7 8 0 1 2 3 1 2 2 1
+C1 2 5 3 4 1 6 7 8 0 1 2 3 1 2 5 6
+P2 2 4 1 6 5 8 3 7 0 1 1 2 1 3 5 6
+P1 2 5 3 4 1 6 7 8 0 1 2 3 1 2 2 1
+C2 2 4 1 6 5 8 3 7 0 1 1 2 1 3 2 1
+P2 2 4 1 6 5 8 3 7 0 1 1 2 1 3 5 6
+Figure 3.14 Topology crossover
+Whereas in STC, the two point crossover is applied in both
+sequence and topological part of the chromosome. The sequence part of the
+offspring is formed by receiving the genes of two selected parents using the
+two selected points. The offspring C1 is formed from genes of the selected cut
+points from parent P1 and the genes except the cut points from parent P2. In
+
+40
+case of redundant genes in the sequential part, remove those genes and replace
+it with missing genes from the parent. The topological part of offspring is
+produced in similar way where redundancy is allowed. Figure 3.15 illustrates
+the STC where C1 and C2 are offspring of the parents P1 and P2.
+Sequence Part Topological Part
+P1 2 5 3 4 1 6 7 8 0 1 2 3 1 2 2 1
+C1 2 5 3 4 1 6 8 7 0 1 2 3 1 2 5 6
+P2 2 4 1 6 5 8 3 7 0 1 1 2 1 3 5 6
+P1 2 5 3 4 1 6 7 8 0 1 2 3 1 2 2 1
+C2 2 4 1 6 5 3 7 8 0 1 1 2 1 3 2 1
+P2 2 4 1 6 5 8 3 7 0 1 1 2 1 3 5 6
+Figure 3.15 Sequence and topology crossover
+3.2.2.2 Mutation operators
+By considering the ST encoding scheme, Huang et al (2007) have
+proposed node and edge mutations for producing better chromosomes during
+reproduction. In node mutation, two genes are identified (except the source
+node) and swapped among them. It is applied only on the sequential part of the
+chromosomes but in edge mutation operator, both sequence and topological
+parts are considered. Two sub trees are identified in the parent chromosome
+
+41
+and are merged with new edges. The Algorithm 2 gives the details of node
+mutation operator.
+Algorithm 2 : Node Mutation Operator
+Input : Solution P , N
+i
+Output : Solution C
+i
+Step 1: S = P (1:N);
+Pi i
+Step 2: T = P (N+1:2N);
+Pi i
+Step 3: R = randValue (N);
+1
+Step 4: R = rand Value(N);
+2
+Step 5: If R equals to R Then goto step 3
+1 2
+Step 6: Interchange the S (R ) with S (R ) and goto step 8
+Pi 1 Pi 2
+Step 7: Else goto step 3
+Step 8: C = [ S T ];
+i Pi Pi
+Step 9: Stop
+Chao et al (2008) have proposed an energy mutation operator in
+which the high energy of leaf node is interchanged with the low energy of core
+node. Figure 3.16 illustrates the energy mutation where, the genes 1 and 4 are
+assumed as the lowest Residual Battery Energy (RBE) core node and highest
+RBE leaf node, respectively. Algorithm 3 describes the steps of energy
+mutation operator.
+
+42
+Sequence Part Topological Part
+Parent 2 5 1 4 3 6 7 8 0 1 2 3 1 2 2 1
+Child 2 3 4 1 5 6 7 8 0 1 2 3 1 2 2 1
+Figure 3.16 Energy mutation
+Algorithm 3 : Energy Mutation Operator
+Input : Solution P , N
+i
+Output : Solution C
+i
+Step 1: S = P (1:N);
+Pi i
+Step 2: T = P (N+1:2N);
+Pi i
+Step 3: C = findCorenodes ( );
+n
+Step 4: L = findLeafnodes ( );
+n
+Step 5: If First_max in battery (C ) > First_min in battery (L )
+n n
+Then goto step 6
+Step 6: Interchange the C with L in S and goto step 7
+n n Pi
+Step 7: C = [ S T ];
+i Pi Pi
+Step 8: Stop
+The node and energy mutation operators are considered in this
+research work due to their better performance. The details are given in the next
+chapter.
+
+43
+3.2.2.3 Immigrant strategies
+The term immigrant is called as an individual chromosome. This
+strategy has been introduced by Tinos & Yang (2007) and Yang & Tinos
+(2007) for maintaining the diversity level among the population in multicast
+routing problem. The task of this strategy is to replace one or more individuals
+with the new chromosomes. It reproduces the individual and replaced with
+existing individual in the population for each generation.
+Tinos & Yang (2007) have proposed Random Immigrants Genetic
+Algorithm (RIGA) for this problem. Yang & Tinos (2007) have proposed
+Elitism based Immigrants Genetic Algorithm (EIGA) to overcome the
+drawback of the RIGA in a slowly changing environment. They also evolved
+Hybrid Immigrants Genetic Algorithm (HIGA) by combining the above two
+immigrant schemes. Cheng & Yang (2010) have proposed improved
+immigrant schemes denoted as iRIGA, iEIGA and iHIGA for a worst dynamic
+environment of MANET. Shengxiang et al (2010) have proposed memory
+schemes along with these four immigrant strategies to store the better
+solutions during the evolutionary process. These stored solutions may be
+useful when there is any change in the environment. All the above immigrant
+strategies employed with different probability values in each generation for
+giving better performance than their counter parts. In this thesis, random
+immigrant, elitism based immigrant and hybrid immigrant strategies are
+employed. These strategies are explained in chapter 5 with more details.

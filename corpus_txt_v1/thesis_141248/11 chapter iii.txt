@@ -1,0 +1,695 @@
+Chapter 3
+Problem Formulation and Personalization Methodology
+3.1 Introduction
+This work focuses on design and development of techniques for
+providing personalized information retrieval from learning repositories using
+e-portfolios. To support the current learning activity of the students, the
+proposed system attempts to provide the personalized information (learning
+objects/teaching materials) matching the students' knowledge, learning style
+and context-of-learning. For the purpose of extracting the key concepts
+required to handle a specific learning activity, IR techniques have been used.
+Then, a multi-criteria decision analysis is used to determine the optimal
+selection order of the teaching materials (learning objects) matching students'
+need and learning style. A fuzzy weight model is used to consolidate the
+multi-criteria decision analysis method. Finally, the selection order is
+considered as reasonable decision-making knowledge for the student to
+optimally select a relevant e-learning object. The students' learning
+environment, especially the device and operating system used for accessing
+learning object is determined and accordingly the selected learning object is
+delivered in a suitable format.
+3.2 Problem Formulation
+In e-learning environment, delivery of suitable learning objects as per
+the need of the student is the critical task in the decision making process. This
+thesis proposes a context-based adaptive model that enhance the quality of a
+learning object by incorporating the contextual quality factor i.e. Learning
+Style into the decision making process.
+45
+
+Let denotes the set of concepts, where
+. Let denotes the set of topics in each
+concept, where . Let denotes the set
+of learning objects in each topic, where . Let
+denotes the set of device compatible
+objects associated with each learning object, where . Let
+denote the set of students in e-learning system.
+Each student might possess a different learning style and using different
+device during the learning process. This requires a personalization as well as
+adaptation mechanism for delivering the personalized learning objects in a
+format compatible to the users' device. Therefore, a mapping
+among student and (concept, topic, learning object
+and device compatible objects) has to be determined, so that personalized and
+adaptive delivery of learning objects is achieved.
+3.2.1 Modeling
+The above problem can be decomposed into four mappings i.e.
+A generic mapping between the student and the concept is required to
+learn such that the current knowledge of a student about a concept is
+obtained to further recommend the concepts for better learning. Once, the
+46
+
+concept is selected by the student for learning, a one-to-one mapping is
+obtained referred as . On the other hand, a set of topics are associated with
+each concept, a one-to-one mapping refers to the topic that a student
+selected for reading. While, the mapping and are required to learn in
+such a way that the learning objects matching users' preferences can be
+selected. Hence, two-phase adaptation is required to fulfill the desired need.
+Therefore, in the first phase, an auxiliary space LS has been included in the
+above problem and the mapping is decomposed into two mappings such
+that
+Where represents the association of student with the Learning Styles while
+represents the relation of learning objects with the Learning Styles. In this
+scenario, the association of LO for student s can be obtained by finding the
+1
+nearest neighbor of
+Since, an association with the learning objects is achieved, the delivery
+of learning object to the learner's device requires the mapping with the
+context (device type) in use. Hence, in the second adaptation phase an
+auxiliary space DT has been included and the mapping is decomposed
+into two mappings such that the learning object compatible to the user's
+device type is delivered.
+Where represents the association of student with the currently used
+device type, while represents the relation of device compatible object with
+the device type. In this scenario, the association of DCO for student can be
+obtained by finding the nearest neighbor of
+47
+
+Under this formulation, issues in the design of personalized e-learning
+system are;
+1. the learning of student s knowledge level for concept
+recommendation ( ),
+2. the selection of learning styles ( ), and
+3. learning of mappings and their optimal
+composition.
+3.3 Methodology
+The delivery of personalized teaching material matching the students'
+knowledge level, learning style and context-of-learning is attempted in the
+proposed work. The personalization on knowledge level is ensured by
+suggesting the students the most suitable concept, which he/she is prepared
+to study depending on his/her current knowledge level. The detailed
+methodology used is discussed in section 3.3.1. Once the most suitable
+concept is suggested by the proposed system and the student clicks topics
+related to the suggested concept, the proposed system provides the most
+suitable learning objects matching the student's learning style. The
+mechanism is discussed in section 3.3.2. While the contextual personalization
+has been discussed in section 3.3.3, where the learning objects are delivered in
+a format matching the device used by student for learning.
+3.3.1 Personalization on Knowledge level
+A course titled "Object Oriented Modeling using UML" has been selected
+for demonstrating the PIRS prototype. This course is comprised of six
+concepts and each concept includes some topics. Associated to each topic, we
+have provided learning objects in various formats supporting students with
+different types of learning styles and devices being used by them in accessing
+the teaching materials. The complete information about the course structure
+and metadata is given in Appendix-A. The system is designed for an arbitrary
+48
+
+teaching domain. The teaching materials are stored on a web server in the
+form of learning objects, each representing one learning unit and describing a
+topic of a concept. These may be directly accessed from the client. Learning
+units have no direct links to other units and the interrelationship of concepts
+is represented through the domain concept graph (see Appendix-A).
+To assess the knowledge of the students about a particular concept ( ),
+we have used assessment quizzes, composed of multiple-choice and
+true/false types of questions. The detail of assessment quizzes along with
+necessary metadata is given in Appendix-A (Table A.3). Once a student,
+completes the reading of topics related to a concepts and wishes to assess
+his/her performance, he/she may take the test particularly designed to
+evaluate the students' knowledge of the concerned concept. Once the student
+is successful in the test, he/she may read topics related to another concept as
+suggested by the adaptive agent of the proposed system. A concept is said to
+be learned, if student scores 60% or more marks in a test, else he/she is asked
+to repeat the concept reading and then again take the test. The
+recommendations are made on the basis of concept knowledge and
+knowledge of its pre-requisite concepts, if any. The algorithm for
+recommendations is listed below:
+Algorithm 3.1: Concept Recommendation
+/*R is a two dimensional array representing Recommendation
+S is an array representing the score obtained in a concept
+P is an array representing pre-requite concept for a concept
+i represents the index of a concept */
+1: function RECOMMEND(R, S, P, i)
+2: if S[i] >= 60% then
+3: R[i] = Learned 
+4: else if size(P[i])>0 then
+5: for n = 1 to size(P[i]) do
+6: if S(P[i][n]) < 60% then
+7: R[i] = Forbidden 
+8: R[i][n] = Recommended 
+9: end if
+49
+
+10: end for
+11: if R[i] != Forbidden then
+12: R[i] = Recommended 
+13: end if
+14: else
+15: R[i] = Recommended 
+16: end if
+17: end function
+The user always has a complete freedom of choice in selecting a
+learning units. The system only suggests the most appropriate options and,
+thus, supports users in their decisions. The adaptive navigation support is
+provided using color annotations. The links are color annotated depending on
+the current cognitive state of the concept the link is leading to. The cognitive
+state of the concept is set depending on the user s present knowledge of the
+concept and thus, the concept may be in one of the following states: Not read
+as yet (Unread), learned, ready for learning (recommended), or not ready for
+learning (forbidden), colored blue, grey, green, , and red, respectively. With
+each successful completion of the test for a particular concept, the system
+dynamically updates and changes colors of the links, which depend on the
+current level of user knowledge of the concept under consideration. At a
+particular instant of time, the system suggests the most suitable concept to
+read depending on his/her current knowledge level. Once the student selects
+a topic of the suggested concept to read, the system provides learning objects
+describing the concerned topic in a format matching the learner's learning
+style. The mechanism of this personalization is discussed in the next section.
+3.3.2 Personalization on Learning Style
+Researchers in educational psychology has clearly established that
+every individual has his/her own preferences as far as learning is concerned
+50
+
+[Graf 2008]. The learning process in tandem with individual preferences has
+been found more prudent than 'one size fits all' style of learning as in the case
+of traditional learning setup [Pashler 2009]. These individual preferences are
+known as learning styles of individuals. A number of learning style models
+have been put forwarded, each with its own pros and cons. FSLSM is the
+model of choice for most of the researchers working in the field of
+personalization of learning [Kuljis 2005] [Graf 2007]. This model proposes the
+eight learning styles i.e. Active, Reflective, Sensing, Visual, Intuitive, Verbal,
+Sequential and Global. According to Felder s framework, association of a
+student with the learning styles are of three types i.e. highly dominant,
+moderately dominant and balanced. In this work, the association of a student
+with the learning styles ( ) are considered and modeled with fuzzy
+linguistics.
+Fuzzy membership degree of linguistic variable dominance level of
+Learning Styles
+For each learning style, the linguistic variable dominance level is used to
+describe the level of dominancy in a learning style and may take three
+linguistic values: mild, moderate and high. The variable dominance level for each
+learning style is described by triple of membership functions i.e.
+, . The set of values of the linguistic variable dominance
+level for each learning style is treated as a weight vector ( ). The crisp values
+generated by the Felder s framework (D) for each learning style are fuzzified
+i
+by the triple of linguistic membership functions as given in Figure 3.1 and
+equations (3.1) as given below.
+51
+
+(3.1)
+Figure 3.1: Membership functions of Active learning style for linguistic variable dominance
+level.
+Naturally, to determine the membership of linguistic variable
+dominance level requires a scaling factor for each linguistic term as described in
+Figure 3.1. The scaling factor for each linguistic membership function
+and of linguistic variable dominance level is derived by
+taking the mean of membership range divided by the maximum of possible
+values as defined in equation (3.2).
+, m=mild, moderate, high (3.2)
+52
+
+The membership score of linguistic variable dominance level in each
+learning style is obtained by sum of product of scaling factor and the
+linguistic term membership as defined in equation (3.3).
+(3.3)
+Numerical Illustration 3.1
+To demonstrate the process of calculating the fuzzy membership degree of linguistic
+variable dominance level of Learning Styles for a user of type {A,S,V,Q} with linguistic
+values {a, b, a, a} and ILS values {3,7,1,3} as defined in the learning style dominancy
+graph (Figure 3.1).
+For learning style Active (A) with ILS value 3, triple of membership scores for
+mild, moderate and high is obtained using equation (3.1). For linguistic variable mild, it
+is clear that the ILS value lies in the range , therefore, the rule
+is applicable and the linguistic membership score is = .
+Similarly, as per equation (3.1), for linguistic variable moderate and high, linguistic
+membership score and respectively.
+It is clear that the linguistic term mild lies in the range as
+described in Figure 3.1. The maximum and minimum values for linguistic term mild
+are 6 and 0 respectively. The scaling factor for linguistic term mild is obtained by
+applying equation (3.2) as . Similarly, using equation (3.2),
+scaling factor for linguistic terms moderate and high are 0.59 and 0.77 respectively.
+Therefore, the fuzzy membership degree of linguistic variable dominance level for
+learning style Active is calculated using equation (3.3) as,
+.
+Similarly, for learning styles Sensing (S), Visual (V) and Sequential (Q), the
+fuzzy membership degree of dominance level can be calculated, and the resultant
+values are, , and respectively. The
+values are called as weight vector ( and are shown in the Table 3.1.
+53
+
+Table 3.1: Weight Vector ( for a user of type {A,S,V,Q} with ILS values {3,7,1,3}
+Learning Style Active Reflective Sensing Intuitive Visual Verbal Sequential Global
+0.27 0 0.59 0 0.09 0 0.27 0
+Fuzzification of requirement level
+The association of learning objects with the learning style ( ) is
+proposed by the domain expert based on his teaching experiences and several
+studies [Felder 2000] in terms of fuzzy linguistic terms as given in Table 3.2.
+For each fuzzy linguistic term, the linguistic variable requirement level is used
+to describe the level of association required by a learning object in a learning
+style. This may take six linguistic values: very high (VH), high (H), moderately
+high (MH), moderately low (ML), low (L) and very low (VL). The variable
+requirement level is described by using six membership functions i.e.
+and as given in Figure 3.2. The expert can provide and
+adjust the weight of fuzziness for each linguistic term ( ) as per his own
+perception, experience and requirement as given in Table 3.3. We fuzzify the
+association of linguistic terms very high, high, moderately high, moderately low,
+low and very low by applying the Ordered Weighted Averaging (OWA) operator
+over the range of each linguistic term ( ) as described in
+Figure 3.2. The weight of fuzziness for each linguistic term is computed using
+OWA operator as represented in equation (3.4). The set of membership degree
+of the linguistic variable requirement level for each learning object in each
+learning style is treated as a relevance vector ( ).
+(3.4)
+54
+
+Table 3.2: Mapping of Learning Object (LO) with the learning styles (LS) as proposed by
+expert
+S. Resource Learning Style
+No. Types Processing Perception Input Understanding
+Active Reflective Sensing Intuitive Visual Verbal Sequential Global
+1. Textual Info. H VH ML VH L VH VH ML
+2. Audio H MH H ML L H H L
+3. Video H MH VH MH VH MH MH MH
+4. Image H H VH H VH H H H
+5. Simulation H H H ML H ML L VL
+6. Problem Sheet VH VH H H L H H L
+7. Self-
+assessment VH VH ML H L ML H VL
+sheet
+8. References VL MH L VH VL H VL VH
+9. Discussion
+ML L MH L L H L L
+forum
+10. Discussion
+H VL H VL VL VH VL VL
+group
+11. FAQ H L ML L ML L L VL
+12. F2F
+VL H VH VH L VH H L
+Counseling
+13. Table VL VL H VL MH MH MH H
+14. Exercise MH MH MH VH MH VH MH VL
+15. Slide VL MH MH MH VH H H H
+16. Assignments VH VH ML H VH L L L
+Figure 3.2: Membership functions of learning object for linguistic variable requirement
+level
+55
+
+Table 3.3: Weight of fuzziness for each linguistic term as provided by expert
+Linguistic Terms Very High Moderately Moderately Low Very
+High High Low Low
+Weight of fuzziness 0.6 0.7 0.5 0.45 0.55 0.2
+Numerical Illustration 3.2
+To demonstrate the process of calculating the fuzzy membership degree of
+linguistic variable requirement level with linguistic terms as provided in Table
+3.2 and weight of fuzziness for each linguistic term provided by the expert as
+per his requirement as described in Table 3.3 respectively.
+We demonstrate the process of estimating the fuzzy membership score for
+linguistic term High (given in Table 3.2). The weight of linguistic term High is 0.7 as
+assigned by the expert and represented in Table 3.3. From Figure 3.2, it is clear that
+the membership of linguistic term High lies in the range , the fuzzy
+membership of variable requirement level of linguistic term High is
+. Similarly, fuzzy membership of
+variable requirement level for other linguistic term very high (VH), Moderately High
+(MH), Moderately Low (ML), Low (L) and Very Low (VL) are calculated and the
+linguistic membership score are , ,
+, and respectively. The relevance
+vector matrix ( ), as shown in Table 4.4, is obtained by updating the mapping
+provided by the expert (Table 3.2) with the calculated membership values for each
+linguistic term.
+56
+
+Table 3.4: Fuzzified Mapping of Learning Objects (LO) with the learning styles (LS)
+S.
+Resource Types Active Reflective Sensing Intuitive Visual Verbal Sequential Global
+No.
+1 Textual Info. 0.81 0.90 0.44 0.90 0.32 0.90 0.90 0.44
+2 Audio 0.81 0.60 0.81 0.44 0.32 0.81 0.81 0.32
+3 Video 0.81 0.60 0.90 0.60 0.90 0.60 0.60 0.60
+4 Image 0.81 0.81 0.90 0.81 0.90 0.81 0.81 0.81
+5 Simulation 0.81 0.81 0.81 0.44 0.81 0.44 0.32 0.06
+6 Problem Sheet 0.90 0.90 0.81 0.81 0.32 0.81 0.81 0.32
+7 Self-assessment sheet 0.90 0.90 0.44 0.81 0.32 0.44 0.81 0.06
+8 References 0.06 0.60 0.32 0.90 0.06 0.81 0.06 0.90
+9 Discussion forum 0.44 0.32 0.60 0.32 0.32 0.81 0.32 0.32
+10 Discussion group 0.81 0.06 0.81 0.06 0.06 0.90 0.06 0.06
+11 FAQ 0.81 0.32 0.44 0.32 0.44 0.32 0.32 0.06
+12 F2F Counseling 0.06 0.81 0.90 0.90 0.32 0.90 0.81 0.32
+13 Table 0.06 0.06 0.81 0.06 0.60 0.60 0.60 0.81
+14 Exercise 0.60 0.60 0.60 0.90 0.60 0.90 0.60 0.06
+15 Slide 0.06 0.60 0.60 0.60 0.90 0.81 0.81 0.81
+16 Assignments 0.90 0.90 0.44 0.81 0.90 0.32 0.32 0.32
+Based on the values given in the above mapping, the Relevance vector, is
+represented below.
+3.3.2.1 Fuzzy Multi-Attribute Decision Making using Simple Additive
+Weighting
+This section provides the procedural description of an approach for
+deciding the most appropriate learning object for a student matching his/her
+learning style using Fuzzy Multi-Attribute Decision Making (FMADM)
+Simple Additive weighting (SAW). An overview of the process is illustrated
+in Figure 3.3.
+Multi-Attribute Decision Making (MADM) refers to screening, prioritizing,
+ranking, or selecting a set of alternatives usually under independent,
+57
+
+incommensurate or conflicting attributes [Anupama 2015]. Fuzzy Multi-
+Attribute Decision Making is used for determining the optimal alternative
+from a number of given alternatives to certain criteria. The value of the
+weights for each attribute is determined using FMADM, followed by a
+ranking process that will select the optimal alternative among the given.
+Basically, there are three approaches to find the weights of attributes, namely,
+the approach of subjective (determined by decision maker), objective
+approach (determined mathematically) and the approach to the integration
+between the subjective and objective. We have used the subjective approach,
+in which the weights are assigned by the decision-makers. There are several
+methods that can be used to solve the FMADM problem, namely, Simple
+Additive Weighting (SAW), ELECTRE, Analytic Hierarchy Process (AHP),
+Weighted Product (WP) and Technique for Order Preference by Similarity to
+Ideal Solution (TOPSIS) [Kusumadewi 2006]. Because of its simplicity, SAW is
+the most popular method used for deriving the best alternative [Tzeng 2011].
+The SAW method was initially used by Churchman and Ackoff (1954) with a
+portfolio selection problem.
+SAW method is defined as the weighted sum of rating the performance of
+each alternative on every criterion. Final decision for each student is obtained
+by taking the maximum score from equation (3.5).
+, i=1,2,3,....,n
+(3.5)
+Where represents the association of ith learning object for student s,
+represents the weight of jth learning style for student s (See Table 3.1), and
+represent the relevance of ith learning object with the jth learning style, n
+represents the number of learning object types in the repository while m
+represents the number of learning style. Accordingly, learning objects will be
+ranked.
+58
+
+Figure 3.3 Overview of FMADM SAW Method
+Numerical Illustration 3.3
+To demonstrate the process of estimating the ranking of Learning Objects for
+a user of type {A,S,V,Q} with ILS values {3,7,1,3} along with the requirement
+level provided by the expert as shown in Table 3.2 using SAW method.
+The ranking of learning objects is obtained by applying the simple
+additive weighting (SAW). It is clear from equation (3.5) that SAW requires
+two steps process, firstly a dot product of Relevance vector and weight
+vector ( , as given in Table 3.1) is applied and the result is given below.
+59
+
+Secondly, the relevance scores for each alternatives are calculated, and
+these values are sorted to get the final ranking of alternatives. The calculated
+values for each alternatives are given below. The greatest value is for LO4,
+and hence the 4th alternative (i.e., Resource Type#4) could possibly be used as
+the best alternative for the given user.
+LO = 0.22+0+0.26+0+0.03+0+0.25+0=0.76
+1
+LO = 0.22+0+0.48+0+0.03+0+0.22+0=0.95
+2
+LO = 0.22+0+0.53+0+0.08+0+0.16+0=0.99
+3
+LO = 0.22+0+0.53+0+0.08+0+0.22+0=1.05
+4
+LO = 0.22+0+0.48+0+0.07+0+0.09+0=0.86
+5
+LO = 0.25+0+0.48+0+0.03+0+0.22+0=0.98
+6
+LO = 0.25+0+0.26+0+0.03+0+0.22+0=0.76
+7
+LO = 0.02+0+0.19+0+0.01+0+0.02+0=0.24
+8
+LO = 0.12+0+0.35+0+0.03+0+0.09+0=0.59
+9
+LO = 0.22+0+0.48+0+0.01+0+0.02+0=0.73
+10
+LO = 0.22+0+0.26+0+0.04+0+0.09+0=0.61
+11
+LO = 0.02+0+0.53+0+0.03+0+0.22+0=0.8
+12
+LO = 0.02+0+0.48+0+0.05+0+0.16+0=0.71
+13
+LO = 0.16+0+0.35+0+0.05+0+0.16+0=0.72
+14
+LO = 0.02+0+0.35+0+0.08+0+0.22+0=0.67
+15
+LO = 0.25+0+0.26+0+0.08+0+0.09+0=0.68
+16
+60
+
+After sorting the relevance scores we get the final ranking for given LOs, as
+shown below.
+Table 3.5: Ranked Resource types for a user of type {A,S,V,Q} with ILS values {3,7,1,3}
+'Index' 'Resource Type' 'Rank'
+4 'Image' 1
+3 'Video' 2
+6 'Problem Sheet' 3
+2 'Audio' 4
+5 'Simulation' 5
+12 'F2F Counselling' 6
+1 'Textual Info.' 7
+7 'Self-assessment sheet' 8
+10 'Discussion group' 9
+14 'Exercise' 10
+13 'Table' 11
+16 ' Assignments' 12
+15 'Slide' 13
+11 'FAQ' 14
+9 'Discussion forum' 15
+8 'References' 16
+3.3.3 Personalization on Context-of-Learning
+The delivery of the learning object according to the context of usage is
+another important issue to take care. As an instance, a student may use a
+mobile device for learning that contains limited resources compared to PCs.
+In this scenario, proposed system should adapt and deliver the learning object
+compatible with the mobile device instead of high resource demanding LOs.
+Once the optimal learning object is selected by the student as per
+his/her preferences, the device compatible version of that learning object
+would be delivered. The e-learning system is designed in such a way that it
+contains various variants of the same learning object in the repository.
+Whenever, course coordinator uploads the learning objects in the system
+he/she provides the mapping between device compatible objects with the
+device type ( ). Now, the problem is to learn which device is currently in use
+61
+
+by the learner ( ). Parsing the request parameter user-agent provides
+information about the device type ( ) being used by the student for
+accessing the learning objects or in the learning process. Accordingly, the
+device compatible object is delivered to the learner ( ). The generic
+mapping for resource type, device type and compatible LO variants is
+provided by the expert as in Table 3.6.
+The request header obtained from users' devices are shown below
+1. Request Header from MAC OS X 10.8 System
+user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_8_5)
+AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.112
+Safari/537.36
+2. Request Header from Windows 10.0 OS System (Chrome Browser)
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+AppleWebKit/537.36 (KHTML, like Gecko) Chrome/54.0.2840.99
+Safari/537.36
+3. Request Header from Samsung Android Mobile
+user-agent: Mozilla/5.0 (Linux; Android 5.1.1; SM-J200G
+Build/LMY47X) AppleWebKit/537.36 (KHTML, like Gecko)
+Chrome/54.0.2840.85 Mobile Safari/537.36
+4. Request Header from Windows 10.0 OS (Internet Explorer Browser)
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.79
+Safari/537.36 Edge/14.14393
+5. Request Header from IOS 10.0.2 Mobile
+user-agent: Mozilla/5.0 (iPhone; CPU iPhone OS 10_0_2 like Mac
+OS X) AppleWebKit/602.1.50 (KHTML, like Gecko) Version/10.0
+mobile/14A456 Safari/602.1
+62
+
+Table 3.6: Mapping of Resource Types, Device Type and its compatible LO variants
+Resource Types Device Type Learning Object Variants
+(LO types)
+Windows OS .html, .pdf, .doc
+Macintosh OS .pdf, .html
+Textual Info.
+Android OS .chtml, .pdf, .html,
+IOS .chtml, .pdf, .html,
+Windows OS .wma
+Macintosh OS .mp3, .rec
+Audio
+Android OS .mp3
+IOS .mp3, .rec
+Windows OS .avi, .flv, .mp4
+Macintosh OS .flv, .mp4
+Video
+Android OS .mp4, .flv
+IOS .flv, .mp4
+Windows OS .bmp, .jpeg
+Macintosh OS .jpeg
+Image
+Android OS .jpeg
+IOS .jpeg
+Windows OS .flv
+Macintosh OS .flv
+Simulation
+Android OS .flv
+IOS .flv
+Windows OS .html, .pdf, .doc
+Macintosh OS .pdf, .html
+Problem Sheet
+Android OS .html, .pdf, .chtml
+IOS .html, .pdf, .chtml
+Windows OS .html, .pdf, .doc
+Self-assessment Macintosh OS .pdf, .html
+sheet Android OS .html, .pdf, .chtml,
+IOS .html, .pdf, .chtml
+Windows OS .html, .pdf, .doc
+Macintosh OS .pdf, .html
+References
+Android OS .html, .pdf, .chtml
+IOS .html, .pdf, .chtml
+Windows OS .html
+Discussion Macintosh OS .html
+forum Android OS .html
+IOS .html
+Windows OS .html
+Discussion Macintosh OS .html
+group Android OS .html
+IOS .html
+Windows OS .html
+FAQ
+Macintosh OS .html
+63
+
+Resource Types Device Type Learning Object Variants
+(LO types)
+Android OS .html
+IOS .html
+Windows OS Skype, WebEx
+Macintosh OS Skype, WebEx
+F2F Counseling
+Android OS Skype, WebEx
+IOS Skype, WebEx
+Windows OS .html
+Macintosh OS .html
+Table
+Android OS .html
+IOS .html
+Windows OS .html, .pdf, .doc
+Macintosh OS .pdf, .html
+Exercise
+Android OS .html, .pdf, .chtml
+IOS .html, .pdf, .chtml
+Windows OS .pdf, .ppt
+Macintosh OS .pdf
+Slide
+Android OS .pdf
+IOS .pdf
+Windows OS .html, .pdf, .doc
+Macintosh OS .pdf, .html
+Assignments
+Android OS .html, .pdf. .chtml
+IOS .html, .pdf, .chtml
+Numerical Illustration 3.4
+To demonstrate the process of adaptation to the student s learning
+environment for providing the device compatible objects during learning for a
+user of type {A,S,V,Q} with ILS values {3,7,1,3} using a PC with Windows OS
+and a generic mapping for resource type provided by the expert as in Table
+3.6.
+Consider a student is requesting a learning object from Microsoft Edge
+38.14393.0.0 explorer under Window OS, the user-agent string retrieved from
+the request parameter is given below:
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.79
+Safari/537.36 Edge/14.14393
+64
+
+In numerical illustration 3.3, for the same user the most recommended
+learning object type is image (at Rank#1). It is evident from Table 3.6 that learning
+object of type image contains two compatible versions for Windows OS i.e. bmp and
+jpeg. Hence, any one of these compatible versions of recommended learning object is
+delivered to the user.
+3.4 Experimental Results
+We have calculated the ranking of Learning Object types for users of all
+types with all possible compositions of learning styles as given Table 2.3 and
+for the requirement level provided by the expert as shown in Table 3.2 using
+SAW method. However, the results for three user types ((a,b,a,a), (a,b,c,a),
+(c,a,a,a)) for each category of users (i.e. having same Learning Styles) have
+been shown below in the Table 3.8.
+Table 3.7: Learning Object Type Index
+Index Learning Object Type
+1 Textual Info.
+2 Audio
+3 Video
+4 Image
+5 Simulation
+6 Problem Sheet
+7 Self-assessment sheet
+8 References
+9 Discussion forum
+10 Discussion group
+11 FAQ
+12 F2F Counseling
+13 Table
+14 Exercise
+15 Slide
+16 Assignments
+65
+
+Table 3.8: Rank of LO types for different User Categories and User Types
+User Category User Type Ranked Learning Object Type
+(A,S,V,Q) (a,b,a,a) [4,3,6,2,5,12,14,15,16,13,1,7,10,11,9,8]
+(a,b,c,a) [4,3,5,15,6,16,2,14,13,12,1,7,11,10,9,8]
+(c,a,a,a) [4,3,6,2,5,16,7,1,14,11,10,15,9,12,13,8]
+(A,I,V,Q) (a,b,a,a) [4,1,16,6,7,14,3,12,15,2,5,11,8,9,13,10]
+(a,b,c,a) [4,16,3,14,1,15,6,7,5,12,2,11,8,9,13,10]
+(c,a,a,a) [4,16,6,7,1,3,14,2,5,11,15,12,10,9,13,8]
+(R,I,V,Q) (a,b,a,a) [4,1,12,16,6,7,14,15,3,5,8,2,11,9,13,10]
+(a,b,c,a) [4,16,15,3,14,1,12,6,7,5,2,8,11,13,9,10]
+(c,a,a,a) [4,1,16,6,7,12,15,3,14,5,2,8,11,9,13,10]
+(R,S,V,Q) (a,b,a,a) [4,3,12,6,5,15,2,14,1,16,13,7,9,11,10,8]
+(a,b,c,a) [4,3,15,5,12,6,16,2,14,13,1,7,9,11,10,8]
+(c,a,a,a) [4,6,12,5,3,1,16,15,7,2,14,13,9,11,8,10]
+(A,S,V,G) (a,b,a,a) [4,3,5,6,13,2,15,16,10,12,14,1,9,11,7,8]
+(a,b,c,a) [4,3,5,15,16,13,6,2,14,12,1,11,10,9,7,8]
+(c,a,a,a) [4,3,16,5,6,2,1,7,10,11,14,15,13,9,12,8]
+(A,I,V,G) (a,b,a,a) [4,16,3,1,6,14,15,7,8,12,5,2,11,9,13,10]
+(a,b,c,a) [4,16,3,15,14,1,6,5,7,8,12,2,11,13,9,10]
+(c,a,a,a) [4,16,3,1,6,7,5,14,2,11,15,8,10,9,12,13]
+(R,I,V,G) (a,b,a,a) [4,16,15,1,8,3,12,6,14,7,5,2,9,13,11,10]
+(a,b,c,a) [4,16,15,3,1,14,12,6,5,8,7,2,13,11,9,10]
+(c,a,a,a) [4,16,1,15,6,3,12,8,7,5,14,2,9,13,11,10]
+(R,S,V,G) (a,b,a,a) [4,3,15,5,12,6,13,16,2,1,14,9,8,7,10,11]
+(a,b,c,a) [4,3,15,5,16,13,12,6,2,14,1,9,7,8,11,10]
+(c,a,a,a) [4,3,16,15,5,6,12,1,7,2,8,14,13,9,11,10]
+(A,S,B,Q) (a,b,a,a) [4,6,2,3,12,1,10,14,5,7,13,15,9,16,11,8]
+(a,b,c,a) [4,6,2,12,3,1,10,14,15,9,5,13,7,16,11,8]
+(c,a,a,a) [6,4,2,1,3,7,10,14,5,16,11,12,9,15,13,8]
+(A,I,B,Q) (a,b,a,a) [1,6,4,14,7,12,2,3,16,15,8,5,9,11,10,13]
+(a,b,c,a) [1,6,4,14,12,7,2,3,15,8,16,9,5,10,11,13]
+(c,a,a,a) [1,6,4,7,2,14,3,16,5,10,11,12,9,15,8,13]
+(R,I,B,Q) (a,b,a,a) [1,12,6,4,14,7,15,8,16,2,3,5,9,11,13,10]
+(a,b,c,a) [1,12,6,4,14,15,7,8,2,3,16,9,5,10,13,11]
+(c,a,a,a) [1,6,12,4,7,14,15,16,2,3,8,5,9,11,13,10]
+(R,S,B,Q) (a,b,a,a) [12,4,6,2,3,1,15,14,5,7,13,10,9,16,8,11]
+(a,b,c,a) [12,4,6,2,1,15,14,3,10,5,13,9,7,8,16,11]
+(c,a,a,a) [6,12,4,1,2,7,15,3,14,5,16,8,9,13,10,11]
+66
+
+(A,S,B,G) (a,b,a,a) [4,3,6,2,10,12,13,1,5,15,9,14,16,8,7,11]
+(a,b,c,a) [4,6,3,2,10,12,1,15,14,13,9,5,8,7,16,11]
+(c,a,a,a) [4,6,3,2,1,10,5,16,7,14,9,11,13,15,12,8]
+(A,I,B,G) (a,b,a,a) [4,1,6,8,14,3,16,12,7,15,2,5,9,10,11,13]
+(a,b,c,a) [1,4,6,8,14,12,3,15,2,7,16,9,10,5,13,11]
+(c,a,a,a) [4,1,6,3,16,2,7,14,10,8,5,11,9,15,12,13]
+(R,I,B,G) (a,b,a,a) [8,1,4,12,6,15,14,16,7,3,2,5,9,13,11,10]
+(a,b,c,a) [1,8,4,12,6,14,15,3,7,16,2,9,5,13,10,11]
+(c,a,a,a) [1,4,8,6,12,15,16,7,14,3,2,5,9,13,11,10]
+(R,S,B,G) (a,b,a,a) [4,12,6,3,15,2,13,1,5,8,14,10,9,16,7,11]
+(a,b,c,a) [4,12,6,15,3,2,1,8,14,13,10,9,5,7,16,11]
+(c,a,a,a) [4,6,12,1,15,3,8,2,5,16,7,14,9,13,10,11]
+3.5 Summary
+In this chapter, we have formulated the research problem and then
+discussed the methodology to solve it. The main research problem related to
+personalization is to deliver learning objects (teaching materials) matching the
+students' knowledge level, learning style, and context-of-learning. The
+mechanism to assess students' knowledge has been described and then we
+have elaborated an approach based on FMADM to personalize the learning
+objects for students matching their learning style. Further, an approach to
+personalize the teaching material depending on the context-of-learning has
+also been discussed. We have also demonstrated the working of the proposed
+mechanism with the help of experimental results. The applicability of the
+proposed methods of personalization is demonstrated with the help of
+practical implementation of a framework for personalized e-learning using e-
+portfolio in the next chapter.
+67
+
+68

@@ -1,0 +1,931 @@
+106
+CHAPTER 4
+TUMOR, EDEMA AND ATROPHY SEGMENTATION
+OF BRAIN MRI WITH WAVELET AND
+SEMANTIC FEATURES
+4.1 INTRODUCTION
+Image segmentation has major role in biomedical imaging
+applications such as enumeration of tissue volumes diagnosis, confinement of
+pathology, analysis of anatomical structure, treatment planning, partial
+volume improvement of practical imaging data, and computer incorporated
+surgery. A foremost goal of image segmentation is to recognize structures in
+the image that are expected to correspond to scene objects. The mission of
+image segmentation is to separate an image into non-intersecting regions
+based on intensity or textural information. In this research, the segmentation
+of images is performed on the medical images and the healthy and
+pathological tissues are separated by a method of classification based on
+semantic features. This chapter puts forth an idea for segmenting Tumor,
+Edema and Atrophy (TEA) using wavelet and semantic features. TEA method
+mainly classifies the healthy and malignant input MRI and performs effective
+segmentation of all tissues and identifies the atrophy.
+4.2 OVERVIEW OF TEA SEGMENTATION METHODOLOGY
+In TEA (Tumor, Edema and Atrophy) Segmentation methodology,
+both the normal tissues such as WM (White Matter), GM (Gray Matter) and
+
+107
+CSF (Cerebrospinal Fluid) and the pathological tissues such as Tumor,
+Edema and also Atrophy in the MRI Brain Images are segmented effectively.
+Initially, the Wavelet Transform features and the Semantic features from the
+input MRI are extracted using two different ways. These extracted features
+are the input to the next process. Later, the TEA Segmentation technique
+performs classification process by utilizing a dual Artificial Neural Network.
+The dual ANN is helpful for classifying whether the image is normal or
+abnormal. Based on the results the segmentation is undertaken. In
+Segmentation, the normal tissues such as WM, GM and CSF are segmented
+from the normal MRI images and pathological tissues such as Tumor, Edema
+and Atrophy are segmented from the abnormal images. The methodology is
+illustrated in Figure 4.1.
+Figure 4.1 Diagram for TEA methodology
+The proposed technique is classified into three stages for the
+efficient segmentation of the MRI Brain Images into normal as well as
+pathological tissues. The three stages of the proposed technique are given
+below
+
+108
+1. Feature Extraction
+2. Classification
+3. Segmentation
+The general diagram for Tumor Edema and Atrophy Segmentation
+methodology is given in Figure 4.1.
+4.3 FEATURE EXTRACTION
+Extracting the features from the MRI brain images are done in two
+different ways. The two methods are:
+(cid:120) Block-wise feature extraction
+(cid:120) Direct feature extraction
+4.3.1 Block-Wise Feature Extraction
+Consider the MRI Brain Image with the total number of blocks,
+I
+N of size 16X16. The representation of the blocks in the image is,
+B (cid:32) (b ), where i (cid:32)1,2,.......N (4.1)
+i
+Only some of the numbers of blocks in the images, with the help of
+Euclidian Distance Measure is considered for the process of feature
+extraction. Initially, one of the blocks (b) from the image, is taken and then
+i
+is checked with its neighbor blocks in the image. After checking the neighbor
+blocks, if the value of each and every neighbor blocks around a selected
+particular block (b) is 0, then these blocks are not considered for the
+i
+process of feature extraction; Otherwise, Using Euclidian distance measure
+
+109
+the distance between the selected particular block (b) and its neighbor
+i
+blocks in the image are found. The distance is calculated as follows:
+ED (cid:32) b (cid:16)b , where, j(cid:32)1,2,...N, and (i(cid:122) j) (4.2)
+ij i j
+Comparing these distance value ED of each block against the
+ij
+value of userdefined threshold t, if the distance value ED of all blocks is
+ij
+less than that of the threshold value t, then it is enough to store one block,
+instead of storing all the blocks; Otherwise, it is needed to store the values of
+all the blocks, individually. After this process, the block values are stored in a
+variable as follows,
+' ' '
+B (cid:32){i}, where i (cid:32)1,2,.......N (4.3)
+s
+Later ,the process of feature extraction is performed on these stored blocks.
+From each block of n(cid:117)n dimension with the number of pixels (cid:75) , in the block
+variable B the features are extracted. Totally 4 features are extracted from
+s
+each blocks. They are 3 Wavelet Transform features and the Semantic
+feature. The feature vector of each block is represented as,
+F (cid:32){H ,V , D ,(cid:68) } (4.4)
+i ' ' ' '
+i i i i
+4.3.1.1 Wavelet transform features
+Wavelet transform (WT) is a mathematical tool based on multi
+layer function decomposition. Wavelet transform represents image as a sum
+of wavelets on different resolution levels. After applying wavelet transform, a
+signal can be described by many wavelet coefficients which represent the
+characteristics of signal. If the image has distinct features with some
+frequency and direction, the corresponding sub images have larger energies in
+
+110
+wavelet transform. For this reason wavelet transform has been widely used in
+signal processing, pattern recognition and texture recognition. The power of
+WT is that it offers high temporal localization for high frequencies while
+attempts good frequency resolution for low frequencies. Thus, WT is a good
+tool to extract local features of the image.
+By applying wavelet transform, vital information of original image
+is transformed into compressed image without much loss of information. Haar
+wavelet transform technique, the most popular amongst wavelets, is applied
+to the blocks for extracting the Wavelet Transform features. The benefit of
+Haar transform is its ease of implementation and also it can work well on
+non-linear intensity image (Mela Abdul-Haleem et al 2014). Haar functions
+are used since 1910. They were introduced by Hungarian mathematician
+Alfred Haar. Haar used these functions to give an example of a
+countable orthonormal system for the space of square-integrable
+functions on the real line. This property can be an advantage for the
+analysis of signals with sudden transitions, such as monitoring of tool failure
+in machines (Kekre et al 2010).
+Figure 4.2 One and two level wavelet decomposition
+
+111
+The Haar wavelet is one of the simplest wavelet transforms which
+can transform huge data sets to considerably smaller representations. Haar
+wavelet transform is used in this research to extract features from the Brain
+MRI images. De-composing images with wavelet transform yields a multi-
+resolution from detailed image to approximation images in each level. If
+images of size n(cid:117)m are taken then it is decomposed up to Kth level where
+K= 1, 2, 3 etc. The quadrants (sub-images) within the image indicated as
+H ,V and D represent detailed images for horizontal, vertical, and diagonal
+i i i
+orientation, respectively in the first level (Figure 4.2). The sub-imageLL
+i
+corresponds to an approximation image that is further decomposed, resulting
+in two-level wavelet decomposition. The result of the third level
+approximation gives the large reduction in computation without much loss in
+the prominent features (Rajbhoj & Mane 2010).
+In TEA segmentation, a two level Wavelet Transform is used to
+decompose the n(cid:117)n dimension block images. The features such as
+Horizontal, Vertical and Diagonal bands of Wavelet Transform are obtained
+as the result of two level Wavelet Transform that is applied on the block
+images. Wavelet Transform features such as Horizontal, Vertical and
+Diagonal bands are calculated for the pixel co-efficient using the following
+equations.
+1 m
+Horizontal Band, H (cid:32) (cid:166) h r (4.5)
+i' r r(cid:32)1
+1 m
+Vertical Band, V (cid:32) (cid:166) v r (4.6)
+i' r r(cid:32)1
+1 m
+Diagonal Band, D (cid:32) (cid:166) d r (4.7)
+i' r r(cid:32)1
+
+112
+In Equations (4.5), (4.6), (4.7), the value m indicates the pixel co-
+efficients and the parameters h ,v and d represents the coefficients of the
+r r r
+horizontal, vertical, and diagonal bands of one block i'.
+4.3.1.2 Semantic features
+The idea of Semantic Feature Layers (SFL) is the design of
+semantically related feature classes that are based on features of lower levels
+and include additional knowledge (see Figure 4.3) (Horst Eidenberger &
+Christian Breiteneder 2002). Additional knowledge can be comprised of
+modeling information, domain knowledge, statistical information, etc. and be
+expressed as data (e.g. a color covariance matrix) or as algorithms (e.g. a
+sophisticated distance measurement algorithm). SFL helps to reduce the size
+of the semantic gap.
+Semantic Concepts
+(Key Words )
+Colour , Shape ,
+Texture
+Figure 4.3 Semantic feature levels
+
+113
+Using SFL has two major advantages:
+(cid:120) It is possible to perform high-level queries without the need to
+translate them to queries on low-level features.
+(cid:120) The integration of additional knowledge on the basis of low-
+level features will in most cases lead to a compression of the
+high-level feature vectors. Querying methods can be simpler
+because no mapping is necessary and feature vectors are
+simpler.
+(i) Low-level image features
+Though various low level image features such as colour, texture,
+shape and spatial location exist the shape feature is taken in to account for the
+following reasons.
+Shape is often a distinct concept. Shape features of general
+applicability include aspect ratio, circularity, fourier descriptors, moment
+invariants, consecutive boundary segments, etc. Shape features are important
+image features though they have not been widely used as color and texture
+features. Shape features have shown to be useful in analyzing many domain
+specific images. Hence this methodology uses shape as an important feature
+for semantic based analysis and interpretation of brain MRI.
+Keyword indexing techniques can be used to capture an image s
+meaning (high level semantics), by describing the objects that are clearly
+identifiable by semantic clues. These techniques assign keywords or
+classification codes to each image when it is first added to the collection and
+use these descriptors as retrieval keys at search time. Their advantages consist
+of high expressive power and the ability to describe image content from the
+
+114
+primitive level (low-level features) to the abstract level (high-level features);
+the high level features involve a significant amount of reasoning about the
+meaning and purpose of the objects or scenes depicted (such as subjective
+emotions associated with an image). On the other hand, there are images
+(such as emblems) that cannot be described by semantic hints. Therefore,
+more effectively indexing techniques are necessary (Daniela Stan & Ishwar
+Sethi 2001).
+(ii) Semantic feature extraction with shape as low level feature
+For extracting the semantic features the following steps are
+proceeded to map the low-level features with the high-level semantic features.
+1) Shape as Low-level feature
+2) Keyword as High-level feature
+3) Interpretation of low-level and high-level features
+1) Shape as Low-level Feature
+In this methodology, one of the low-level features named as, shape
+feature is used, to map with the semantic information of the image. Initially,
+the edge detection is performed using Slope Magnitude method. Shape
+feature extraction requires the edges of the extracted shape to be connected in
+order to reflect the boundaries of objects present in the image. For extracting
+shape features as the form of connected boundaries, from the given MRI
+Brain Image, Sobel Gradient Operator is utilized.
+
+115
+Sobel Gradient Operator
+It is a discrete differentiation operator that is used to perform an
+approximation of the gradient of the image intensity function. Convolving the
+image with a small, separable and integer valued filter in horizontal and
+vertical direction, is the operation performed by the Sobel Operator. Based on
+computations, Sobel Operator is inexpensive. The sobel operator works using
+the concept of slope magnitude method.
+Steps to apply Slope Magnitude method
+Step 1 : Convolve the original image with the Sobel mask S and S . S
+x y x
+mask is used to obtain the x gradient and S mask is used to obtain
+y
+the y gradient.
+(cid:170)(cid:14)1 0 (cid:16)1(cid:186)
+S (cid:32) (cid:171) (cid:14)2 0 (cid:16)2 (cid:187) (4.8)
+x (cid:171) (cid:187)
+(cid:171)(cid:14)1 0 (cid:16)1(cid:187)
+(cid:172) (cid:188)
+(cid:170)(cid:14)1 (cid:14)2 (cid:14)1(cid:186)
+S (cid:32) (cid:171) 0 0 0 (cid:187) (4.9)
+y (cid:171) (cid:187)
+(cid:171)(cid:16)1 (cid:16)1 (cid:16)1(cid:187)
+(cid:172) (cid:188)
+Step 2 : Get the individual squares of both values as S 2 and S 2 in
+x y
+Equation (4.8) and (4.9).
+2 2
+S (cid:14) S
+Step 3 : Add the two squared terms as x y .
+Step 4 : Take square root of the sum and then we get the equation as,
+2 2
+S (cid:32) S (cid:14) S (4.10)
+x y
+
+116
+Thus low-level shape feature is obtained using the slope magnitude
+method.
+2) Keyword as High-level Feature
+Keywords are the features that are helpful for describing the high-
+level domain concepts. The attributes of semantics includes some
+subjectivity, uncertainty etc. The shape edge property is directly extracted
+using edge detection. High level semantic property can be extracted as the
+keyword, on the basis of low-level visual feature, shape. In the MRI Brain
+Image, the shape edge is initially extracted and according to the clearance of
+shape edge.
+The semantic terms that are related with the clearance of the shape
+edge are:
+ST(cid:32){"low, medium, high"}
+3) Interpretation of low-level and high-level features
+Initially find out the bounds of the semantic class, clearance.
+{"low(cid:32)(cid:68) , medium(cid:32)(cid:68) ,high (cid:32)(cid:68) "} (4.11)
+1 2 3
+For mapping the shape feature edge S into semantic term ST , the
+following inference rules or the degree of clearance are used.
+(cid:173)low, if S(cid:31)inf
+(cid:176)
+I (cid:16)(cid:33) (cid:174)medium, if inf (cid:31)S(cid:31)sup (4.12)
+(cid:176)
+high, otherwise
+(cid:175)
+
+117
+The upper sup and lower inf bounds are representation of shape
+feature edge and both are related to (cid:68) and (cid:68) , respectively.
+1 2
+Thus, any one of the corresponding high level semantic features
+(cid:68) , (cid:68) and (cid:68) is extracted for the input image. Hence the Wavelet
+1 2 3
+Transform features as well as the Semantic Features are extracted effectively,
+from the MRI Brain Images using Block-wise process.
+4.3.2 Direct Features Extraction
+From the input MRI Brain Image , both Wavelet Transform as
+I
+well as Semantic features are extracted, directly. Using the Equations (4.5),
+(4.6), (4.7), (4.11) and (4.12), the features are extracted for the entire image,
+but not for the blocks in the image. The features that are extracted using direct
+extraction are represented as,
+F (cid:32){H,V, D,(cid:68)} (4.13)
+These are the features as in eqn. (13), which are directly extracted
+from the brain images.
+4.4 CLASSIFICATION USING ANN
+For the classification of the MRI Brain images into normal and
+abnormal tissues, the extracted features using block-wise Process and also the
+features that are extracted directly are given as the input to the Artificial
+Neural Network for classification.
+ANN Training and Testing
+An artificial neural network (ANN), generally called neural
+network (NN), is a mathematical model or computational model that is
+
+118
+inspired by the structure and/or functional aspects of biological neural
+networks. ANN is an adaptive system that converts its structure based on
+external or internal information that flows through the network in the learning
+phase. Recent neural networks are non-linear statistical data modeling tools.
+They are generally used to model complex relationships between inputs and
+outputs or to find patterns in data (Shweta Jain 2013).
+Neural networks have been developed as an important tool for
+classification. In recent researches neural networks are often preferred as a
+promising alternative to various conventional classification methods. The
+advantage of neural networks are as follows
+(cid:120) Neural networks are data driven self-adaptive methods in that
+they can adjust themselves to the data without any explicit
+specification of functional or distributional form for the
+underlying model.
+(cid:120) Neural networks can approximate any function with arbitrary
+accuracy using universal functional approximation. Since any
+classification procedure seeks a functional relationship
+between the group membership and the attributes of the
+object, accurate identification of this underlying function is
+essential.
+(cid:120) Neural networks are nonlinear models, which makes them
+flexible in modeling real world complex relationships.
+(cid:120) Neural networks are able to estimate the posterior
+probabilities, which provides the basis for establishing
+classification rule and performing statistical analysis.
+
+119
+The Neural networks are developed from the theories of working of
+human brain. A neural network contains of an interconnected group of
+artificial neurons (processing element), working in unison to solve specific
+problems. ANNs, like people, learn by example. The neuron has two modes
+of operations (Shweta Jain 2013):
+(cid:120) The Training/Learning Mode
+(cid:120) The Using/Testing Mode
+These neurons are connected to both sensory and motor nerves.
+Scientists believe, that neurons in the brain fire by emitting an electrical
+impulse across the synapse to other neurons, which then fire or don't
+depending on certain conditions Figure 4.4. The Artificial neural network
+basically has three layers namely input layer, hidden layer and output layer.
+Number of hidden layers depend upon the number of dimensions of the
+training samples (Jayashri Joshi & Phadke 2010).
+Figure 4.4 Working method of single neuron with its structure
+The features that are extracted, using Block-wise Process, as well
+as the features that are directly extracted are used as the input for the
+Artificial Neural Network. The output from the two Feed Forward Back
+
+120
+propagation Neural Networks (FFBNN-1 and FFBNN-2) are used for
+classification purpose. The general FFBNN-1 structure is shown in the
+Figure 4.5. During the training phase, the MRI Brain Images are taken from
+the given database. The extracted features using the Block-wise Process are
+given as the input to the FFBNN-1. The extracted features are used to well
+train the FFBNN-1. The FFBNN-1 is made with four Input units, HU
+a
+Hidden units as shown in fig 4.5.and one single Output unit, f . The four
+1
+Input units are H ,V , D ,(cid:68) .
+i' i' i' i'
+4.4.1 Functions of the Neural Network
+a) A neural network withH ,V , D ,(cid:68) ,HU hidden units and
+i' i' i' i' a
+f
+one output unit, 1 is created.
+b) The Computation of the planned Bias function for the input
+layer and activation function for the output layer is done as
+below.
+HU (cid:16)1
+a
+' ' ' '
+X (cid:32)(cid:69)(cid:14) (cid:166) w H (in) (cid:14)w V (in)
+(i')
+n'(cid:32)0
+(i'n') i' (i'n') i'
+' ' ' ' (4.14)
+(cid:14) w D (in) (cid:14) w (cid:68) (in)
+(i'n') i' (i'n') i'
+(cid:167) (cid:183) 1
+Active (cid:168)X (cid:184) (cid:32) (4.15)
+(cid:168) ' (cid:184) (cid:16)X
+(cid:169) (i ) (cid:185) (i')
+1(cid:14)e
+In equation (4.14), the values that are used in planned Bias function
+such as H (i'n'),V (i'n'), D (i'n'),(cid:68) (i'n') are indicates the extracted features of the
+i' i' i' i'
+block i'.
+
+121
+Figure 4.5 General structure of FFBNN-1
+c) For the neural network, the learning error is estimated as.
+N (cid:16)1
+1 a
+LE(cid:32) (cid:166) Y (cid:16) Z (4.16)
+HU a n'(cid:32)0 n ' n '
+where, LE - learning rate of FFBNN.
+Y - Desired outputs.
+n'
+Z - Actual outputs.
+n'
+4.4.2 Minimization of Error by Back Propagation Algorithm
+The approach of using examples of input data set (or sets) to
+synthesize programs is known as the learning methodology. When the input
+data set is represented by its class membership, it is called supervised learning
+and when the data is not represented by class membership, the learning is
+
+122
+known as unsupervised learning. A learning problem with binary outputs
+(yes / no or 1 / 0) is referred to as binary classification problem whose output
+layer has only one neuron. A learning problem with finite number of outputs
+is referred to multi-class classification problem whose output layer has more
+than one neuron. The examples of input data set are referred to as the training
+data. The algorithm, which takes the training data as input and gives the
+output by selecting best one among hypothetical planes from hypothetical
+space is referred to as the learning algorithm. There are two different styles of
+training
+(cid:120) Incremental Training
+(cid:120) Batch Training
+In incremental training the weights and biases of the network are
+updated each time an input is presented to the network. In batch training the
+weights and biases are only updated after all of the inputs are presented
+(Jayashri Joshi & Phadke 2010).
+Back Propagation learning algorithm is a supervised learning
+algorithm. This learning algorithm is applied to multilayer feed-forward
+networks consisting of neurons with continuous differentiable activation
+functions (Tan-sigmoid and log-sigmoid). The networks associated with
+back-propagation learning algorithm are called back-propagation learning
+networks (BPNs). For a given set of training input-output pair, this algorithm
+provides a procedure for changing the weights in a BPN to classify an input
+correctly. The concept for this weight update algorithm is basically the
+gradient-descent method as used in case of simple perceptron networks with
+differentiable units. This is a way where the error is propagated back to
+hidden unit. The aim of the neural network is to train the net to achieve a
+balance between the net s ability to respond (memorization) and its ability to
+
+123
+give reasonable responses to the input that is similar but not identical to one
+of that is used in training (generalization) (Shweta Jain 2013).
+Steps involved in the training of Back Propagation algorithm based
+Neural Network
+Step 1: The weights to the neurons of hidden layer and the output layer are
+allocated randomly. The weight for the input layer neurons is
+constant.
+Step 2: The Planned Bias function is calculated using the Equation (4.14)
+and the activation function is calculated using the Equation (4.15).
+Step 3: For each node, the Back Propagation error is estimated and the
+weights are updated as follows.
+w (cid:32)w (cid:14)(cid:39)w (4.17)
+' ' ' ' ' '
+(in) (in) (in)
+Step 4: The weights (cid:39)w are changed using the Equation (4.17). It is
+(i'n')
+denoted as follows.
+(BP)
+(cid:39)w (cid:32)(cid:71). X . E (4.18)
+(i'n') (i'n')
+where, (cid:71) - Learning Rate, which normally ranges from 0.2 to 0.5 and E(BP)
+is the BP Error.
+Step 5 : The steps (2) and (3) are repeated until the BP error gets
+minimized. The process is repeated until it satisfies the condition,
+E(BP)(cid:31)0.1.
+
+124
+Step 6 : If the error gets minimized to a minimum value, then the FFBNN-1
+is well trained for performing the testing phase.
+Similarly, the same procedure of the Neural Network function and
+Minimization error by Back Propagation Algorithms are repeated for
+FFBNN-2 classifier. But here in FFBNN-2, the features that are directly
+extracted from the input image are given as the input. The FFBNN-1 is made
+with four Input units, HU Hidden units, and one single Output unit, f . The
+t 2
+four Input units are H,V, D,(cid:68). The general structure for the classifier
+FFBNN-2 is drawn in Figure 4.6.
+Figure 4.6 General structure of FFBNN-2
+4.4.3 Classification
+Using the extracted features, the ANN (FFBNN-1 and FFBNN-2)
+classifiers are well trained and the MRI Brain Images are tested, accordingly.
+
+125
+After obtaining the results from ANN classifiers, the average value of both
+f f
+results 1, 2is obtained.
+f (cid:14) f
+1 2
+Average Value (cid:32) (4.19)
+2
+The result of Average Value is compared with threshold value. This
+is the threshold value obtained for identifying the abnormality using the
+training set images.
+(cid:173)Abnormal; Avearage Value (cid:116)T
+Overall Result (cid:32) (cid:174) (4.20)
+Normal; Avearage Value (cid:100)T
+(cid:175)
+From the Equation (4.20), the MRI Brain Images are classified into
+normal as well as pathological images. A normal brain MRI image does not
+show any tumors or growths and any vessel defects and it has the tissues such
+as White Matter, Grey Matter and Cerebrospinal Fluid. But the abnormal
+image has tumors or the growths in the brain tissues. (e.g.) Tumor, Edema,
+Glioma and Atrophy.
+4.5 SEGMENTATION
+Segmentation is the important and very complex part of this
+proposed methodology. Medical image segmentation is a complex and
+challenging task due to the intrinsically imprecise nature. In general, the
+homogeneous regions in an image space will have a strong correlation with
+the objects in the image. The success of an image analysis system depends on
+the equality of segmentation of the images (Sriparna Saha & Sanghamitra
+Bandyopadhyay 2007). This is an essential prerequisite for medical image
+segmentation.
+
+126
+The general tissue segmentation phase of the TEA methodology is
+depicted in the Figure 4.7.
+Figure 4.7 Tissue segmentation phase of TEA methodology
+The classified images are fed as input to the segmentation
+procedure. Segmentation is performed on these both normal and abnormal
+images. In the normal images, the normal tissues such as WM (White Matter),
+GM (Gray Matter) and CSF (Cerebrospinal Fluid) are segmented. And in
+abnormal images, the pathological tissues such as Tumor, Edema and
+Atrophy are segmented. The segmentation phase comprises of the following
+two stages,
+1) Pre-Processing Stage
+2) Tissue Segmentation Stage
+a) Normal tissue s Segmentation
+b) Abnormal tissue s Segmentation
+
+127
+4.5.1 Pre-Processing
+In this research Skull Stripping method is used for pre-processing
+the normal brain tissues. In the MRI images, the brain cortex is visualized as a
+different dark ring surrounding the brain tissues. This dark ring surrounding
+the brain tissues are removed with the usage of Skull stripping method.
+Initially, in Skull stripping method, the Normal brain tissue images are
+converted into gray scale image and then in the gray scale image, a
+Morphological Operation (Soumya Maitra 2011) is performed. Skull stripping
+is significant and primary step in medical image analysis. Skull stripping is a
+challenging process due to the similarity of intensity values in the brain and
+non-brain tissues.
+Morphology is used for the analysis and processing of geometrical
+structures in digital images, primarily based on set theory and topology. Two
+most common morphological operations used are,
+(cid:120) Erosion
+(cid:120) Dilation
+In erosion, every object pixel that touches a background pixel is
+changed into a background pixel. In dilation, every background pixel that is
+touching an object pixel is changed into an object pixel. Erosion makes the
+objects smaller, and can break a single object into multiple objects. Dilation
+makes the objects larger, and can merge multiple objects into one.
+Other morphological operations are built upon the concepts of
+erosion and dilation. For instance, opening is defined as erosion followed by
+dilation. This is opposite operation of closing, defined as dilation followed by
+erosion. Opening removes small islands and thin filaments of object pixels.
+Likewise, closing removes islands and thin filaments of background pixels.
+
+128
+These techniques are useful for handling noisy images where some pixels
+have the wrong binary value.
+Then, with the help of Region Based Binary Mask Extraction, the
+brain cortex is stripped in the gray scale image. The preprocessing is applied
+only in the classified normal images and not in the abnormal images as, it
+helps the normal tissue CSF (Cerebrospinal Fluid) to be lightly placed in the
+cortex surrounding area. The representation of the obtained normal Image,
+after Skull Stripping method is I .
+S
+4.5.2 Tissue Segmentation
+After the Pre-Processing stage using Skull Stripping method, the
+Tissue Segmentation is done in the MRI Brain Images. Different methods are
+helpful to segment both normal as well as the pathological brain tissues
+(Javeed Hussain et al 2011).
+4.5.2.1 Normal tissue s segmentation
+From the normal brain tissue images, the segmentation of the
+normal tissues such as WM (White Matter), GM (Gray Matter) and CSF
+(Cerebrospinal Fluid) are obtained in two ways.
+1. White Matter and Gray Matter Segmentation using Gradient
+Method.
+2. Cerebrospinal Fluid Segmentation using Orthogonal
+Polynomial transform (OPT)method
+
+129
+1. White Matter and Gray Matter Segmentation using Gradient
+Method
+The input for this White Matter and Gray Matter Segmentation is
+the Skull Stripped image I . Using Gradient Method, the WM and GM
+S
+normal brain tissues are segmented from the image I . By utilizing Gaussian
+S
+Convolution filter, the smoothing process is performed in the input image I .
+S
+The resulting image, I , is the smoothed image that is obtained from the
+G
+Gaussian Convolution filter. Then, the Gradient Operation is applied to the
+smoothed image, I . The representation of the gradient of two variables x
+G
+and is as follows,
+y
+(cid:119)I (cid:154) (cid:119)I (cid:154)
+G G
+(cid:146)I (x,y) (cid:32) e (cid:14) f (4.21)
+G (cid:119)x (cid:119)y
+The current edges in the image are marked as the following
+equations, by applying the values of gradient.
+2 2
+G (cid:32) x (cid:14) y (4.22)
+(e) (f )
+1
+EM (cid:32) (4.23)
+1(cid:14)G
+After that, the process of binarization is performed in the edge
+marked image EM . During the binarization process, by using a global
+threshod T , the gray level value of each pixel in the image is observed EM
+G
+and the final binarized image is I . Then, Morphological Opening and
+K
+Closing operations are applied to the binarized image I . These Opening and
+K
+Closing operations are used to remove small holes and small objects from the
+
+130
+image I . Based on the intensity values, the WM and GM normal brain
+K
+tissues are segmented as shown in Equation 4.24.
+(cid:173)WM, if I (cid:32)1
+K
+(cid:176) i
+I
+wg
+(cid:32)(cid:174) (4.24)
+GM, if I (cid:32)0
+(cid:176) K
+(cid:175) i
+2. Cerebrospinal Fluid Segmentation using OPT method
+Skull Stripped image I is subjected to Orthogonal Polynomial
+S
+Transform (OPT) for segmenting the normal brain tissue Cerebrospinal Fluid.
+The computation of the image in OPT is as follows,
+2
+(cid:167) I 3 (cid:183)
+I (cid:32) Sin(cid:168) S (i) (cid:184) (cid:14) (cid:11) 0.05*rand( I ) (cid:12) (4.25)
+CSF (cid:168) 100 (cid:184) S
+(cid:169) (cid:185)
+After the Polynomial Transform, the corresponding Cerebrospinal
+Fluid region is segmented in the resultant image, I .
+CSF
+4.5.2.2 Abnormal tissue s segmentation
+From the classified abnormal MRI Brain Images, the abnormal
+tissues such as Tumor, Edema and Atrophy are segmented. The segmentation
+of the pathological tissues are performed by the following different methods.
+1) Tumor Segmentation using RGM
+2) Edema Segmentation using Multilevel Thresholding function
+3) Atrophy Estimation
+
+131
+1. Tumor Segmentation using RGM
+From the pathological MRI Brain Image I , the tumor tissues are
+A
+segmented. For segmenting the abnormal tumor tissue image I , Region
+A
+Growing Method (RGM) is used here.
+Region Growing Method
+Region growing method (Frank Shih & Shouxian Cheng 2005) is a
+region based image segmentation method; it selects the initial seed points
+from the input image I .
+A
+Region growing method is a popular technique for image
+segmentation which involves seed point selection. In the segmentation
+process, the neighboring pixels are compared with the initial seed, whether
+the neighboring pixels can be added to the region or not. Seed point selection
+is important task in the segmentation. Region Growing Method solves the
+problem of segmentation of images successfully. The Region Growing
+Method is a three step process
+a) Gridding
+b) Selection of seed point
+c) Applying region growing to the point
+(a) Gridding
+A single image is partitioned into numerous smaller images by
+drawing an imaginary grid over it in gridding. Specifically, gridding results in
+exchanging the image into numerous smaller grid images. The grids are
+
+132
+frequently square in shape and the grid number to which the unique image is
+dividing into is a changeable. Gridding results in smaller grids so that study
+can be executed effortlessly.
+(b) Selection of seed point
+The first step in area growing for the grid appeared is to choose a
+seed point for the grid. The primary area starts as the precise position of the
+seed. Now to discover the seed point of the grid, histogram study has to be
+executed. The histogram is found for each pixel in the grid. When the image
+is a grey scale image, the values of this image is from 0 to 255. For each grid,
+the histogram value that approaches most common is chosen as the seed point
+pixel.
+(c) Applying region growing to the point
+The area is grown from it after locating the seed point. At this
+juncture the adjacent pixels are compared with the seed point and if the
+neighbor pixel pleases the constrains, subsequently the region is grown else it
+is not grown to that pixel.
+Algorithmic process of Region Growing Method
+(cid:11) (cid:12)
+Step 1: Calculate the gradient of the image for both x axis I and yaxis
+Rx
+(cid:11) (cid:12)
+I .
+Ry
+Step 2: Form the gradient vector GV bycombining the gradient values
+using the following Equation (4.26),
+1
+GV (cid:32) (4.26)
+1 (cid:14) (cid:11) I 2 (cid:14)I 2(cid:12)
+Rx Ry
+
+133
+Step 3: Change the gradient vector values that are usually in radians into
+degrees to get the values of orientation.
+Step 4: Segregate the image into grids G .
+i
+Step 5: Set intensity threshold(cid:11)T (cid:12).
+IN
+Step 6: For every grid G , continue the following processes in step 7 until
+i
+the number of grids reached total number of grids for an image.
+Step 7(a): Find the histogram h of each pixel in G .
+i
+Step 7(b): Determine the most frequent histogram of the G th grid and
+i
+denote it as F .
+h
+Step 7(c): Prefer any pixel, according to F and assign that pixel as seed
+h
+point which has the intensity IN .
+p
+Step 7(d): Consider the neighboring pixel having the intensity IN .
+n
+Step 7(e): Find the intensity difference of those pixels
+p
+and n.
+D (cid:32) IN (cid:16)IN
+(i.e.) IN p n (4.27)
+Step 7(f): If D (cid:100)T , then add the corresponding pixel to the region and
+IN IN
+the region is grown, else move to step 7(h).
+Step 7(g): Check whether all pixels are added to the region. If true go to
+step 6 otherwise go to step 7(h).
+
+134
+Step 7(h): Re-estimate the region and find the new seed points and do the
+process from step 7(a).
+Step 8: Stop the whole process.
+Using this Modified Region Growing process, tumor tissues are
+segmented from the abnormal MRI Brain images. The resultant segmented
+pathological tumor tissue image is represented as I .
+T
+2. Edema Segmentation using Multilevel Adaptive Thresholding
+function
+From the pathological MRI Brain Image I , Edema tissues are
+A
+segmented. Before the segmentation of edema tissues, Histogram
+Equalization task is performed over the pathological brain image I . The
+A
+Histogram Equalization process improves the quality of the abnormal image
+I . The resultant enhanced abnormal image is represented as I' . Later, by
+A A
+applying Multilevel Thresholding function, this enhanced image I is
+A
+converted into indexed image. Using Multilevel threshold, the Grayscale
+function converts the grayscale image I' into indexed image I'' . Then, the
+A A
+indexed image I'' is converted into HSV (Hue, Saturation and Value) color
+A
+model and it is denoted as I''' . After the conversion of HSV model, threshold
+A
+process is performed in the image I''' . Separate threshold values are specified
+A
+for Hue, Saturation and Value. For Hue , the threshold value is defined as
+H
+t ; For Saturation S, the threshold value is defined as t ;and for Value V, the
+3 4
+threshold value is defined as t (Javeed Hussain et al 2011).
+5
+For the selection of the pixels in the image, each of the pixels is
+compared with these Hue, Saturation and Value threshold values.
+
+135
+(cid:173) p p (cid:100)t ,t and p (cid:116)t
+(cid:176) l l 3 5 l 4
+X (cid:32)(cid:174) (4.28)
+(cid:176)(cid:175) 0 otherwise
+In Equation (4.28), denotes the pixel values that satisfy the
+X
+condition given in this equation. Morphological closing operation is applied
+on the mask X . And the resultant image is denoted as X(c), which contains z
+number of regions. Then, the centroid value for each region is calculated and
+the representation of the centroid value is X(c)(x,y),h(cid:32)1,2, z. In addition to
+(cid:34)
+h
+this, the distance between the co-ordinates of center pixels of the regions in
+X(c)(x,y)and the tumor centroid co-ordinate value t(x,y) is performed as
+h
+follows,
+(c)
+O (x,y)(cid:32) X (x,y)(cid:16)t(x,y) (4.29)
+h h
+The result of the Equation (4.29) is then verified with the threshold
+value and the co-ordinate values of edema region are obtained.
+(cid:173)1; O (x,y)(cid:116)t
+(cid:176) h 6
+I
+e
+(cid:32)(cid:174) (4.30)
+(cid:176)(cid:175) 0; otherwise
+After this, the morphological dilation and closing operations are
+performed over the image I .
+e
+3. Atrophy Estimation
+Cerebral atrophy is partial or complete wasting away of tissues. It
+relates to loss of brain cells or decrease in size of tissue volume. The reason
+for atrophy is due to brain injury or infection. The symptoms of atrophy
+include the following.
+
+136
+(cid:120) Dementia
+(cid:120) Seizure
+(cid:120) Loss of control
+(cid:120) Difficulty in reading/speaking.
+(cid:120) Memory loss.
+(cid:120) Reason: Injury of brain / infection
+The need for atrophy identification is for further medication and
+non-medication therapy. To learn the atrophy with the early phase, utilize the
+White Matter and Gray Matter region as a ratio of the entire human brain.
+With this ratio, the initial information about the degree of atrophy can be
+obtained.
+Atrophy Ratio ( )
+AR
+Estimate the Atrophy Ratio ( ) by taking the White Matter and
+AR
+Gray Matter regions compared to the whole size of the brain including White
+Matter (WM), Gray Matter (GM) and Cerebrospinal Fluid (CSF). Calculation
+of Atrophy Ratio for an MRI Brain Image is given as,
+WM (cid:14)GM
+AR (cid:32) (4.31)
+WM (cid:14)GM (cid:14)CSF
+In the Equation (4.31), WM, GM and CSF represents the region
+area of WM, GM and CSF respectively. If the ratio of Atrophy is small, then
+it shows that the presence of atrophy is high in the brain. Atrophy ratio(AR )
+can indicate many diseases such as multiple sclerosis, Alzheimer's disease,
+Pick s disease, senile dementia, vascular dementia and stroke, etc. (Rowayda
+Sadek 2012).
+
+137
+Atrophy Factor (AF )
+In order to examine the Atrophy Rate from the previous to recent
+MRI images for the same patient within a particular specified time interval,
+we can utilize the Atrophy Factor (AF ). AF finds out the reduction happened
+in the tissues of brain that are normalized with the previous case. The
+calculation of Atrophy Factor is as follows,
+AT (cid:16) AT
+1 2
+AF (cid:32) (4.32)
+AT
+1
+In Equation (4.32), AT and AT represents the Atrophy of whole
+1 2
+brain in two consecutive follow up MRI visits with a particular specified time
+difference. The time difference is one year. If the value of Atrophy Factor is
+too small that is near to zero , it shows that no atrophy is happened, during
+this period. If the value of the Atrophy factor increases it shows that the
+atrophy level is high.
+4.6 RESULTS
+The TEA method is implemented in MATLAB platform. MRI
+Brain images are gathered from various reputed MRI centers and given as the
+input to this implementation. The images are of 256*256 size with intensity
+value ranging from (0 to 255). Totally, 200 MRI T2 slices are considered for
+analysis, in which 66 images are normal images and 134 images are the
+abnormal images. Some samples of the MRI T2 slices of MRI Brain Images
+for this methodology are given in Figure 4.8. TEA Segmentation process is
+implemented on these MRI Brain Images, which is depicted in the following
+figures
+
+138
+Initially normal and abnormal images are fed for feature extraction
+stage. The Classification phase groups the images to normal and abnormal.
+The following Figure 4.8 shows the sample MRI Brain Images that are used
+as input for the Classification purpose.
+Figure 4.8 Sample MRI Brain images in the database
+The given MRI Brain Images are classified using FFBNN 1 and 2
+classifiers. Four features such as 3 Wavelet Transform Features, and 1
+Semantic feature are the inputs of the for the two classifiers. The classifiers
+are trained with the input images and to finally classify a new image to
+normal or abnormal, the average result of ANN-FFBNN 1 and 2 classifiers
+are used. The classified images are shown in the Figure 4.9.
+Figure 4.9 Classified images a) normal b) abnormal
+
+139
+Figure 4.10 Segmentation outputs of normal tissues (a) WM (b) GM
+(c) CSF
+Later the abnormal images are segmented to obtain the Tumor and
+Edema pathological tissues using RGM and Multi-level Thresholding
+function. The results of Tumor and Edema tissue Segmentation is given in fig
+4.10. To identify the atrophy at the early stage, the White Matter and Gray
+Matter region data is utilized as a ratio of the whole brain. With this ratio,
+initial information about the degree of atrophy can be identified.
+Figure 4.11 Segmentation of abnormal tissues (a) Tumor (b) Edema
+(c) abnormal tissues Tumor and Edema
+4.7 CONCLUSION
+The normal tissues such as WM, GM and CSF and abnormal
+tissues such as Tumor, Edema and Atrophy are effectively segmented from
+the given MRI Brain Images, using TEA methodology. The features were
+extracted by direct and block wise feature extraction techniques. Using the
+wavelet and semantic features, the normal and abnormal images are classified
+using dual Artificial Neural Network, named, Feed Forward Back
+Propagation Neural Network (FFBNN-1 and 2) classifiers. The threshold
+
+140
+average to identify normal and abnormal images is obtained from the average
+value of the two classifiers. The segmentation phase segments the GM, WM
+and the CSF tissues. Later atrophy identification is performed. The
+performance and comparison analysis of the TEA methodology using
+semantic features are detailed in section 6.1.

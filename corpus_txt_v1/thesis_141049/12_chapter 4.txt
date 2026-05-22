@@ -1,0 +1,554 @@
+66
+CHAPTER 4
+FUZZY TUNED PID SUPERVISED OFFLINE ADAPTIVE NEURO
+FUZZY INFERENCE SYSTEM BASED CONTROLLER FOR
+BRUSHLESS DC MOTOR
+4.1 INTRODUCTION
+In this chapter, fuzzy tuned PID offline Adaptive Neuro Fuzzy Inference
+System (ANFIS) based speed controller is presented for Brushless DC motor. The
+overall speed control system is simulated and validated using MATLAB/Simulink
+toolbox. Offline ANFIS controller is modelled through modified input and output
+training data collected from fuzzy tuned PID controller. The effectiveness of
+controller is validated for different operating conditions of the Brushless DC motor
+such as constant load conditions, varying load conditions and varying set speed
+conditions.
+Fuzzy tuned PID supervised offline ANFIS controller is compared with
+classical Proportional Integral (PI) controller, Fuzzy Variable Structure controller
+(FVS), and Fuzzy Tuned PID controller. For effective comparisons of the controllers,
+the following performance parameters such as rise time, settling time, recovery time,
+peak overshoot, undershoot, and steady state error are measured and analyzed for the
+above considered controllers.
+4.2 ADAPTIVE NEURO-FUZZY INFERENCE SYSTEM (ANFIS)
+BASED CONTROLLER
+The general ANFIS control structure contains the same components as the
+FIS except for the neural network block. The structure of the network is composed of
+set of units (and connections) arranged in five connected network layers i.e., layer1 to
+layer 5. The ANFIS controller structure consists of four important blocks that are
+
+67
+fuzzification, knowledge base, neural network and the defuzzification. The detail
+about each layer is given below.
+Layer 1 consists of input variables (membership functions) and triangular
+or bell shaped membership functions.
+Layer 2 is membership layer and it checks for the weights of each
+membership functions. It receives the input values from the first layer and act as
+membership functions to represent the fuzzy sets of the respective input variables.
+Layer 3 is called as rule layer and it receives input from the previous layer.
+Each node (each neuron) in this layer performs the pre-condition matching of the
+fuzzy rules. This layer computes the activation level of each rule and the number of
+layers equals to the number of fuzzy rules. Each node of this layer calculates the
+weights which will be normalized.
+Layer 4 is the defuzzification layer which provides the output values
+resulting from the inference of rules.
+Layer 5 is called as the output layer which sums up all the inputs coming
+from the layer 4 and transforms the fuzzy classification results into a crisp value
+(Mohamed A et al 2009).
+ANFIS modelled by Takagi-Sugeno (T-S) type systems are considered and
+it must have the following properties: It must be first or zero order T-S type system. It
+should have a single output, obtained using weighted average defuzzification. All
+output membership functions must be of the same type and it must be either linear or
+constant. It must have no rule sharing, i.e., different rules cannot share the same
+output membership function. The number of output membership functions must be
+equal to the number of rules. It must have unity weight for each rule. The ANFIS
+structure is tuned automatically by least-square estimation and the back propagation
+
+68
+algorithm. Because of its flexibility, the ANFIS strategy can be used for a wide range
+of control applications.
+The algorithm presented above is used in the proceeding section to develop
+the fuzzy tuned PID supervised offline ANFIS controller for controlling the speed of
+Brushless DC motor.
+4.3 FUZZY TUNED PID SUPERVISED OFFLINE ANFIS CONTROL
+SCHEME FOR SPEED CONTROL OF BRUSHLESS DC MOTOR
+The development of the control strategy for speed control of Brushless DC
+motor with offline ANFIS controller is presented in Figure 4.1.
+Figure 4.1 Offline ANFIS controller for Brushless DC motor
+It consists of two loops namely inner loop and outer loop. Inner loop is
+used for synchronizing the inverting gate signal with back electro motive force or
+rotor position of the motor. The outer loop is used for controlling the speed of the
+Brushless DC motor by controlling the dc bus voltage through pulse width modulated
+(PWM) inverter. Based upon error and rate of change of error, offline ANFIS
+controller provides the control signal to the switching logic circuit. The switching
+logic circuit provides the PWM signal for the inverter gate with respect to rotor
+
+69
+position of the motor and the control signal output obtained from offline ANFIS
+controller.
+ANFIS incorporates artificial neural network with fuzzy inference system
+and first-order Takagi Sugeno fuzzy model is used in this work. The analysis has two
+inputs, error (e), rate of change of error ((cid:507)e) and the output is control signal. The if-
+then rules are given in equation (4.1) as,
+Rule 1: IF e is A ; (cid:507)e is B then f =P *e + R *(cid:507)e + s
+1 1; 1 1 1 1
+Rule 2: IF e is A ; (cid:507)e is B then f =P *e + R *(cid:507)e + s
+1 2; 2 2 2 2
+Rule i-1: IF e is A; (cid:507)e is B then f =P *e + R *(cid:507)e + s
+j j-1;(cid:1709) i-1 i-1 i-1 i-1
+Rule i: IF e is A; (cid:507)e is B then f=P*e + R*(cid:507)e + s
+j j; i i i i
+(4.1)
+Where,
+(4.2)
+(cid:1857) = (cid:2033)(cid:3045)(cid:3032)(cid:3033) (cid:3398) (cid:2033)(cid:3045)
+(4.3)
+(cid:3031)((cid:3104)(cid:3293)(cid:3280)(cid:3281)(cid:2879)(cid:3104)(cid:3293))
+(cid:959)(cid:1857) = (cid:3031)(cid:3047) (4.4)
+(cid:550)
+ref
+is the
+(cid:1858)
+(cid:3036)r
+=
+efe
+(cid:1842)
+re(cid:3036)(cid:1857) nc
++
+e s
+(cid:1844)
+p(cid:3036)e
+(cid:959)
+e
+(cid:1857)
+d,
++
+(cid:550)
+(cid:1871)r
+(cid:3036)is the actual rotor speed, j=1, 2, q, i=1,
+2, q2, A and B are the fuzzy membership sets defined for input variables e and (cid:507)e. q
+is the number of membership functions for the fuzzy systems of inputs e and (cid:507)e. f is
+i
+the linear consequent functions defined in terms of inputs e and (cid:507)e. P, R ands are
+i i i
+consequent parameters of an ANFIS fuzzy model. Same-layer nodes of an ANFIS
+model have similar functions. Output signals from the nodes of a preceding layer are
+the input signals to the next layer. The structure of five layer ANFIS is shown in
+Figure 4.2 as the details about the action performed in each layer is presented under
+section 4.2.
+
+70
+Figure 4.2 Structure of a five-layer ANFIS
+The error and rate of change of error i.e., e and (cid:507)e as mentioned in the
+equation (4.2) and (4.3) are given as input to layer 1. In Membership layer which is
+termed as layer 1, every node is an adaptive node with a particular fuzzy membership
+function specifying the degrees of the inputs which satisfies the quantifier. Equation
+(4.5) represents the node outputs for the two inputs.
+(cid:1838)(cid:2869),(cid:3037) = (cid:2020)(cid:1827)(cid:3037)((cid:1857))(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1858)(cid:1867)(cid:1870)(cid:3)(cid:1862) = 1,2, (cid:1869) (4.5)
+The mem(cid:1838)b(cid:2869)e,r(cid:3037)sh=ip(cid:2020) f(cid:1828)un(cid:3037)(c(cid:959)tio(cid:1857)n)s(cid:3)(cid:3) (cid:3)c(cid:3)(cid:1858)o(cid:1867)ns(cid:1870)i(cid:3)d(cid:1862)e=red1 f,2or, A (cid:1869)and B in the equation (4.5) are
+triangular-shaped functions and their representations are given in the equations (4.6)
+and (4.7).
+(cid:3)0,(cid:3)(cid:3)(cid:1857) (cid:3409) 0
+(cid:1747)
+(cid:3032)(cid:2879)(cid:3028)(cid:3285)
+(4.6)
+(cid:1750)(cid:3029)(cid:3285)(cid:2879)(cid:3028)(cid:3285),(cid:3)(cid:1853)(cid:3037) (cid:3409) (cid:1857) (cid:3409) (cid:1854)(cid:3037)
+(cid:2020)(cid:1827)(cid:3037)(cid:3435)(cid:1857),(cid:1853)(cid:3037),(cid:1854)(cid:3037),(cid:1855)(cid:3037)(cid:3439) = (cid:3030)(cid:3285)(cid:2879)(cid:3032)
+(cid:1748) (cid:3030)(cid:3285)(cid:2879)(cid:3029)(cid:3285),(cid:1854)(cid:3037) (cid:3409) (cid:1857) (cid:3409) (cid:1855)(cid:3037)
+(cid:1750)
+(cid:1749) 0,(cid:3)(cid:3)(cid:3)(cid:3)(cid:1855)(cid:3037) (cid:3409) (cid:1857)(cid:3)(cid:3)
+
+71
+(cid:3)0,(cid:3)(cid:3)(cid:959)(cid:1857) (cid:3409) 0
+(cid:1747)
+(cid:959)(cid:3032)(cid:2879)(cid:3051)(cid:3285)
+(4.7)
+(cid:1750)(cid:3052)(cid:3285)(cid:2879)(cid:3051)(cid:3285) ,(cid:3)(cid:1876) (cid:3409) (cid:959)(cid:1857) (cid:3409) (cid:1877)(cid:3037)
+(cid:2020)(cid:1828)(cid:3037)(cid:3435)(cid:959)(cid:1857),(cid:1876)(cid:3037),(cid:1877)(cid:3037),(cid:1878)(cid:3037)(cid:3439) = (cid:3053)(cid:3285)(cid:2879)(cid:959)(cid:3032)
+(cid:1748)(cid:3053)(cid:3285)(cid:2879)(cid:3052)(cid:3285) ,(cid:1877)(cid:3037) (cid:3409) (cid:959)(cid:1857) (cid:3409) (cid:1878)(cid:3037)
+(cid:1750)
+The parameters for fuzzy memb
+(cid:1749)
+ershi0p, (cid:3)f(cid:3)(cid:3)u(cid:3)(cid:1878)n(cid:3037)ct(cid:3409)ion(cid:959)s(cid:1857) a(cid:3)(cid:3)re a
+j
+, b
+j
+, c
+j
+, x
+j
+, y
+j
+and z
+j.
+The triangular-shaped function changes its pattern with corresponding changes in the
+parameters. This change will provide various contours of the triangular-shaped
+function in accordance with the data set for the problem considered. Parameters in this
+layer are known as premise parameters.
+In Product layer which is termed as layer 2, every node is a fixed node
+labeled (cid:652) . L output is the product of all incoming signals and it is given in the
+2, i
+equation (4.8).
+(cid:1849)(cid:2869) (cid:1710) (cid:1849)(cid:3044) (cid:2020)(cid:1827)(cid:2869) (cid:1499) (cid:2020)(cid:1828)(cid:2869) (cid:1710) (cid:2020)(cid:1827)(cid:2869) (cid:1499) (cid:2020)(cid:1828)(cid:3044)
+(cid:1838)(cid:2870),(cid:3036) = (cid:1849)(cid:3036) = (cid:4686) (cid:1709) (cid:1712) (cid:1709) (cid:4687) = (cid:4686) (cid:1709) (cid:1712) (cid:1709) (cid:4687)
+(cid:3118) (cid:3118)
+(cid:1849) (cid:3044) (cid:2879)((cid:3044)(cid:2879)(cid:2869)) (cid:1710) (cid:1849) (cid:3044) (cid:2020)(cid:1827)(cid:3044) (cid:1499) (cid:2020)(cid:1828)(cid:2869) (cid:1710) (cid:2020)(cid:1827)(cid:3044) ((cid:1499)4(cid:2020).8(cid:1828)) (cid:3044)
+Each of the second layer s node output represents the firing strength of the
+associated rule. The T-norm operator algebraic product (T (A, B) = A*B) is used to
+AB
+obtain the firing strength (W).
+i
+In normalization layer which is termed as layer 3, every node is a fixed
+node labeled N . The output of the ith node is the ratio of the firing strength of the ith
+rule (W) to the sum of the firing strength of all the rules and it is given in equation
+i
+(4.9).
+(4.9)
+(cid:3024)(cid:3284)
+(cid:1838)(cid:2871),(cid:3036) = (cid:1849)(cid:3364)(cid:3364)(cid:3364)(cid:3114) =
+(cid:3292)(cid:3118)
+This output gives a nor(cid:963)m(cid:3117)a(cid:3128)l(cid:3117)iz(cid:3024)e(cid:3284)d firing strength.
+
+72
+In rule layer which is termed as layer 4, every node is an adaptive node
+with a node function given by the equation (4.10).
+(4.10)
+is the(cid:1838) n(cid:2872)o,(cid:3036)rm=al(cid:1849)(cid:3364)i(cid:3364)z(cid:3364)(cid:3114)e(cid:1858)d(cid:3036) =firi(cid:1849)(cid:3364)n(cid:3364)(cid:3364)g(cid:3114)( (cid:1842)st(cid:3036)r(cid:1857)en+gt(cid:1844)h (cid:3036)f(cid:959)roem+ lasy(cid:2919))er 4 and P, R, and s are the
+i i i
+control signal parameter sets of this node. Parameters in this layer are known as
+(cid:1849)(cid:3364)(cid:3364)(cid:3364)(cid:3114)
+consequent parameters.
+In output layer which is termed as layer 5, the single node is a fixed node
+labeled (cid:520) . It computes the overall output as the summation of all incoming signals
+and it is given in equation (4.11).
+(4.11)
+(cid:963)(cid:3284)(cid:3024)(cid:3284)(cid:3033)(cid:3284)
+Next, the(cid:1838) (cid:2873) p , r (cid:2869) oc=es(cid:963)s (cid:3036) o(cid:1849)f (cid:3365) a (cid:3036) p(cid:1858)p (cid:3036) ly=ing(cid:963) (cid:3284)h(cid:3024)yb(cid:3284)rid learning algorithm to identify ANFIS
+parameters has been discussed. For the learning process, the initial input membership
+function and number of rules for fuzzy inference system for the input-output training
+data sets should be specified. Basically, the number of membership function assigned
+to each input variable is chosen experimentally i.e., by plotting the data sets and
+examining them visually or simply by trial and error approach. For data sets with
+more than one input, visualization techniques are not very effective and one has to
+rely on trial and error approach. But trial and error method is time consuming
+process, and to overcome this difficulty, clustering methods such as grid partition
+clustering, subtractive clustering, etc. are employed.
+In this work, the grid partition clustering methods are used for generating
+the initial membership function and number of fuzzy rules for input-output training
+data sets. In grid partition, the number of memberships on each input variable
+uniquely determines the number of rules. There are two inputs and seven
+memberships on each input which has resulted in 72 = 49 fuzzy if-then rules. Hybrid
+learning algorithm combines the gradient descent and the least squares estimation for
+the fast identification of premise and consequent parameters of ANFIS.
+
+73
+Each iteration comprises of a forward pass and a backward pass sequence.
+In forward pass, after an input data is presented, the node outputs are updated layer by
+layer until layer 4 is reached. This process is repeated for all training input-output data
+sets, and then the consequent parameters are identified by least squares estimation. In
+backward pass, the derivative of the error signals with respect to each node propagates
+from the output end toward the input end. Then the gradient vector is accumulated for
+each training input-output data set. At the end of the backward pass for all training
+data sets, the premise parameters are updated by gradient descent method. Once
+updating of premise and consequent parameters are completed, proper set of
+membership function and rule base are selected for fuzzy inference system. After
+proper rules are selected and fired, the control signal required to obtain the optimal
+output is generated.
+To train the ANFIS controller, the network is trained in off-line using
+MATLAB simulink tool box. To start with, the result of fuzzy tuned PID controller is
+collected as the training data set. The input and output data obtained are modified into
+desired data based upon the desired output. The desired output will be trained using
+the function ANFIS in the MATLAB toolbox. From the training, a fuzzy inference
+system with adjusted membership functions has been obtained.
+4.4 DEVELOPMENT OF SIMULINK MODEL AND TRAINING OF
+FUZZY TUNED PID SUPERVISED OFFLINE ANFIS
+CONTROLLER USING MATLAB
+Simulink model for the control of Brushless DC motor drive has been
+developed in MATLAB environment using the appropriate tool boxes. Figure 4.3
+shows the simulink model of the fuzzy tuned PID supervised offline ANFIS controller
+for Brushless DC motor.
+The simulink model consists of DC supply, PWM inverter, motor
+measurement system, ANFIS controller, switching logic circuit and Brushless DC
+motor. The DC supply input is given to PWM inverter and output of the inverter is fed
+
+74
+to the Brushless DC motor. Rotor position and speed are sensed by hall sensor and
+tachogenerator model. The output of the tachogenerator is compared with reference
+speed to produce speed error and the rate of change of speed error is obtained by
+differentiating the speed error. The speed error and the rate of change of speed error
+are given as input to the offline ANFIS speed controller. Based upon the inputs,
+offline ANFIS controller generates control signal for the switching logic circuit. The
+switching logic circuit generates gating signals based upon the rotor position and
+control signal received from the offline ANFIS controller. This gating signal is used
+for triggering the IGBT of the PWM inverter. By this process, DC bus voltage is
+controlled which in turn controls the speed of the Brushless DC motor.
+Figure 4.3 Simulink model of fuzzy tuned PID supervised offline ANFIS
+controller for Brushless DC motor
+In order to start the simulations, first step is the identification process i.e.,
+the dynamic process of finding the input output relations for a system. Figure 4.4
+shows the block diagram for the identifier. In the identifier, the process of clustering
+involves the determination of clusters in data space and the translation of these
+
+75
+clusters into fuzzy rules such that the model obtained is very close to the identified
+system. Identification process of the offline ANFIS controller is modelled through
+modified input and output data of fuzzy tuned PID controller. To prevent the system
+from possible saturation condition, the input- output data set is processed through
+closed loop using fuzzy tuned PID controller. Two inputs to the offline ANFIS based
+identifier are the input error signal e and rate of change of error (cid:507)e of the Brushless
+DC motor. The problem is to find the proper parameter values for the offline ANFIS
+structure and control signal for the switching logic circuit to minimize identifier
+output error for all input values of e and (cid:507)e.
+Figure 4.4 Block diagram for identification process of offline ANFIS
+controller
+The period of identifier reference signal is 9*104 samples and the
+mathematical expression for the identifier reference signal is given in equation (4.12).
+Using equations (4.12) and (4.13), the identifier reference signal is modified to obtain
+desired output signal. Figure 4.5 shows the modified training data for the offline
+ANFIS controller.
+
+76
+(cid:3120)
+((cid:2869).(cid:2870)(cid:1499)(cid:2869)(cid:2868) )(cid:1499)((cid:2869)(cid:2873)(cid:2873)(cid:2868)(cid:2879)(cid:3051))
+(cid:1747) (cid:2869)(cid:2873)(cid:2872)(cid:2868) ,(cid:1861)(cid:1858)(cid:3)0 < (cid:1876) (cid:3409) 1540
+(cid:1750) (cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)
+(cid:1750)
+10(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)1540(cid:3) < (cid:1876) (cid:3409) 23400(cid:3)
+(cid:1847)((cid:1876)) =
+50(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)23400(cid:3) < (cid:1876) (cid:3409) 47500
+(cid:3120)
+(cid:1748)
+((cid:2874)(cid:1499)(cid:2869)(cid:2868) (cid:4667)(cid:1499)((cid:3051)(cid:2879)(cid:2872)(cid:2875)(cid:2875)(cid:2877)(cid:2873))
+(cid:1750) (cid:2872)(cid:2875)(cid:2875)(cid:2877)(cid:2873) (cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)47500(cid:3) < (cid:1876) (cid:3409) 48000
+(cid:1750)
+(4.12)
+(cid:1749) 25(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)48000(cid:3) < (cid:1876) (cid:3409) 90000
+(cid:2869)(cid:2868)
+(cid:3398)(cid:1876) (cid:1499) (cid:2872)(cid:2875)(cid:2873)(cid:2868)(cid:2868),(cid:1861)(cid:1858)(cid:3)0 < (cid:1876) (cid:3409) 47500
+(cid:1865)((cid:1876)) = (cid:4688) (cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)
+(cid:2869)(cid:2868)
+(cid:3)(cid:3)(cid:3)(cid:1876) (cid:1499) (cid:2872) (cid:2875)(cid:2873)(cid:2868)(cid:2868)(cid:3)(cid:3), (cid:1861)(cid:1858)(cid:3)475 00(cid:3) < (cid:1876) (cid:3409) 9 0000 (4.13)
+(cid:3120)
+((cid:2869).(cid:2870)(cid:1499)(cid:2869)(cid:2868) )(cid:1499)((cid:2869)(cid:2873)(cid:2873)(cid:2868)(cid:2879)(cid:3051)(cid:2878)(cid:3040)((cid:3051)))
+(cid:1747) (cid:2869)(cid:2873)(cid:2872)(cid:2868) ,(cid:1861)(cid:1858)(cid:3)0 < (cid:1876) (cid:3409) 1540
+(cid:1750) (cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)
+(cid:1750)
+10 + (cid:1865)((cid:1876))(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)1540(cid:3) < (cid:1876) (cid:3409) 23400(cid:3)
+(cid:1847)(cid:3040)((cid:1876)) =
+50 + (cid:1865)((cid:1876))(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)23400(cid:3) < (cid:1876) (cid:3409) 47500
+(cid:3120)
+(cid:1748)
+((cid:2872)(cid:1499)(cid:2869)(cid:2868) (cid:4667)(cid:1499)((cid:3051)(cid:2879)(cid:2872)(cid:2875)(cid:2875)(cid:2877)(cid:2873)(cid:2878)(cid:3040)((cid:3051)))
+(cid:1750) (cid:2872)(cid:2875)(cid:2875)(cid:2877)(cid:2873) (cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)47500(cid:3) < (cid:1876) (cid:3409) 48000
+(cid:1750)
+(4.14)
+(cid:1749) 25 + (cid:1865)((cid:1876))(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3),(cid:1861)(cid:1858)(cid:3)48000(cid:3) < (cid:1876) (cid:3409) 90000
+Where, U(x) is the actual reference signal data collected from fuzzy tuned
+PID controller and m(x) is the modification data which will be added to the actual
+reference signal to produce desired data. U (x) is the modified reference signal data of
+m
+the fuzzy tuned PID controller to train the offline ANFIS controller.
+Initially input output membership function and 49 fuzzy rule set have to
+be invoked from the grid partition of ANFIS concept. The initial rule base for T-S
+fuzzy inference system is shown in Figure 4.6 and initial input membership function is
+provided in Table 4.1.
+
+77
+Figure 4.5 Modified training data for offline ANFIS controller
+Figure 4.6 Initial rule base for T-S fuzzy inference system
+
+78
+Table 4.1 Initial input membership function
+Distribution A or e B or (cid:507)e
+j j
+of
+membership a b c x y z
+j j j j j j
+function
+1 -830 -497.1 164.3 -1.642*1017 -1.407*1017 -1.173*1017
+2 -497.1 -164.3 168.5 -1.407*1017 -1.173*1017 -9.382*1016
+3 -164.3 168.6 501.4 -1.173*1017 -9.382*1016 -7.037*1016
+4 168.6 501.4 834.3 -9.382*1016 -7.037*1016 -4.691*1016
+5 501.4 834.3 1167 -7.037*1016 -4.691*1016 -2.346*1016
+6 834.3 1167 1500 -4.691*1016 -2.346*1016 5.066*104
+7 1167 1500 1833 -2.346*1016 5.066*104 2.346*1016
+After generating the initial input membership function and fuzzy rules
+based on the modified training data, fuzzy inference system is trained by the hybrid
+learning algorithm of neural network.
+Figure 4.7 Training error plot
+Ten epochs have been considered for training and Figure 4.7 shows
+training error at the end of training. From the training error plot, it is evident that the
+fuzzy inference system has been well trained with help of neural network with
+minimum error of 1.824.
+
+79
+Figure 4.8 Testing of trained data with test data
+Figure 4.9 Final rule base for T-S fuzzy inference system
+Figure 4.8 shows the testing of trained data with test data. After the
+training, final rule base for fuzzy inference system is generated and it is shown in
+Figure 4.9.
+
+80
+Figure 4.10 Offline ANFIS model structure for Brushless DC motor
+Figure 4.10 shows the offline ANFIS model structure. The structure
+consists of five layers as explained under section 4.2. First layer is the input layer and
+the inputs are error and rate of change of error. Next layer is the input membership
+function layer and inputs are distributed with seven fuzzy sets. Third layer is the rule
+layer where the inputs and outputs are linked with AND operator. Fourth layer is the
+output membership function layer where the output has been distributed with forty
+nine constant values. Last layer is the output layer which sums up all the inputs
+coming from the previous layer and transforms the fuzzy classification results into a
+crisp value.
+4.4.1 Simulation results and discussion
+To validate the developed control strategies described above, simulation
+has been carried out for the Brushless DC motor drive system using
+MATLAB/SIMULINK. The specifications used for the Brushless DC motor drive
+system is given in the following Table 4.2.
+
+81
+Table 4.2 Specifications of Brushless DC motor drive
+Specifications Value
+Rated Voltage (Volts) 470
+Rated Current (Amps) 50
+Rated Speed (rpm) 1500
+Stator phase resistance R (ohm) 3
+Stator phase inductance L (H) 0.001
+Flux linkage established by magnets (V-sec) 0.175
+Voltage Constant (V/rpm) 0.1466
+Torque Constant (N-m / A) 1.4
+Moment of Inertia (kg-m2/rad) 0.0008
+Friction factor (N-m/(rad/sec)) 0.001
+Pole pairs 4
+Figure 4.11 (a) Phase voltage waveforms based on the rotor position at
+1500 rpm, (b) Phase current waveforms based on the rotor position
+at 1500 rpm
+Figure 4.11 (a) shows the phase voltage waveforms based on the rotor
+position at 1500 rpm. The phase difference between V , V and V is approximately
+a b c
+1200. Figure 4.11 (b) shows the simulation result of the phase current waveforms
+based on the rotor position at 1500 rpm. The peak current value is approximately 50
+amperes for all I , I and I .
+a b c
+
+82
+4.4.1.1 Response of the motor for constant load condition
+Simulation results of speed response of Brushless DC motor using fuzzy
+variable structure, fuzzy tuned PID, classical PI controller and fuzzy tuned supervised
+offline ANFIS controllers are shown in Figure 4.12.
+Figure 4.12 Speed response of Brushless DC motor for four controllers
+The simulation result has been obtained by keeping the reference speed at
+1500 rpm and the load torque constant at 25 Nm. From the response plots shown
+above, for the PI controller, the drive attains the set or reference speed in 1 second. If
+the fuzzy variable structure controller is used, reference speed is reached in 0.1 second
+and it is only 0.064 second for fuzzy tuned PID controller and 0.0611 second for fuzzy
+tuned PID supervised offline ANFIS controller. Also, the other response parameters
+such as rise time, peak overshoot, settling time, steady state error and percentage of
+steady state error are compared for different controllers and presented in Table 4.3.
+
+83
+Table 4.3 Comparison of response parameters for constant load condition
+Steady %
+Rise Peak % peak Peak Settling
+state steady
+Controller time value over time time
+error state
+(sec) (rpm) shoot (sec) (sec)
+(rpm) error
+PI 0.255 - 1 8 0.54
+FVS 0.092 1510.5 0.7 0.0923 0.1 3.5 0.24
+Fuzzy tuned
+0.048 1506 0.4 0.0541 0.064 3 0.2
+PID
+Fuzzy tuned
+PID offline 0.05 1511 0.73 0.0528 0.0611 1.5 0.1
+ANFIS
+From the results shown above, all the vital performance indexes are in
+favour of fuzzy tuned PID offline ANFIS controller only. With the newly developed
+controller, the Brushless DC drive system will have superior rise time, steady state
+error and settling time characteristics.
+4.4.1.2 Response of the drive under varying load conditions
+Any drive, as most of the application demands, it has to perform under
+varying load conditions. Therefore, in order to ascertain the superior performance of
+the fuzzy tuned PID supervised offline ANFIS controller, simulation results has been
+obtained for varying load conditions also.
+First, the load torque is decreased from 25 Nm to 15 Nm and then it is
+increased from 25 Nm to 35 Nm. The Figure 4.13 & 4.14 shows the response obtained
+for varying load conditions.
+
+84
+Figure 4.13 Comparison of controllers performance for load change from
+25 Nm to 15 Nm
+Figure 4.14 Comparison of controllers performance for load change from
+25 Nm to 35 Nm
+The important parameters such as percentage peak overshoot, percentage
+peak undershoot and steady state error has been compared for the above controllers
+and the results are presented in Table 4.4. Following sudden load change, any system
+
+85
+will take sufficient time to adjust before tracking and settling at set speed. This is
+termed as recovery time and it becomes the testing ground for judging the
+performance of any controller. A good controller should be able to restore the system
+to set value in the shortest possible time following any disturbance. The recovery time
+also is compared for all controllers and presented below. Case A represents decrease
+in load torque from 25 Nm to 15 Nm and Case B represents increase in load torque
+from 25 Nm to 35 Nm.
+Table 4.4 Comparison of response parameters for varying load conditions
+Fuzzy Fuzzy tuned PID
+Load PI FVS
+Parameters tuned supervised offline
+conditions Controller controller
+PID ANFIS
+% peak
+Case A 9.5 0.17 0.24 0.13
+overshoot
+% peak
+Case B 14 0.54 1.13 0.33
+undershoot
+Case A 8 3.5 2.5 2
+Steady state
+error (rpm)
+Case B 20 6 18 3
+Case A 1.8 0 0.52 0
+Recovery
+time (sec)
+Case B 2 0 0.65 0
+From the results, it is clear that, the fuzzy tuned PID supervised offline
+ANFIS controller for the Brushless DC motor drive is superior in all aspects when
+compared with other controllers. When the load is increased or decreased, the fuzzy
+tuned PID supervised offline ANFIS controller does not produce any undershoot or
+overshoot. Also, zero recovery time indicates that, the proposed controller is very well
+suited for the drives employed for varying load conditions.
+
+86
+4.4.1.3 Response of the drive for step change in reference speed
+In a process system, the drive may be required to operate at varying speed
+conditions. To validate the suitability of the controller for varying speed conditions, as
+it is the realistic one, the response is obtained for step change in speed also.
+Figure 4.15 Comparison of controllers performance - speed change from
+1500 rpm to 1000 rpm
+Figure 4.16 Comparison of controllers performance - speed change from
+1000 rpm to 1500 rpm
+First, the set speed is changed from 1500 rpm to 1000 rpm (Case A) and
+then from 1000 rpm to 1500 rpm (Case B). The response characteristics obtained
+
+87
+through simulation for the different controllers are shown in Figure 4.15 & 4.16. The
+important parameters to be measured following step change in speed i.e., steady state
+error and recovery time are measured and shown in Table 4.5.
+Table 4.5 Comparison of response parameters for change in set speed
+conditions
+Fuzzy Fuzzy tuned
+Speed PI FVS
+Parameters tuned PID offline
+conditions Controller controller
+PID ANFIS
+Case A 10 2.5 10 2
+Steady state
+error (rpm) Case B 20 5 20 3
+Case A 1.8 0.61 0.53 0.52
+Recovery time
+(sec) Case B 1.9 0.6 0.55 0.54
+Steady state error and recovery time measured are in favour of fuzzy tuned
+PID supervised offline ANFIS controller only. The fuzzy tuned PID supervised offline
+ANFIS controller for Brushless DC motor drive is performing very well under change
+in reference speed conditions also when compared with other controllers.
+4.5 SUMMARY
+Fuzzy tuned PID supervised offline ANFIS controller have been presented
+for the speed control of Brushless DC motor. The control system parameters are
+obtained for the proposed controller and compared with proportional integral
+controller, fuzzy variable structure controller and fuzzy tuned PID controller. In order
+to test the effectiveness of the controllers under realistic operating environment,
+various operating conditions such as constant load, varying load and varying set speed
+conditions are considered and the performances are observed. From the parameters
+considered for comparison, it has been ascertained that, the fuzzy tuned PID
+supervised offline ANFIS controller clearly outperforms the other controllers under all
+considered operating conditions of the Brushless DC motor and it is the best of all. It
+can be readily implemented for speed control of Brushless DC motor.

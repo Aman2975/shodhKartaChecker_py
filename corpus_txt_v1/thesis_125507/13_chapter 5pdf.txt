@@ -1,0 +1,268 @@
+Chapter 5
+Qualitative and Quantitative
+Analysis of Time-Frequency
+Transforms for Micro-Doppler
+Feature Extraction
+Joint time-frequency methods can be used to extract m-D features [10]. The
+short-time Fourier transform (STFT) is the most widely used time- frequency
+representation. In STFT, the time and frequency resolution depends on the
+size of the window function used in calculating STFT. In order to improve
+time-frequency concentration, various quadratic time-frequency methods have
+been proposed. Wigner distribution (WVD) is a well-known time-frequency
+method among the quadratic time-frequency methods, however it suffers from
+cross-term interferences. Stankovic et.al proposed S-method for improved
+distribution concentration in the time-frequency plane. S-method (SM) has
+a property that, under certain assumptions, its value for multicomponent
+signals is nearly equal to the sum of the Wigner distributions of individual
+signal components [29]. The S-method is also numerically very simple and
+requiresjustafewmoreoperationsthanthestandardFT-basedalgorithm[30].
+In 2007, Pei et.al proposed Gabor-Wigner transform for the suppression of
+cross-terms in the output of WVD function [74]. In this chapter, we propose
+S-method, Adaptive S-method and Gabor-Wigner time frequency transforms
+for the extraction of m-D features. The effectiveness of these methods is
+compared by applying it to the simulated and experimental data sets. The
+performanceofthesetime-frequencyrepresentationsarecomparedonthebasis
+of quantitative measures like entropy measures and ratio of norms [76].
+
+5.1 S-method 71
+5.1 S-method
+The S-method is derived from the relationship between the STFT and the
+Wigner distribution, which reads [29]:
+N/2
+(cid:88)
+SM(n,k) = P(i)STFT(n,k +i)STFT (n,k i) (5.1)
+i= N/2
+where P(i) = 1 for |i| k and P(i) = 0 for other values of i. The SM with L
+terms can be written in the form:
+L
+(cid:88)
+SM (n,k) = P(i)STFT(n,k +i)STFT (n,k i) (5.2)
+L
+i= L
+In particular, for L = 0, the SM is identical to the spectrogram.
+SM (n,k) = |STFT(n,k)|2 = STFT(n,k)STFT(n,k) (5.3)
+0
+while for L = N the SM is identical to the WVD. The illustration of the SM
+vector calculation for L = 2 is given in Figure 5.1. Note that SM with L terms
+is obtained by adding one more term to the SM with L 1 terms:
+SM (n,k) = SM (n,k)+2ReSTFT(n,k +L)STFT(n,k L) (5.4)
+L L 1
+The SM will produce the same auto terms as the WVD if we take L such
+that 2L + 1 is equal to the auto terms width in the discrete domain (i.e.,
+to the number of samples within the auto term). In practice it means fewer
+terms are needed, for example L [3,10] since most of the auto-term energy
+is located around its maximal value. The precise mathematical proof that the
+the SM produces the WVD of each component separately, in those regions
+of the TF plane where the components do not overlap, is given in [29]. A
+detailed mathematical description of the S-method is given in [29].
+5.2 Adaptive S-method
+The adaptive S-method is originally developed for improving the time-
+frequency representation in [30]
+L(n(cid:48),k(cid:48))
+(cid:88)
+SM (n,k) = |STFT(n,k)|2+2Re{ P(i)STFT(n,k+i)STFT (n,k i)}
+L
+i=1
+(5.5)
+
+5.2 Adaptive S-method 72
+Figure 5.1: The illustration for the S-method calculation for L = 2: Signal
+(first row), STFT calculated as the signal s FFT (second row), STFT shifted
+for one sample left and right (third and fourth rows), STFT shifted for two
+samples left and right (fifth and sixth rows). The S-method is equal to the
+sum of the squared second row + double real part of the product of third and
+fourth rows + double real part of the product of fifth and sixth rows.
+
+5.3 Gabor-Wigner Transform 73
+The challenge here is determination of L(n(cid:48),k(cid:48)) which can be obtained as
+maximal value of l for which the term Re{STFT(n(cid:48),k(cid:48)+i)STFT (n(cid:48),k(cid:48) i)}
+used for the SM calculation is greater than a specific threshold R(n(cid:48),k(cid:48)) where
+all Re{STFT(n(cid:48),k(cid:48) +i(cid:48))STFT (n(cid:48),k(cid:48) i(cid:48))} for |l(cid:48)| < |l| are greater than the
+threshold. The threshold value can be determined in various ways. The global
+threshold is proposed in [30]. In addition, well-described techniques from the
+digitalimageprocessingcanbeusedinthisapplication. Theprocedureforthe
+threshold determination based on the Otsu algorithm is used here [42]. The
+2D FT magnitude |STFT(n(cid:48),k(cid:48))|2 is taken as image pixels intensity needed
+for the algorithm.
+Step 1: Estimate initial value for threshold. Here, initial value for threshold
+is set to the half of the pixels intensity maximum:
+1
+ = argmax|STFT(n(cid:48),k(cid:48))| (5.6)
+2 n(cid:48),k(cid:48)
+Step 2: Calculate two sums S and S ,where S is a sum of intensity values
+1 2 1
+of the pixels whose intensity is larger than the current threshold :
+(cid:88)
+S = |STFT(n(cid:48),k(cid:48))|( (n(cid:48),k(cid:48)),STFT(n(cid:48),k(cid:48)) < ) (5.7)
+1
+m(cid:48),n(cid:48)
+while S is a sum of intensity values of the pixels whose intensity is smaller
+2
+than the current threshold :
+(cid:88)
+S = |STFT(n(cid:48),k(cid:48))|( (n(cid:48),k(cid:48)),STFT(n(cid:48),k(cid:48)) > ) (5.8)
+2
+m(cid:48),n(cid:48)
+Step 3: Calculate two new thresholds, and ,as average values of the ob-
+1 2
+tained sums:
+S S
+1 2
+ = = (5.9)
+1 N 2 N
+1 2
+where N and N are number of elements summed in 5.7 and 5.8 respectively.
+1 2
+Step 4: Compute a new threshold value
+1
+ = ( + ) (5.10)
+2 1 2
+Step 5: Repeat Steps 2 through 4 until the difference in in successive it-
+erations is smaller than a predefined parameter, or for a specified number of
+iteration.
+5.3 Gabor-Wigner Transform
+STFT is the simplest time-frequency representation introduced for time lo-
+calization of the frequency contents of a signal by using a suitable window.
+
+5.3 Gabor-Wigner Transform 74
+STFT has limited time-frequency resolution which is determined by the size
+of the window used. The STFT with Gaussian window is called a Gabor
+transform [74]. Mathematically Gabor transform (GT) of x(t) is defined as:
+(cid:114) (cid:90) 
+1
+GT(t, ) = e ( t)2/2e ( t/2)x( )d (5.11)
+2 
+
+The Wigner-Ville Distribution (WVD)is defined as:
+
+(cid:82) (cid:82)
+WVD(t,f) = A ( , )exp( j2 ( t f))d d (5.12)
+x
+
+Compared to STFT, WVD has much better time and frequency resolution.
+But the main drawback of the WVD is the cross-term interference. This
+interference phenomenon shows frequency components that do not exist in
+reality and considerably affect the interpretation of the time-frequency plane.
+Cross-terms are oscillatory in nature and are located midway between the two
+components [57]. Presence of cross-terms severely limits the practical appli-
+cations of WVD. Pei and Ding proposed Gabor-Wigner (GW) transform that
+is defined as a multiplication of STFT with WVD, can significantly remove
+the cross-terms with out affecting the quality of auto-terms much [74]. Since
+cross-terms do not appear in GT, the time-frequency distribution of the GT
+can be used as a filter, to filter out the cross-terms in the out put of the WVD.
+There are many different combinations to define the GW transform. Here four
+different definitions are given.
+GW(t, ) = GT(t, )WVD(t, ) (5.13)
+GW(t, ) = min{|GT(t, )|2,|WVD(t, )|} (5.14)
+GW(t, ) = WVD(t, ){|GT(t, )| > 0.25} (5.15)
+GW(t, ) = GT2.6(t, )WVD0.6(t, ) (5.16)
+GW transform combines the advantages of GT and WVD by eliminating
+cross-terms while maintaining clarity as good as WVD. However GW trans-
+form fails to provide useful results once the cross terms are superimposed on
+the auto components of WVD in a multi component signal [75].
+
+5.4 Results 75
+5.4 Results
+In this section, we demonstrate the application and effectiveness of the S-
+method, adaptive S-method and Gabor-Wigner transform as m-D feature ex-
+traction techniques with an experimental radar data.
+5.4.1 Rotating antenna in SAR
+We extract the m-D features relating to a rotating antenna in a SAR target
+scenario. The experimental details were given in section 4.4.2. The m-D for
+such rotating target may be seen as a sinusoidal phase modulation of the
+SAR azimuth phase history. The phase modulation may equivalently be seen
+as a time-varying Doppler frequency. Since the ground truth of the target is
+already known, the data at the range cell 123 was analyzed using the adaptive
+S-method.
+Figure5.2aillustratesthetime-frequencysignatureusingSTFTandFigure
+5.2b illustrates the time-frequency signature using WVD at range cell 123.
+Figure 5.2c illustrates the time-frequency signature using the S-method for
+L = 4. Even though SM gives better resolution compared to STFT but
+still suffers from cross terms between close scatterers. Figures 5.2d and 5.2e
+show the result from the ASM and GW transform. Clearly ASM and GW
+transformproduceconcentratedtime-frequencysignaturescomparedtoSTFT
+and WVD. Using the time-frequency plot, the rotation rate of the antenna
+is estimated by measuring the time interval between peaks. The period is
+the time interval between peaks. As an example, in Figure 5.2e, there are 3
+peaks. The time intervals between peak 1 and peak 2, between peak 2 and
+peak 3, and between peak 1 and peak 3 are measured. The average value is
+then used to estimate the rotation rate. The estimated rotation rate is 4.8
+seconds, which is very close to the actual value of 4.7 seconds.
+5.4.2 Stationary and rotating corner reflectors
+High-range resolution (HRR) profiles were collected using a stepped frequency
+waveform (SFWF) radar mode at X-band between 9.0 to 9.4 GHz. The exper-
+imental details were given in section 4.1.1.1. The data set collected from the
+rotating corner reflectors is used to extract m-D features using different time-
+frequency analysis methods. Figure 5.3a illustrates the time-frequency signa-
+ture of the signal which is obtained using STFT. As expected time-frequency
+
+5.4 Results 76
+Figure 5.2: Time-frequency signatures of the original time series at range cell
+123 a) STFT, b) WVD, c) SM (L=4), d) ASM, and e) GT.
+
+5.4 Results 77
+Figure 5.3: Time-frequency signatures of the original time series of rotating
+corner reflectors data. a) STFT and b) WVD. c) SM (L=2) d) ASM e) GT
+representationofSTFTiscrosstermfreebutitstimeandfrequencyresolution
+is not good. Figures 5.3b and 5.3c illustrate the time-frequency signatures of
+thesamesignalusingWVDandSM(L=2)time-frequencyrepresentations, re-
+spectively. Even though WVD gives best resolution, it is corrupted with cross
+terms. On the other hand SM with L value 2 gives better time-frequency
+resolution than STFT. But still there are some cross terms between the two
+stationary reflectors which are close to each other. Figures 5.3d and 5.3e
+show ASM and GW time-frequency representation of the signal. It can be
+seen that cross terms are removed between two close stationary reflectors.
+Results demonstrate that the ASM and GW time-frequency representations
+are an effective tool to extract m-D features.
+
+5.4 Results 78
+performance measure based on Entropy
+Signal STFT WVD SM ASM GW
+Rotating antenna 28.165 26.199 26.962 25.329 10.046
+Corner reflectors 30.059 27.608 28.293 28.724 13.367
+Table 5.1: Comparison of TFRs based on entropy
+performance measure based on Ratio of norms ( 10 3)
+Signal STFT WVD SM ASM GW
+Rotating antenna 0.562 0.236 0.572 0.614 5.172
+Corner reflectors 0.627 0.339 0.734 0.830 2.316
+Table 5.2: Comparison TFRs based on Ratio of norms
+5.4.3 Performance Analysis
+The performance of the time-frequency representations(TFRs) can be com-
+pared based on their readability, resolution, cross-terms suppression and en-
+ergy concentration. Cross-terms suppression and energy concentration of a
+time-frequency representation is evaluated by visual inspection or on the ba-
+sis of quantitative measures like entropy measures and ratio of norms [76].
+Renyi entropy [77] of time-frequency representation, (t, ) is defined as:
+1 (cid:88)(cid:88)
+Entropy = log ( (t, )) (5.17)
+Renyi 1 2
+t 
+where is the order of entropy. In the case of TFRs, low entropy stands for
+high concentration of auto-terms, where as high entropy means lower energy
+concentration of auto-terms.
+Ratio of Norms (RN) is calculated by dividing the fourth power norm of
+a TFR, (t, ) by its second power norm [78]. Mathematically
+(cid:80) (cid:80) | (t, )|4
+RN = t (5.18)
+(cid:80) (cid:80)
+( | (t, )|2)2
+t 
+Higher value of RN implies that signal auto-components are highly concen-
+trated [78]. From Tables 5.1 and 5.2, it is evident that GW transform has
+minimum value of entropy and maximum value for RN. It is evident that
+GW transform shows good energy concentration property compared to other
+TFRs.
+
+5.5 Conclusion 79
+5.5 Conclusion
+In this chapter, we presented S-method, adaptive S-method and Gabor-
+Wigner transform for the extraction of micro-Doppler features of radar
+returned signals from targets. The S-method method and adaptive S-method
+are computationally simple, requiring only slight modifications to the existing
+Fourier transform based algorithm. The Gabor-Wigner transform combines
+the advantages of short-time Fourier transform and Wigner Distribution in
+order to extract the m-D features of radar target returns. By applying the
+proposed Gabor-Wigner transform to experimental data, the effectiveness
+of this analysis technique is confirmed. From the extracted m-D signatures,
+information about the target s micro-motion dynamics, such as rotation rate
+and period of oscillation, can be obtained.

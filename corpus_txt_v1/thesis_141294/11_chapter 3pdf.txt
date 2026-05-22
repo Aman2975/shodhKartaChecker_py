@@ -1,0 +1,337 @@
+57
+CHAPTER 3
+DESIGN AND ANALYSIS OF SEPIC CONVERTER BASED
+MPPT FOR SOLAR PV MODULE WITH CPWM
+3.1 INTRODUCTION
+Solar power is a renewable energy source that might one day soon
+replace fossil fuel dependent energy sources. However, for that to happen,
+solar power cost per kilowatt-hour has to be competitive with fossil fuel
+energy sources. Currently, solar panels are not very efficient with only about
+12-20% efficiency in their ability to convert sunlight to electrical power. The
+efficiency can drop further due to other factors such as solar panel
+temperature and load conditions. In order to maximize the power derived
+from the solar panel, it is important to operate the panel at its optimal power
+point. To achieve this, a type of charge controller called a maximum power
+point tracker will be designed and implemented.
+The MATLAB/PSPICE model of the PV module is developed to
+study the effect of temperature and insolation on the performance of the PV
+module. MATLAB-based modeling and simulation scheme suitable for
+studying the I V and P V characteristics of a PV array under a non-uniform
+insolation due to partial shading was proposed. The mathematical model of
+solar PV module is useful for the computer simulation.
+The power electronics interface is connected between a solar panel
+and a load or battery bus, is a pulse width modulated dc-dc converter or their
+derived circuits is used to extract maximum power from solar PV panel. I V
+characteristic curve of photovoltaic generators based on various dc-dc
+
+58
+converters was proposed and concluded that SEPIC converter is the best
+alternative to track maximum power from PV panel.
+The maximum power tracking for PV panel using dc-dc converter
+is developed without using micro controller. The nominal duty cycle of the
+main switch in the SEPIC converter is adjusted to a value, so that the input
+resistance of the converter is equal to the equivalent output resistance of the
+solar panel at the MPP. This approach ensures maximum power transfer under
+all atmospheric conditions. The analogue chaotic PWM is used to reduce the
+EMI in boost converter. The conversion efficiency is increased when CPWM
+is uses as a control technique. The chua s diode and chua s oscillator may be
+used to generate chaotic PWM. The spectral performance has been improved
+in induction drives when CPWM is used.
+This work proposes to implement CPWM as a control method to
+improve the steady state performance of the dc-dc SEPIC converter based
+MPPT system for solar PV module. The nominal duty cycle of the main
+switch of dc-dc SEPIC converter is adjusted so that the solar panel output
+impedance is equal to the input resistance of the dc-dc converter which results
+better spectral performance in the tracked voltages when compared to
+conventional PWM control. The conversion efficiency of the proposed MPPT
+system is increased when CPWM is used.
+3.2 MATLAB MODEL OF L1235-37W SOLAR PV MODULE
+A solar cell is a kind of p-n junction semiconductor device and
+converts light energy into electrical energy. The output characteristics of the
+solar PV module depend on the irradiance and the operating temperature of
+the cell. The equivalent circuit of PV module is shown in Figure 3.1.
+
+59
+Figure 3.1 Equivalent circuit of solar PV module
+From the Figure 3.1 the current equation is given by
+I I I + (V / R ) (3.1)
+sc = D + PV D p
+V =V (I *R ) (3.2)
+pv D pv s
+where diode current is, I = I + (e (V / V ) - 1).
+d o D T
+Figure 3.2 MATLAB model for PV module
+Based on the electrical Equations (3.1) and (3.2), the solar PV
+module is modeled in MATLAB shown in Figure 3.2 which is used to
+enhance the understanding and predict the V-I characteristics and to analyze
+the effect of temperature and irradiation variation. If irradiance increases, the
+fluctuation of the open-circuit voltage is very small. But the short circuit
+
+60
+current has sharp fluctuations with respect to irradiance. However, for a rising
+operating temperature, the open-circuit voltage is decreased in a non-linear
+fashion.
+Table 3.1 Specifications of L1235-37W solar PV panel
+Short circuit current (I ) 2.5A
+sc
+Voltage at MPP(V 16.4
+m)
+Current at MPP(I ) 2.25
+m
+Open circuit voltage (V ) 21V
+oc
+Length 645mm
+Width 530mm
+Depth 34mm
+Weight 4kg
+Maximum power (P ) 37W
+max
+The V-I characteristics are validated experimentally in the
+L1235-37Wp solar module shown in Figure 3.3. The Table 3.1 shows the
+technical specifications of L1235-37W solar module under test. The
+Figure 3.4 shows the V-I characteristics is based on the experimental results
+under irradiation (G) =1000W/m2, temperature =25(cid:2952)C.
+Figure 3.3 L1235-37W solar module under test
+
+61
+Figure 3.4 V-I characteristics of L 1235-37W solar panel
+3.2.1 Modeling of SEPIC converter input at MPP
+The relation between input and output currents and voltage are
+given by
+(3.3)
+(cid:2906)(cid:3147) (cid:2888)
+(cid:2906)(cid:3141)(cid:3146)(cid:3)=(cid:3)(cid:3)((cid:2869)(cid:2879)(cid:2888))
+(3.4)
+(cid:3)(cid:3)(cid:3)(cid:3)(cid:2893)(cid:3141)(cid:3146) (cid:2888)
+(cid:2893)(cid:3116) =(cid:3)(cid:3)(cid:3)((cid:2869)(cid:2879)(cid:2888))
+The Table 3.2 shows the components used in simulation and
+hardware setup for the power circuit.
+Table 3.2 Specification of SEPIC converter
+Input inductor L1 500e-6 H
+Filter inductor L2 500e-6H
+Capacitor C1 220e-6F
+Filter capacitor C2 220e-6F
+Resistive load R (cid:21)(cid:525)
+Switching frequency 25kHz
+Switch : MOSFET IRF510
+Optocoupler MCT2E
+Diode MUR450
+
+62
+The duty cycle of the SEPIC converter under continuous
+conduction mode is given by
+D = (3.5)
+(cid:2906)(cid:3147)(cid:3153)(cid:3152)(cid:2878)(cid:3)(cid:2906)(cid:3136)
+(cid:2906)(cid:3141)(cid:3146)(cid:2878)(cid:2906)(cid:3147)(cid:3153)(cid:3152)(cid:2878)(cid:2906)(cid:3136)
+V is the forward voltage drop across the diode. The maximum
+D
+duty cycle is
+D = (3.6)
+max
+(cid:2906)(cid:3147)(cid:3153)(cid:3152)(cid:2878)(cid:3)(cid:2906)(cid:3136)
+(cid:2906)(cid:3141)(cid:3146)((cid:3171)(cid:3167)(cid:3172))(cid:2878)(cid:2906)(cid:3147)(cid:3153)(cid:3152)(cid:2878)(cid:2906)(cid:3136)
+The value of the inductor is selected based on the below equations
+L =L = L = (3.7)
+1 2
+(cid:2906)(cid:3141)(cid:3146)((cid:3145)(cid:3141)(cid:3146))(cid:1499)(cid:3)(cid:2888)(cid:3145)(cid:3133)(cid:3156)
+(cid:959)(cid:2893)(cid:3144)(cid:1499)(cid:2916)(cid:3151)
+is the peak-to-peak ripple current at the minimum input voltage and
+f -switching frequency. The value of C depends on RMS current which is
+s 1
+given by
+I = I * (3.8)
+c1(rms) out
+(cid:3023)(cid:3264)(cid:3270)(cid:3269)(cid:3)(cid:2878)(cid:3)(cid:3271)(cid:3253)
+(cid:3495) (cid:3023)(cid:3258)(cid:3263)((cid:3262)(cid:3258)(cid:3263))
+The voltage rating of capacitor C must be greater than the input
+1
+voltage. The ripple voltage on C is given by
+1
+(cid:168)V = (3.9)
+c1
+(cid:2893)((cid:3147)(cid:3153)(cid:3152))(cid:1499)(cid:3)(cid:2888)(cid:3145)(cid:3133)(cid:3156)
+(cid:2887)(cid:3117)(cid:1499)(cid:2916)(cid:3151)
+The parameters governing the selection of the MOSFET are the
+minimum threshold voltage V the on-resistance R , gate-drain
+th(min), DS (ON)
+charge Q , and the maximum drain to source voltage, V The peak
+GD DS(max).
+switch voltage is equal to V + V . The peak switch current is given by
+in out
+I = I + I (3.10)
+Q1(Peak) L1(PEAK) L2(PEAK)
+
+63
+The RMS current is given by
+I I (3.11)
+Q1(rms) = out
+(cid:2906)(cid:3147)(cid:3153)(cid:3152)
+(cid:3495)(cid:3435)V(cid:2899)(cid:2905)(cid:2904) +V(cid:2919)(cid:2924)((cid:2923)(cid:2919)(cid:2924))(cid:3439)(cid:1499) (cid:2906)(cid:3167)(cid:3172)(cid:3)((cid:3171)(cid:3167)(cid:3172))^(cid:2870)(cid:3)(cid:3)
+The total power dissipation for MOSFETs includes conduction loss
+(as shown in the first term of the above equation) and switching loss as shown
+in the second term. I is the gate drive current. The R value should be
+G DS(ON)
+selected at maximum operating junction temperature and is typically given in
+the MOSFET datasheet.
+P = (I *R *D )+( )+V )*I *(Q * f )/ I (3.12)
+switch Q1(rms) DS (ON) max Vin(min out Q1(Peak GD S G
+The output diode must be selected to handle the peak current and
+the reverse voltage. In a SEPIC converter, the diode peak current is the same
+as the switch peak current I The minimum peak reverse voltage the
+Q1(peak).
+diode must withstand is,
+V = V + V (3.13)
+RD in(max) out (max)
+3.2.2 Dynamic Input Characteristics of a SEPIC Converter at MPP
+The input voltage and the equivalent input resistance of the
+converter is Vs and R respectively. As the input power to the converter is
+equal to the output power of the solar PV module,
+= = (3.14)
+(cid:3118)
+(cid:3023)(cid:3268)
+(cid:1868)(cid:3036) (cid:1868)(cid:3042)
+(cid:3019)(cid:3284)
+The rate of change with respect to and can be shown below
+= - (3.15)
+(cid:3118)
+(cid:3)(cid:2870)(cid:3)(cid:3023)(cid:3268) (cid:3023)(cid:3268)
+(cid:2034)(cid:1868)(cid:3036) (cid:3)(cid:3) (cid:3019)(cid:3284) (cid:2034)(cid:1848)(cid:3020) (cid:3019)(cid:3284) (cid:3118) (cid:2034)(cid:1844)(cid:3036)
+
+64
+At the MPP, the rate of change of equals zero and R = r
+i g
+=0, hence = (3.16)
+(cid:3105)(cid:3023)(cid:3268) (cid:3023)(cid:3268)
+(cid:2034)(cid:1868)(cid:3036) (cid:3105)(cid:3019)(cid:3284)(cid:3) (cid:2870)(cid:3019)(cid:3284)
+The equation gives the required dynamic resistance characteristics
+of the tracker at MPP.
+3.3 GENERATION OF CHAOTIC PWM
+In order to improve the steady state performance of Solar PV
+powered system, direct control chaotic pulse width modulated SEPIC
+converter is proposed to track maximum power from solar PV module.
+Therefore, in order to get chaotic frequency f or chaotic amplitude
+(cid:168)
+A chaos-based PWM is analyzed to generate chaotic PWM. The analogue
+(cid:168),
+chaotic PWM has its advantages over the digital in its low costs and easy to
+design, making it suitable for high-frequency operation and situations when
+design flexibility, high converter conversion efficiency and low cost.
+In order to generate chaotic pulse width modulation chua s diode is
+used to trigger the main switch of SEPIC converter, and to be used for
+reducing spectral peaks in tracked converter voltage.
+The CPWM adopts saw tooth to modulate, but its carrier period
+T (cid:397) changes according to
+(cid:168)
+T (cid:397) = * T (3.17)
+(cid:168) (cid:168)
+(cid:3025)(cid:3284)
+(cid:3)(cid:3014)(cid:3032)(cid:3028)(cid:3041)((cid:3051))(cid:3)
+where T is invariant period, , i= 1,2, .N, a chaotic sequence,
+(cid:168)
+x= ( x ,x x ), and ,average of the sequence ,defined as
+1 2 N
+
+65
+= Lim (3.18)
+N(cid:3015) (cid:314) (cid:146) (cid:2869)
+(cid:1839)(cid:1857)(cid:1853)(cid:1866)((cid:1876)) (cid:963)(cid:3036)(cid:2880)(cid:2869)|(cid:1850)(cid:1861)|(cid:3)(cid:3015)
+Similarly the CPWM also adopts saw tooth to modulate, but its
+carrier amplitude A (cid:397) changes according to
+(cid:168)
+A (cid:397) = { 1+ k } A (3.19)
+(cid:168) (cid:168)
+(cid:3025)(cid:3284)
+(cid:3)(cid:3014)(cid:3032)(cid:3028)(cid:3041)((cid:3051))(cid:3)
+where A is the invariant amplitude, i=1,2, .N, a chaotic sequence,
+(cid:168)
+Figure 3.5 Chua s oscillator
+x= ( x ,x x ) and average of the sequence and K is the
+1 2 N
+modulation factor of the amplitude which can be set required in practice.
+The value of K is selected as low so that the ripple in the output voltage of the
+SEPIC converter is low. Also the ripple in the output voltage controlled by
+Chaotic PWM is low. The analog chaotic carrier is generated based on the
+circuit shown in Figure 3.5 the resistances (R R ) are used to realize a
+d1 d6
+linear resistor called Chua diode which is shown in Figure 3.6. The
+parameters for Chua s diode are designed and chosen as R = 2.4 k(cid:525),
+d1
+R = 3.3 k(cid:525), R = R =220(cid:525) and R = R = 20 k(cid:525). The other parameters of
+d2 d3 d4 d5 d6
+Chua s oscillator used in the experiment are L = 2.2 mH, C = 4.7 nF,
+1 1
+C = 500 pF and R = 1.75 K(cid:159).
+2
+
+66
+Figure 3.6 Chua s diode
+3.4 SIMULATION RESULTS
+The closed loop simulink model of SEPIC dc-dc converter based
+maximum power tracking using CPWM is shown in Figure 3.7.
+Figure 3.7 Closed loop simulation of MPPT system using CPWM for
+solar PV module
+Figure 3.8 shows the circuit model to generate chaotic PWM in
+MATLAB/Simulink. The generated Chaotic carrier and Chaotic PWM are
+shown in Figures 3.9 and 3.10. The conventional PWM is shown in
+Figure 3.11.
+
+67
+Figure 3.8 MATLAB model to generate Chaotic PWM
+Figure 3.9 Chaotic carrier
+Figure 3.10 Chaotic PWM
+Figure 3.11 Conventional PWM
+
+68
+The Figure 3.12 shows the tracked power from the solar PV module
+is 36.5W corresponds to 1000W/m^2 and 13W corresponds to 500W/m^2.
+The tracking efficiency is 98.6%. The duty cycle of the main switch of the
+SEPIC converter is 45%. Without considering the efficiency of the solar PV
+module, the converter conversion efficiency is increased from 86% to 92.15%
+when CPWM is used as a control technique.
+Figure 3.12 Tracked power using DC-DC SEPIC converter
+3.5 EXPERIMENTAL SET UP
+Figure 3.13 shows of experimental setup of the proposed SEPIC
+converter-based MPPT for solar PV module, which is constituted by a power
+stage and a control circuit. The power stage includes an inductor L , L ,
+1 2
+capacitor C , C , a switch S, a load resistance, a solar PV module
+1 2
+(L1235-37Wp).
+Figure 3.13 Hardware setup
+
+69
+The generated chaotic carrier and periodic carrier are shown in
+Figures 3.14 and 3.15. The corresponding conventional PWM and chaotic
+PWM are shown in Figures 3.16 and 3.17.
+Figure 3.14 Chaotic carrier
+Figure 3.15 Periodic carrier
+Figure 3.16 PWM
+
+70
+Figure 3.17 Chaotic PWM
+Figure 3.18 Tracked input voltage from solar PV module
+Figure 3.19 SEPIC converter output voltage (multiplier=5)
+
+71
+The tracked input and output voltage from the solar PV module is
+shown in Figures 3.18 and 3.19. The ripple voltage of the converter output
+voltage is analyzed using FFT. Figure 3.20 shows the ripple voltage in the
+output voltage is 200 m V. The spectrum of output voltage using conventional
+PWM is shown in Figure 3.21. It implies that the db magnitude corresponds
+to fundamental frequency ( 25KhZ ) is -10db Vrms when convention PWM is
+used as control method.
+Figure 3.20 Output voltage ripple (PWM)
+Figure 3.21 Spectral analysis of output voltage using FFT
+The SEPIC converter output voltage ripple using CPWM control
+method is shown in Figure 3.22 the ripple voltage is only 80mV. The db
+magnitude corresponds to fundamental frequency is -40db Vrms. Hence high
+frequency harmonic peaks are eliminated to great extent .
+
+72
+Figure 3.22 Output voltage ripple and its spectrum analysis using FFT
+(Yaxis : 20 db)
+3.6 CONCLUSION
+The maximum power is extracted from solar PV module using
+CPWM. The convention converter efficiency is increased from 86% to 92%
+when CPWM is used. The spectrum performance is improved when CPWM
+control is used for MPPT purposes.

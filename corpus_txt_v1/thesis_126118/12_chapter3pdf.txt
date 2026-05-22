@@ -1,0 +1,979 @@
+___________________________________________________
+CHAPTER 3. Signal Distortion based PAPR Reduction
+Techniques
+_____________________________________________________________________
+PAPR reduction approaches can be broadly divided into two classes. The first
+approach, in the process of achieving PAPR reduction, distorts the OFDM signal by
+clipping or companding or square-rooting operation, resulting in increased bit error
+rate (BER). In the other approach, the signal remains undistorted in the process of
+PAPR reduction such as in the techniques of Selective Mapping (SLM) or Partial
+Transmit Sequence (PTS). Here, BER remains unchanged but bandwidth efficiency
+and/or computational complexity has to be sacrificed in some of the techniques under
+this approach. In this chapter, the signal distortion based PAPR reduction techniques
+namely Clipping, Companding, Square-Rooting and their versions are discussed.
+Simulation results and interpretations thereof of some of the distortion-based PAPR
+reduction techniques are also presented later in the chapter.
+3.1 Clipping and Peak Windowing
+The simplest way to reduce the Peak-to-Average Power Ratio (PAPR) is to
+clip the signal, such that the peak amplitude is limited to some desired maximum
+level. Although clipping is the simplest solution, there are some problems associated
+with it. First by distorting the OFDM signal amplitude, a kind of self-interference is
+introduced, which degrades the BER. Second problem associated with clipping
+technique is that the nonlinear distortion introduced by this technique increases the
+level of out-of-band (OOB) radiation. The increase in OOB level increases the inter-
+channel interference. The reason for the increase in OOB radiation is obtained easily
+if the clipping operation is visualized as a multiplication of unclipped OFDM signal
+by a rectangular window function. The spectrum of the clipped OFDM signal is
+obtained by performing convolution operation of the unclipped OFDM spectrum with
+the spectrum of the window function. The wider spectrum of the two, i.e. in this case
+49
+
+the spectrum of the rectangular window function (viz. Sinc function), determines the
+OOB spectral properties. This spectrum has a very slow roll-off that is inversely
+proportional to the frequency [53]. To remedy the OOB problem due to clipping, one
+of the approaches is to multiply the OFDM signal peaks with a certain non-
+rectangular window, such as a Gaussian shaped window, but in fact any window
+having good spectral properties can be used. The desirable properties of a window
+are: i) the window should be as narrowband as possible and ii) the window should not
+be too long in the time domain, because that implies that many signal samples are
+affected, which results in increase in BER.
+Nonlinear amplitude distortions can be described by a nonlinear characteristic
+(cid:1859)(cid:4666)(cid:1865)(cid:4667). Complex baseband hard clipping is given by
+(cid:1865), (cid:1865) (cid:3407) (cid:1865)
+(cid:1859)(cid:4666)(cid:1865)(cid:4667) (cid:3404) (cid:3420) (cid:3040)(cid:3028)(cid:3051) 3.1
+(cid:1865) , (cid:1865) (cid:3410) (cid:1865)
+(cid:3040)(cid:3028)(cid:3051) (cid:3040)(cid:3028)(cid:3051)
+Where (cid:1865) denotes the clipping threshold.
+(cid:3040)(cid:3028)(cid:3051)
+The nonlinear distortion of OFDM signal (cid:1871)(cid:4666)(cid:1872)(cid:4667) leads to inter-modulation (IM)
+noise among the sub-channels. IM-noise at frequencies within the OFDM
+transmission band reduces the SNR at the demodulator output and hence increases the
+BER. IM-noise at frequencies outside the OFDM transmission band is regarded as
+unwanted OOB energy. This OOB energy may degrade the BER of adjacent channels
+and in practical radio applications, the level of OOB radiation must be below the
+limits specified by regulatory bodies [54].
+In [1], the approach of clipping and frequency domain filtering is presented.
+The input vector (cid:1853) ,(cid:1853) , ..,(cid:1853) is first converted from frequency to time domain
+(cid:2868) (cid:2869) (cid:3015)(cid:2879)(cid:2869)
+using an oversized IFFT. N is the number of sub-carriers in each OFDM symbol. For
+an oversampling factor of (cid:1835) , the input vector is extended by adding (cid:1840) (cid:4666)(cid:1835) (cid:3398) 1(cid:4667) zeros
+(cid:2869) (cid:2869)
+in the middle of the vector. As a result, trigonometric interpolation of time domain
+signal is obtained. Trigonometric interpolation provides perfect interpolation when the
+original signal consists of integral frequencies over the FFT window. Then the
+50
+
+interpolated signal is clipped. The clipping is followed by filtering in the frequency
+domain to reduce OOB power. The filtering in the frequency domain is achieved by
+the use of forward DFT at an oversampling rate of (cid:1835) cascaded with inverse DFT at an
+(cid:2869)
+oversampling rate of (cid:1835) . The block of forward DFT transforms the clipped OFDM
+(cid:2870)
+signal to discrete frequency domain. The discrete frequency components of the
+clipped OFDM signal which lie within the frequency band of OFDM (i.e. in-band
+components) are passed unchanged to the inputs of the IDFT whereas the frequency
+components which lie out-of-band are heavily attenuated. This filtering operates on
+symbol-by-symbol basis. There is no filtering across symbol boundaries and hence no
+resultant inter-symbol interference (ISI). This type of filtering causes some peak re-
+growth but it is much lesser than that for clipping before interpolation.
+It is seen from [1] that some peak re-growth occurs after clipping and filtering.
+It is suggested in [2] that repeated clipping and frequency domain filtering can result
+in further reduction of peaks in the OFDM signal.
+When clipping is employed to reduce PAPR, the OFDM signal is clipped
+whenever it exceeds a clip level (or threshold level) A. Normalized clipping level,
+which is called, clipping ratio (CR), is defined as
+(cid:1827)
+(cid:1829)(cid:1844) (cid:3404) 3.2
+(cid:2026)
+where (cid:2026) is the rms power of the OFDM signal before clipping. It can be shown
+that, for an OFDM signal with N sub-carriers, (cid:2026) (cid:3404) (cid:1840) for a baseband signal and
+(cid:2026) (cid:3404) (cid:1840)/2 for a bandpass signal.
+After the IFFT operation is applied to the modulated symbol, it is clipped. The
+complex OFDM baseband signal is clipped by limiting its magnitude while
+maintaining its phase value. The complex OFDM clipper requires extra hardware such
+as divider, and hence might not be suitable for practical implementation. Therefore,
+the real signal value is clipped instead of complex signal.
+51
+
+3.2 Implementation and Results
+3.2.1 Basic OFDM Simulation
+The implementation of the basic OFDM transmitter and receiver using
+MATLAB as a simulation tool is done based on the block diagram shown in figure
+3.1. The block diagram provides information regarding the flow of OFDM algorithm.
+Figure 3.1 Basic Block diagram of implemented OFDM System
+Basic OFDM Algorithm
+Algorithm of OFDM generator:
+1) Initially, the text document is opened, which is in ASCII form and then
+converted into serial binary bit stream.
+2) Zero padding is done to the input binary bit-stream (to make it equal to the
+IFFT length 2n = N, where n is an integer) such that message data remains
+at the center and zeros at the ends (as recommended in IEEE 802.11a
+standard).
+3) The resultant serial bit stream after zero padding is then converted into
+parallel bit streams.
+4) The parallel bit streams are then modulated using 16-QAM.
+5) Due to 16-QAM modulation, symbols are generated where each symbol
+consists of four bits.
+52
+
+6) N-point IFFT operation is done on QAM symbols.
+7) Before transmitting the signal, the peak to average power ratio (PAPR) of
+the signal is calculated.
+ The power of each symbol of the signal is calculated by taking the
+square of it.
+ The mean and the peak power values of the signal are evaluated.
+Then by dividing the peak value with the mean value, the PAPR of
+the OFDM signal is obtained.
+ The PAPR is also evaluated in decibels and the CCDF plot of the
+PAPR of OFDM signal is obtained.
+Algorithm of OFDM Receiver:
+At the receiver, the reverse procedure to that of the OFDM
+generator is done as follows:
+1) Initially, the N-point FFT of the OFDM signal is calculated.
+2) After this, the signal is demodulated using 16-QAM demodulator and
+the required bit steam is obtained.
+3) Padded zeroes are removed.
+4) Binary to decimal conversion is performed which gives equivalent
+ASCII representation.
+5) The BER and Execution time are evaluated.
+6) The data is stored in appropriate file.
+3.2.2 Simulation
+A) Finding Optimum OFDM Parameters:
+53
+
+In order to find optimum values of IFFT length and QAM size,
+simulation of the model under variations of IFFT length and QAM size has
+been done in this experimentation. For each pair, certain parameters such as
+maximum PAPR, average PAPR, BER, computational Complexity (execution
+time) are calculated.
+For this, some parameters are used as constants, SNR = 13, sample input text
+File of 33,324 characters.
+Table 3.1 Maximum PAPR in basic OFDM system for different sizes of IFFT and QAM
+IFFT Length(N)
+Max. PAPR (dB)
+32 64 128 256 512 1024 2048 4096
+16 23.93 26.03 27.26 27.39 33.46 34.12 34.76 31.43
+QAM Size 32 22.94 24.47 27.74 33.13 30.21 36.08 33.39 32.13
+64 17.5 17.98 20.13 22.07 26.14 26.61 31.13 29.53
+Table 3.2 Average PAPR in basic OFDM system for different sizes of IFFT and QAM
+IFFT Length(N)
+Avg. PAPR (dB)
+32 64 128 256 512 1024 2048 4096
+16 10.26 11.88 14.25 17.57 21.81 23.78 24.61 25.84
+QAM Size 32 12.00 14.16 16.69 20.49 23.36 26.73 27.00 28.66
+64 8.48 9.87 12.51 15.64 19.66 21.67 24.42 24.03
+Table 3.3 BER in basic OFDM system for different sizes of IFFT and QAM
+IFFT Length(N)
+BER
+32 64 128 256 512 1024 2048 4096
+16 0.0783 0.0786 0.080 0.079 0.079 0.080 0.079 0.071
+QAM Size 32 0.4089 0.4106 0.418 0.412 0.415 0.405 0.416 0.411
+64 0.8657 0.8757 0.865 0.886 0.887 0.881 0.878 0.851
+54
+
+Table 3.4 Computational Complexity in basic OFDM system for different sizes of IFFT and
+QAM
+IFFT Length(N)
+Execution Time (in Sec)
+32 64 128 256 512 1024 2048 4096
+16 73.7 69.2 68.8 72.5 64.1 64.6 63.9 71.8
+QAM Size 32 36.7 33.8 34.8 31.9 35.0 33.7 34.9 36.7
+64 26.5 24.9 21.8 20.2 19.8 21.0 20.8 26.9
+3.3 Interpretation of Results
+3.3.1 Effect of IFFT
+As IFFT length goes on increasing, since number of sub-carriers is equal to
+IFFT length, number of sub-carriers also increases. As number of sub-carrier
+increases, because of superposition effect, the number of peaks also increases
+resulting in increase in PAPR. As BER is not related to IFFT size theoretically, their
+negligible variation is observed in simulation process.
+3.3.2 Effect of QAM
+As QAM size increases, bits per symbol also increases, which reduces the
+number of symbols for a given input bit stream, effectively reducing the amplitudes of
+peaks resulting in reduced PAPR. As QAM size increases, number of constellation
+points within an I-Q graph increases, reducing the Hamming distance between
+adjacent constellation points. This results in an increase in number of errors and hence
+an increase in BER.
+3.4 OFDM System GUI in MATLAB
+A basic OFDM Graphical User Interface (GUI) is developed for easy
+experimentation. It can transmit and receive a text file of any size. It can evaluate
+PAPR value for any IFFT size option and also average PAPR, maximum PAPR, and
+execution time.
+55
+
+Below is given a snapshot of the OFDM GUI is shown in figure 3.2. For
+determining individual value of PAPR for certain values of IFFT size and QAM size,
+these values have to be selected in GUI. The maximum and average PAPR values,
+CCDF plot of PAPR, as well as BER Vs SNR plot are displayed on the same GUI.
+Figure 3.2 GUI of OFDM simulation
+3.5 Algorithm of OFDM Model with Clipping & Filtering
+The steps in this algorithm are given below:
+Transmitter:
+ Initially, random bit-stream is generated with the help of random bit stream
+generator function.
+ After generating random bit-stream, zero padding is done.
+ After padding the signal with zeros, modulation is done so as to obtain
+complex symbols.
+ After modulating the signal, the serial symbol stream is converted into parallel
+stream.
+ IFFT is done on the each modulated symbol.
+ After IFFT, the output is OFDM signal. Now, clipping is done to reduce the
+PAPR. Each signal value is compared with clipping level. If it is greater than
+56
+
+clipping level, it is replaced by clipping level and if it is lower than negative of
+clipping level, it is replaced by negative of clipping level, otherwise kept
+unchanged.
+ After clipping, frequency-domain filtering is done to reduce the out of band
+energy. For this, all out-of-band frequency components are attenuated by a
+factor of about 1/40.
+ After filtering, guard interval is added in the OFDM symbol. Last N/4 samples
+are added at the start of the clipped OFDM signal.
+ PAPR is calculated before and after Clipping & Filtering for comparison.
+BER is evaluated (after the recovery of bit-stream) with clipping and filtering
+for comparison to that in normal OFDM.
+Figure 3.3 Block diagram of OFDM with clipping and filtering technique
+57
+
+3.6 Results of OFDM with Clipping and Filtering
+Table 3.5 Effect of number of constellation points on PAPR reduction and BER
+M Number IFFT Clip Clipping PAPR PAPR PAPR BER
+of input size level Ratio before C after C Reduction (* 10-
+Symbols (CR) & F & F 4)
+2 100 128 4 0.7027 7.0291 6.1754 0.8537 0.4877
+4 100 128 4 0.7549 7.3441 6.7528 0.5913 0.5065
+8 100 128 4 0.7384 7.3313 6.7502 0.5811 0.4976
+16 100 128 4 0.7516 7.3148 6.8059 0.5089 0.5002
+32 100 128 4 0.7600 7.4022 6.7146 0.6876 0.4972
+64 100 128 4 0.7441 7.3132 6.7924 0.5208 0.5022
+Table 3.6 Effect of Clipping Level on PAPR reduction and BER
+M Number IFFT Clip Clipping PAPR PAPR PAPR BER
+of input size level Ratio (CR) before C after Reduction (* 10-
+Symbols & F C & F 4)
+4 100 128 1 1.0545 7.3227 6.9530 0.3697 0.5106
+4 100 128 2 0.9660 7.5357 6.9259 0.6098 0.4998
+4 100 128 3 0.8357 7.3718 6.8162 0.5556 0.5033
+4 100 128 4 0.7392 7.2425 6.7496 0.4929 0.5030
+4 100 128 5 0.6771 7.5332 6.8139 0.7193 0.5023
+4 100 128 6 0.5898 7.3812 6.6436 0.7376 0.4976
+58
+
+Table 3.7 Effect of variation in number of input symbols and IFFT size on PAPR
+reduction and BER
+M Number IFFT Clip Clipping PAPR PAPR PAPR BER (*
+of Points value Ratio before after C Reduction 10-4)
+Symbol (CR) C & F & F
+4 10 64 4 1.0861 7.0684 6.1651 0.9033 0.5078
+4 10 256 4 1.2500 7.5580 7.2082 0.3498 0.4923
+4 10 1024 4 1.5917 8.9077 8.1335 0.7742 0.5034
+4 100 64 4 0.7202 8.6919 6.1319 2.56 0.4994
+4 100 256 4 0.9230 7.9602 7.3413 0.6189 0.5024
+4 100 1024 4 1.2981 8.7864 8.2848 0.5016 0.4967
+Interpretation from the tables 3.5 to 3.7
+i) As the number of constellation points increases, amount of PAPR
+reduction decreases. At the same time, there is no significant effect of
+number of constellation points on BER.
+ii) As amount of clipping goes on increasing, amount of PAPR reduction
+increases. At the same time, there is no significant effect of amount of
+clipping on BER.
+iii) As the IFFT size goes on increasing, amount of PAPR reduction goes on
+decreasing. At the same time, BER almost remains constant.
+iv) As the number of input symbols goes on increasing, amount of PAPR
+reduction increases. At the same time, BER slightly decreases with
+increase in number of input symbols.
+3.7 Companding Approach for PAPR Reduction
+3.7.1 Companding Theory
+For any analog-to-digital conversion process, the first step is sampling, which
+converts the analog signal to discrete time continuous amplitude signal. To further
+59
+
+convert this signal to discrete time discrete amplitude (i. e. digital), quantization
+process is used. This digital estimate of the analog signal inherently contains some
+error due to the finite number of bits available for quantization. Higher number of
+quantization levels reduces quantization error but requires more number of bits per
+sample, resulting in the requirement of higher bandwidth. In practical communication
+systems, there is always a tradeoff between the amount of quantization error and the
+size of the digital data.
+Companding is a system in which information is first compressed, transmitted
+through a band-limited channel, and expanded at the receiving end. It is frequently
+used to reduce the bandwidth requirements for transmitting telephone quality speech,
+by reducing the 13-bit codewords to 8-bit codewords. Two international standards for
+encoding signal data to 8-bit codes are A-law and -law. A-law is the accepted
+European standard, while -law is the accepted standard in the United States and
+Japan.
+A-law and -law coding apply a logarithmic quantization function to adjust the
+data resolution in proportion to the level of the input signal. Smaller amplitudes of
+the signal are represented with greater precision more data bits than larger
+amplitudes of the signal. The result is uniform signal-to-noise ratio (SNR) throughout
+the dynamic range of the signal.
+Rather than taking the logarithm of the linear input data directly, which can be
+computationally difficult, A-law/ -law PCM matches the logarithmic curve with a
+piece-wise linear approximation. Eight straight-line segments along the curve
+produce a close approximation to the logarithm function. Each segment is known as a
+chord. Within each chord, the piece-wise linear approximation is divided into equally
+sized quantization intervals called steps. The step size between adjacent codewords is
+doubled in each succeeding chord. Also encoded is the sign bit for the original
+integer. The result is an 8-bit logarithmic code composed of a 1-bit sign bit, a 3-bit
+chord, and a 4-bit step.
+60
+
+3.7.2 -Law Compander
+The United States and Japan use -law companding. Limiting the linear
+sample values to 13 magnitude bits, the -law compression is defined as,
+(cid:1871)(cid:1859)(cid:1866)(cid:4666)(cid:1876)(cid:4667)(cid:1499)ln (cid:4666)1(cid:3397)(cid:2020)|(cid:1876)|(cid:4667)
+(cid:1832)(cid:4666)(cid:1850)(cid:4667) (cid:3404) 0 (cid:3409) |(cid:1876)| (cid:3409) 1 3.3
+ln (cid:4666)1(cid:3397)(cid:2020)(cid:4667)
+where m is the compression parameter ((cid:2020) =255 in the U.S. and Japan) and x is
+the normalized integer to be compressed.
+The encoding and decoding process for -law is similar to that of A-law.
+There are, however, a few notable differences:
+1) -law encoders typically operate on linear 13-bit magnitude data, as
+opposed to 12-bit magnitude data used in A-law.
+2) Before chord determination, a bias value of 33 is added to the absolute value
+of the linear input data to simplify the chord and step calculations.
+3) The definition of the sign bit is reversed.
+4) The inversion pattern is applied to all bits in the 8-bit code.
+A (cid:2020)-law encoding table is shown in Table 3.8. The sign bit of the linear input
+data is not shown in the table. The sign bit (S) for the 8-bit code is set to 1 if the input
+sample is positive, and is set to 0 if the input sample is negative.
+61
+
+Table 3.8 -law Encoding
+Linear Input Data -law Encoded Output
+0 0 0 0 0 0 0 1 A B C D X S 0 0 0 A B C D
+0 0 0 0 0 0 1 A B C D X X S 0 0 1 A B C D
+0 0 0 0 0 1 A B C D X X X S 0 1 0 A B C D
+0 0 0 0 1 A B C D X X X X S 0 1 1 A B C D
+0 0 0 1 A B C D X X X X X S 1 0 0 A B C D
+0 0 1 A B C D X X X X X X S 1 0 1 A B C D
+0 1 A B C D X X X X X X X S 1 1 0 A B C D
+1 A B C D X X X X X X X X S 1 1 1 A B C D
+After the input data is encoded through the logic defined in the table, an
+inversion pattern is applied to the 8-bit code to increase the density of transitions on
+the transmission line, a benefit to hardware performance. The inversion pattern is
+applied by XOR ing the 8-bit code with 0XFF.
+Decoding the (cid:2020)-law encoded data is essentially the reversal of the steps done in
+the encoding. Table 3.9 shows the (cid:2020)-law decoding table, applied after reversing the
+inversion pattern. The least significant bits (LSBs) discarded in the encoding process
+are approximated by the median value of the interval. This is shown in the output
+section by the trailing 1..0 pattern after the D bit.
+Table 3.9 (cid:2246)-law Decoding
+(cid:2020)-law Encoded Input Linear Output Data
+S 0 0 0 A B C D 0 0 0 0 0 0 0 1 A B C D 1
+S 0 0 1 A B C D 0 0 0 0 0 0 1 A B C D 1 0
+S 0 1 0 A B C D 0 0 0 0 0 1 A B C D 1 0 0
+S 0 1 1 A B C D 0 0 0 0 1 A B C D 1 0 0 0
+S 1 0 0 A B C D 0 0 0 1 A B C D 1 0 0 0 0
+S 1 0 1 A B C D 0 0 1 A B C D 1 0 0 0 0 0
+S 1 1 0 A B C D 0 1 A B C D 1 0 0 0 0 0 0
+S 1 1 1 A B C D 1 A B C D 1 0 0 0 0 0 0 0
+62
+
+3.7.3 (cid:2157)-Law Compander
+(cid:1827)-law is the CCITT recommended companding standard used across Europe.
+Limiting the linear sample values to 12 magnitude bits, the (cid:1827)-law compression is
+defined as,
+(cid:1827)(cid:1499)|(cid:1876)| 1
+(cid:1747)
+0 (cid:3409) |(cid:1876)| (cid:3407)
+(cid:1750)
+1(cid:3397)ln (cid:4666)(cid:1827)(cid:4667) (cid:1827)
+(cid:1832)(cid:4666)(cid:1850)(cid:4667) (cid:3404) 3.4
+(cid:1748)(cid:1871)(cid:1859)(cid:1866)(cid:4666)(cid:1876)(cid:4667)(cid:1499)(cid:4666)1(cid:3397)ln(cid:4666)A|(cid:1876)|(cid:4667)(cid:4667) 1
+(cid:1750) (cid:3409) |(cid:1876)| (cid:3409) 1
+1(cid:3397)ln (cid:4666)(cid:1827)(cid:4667) (cid:1827)
+(cid:1749)
+where (cid:1827) is the compression parameter ((cid:1827) = 87.7 in Europe), and (cid:1876) is the
+normalized integer to be compressed.
+Table 3.10 shows an (cid:1827)-law encoding table. The sign bit of the linear input
+data is not shown in the table. The sign bit (S) for the 8-bit code is set to 1 if the input
+sample is negative, and is set to 0 if the input sample is positive.
+Table 3.10 (cid:2157)-law Encoding
+Linear Input Data (cid:1827)-law Encoded Output
+0 0 0 0 0 0 0 A B C D X S 0 0 0 A B C D
+0 0 0 0 0 0 1 A B C D X S 0 0 1 A B C D
+0 0 0 0 0 1 A B C D X X S 0 1 0 A B C D
+0 0 0 0 1 A B C D X X X S 0 1 1 A B C D
+0 0 0 1 A B C D X X X X S 1 0 0 A B C D
+0 0 1 A B C D X X X X X S 1 0 1 A B C D
+0 1 A B C D X X X X X X S 1 1 0 A B C D
+1 A B C D X X X X X X X S 1 1 1 A B C D
+After the input data is encoded through the logic defined in the table, an
+inversion pattern is applied to the 8-bit code to increase the density of transitions on
+the transmission line, a benefit to hardware performance. The inversion pattern is
+applied by XOR ing the 8-bit code with 0X55.
+63
+
+Decoding the (cid:1827)-law encoded data is essentially a matter of reversing the steps
+in the encoding. Table 3.11 shows the (cid:1827)-law decoding table, applied after reversing
+the inversion pattern. The least significant bits discarded in the encoding process are
+approximated by the median value of the interval. This is shown in the output section
+by the trailing 1..0 pattern after the D bit.
+Table 3.11 A-law Decoding
+(cid:1827)-law Encoded Input Linear Output Data
+S 0 0 0 A B C D 0 0 0 0 0 0 1 A B C D 1
+S 0 0 1 A B C D 0 0 0 0 0 0 1 A B C D 1
+S 0 1 0 A B C D 0 0 0 0 0 1 A B C D 1 0
+S 0 1 1 A B C D 0 0 0 0 1 A B C D 1 0 0
+S 1 0 0 A B C D 0 0 0 1 A B C D 1 0 0 0
+S 1 0 1 A B C D 0 0 1 A B C D 1 0 0 0 0
+S 1 1 0 A B C D 0 1 A B C D 1 0 0 0 0 0
+S 1 1 1 A B C D 1 A B C D 1 0 0 0 0 0 0
+In companding scheme used in OFDM, encounters a transformation that
+companding operation attenuates high peaks and enhances low amplitudes of the
+time-domain OFDM signal. This process decreases the PAPR. At the receiver, the
+inverse transformation of decompanding is applied to reconstruct the original signal.
+Companding is an attractive technique of PAPR reduction due to its relatively low
+implementation complexity regardless of the number of sub-carriers in the OFDM
+system. Moreover, companding does not require side information. Figure 3.4 shows
+the block diagram of an OFDM system with nonlinear companding for PAPR
+reduction. The companding process takes place before the digital-to-analog converter
+(D/A) and the high power amplifier (HPA). At the receiver, the decompanding is
+implemented before the FFT block.
+64
+
+S
+/
+P
+Figure 3.4 Block diagram of companding scheme in OFDM
+One of the major drawbacks of conventional companding techniques is the
+tradeoff between PAPR reduction and symbol error rate (SER) performance. An
+increase in the PAPR reduction capability inherently leads to degradation in the SER
+performance. This occurs because channel noise is decompanded at the receiver
+resulting in a higher number of errors in the recovered data symbols and hence a
+higher SER. To maintain high transmission rates, wireless communication systems
+sacrifice SER performance, especially under severe channel conditions.
+In [8], a PAPR reduction technique is proposed, which, unlike clipping, does
+not use a soft limiter but uses a smooth limiter for the transformation of the signal
+before amplification. Also, it is possible to choose the parameters of the smooth
+limiter, such that it not only restricts large amplitudes of the signal but also enhances
+the small ones. If the parameters of the limiter are chosen properly, the method
+exhibits a good PAPR reduction ability. Key idea of the proposed scheme in [8] is to
+exploit statistical distribution of OFDM signals, which is appropriately modeled by
+Gaussian distribution for large number of sub-carriers. For OFDM systems, the
+proposed companding scheme transforms the distribution of the OFDM signals into
+quasi-uniform distribution. In [8], the authors also claim that the suggested scheme
+exhibits a good ability to reduce PAPR and a good BER performance due to increase
+in the immunity of small amplitude signals to noise. At the same time, the compressed
+65
+noitaludoM
+noitaludomD
+gnidnapmoC
+gnidnapmoceD
+I
+Data F P
+D/A
+F /
+&
+T S
+HPA
+Rec. +
+Data
+P S
+/ F /
+S F P
+T
+
+signals, by the proposed scheme in [8] have a good spectrum characteristic i.e. a
+minimal amount of spectral regrowth in compressed OFDM signals.
+The exponential companding scheme, suggested in [9], can effectively
+transform the original Gaussian-distributed OFDM signals into uniform-distributed
+(companded) signals without changing the average power level. Unlike the (cid:2020)-law
+companding scheme, which mainly focuses on enlarging small signals, the
+exponential companding scheme in [9] adjusts both small and large signals without
+bias so that it is able to offer better performance in terms of PAPR reduction, Bit-
+Error-Rate (BER) and phase error for OFDM systems. The schemes based on
+companding have low implementation complexity and no constraint on modulation
+format and sub-carrier size. Exponential companding scheme suggested in [9] offers
+better system performance in terms of PAPR reduction, power spectrum, BER, and
+phase error than the (cid:2020)-law companding scheme.
+In [11], a new companding scheme that improves the SER performance
+compared to the conventional companding schemes is proposed. The proposed
+scheme in [11] is based on an ARMA representation of the difference signal between
+the uncompanded and companded OFDM signal envelopes. It is shown in [11] that,
+under a mild condition on the first derivative of the companding function, the ARMA-
+based companding scheme achieves a lower SER than the conventional companding
+scheme, while maintaining the same PAPR reduction. Alternatively, keeping SER the
+same for both the ARMA and conventional schemes, the ARMA scheme can achieve
+a higher level of companding and hence, a better PAPR reduction capability. This
+performance comes at the cost of transmitting side information corresponding to the
+ARMA model parameters. However, it is shown in [11] that, in practice, the overhead
+is negligible with respect to the number of sub-carriers.
+66
+
+(cid:96) ARMA is combination of AR and MA model
+(cid:96) Autoregressive model(AR):
+(cid:3043)
+(cid:1876)(cid:4666)(cid:1866)(cid:4667) (cid:3404) 1(cid:3397) (cid:3533)(cid:1853) (cid:1878)(cid:2879)(cid:3036) 3.5
+(cid:3036)
+(cid:3036)(cid:2880)(cid:2869)
+(cid:96) Moving average model (MA):
+FIR filter response of MA is given by
+(cid:3044)
+(cid:1877)(cid:4666)(cid:1878)(cid:4667) (cid:3404) (cid:3533)(cid:1854) (cid:1878)(cid:2879)(cid:3036) 3.6
+(cid:3036)
+(cid:3036)(cid:2880)(cid:2868)
+(cid:96) ARMA model:
+ (cid:3044) (cid:1854) (cid:1878)(cid:2879)(cid:3036)
+(cid:1834)(cid:4666)(cid:1878)(cid:4667) (cid:3404) (cid:3036)(cid:2880)(cid:2868) (cid:3036) 3.7
+1(cid:3397) (cid:3043) (cid:1853) (cid:1878)(cid:2879)(cid:3036)
+(cid:3036)(cid:2880)(cid:2869) (cid:3036)
+In paper [12], adaptive Square-Rooting (SQRT) process on the OFDM output
+symbols (called as Adaptive Square Rooting Companding process) is proposed. The
+probability of occurrence of high PAPR values is low in conventional OFDM
+systems; therefore, it is only necessary to perform PAPR reduction few times, when
+PAPR is high. This can be done by applying the SQRT process only on OFDM
+symbols those having PAPR greater than a pre-defined threshold level. The adaptive
+operation helps to control degradation in error performance that occurs in the SQRT
+process on all symbols. Adaptive square-rooting technique is an extension of square
+rooting process suggested earlier by the same authors. For the complex Gaussian
+distributed signals, such as OFDM signals, square-root operation changes the
+Rayleigh distribution of these signals into a Gaussian-like (close to Gaussian)
+distribution; while the Chi-square distribution is converted to Rayleigh distribution.
+The reason for the later is the Rayleigh distribution in such signals represents voltage,
+while the Chi-square distribution represents the power of the same signals. However,
+67
+
+in addition to the change in the statistical distribution, the square-root operation
+changes the values of the mean (cid:2020) and variance (cid:2026)(cid:2870) of the processed OFDM signals and
+as a result, the values of the average power and peak power of these signals are
+altered.
+Adaptive square-rooting technique offers better error performance than the
+original square-rooting technique when the required reduction in PAPR is less than 5
+dB. Also, it provides controlled amount of PAPR reduction, whereas this facility is
+not available in the original square-rooting technique. Adaptive square-rooting
+technique is similar to the original square-rooting technique in that it reduces PAPR at
+the expense of creation of some out-of-band radiation. The adaptive SQRT technique
+is more suitable for OFDM applications that do not have sophisticated signal
+processing facility, since it allows considerable reduction in PAPR with low
+computational complexity and either no or only slight degradation in the error
+performance.
+3.8 Simulation Results
+3.8.1 Objective for Simulation
+To plot Complementary Cumulative Distribution Function (CCDF) of
+PAPR for conventional companding and adaptive square root companding.
+68
+
+3.8.2 Simulation Results for Companding, Square Rooting and Adaptive
+Square rooting
+Figure 3.5 CCDF plot of PAPR for the adaptive SQRT Companding technique.
+3.9 Spectral Masking Technique
+Clipping and filtering can be a simple and effective method of reducing the
+peak-to-average power ratio (PAPR). But this results in an increase in out-of-band
+(OOB) power, which increases PAPR. If the OOB power is attenuated in step by step
+manner instead of abrupt reduction, then PAPR can be reduced without the associated
+disadvantage of peak re-growth [5].
+Fig. 3.6 shows the block diagram of the new FFT based OOB reduction
+scheme. Vector (cid:1827) (cid:3404) (cid:1853) ,(cid:1853) , .,(cid:1853) which represents the data in each symbol (cid:1861), is
+(cid:3036) (cid:2868) (cid:2869) (cid:3015)(cid:2879)(cid:2869)
+converted from frequency to time domain using an oversized IFFT. (cid:1840) is the number
+of subcarriers in each OFDM symbol. For an oversampling factor of (cid:1835) , the input
+(cid:2869)
+vector is extended by adding (cid:1840)(cid:4666)(cid:1835) (cid:3398)1(cid:4667) zeros in the middle of the vector.
+(cid:2869)
+The modified OFDM symbol after zero padding can be represented by,
+(cid:1827)(cid:3561) (cid:3404) (cid:3429)(cid:1853) ,(cid:1853) , .. 0(cid:4579),(cid:4583)0,(cid:4580) (cid:4583),(cid:4581)0, ,(cid:1853) (cid:3433) 3.8
+(cid:3114) (cid:2868),(cid:3036) (cid:2869),(cid:3036) (cid:4666)(cid:3015)(cid:2879)(cid:2869)(cid:4667),(cid:3036)
+(cid:3015)(cid:4666)(cid:3010)(cid:3117)(cid:2879)(cid:2869)(cid:4667) (cid:3053)(cid:3032)(cid:3045)(cid:3042)(cid:3046)
+69
+
+This results in trigonometric interpolation of the OFDM time domain signal.
+The interpolated signal is then clipped using amplitude clipping with several values of
+clipping ratios. Clipping is followed by frequency domain filtering to limit the OOB
+power. The filter consists of a FFT followed by an IFFT operation. The clipped signal
+(i.e. in-band signal) is passed unchanged while OOB power spectral components are
+modified according to the OOB mask specification. This is different from the FFT
+filter where all of the OOB components are abruptly attenuated rather than step-by-
+step attenuation.
+Figure 3.6 Block diagram of spectral masking technique
+Figure 3.7 Typical Spectral mask used in HiperLAN-2 standard
+70
+
+HiperLAN - 2 standard: In this standard, each OFDM symbol is composed of
+64 subcarriers with a nominal bandwidth of 20 MHz. Out of the 64 subcarriers, 47 are
+data subcarriers and 4 are pilot subcarriers. The remaining 13 subcarriers (the 0th and
+some band-edge subcarriers) are not used and are set to zero. The band-edge
+subcarriers are not used as this reduces the analog filtering requirements. The
+information bearing subcarriers have an effective bandwidth of 18 MHz while OOB
+power decays below 40 dBc (dBc is dB with reference to carrier power) at a
+frequency offset of 30 MHz away from the carrier frequency (as shown in figure 3.7).
+3.9.1 Algorithm of spectral masking
+ Input Vector (cid:1827) (cid:3404) (cid:1853) ,(cid:1853) , .,(cid:1853) represents the data in each symbol (cid:1861).
+(cid:3036) (cid:2868) (cid:2869) (cid:3015)(cid:2879)(cid:2869)
+N is the number of sub-carriers in each OFDM symbol.
+ For an over-sampling factor of (cid:1835) , the input vector is extended by adding
+(cid:2869)
+(cid:1840)(cid:4666)(cid:1835) (cid:3398)1(cid:4667) zeros in the middle of the vector i.e.
+(cid:2869)
+(cid:1827)(cid:3561) (cid:3404) (cid:3429)(cid:1853) ,(cid:1853) , .. 0(cid:4579),(cid:4583)0,(cid:4580) (cid:4583),(cid:4581)0, ,(cid:1853) (cid:3433) 3.9
+(cid:3114) (cid:2868),(cid:3036) (cid:2869),(cid:3036) (cid:4666)(cid:3015)(cid:2879)(cid:2869)(cid:4667),(cid:3036)
+(cid:3015)(cid:4666)(cid:3010)(cid:3117)(cid:2879)(cid:2869)(cid:4667) (cid:3053)(cid:3032)(cid:3045)(cid:3042)(cid:3046)
+ This results in trigonometric interpolation of the OFDM time domain signal.
+ (cid:1835) (cid:3404) (cid:1835) (cid:3404) 4
+(cid:2869) (cid:2870)
+ The zero padded input data or the interpolated input is converted from
+frequency domain to time domain using an oversized IDFT.
+ The discrete time OFDM signal over-sampled by a factor of I can be
+1
+expressed as,
+(cid:3015)(cid:2879)(cid:2869)
+1 (cid:1862)2(cid:2024)(cid:1866)(cid:1863)
+(cid:1876)(cid:4666)(cid:1866)(cid:4667) (cid:3404) (cid:3533)(cid:1853)(cid:4666)(cid:1863)(cid:4667)(cid:1857)(cid:1876)(cid:1868)(cid:3436) (cid:3440) 3.10
+ (cid:1840) (cid:1840)(cid:1835)
+(cid:2869)
+(cid:3038)(cid:2880)(cid:2868)
+ This signal is then clipped.
+71
+
+ Amplitude clipping is used which is defined as
+(cid:1876) , |(cid:1876) | (cid:3407) (cid:1827)
+(cid:3041) (cid:3041)
+(cid:1858)(cid:4666)(cid:1870)(cid:4667) (cid:3404) (cid:3420) 3.10
+(cid:1827)(cid:1857)(cid:3037)(cid:3028)(cid:3045)(cid:3034)(cid:4668)(cid:3051)(cid:3289) (cid:4669), |(cid:1876) | (cid:3410) (cid:1827)
+(cid:3041)
+Where (cid:1827) = clipping level
+(cid:1876) = input time domain signal
+(cid:3041)
+ Clipping Ratio is defined as
+(cid:1827)
+(cid:1829)(cid:1844) (cid:3404) 20log (cid:1856)(cid:1828) 3.11
+(cid:2869)(cid:2868)(cid:2026)
+Where (cid:1827) = clipping level
+& (cid:2026) = rms power of unclipped signal
+ The clipped signal is converted from time domain to frequency domain using
+DFT operation.
+ DFT operation is required for frequency domain filtering to limit Out-Of-
+band (OOB) power.
+ The OOB spectral signals are modified according to the Power Spectral Mask
+specified by the HIPERLAN2 standard (Scaled accordingly in baseband
+domain in simulation process).
+ If OOB masking is applied, negligible peak re-growth occurs.
+ The output signal from spectral masking block is converted from frequency
+domain to time domain using an oversized IDFT.
+ The discrete time domain OFDM signal is over-sampled by a factor of I .
+2
+(I =I in this implementation).
+2 1
+72
+
+ PAPR results are tabulated as discussed in the results.
+3.9.2 Results for PAPR values for different cases
+Table 3.12 Results of PAPR for basic OFDM, Clipping and abrupt nulling, Clipping and
+spectral mask
+PAPR values for PAPR values for PAPR values for
+Original OFDM OFDM signal with OFDM signal with
+signal (dB) clipping and clipping and
+nulling (dB) spectral mask
+(dB)
+Clipping Ratio =
+10 5.8 4.9
+2.5 dB
+Clipping Ratio =
+10 6.5 6.0
+4.5 dB
+3.9.3 Interpretations
+(cid:122) If clipping ratio decreases, amount of clipping increases & hence PAPR
+reduces. However, in this case, bit error rate increases because of increased
+amount of clipping. (This fact regarding BER and clipping relationship is
+obvious and well-proved in standard literature and hence no separate results
+have been obtained in relation to this.)
+(cid:122) Out Of Band (OOB) Power is gradually reduced due to spectral masking. If it
+is abruptly reduced, peak power re-growth occurs.
+(cid:122) With the technique of clipping and then abruptly nulling the out-of-band
+components, PAPR reduction occurs in OFDM signal.
+(cid:122) With the technique of clipping and then spectrally masking the out-of-band
+components, there is a further reduction in PAPR of OFDM signal.
+73
+
+3.10 Proposed Companding Technique with Adaptive Clipping
+The PAPR reduction technique proposed in this section focuses on changing
+the distribution of OFDM symbols close to uniform such that they exhibit lower
+PAPR. The proposed method consists of two steps viz. adaptive clipping and
+companding. In the first step, the peak samples in the IFFT output are scaled down by
+clipping. In the second step, the companding operation is performed on all the
+samples including the clipped samples.
+Adaptive Clipping
+Since the distribution of samples in an OFDM symbol tends to be of Gaussian
+nature, the peaks in any OFDM symbol occur rarely. These absolute values of OFDM
+samples can be plotted for different OFDM symbols as shown in figure (N=64).
+OFDM Symbol # 7 OFDM Symbol # 35
+0.8 0.8
+0.6 0.6
+0.4 0.4
+0.2 0.2
+0 0
+0 20 40 60 80 0 20 40 60 80
+OFDM Symbol # 93 OFDM Symbol # 127
+0.8 0.4
+0.6 0.3
+0.4 0.2
+0.2 0.1
+0 0
+0 20 40 60 80 0 20 40 60 80
+Figure 3.8 Amplitude of OFDM Samples before Clipping
+74
+
+From figure 3.8, it can be observed that for N=64, any OFDM symbol consists
+of only two to three peaks. Therefore, in any OFDM symbol, if the first three peaks
+are clipped, then the PAPR can be reduced by a large amount and at the same time the
+BER is also not increased much even if the side information is not sent. Absence of
+side information does not increase the spectrum requirements of the system. The
+clipper that is required to clip the first three peak samples in any OFDM symbol
+should be adaptable to input i.e. the threshold value of clipper should change for every
+OFDM symbol and is equal to the value of fourth peak sample in that symbol.
+Therefore this clipping is called as adaptive clipping since its threshold value depends
+on input and changes every time with the input.
+The same OFDM symbols as shown in the figure 3.9 can be plotted with the
+first three peaks clipped. Therefore in the first step, the first three peak samples in all
+OFDM symbols are clipped down to fourth peak sample irrespective of their values.
+OFDM Symbol # 7 OFDM Symbol # 35
+0.4 0.4
+0.3 0.3
+0.2 0.2
+0.1 0.1
+0 0
+0 20 40 60 80 0 20 40 60 80
+OFDM Symbol # 93 OFDM Symbol # 127
+0.4 0.4
+0.3 0.3
+0.2 0.2
+0.1 0.1
+0 0
+0 20 40 60 80 0 20 40 60 80
+Figure 3.9 Amplitude of OFDM Samples after Clipping First Three Peaks
+75
+
+The adaptive clipping equation can be written as,
+(cid:1876)(cid:4666)(cid:1866)(cid:4667) (cid:1861)(cid:1858) |(cid:1876)(cid:4666)(cid:1866)(cid:4667)| (cid:3409) (cid:1827)
+(cid:1876)(cid:4666)(cid:1866)(cid:4667)(cid:4593) (cid:3404) (cid:3420) (cid:3040)(cid:3028)(cid:3051) 3.12
+(cid:1827) (cid:1857)(cid:3037)(cid:3101)(cid:4666)(cid:3041)(cid:4667) (cid:1861)(cid:1858) |(cid:1876)(cid:4666)(cid:1866)(cid:4667)| (cid:3408) (cid:1827)
+(cid:3040)(cid:3028)(cid:3051) (cid:3040)(cid:3028)(cid:3051)
+0 (cid:3409) (cid:1866) (cid:3409) (cid:1840)(cid:3398)1
+Where,
+(cid:1876)(cid:4666)(cid:1866)(cid:4667) = Original OFDM signal
+(cid:1876)(cid:4666)(cid:1866)(cid:4667)(cid:1314) = Clipped OFDM sample
+(cid:1827) = Amplitude of fourth peak sample in OFDM symbol
+(cid:3040)(cid:3028)(cid:3051)
+(cid:2030)(cid:4666)(cid:1866)(cid:4667) = Argument of (cid:1866)(cid:3047)(cid:3035) sample in OFDM symbol.
+In this way, only the first three peak samples in any OFDM symbol will be
+clipped irrespective of their values.
+Companding
+In this step, the PAPR of an OFDM signal is further reduced by applying the
+companding transform to clipped OFDM signal. This companding transform tries to
+make the distribution of OFDM samples as close to uniform as possible while
+maintaining the linear relationship among the inputs and outputs. To achieve this,
+initially an offset is added to all the OFDM samples and then the resulting quantity is
+divided by a constant to get the OFDM samples in their original range.
+The plots of the original OFDM samples, samples obtained after adding the
+offset and samples obtained after dividing by a constant versus input can be drawn as
+shown in figure 3.10.
+76
+
+Figure 3.10 Companding Relation between Input and Output
+From figure 3.10, it can be observed that adding offset reduces the PAPR of
+the OFDM symbol but at the same time it increases the range of OFDM signal and
+hence the transmitted power. In order to get the OFDM signal within its original range
+and thereby reduce the transmitted power, the new OFDM signal obtained by adding
+offset to the original signal is divided by a constant. Therefore, resulting signal is the
+companded form of original signal exhibiting less PAPR than the original signal.
+This companding transform can be expressed as,
+(cid:1876)(cid:4666)(cid:1866)(cid:4667)(cid:4593) (cid:3397)(cid:1841)
+(cid:1876)(cid:4666)(cid:1866)(cid:4667)(cid:4593)(cid:4593) (cid:3404) 3.13
+(cid:1829)
+Where,
+(cid:1876)(cid:4666)(cid:1866)(cid:4667)(cid:1314) = Clipped OFDM sample.
+(cid:1876)(cid:4666)(cid:1866)(cid:4667)" = Companded OFDM sample.
+77
+
+(cid:1841) = Offset which is to be added to all OFDM samples.
+(cid:1829) = Constant by which all OFDM samples are to be divided after adding the
+offset.
+The values of (cid:1841) and (cid:1829) are dependent on the original PAPR, desired PAPR and
+range of OFDM samples. Further, the original PAPR and the range of OFDM samples
+depend on system specifications i.e. number of parallel outputs, type of constellation
+used, oversampling rate and IFFT size. Therefore, we can say that the values of (cid:1841) and
+(cid:1829) are completely system dependent and not input dependent, hence the values of (cid:1841)
+and (cid:1829) need not be sent as side information along with the OFDM signal. If the
+receiver knows the system specifications of the transmitter, the values of (cid:1841) and (cid:1829) are
+same for all the OFDM signals received.
+For example, to get a PAPR of nearly 1.35 dB, the typical values of (cid:1841) and (cid:1829)
+required for different values of system parameters are given in table 3.13.
+Table 3.13 Dependence of (cid:2171) and (cid:2159) on Different System Parameters
+Parallel (cid:1791)(cid:1775)(cid:1787) Oversampling Original Average
+(cid:1783)(cid:1780)(cid:1780)(cid:1794) (cid:1789) (cid:1777)
+Outputs Size Factor (cid:1790)(cid:1775)(cid:1790)(cid:1792) Power
+8 16 4 32 5.1300 0.0773 0.75 3.75
+16 128 5.1956 0.0048 0.3 5
+32 4 32 5.0648 0.1600 1.05 3.5
+16 128 5.1404 0.0100 0.4 5
+16 16 4 64 6.1074 0.0387 0.75 6
+16 256 6.1710 0.0024 0.27 6
+32 4 64 5.8831 0.0800 1.05 4.5
+16 256 5.9546 0.0046 0.35 6
+32 16 4 128 6.6778 0.0198 0.7 6
+16 512 6.7411 0.0012 0.23 7
+32 4 128 6.6344 0.0392 0.95 6
+16 512 6.7058 0.0024 0.32 7
+78
+
+From table 3.13, it is observed that (cid:1841) decreases as IFFT size increases and
+increases as constellation size increases. The transmitted power decreases and (cid:1841)
+decreases as the number of parallel outputs increases. Therefore, we can conclude that
+the value of (cid:1841),
+i) Decreases with constellation size
+ii) Decreases with oversampling factor
+iii) Increases with IFFT size
+The value of constant (cid:2159) depends on the value of transmitted signal power
+range and the value of (cid:2171). It increases with increase in (cid:2171) and decrease in transmitted
+power range. The value of (cid:2159) should be such that the average power of any OFDM
+symbol should not change much after applying the companding technique.
+3.10.1 Simulation Results
+To verify the performance of the technique, the proposed algorithm is
+simulated using MATLAB. The parameters for simulation are as follows:
+Number of input bits - 10048
+Number of parallel outputs - 16
+Modulation scheme - 16-QAM
+Oversampling rate - 4
+Number of subcarriers (IFFT size) 64
+Using the above set of parameters, the proposed technique is simulated and the
+results are compared with three other companding techniques viz. rooting, -law and
+exponential companding. The results are compared in terms of PAPR reduction, BER
+performance and OOB radiation by plotting the CCDF, BER vs. SNR and OOB
+radiation plots respectively. In rooting technique, the 6th root (d=6) of the OFDM
+79
+
+signal is taken. The reason to select the value of d=6 is to obtain the PAPR reduction
+by all the methods to be almost equal so that when one of the criteria i.e. the PAPR
+reduction in this case is constant, the comparison of these techniques can be done
+based on different criteria like transmitted power, hardware complexity of transmitter,
+OOB radiation and BER versus SNR performance.
+3.10.2 PAPR Reduction Performance
+The CCDF curves of simple OFDM, OFDM with proposed technique and
+OFDM with rooting, -law and exponential companding techniques are shown in
+figure 3.11.
+Figure 3.11 CCDF Plots of PAPR
+It can be seen that the proposed technique reduces the PAPR of original
+OFDM signal by around 6 dB which is almost same as that of the other
+companding methods.
+80
+
+3.10.3 OOB Radiation Performance
+In any system, it is desirable to have as much difference between IB radiation
+and OOB radiation. The difference between OOB radiation and IB radiation in
+transmitted OFDM signal can be calculated by plotting amplitudes of transmitted
+OFDM signal at different frequencies [9], [12].
+Figure 3.12 OOB Radiation Plots of Transmitted OFDM Signal
+From figure 3.12, it can be observed that, even though the proposed technique
+involves clipping and companding which both are distortion methods, the OOB
+radiation has not increased much as compared to other companding methods of PAPR
+reduction. The main reasons for the increase in OOB radiation are either increase in
+transmitted power or due to spectral overhead because of side information. However,
+in all the above techniques the amplitudes of transmitted OFDM symbols have been
+scaled in order to keep the average power unchanged. Hence the OOB radiation has
+81
+
+increased only in case of exponential companding because of spectral overhead due to
+side information and not because of transmitted power.
+3.10.4 BER Performance
+To evaluate the BER performance of proposed technique, the technique is
+simulated number of times with different values SNR. The values of BER can be
+plotted for different values of SNR as shown in the figure 3.13.
+Figure 3.13 BER versus SNR Performance
+From figure 3.13, it can be seen that the proposed PAPR reduction technique
+offers better BER performance than -law and exponential companding and very
+close to rooting method. The main reason for the increase in BER in case of -law
+and exponential companding is that the companded signal in these cases is obtained
+by performing lot many operations on the OFDM symbol. However, in case of the
+proposed technique, the only operations that are performed on the OFDM symbols are
+82
+
+clipping on first three samples and adding offset to new samples. Similarly for the
+rooting technique, the successive roots are to be taken. Hence at the receiver side, it is
+easier to decode the OFDM symbols when companded by using the proposed
+algorithm or rooting. The reason for very large increase in BER in case of exponential
+companding is that the side information has to be sent in addition to the OFDM
+symbol, hence if the side information gets corrupted, the decoding becomes
+erroneous.
+Hardware Complexity:
+By checking the companding equations of all the mentioned PAPR reduction
+companding techniques, it can clearly be seen that the operations performed on the
+OFDM symbols at the transmitter and receiver side in case of proposed algorithm are
+very simple and less in number as compared to other companding techniques. Hence
+the transmitter and receiver hardware complexity is very less for the proposed
+algorithm [9], [12], [65].
+Conclusion:
+The proposed method is an efficient PAPR reduction method based on
+changing the distribution of OFDM samples. To reduce the complexity of the
+transmitter, the proposed technique includes only two simple steps in its algorithm
+viz. clipping and companding. Initially, the peak signals in the OFDM symbol are
+detected and clipped. After this, the proposed companding transform is applied to the
+OFDM samples including clipped samples. The end result is that the proposed
+technique achieves a significant reduction in hardware complexity of transmitter and
+improves BER performance as compared to other distortion methods while
+maintaining the OOB radiation and PAPR reduction performance unchanged.
+3.11 Discussions and Conclusions
+Graphical User Interface (GUI) for OFDM generator and receiver system is
+developed. This GUI accepts the user defined text file and also the parameters such as
+IFFT size, QAM size, SNR etc. The Maximum and average PAPR values, number of
+83
+
+iterations of IFFT, BER, CCDF plot of PAPR, BER vs E /N plot are readily available
+b o
+to the user. This type of GUI is very much useful for quick experimentation on
+OFDM system and obtaining useful results for the system.
+In the signal-distortion-based approach for PAPR reduction in OFDM, three
+main techniques viz. clipping - filtering, companding and spectral masking are
+discussed. The following are the significant interpretations from the simulation results
+of clipping and filtering technique:
+i) As the number of constellation points increases, amount of PAPR
+reduction decreases. At the same time, there is no significant effect of
+number of constellation points on BER.
+ii) As amount of clipping goes on increasing, amount of PAPR reduction
+increases. At the same time, there is less significant effect of amount of
+clipping on BER.
+iii) As the IFFT size goes on increasing, amount of PAPR reduction goes on
+decreasing. At the same time, BER almost remains constant.
+iv) As the number of input symbols goes on increasing, amount of PAPR
+reduction increases. At the same time, BER slightly decreases with
+increase in number of input symbols.
+For any analog-to-digital conversion process, higher number of quantization
+levels reduces quantization error but requires more number of bits per sample,
+resulting in the requirement of higher bandwidth. In practical communication
+systems, there is always a tradeoff between the amount of quantization error and the
+size of the digital data. Companding is simply a system in which information is first
+compressed, transmitted through a bandwidth limited channel, and expanded at the
+receiving end. Companding is an attractive technique to achieve PAPR reduction due
+to its relatively low implementation complexity regardless of the number of sub-
+carriers in the OFDM system. Moreover, companding does not require side
+information. However, one of the major drawbacks of current companding techniques
+is the tradeoff between PAPR reduction and symbol error rate (SER) performance. An
+84
+
+increase in the PAPR reduction capability inherently leads to degradation in the SER
+performance.
+A smooth limiter technique of comapnding is an improved version of
+companding suggested in [8]. Exponential companding scheme suggested in [9] can
+offer better system performance in terms of PAPR reduction, power spectrum, BER,
+and phase error than the (cid:2020)-law companding scheme.
+In [11], a new companding scheme that improves the SER performance
+compared to the conventional companding schemes is proposed. The proposed
+scheme relies on an ARMA representation of the difference signal between the
+uncompanded and companded OFDM envelopes. It is also shown in [11] that, under a
+mild condition on the first derivative of the companding function, the ARMA-based
+companding scheme achieves a lower SER than the conventional companding
+schemes, while maintaining the same PAPR.
+Adaptive application of the Square-Rooting (SQRT) process on the OFDM
+output symbols (called as Adaptive Square Rooting Companding process) is proposed
+in [12]. This can be done by applying the SQRT process only on OFDM symbols
+those having PAPR greater than a pre-defined threshold level. The adaptive SQRT
+technique is more suitable for OFDM applications with less sophisticated signal
+processing facility, since it allows considerable reduction in PAPR with low
+computational complexity and either no or only slight degradation in the error
+performance.
+Clipping and filtering can be a simple and effective method of reducing the
+peak-to-average power ratio (PAPR). But this results in an increase in side band / out-
+of-band (OOB) power, which again can result in peak regrowth, thereby resulting in
+increased PAPR again. If the OOB power is attenuated in step by step fashion instead
+of abrupt reduction, as discussed in spectral masking technique, then PAPR can be
+reduced without the associated disadvantage of peak re-growth.
+***
+85

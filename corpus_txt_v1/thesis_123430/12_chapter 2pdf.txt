@@ -1,0 +1,490 @@
+CHAPTER 2
+MODELING OF MULTI-OBJECTIVE TASK SCHEDULING
+PROBLEM IN CLOUD ENVIRONMENT
+2.1 Introduction
+Cloud computing is a new paradigm for enterprises that can effectively facilitate the
+execution of tasks. Task scheduling is an important issue which is,greatly influencing the
+performance of cloud computing environment. The cloud service provider and clients have
+different objectives and requirements. In dynamic environment resource availability and load
+on resources is changed time to time. So, scheduling resources in Clouds is a complicated
+problem.
+This chapter provides precise elucidation of task scheduling problem, algorithms, and
+its complexity class. It also provides the Interpretation of task scheduling problem in the
+context of cloud computing environment. The scheduling algorithms currently prevalent in
+clouds are summarized and metrics considered by these algorithms are tabulated. Based on
+the observations an economic-based multi-objective mathematical model for simultaneous
+task scheduling and utilities minimization is designed. This architecture is based on Pareto
+optimality theory and the optimal resource allocation in cloud environment. The model in
+particular based on operational cost, migration cost, execution cost, down time cost and
+communication cost. The objective of the task scheduling problem is to reduce the total cost.
+2.2 History of task scheduling problem, algorithms and complexity
+Task scheduling algorithm is a method by which tasks are matched, or allocated to
+data center resources. Due to conflicting scheduling objectives generally no absolutely
+perfect scheduling algorithm exists. A good scheduler implements a suitable compromise, or
+applies combination of scheduling algorithms according to different applications. A problem
+can be solved in seconds, hours or even years depending on the algorithm applied. The
+efficiency of an algorithm is evaluated by the amount of time necessary to execute it. The
+execution time of an algorithm is stated as a time complexity function relating the input.
+There are several kinds of time complexity algorithms that appear in the literature [37]. If a
+19
+
+problem has a polynomial time algorithm, the problem is tractable, feasible, efficient or fast
+enough to be executed on a computational machine. In computational complexity theory, set
+of problems can be treated as complexity class based on a certain resource [37].
+Class P is the set of decision problems that are solvable on a deterministic Turing machine in
+polynomial time, which means that a problem of Class P can be decided quickly by a
+polynomial time algorithm.
+Class NP is the set of decision problems that are solvable on a nondeterministic Turing
+machine in polynomial time, but a candidate solution of the problem of Class NP can be
+confirmed by a polynomial time algorithm, which means that the problem can be verified
+quickly.
+Class NP-complete is the set of decision problems, to which all other NP problems can be
+polynomial transformable, and a NP-complete problem must be in class NP. Generally
+speaking, NP-complete problems are more difficult than NP problems.
+Class NP-hard is the set of optimization problems, to which all NP problems can be
+polynomial transformable, but a NP-hard problem is not necessarily in class NP.
+Although most of NP-complete problems are computationally difficult, some of them
+are solved with acceptable efficiency. There are some algorithms, the running time of which
+is not only bounded by the size of input of an example, but also by the maximum number of
+the examples.
+Task scheduling problem [38] is the problem of matching tasks to different sets of
+resources which is formally expressed as a triple (T, S, O) where T is the set of tasks, each
+of which is an instance of problem, the set of feasible solutions is S and the objective of the
+problem is O .
+Scheduling problem can be further classified into two types as optimization problem
+and decision problem based on objective 0. An optimization problem requires finding the
+best solution among all the feasible solutions in set S. Different from optimization; the aim of
+decision problem is relatively easy. For a specified feasible solution s S, problem needs a
+positive or negative answer to whether the objective is achieved. Clearly, optimization
+problem is harder than decision problem.
+20
+
+Scheduling problems belong to a broad class of combinational optimization problems
+aiming at finding an optimal matching of tasks to different sets of resources. An easy problem
+refers to one with a small number of the examples, so it can be simply worked out by
+polynomial algorithms or enumerations. On the contrary a problem is in Class NP-complete if
+its purpose is making a decision, and is in Class NP-hard if its purpose is optimization.
+Because an optimization problem is not easier than a decision problem, Enumeration,
+Heuristic and Approximation are three possible solutions to give a relatively good answer to a
+NP-hard problem as shown in Figure 2.1.
+Figure 2.1: Schematic view of scheduling problem
+In the real environment generally hundreds and thousands of resources hosting many
+tasks and at the same time the system is keep on receiving the batches of task service
+requests. For allocating a batch of incoming requests, one can find few target servers. It can
+fulfill a batch of incoming service requests. The total number of resources available is R 
+and the number of batch of service requests is T then allocating the tasks to resources there
+are RPT possible permutations of making the problem combinatorial [39].
+Complexity class of the task scheduling problem categorizes as NP-complete relating
+extremely large search space with correspondingly huge number of potential solutions [40]
+and it takes longer time to get the optimal solution. By considering the load balancing issue in
+dynamic task scheduling is an NP-hard problem [41].
+More over traditionally most of the studies on task scheduling focused and have been
+solved as single objective optimization problem, such as minimization of make span. In
+empirical scheduling decisions require minimizing two or more conflicting objectives instead
+of only involve the consideration of more than one objective. Solving a multiple objectives
+scheduling problem is more complicated than solving a single objective problem.
+21
+
+In general, multi-objective scheduling problems can divide into two specific groups:
+first one is a priori approaches with allocated weights of each objective, and posterior
+approaches involving a set of non-dominated solutions [42]. As its name suggests, in a multi 
+objective optimization problem (i.e., multi-criteria optimization and vector optimization
+problem) every solution is measured according to more than one objective function, each of
+which must be minimized or maximized. Let Q be the number of objectives in a multi 
+objective problem, let S be the set of feasible solutions and let Z denote the set of all
+objective value vectors of feasible solutions. Each element of Z is a vector referred to as
+objective vector formed by the values of the objective functions. Formally,
+z = { zj = fi(s)/ vl < f < Q, vs g 5,az ez) (2.1)
+The feasible set S is a subset of a space called the search space. The space from which
+objective values are taken is called the objective space.
+Let us assume that all Q objectives should be minimized, without loss of generality.
+Thus, the goal of multi-objective optimization is to solve
+min{/ (s)/V 1 < i < Q,s E S) (2.2)
+Where the meaning of min , i.e., the concept of optimality in multi-objective
+optimization, will be explained in the section 2.5.
+Evolutionary multi-objective optimization is capable to take on real-world tasks as
+multi-objective problems instead of potentially misleadingly single-objective formulations. In
+these considerations of the number of handling constraints, problem objectives, tailoring and
+theoretical support for algorithm design, each of which we explained below.
+Need for Heuristics: The traditional exact methods such as divide and conquer, branch and
+bound, dynamic programming, and Linear Programming gives the global optimum, but it is a
+lot of time consuming for solving typical real-world problems. Figure: 2.2 illustrate the
+conceptual modeling of the cloud computing environment for task scheduling and Design of
+Heuristics algorithms.
+22
+
+Using these methods is computationally ineffective. Optimal task scheduling to
+minimize the sum of task running and communication costs using the branch-and-bound
+technique and by using simulation methods, we can calculate computational complexity of
+this method [43]. Conventional methods can apply in optimization are deterministic, fast, and
+give exact answers but often tends to get stuck on local optima [44].
+There is no well-defined and readymade technique for solving these types of problems
+under such conditions. In cloud computing environment, it is more than enough to find near
+optimal solution, if possible in a short period of time. In this situation heuristic approach
+plays significant role. Heuristic means serving to find out i.e. to find out things for oneself
+It describes a particular way to decision making, it utilizes commonsense, logic and above all
+past experience to tackle the new problem. It gives most possible (if not optimal) solutions,
+which are good enough from practical point of view. Meta heuristic methods for scheduling
+like genetic algorithms (GA), simulated annealing (SA), particle swarm optimization(PSO),
+and ant colony optimizationACO) are used to solve the well known NP-Complete problems.
+Users submitting the
+service requests
+Internet - v
+ V *.'
+_____ ft
+Batch of incoming Requcsts(Ti ,T2 ,T3___Tt)
+Task Schedulmgjbased on mathematical model Modelling the
+ Scheduling Algorithms > problem and Design
+/ GA. ACO. PS0 . of Heuristics solutions
+Available Resources (Rt Rj, R,___RH)
+n
+- ..' :j .
+ Data centers & Resources
+Figure: 2.2: Conceptual modeling of the Cloud Computing environment for Task Scheduling
+23
+
+2.3 Task scheduling problem in the context of cloud computing
+environment.
+2.3.1 Background
+The concept of cloud computing paradigm is to provide IT services as a utility. Cloud
+service providers have group of several data centers at various geographical places over the
+Internet to serve requests of their clients around the world in the optimal way. Form the
+service provider s point of view, huge number of virtual machines needs to be assigned to
+thousands of distributed users, profitably, most important dynamically, and fairly. From the
+user s point of view, customers are economy-driven entities when they take the decision to
+use cloud service. For enough resource, one customer will compare the cost among different
+service providers. By using limited resource, customers themselves become competitors who
+will impact the upcoming price directly, or indirectly. Therefore, the future resource
+prerequisite will become a multi-criteria and multi-objective problem.
+Task scheduling initially being implemented in grids. Unlike Grids, Cloud resources
+scalability is allows real-time provisioning of resources to meet application requirements.
+This enforce task scheduling to be effective requirement of applications is Quality of-
+Service (QoS), instead of traditional approach that required advance reservation of resources
+in global multi-user Grid environments. Cloud services SaaS, PaaS and IaaS are available at
+substantially lower costs. Task scheduling often require complex implementation
+environments. These type of environments are complicated to create on grid resources.
+Virtualization allows creating a portable execution environment and a fully customized
+configured particularly for their application where every grid location has a different
+configuration, it needs extra effort for ported to new location for producing good results; Due
+to the reduced performance faced in grids, one needs to implement task scheduling in cloud.
+The primary reason is application scalability for moving to Clouds. In Cloud Computing
+environment resources allows real-time provisioning to meet application requirements.
+Moreover existing techniques are not acceptable with the policies and mechanisms for
+load distributing among various cloud data centers in dynamic environment for identifying
+optimal site for assigning services to reach reasonable Quality-of-service.
+24
+
+Cloud computing is a new paradigm for enterprises that can effectively facilitate the
+execution of tasks. Task scheduling is one of the key issue in the business process
+management. This section presents the survey of different types of task scheduling algorithms
+and tabulated their various parameters along with tools, scheduling factors. Existing task
+scheduling algorithms does not consider reliability and availability. Therefore there is a need
+to implement a task scheduling algorithm that can improve the availability and reliability in
+cloud environment.
+2.3.2 Literature review
+The difficulty of task scheduling in distributed computing system is to handle
+dependent or independent tasks is a well studied area. In this section, we explained different
+existing task scheduling methods in a heterogeneous computing environment. By using
+dynamic allocation methods applied on large sets of real-world applications that are able to
+be formulated in a way which allows for deterministic execution. But the dynamic technique
+doesn t have any prior knowledge about tasks to be executing compare to static techniques.
+The task scheduling algorithms currently prevalent in clouds are summarized in Table
+2.1. All the algorithms are implemented in cloud computing environment.
+Scheduling Scheduling
+S.No Findings Tools
+Algorithm Parameters
+To optimizing task execution
+SHEFT workflow Execution time.
+CloudSim
+1 scheduling algorithm time, To enables resources to scale
+[1] scalability elastically during task
+execution.
+To measures both computation
+Improved cost-based performance and resource cost
+Cost, CloudSim
+2 algorithm for task To improves the
+performance
+scheduling [2] communication /computation
+ratio.
+Multiple QoS Scheduling To schedule the workflow CloudSim
+3
+Constrained success rate, dynamically.
+25
+
+Scheduling Strategy of cost, time, To minimize the execution time
+Multi-Workflows [3] make span and cost
+To minimize the cost under
+Innovative transaction
+certain user-designated
+intensive cost- Execution SwinDeW-C
+4 Deadlines.
+constraint scheduling cost and time
+Enables the compromises of
+algorithm [4]
+execution cost and time.
+Compromised-T ime-
+5 Cost Scheduling Cost and time To reduce cost. SwinDeW-C
+Algorithm [5]
+To minimize the overall running
+Market-oriented Make span,
+cost of cloud workflow systems SwinDeW-C
+6 hierarchical cost,
+To optimize both make span and
+scheduling strategy [6] CPU time
+cost simultaneously.
+APSO-based Resource cost saving as compared to BRS
+7 Heuristic for utilization, Used for good distribution of Amazon EC2
+Scheduling [7] time workload onto resources
+Speed of the IGA is almost
+Optimized-Resource Speed,
+twice the traditional GA Eucalyptus
+8 Scheduling Resource
+The utilization rate of resources
+Algorithm[8] Utilization
+is high
+Optimal Workflow CPU To find a solution that meets all
+based Scheduling utilization, user preferred QoS constraints. Open nebula
+9
+(OWS) algorithm^] Execution To improve CPU utilization.
+time
+A multi-objective GA Makespan&
+To minimize the make span and
+10 for scheduling in flow Total flow 
+total flow time
+shops time
+Table 2.1: Existing Workflow Scheduling Algorithms in cloud environment.
+2.3.3 Observations
+The existing task scheduling algorithms consider various parameters like execution
+time, cost, resource utilization, make span, speed, scalability, throughput, scheduling success
+26
+
+rate. But for task scheduling metrics like task dependency, reliability and availability should
+also be considered. The metrics considered by existing task scheduling algorithms are
+explained in Table 2.2
+Resource Make- Scala Task Reli Avail 
+S.No Time Cost Speed
+Utilization span bility Dependency ability ability
+[11 V X X X X V X X X
+V
+[2] X X X X X X X X
+V V V
+[31 X X X X X X
+V V
+[41 X X X X X X X
+[51 V V X X X X X X X
+[6] V V X V X X X X X
+m V X V X X X X X X
+[81 X X V X V X X X X
+[91 V X V X V X X X X
+[10] V X X V X X X X X
+Table2.2: Metrics considered by existing task Scheduling Algorithms
+2.4 Modeling Task scheduling problem in Cloud computing environment
+Optimization models play a critical role in determining scheduling strategies. This
+section presents task scheduling problem with various needs and metrics incorporated in the
+model. It describes the notations and design of various cost functions such as cost of
+migration, cost caused by down time, operational cost, cost of execution and cost of
+communication.
+Objective Function: The objective of the task scheduling problem in cloud computing
+environment is defined as minimizing the total cost which consists of cost of migration, cost
+caused by down time, operational cost, cost of execution and cost of communication. This
+objective must be achieved by satisfying the following constraints.
+27
+
+2.4.1 Metrics Considered
+This section presents task scheduling problem with various metrics incorporated in the
+model and the needs that model has to fulfill.
+ The model has to be designed to allocate the resources for batch of tasks so that the
+completion time is minimal.
+ The model has to be designed to manage the cloud environment for maximal resource
+utilization which leads to minimal power consumption as well.
+ , The model must work for any size of batch requests. Le scalable. The data centers are
+over provisioned to meet the unexpected workload variations.
+ The model must enable to provide uninterrupted services to customers. Services are
+available round the clock. If any resource is shut due to any reasons the work load on
+that resource must be migrated to another nearby, lightly loaded resource to meet the
+service level agreements. During the migration of task migration cost and the down
+time should be minimized.
+ The model must consider communication dependency among tasks for a realistic
+modeling of the execution environment.
+ When meta-heuristic algorithms are applied on the model the outcome may not be
+guaranteed. However one has to design the system for maximal reliability.
+Primary Constraints: The defined objective must be attained by satisfying the following
+constraints.
+ At any instance a task is executing on only one resource
+ Ensure that a task hosted on only on a resource which is operating.
+ Total processing requirements of all tasks hosted on resource should not exceed
+the maximum processing capacity of that resource.
+ Total memory requirements of all tasks hosted on resource should not exceed the
+maximum memory available with that resource.
+2.4.2 Notation Description for Task Scheduling
+Various to notations to describe the task scheduling problem is presented in Table 2.3
+28
+
+S.No. Notation Description
+1 R Total Number of Resources
+2 T Total Number of Tasks
+3 Pi Maximum processing capacity of the im resource.
+4 Mi Maximum physical memory capacity im resource.
+5 Ni Maximum network bandwidth capacity of the im resource.
+6 Pj Processing capacity requirements of jtn task
+7 mj Memory capacity requirements of jm task
+8 Cm Migration cost per bytes memory footprint of a task
+9 Cdj Cost caused by downtime during migration of task
+10 Coi Operational cost of the ^resource.
+Binary variable for the position of the task j.
+11 Xji
+If the task j was hosted on the resource i, then Xjpl
+Binary variable for the operational status of the resource.
+12 Xi
+If ith resource is powered on then Xpl.
+Table 2.3: Notation Description for Task Scheduling
+2.4.3 Design of Cost Functions
+The task specifications are defined either invariant form fixed for the entire lifetime of the
+task, or dynamic, subject to random variation at execution time. To find out optimal
+placement of tasks following cost functions are considered.
+Cost of Migration, Tm :This is the overhead cost incurred to migrate the memory footprint
+of task during migration.
+R T
+(2-3)
+i=l 7=1
+Task migration on to a secondary server may be coherent with load-balancing policies. The
+migration of an application depends on real-time processing or that requires access to security
+critical databases which is not desirable. The migration flag serves for marking tasks which
+cannot be migrated once assigned to a specific resource.
+29
+
+Cost of Downtime, To: This is the cost caused by downtime during migration of the task j.
+During the live migration is executed, services are interrupted for extremely short time.
+Service interruption should be minimized to guarantee the SLA of a high priority service
+running on a virtual machine. Therefore this QoS loss can also be thought of the migration
+priority to decide candidate task for live migration.
+(2.4)
+l-l j-i
+Operational Overhead Cost, T0: This, is the operational overhead cost, T0 is included to
+exclude needless operation of computational resources. It includes purchasing or rental cost,
+electricity power and cooling costs, server administrative cost, and so on.
+R
+T0 = YJCoi*Xi
+(2-5)
+f=i
+Cost of Execution, Tes If Wj= Workload of jth task which is hosted on i* resource of
+processing capacity Pjthen Execution time of j* task is Wj/ Pl It is assumed that the execution
+time is proportional to execution cost. Hence
+TE=(Wj/Pi)*Xji (2.6)
+Cost of communication, Tc: The system is analyzed by considering computing and
+communication intensive tasks for a realistic modeling of the execution environment. In a
+heterogeneous cloud environment tasks may need to communicate with other tasks which are
+hosted on other resources. The task dependencies are represented as a Task Dependence
+Graph (TDG). Each node of the graph represents a task. The edge between them represents
+dependency between tasks. The edge cost represents the weight of communication between
+the tasks.
+With a dependency between task i & task j then the edge weight between them is defined as
+CCij. If there is no edge between the tasks i& task j then CCy is defined as zero. The edge
+weight between same tasks are also defined as zero, i.e. CCa= 0
+30
+
+ CCy*DCw Where l<ij<T &l<k,l<R (2.7)
+2.5 Mathematical Model for the Task Scheduling Problem
+\
+Objective Function: The objective of the task scheduling problem in cloud computing
+environment is defined as minimizing the total cost which consists of cost of migration, cost
+caused by down time, operational cost, cost of execution and cost of communication.
+Minimize Total Cost = F(x) = Tm+ Td+ Tq+ Te +Tc (2.8)
+Primaiy Constraints: The defined objective must be attained by satisfying the following
+constraints.
+a) At any instance a task is executing on only one resource
+= l (2.9)
+iER
+b) Ensure that a task hosted on only on a resource which is operating.
+xjt < Xt (2.10)
+c) Total processing requirements of all tasks hosted on resource should not exceed the
+maximum processing capacity of that resource.
+p}xn<Pi (2.11)
+d) Total memory requirements of all tasks hosted on resource should not exceed the
+maximum memory available with that resource.
+'y'rrijXji < Mt (2.12)
+jER
+Boundary Constraints:
+1<e<J? (2.13)
+1 <j<T (2.14)
+Xji {0,1} and Xjj { 0,1} (2.15)
+31
+
+2.6 Working example
+Figure 2.3: Task Dependence-communication cost Graph (TDG)
+9
+Task# 1 . 2 3 4 5 6 7 8
+cc12
+1 0 0 CC14 0 0 0 0 0
+cc21 cc26
+2 0 0 0 0 0 0 0
+3 0 0 0 0 0 0 CC37 0 0
+CC4I
+4 0 0 0 CC45 0 0 0 0
+5 0 0 0 0 0 CC56 0 0 CC59
+6 0 cc62 0 0 cc65 0 CC67 0 0
+cc76
+7 0 0 CC73 0 0 0 0 0
+8 0 0 0 0 0 0 0 0 CC89
+9 0 0 0 0 CC95 0 0 cc98 0
+"able 2 Jk Task dependency cost Matrix representation
+Cloud is collection of Data centers represented as weighted graph as shown in Figure
+2.4.In the graph each node represents a data centre (resource). The cost of communication
+between the Data centers is represented using the variable dc . For example dcy is the cost of
+communication between data center i & data center j. The cost communication between the
+resources of same data center is zero.
+32
+
+DC #1
+Figure 2.4: Resource dependency with communication cost Graph
+DC# 1 2 3 4 5
+1 0 dCi2 dci3 dci4 dcis
+2 dc2i 0 dC23 dC24 dc25
+3 dc3i dC32 0 dc34 dC35
+4 dc41 dC42 dC43 0 dc45
+5 dc5i dC52 dc53 dC54 0
+Table 2.5: Resource dependency communication cost Matrix representation
+One possible allocation instance initially considered for illustrating the
+communication cost of task scheduling problem can be represented as a Task-Resource
+Allocation Graph(TRAG), as shown Figure 2.5
+Task 1
+Task 3 Task 4
+Figure 2.5: Task-Resource Allocation Graph (TRAG)
+33
+
+For example, the task 1 and task 5 are dependent i.e. they need to communicate during
+execution. However the task 1 and task 5 are scheduled on different data centers.
+Furthermore, The communication cost is computed by multiplying the edge weight between
+tasks with edge weight between data centers. i.e. CC * dc^
+15
+Tasks 1 and 4 are scheduled on the same data centre results zero communication cost
+between them.
+The computational results for Cost of Communication of all the five data centers are
+shown in table 2.6. The total cost of communication for the task allocation arrangement is
+sum of the communication costs in all datacenters.
+Data Centres Cost of Communication
+DC 1 CCi2*dCi5+CC37*dCi4+CC45*dCi2
+DC 2 CC54*dC21+CC56*dC25+CC59*dC23
+DC 3 CC95*dc32+CC98*dC34
+DC 4 CC73*dC41+CC76*dC45+CC89*dC43
+DC 5 CC2i*dc5i+CC23*dc5i+CC65*dc52+CC67*dc54
+Table 2.6: Total cost of communication for the task allocation arrangement of figure 2.5
+Total cost of communication for the task allocation arrangement
+Tc = CC12* dcis + CC37* dci4+ CC45* dci2+ CC54* dc2i+ CC56* dc25+ CC59* dc23+
+CC95* dc32+ CCW* dc34+ CC73* dc4i+ CC76* dc45+ CC89* dc43+ CC21* dc5l+
+CC23* dcsi + CC65* dC52+ CC67 * dC54
+CCij dcki f where 1 < i, j < T, 1 < k, l < R
+*
+2.7 Chapter Summary
+An economic-based multi-objective mathematical model for simultaneous task
+scheduling and utilities minimization was designed in this chapter. The model in particular
+based on execution cost, migration cost, operational cost, down time cost and communication
+34
+
+cost. The objective of the task scheduling problem is to minimizing the total cost. This model
+is rich and addressing the many issues which are not possible through the scheduling
+algorithms currently prevalent in cloud environment.
+Meta heuristic methods are for solving scheduling problem like Genetic Algorithms
+(GA), Simulated Annealing (SA), Particle Swarm Optimization (PSO), and Ant Colony
+Optimization (ACO) are presented in the upcoming chapter.
+35

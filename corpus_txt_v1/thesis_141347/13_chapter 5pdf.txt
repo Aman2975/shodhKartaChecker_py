@@ -1,0 +1,1367 @@
+90
+CHAPTER 5
+DETECTION OF LUNG NODULES
+This chapter discusses the proposed techniques used for detection
+of lung nodules from the input CT images, black circular neighborhood
+algorithm for feature extraction and genetic algorithm based clustering using
+the extracted nodules. The detection and analysis of lung nodules is done by
+locating the nodule in the CT image followed by analysis of located nodules.
+Three steps are followed in lung nodule detection, which are, Edge detection,
+Shape and size detection, Intensity based filtering. Initially the lung CT image
+is given as the input to the edge detection algorithms. Various edge detection
+algorithms namely Otsu, Watershed, Global region based segmentation, Ant
+colony optimization (ACO), Variant ACO, Refined ACO, Logical ACO are
+applied over the lung CT image. From the observation made, Variant ACO
+gives better performance when compared with other algorithms. Hence
+Variant ACO is used to detect the lung CT image edges at the initial steps.
+Based on the edge pixels, the lung nodule pixels are identified using the
+proposed Black circular neighborhood algorithm. At the final step, the
+nodules identified from the CT image are clustered as benign and malignant
+based on shape, size and intensity of the nodule. The Genetic algorithm based
+clustering is used to cluster the lung nodules. GA based clustering is chosen
+to reduce the distances between the cluster center and other objects of
+the cluster. The overall block diagram of the proposed work is given in
+Figure 5.1.
+
+91
+5.1 EXISTING APPROACHES FOR EDGE DETECTION OF
+LUNG NODULES
+Edges are changes in intensity of the image. In this section, four
+existing algorithms for edge detection are presented. Since lung nodule
+detection fundamentally involves edge detection, edge detection algorithms
+are used as the primary step of lung nodule detection. The detailed working of
+the algorithms is presented below.
+Figure 5.1 Over all block diagram of the proposed work
+5.1.1 Otsu Algorithm
+Otsu uses gray scale images for its image processing steps. Hence
+grayscale lung CT images are taken for further processing. In this method it
+searches for the pixels with all possible threshold values and finds the spread
+of pixels in each threshold range. It involves finding the pixels that fall under
+foreground and background. The edge is detected when the sum of foreground
+and background spread is the maximum. The mean weight and variance are
+
+92
+calculated. Then within class variance is calculated in the formula(1) whose
+value is used to detect the edge (refer algorithm 1). Figure 5.3a & 5.3b shows
+the input-output of Otsu edge detection.
+Class variance is calculated as:
+ 2(t) q (t) 2(t) q (t) 2(t)
+1 1 2 2 (5.1)
+where q probability, t threshold and 2 variance of the class.
+i
+Figure 5.2 The process flow of Otsu algorithm
+Algorithm 1: Otsu algorithm
+Input: Lung CT image.
+Output: Edge detected image using Otsu algorithm.
+begin
+
+93
+for each pixel of image
+find weight of pixel for both foreground and background
+find mean of weights for both foreground and background
+find variance of the pixels
+end for
+calculate within class variance for all the pixels
+maximum value of within class variance gives the edge pixels.
+End
+Figure 5.3 a Input Lung CT image Figure 5.3 b Otsu output image
+5.1.2 Watershed Algorithm
+In grey scale images, different grey levels indicate the edges.
+Watershed algorithm basically sees the image as topographic relief. The basic
+idea behind this is construction of dams. The catchment areas refer to the
+object that is to be segmented; here the catchment areas are the lung nodules.
+As the water level increases, dams are constructed to protect ourselves. When
+the water level reaches the highest peak construction stops. Same way, it is
+started from the watershed pixels and grow iteratively. When the edge
+detected reaches the maximum level, the process stops and gives the required
+
+94
+edges. The Euclidean distance between points a & b is the length of the line
+segment connecting the points which is calculated in the formula(5.2).
+n
+d(a,b) (a b)2
+i i
+i 1 (5.2)
+Watershed region W of an image X can be mathematically expressed as
+B
+formula (5.3):
+ e * e 
+Prob(edge,e) 
+ e' * e' 
+available_edges_e' (5.3)
+Where B means B translated with x and B is the structuring element.
+x
+Figure 5.4 The process flow of Watershed algorithm
+
+95
+The detailed procedure is given in algorithm 2. Figure 5.5b represents the
+edge detection of Watershed algorithm for figure 5.5a.
+Algorithm 2: Watershed algorithm
+Input: Lung CT image.
+Output: Edge detected image using Watershed algorithm.
+begin
+convert image into binary image
+compute the euclidean distance transform of the binary image
+identify the watershed regions from the image
+for each watershed region
+label each pixel with an value
+label with value 0 indicates it doesnot belong to unique threshold region
+watershed pixels are pixels with value 0
+end for
+create a sobel horizondal filter
+filter the input image with the sobel filter to get the regions.
+end
+
+96
+Figure 5.5a Input Lung CT image Figure 5.5b Watershed output image
+5.1.3 Global Region Based Segmentation Algorithm
+The lung fields are segmented in CT image using a region growing
+algorithm. The algorithm is based on the selection of pixel, the pixel can be
+selected either by giving (x,y) co-ordinate or clicking a pixel from the CT
+image. After selecting the pixel, the regions associated with this pixel based
+on connectivity and gray scale difference were formed by using the region
+mean which is mentioned in the formula(5.4). Through this method the given
+CT image were segmented and lung nodule edges are detected. The procedure
+of global region based segmentation is given in algorithm. 3. For figure 5.7a,
+the input image, the edge detection by global region based segmentation is
+shown in figure 5.7b.
+Region R formed by seed S from an image X is:
+R (X) {x S X }
+S x (5.4)
+
+97
+Figure 5.6 The process flow of Global region based segmentation
+algorithm.
+Algorithm 3: Global region based segmentation algorithm
+Input: Lung CT image.
+Output: Edge detected image using Global region based segmentation
+algorithm.
+begin
+Label seed points according their initial groping
+Put neighbours of seed points (the initial T) in the Sequentially Sorted List
+(SSL).
+While the SSL is not empty
+Remove first point y from SSL.
+
+98
+Test the neighbours of this point:
+if all neighbours of y which are already labelled (other than with the
+boundary label) have
+The same label- set y to this label.
+Update running mean of corresponding region add neighbours of y
+which are neither already set nor already in the SSL to the SSL
+according to their value of 
+otherwise
+flag y with the boundary label
+end if
+end while
+end
+Figure 5.7a Input Lung CT image Figure 5.7b Global region based
+segmentation output
+image
+5.1.4 Ant Colony Optimization Algorithm
+The basic idea behind this algorithm is the movement of ants. All
+ants follow the same path with the help of pheromone which will be left by
+the preceding ants. The succeeding ants make use of this pheromone to find
+its path. Therefore each ant incrementally constructs a solution to the
+problem. Likewise, every ant constructs the edge of input image which is
+
+99
+done iteratively to obtain the edges of lung nodules. Formula (5.5) shows the
+probability calculation to choose the next edge based on the base
+attractiveness, , and visibility, 
+ e * e 
+Prob(edge,e) 
+ e' * e' 
+available_edges_e' (5.5)
+The detailed procedure is given in algorithm 4. Figure 5.9a &5.9b
+presents the input and output of Ant colony optimization algorithm.
+Figure 5.8 Process flow of Ant Colony Optimization (ACO) algorithm
+Algorithm 4: Ant colony optimization algorithm
+Input: Lung CT image.
+Output: Edge detected image using ACO algorithm.
+Begin
+
+100
+Initialize the base attractiveness, , and visibility, , for each edge
+for i < IterationMax do:
+for each ant do:
+choose probabilistically (based on previous equation) the next state
+to move into;
+add that move to the tabu list for each ant
+repeat until each ant completed a solution
+end
+for each ant that completed a solution do:
+update attractiveness for each edge that the ant traversed
+end
+if (local best solution better than global solution)
+save local best solution as global solution
+end
+end
+Figure 5.9a Input Lung CT image Figure 5.9b Ant Colony
+Optimization output
+image
+
+101
+Merits and demerits of each algorithm in the existing system are
+discussed in the Table 5.1.
+Table 5.1 Merits and Demerits of existing algorithms
+Algorithm Merits Demerits
+Conventional Allows a balance between using Ineffective utilization of
+ACO previous knowledge and previously acquired
+exploring new solutions. information, specifically the
+Positive Feedback leads to rapid global solution
+discovery of good solutions.
+The simplest algorithm also Its application is restricted to
+Otsu
+provides fast results. gray scale images.
+Threshold selection needs
+expert s assistance.
+We will get a completed Very sensitive to the noise
+Watershed
+boundary of edges detected. present in the image.
+The number of false detections Over-segmentation
+is very minimal when
+watershed is applied.
+Global region We can configure the seed Time consuming.
+based points and the end criterion.
+Provides good results even on
+segmentation
+images with noise (noise-
+resistance).
+5.2 PROPOSED NOVEL ACO APPROACH FOR LUNG
+NODULE DETECTION
+Three different levels of alterations of normal ACO algorithm are
+proposed. Initially the number of iterations is extended for lung nodule
+detection, then the refined outputs are XORed to improve its output value and
+
+102
+finally tried to give the output of another edge detection algorithm, Otsu
+algorithm is used, to be fed as input to the ACO algorithm. A detailed
+explanations and outputs are given in the following section.
+5.2.1 Refined Ant Colony Optimization Algorithm
+From the results of normal Ant Colony Optimization algorithm,
+some improper edges are detected. To overcome this, the idea of giving the
+output of previous iteration as the input to the next iteration helps. Since the
+iterations are refined, a better output than the normal Ant Colony
+Optimization algorithm is obtained. This is continued until the differences of
+subsequent iterations do not alter much. The pseudocode is presented in
+algorithm 5. Figure 5.11b shows the improved edge detection results for the
+image in Figure 5.11a.
+Figure 5.10 Process flow of Refined ACO algorithm
+
+103
+Algorithm 5: Refined Ant Colony Optimization algorithm
+Input: Lung CT image.
+Output: Edge detected image using refined ACO algorithm.
+Begin
+Initialize threshold for performance
+Do
+apply Ant Colony Optimization algorithm (given in Algorithm 4)
+get the output of previous iteration as the input to the next iteration
+compare two subsequent outputs
+while (threshold is not equal to difference value)
+output of last iteration is the output of refined Ant Colony Optimization
+algorithm
+end
+Formula (5.6) shows the result obtained from refined ACO.
+ (X) { X ( X X ) 0}
+i i i 1 (5.6)
+where X is the result of conventional ACO and i denotes the iteration till
+the condition ( X X ) 0 is reached.
+i i 1
+
+104
+Figure 5.11a Input Lung CT image Figure 5.11bRefined ACO final
+output image
+5.2.2 Logical Ant Colony Optimization Algorithm
+From the refined Ant Colony Optimization algorithm's output and
+normal Ant Colony Optimization algorithm's output, it is observed that it
+detects noises along with the nodules. Hence a logical operation is applied to
+get even better detection of lung nodules. The final iteration output of refined
+ACO and the previous iteration output of refined ACO algorithm is obtained
+and then apply XOR to it to get the logical ACO output. This shows further
+reduction of noises in the output image. Figure 5.13a, b are the input to
+logical ACO and Figure 5.13c shows the output after applying logical ACO.
+The detailed pseudocode is given in algorithm 6.
+Figure 5.12 Process flow of Logical ACO algorithm
+
+105
+Algorithm 6: Logical Ant Colony Optimization algorithm
+Input: Lung CT image.
+Output: Edge detected image using logical ACO algorithm.
+Begin
+get outputs from the refined Ant Colony Optimization algorithm
+for each pair of refined ACO output
+apply XOR to get input
+repeat until all outputs are XORed
+end for
+end
+Formula (5.7) shows the result obtained from logical ACO algorithm.It uses
+the result from refined ACO, X and X 
+i i 1
+ X { X X }
+i i 1 (5.7)
+where X is the result of Logical ACO.
+Figure 5.13a,b Logical ACO input (Refined Figure 5.13c Logical ACO
+ACO final and pre-final output image
+output images)
+
+106
+5.2.3 Variant Ant Colony Optimization Algorithm
+ACO algorithm is based on the idea of pheromone left by the ants.
+The ants following the previous ants use the pheromone left by its predecessor
+ants. ACO algorithm leaves behind a large number of false positives. To
+reduce the number of false positives, Variant ACO algorithm can used to
+detect the edges of the image. Variant ACO algorithm developed is an
+alteration of Ant Colony Optimization algorithm. Variant ACO algorithm
+works on the output of another edge detected image. The lung CT image is
+edge detected using the Otsu algorithm (refer algorithm 7). Then, the ACO
+algorithm (refer algorithm 7) is applied which calculates the probability for
+the next stage using the previous stage s decision. By taking different paths,
+the algorithm chooses the best path which gives the edge if the image. The
+result of Variant ACO Figure 5.15d is compared with the result of pulmonary
+lung nodules detection using ACO Figure 5.15b and Otsu algorithm Figure
+5.15c. By using Variant ACO method, noise in the output is very much
+reduced (Illustration in Figure 5.15). False Positives are reduced at initial
+stage itself.
+Figure 5.14 The process flow of Variant ACO algorithm
+
+107
+Algorithm 7: Variant Ant colony optimization for edge detection
+Input: Lung CT image.
+Output: Edge detected image using Variant ACO algorithm.
+begin
+feed the Otsu algorithm output as the input for Ant Colony Optimization
+algorithm
+apply Ant Colony Optimization algorithm to the image
+the output image is the output of logical Ant Colony Optimization
+algorithm
+end
+Formula (5.8) shows the result obtained from Variant ACO
+Variant ACO over an image X, X 
+ X f { X }
+ACO (5.8)
+where f is the ACO function applied over the Otsu output X .
+ACO
+Algorithm 7a: Otsu algorithm
+Input: Lung CT image.
+Output: Intermediate result Edge detected and segmented image
+begin
+for each pixel of image
+find weight of pixel for both foreground and background
+find mean of weights for both foreground and background
+
+108
+find variance of the pixels
+end for
+calculate within class variance for all the pixels
+maximum value of within class variance gives the edge pixels.
+end
+Algorithm 7b: Ant Colony Optimization algorithm
+Input: Lung CT image.
+Output: Edge detected lung CT image.
+begin
+for each pixel of image
+find weight of pixel for both foreground and background
+find mean of weights for both foreground and background
+find variance of the pixels
+end for
+calculate within class variance for all the pixels
+maximum value of within class variance gives the edge pixels.
+Initialize the base attractiveness, , and visibility, , for each edge
+for i < IterationMax do:
+for each ant do:
+choose probabilistically (based on previous equation) the next state
+to move into;
+add that move to the tabu list for each ant
+
+109
+repeat until each ant completed a solution
+end
+for each ant that completed a solution do:
+update attractiveness for each edge that the ant traversed
+end
+if (local best solution better than global solution)
+save local best solution as global solution
+end
+end
+Figure 5.15a. Input image Figure 5.15b Pulmonary lung
+nodules detected
+using ACO
+Figure 5.15c Output from Otsu Figure 5.15d Result of Variant
+algorithm ACO
+
+110
+5.3 SHAPE AND SIZE BASED DETECTION OF NODULE
+POSITIONS
+Lung nodules (both malignant and benign) are mostly spherical in
+shape. They can be classified based on size. Cancerous (malignant) nodules
+are larger when compared to non cancerous (benign) nodules. More care
+should be given to the nodules whose size is greater than 3 cm (Ann et al
+2007). While detecting lung nodules, the size has to be detected along with
+the shape. A spherical region with the specified diameter gives the nodules
+present in the given CT image.
+The edge detected image is given as the input to black circular
+neighborhood algorithm. The assumption is that all the edges are black pixels.
+The edges here represent the edges of the lungs along with the nodule s edges.
+As the lung edges are fine lines and nodules are identified in the form of
+clustered black pixels, black circular neighborhood algorithm is applied. The
+work of black circular neighborhood algorithm (refer algorithm 8) is to find
+the center pixel of clustered black pixels. Initially, clustered black pixels are
+identified using the 4 connected and 8 connected properties of the pixels.
+The proposed algorithm detects nodules whose diameter is up to 5 units. It
+detects both spherical and elliptical nodules. From the black pixel clusters, the
+center pixel is identified to be the center of lung nodules. Black circular
+neighborhood algorithm is presented below. Using the spherical shape and
+size spotted the nodules in the edge detected image. These nodules have to be
+classified based on their intensity. The center of lung nodules detected is
+given to the intensity based feature extraction algorithm.
+Algorithm 8: Black circular neighborhood algorithm
+Input: Variant ACO algorithm output image.
+
+111
+Output: Pixels of nodules center.
+Assumption: Variant ACO output is black and white image with black pixels
+representing edges.
+begin
+detect edge pixel positions
+for each shape (spherical, elliptical)
+for each edge pixel
+check for 8-neighborhood
+if accepted add to center_pixels
+end for
+end for
+return center_pixels
+end
+5.4 INTENSITY BASED FILTERING
+Nodules are identified by the radiologists with the help of intensity
+change in the CT image. A whiter region on the image indicates the presence
+of nodule in lungs. Intensity feature of the nodule is used to identify them. In
+the proposed algorithm, an intensity based feature extraction algorithm is used
+for locating the nodules position over the CT image.
+The center pixels of the lung nodules are retrieved from the black
+circular neighborhood algorithm. After identifying the nodules center pixel,
+the intensity is used to classify the nodule and to detect malignant nodules. A
+circular region is determined around the center pixel of the nodules. The
+intensity of the nodules within the radius of the circular region is retrieved
+
+112
+from the input lung CT image. The sum of intensity of all the pixels inside the
+circular region is calculated and its average value is found. When the average
+intensity exceeds the threshold intensity, the specified pixel and the size of the
+surrounding region is entered in the feature matrix. The output feature matrix
+consists of average intensity of the region, size and the shape of the region.
+For spherical shape, 1 is given and for elliptical shape, 2 and 3 are given for
+x-axis as major axis and y-axis as major axis respectively. These features
+extracted from the CT images are used for classification.
+Algorithm 9: Intensity based clustering algorithm
+Input: Nodules center pixels, Input CT image.
+Output: Feature matrix
+begin
+for each size_types
+for each shape
+for each center_pixel
+find pixels within circular radius
+find pixels intensity
+determine circular region with figured pixels
+calculate the average intensities within the circular region
+if avg>threshold
+assign center_pixel to nodule_pixel
+end if
+end for(center_pixel)
+end for(shape)
+end for(size_type)
+
+113
+end
+5.5 CLUSTERING
+5.5.1 Hierarchical Clustering
+The feature matrix consisting of size (i.e., area of the identified
+nodules) and intensity with the age of the patient is fed as input.
+Agglomerative approach is used to cluster the features in a bottom-up manner.
+The clustering is done by merging two groups having the smallest
+dissimilarity measure. Nearest-neighbor linkage is used to find the
+dissimilarity between cluster points.
+5.5.2 Genetic Algorithm Based Clustering
+The feature matrix with shape, size and intensity features is used to
+cluster the lung nodules. Genetic algorithm based clustering is used for this
+purpose. The feature matrix is initially given to the -means algorithm to
+cluster the nodules and the cluster centers are identified. The cluster centers
+are refined based on the genetic algorithm. The searching capability of genetic
+algorithms is used in an effective way to find the appropriate cluster centers
+such that a similarity metric of the resulting clusters is optimized. The
+selection, crossover, and mutation processes of the genetic algorithm help to
+refine the cluster centers. It gives the lung nodules as benign and malignant
+based on the lung s size (small or large), shape (spherical or elliptical) and
+intensity.
+The selection of fitness function is very essential step in genetic
+algorithm. It helps to accurately place the cluster centers. Similarity calculated
+(in the formula 5.9) by cross-correlation coefficient normalized covariance is
+used as the fitness function. Here m and m are the cross correlation co-
+a b
+efficient, a and b represent the image pixels.
+
+114
+Similarity =
+
+ =
+
+0
+1( 
+
+ )( 
+
+)
+(5.9)
+a, b
+
+ =
+
+0
+1( 
+
+ )2 
+ =
+
+0
+1( 
+
+)2
+where, M 1 1 , m 1 1 .
+a = =0 b = =0 
+
+5.5.3 Results and Discussion
+The dataset encompasses 302 lung CT images collected from 23
+patients. The dataset was collected privately from cancer diagnostic centers
+and it comprised nodules of various type and number. Other supporting
+information including risk factors like age, gender etc. are also collected and
+used for feature matrix construction. Totally 815 nodules were accounted in
+the dataset among which 20% of CT images did not show any nodules.
+Nodules categories include malignant and benign, and were in spherical,
+elliptical and irregular shapes. Image acquisition is done by extracting the
+lung lobes from the provided lung CT image. This step eliminates the portion
+in the CT image which has patient information embedded. This is done to
+reduce the false positive produced in the later stages because shape and
+intensity are considered for nodule detection and classification.
+Table 5.2 shows the evaluation of all 7 algorithms based on recall
+ratio. The recall ratio of Otsu algorithm is majorly distributed near 1, which
+indicates that the performance of Otsu is good. The recall value of Watershed
+is spread over a range because of some over segmentation problems. The
+distribution of the recall ratio of global region based segmentation indicates it
+still involves improvisation. It can be achieved by careful selection of seed
+points. Most of the recall ratio of Ant Colony Optimization is situated below
+0.5 which indicates much more work has to be done for enhancing the
+performance. Recall is calculated in the formula (5.10).
+
+115
+N
+Recall_ratio r
+N
+t (5.10)
+where N is number of nodules retrieved and N is the total number of
+r t
+nodules present.
+The Figure 5.16 a shows the recall ratio of Otsu Algorithm. The
+Figure 5.16 b depicts the recall ratio of Watershed Algorithm. The Figure
+5.16 c shows the recall ratio of global region based segmentation algorithm.
+The Figure 5.16 d shows the recall ratio of Ant Colony Optimization
+Algorithm. The Figure 5.16 e explains the recall ratio of Refined ACO
+Algorithm. The Figure 5.16 f shows the recall ratio of Logical ACO
+Algorithm. The Figure 5.16 g shows the evaluation of variant ACO
+Algorithms.
+Recall
+Recall
+2
+1.8
+1.6
+1.4
+e
+u1.2
+la
+v
+lla
+1
+c e0.8
+R
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.16a Recall ratio of Otsu algorithm
+
+116
+Recall
+Recall
+2
+1.8
+1.6
+1.4
+e
+u1.2
+la
+v
+lla
+1
+c e0.8
+R
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.16b Recall ratio of Watershed algorithm
+Recall
+Recall
+2
+1.8
+1.6
+1.4
+e
+u1.2
+la
+v
+lla
+1
+c e0.8
+R
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.16c Recall ratio of Global Region based Segmentation algorithm
+
+117
+Recall
+Recall
+2
+1.8
+1.6
+1.4
+e
+u1.2
+la
+v
+lla
+1
+c e0.8
+R
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.16d Recall ratio of Traditional ACO algorithm
+Recall
+Recall
+2
+1.8
+1.6
+1.4
+e
+u1.2
+la
+v
+lla
+1
+c e0.8
+R
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.16e Recall ratio of Refined ACO algorithm
+
+118
+Recall
+Recall
+2
+1.8
+1.6
+1.4
+e
+u1.2
+la
+v
+lla
+1
+c e0.8
+R
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.16f Recall ratio of Logical ACO algorithm
+Recall
+Recall
+2
+1.8
+1.6
+1.4
+e
+u1.2
+la
+v
+lla
+1
+c e0.8
+R
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.16g Evaluation of Variant ACO algorithm
+
+119
+Table 5.2 Recall ratio of all seven algorithms for nodule detection
+Region Refined Logical Variant
+Algorithm Otsu Watershed ACO
+growing ACO ACO ACO
+Recall
+1.50 1.25 1.94 0.69 0.81 0.40 1.07
+ratio
+Figure 5.17a Input Lung CT image Figure 5.17b Otsu output image
+Figure 5.17c Watershed output Figure 5.17d Global region based
+image segmentation output
+image
+
+120
+Figure 5.17e Ant Colony Figure 5.17f Refined ACO output
+Optimization output image
+image
+Figure 5.17g Logical ACO output Figure 5.17h Variant ACO output
+image image
+The improvisation work carried out is evaluated further. Refined
+Ant Colony has more room for improvement but gives better performance
+than the normal Ant Colony Optimization algorithm. It helps in the reduction
+of noise detection. Logical Ant Colony Optimization visibly shows better
+performance but still there are wrongly detected nodules. It indicates
+distribution of recall value above 1. In Variant Ant Colony Optimization,
+though there is distribution of the recall ratio over a range, it shows better
+performance above all the proposed approaches. Figure 5.17a is the input
+given to all algorithms and figures 5.17b 5.17h are the outputs got from
+respective algorithms.
+
+121
+The Figure 5.18a shows the sensitivity by Otsu Algorithm. The
+Figure 5.18b depicts the sensitivity of Watershed Algorithm. The Figure
+5.18c shows the sensitivity of global region based segmentation algorithm.
+The Figure 5.18d shows the sensitivity of Ant Colony Optimization
+Algorithm. The Figure 5.18e explains the sensitivity of Refined ACO
+Algorithm. The Figure 5.18f shows the sensitivity of Logical ACO
+Algorithm. The Figure 5.18g shows the sensitivity of variant ACO
+Algorithms. The Figure 5.18h shows the average sensitivity of all algorithms
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+0.7
+e
+u
+la
+0.6
+v
+y
+t 0.5
+iv
+it
+is 0.4
+n
+e
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.18a Sensitivity of Otsu algorithm
+
+122
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+0.7
+e
+u
+la
+0.6
+v
+y
+t 0.5
+iv
+it
+is 0.4
+n
+e
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.18b Sensitivity of Watershed algorithm
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+0.7
+e
+u
+la0.6
+v
+y
+t0.5
+iv
+it
+is 0.4
+n
+e
+S0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.18c Sensitivity of Global region based Segmentation algorithm
+
+123
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+0.7
+e
+u
+la
+0.6
+v
+y
+t 0.5
+iv
+it
+is 0.4
+n
+e
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.18d Sensitivity of Ant Colony Optimization Algorithm
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+e0.7
+u
+la0.6
+v
+y
+t0.5
+iv
+it
+is 0.4
+n
+e
+S0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.18e Sensitivity of Refined ACO Algorithm
+
+124
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+0.7
+e
+u
+la
+0.6
+v
+y
+t 0.5
+iv
+it
+is 0.4
+n
+e
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.18f Sensitivity of Logical ACO algorithm
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+0.7
+e
+u
+la 0.6
+v
+y
+t 0.5
+iv
+it
+is 0.4
+n
+e
+S
+0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.18g Sensitivity of Variant ACO algorithm
+
+125
+Sensitivity
+Sensitivity
+1
+0.9
+0.8
+0.7
+e
+u
+la0.6
+v
+y
+t0.5
+iv
+it
+is 0.4
+n
+e
+S0.3
+0.2
+0.1
+0
+Otsu Watershed Global region ACO Refined ACO Logical ACO Variant ACO
+based
+segmentation
+Figure 5.18h Average sensitivity of various algorithms
+Sensitivity and specificity are calculated in the formula (5.11 & 5.12)
+respectively.
+t
+Sensitivity p
+t f
+p n (5.11)
+t
+Specificity n
+t f
+n p (5.12)
+t f t
+where p is number of true positive, pis number of false positive, n is
+f
+number of true negative and nis number of false negative.
+
+126
+Table 5.3 Average sensitivity for nodule detection of various algorithms
+Region Refined Logical Variant
+Algorithm Otsu Watershed ACO
+growing ACO ACO ACO
+Sensitivity 0.60 0.55 0.60 0.51 0.53 0.53 0.65
+Specificity 0.61 0.55 0.64 0.29 0.31 0.16 0.70
+Specificity and sensitivity are also used for the evaluation purpose.
+The average sensitivity and specificity values of all the images are taken and
+tabulated in Table 5.3. Specificity measures the proposition of negatives while
+sensitivity measures the proposition of positives correctly identified. From
+sensitivity values, Otsu, watershed and global region based segmentation
+algorithms are able to detect nodules positively. The sensitivity graphs and
+specificity tables show a little degradation in the detection of nodules because
+they include portions which are not actually nodules. The variations in ACO
+algorithms are better in detection of nodules than the normal ACO algorithm.
+The Figure 5.19a shows the specificity by Otsu Algorithm. The
+Figure 5.19b depicts the specificity of Watershed Algorithm. The Figure
+5.19c shows the specificity of global region based segmentation algorithm.
+The Figure 5.19d shows the specificity of Ant Colony Optimization
+Algorithm. The Figure 5.19e explains the specificity of Refined ACO
+Algorithm. The Figure 5.19f shows the specificity of Logical ACO
+Algorithm. The Figure 5.19g shows the specificity of variant ACO
+Algorithms. The Figure 5.19h shows the average specificity of all algorithms.
+
+127
+Specificity
+Specificity
+1
+0.9
+0.8
+e 0.7
+u
+la
+0.6
+v
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.19a Specificity of Otsu algorithm
+Specificity
+Specificity
+1
+0.9
+0.8
+e 0.7
+u
+la
+0.6
+v
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.19b Specificity of Watershed algorithm
+
+128
+Specificity
+Specificity
+1
+0.9
+0.8
+e 0.7
+u
+la
+0.6
+v
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.19c Specificity of Global region based segmentation Algorithm
+Specificity
+Specificity
+1
+0.9
+0.8
+e 0.7
+u
+la
+0.6
+v
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.19d Specificity of Traditional Ant Colony Optimization
+algorithm
+
+129
+Specificity
+Specificity
+1
+0.9
+0.8
+0.7
+e
+u
+la 0.6
+v
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p
+S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.19e Specificity of Refined ACO algorithm
+Specificity
+Specificity
+1
+0.9
+0.8
+e 0.7
+u
+la
+0.6
+V
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.19f Specificity of Logical ACO algorithm
+
+130
+Specificity
+Specificity
+1
+0.9
+0.8
+e 0.7
+u
+la
+0.6
+V
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p S 0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.19g Specificity of variant ACO algorithm
+Specificity
+Specificity
+1
+0.9
+0.8
+e 0.7
+u
+la
+0.6
+V
+y
+t 0.5
+ic
+if
+ic 0.4
+e
+p 0.3
+S
+0.2
+0.1
+0
+Otsu Watershed Global region ACO Refined ACO Logical ACO Variant ACO
+based
+segmentation
+Figure 5.19h Average specificity of various algorithms
+
+131
+Accuracy and precision are calculated in the formula (5.13 & 5.14)
+respectively.
+t t
+Accuracy p n
+t f t f
+p n n p (5.13)
+t
+Precision p
+t f
+p p (5.14)
+where t is number of true positive, f is number of false positive, t is
+p p n
+number of true negative and f is number of false negative.
+n
+Table 5.4 Average accuracy value for nodule detection of all seven
+algorithms
+Region Refined Logical Variant
+Algorithm Otsu Watershed ACO
+growing ACO ACO ACO
+Accuracy 0.60 0.57 0.68 0.43 0.47 0.34 0.77
+Precision 0.60 0.47 0.46 0.37 0.36 0.30 0.50
+Accuracy and precision are also used to evaluate the process.
+Accuracy measures the degree of closeness of measurement of a quantity to
+the actual value of the quantity. Precision is the degree to which repeated
+measurements under unchanged condition shows the same result. Table 5.4
+gives accuracy of all the seven algorithms with their average accuracy value.
+It depicts that the existing algorithms show a significant accuracy values
+while in the proposed algorithms, variant ACO shows higher accuracy than
+other ACOs. Table 5.4 tabulates the average precision of the algorithms. It
+significantly shows that, variant ACO is better in detection of lung nodules
+than all other algorithms. Logical ACO is not good in detection because the
+output of refined ACO is used as the input. This reduces precision value
+further.
+
+132
+Figure 5.20a Input image with Figure 5.20b Nodule detected
+nodules output image
+Figure 5.20a shows the input CT image with lung nodules present
+and Figure 5.20b shows the detected portions of the image as nodules. The
+evaluation of lung nodule detection is done using the parameters accuracy and
+precision.
+The image dataset has images with and without nodules. The
+accuracy and precision obtained using hierarchical agglomerative clustering
+algorithm is 63.7% and 64% respectively. Figure 5.21a and 5.21b gives the
+graph for accuracy and precision of hierarchical based clustering. For some
+images (Image ID 18, 25), the proposed algorithm has clustered accurately.
+This is because, lung nodules were identified exactly and there were no
+improper identification of lung nodules. This gives 100% accuracy for those
+images. The variation in accuracy is because for some lung images, even the
+lung edges were identified as nodules. It contributes to the false negatives
+which subsequently reduces the accuracy. The accuracy for the all the images
+was calculated and the overall accuracy found to be 64% (Figure5.22a).
+Similarly precision value is also calculated for all images and
+overall precision was obtained. For some images, number of nodules present
+is zero or very less. For those images, the correctly identified nodules (TP) are
+very less or even zero. This reduces the precision value is 0 or close to zero.
+
+133
+The same reason holds for precision value 1. For images with no or less
+nodules, the incorrectly identified nodules were close to zero thus increasing
+the precision value close to 1. Also for those images, there were no
+incorrectly identified nodules. Figure 5.22b gives the precision graph for 302
+images. Precision for each image is plotted against the image ID. The overall
+precision obtained for the proposed algorithm is 70%.
+Accuracy
+Accuracy
+1
+0.9
+0.8
+0.7
+y 0.6
+c
+a
+r 0.5
+u
+c
+c
+A 0.4
+0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.21a Accuracy for 302 images for hierarchical algorithm based
+clustering
+
+134
+Precision
+Precisi 
+1
+0.9
+0.8
+0.7
+n 0.6
+o
+is
+0.5
+ic
+e
+r P 0.4
+0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.21b Precision for 302 images for hierarchical algorithm based
+clustering
+Accuracy
+Accuracy
+1
+0.9
+0.8
+0.7
+y
+c
+a
+r 0.6
+u
+c
+c
+A
+0.5
+0.4
+0.3
+0.2
+0 50 100 150 200 250 300
+Image ID
+Figure 5.22a Accuracy for 302 images for genetic algorithm based
+clustering
+
+135
+Precision
+Precision
+1
+0.9
+0.8
+0.7
+n 0.6
+o
+is
+ic 0.5
+e
+r P 0.4
+0.3
+0.2
+0.1
+0
+0 50 100 150 200 250 300
+Image ID
+Figure 5.22b Precision for 302 images for genetic algorithm based
+clustering
+This chapter clearly explained the detection of lung nodules which
+will help in detecting lung cancer. The following chapter concludes the entire
+work of this thesis.

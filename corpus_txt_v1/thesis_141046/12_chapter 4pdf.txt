@@ -1,0 +1,644 @@
+54
+CHAPTER 4
+IMAGE DENOISING USING WAVELET TRANSFORM
+4.1 INTRODUCTION
+Wavelet transform is an efficient mathematical tool suitable for
+signal and image processing. With its remarkable characteristics such as
+orthogonality, sparsity, critical sampling, and multiresolution analysis,
+wavelet transform is widely used in numerous image processing applications
+such as compression, feature extraction, pattern recognition, image analysis,
+etc. Wavelet transform is successful in image denoising too. This chapter
+discusses the image denoising using wavelet transform and describes the
+various shrinkage rules that are used to threshold the wavelet coefficients.
+4.2 WAVELET TRANSFORM-BASED IMAGE DENOISING
+In general, the wavelet-based denoising technique follows several
+steps to accomplish the denoising task. Initially this technique transforms the
+noisy image into wavelet domain by applying two-dimensional discrete
+wavelet transform (2D-DWT) (Boggess & Narcowich 2009, Donoho &
+Johnstone 1995). Therefore, the noisy image is decomposed into four
+subbands namely, approximation, horizontal, vertical, and diagonal
+coefficients (A, H, V, and D) as shown in Figure 4.1 upto jth level of
+decomposition.
+
+55
+(a)
+(b)
+Figure 4.1 (a) 2D DWT first-level decomposition (b) Subbands of 2D
+ DWT decomposition
+Furthermore, the subbands at level j+1 are derived by decomposing
+the approximate coefficients at level j (Vetterli & Kova(cid:254)evi(cid:252) 1995). This
+process is repeated till the desired level of decomposition is reached and
+appropriate threshold is applied to smoothen the noisy wavelet coefficients.
+Then, inverse 2D-DWT is applied to reconstruct the denoised image.
+
+56
+It is worth mentioning that the noisy components in images are
+attributed as high frequency, because a noisy pixel appears with abrupt
+intensity variation compared to its neighborhood. Therefore, the three higher
+wavelet subbands (V, H, and D) contain the noisy wavelet coefficients as
+illustrated in Figure 4.2.
+The optimal threshold value determines the performance of
+denoising algorithm. Hence, fixing an optimal threshold is a crucial step in
+denoising. This threshold is fixed based on the knowledge about the image
+and noise priors (Sudha et al 2007) such as mean and variance (Pirsiavash et
+al 2005). Fixing a lesser threshold value yields oversmooth or blurred images
+and the higher threshold retains noisy components in images. Both these
+scenarios degrade the visual quality of the image. Therefore, the great efforts
+are taken in fixing an optimal threshold value that should lie between these
+two extremes.
+The magnitudes of the wavelet coefficients that correspond to
+image content are comparatively larger than the noisy components. Hence,
+removing or shrinking the smaller coefficients will not affect the quality of
+the image but it improves the visual quality of the image as it suppresses the
+noisy components. Furthermore, as the detail (vertical, horizontal, and
+diagonal coefficients) wavelet coefficients contain the high-frequency noisy
+components, the threshold value is applied on the detail coefficients using the
+non-linear hard threshold or soft threshold function (Pirsiavash et al 2005) as
+expressed in Equations (4.1) and (4.2).
+
+57
+(a) (b) (c)
+(d) (e) (f)
+Figure 4.2 (a) (c) 2D DWT decomposition of a clean image (d) (f) 2D
+- DWT decomposition of noisy image (Additive white
+Gaussian noise, zero mean, and 0.1 variance)
+The characteristic plots of hard and soft threshold functions are
+shown in Figure 4.3.
+(cid:173)X, (cid:5) X (cid:33)T
+H (X)(cid:32)(cid:174) (4.1)
+T
+(cid:175)0, else
+(cid:173)sign(X).max(0, X (cid:16)T), (cid:5) X (cid:33)T
+S (X) (cid:32)(cid:174) (4.2)
+T (cid:175)0, else
+where
+X Transformed coefficient
+T Threshold value
+
+58
+Hard threshold function removes all coefficients that are less than
+the threshold value. Soft threshold function cancels the coefficients that are
+below the threshold value and shrinks the coefficients that are above the
+threshold value so as to preserve continuity in transformed coefficients.
+(a) (b)
+Figure 4.3 (a) Characteristic plot of hard thresholding (b) Characteristic
+plot of soft thresholding
+The soft threshold avoids visual artefacts such as frayed edges and
+surfaces; therefore, the soft threshold is highly preferred in wavelet denoising
+over the hard threshold, as the hard threshold introduces some oscillations
+around the edges of the image that results in artefacts (Pirsiavash et al 2005)
+(Sudha et al 2007). The following section discusses various wavelet-based
+shrinkage rules.
+4.3 SHRINKAGE RULES FOR WAVELET THRESHOLDING
+4.3.1 Universal Threshold
+The well-known global threshold in wavelet signal processing
+namely universal threshold is defined as in Equation (4.3),
+T (cid:32)(cid:86) 2logN (4.3)
+U
+
+59
+where
+N Size of the image
+(cid:305) N oise variance
+It gives a better estimate of the image with the soft threshold
+(Donoho & Johnstone 1994, Donoho 1995). It assumes that the wavelet
+coefficients smaller than the threshold T signify noise, and the noise
+U
+follows Gaussian distribution. The major drawback of the universal threshold
+is that, the estimated threshold value is a function of the image size. With a
+particular (cid:305) , universal threshold yields larger threshold for large-size images
+and comparatively small threshold for smaller images. Moreover, it requires
+the prior knowledge about the noise distribution to calculate (cid:305) .
+4.3.2 VisuShrink
+VisuShrink follows the hard threshold rule. An estimate of the
+noise variance (cid:86) is derived based on a robust estimator of the suitable
+wavelet coefficients namely median absolute deviation (MAD) (Equation
+(4.4)), and the threshold value T (Donoho 1995) is calculated as in
+V
+Equation (4.5).
+(cid:11) (cid:12) 2
+(cid:170)MAD(cid:186) 2 (cid:170)median X (cid:16)median(X ) (cid:186)
+(cid:86) 2 (cid:32) (cid:32) (cid:171) ij ij (cid:187) (4.4)
+(cid:171) (cid:187)
+(cid:172)0.675(cid:188) (cid:171) 0.675 (cid:187)
+(cid:172) (cid:188)
+T (cid:32)(cid:86) 2log N (4.5)
+V
+where
+X Wavelet coefficients
+ij
+N Size of the image
+(cid:86) 2 Estimated noise variance
+
+60
+VisuShrink does not deal with minimizing the mean square error.
+Yet, with additive Gaussian noise assumption VisuShrink exhibits better
+denoising performance than the universal global threshold. On the other hand,
+the images denoised with VisuShrink are overly smoothed because the
+threshold is derived under the constraint that the estimate should be at least as
+smooth as the image with high probability. Hence, the threshold value is
+likely to be high for large values of N, killing many image coefficients along
+with the noise (Mukhopadhyay & Nandi 2012). Thus, this threshold method is
+not suitable for discontinuities (Donoho & Johnstone 1994) in the signal.
+4.3.3 BayesShrink
+BayesShrink (Chang et al 2000) has attracted much attention as it
+sets different threshold for each subband. The subbands are frequency bands
+that differ in level and direction. The relationship among the wavelet
+transform of the noisy image, clean image and generalized Gaussian noise
+that follows the probability distribution N (0, (cid:305)2) (Y, X, and V, respectively)
+is modeled as Y = X+V, where all the above three factors are mutually
+independent, and their variances are modeled as expressed in Equation (4.6).
+(cid:86)2 (cid:32)(cid:86)2 (cid:14)(cid:86)2 (4.6)
+Y X V
+where
+(cid:86)2 Variance of wavelet coefficients of the noisy image
+Y
+(cid:86)2 Variance of wavelet coefficients of the clean image
+X
+(cid:86)2 Variance of wavelet coefficients of noise
+V
+As huge information about the noise is available at the diagonal
+coefficients of first-level wavelet decomposition (HH1), the noise variance
+(cid:86)2 is calculated using the robust estimator expressed in Equation (4.4).
+V
+
+61
+Variance of the corrupted image is given by (cid:86) 2 as expressed in Equation
+Y
+(4.7).
+1 M
+(cid:86) 2 (cid:32) (cid:166)W2 (4.7)
+Y M m
+m(cid:32)1
+where
+W Wavelet coefficients in each scale m
+m
+M T otal number of wavelet coefficients
+With this background, the threshold using BayesShrink T is
+BS
+calculated as in Equation (4.8).
+(cid:86) 2
+T
+BS
+(cid:32)
+(cid:86) 
+V
+(cid:39)
+(cid:86) 
+X
+(cid:32) max (cid:11) (cid:86) 
+Y
+2 (cid:16)(cid:86) 
+V
+2 (cid:12) ,0 (4.8)
+X
+(cid:94) (cid:96)
+With T (cid:32) max W (cid:5) (cid:86) 2 (cid:116)(cid:86) 2 the threshold function may be generalized
+BS m V Y
+as follows.
+(cid:173)(cid:86) 2
+(cid:176)
+V (cid:5) (cid:86) 2 (cid:31)(cid:86) 2
+V Y
+T (cid:32)(cid:174)(cid:86) (4.9)
+BS X
+(cid:176) (cid:94) (cid:96)
+max W (cid:5) (cid:86) 2 (cid:116)(cid:86) 2
+(cid:175) m V Y
+The BayesShrink method is effective for images corrupted by
+Gaussian noise. BayesShrink is less sensitive to the noise present around the
+edge regions. However, the noise present in the flat regions of the image is
+more perceptible to the human visual system. BayesShrink performs less
+denoising in high-activity sub-regions to preserve the sharpness of edges
+(Nezamoddini-Kachouie et al 2004, Elyasi & Zarmehi 2009) although it
+completely denoises the flat sub-regions of the image (Anand et al 2011).
+
+62
+Another version of BayesShrink namely modified BayesShrink was
+proposed (Elyasi & Zarmehi 2009) by defining the expression for (cid:181)(cid:533) as
+expressed in Equation (4.10).
+logM
+(cid:69)(cid:32) (4.10)
+2j
+where
+M Total number of wavelet coefficients
+j W avelet decomposition level of the subband coefficients
+Different threshold is fixed for each subband as seen from Equation
+(4.10). The modified BayesShrink yields better results for denoising and
+preserves the sharpness of edges than BayesShrink.
+4.3.4 NormalShrink
+NormalShrink is the wavelet domain adaptive threshold estimation
+for image denoising. It assumes that the wavelet subband coefficients follow
+the generalized Gaussian distribution (GGD) (Do & Vetterli 2002). The
+threshold for NormalShrink T is computed as expressed in Equations (4.11)
+N
+and (4.12).
+(cid:86) 2
+T (cid:32)(cid:69) (4.11)
+N (cid:86)
+Y
+(cid:11) (cid:12) 2
+(cid:170)median X (cid:186)
+(cid:86) 2 (cid:32) (cid:171) ij (cid:187) X (cid:143)HH1 (4.12)
+0.675 ij
+(cid:171)(cid:172) (cid:187)(cid:188)
+where
+(cid:86) 2
+ Noise variance estimated from HH1 subband
+(cid:305) Standard deviation of noisy image subband
+Y
+(cid:533) Scale parameter
+
+63
+The parameter (cid:533) depends on the subband size and number of
+levels of decomposition performed as in Equation (4.13).
+(cid:167)L (cid:183)
+(cid:69)(cid:32) log(cid:168) k(cid:184) (4.13)
+(cid:169) J (cid:185)
+where
+L Length of subband at kth decomposition level
+k
+J N umber of decompositions levels
+This threshold estimation method is adaptive and computationally
+more efficient because, the threshold depends on the subband data. According
+to Kaur et al (2009), the performance of NormalShrink is almost similar to
+BayesShrink. NormalShrink preserves the sharpness of edges (Kaur et al
+2002) as well as removes noise better than BayesShrink.
+4.3.5 SureShrink
+SureShrink is also a subband adaptive threshold method proposed
+by Donoho and Johnston. SureShrink (Donoho & Johnstone 1995) is a
+combination of universal threshold and SURE threshold (Yan et al 2008)
+(Luisier et al 2010) that is based on Stein s unbiased estimator (SURE) for
+risk, which is a quadratic loss function.
+The risk associated with a particular threshold value t can be
+estimated as in Equation (4.14), and the optimal threshold can be selected by
+minimizing the risks in t. If {X: i =1, ,d} are the transformed coefficients in
+i
+the jth subband, the loss is estimated as . For the soft threshold
+2
+X (cid:16) X
+(cid:11) (cid:12)
+estimator,
+X
+
+i
+(cid:32)(cid:536)
+t
+X
+i
+,
+
+64
+2
+d
+SURE(t;X) (cid:32) d (cid:16)2#{i: X (cid:100)t}(cid:14)(cid:166)min(X ) (4.14)
+i i
+i(cid:32)1
+Then the threshold T is calculated as expressed in Equation (4.15).
+s
+T (cid:32) argmin(SURE(t;X)) (4.15)
+s
+The SURE principle is used to select a threshold that is applied to
+the image data, resulting in an estimate of the mean vector. This estimate is
+sparse and much less noisy than the raw image data. SureShrink suppresses
+noise by thresholding the empirical wavelet coefficients. If the unknown
+function contains abrupt changes (boundaries or edges), the reconstructed
+image also has the same (Atto et al 2011, Blu & Luisier 2007), thereby
+ensuring optimal smoothness adaptiveness.
+The key advantage of SureShrink is that, it minimizes the mean
+square error (MSE) of the estimate. In the situations of extreme sparsity of the
+wavelet coefficients, the noise is contributed to the SURE profile by many
+coordinates at which the signal is zero. This problem can be handled by a
+hybrid scheme (Raphan & Simoncelli 2008) for SureShrink.
+4.3.6 Minimax Threshold
+The minimax principle was originally used in statistics to design
+estimators. As the denoised image can be understood as an estimate of the
+unknown regression function, the minimax estimator can also be used to
+estimate the image. The minimax estimator realizes the minimum of
+maximum MSE (Rosas-Orea et al 2005) from a set of MSE functions. A
+denoising algorithm based on minimax threshold was proposed by David L
+Donoho & Johnstone (1994). The optimal threshold is derived by minimizing
+the constant term in an upper bound of the risk involved in the estimation.
+
+65
+Two oracles namely diagonal linear projection (DLP) and the
+diagonal linear shrinker (DLS) are used. DLP tells when to keep or kill 
+each wavelet coefficient, whereas DLS states how much shrinking is applied
+to each wavelet coefficient. The advantage of minimax threshold is that, it can
+give predictive performance (Sardy 2000, Donoho & Johnstone 1998).
+However, it does not yield good visual quality.
+4.4 IMAGE DENOISING WITH VARIOUS WAVELET
+SHRINKAGE RULES
+Wavelet-based denoising techniques follow the similar steps
+irrespective of the shrinkage rule. A general framework for wavelet-based
+denoising is shown in Figure 4.4.
+Figure 4.4 Wavelet denoising framework
+
+66
+The algorithm of wavelet-based image denoising is as follows
+(Chang et al 2000).
+Step 1: Read the noisy image as input.
+Step 2: Perform 2D discrete wavelet transform and obtain wavelet
+coefficients (subbands).
+Step 3: Estimate noise variance from the noisy image.
+Step 4: Calculate the threshold using suitable non-linear shrinkage rule.
+Step 5: Apply soft thresholding.
+Step 6: Perform inverse 2D discrete wavelet transform on the thresholded
+wavelet coefficients.
+Step 7: Obtain the denoised image.
+Step 8: Evaluate the quality of the denoised image.
+The performance of the denoising algorithm relies on the optimal
+threshold value. Fixing an optimal threshold is not an effortless task. The non-
+linear threshold methods can be seen as two major categories namely fixed
+threshold and adaptive threshold.
+Fixed threshold methods use the same threshold value with hard or
+soft threshold on the complete set of wavelet coefficients. As shown in Figure
+4.5 and Figure 4.6, the ranges of magnitudes of all wavelet subbands are not
+similar. Hence, fixed threshold methods are likely to oversmooth the image
+details, failing to preserve image details. On the other hand, subband and
+scale adaptive threshold methods are proposed to handle this issue. These
+methods use a different threshold value for each subband at each scale in
+order to preserve image details.
+
+67
+(a) (b)
+(c) (d)
+(e) (f)
+(g) (h)
+Figure 4.5 Histogram of clean image and its wavelet subbands
+(a) Histogram of clean Lena image, (b) (e) Histogram of
+(LL , HL , LH , and HH - level 2 subbands) approximate,
+1 1 1 1
+vertical, horizontal, and diagonal coefficients, respectively,
+of a clean image. (f) (h) Histogram of (HL, LH, and HH -
+level 1 subbands) vertical, horizontal, and diagonal
+coefficients, respectively, of a clean image.
+
+68
+(a) (b)
+(c) (d)
+(e) (f)
+(g) (h)
+Figure 4.6 Histogram of noisy image and its wavelet subbands
+(a) Histogram of Lena image corrupted with additive white
+Gaussian noise of variance 0.01 (b) (e) Histogram of (LL ,
+1
+HL , LH , and HH - level 2 subbands) approximate,
+1 1 1
+vertical, horizontal, and diagonal coefficients, respectively,
+of noisy image (f) (h) Histogram of (HL, LH, and HH -
+level 1 subbands) vertical, horizontal, and diagonal
+coefficients, respectively, of a noisy image
+
+69
+4.5 EXPERIMENTAL RESULTS
+4.5.1 Experimental Setup
+The experiments are carried out using MATLAB 7.5.0(R2007b). In
+order to identify the optimal threshold, all the shrinkage rules discussed in
+Section 4.3 are implemented and their performance was tested in terms of
+mean square error (MSE), peak signal-to-noise ratio (PSNR), image
+enhancement factor (IEF), and multiscale structural similarity index (MSSIM)
+on various standard grayscale images corrupted by additive white Gaussian
+noise at various noise densities.
+4.5.2 Results and Discussion
+Extensive experiments were carried out on a wide range of standard
+benchmark grayscale images. Table 4.1 Table 4.4 show the comparison of
+MSE, PSNR, IEF, and MSSIM, respectively, for the benchmark Lena image
+at various noise densities. From the experimental results, it is evident that
+BayesShrink and wavelet-based minimax threshold produces better results
+than Universal threshold, VisuShrink and NormalShrink. SureShrink exhibits
+moderate denoising performance as apparent from the results shown in
+Figure 4.7.
+The performance of the wavelet based shrinkage methods were
+tested with various wavelet bases namely db1, db2, coif1, coif5, sym2, sym8,
+bior1.1, bior2.2, rbio1.1, and rbio2.2 using the MATLAB Wavelet Tool Box
+function wfilters and tabulated in Table 4.5 to 4.8. Almost all the wavelet
+filters perform in a much similar fashion. Figure 4.8 and Figure 4.9 show the
+denoised images resulting from various shrinkage rules.
+
+70
+(a) (b)
+(c) (d)
+Figure 4.7 (a) (d) Comparison of MSE, PSNR, IEF, and MSSIM for
+Lena image at various noise levels
+
+71
+Table 4.1 Comparison of MSE for Lena image at various noise levels
+MSE
+Noise Vishu Sure Bayes Normal Minmax
+Universal
+Variance Shrink Shrink Shrink Shrink Threshold
+0.001 65.0479 65.04 123.46 34.683 65.092 33.8704
+0.005 324.849 324.84 206.80 103.45 325.41 109.443
+0.01 637.143 637.14 250.66 160.65 638.78 168.705
+0.02 1238.72 1238.72 308.07 234.89 1243.42 255.038
+0.03 1806.01 1806.01 348.72 290.37 1814.63 312.609
+0.04 2320.81 2320.81 388.33 342.80 2333.93 368.342
+0.05 2806.11 2806.11 417.99 380.33 2824.24 398.882
+0.06 3243.55 3243.55 460.58 431.10 3266.99 451.909
+0.07 3660.24 3660.24 486.47 465.21 3689.39 482.053
+0.08 4049.88 4049.88 516.90 500.95 4084.87 514.209
+0.09 4401.14 4401.14 555.56 538.26 4442.18 553.339
+0.1 4686.80 4686.80 577.89 565.87 4733.88 571.006
+0.2 7122.45 7122.45 872.95 872.95 7238.49 872.958
+0.3 8583.29 8583.29 1040.6 1040.6 8775.60 1040.68
+0.4 9551.85 9551.85 1220.5 1220.5 9821.15 1220.56
+0.5 10248.0 10248.0 1348.1 1348.1 10595.7 1348.11
+0.6 10733.4 10733.4 1473.7 1473.7 11158.0 1473.70
+0.7 11171.0 11171.0 1579.8 1579.8 11675.7 1579.88
+0.8 11466.8 11466.8 1606.0 1606.0 12051.6 1606.04
+0.9 11769.6 11769.6 1724.5 1724.5 12433.1 1724.50
+1 11874.9 11874.9 1703.4 1703.4 12619.3 1703.46
+
+72
+Table 4.2 Comparison of PSNR for Lena image at various noise levels
+PSNR
+Noise Vishu Sure Bayes Normal Minmax
+Universal
+Variance Shrink Shrink Shrink Shrink Threshold
+0.001 30.00 29.20 27.20 32.70 30.00 32.78
+0.005 23.01 25.82 24.97 27.98 23.00 27.73
+0.01 20.08 24.60 24.13 26.07 20.07 25.85
+0.02 17.20 23.45 23.24 24.42 17.18 24.06
+0.03 15.56 22.80 22.70 23.50 15.54 23.18
+0.04 14.47 22.30 22.23 22.78 14.44 22.46
+0.05 13.64 21.93 21.91 22.32 13.62 22.12
+0.06 13.02 21.51 21.49 21.78 12.98 21.58
+0.07 12.49 21.26 21.26 21.45 12.46 21.29
+0.08 12.05 21.00 20.99 21.13 12.01 21.01
+0.09 11.69 20.68 20.68 20.82 11.65 20.70
+0.1 11.42 20.51 20.51 20.60 11.37 20.56
+0.2 9.604 18.72 18.72 18.72 9.534 18.72
+0.3 8.794 17.95 17.95 17.95 8.698 17.95
+0.4 8.329 17.26 17.26 17.26 8.209 17.26
+0.5 8.024 16.83 16.85 16.83 7.879 16.83
+0.6 7.823 16.44 16.44 16.44 7.654 16.44
+0.7 7.649 16.14 16.14 16.14 7.457 16.14
+0.8 7.536 16.07 16.07 16.07 7.320 16.07
+0.9 7.423 15.76 15.76 15.76 7.184 15.76
+1 7.384 15.81 15.81 15.81 7.120 15.81
+
+73
+Table 4.3 Comparison of IEF for Lena image at various noise levels
+IEF
+Noise Vishu Sure Bayes Normal Minmax
+Universal
+Variance Shrink Shrink Shrink Shrink Threshold
+0.001 0.456 0.456 0.239 0.850 0.456 0.865
+0.005 0.222 0.222 0.348 0.697 0.221 0.659
+0.01 0.135 0.135 0.344 0.536 0.135 0.511
+0.02 0.080 0.080 0.321 0.422 0.079 0.388
+0.03 0.057 0.057 0.296 0.356 0.056 0.330
+0.04 0.045 0.045 0.274 0.310 0.045 0.289
+0.05 0.038 0.038 0.257 0.283 0.038 0.270
+0.06 0.033 0.033 0.238 0.254 0.033 0.242
+0.07 0.030 0.030 0.229 0.239 0.030 0.231
+0.08 0.028 0.028 0.220 0.227 0.027 0.221
+0.09 0.025 0.025 0.205 0.211 0.025 0.205
+0.1 0.024 0.024 0.195 0.199 0.023 0.197
+0.2 0.016 0.016 0.134 0.134 0.016 0.134
+0.3 0.014 0.014 0.115 0.115 0.013 0.115
+0.4 0.012 0.012 0.099 0.099 0.012 0.099
+0.5 0.011 0.011 0.090 0.090 0.011 0.090
+0.6 0.011 0.011 0.083 0.083 0.010 0.083
+0.7 0.010 0.010 0.077 0.077 0.010 0.077
+0.8 0.010 0.010 0.075 0.075 0.010 0.075
+0.9 0.010 0.010 0.071 0.071 0.009 0.071
+1 0.010 0.010 0.072 0.072 0.009 0.072
+
+74
+Table 4.4 Comparison of MSSIM for Lena image at various noise levels
+MSSIM
+Noise Vishu Sure Bayes Normal Minmax
+Universal
+Variance Shrink Shrink Shrink Shrink Threshold
+0.001 0.969 0.969 0.961 0.980 0.969 0.982
+0.005 0.901 0.901 0.922 0.941 0.900 0.944
+0.01 0.849 0.849 0.891 0.909 0.849 0.910
+0.02 0.783 0.783 0.847 0.863 0.783 0.859
+0.03 0.741 0.741 0.818 0.830 0.741 0.826
+0.04 0.708 0.708 0.792 0.803 0.708 0.797
+0.05 0.684 0.684 0.776 0.785 0.684 0.780
+0.06 0.658 0.658 0.754 0.761 0.658 0.757
+0.07 0.641 0.641 0.744 0.749 0.640 0.745
+0.08 0.620 0.620 0.722 0.726 0.619 0.723
+0.09 0.604 0.604 0.708 0.712 0.604 0.708
+0.1 0.593 0.593 0.699 0.702 0.593 0.701
+0.2 0.490 0.490 0.602 0.602 0.489 0.602
+0.3 0.436 0.436 0.552 0.552 0.434 0.552
+0.4 0.384 0.384 0.494 0.494 0.382 0.494
+0.5 0.363 0.363 0.470 0.470 0.361 0.470
+0.6 0.337 0.337 0.439 0.439 0.334 0.439
+0.7 0.337 0.337 0.439 0.439 0.334 0.439
+0.8 0.303 0.303 0.396 0.396 0.300 0.396
+0.9 0.282 0.282 0.378 0.378 0.280 0.378
+1 0.282 0.282 0.378 0.378 0.279 0.378
+
+75
+Table 4.5 Comparison of MSE for Barbara and peppers images (with AWGN of variance 0.01) with various wavelet
+filters namely db1, db2, coif1, coif5, sym2, sym8, bior1.1, bior2.2, rbio1.1, and rbio2.2. (I - Universal threshold,
+II VishuShrink, III SureShrink, IV - BayesShrink, V - NormalShrink, VI - Minimax threshold, IQAM -
+Image Quality Assessment Metric, WF Wavelet filter)
+IQA Barbara Peppers
+WF
+M I II III IV V VI I II III IV V VI
+ESM
+db1 626.0 626.0 364.3 222.7 627.6 215.5 611.4 611.4 183.5 124.5 613 122
+db2 629.0 629.0 317.9 190.3 630.7 175.0 611.2 611.2 137.4 106.1 612 100
+coif1 630.6 630.6 316.9 189.0 632.3 173.1 606.5 606.5 130.9 103.7 608 98.3
+coif5 626.4 626.4 297.8 162.0 628.1 139.7 611.1 611.1 116.7 95.51 612 91.3
+sym2 628.6 628.6 318.3 190.8 630.3 176.7 610.7 610.7 137.1 105.4 612 99.6
+sym8 625.4 625.4 297.7 163.7 627.1 142.3 610.9 610.9 118.2 98.24 612 91.7
+bior1.1 629.8 629.8 363.3 223.0 631.5 215.0 611.3 611.3 184.9 125.6 613 124
+bior2.2 626.9 626.9 303.9 281.7 628.6 179.4 609.8 609.8 125.3 228.7 611 117
+rbio1.1 630.8 630.8 362.9 221.1 632.4 214.9 610.2 610.2 185.1 128 611 124
+rbio2.2 626.4 626.4 358.1 364.5 627.9 217.9 611.0 611.0 170.2 187.9 612 133
+
+76
+Table 4.6 Comparison of PSNR Barbara and peppers images (with AWGN of variance 0.01) with various wavelet filters
+namely db1, db2, coif1, coif5, sym2, sym8, bior1.1, bior2.2, rbio1.1, and rbio2.2. (I - Universal threshold, II
+ VishuShrink, III SureShrink, IV - BayesShrink, V - NormalShrink, VI - Minimax threshold, WF Wavelet
+filter)
+IQA Barbara Peppers
+WF
+M I II III IV V VI I II III IV V VI
+RNSP
+db1 20.16 22.69 22.51 24.65 20.15 24.79 20.26 26.13 25.49 27.17 20.2 27.2
+db2 20.14 23.29 23.10 25.33 20.13 25.69 20.26 27.08 26.74 27.87 20.2 28.1
+coif1 20.13 23.33 23.12 25.36 20.12 25.74 20.30 27.25 26.96 27.97 20.2 28.2
+coif5 20.16 23.75 23.39 26.03 20.15 26.67 20.27 27.69 27.45 28.33 20.2 28.5
+sym2 20.14 23.28 23.10 25.32 20.13 25.65 20.27 27.09 26.75 27.90 20.2 28.1
+sym8 20.16 23.73 23.39 25.98 20.15 26.59 20.27 27.66 27.40 28.20 20.2 28.5
+bior1.1 20.13 22.70 22.52 24.64 20.12 24.80 20.26 26.08 25.46 27.13 20.2 27.1
+bior2.2 20.15 23.82 23.30 23.63 20.14 25.59 20.27 27.19 27.15 24.53 20.2 27.4
+rbio1.1 20.13 22.72 22.53 24.68 20.12 24.80 20.27 26.08 25.45 27.04 20.2 27.1
+rbio2.2 20.16 22.51 22.59 22.51 20.15 24.74 20.27 25.66 25.81 25.38 20.2 26.8
+
+77
+Table 4.7 Comparison of IEF for Barbara and peppers images (with AWGN of variance 0.01) with various wavelet
+filters namely db1, db2, coif1, coif5, sym2, sym8, bior1.1, bior2.2, rbio1.1, and rbio2.2. (I - Universal threshold,
+II VishuShrink, III SureShrink, IV - BayesShrink, V - NormalShrink, VI - Minimax threshold, IQAM -
+Image Quality Assessment Metric, WF Wavelet filter)
+IQA Barbara Peppers
+WF
+M I II III IV V VI I II III IV V VI
+FEI
+db1 0.138 0.138 0.238 0.389 0.138 0.402 0.142 0.142 0.474 0.698 0.14 0.71
+db2 0.137 0.137 0.271 0.452 0.137 0.490 0.142 0.142 0.632 0.818 0.14 0.86
+coif1 0.138 0.138 0.275 0.461 0.138 0.503 0.142 0.142 0.657 0.829 0.14 0.87
+coif5 0.138 0.138 0.290 0.533 0.137 0.618 0.142 0.142 0.744 0.909 0.14 0.95
+sym2 0.137 0.137 0.271 0.451 0.137 0.487 0.142 0.142 0.633 0.823 0.14 0.87
+sym8 0.138 0.138 0.290 0.528 0.138 0.607 0.142 0.142 0.735 0.885 0.14 0.94
+bior1.1 0.138 0.138 0.239 0.389 0.137 0.403 0.141 0.141 0.466 0.686 0.14 0.69
+bior2.2 0.137 0.137 0.283 0.305 0.137 0.480 0.142 0.142 0.691 0.379 0.14 0.73
+rbio1.1 0.137 0.137 0.239 0.392 0.137 0.403 0.141 0.141 0.466 0.672 0.14 0.69
+rbio2.2 0.138 0.138 0.242 0.237 0.138 0.397 0.141 0.141 0.507 0.459 0.14 0.64
+
+78
+Table 4.8 Comparison of MSSIM for Barbara and peppers images (with AWGN of variance 0.01) with various wavelet
+filters namely db1, db2, coif1, coif5, sym2, sym8, bior1.1, bior2.2, rbio1.1, and rbio2.2. (I - Universal threshold,
+II VishuShrink, III SureShrink, IV - BayesShrink, V - NormalShrink, VI - Minimax threshold, IQAM -
+Image Quality Assessment Metric, WF Wavelet filter)
+IQA Barbara Peppers
+WF
+M I II III IV V VI I II III IV V VI
+MISSM
+db1 0.840 0.840 0.853 0.889 0.840 0.889 0.786 0.786 0.875 0.873 0.78 0.88
+db2 0.839 0.839 0.873 0.905 0.839 0.910 0.787 0.787 0.901 0.903 0.78 0.90
+coif1 0.840 0.840 0.871 0.903 0.840 0.908 0.787 0.787 0.900 0.898 0.78 0.90
+coif5 0.839 0.839 0.875 0.907 0.839 0.916 0.786 0.786 0.899 0.898 0.78 0.90
+sym2 0.840 0.840 0.872 0.906 0.840 0.909 0.787 0.787 0.902 0.903 0.78 0.90
+sym8 0.841 0.841 0.877 0.909 0.841 0.917 0.786 0.786 0.900 0.897 0.78 0.90
+bior1.1 0.839 0.839 0.852 0.888 0.839 0.888 0.787 0.787 0.875 0.874 0.78 0.88
+bior2.2 0.840 0.840 0.869 0.872 0.840 0.900 0.788 0.788 0.893 0.840 0.78 0.88
+rbio1.1 0.839 0.839 0.853 0.888 0.839 0.889 0.787 0.787 0.875 0.875 0.78 0.88
+rbio2.2 0.840 0.840 0.862 0.861 0.840 0.898 0.787 0.787 0.891 0.890 0.78 0.89
+
+79
+Figure 4.8 Denoised images (Peppers, AWGN with variance 0.01,
+wname - db1)
+For smooth images like peppers , SureShrink, BayesShrink, and
+wavelet-based minimax threshold are visually appealing. On the other hand,
+for images with more details like Barbara , VisuShrink, BayesShrink, and
+minimax threshold are not able to preserve sharpness of edges as shown in
+Figure 4.9. SureShrink exhibits visually good results for the images with more
+details.
+
+80
+Figure 4.9 Denoised images (Barbara, AWGN with variance 0.01,
+wname - db1)
+4.6 CONCLUSION
+Wavelet transform has been an efficient tool for image denoising.
+Nevertheless, the goodness of the denoising algorithm depends on the
+selection of optimal threshold value. In this chapter, an empirical study of
+wavelet-based shrinkage rules for image denoising was presented. Among the
+shrinkage rules compared, SureShrink is found to be consistent in terms of
+
+81
+visual quality for both smooth and detailed images. BayesShrink is also
+visually appealing. Yet, the denoised images resulting from wavelet-based
+denoising are prone to checkerboard artefacts. This is due to the fact that
+wavelet bases suffer from limited directional selectivity. Use of the
+representations that are highly directional will solve this issue. The next
+chapter explains various multiscale image representations schemes that are
+suitable for image denoising.

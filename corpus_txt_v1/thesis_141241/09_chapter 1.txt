@@ -1,0 +1,1552 @@
+1
+CHAPTER 1
+INTRODUCTION
+1.1 IMAGE DENOISING
+Digital images play an important role both in daily life applications
+such as satellite television, magnetic resonance imaging, computer
+tomography and in the areas of research and technology such as geographical
+information systems and astronomy. The principal objective of image
+enhancement techniques is to process an image so that the result is more
+suitable than the original image for a specific application. Image enhancement
+is broadly categorized as image denoising and image enhancement. As
+Gonzalez & Woods (1998) explain, image enhancement is an objective
+process, whereas image denoising is a subjective process. Image denoising is
+a restoration process, where attempts are made to recover an image that has
+been degraded by using prior knowledge of the degradation process. Image
+enhancement, on the other hand, involves manipulation of the image
+characteristics to make it more appealing to the human eye. There is some
+overlap between the two processes.
+Noise is defined as undesired information that contaminates the
+image. Noise can be introduced into digital images during acquisition and
+transmission due to malfunctioning pixel elements in the camera sensors,
+transmission errors, faulty memory locations and timing errors in analog to
+digital conversion. Image denoising is often a necessary and a first step to be
+taken before the image data is analyzed. The main objective of image
+denoising algorithm is to reduce the noise level from the image while
+preserving image details. Noise is signal-dependent and is difficult to be
+
+2
+removed without impairing image details. Different types of noise affect the
+image, such as Gaussian, impulse, speckle and Rician noises. In the image
+denoising process, information about the type of noise present in the original
+image plays a significant role. Image noise can be classified as either additive
+or multiplicative. Contamination of image by additive noise is represented as
+Equation (1.1), while multiplicative noise follows as Equation (1.2).
+y (cid:61501) x (cid:61483)n (1.1)
+i,j i,j i,j
+y (cid:61501) x (cid:61620)n (1.2)
+i,j i,j i,j
+where x is the original noise-free image, n denotes the noise introduced into
+i,j i,j
+the image, y is thenoisy image and (i,j) is the pixel location.
+i,j
+Image denoising is aimed at recovering x by reducing the effect of
+i,j
+noise from y , while preserving edges. In case of image denoising schemes,
+i,j
+the characteristics of the image noise are assumed to be known. The image x
+i,j
+is corrupted by a linear operation, and noise n is added to form the degraded
+i,j
+image y . Figure 1.1 shows the general representation of image denoising
+i,j
+scheme. The Linear operation shown in Figure 1.1 is the addition or
+multiplication of the noise n to the signal x . Once the noisy image y is
+i,j i,j i,j
+obtained, it is subjected to the denoising technique to get the denoised
+(cid:61481)
+imagex . Existing image denoising schemes can be broadly classified into
+i,j
+two: spatial domain and transform domain techniques. Spatial filtering
+process consists simply of moving the filter mask from point to point in an
+image. At each pixel location the response of the filter at that point is
+calculated using a predefined relationship.
+
+3
+Denoised
+OOOOrrrriiiiggggiiiinnnnaaaallll Noisy
+Image
+IIIImmmmaaaaggggeeee Image
+(cid:61481)
+xxxx y x
+iiii,,,,jjjj i,j i,j
+LLLiiinnneeeaaarrrOOOpppeeerrraaatttiiiooonnn Denoising
+Technique
+Noise n
+i.j
+Figure 1.1 Block Diagram for Image Denoising scheme
+A vast literature has emerged recently on image denoising using
+transform domain techniques. Multiresolution Analysis (MRA) technique
+plays a major role in image denoising applications. Multiresolution techniques
+are initiated with wavelets by Daubechies (1990). MRA deals different
+frequencies with different resolution levels. The various MRA techniques
+developed so far are wavelet transform, ridgelet transform, curvelet transform,
+contourlet transform, nonsubsampled contourlet transform, discrete shearlet
+transform etc. The theoretical formalization of filtering additive, independent
+and identically distributed (i.i.d) Gaussian noise (of zero mean and standard
+deviation ) via thresholding wavelet coefficients was pioneered by Donoho
+n
+& Johnstone (1994) based on thresholding techniques.
+1.1.1 Shrinkage Rules and Shrinkage Functions
+Thresholding is a non-linear technique, which can be used for
+image denoising in the transform domain. It is very simple because it operates
+on one wavelet coefficient at a time. A wavelet coefficient is compared to a
+given threshold and is set to zero if its magnitude is less than the threshold;
+otherwise, it is kept or modified (depending on the thresholding function).
+The threshold acts as an oracle which distinguishes the insignificant
+coefficients due to noise, and the significant coefficients consist of important
+
+4
+signal structures. Shrinkage rules are used to calculate the threshold value,
+which are especially effective for all signals with sparse or near-sparse
+representations, where only a small subset of the coefficients represents all or
+most of the signal energy. Thresholding especially creates the region around
+zero where the coefficients are considered negligible. Outside this region, the
+thresholded coefficients are kept to full precision (i.e. without quantization).
+Since the work of Donoho & Johnstone (1994), there has been much research
+on finding thresholds; however a few are specifically designed for images.
+Threshold rules such as universal and minimax are subband independent,
+conversely, Stien s Unbiased Risk Estimator (SURE) and Bayesian are
+subband adaptive threshold rules. Figure 1.2 shows the block diagram for
+image denoising technique using wavelet thresholding.
+Denoised
+Noisy Image
+Image (cid:61481)
+x
+y Wavelet Inverse Wavelet i,j
+i,j
+Transform Thresholding Transform
+Figure 1.2 Block Diagram for Wavelet-Based Image Denoising
+Shrinkage rules are useful for calculating the threshold value. The
+different shrinkage rules are briefed as follows.
+1.1.1.1 Universal shrink
+The universal shrinkage rule was proposed by Donoho & Johnstone
+(1994) as a global rule for one dimensional signal. Regardless of the
+shrinkage function, for a signal of size N, the threshold value is calculated as
+(1.3)
+ (cid:61501) 2logN
+n
+
+5
+The drawbacks of universal shrink are as follows.
+(cid:61623) This method uses a single universal threshold for all the scales,
+and the resulting estimate is very smooth with a pleasant visual
+appearance.
+(cid:61623) Tends to over smooth the signal, thereby losing some details
+(sharp edges) of the original signal, which can result in an
+increased estimation error.
+(cid:61623) Inconsistency may exist between the estimate and the original
+image.
+1.1.1.2 SURE shrink
+SURE shrink is a thresholding technique by applying subband
+adaptive threshold, also proposed by Donoho & Johnstone (1995). A separate
+threshold is computed for each detail subband based upon SURE. Let the
+wavelet coefficients in the jth subband be (cid:61563) Xi:1,2,3,.......n (cid:61565). For the soft
+(cid:61481)
+threshold operatorX (cid:61501) (X ), Stien s Unbiased Risk Estimator is given by
+i i i
+Equation (1.4).
+n
+SURE( ;X) (cid:61501) n(cid:61485)2# (cid:61563) i:| Xi|(cid:61603) (cid:61565) (cid:61483)(cid:61669)min(|Xi|, )2 (1.4)
+1(cid:61501)1
+Threshold value using SURE shrink is given by Equation (1.5).
+ (cid:61501) arg min (SURE( ;X)) (1.5)
+sure
+where denotes the value that minimizes Stein s Unbiased Risk Estimator.
+The SURE shrink method is a hybrid of a universal and the SURE
+threshold, with the choice being dependent on the energy of the particular
+
+6
+sub- band. The SURE threshold is data-driven, does not depend on N
+explicitly and SURE shrink estimates it in a subband adaptive manner. SURE
+shrink has yielded good image denoising performance and comes close to the
+true minimum Mean Squared Error (MSE) of the optimal soft threshold
+estimator.
+1.1.1.3 Minimax shrink
+The threshold value is calculated using minimax principle (Donoho
+& Johnstone, 1998). The minimax estimator is the one that realizes the
+minimum of the maximum MSE obtained for the cost function. The minimax
+threshold is computed by Equation (1.6).
+ = 0.394+0.264log(N) (1.6)
+minimax
+where N is the number of pixels in an image. The minimax threshold does not
+usually give an estimate with a nice visual appearance. However, it has an
+advantage of giving good predictive performance.
+1.1.1.4 Bayes shrink
+The Bayes shrink method (Chang et al 2000) has been attracting
+attention recently as an algorithm for setting different thresholds for every
+subband. The Bayes shrink method is effective for images with Gaussian
+noise. The threshold value using Bayes shrink is calculated using Equation
+(1.7).
+(cid:61481)
+ 2 (1.7)
+ (cid:61501) (cid:61481)n
+BS 2
+x
+(cid:61481) (cid:61481)
+where 2 is the estimate of noise variance and 2 is the estimate of variance
+n x
+of the wavelet sub band. Bayes shrink performs denoising in consistent with
+
+7
+the human visual system that is less sensitive to the presence of noise in the
+vicinity of edges. However, the presence of noise in flat regions of the image
+is perceptually more noticeable by the human visual system. Bayes shrink
+performs little denoising in high activity sub regions to preserve the sharpness
+of edges but completely denoising the flat sub parts of the image.
+1.1.1.4 Shrinkage functions
+Shrinkage functions are used to determine how the threshold is
+applied. Normally, hard thresholding and soft thresholding functions are used
+for denoising process. Hard and soft thresholding with threshold are defined
+as follows. The hard thresholding operator is defined by Equation (1.8).
+(cid:61676)g if g (cid:61502) (1.8)
+D(g, ) (cid:61501) (cid:61677)
+(cid:61678)0 otherwise
+The soft thresholding operator is defined by Equation (1.9).
+(cid:61676)(sgn(g)max(0, g (cid:61485) )) if g (cid:61502) (1.9)
+D(g, ) (cid:61501) (cid:61677)
+(cid:61678)0 otherwise
+where g is the gray scale value of image pixel.
+Hard thresholding is keep or kill procedure and is more
+intuitively appealing, and also it introduces artifacts in the recovered images.
+But soft thresholding is most efficient, and it is also found to yield visually
+more pleasing images (Donoho 1995 and Rao & Bopardikar 1999). Figure 1.3
+shows the hard and soft shrinkage functions.
+
+8
+D(g, )
+D(g, )
+
+Figure 1.3 Hard and Soft thresholding
+1.1.2 Noise Models
+1.1.2.1 Gaussian noise
+Gaussian noise is a statistical noise that has its Probability Density
+Function (PDF) equal to that normal distribution, which is also known as
+Gaussian distribution and has a bell-shaped PDF as shown in Figure 1.4.
+Gaussian noise is evenly distributed over the signal. This means that each
+pixel in the noisy image is the sum of the true pixel value and a random
+Gaussian distributed noise value. The PDF of Gaussian noise is given by
+Equation (1.10).
+(g(cid:61485) )2 (1.10)
+1 (cid:61485)
+PDF (cid:61501) e 2 n 2
+Gaussian
+2 2
+n
+where g is grey level value of image pixel, is the mean of the image and 
+n
+is the noise standard deviation (Gonzalez & Woods 1999). Figure 1.4 shows
+the PDF of Gaussian noise.
+
+9
+P(g)
+g
+Figure 1.4 PDF of Gaussian noise
+1.1.2.2 Impulse noise
+An image is corrupted by impulse noise due to the acquisition or
+transmission error, malfunctioning pixel elements in camera sensors, faulty
+memory locations and more. Impulse noise is always independent and
+uncorrelated to the image pixels and is randomly distributed over the image.
+There are two major impulse noise models used in the literature: 1) salt-and-
+pepper noise model, where noise pixels can have only two values - the highest
+and the lowest value within the dynamic range and 2) uniform impulse noise
+(random valued impulse noise) model where noisy pixels can have any value
+from the dynamic range with equal probability. Image impulse noise reveals
+two key properties without considering its origin. They are (1) only a certain
+percentage of image pixels is contaminated and (2) the intensity value of a
+corrupted pixel is significantly different from other pixels in its neighborhood.
+An image with impulse noise is defined as in Equation (1.11).
+
+10
+(cid:61679)(cid:61676)n , with probability p (1.11)
+ij
+y (cid:61501) (cid:61677)
+ij (cid:61679)x , with probability (1(cid:61485) p)
+(cid:61678) ij
+where n (cid:61646)[L ,L ] is a noisy impulse at the location (i, j). Also, L and
+ij min max min
+L values represent the lowest and the highest pixel intensity values within
+max
+the dynamic range respectively for the case of salt-and-pepper noise. For gray
+scale images, noisy pixels take either 255 (salt value) or 0 (pepper value). So,
+it appears as the black and white spots on the images. The PDF of impulse
+noise is given in Equation (1.12) and in Figure 1.5. For uniform impulse
+noise, the noisy pixels take values from the discrete set n (cid:61646)[L ,L ,....L ]
+ij 1 2 K
+(Gonzalez & Woods 1999).
+(cid:61676)P for g (cid:61501)a (pepper) (1.12)
+PDF (cid:61501)(cid:61677) a
+saltand pepper P for g (cid:61501)b(salt)
+(cid:61678)
+b
+P
+b
+P
+a
+P(g)
+a b
+g
+Figure 1.5 PDF of impulse noise
+1.1.2.3 Rician noise
+In probability theory, the Rice distribution or Rician distribution is
+the probability distribution of the magnitude of a circular bivariate normal
+
+11
+random variable with potentially non-zero mean. Rician noise introduces a
+bias in Magnetic Resonance Imaging (MRI) measurement that can have a
+significant impact on the shapes and orientation of tensors in diffusion tensor
+magnetic resonance imaging. The PDF of Rician noise is given by Equation
+(1.14).
+g g2 (cid:61483)m2 mg (1.14)
+PDF (cid:61501) e ((cid:61485) )I ( )
+Rician 2 2 2 0 2
+n n n
+where is the standard deviation of the Gaussian distribution that underlies
+n
+the Rician distribution noise, m2 = m2+m 2 where m and m are the mean
+l Q l Q
+values of two independent Gaussian components, and I is the modified 0th
+o
+order Bessel function of the first kind given as Equation (1.15).
+1 (1.15)
+I (y) (cid:61501) (cid:61682)eycostdt
+0 2 
+(cid:61485) 
+Note that m and are not the mean value and standard deviation for the
+n
+Rician noise. Figure 1.6 shows the noise-free image and the images corrupted
+by different types of noise.
+1.1.2.4 Speckle noise
+Speckle noise is a multiplicative noise. All coherent imaging
+systems such as laser, acoustics and Synthetic Aperture Radar (SAR) imagery
+are affected by the speckle noise. The source of this noise is attributed to
+random interference between the coherent returns. Fully developed speckle
+noise has the characteristic of multiplicative noise.
+
+12
+(a) (b) (c)
+(e) (f)
+(d)
+Figure 1.6 Images with different types of noise (a) Noise free image;
+(b) with Gaussian noise; (c) with uniform impulse noise;
+(d) with salt-and-pepper noise; (e) with speckle noise;
+(f) with Rician noise.
+1.2 MOTIVATION
+Recently, there has been considerable increase in the casual and
+commercial uses of image and video capturing devices. But the quality of the
+captured images is not desirable in most of the times and requires to be
+improved by software. One of the major causes of the performance
+degradation is the presence of noise. An arbitrary variation of brightness or
+color information in images is referred to as image noise. An image is
+corrupted by noise during acquisition, signal amplification and transmission.
+So, an important problem of image processing is to effectively remove noise
+from an image without sacrificing its features.
+
+13
+It is true that image acquisition techniques like cameras,
+microscopes and various types of scanners (Computed Tomography, MRI)
+have had important developments in the last years, and those images carry
+much less noise than before. However, different images are corrupted by
+different types of noise, such as natural images are corrupted by Gaussian
+noise, ultrasound and SAR images are corrupted by speckle noise, MRI
+images are corrupted by Rician noise and mammograms are corrupted by
+impulse noise. Consequently, image denoising forms a critical first step for
+many applications. A vast literature is found in the field of image denoising
+based on spatial and multiresolution techniques. But both the techniques
+possess their own merits and demerits. Therefore in this thesis, the strengths
+of spatial and multiresolution filters are combined to provide better noise
+reduction with pleasant visual quality and edge preservation. The proposed
+image denoising schemes have three main advantages over the other
+algorithms of similar kind. They are: (i) increase in the Peak Signal to Noise
+Ratio (PSNR) (ii) better edge preservation capability (iii) nice visual quality
+of the denoised image due to the combination of spatial and multiresolution
+technique.
+1.3 AIM AND OBJECTIVES
+This thesis is planned to present four techniques of image denoising
+for the reduction of different types of noise, such as, single noise (Gaussian or
+Speckle or Rician), mixed noise (Uniform impulse and Gaussian noise) and
+universal noise (Uniform impulse or Salt-and-pepper noise or mixture of
+uniform impulse and Gaussian noise or mixture of Salt-and-pepper and
+Gaussian noise) by combining spatial and multiresolution techniques as the
+contributions in image denoising research. The general objectives are
+
+14
+a) to collect an extensive knowledge of various image denoising
+techniques and to provide a framework for the proposed image
+denoising schemes.
+b) to improve the visual quality and edge preservation of denoised
+images using combined spatial and multiresolution filters for
+different types of noise.
+c) to design a new spatial filter by incorporating a local image
+statistic in order to improve the image denoising performance
+and to combine the same with a multiresolution filter.
+d) to identify some of the practical applications of image denoising
+and to apply the proposed methods for solving the same.
+1.4 CLASSIFICATION OF IMAGE DENOISING TECHNIQUES
+Image denoising has been a well-studied problem. The challenge
+facing any denoising algorithm is to suppress noise artifacts while retaining
+finer details and edges in the image. Over the years, researchers have
+proposed many different methods that attempt to achieve these contradictory
+goals. These methods vary widely in their approaches. Figure 1.7 shows the
+classification of image denoising schemes. The techniques of image denoising
+fall into two categories: Spatial domain methods and transform domain
+methods. In this section some of the most popular approaches within each
+category are outlined briefly.
+
+15
+16
+IMAGE DENOISING TECHNIQUES
+SPATIAL DOMAIN TRANSFORM DOMAIN
+LINEAR NON LINEAR WAVELETS RIDGLETS CURVELETS SHEARLETS
+CONTOURLETS
+MULTIWAVELETS FINITE
+UNDECIMATED SLICED
+MEAN FILTER WIENER FILTER R O A R N D K ERED N LO O C N A - L MEDIAN BILATERAL
+TRILATERAL
+COMPLEX COMPLEX NON-
+STANDARD MEAN MEAN MEAN S B T IL A A N T D E A R R A D L T S R T IL A A N T D E A R R A D L COMBINED WITH C S O U N B T S O A U M R P L L E E T D S
+SPATIAL FILTERS
+JOINT
+BILATERAL
+ADAPTIVE
+WEIGHTED MEAN MULTISTAGE TRILATERAL MULTI RESOLUTION
+BILATERAL BILATERAL FILTERING
+WITHOUT WITH FAST
+IMPULSE IMPULSE BILATERAL TRIVARIATE SHRINKAGE
+DETECTOR DETECTOR ADAPTIVE AND JOINT BILATERAL
+BILATERAL
+SWITCHING
+MEDIAN SWITCHING HYBRID SCHEME
+STANDARD BILATERAL
+MEDIAN
+MULTILATERAL
+TRISTATE MULTIRESOLUTION
+MEDIAN MULTILATERAL
+WEIGHTED
+MEDIAN
+MULTISTATE
+MEDIAN
+ADAPTIVE
+MMEDIAN DIRECTIONAL
+MEDIAN
+Figure 1.7 Classification of Image Denoising Schemes
+
+16
+1.4.1 Spatial Domain Techniques
+The term spatial domain refers to the image plane itself and
+approaches in this category are based on direct manipulation of pixels in an
+image. Spatial filters are categorized into linear and non-linear filters.
+1.4.1.1 Linear filters
+A filter is said to be linear, when the output of a filter is a weighted
+sum of the input pixels, i.e. in a linear filter, the output will vary linearly with
+a change in the input. For the linear filters, the relation between input and
+output can be represented by a straight line. The examples for linear filters are
+mean filters, Gaussian filters, Wiener filters etc.
+Mean filter: Mean filter is a simple, intuitive, linear and easy to implement
+method of smoothing images, i.e. reducing the amount of intensity variation
+between one pixel and the next. The mean filter is a simple sliding window
+spatial filter that replaces the center value in the window with the average of
+all the neighboring pixel values including it. It is implemented with a
+convolution mask, which provides a result that is a weighted sum of the
+values of a pixel and its neighbors. This process results in an image with
+reduced sharp transitions and intensities. Because random noise typically
+consists of sharp transitions in intensity levels, the most obvious application
+of smoothing is noise reduction. Since edges are characterized by sharp
+intensity transitions, the averaging filters also smooth the edges of the image.
+So averaging filters have the undesirable side effect of blurring edges. The
+averaging filters are also known as low pass filters. A spatial averaging filter,
+in which all coefficients are equal, is called as box filter (Jain 1989).
+Weighted mean filter: In a weighted mean filter, weighted average
+terminology is used to indicate that pixels are multiplied by different
+
+17
+coefficients, thus giving more importance (weight) to some pixels at the
+expense of others. The distance between the center pixel and the diagonal
+pixels are higher than the distance between the center pixel and immediate
+neighbors. Thus the diagonal pixels are given less weight than the others. The
+basic strategy behind weighing the center pixel the highest and then reducing
+the value of the coefficients as a function of the increasing distance from the
+origin is simply an attempt to reduce the blurring in the smoothing process
+(Jain 1989) .
+Mean and weighted mean filters are useful in reducing the effect of
+Gaussian noise from the images. But the mean and weighted mean filters
+significantly blur the edge structures of the images while suppressing the
+noise (due to their isotropy).
+Wiener filter: The Wiener filter is a noise filter based on Fourier iteration. Its
+main advantage is the short computational time it takes to find a solution. The
+Wiener filtering method requires the information about the spectra of the
+noise and the original signal, and it works well only if the underlying signal is
+smooth. Wiener method implements spatial smoothing, and the selection of
+window size controls the complexity (Jain 1989).
+1.4.1.2 Non-linear filters
+Non-linear filters are not satisfying the linearity property. Non-
+linear filters effectively preserve edges and details of images while methods
+using linear filter tend to blur and distort them. Median filter, bilateral Filter,
+trilateral filter etc, are the examples for the non-linear filters.
+Signal Dependant Rank Ordered Mean (SD-ROM): Abreu et al (1996)
+proposed an image denoising scheme for highly corrupted images based on
+rank ordered mean. In this scheme the nature of the filtering operation is
+
+18
+conditioned on the state variable defined as the output of a classifier. The
+classifier operates on the difference between the input pixel and the remaining
+rank ordered pixels in the sliding window. This method is suitable to restore
+the images corrupted with Gaussian noise and mixed Gaussian and impulse
+noise. But this technique can remove impulse noise more efficiently than the
+mixed noise.
+Non-Local Means (NLM): Buades et al (2005) proposed the non-local
+means algorithm, based on a non-local averaging of all pixels in the image for
+the suppression of Gaussian noise. This filter exploits the repetitive character
+of structures in an image, unlike conventional denoising algorithms, which
+typically operate in a local neighborhood. They also introduced the concept of
+method noise, that is, the difference between the original (always slightly
+noisy) digital image and its denoised version. In the NLM approach, for each
+pixel, the method computes a weighted average of all pixels in the image.
+More weight is given to a pixel if its neighborhood (surrounding pixels) is
+more similar to that of the pixel being denoised. The neighborhood similarity
+measure used in NLM is an L weighted norm. The use of such similarity
+2
+measure sometimes gives the same weight to neighborhoods with similar and
+dissimilar edge patterns to the current neighborhood edge pattern. That is why
+the neighborhood with a dissimilar edge pattern should receive a lower weight
+(or removed all together) to preserve the original edge content that is an
+important indication of perceptual image quality.
+Goossens et al (2004) proposed an improved NLM filter by
+illustrating the NLM algorithm as basically the first iteration of the Jacobi
+optimization algorithm for robustly estimating the noise-free image. Based on
+this insight, additional improvements to the NLM algorithm and also an
+extension to the reduction of colored (correlated) noise are done. For white
+noise, PSNR results of this method are very competitive with the other
+
+19
+methods and the visual quality is also better due to the lower presence of
+artifacts. For correlated noise on the other hand, a significant improvement in
+denoising performance is obtained.
+The superior performance of the NLM algorithm is achieved at the
+cost of higher computational complexity. That is, for a given Pixel Of Interest
+(POI), the standard NLM algorithm computes the distortion between the
+block around the pixel and every other block in the image. Consequently, a lot
+of computation is needed to calculate the distortion between pixel
+neighborhoods. To overcome this limitation, Vignesh et al (2010) devised a
+speed-up technique for the NLM image denoising algorithm based on
+Probabilistic Early Termination (PET). A significant amount of computation
+in the NLM scheme is dedicated to the distortion calculation between pixel
+neighborhoods. This PET scheme adopts a probability model to achieve early
+termination. Specifically, the distortion computation can be terminated and
+the corresponding contributing pixel can be rejected earlier, if the expected
+distortion value is too high to be of significance in weighted averaging.
+The major limitation of mean-based image denoising techniques is
+that most of these methods are useful for reducing Gaussian noise only.
+Impulse noise detection is a critical issue when removing impulse noise and
+mixed noise. Xiong &Yin (2012) proposed a universal denoising framework
+with an impulse detector and non-local means. In this work, they proposed a
+new detection mechanism for universal noise and a universal noise filtering
+framework based on the NLM. The operation is carried out in two stages, i.e.
+detection followed by filtering. For detection, first, the Robust Outlyingness
+Ratio (ROR) is proposed for measuring how impulse like each pixel is, and
+then all the pixels are divided into four clusters according to the ROR values.
+Second, different decision rules are used to detect the impulse noise based on
+the absolute deviation to the median in each cluster. In order to make the
+
+20
+detection results more accurate and more robust, the from-coarse-to fine
+strategy and the iterative framework are used. In addition, the detection
+procedure consists of two stages, i.e. the coarse and fine detection stages. For
+filtering, the NLM are extended to the impulse noise by introducing a
+reference image. Then, a universal denoising framework is proposed by
+combining the new detection mechanism with the NLM (ROR-NLM). The
+noise detector used in this algorithm is superior to most existing detectors,
+and the ROR-NLM produces excellent results and outperforms most existing
+filters for different noise models.
+Median filter: The median filter (Tukay 1971) is a non-linear digital filtering
+technique used to remove noise similar to the mean filter. However, it often
+does a better job than the mean filter by preserving useful detail in the image.
+This class of filter belongs to the class of edge preserving smoothing filters.
+These filters smooth the data while keeping the small and sharp details. The
+median is just the middle value of all the values of the pixels in the
+neighborhood. This is not the same as the average (or mean); instead, the
+median has half the values in the neighborhood larger and half smaller. The
+median is a stronger "central indicator" than the average. Like the mean filter,
+the median filter considers each pixel in the image in turn and looks at its
+nearby neighbors to decide whether or not it is representative of its
+surroundings. Instead of simply replacing the pixel value with the mean of
+neighboring pixel values, it replaces it with the median of those values.
+The median is calculated by first sorting all the pixel values from
+the surrounding neighborhood into numerical order and then replacing the
+pixel being considered with the middle pixel value. The median filter is a non-
+linear tool, while the average filter is a linear one. In smooth, uniform areas of
+the image, the median and the average will differ by very little. The median
+filter removes noise, while the average filter just spreads it around evenly.
+
+21
+The performance of median filter is particularly better for removing impulse
+noise than average filter. Although median filter is a useful non-linear image
+smoothing and enhancement technique, it also has some disadvantages. The
+median filter removes both the noise and the fine detail since it cannot
+identify the difference between the two. Anything relatively small in size
+compared to the size of the neighborhood will have minimal affect on the
+value of the median and will be filtered out. In other words, the median filter
+cannot distinguish fine detail from noise. To obtain improved denoising
+performance, various generalized and modified median-based filters have
+been proposed.
+Huang et al (1979) proposed a fast algorithm for two dimensional
+median filtering. It is based on storing and updating the gray level histogram
+of the picture elements in the window. The algorithm is much faster than
+conventional sorting methods. In the traditional median filter, the average
+number of comparisons to obtain the median value of m n numbers is
+proportional to mn. In the fast algorithm, it requires only (2n+10)
+comparisons.
+Nieminen et al (1987) proposed a new class of median type filters
+for image processing. In this filters, linear Finite Impulse Response (FIR)
+substructures are used in conjunction with the median operation. The root
+signals and noise attenuation properties of the FIR median hybrid filters are
+analyzed and compared to representative edge preserving filtering operations.
+The concept of multilevel median operation is introduced to improve the
+detail preserving property of conventional median and the FIR-median hybrid
+filters. In the multilevel filters, there exists a tradeoff between noise
+attenuation and detail preservation. The analysis and examples indicate that
+FIR-median hybrid filters preserve details better and are computationally
+
+22
+much more efficient than the conventional median and the K-nearest neighbor
+averaging filters.
+Weighted median filter: Brownrigg (1984) proposed weighted median filter
+as a generalization of the standard median filter, where a nonnegative integer
+weight is assigned to each position in the filter window. It belongs to the
+broad class of non-linear filters called stack filters. An N-length weighted
+median filter can be described by N parameters and implemented using a
+sorting operation with the same order of computations as the same size
+median filter. On the other hand, weighted median filters offer much greater
+flexibility in design specifications than the median filter. The weights control
+the filtering behavior.
+Ko & Lee (1991) proposed center weighted median filter as the
+special case of weighted median filters, in which more weight is given to the
+central value of the window, and therefore it is easier to design and implement
+than general weighted median filters. This filter can preserve image details
+while suppressing additive white and /or impulse type noise. Yin et al (1996)
+reviewed the theory and major applications of weighted median filters. They
+assessed the behavior and performance of weighted median filters based on
+their deterministic and statistical properties. To demonstrate the effectiveness
+of weighted median operations, they reviewed several important applications
+including speech processing, image and image sequence restoration,
+differential pulse code modulation coding and quincunx coding, scan rate up
+conversion in normal television and high definition television systems.
+Adaptive median filter: To overcome the limitation of traditional median
+filter, an adaptive median filtering has been applied widely as an advanced
+method compared with standard median filtering. The adaptive median filter
+performs spatial processing to determine which pixels in an image have been
+affected by impulse noise. It classifies pixels as noise by comparing each
+
+23
+pixel in the image to its surrounding neighbor pixels. The size of the
+neighborhood is adjustable, as well as the threshold for the comparison. A
+pixel that is different from a majority of its neighbors, as well as being not
+structurally aligned with those pixels to which it is similar, is labeled as
+impulse noise. These noise pixels are then replaced by the median pixel value
+of the pixels in the neighborhood that have passed the noise labeling test
+(Gonzalez & Woods 1999).
+Chen & Wu (2001a) proposed adaptive center weighted median
+filter for the reduction of random valued impulse noise and fixed valued
+impulse noise. In this approach, an operator forms estimates based on the
+difference between the current pixel and the outputs of Center Weighted
+Median (CWM) filters with varied center weights. The ultimate output is
+switched between the median and the current pixel itself.
+Switching median filter: Since the above-said impulse noise filters are
+uniformly implemented across the image without considering whether the
+current pixel is noise-free or not, this would unavoidably alter the intensities
+and remove the image details contributed from uncorrupted pixels and cause
+image quality degradation. In order to deal with this problem, one solution is
+to introduce a noise detection mechanism, prior to filtering, to identify the
+corrupted pixels and, meanwhile, leaving the uncorrupted pixels unaltered. By
+incorporating such noise detection mechanism into the median filtering
+framework, Sun & Neuvo (1994) proposed switching median filter, and it has
+been shown to be simple and yet more effective than uniformly applied
+median-based methods. In this work, the switching procedure based on the
+local measurements of impulses called impulse detection, is used. A median
+and weighted median-based impulse detector is devised and the relevant
+properties are discussed. By using a test image, it is proved that this procedure
+
+24
+yields an output image which is significantly better than those of median,
+weighted median and optimal stack filters (Coyle et al 1989).
+Wang & Zhang (1999) proposed a progressive switching median
+filter for the removal of impulse noise from highly corrupted images. This
+algorithm is developed in two steps: 1) impulse detection and 2) noise
+filtering. Both the impulse detection and the noise filtering procedures are
+progressively applied through several iterations. The noise pixels processed in
+the current iteration are used to help the process of the other pixels in the
+subsequent iterations. A main advantage of such a method is that some
+impulse pixels located in the middle of large noise spots can also be properly
+detected and filtered. Therefore, better restoration results are obtained
+especially for the cases where the images are highly corrupted.
+Eng & Ma (2001) proposed noise adaptive soft switching median
+filter to achieve much improved filtering performance in terms of
+effectiveness in removing impulse noise while preserving signal details and
+robustness in combating noise density variations. This filtering scheme
+classifies each pixel to be an uncorrupted pixel, isolated impulse noise, non-
+isolated impulse noise or image object s edge pixel. According to the pixel
+type identified, no filtering (or identity filter) or Standard Median (SM)
+filter or fuzzy weighted median filter is employed.
+Akkoul et al (2010) proposed a new adaptive switching median
+filter, in which the threshold is computed locally from image pixels intensity
+values in a sliding window using weighted statistics. This filter has the same
+general structure as the switching median filter except that the threshold is not
+an a priori choice. In this scheme the weighted mean value and the weighted
+standard deviation are estimated in the current window. The weights are the
+inverse of the distance between the weighted mean value of pixels in a given
+
+25
+window and the considered pixel. As a result, the determination of the
+statistics from which the threshold is derived is not corrupted by the impulse.
+Under the framework of switching median filtering, Duan & Zang
+(2010) proposed a highly effective algorithm for impulse noise detection
+aiming at providing solid basis for subsequent filtering. This algorithm
+consists of two iterations to make the decision as accurate as possible. Two
+robust and reliable decision criteria are proposed for each iteration. The false
+alarm rate and miss detection rate of this algorithm are very low and
+substantially outperform the existing state-of-the-art algorithms. Also, this
+algorithm is simpler and easy to implement as it has uncomplicated structure
+and fewer codes.
+Wang & Lu (2011) proposed an efficient switching median filter
+based on local outlier factor. This image denoising scheme is accomplished
+by two steps. The first step is the noisy pixels are detected by Local Outlier
+Factor incorporating with Boundary Discriminative Noise Detection
+(LOFBDND). Then, the detected impulses are removed by replacing them
+with the weighted mean of its neighbors in the filtering window based on
+weighted median filter. LOFBDND does not need an a priori threshold as in
+the case in classical switching median filter to detect noisy pixels. Instead,
+threshold is computed from the mean of LOF value of local pixels and two
+decision boundaries in a sliding window. This algorithm provides less miss
+detection rate and false detection rate.
+Fabijanska & Sankowski (2011) implemented a noise adaptive
+switching median-based filter for impulse noise removal from extremely
+corrupted images. This algorithm is a switching filter which identifies the
+noisy pixels and then corrects them by using median filter. In this filter, noisy
+pixels are identified by the analysis of local intensity extrema with accuracy
+close to 99% for a wide range of noise densities. Esakkirajan et al (2011)
+
+26
+proposed a modified decision-based unsymmetrical trimmed median filter
+algorithm for the restoration of gray scale and color images that are highly
+corrupted by salt-and-pepper noise. This algorithm replaces the noisy pixel by
+trimmed median value when other pixel values, 0 s and 255 s are present in
+the selected window, and when all the pixel values are 0 s and 255 s, then the
+noise pixel is replaced by mean value of all the elements present in the
+selected window. This filtering scheme is best suited for low, medium and
+high levels of noise on both gray scale and color images.
+Tri-state median filter: Chen et al (1999) proposed a novel non-linear filter
+called tri-state median filter for preserving image details while effectively
+suppressing impulse noise. In tri-state median filter, the standard median filter
+and the center weighted median filter are incorporated into a noise detection
+framework to determine whether a pixel is corrupted, before applying filtering
+unconditionally. Noise detection is realized by an impulse detector, which
+takes the outputs from the standard median filter and center weighted median
+filters and compares them with the origin or center pixel value in order to
+make a tri-state decision. An attractive merit of the tri-state median filtering
+scheme is that it provides an adaptive decision to detect local noise simply
+based on the outputs of these filters. As a result, impulse noise can be
+removed for those corrupted pixels through standard median or center
+weighted median filtering. For those uncorrupted pixels identified, they
+remain unchanged in order to preserve the local image details. Consequently,
+the tradeoff between suppressing noise and preserving detail is well balanced.
+Multi state median: Chen & Wu (2001 b) proposed a generalized framework
+of median-based switching schemes, called Multi State Median (MSM) filter.
+By using a simple thresholding logic, the output of the MSM filter is
+adaptively switched among those of a group of CWM filters that have
+different center weights. As a result, the MSM filter is equivalent to an
+
+27
+adaptive CWM filter with a space varying center weight which is dependent
+on local signal statistics. Zhang & Karim (2002) developed a new impulse
+detector for switching median filters based on the minimum absolute value of
+four convolutions obtained using one dimensional Laplacian operators. With
+this impulse detector, the number of compare/swap operations is much
+smaller than the other median based filters.
+Directional weighted median filter: Dong & Xu (2007) proposed a new
+directional weighted median filter. The known median-based denoising
+methods tend to work well for restoring the images corrupted by random
+valued impulse noise with low noise level, but poorly for highly corrupted
+images. In this work a new impulse detector, which is based on the
+differences between the current pixel and its neighbors aligned with four main
+directions, is proposed. Then, it is combined with the weighted median filter
+to get a new Directional Weighted Median (DWM) filter. It is shown that this
+filter not only provides better performance of suppressing impulse with high
+noise level but also preserves more detail features, even thin lines. This work
+is also extended to restoring corrupted color images with better performance.
+Miscellaneous filters: Pok et al (2003) proposed a decision-based, signal
+adaptive median filtering algorithm for removal of impulse noise. This
+algorithm achieves accurate noise detection and high Signal to Noise Ratio
+(SNR) measures without smearing the fine details and edges in the image.
+The notion of homogeneity level is defined for pixel values based on their
+global and local statistical properties. The co-occurrence matrix technique is
+used to represent the correlations between a pixel and its neighbors and to
+derive the upper and lower bound of the homogeneity level. Noise detection is
+performed at two stages: noise candidates are first selected using the
+homogeneity level and then a refining process follows to eliminate false
+detections. The noise detection scheme does not use a quantitative decision
+
+28
+measure, but uses qualitative structural information, and it is not subject to
+burdensome computations for optimization of the threshold values. Empirical
+results indicate that this scheme performs significantly better than the other
+median filters, in terms of noise suppression and detail preservation.
+Crnojevic et al (2004) proposed a new method for impulse noise
+removal, where a robust estimator of the variance, Median of the Absolute
+deviations from the Median (MAD), is modified and used to efficiently
+separate noisy pixels from the image details. The algorithm is free of varying
+parameters, requires no previous training or optimization and successfully
+removes all types of impulse noise. The pixel-wise MAD concept is
+straightforward, low in complexity and achieves high filtering performance.
+Chan et al (2005) developed a filtering scheme to remove salt-and-
+pepper noise by median type noise detectors and detail-preserving
+regularization. It is a two-phase scheme for removing salt-and-pepper impulse
+noise. In the first phase, an adaptive median filter is used to identify pixels
+which are likely to be contaminated by noise (noise pixels). In the second
+phase, the image is restored using a specialized regularization method that
+applies only to those selected noise pixels. This image denoising scheme can
+remove salt-and-pepper noise with a noise level as high as 90% and also it can
+preserve the texture, details and edges of an image.
+Luo (2005) proposed a new impulse noise detection algorithm,
+which can successfully remove impulse noise from corrupted images while
+preserving image details. The impulse detection algorithm is combined with
+median filtering to achieve noise removal. The main advantage of the
+proposed algorithm is that it can detect the impulse noise with high accuracy
+while reducing the probability of detecting image details as impulses. Also, it
+can be applied iteratively to improve the quality of restored images. It is
+efficient and low in complexity. Furthermore, it requires no previous training.
+
+29
+It is proved that the proposed approach significantly outperforms many well-
+known techniques.
+Dong et al (2007) proposed a new local image statistic named rank
+ordered logarithmic difference based on rank ordered absolute difference to
+distinguish the noisy pixels and noise-free pixels to achieve accurate noise
+detection. The new local statistic is combined with the detail-preserving
+regularization to obtain a new two-phase method to remove random-valued
+impulse noise. Srinivasan & Ebenezer (2007) proposed a decision-based
+algorithm for removal of high density impulse noises. This algorithm has been
+proposed to address two problems, namely blurring of images for large
+window sizes and poor noise removal for smaller window sizes, which are
+commonly encountered in switching median filters. In switching median
+filters, each and every pixel is processed and is replaced by the median of its
+neighborhood values. The decision-based algorithm processes the corrupted
+image by first detecting the impulse noise. The detection of noisy and noise-
+free pixels is decided by checking whether the value of a processed pixel
+element lies between the maximum and minimum values that occur inside the
+selected window. This is because the impulse noise pixels can take the
+maximum and minimum values in the dynamic range (0, 255). If the value of
+the pixel processed is within the range, then it is an uncorrupted pixel and left
+unchanged. If the value does not lie within this range, then it is a noisy pixel
+and is replaced by the median value of the window or by its neighborhood
+values. Due to this procedure the computation time is reduced.
+Bilateral filter: Tomasi & Manduchi (1998) proposed a bilateral filter to
+retain the edges in denoising. Bilateral filter, representing a large class of non-
+linear filters, is a non-iterative and local approach to edge preserving
+Gaussian noise smoothing. It takes into account both geometric similarity and
+photometric similarity of neighboring pixels by computing a weighted
+
+30
+average of pixel values which decays with both space and intensity difference
+from the central pixel. Due to its intensity selective filtering, it avoids edges
+diffusing but effectively suppresses the noise. The bilateral filter is used to
+smooth out noise while maintaining edge detail by being more selective in the
+pixels allowed to contribute to the weighted sum. The filter works by
+replacing the current value of a focal pixel with the bilaterally weighted sum
+of pixels in its immediate area. The bilateral weights are calculated so that
+pixels on the same side of an edge contribute to the new focal pixel value,
+while those on the opposing side effectively do not contribute, thus help in
+maintaining the edges.
+Elad (2002) shows that the bilateral filter also emerges from the
+Bayesian approach, as a single iteration of some well-known iterative
+algorithm and also shows how the bilateral filter can be improved and
+extended to treat more general reconstruction problems. Barash (2002)
+developed a fundamental relationship between bilateral filtering, adaptive
+smoothing and the non-linear diffusion equation. He suggested that the nature
+of bilateral filtering resembles that of anisotropic diffusion. It is therefore
+suggested the two are related and a unified viewpoint can reveal the
+similarities and differences between the two approaches. Adaptive smoothing
+serves as a link between the two approaches, each of which can be viewed as
+a generalization of the former. The relationship that was established reveals a
+basic connection between non-linear digital image filters and the non-linear
+diffusion equation.
+Joint bilateral filter: Petschnigg et al (2004) proposed a joint bilateral filter
+to improve the quality of no-flash image using the details in the flash image.
+Multistage bilateral filter: Kao & Chen (2005) proposed a multistage
+bilateral filter and color image enhancement. In this work, a multistage
+processing approach integrates two types of noise filtering algorithms to work
+
+31
+with two types of edge detection and one edge enhancement stage. This
+approach considers different characteristics of noise and edges by applying
+different algorithms to accommodate respective properties. The design
+concepts come from the fact that the images are usually corrupted by many
+noise sources. It is unlikely to be able to use a simple or one stage algorithm
+to solve all of the problems. The noise as well as edge properties are analyzed,
+and suitable color space is selected for operating the image data. This
+procedure provides the improved image quality for the images corrupted by
+Gaussian like noise.
+Fast bilateral filter: Guarnieri et al (2006) proposed a fast bilateral filter for
+edge preserving smoothing to reduce the computational cost of the traditional
+bilateral filter.
+Adaptive bilateral filter: Zhang & Allebach (2008) proposed an adaptive
+bilateral filter for enhancing the sharpness and noise removal. This method
+sharpens an image by increasing the slope of the edges without producing
+overshoot or undershoots. It enhances the edge slope by transforming the
+histogram via a range filter with adaptive offset and width. The offset and the
+width of the range filter depend on the local image structure, classified
+according to the output of the Laplacian of Gaussian operator applied to the
+degraded image. The parameters are optimized with a training procedure. The
+images restored by this filter are significantly sharper than those restored by
+the traditional bilateral filter.
+Multilateral filter: Yu et al (2008) proposed a third weighting function based
+on the energy of steerable filters and applied an improved version of the
+bilateral filter, named as multilateral filtering, to denoise runway images.
+Switching bilateral filter: Lin et al (2010) proposed a switching bilateral
+filter with a texture / noise detector for universal noise removal. This filtering
+
+32
+scheme can be used to reduce impulse noise, Gaussian noise and the mixture
+of the two without adding another weighting function. Switching bilateral
+filter is implemented in two stages: detection followed by filtering. For
+detection, the Sorted Quadrant Median Vector (SQMV) scheme, which
+includes important features such as edge or texture information, is used. This
+information is utilized to allocate a reference median from SQMV, which is in
+turn compared with a current pixel to classify it as impulse noise, Gaussian
+noise or noise-free. The range filter inside the bilateral filter switches between
+the Gaussian and impulse modes depending upon the noise classification
+result. In addition, the computational complexity of switching bilateral filter is
+significantly less than that of other mixed noise filters.
+Trilateral filter: Choudhury & Tumblin (2003) introduced a trilateral filter
+for high contrast images and meshes as a single-pass non-linear filter for edge
+preserving smoothing and visual detail removal for N- dimensional signals in
+computer graphics, image processing and computer vision applications.
+Garnett et al (2005) proposed another trilateral filter by introducing a local
+image statistic into the bilateral filter for identifying noise pixels in images
+corrupted with impulse noise of random values. The local statistic used here is
+Rank Ordered Absolute Difference (ROAD). The intensity difference
+between a center pixel and its most similar neighbors is quantified by the
+ROAD values. Trilateral filter is useful for the reduction of Gaussian noise,
+uniform impulse noise and the mixture of the two. Kao et al (2007) proposed
+a pipelined architecture design for trilateral noise filter for reducing the time
+complexity problem of conventional trilateral filter. The main issue of
+applying such a powerful noise filter on real time imaging systems is its
+extremely high time complexity. In this work, bitwise operation for ROAD
+calculation and piecewise linear approximation for exponential function
+evaluation are used. Therefore, the performance of this time-consuming
+operations is improved considerably.
+
+33
+Adaptive trilateral filter: Jain (2009) proposed an adaptive trilateral filter by
+employing ROAD and Rank Ordered Logarithmic Difference (ROLD)
+statistic. The ROAD is already a good statistic to identify impulse noise pixels
+in an image, but for random-valued impulse noise, some noisy pixels may
+have intensity values close to their surrounding pixels. In such a case, the
+ROAD value of the pixel may not be large enough for distinguishing it from
+the noise free-pixels. To improve ROAD statistic, logarithmic function is used
+and is named ROLD function.
+All the spatial domain filters are suffering by a few limitations as
+listed below:
+(cid:61623) The spatial domain filtering needs the spatial convolution to
+reduce the noise. Thus the time requirement is more.
+(cid:61623) They cannot deal with the frequency information.
+1.4.2 Transform Domain Techniques
+Mathematical transformations are applied to signals to obtain
+further information from the signal that is not readily available in the signal in
+spatial domain. The main motivation of denoising in transform domain is that
+in the transformed domain, it may be possible to separate image and noise
+components. The basic principle behind most transform domain denoising
+methods is shrinkage-truncation (hard thresholding) or scaling (soft
+thresholding) of the transform coefficients to suppress the effects of noise. For
+such thresholding, the challenge is to develop a suitable coefficient mapping
+operation that does not sacrifice the details in the image. The final denoised
+image is obtained by performing an inverse transform on the shrunk
+coefficients. Apart from the choice of the thresholding operator, the choice of
+the transform domain is also critical. In the image processing literature, a
+
+34
+variety of such transform domains or bases have been proposed such as
+wavelets, ridgelets, curvelets, contourlets, shearlets etc. Of the many
+transform bases used in the literature, the space-frequency localization
+property of the wavelet domain makes it the most popular choice for image
+denoising. The wavelet transform s energy compactness helps greatly in
+denoising. Energy compactness refers to the fact that most of the signal
+energy is contained in a few large wavelet coefficients, whereas a small
+portion of the energy is spread across a large number of small wavelet
+coefficients. These coefficients represent details as well as high frequency
+noise in the image. By appropriately thresholding these wavelet coefficients,
+image denoising is achieved while preserving fine structures in the image.
+Multiresolution analysis studies the signal at different frequencies
+with different resolutions. Multiresolution methods are based on image
+transformations that reduce image resolution and they are able to segment
+objects of different sizes depending on the chosen resolution. Mallat (1989)
+proposed a theory for multiresolution signal decomposition. Multiresolution
+representations are very effective for analyzing the information content of
+images. A multiresolution representation provides a simple hierarchical
+framework for interpreting the image information. At different resolutions,
+the details of an image generally characterize different physical structures of
+the scene. At a coarse resolution, these details correspond to the larger
+structures which provide the image context . It is therefore natural to analyze
+first the image details at a coarse resolution and then gradually increase the
+resolution.
+Wavelet Transform: Wavelet transform is the first transform technique used
+for MRA. Wavelets are mathematical functions that cut up signal into
+different frequency components and then study each component with a
+resolution matched to its scale. Using wavelet transform, the transformed
+
+35
+signal is a function of two variables, translation and scale parameters. It
+provides time-frequency representation of an image.
+A vast literature has emerged till date on image denoising via
+wavelet thresholding or shrinkage. The wavelet thresholding first developed
+by Donoho & Johnstone (1994) is an important milestone in image denoising.
+Threshold is used to distinguish the noisy coefficients from true image
+coefficients. The threshold value calculated using this technique is known as
+visu shrink and also called as universal threshold which is based on the noise
+standard deviation and the number of samples N. For image denoising,
+n
+universal thresholding is known to yield overly smoothed images. This is
+because its threshold choice can be unwarrantedly large due to its dependence
+on the number of samples N, which is more than 105for a typical test image of
+size 512 512.
+Donoho & Johnstone (1995) proposed a threshold selection called
+as SURE shrink based on the method of Stein s Unbiased Risk Estimator. It is
+a subband adaptive threshold technique. A separate threshold is computed for
+each subband based on SURE. The SURE shrink is a local thresholding
+method having different thresholds for different levels. The SURE method
+has serious drawbacks in the situation of extreme sparsity of the wavelet
+coefficients. Therefore, a hybrid scheme derived from the universal threshold
+and SURE shrink is used at times. However, the method can still risk the
+threshold selection into a universal threshold, which could inevitably over
+smooth the restored image unnecessarily.
+Gao & Bruce (1997) proposed a new shrinkage scheme named
+firm, which generalizes the hard and soft shrinkage proposed by Donoho
+(1995). The minimax thresholds are derived and provide formulas for
+computing the point-wise variance, bias and risk for wave shrink with firm
+
+36
+shrinkage. They studied the properties of the shrinkage functions and
+demonstrate that firm shrinkage offers advantages over both hard shrinkage
+(uniformly smaller risk and less sensitivity to small perturbations in the data)
+and soft shrinkage (smaller bias and overall L risk).
+2
+Mihcak et al (1999) proposed a simple spatially adaptive statistical
+model for wavelet image coefficients and applied it to image denoising. In
+this work, wavelet image coefficients are modeled as zero mean Gaussian
+random variables with high local correlation. A marginal prior distribution on
+wavelet coefficients variances is assumed and estimated using an approximate
+maximum a posteriori probability rule. Then approximate minimum MSE
+estimation procedure is applied to restore the noisy wavelet image
+coefficients.
+Chang et al (2000) formulated an adaptive data driven threshold
+called Bayes shrink for image denoising via wavelet soft thresholding. The
+threshold is derived in a Bayesian framework and is used on the wavelet
+coefficients, which are the generalized Gaussian distribution widely used in
+image processing applications. This threshold is simple and closed form, and
+it is adaptive to each subband because it depends on data driven estimates of
+the parameters.
+Most simple non-linear thresholding rules for wavelet-based
+denoising assume that the wavelet coefficients are independent. But the
+wavelet coefficients of natural images have significant dependency. Based on
+this dependency, Sendur & Selesnick (2002a) proposed a bivariate shrinkage
+function for wavelet-based denoising. They proposed a new heavy tailed
+bivariate PDF to model the statistics of wavelet coefficients, and a simple
+non-linear threshold function (shrinkage function) is derived from the PDF
+using Bayesian estimation theory. The new shrinkage function does not
+assume the independence of wavelet coefficients.
+
+37
+The performance of image denoising algorithms using Wavelet
+transforms can be improved significantly by taking into account the statistical
+dependencies among wavelet coefficients as demonstrated by several
+algorithms presented in the literature. In the previous work of Sendur &
+Selesnick (2002 a), a simple bivariate shrinkage rule is described using a
+coefficient and its parent. To improve the performance, Sendur & Selesnick
+(2002 b) used simple models by estimating model parameters in a local
+neighborhood. This work presented a locally adaptive denoising algorithm
+using the bivariate shrinkage function.
+Hawwar & Reza (2002) proposed a new image denoising technique
+in the wavelet transform domain for multiplicative noise reduction. This
+approach does not require prior modeling of either the image or the noise
+statistics. It uses the variance of the detail wavelet coefficients to decide
+whether to smooth or to preserve these coefficients. The approach takes an
+advantage of wavelet transform property in generating three detail sub-images
+each providing specific information with certain feature directivity. This
+allows the ability to combine information provided by different detail sub-
+images to direct the filtering operation. The algorithm uses the hypothesis test
+based on distribution to decide whether detail wavelet coefficients are due to
+image related features or they are due to noise. The effectiveness of this
+technique is tested for orthogonal as well as biorthogonal mother wavelets in
+order to study the effect of the smoothing process under different wavelet
+types.
+Portilla et al (2003) proposed an image denoising method based on
+a statistical model of the coefficients of an over complete multiscale-oriented
+basis. Neighborhoods of coefficients at adjacent positions and scales are
+modeled as the product of two independent random variables: a Gaussian
+vector and a hidden positive scalar multiplier. The latter modulates the local
+
+38
+variance of the coefficients in the neighborhood and is thus able to account
+for the empirically-observed correlation between the coefficients amplitudes.
+Under this model, the Bayesian least squares estimate of each coefficient
+reduces to a weighted average of the local linear estimates the over all
+possible values of the hidden multiplier variable.
+Ray & Mallick (2003) proposed a Bayesian transformation model
+for wavelet shrinkage. Wavelet shrinkage estimators, in general, make the
+additive normal noise assumption and disregard the non-linear nature of
+contamination. In this work, Bayesian wavelet shrinkage estimators (based on
+the power transformations in the linear model) to accommodate a broad class
+of noise models in image processing applications are developed. The
+widespread additive model, the product models common in imaging (such as
+in SAR imagery), as well as noise that may exist in the middle of these two
+extremes are intended to admit under one roof. Careful prior elicitation in this
+model, such as the simultaneous assignment of mixture priors for wavelet
+coefficients and the transformation, imparts flexibility and ample insight into
+the underlying structure. The model permits estimation with unknown noise
+structure for reasonably unimodal and well-behaved (on the tails)
+distributions, wherein it can outperform common shrinkage estimators.
+Extensions with multiple transformations and Markov random field priors are
+also considered, for adaptation to local variations in contamination. Modern
+Markov Chain Monte Carlo (MCMC) Bayesian computation has been used
+for simulations and several examples are reported in this work.
+Chen et al (2004) proposed image denoising based on employing
+neighboring coefficients called neigh shrink. This approach is valid because a
+large wavelet coefficient will probably have large wavelet coefficients as its
+neighbors. Experimental results show that neigh shrink is better than the
+
+39
+Wiener filter and the conventional wavelet denoising approaches, Visu shrink
+and SURE shrink.
+Balster et al (2005) proposed a selective wavelet shrinkage
+algorithm for digital image denoising. This denoising method involves a two-
+threshold validation process for real time selection of wavelet coefficients.
+The two threshold criteria select wavelet coefficients based on their absolute
+value, spatial regularity and regularity across multiresolution scales. This
+algorithm takes image features into consideration in the selection process.
+This is based on the fact that statistically, most images have regular features
+resulting in connected subband coefficients. Therefore, the resulting subbands
+of wavelet transformed images in large part do not contain isolated
+coefficients. In this algorithm, coefficients are selected due to their magnitude
+and only subsets of those selected coefficients which exhibit a spatially
+regular behavior remain for image reconstruction. Therefore, two thresholds
+are used in the coefficient selection process. The first threshold is used to
+distinguish coefficients of large magnitude and the second is used to
+distinguish coefficients of spatial regularity. This procedure is
+computationally efficient to facilitate real time image processing applications.
+Pizurica & Philips (2006) developed three novel wavelet domain
+denoising methods for subband adaptive, spatially adaptive and multi-valued
+image denoising. The core of this approach is the estimation of the probability
+that a given coefficient contains a significant noise-free component called as
+ signal of interest. In this respect, the cases where the probability of signal
+presence is (1) fixed per subband (2) conditioned on a local spatial context
+and (3) conditioned on information from multiple image bands are analyzed.
+All the probabilities are estimated assuming a generalized Laplacian prior for
+noise free subband data and additive white Gaussian noise. The results
+revealed that the new subband adaptive shrinkage function outperforms
+
+40
+Bayesian thresholding approaches in terms of MSE. The spatially adaptive
+version of the proposed method yields better results than the existing spatially
+adaptive ones of similar and higher complexity. The performance on color
+and on multispectral images is superior with respect to recent multiband
+wavelet thresholding.
+Luisier & Blu (2007) proposed a new SURE approach to image
+denoising based on interscale correlations. This method introduces a new
+approach to orthonormal wavelet image denoising. In this image denoising
+technique, instead of postulating a statistical model for the wavelet
+coefficients, the denoising process is parameterized as a sum of elementary
+non-linear processes with unknown weights. Then an estimate of the MSE
+between the clean image and the denoised one is minimized. The key point of
+this procedure is a very accurate, statistically unbiased, MSE estimate - SURE
+- that depends on the noisy image alone and not on the clean one. Like the
+MSE, this estimate is quadratic in the unknown weights and its minimization
+amounts to solving a linear system of equations. The existence of this a priori
+estimate makes it unnecessary to devise a specific statistical model for the
+wavelet coefficients, and these coefficients are not considered random
+anymore.
+Blu & Luisier (2007) proposed a new approach to image denoising,
+based on the image domain minimization of an estimate of the MSE-SURE.
+To make this approach practical, the denoising process is expressed as a linear
+combination of elementary denoising processes-Linear Expansion of
+Thresholds (LET). It is shown that using the SURE and LET principles,
+denoising algorithm merely amounts to solving a linear system of equations
+which is obviously fast and efficient. This SURE-LET strategy is
+computationally very efficient because minimizing the SURE for the
+
+41
+unknown weights gives rise to a mere linear system of equations, which in
+turn allows considering processes described by quite a few parameters.
+Yan et al (2008) proposed a new interscale and intrascale
+orthonormal wavelet thresholding for SURE-based image denoising. The
+interscale SURE-based approach introduced by Luisier is not very effective
+for those images that have substantial high frequency contents. To solve this
+problem, an effective integration of the intrascale correlations within the
+interscale SURE-based approach is introduced in this work. It is shown that
+the consideration of both the intrascale and interscale dependencies of wavelet
+coefficients brings more denoising gains than those obtained with the
+interscale SURE-based approach, especially for denoising of images that have
+substantial textures.
+Luisier & Blu (2008) proposed SURE-LET multichannel image
+denoising which is a vector/ matrix extension of the previous denoising
+algorithm initially developed for grayscale images, in order to efficiently
+process multichannel (e.g., color) images. The proposed wavelet thresholding
+function is point- wise and depends on the coefficients of the same location in
+the other channels, as well as on their parents in the coarser wavelet subband.
+A nonredundant, orthonormal, wavelet transform is first applied to the noisy
+data, followed by the (subband dependent) vector valued thresholding of
+individual multichannel wavelet coefficients which are finally brought back to
+the image domain by inverse wavelet transform. This procedure gives better
+denoising results and even the number of channels increases.
+Multiwavelets: Geronimo et al (1994) proposed multiwavelets, realizable as
+matrix-valued filter banks leading to wavelet bases by using more than one
+scalar functions. The multiwavelets have several advantages over traditional
+wavelets. Multiwavelets differ from scalar wavelet systems in requiring two
+or more input streams to the multiwavelet filter bank. The features such as
+
+42
+short support, orthogonality, symmetry and vanishing moments are known to
+be important in signal processing. A scalar wavelet cannot possess all these
+properties at the same time. On the other hand, a multiwavelet system can
+simultaneously provide perfect reconstruction while preserving length
+(orthogonality), good performance at the boundaries (via linear phase
+symmetry) and a high order of approximation (vanishing moments). Thus,
+multiwavelets offer the possibility of superior performance for image
+processing applications compared with scalar wavelets.
+Strela et al (1999) proposed the application of multiwavelet filter
+banks to image denoising and image compression. They examined the use of
+multiwavelets in a filter bank setting for discrete time signal and image
+processing. They described two methods (repeated row and approximation/
+deapproximation) for obtaining a vector input stream from a one- dimensional
+signal. Algorithms for symmetric extension of signals at boundaries are then
+developed and naturally integrated with approximation-based preprocessing.
+They described an additional algorithm for multiwavelet processing of two-
+dimensional signals, two rows at a time and develop a new family of
+multiwavelets (the constrained pairs) that are well suited to this approach.
+This suite of novel techniques is then applied to two basic signal processing
+problems, denoising via wavelet shrinkage and data compression.
+Undecimated wavelets: Lang et al (1996) proposed image noise reduction
+using undecimated wavelet transform. In this work an undecimated, shift-
+invariant, nonorthogonal wavelet transform is used instead of the usual
+orthogonal one. This new approach can be interpreted as a repeated
+application of the original Donoho & Johnstone (1994) method for different
+shifts. The main feature of this algorithm is a significantly improved noise
+reduction compared to the original wavelet-based approach. But the
+computational load and storage of this procedure are increased by the factor
+
+43
+of log N, and this procedure exhibits high redundancy in the output
+information, making subsequent processing expensive too.
+Complex wavelets: The main disadvantages of the discrete wavelet transform
+are lack of shift invariance (which means that small shifts in the input signal
+can cause major variations in the distribution of energy between discrete
+wavelet transform coefficients at different scales) and poor directional
+selectivity for diagonal features, because the wavelet filters are separable and
+real. To overcome these limitations, Kingsburry (2001) proposed complex
+wavelets for image denoising. This work described a form of discrete wavelet
+transform, which generates complex coefficients by using a dual tree of
+wavelet filters to obtain their real and imaginary parts. This introduces limited
+redundancy (2m:1 for m-dimensional signals) and allows the transform to
+provide approximate shift invariance and directionally selective filters
+(properties lacking in the traditional wavelet transform) while preserving the
+usual properties of perfect reconstruction and computational efficiency with
+good well-balanced frequency responses.
+But the wavelet transform-based image denoising methods possess
+the following drawbacks:
+(cid:61623) Good at catching point or zero dimensional discontinuities
+(cid:61623) Cannot efficiently represent discontinuities along edges or
+curves in images.
+(cid:61623) Do not handle higher order singularities.
+(cid:61623) Aspect ratio is constant.
+(cid:61623) More suitable only for natural images.
+Ridgelet Transform: The disappointing features of wavelets indicate that
+more powerful representations are needed in higher dimensions. Candues &
+
+44
+Donoho (1999) introduced the ridgelet transform as a sparse expansion for
+functions on continuous spaces that smooth away from discontinuities along
+lines.
+Finite ridgelet transform: Do & Vetterli (2003) proposed the finite ridgelet
+transform for image representation. In this paper, an orthonormal version of
+the ridgelet transform for discrete and finite size images is proposed. The
+construction uses the Finite Radon Transform (FRAT) as a building block. To
+overcome the periodization effect of a finite transform, a novel ordering of the
+FRAT coefficients is used. Taking the one-dimensional wavelet transform on
+the projections of the FRAT in a special way results in the Finite Ridgelet
+Transform (FRIT), which is invertible, non-redundant and computed via fast
+algorithms. Furthermore, this construction leads to a family of directional and
+orthonormal bases for images. Numerical results show that the FRIT is more
+effective than the wavelet transform in approximating and denoising images
+with straight edges.
+Sliced ridgelet transform: Ranganathan & Borries (2006) proposed sliced
+ridgelet transform for image denoising. This approach for image denoising is
+based on ridgelets computed in a localized manner. In this localized ridgelet
+transform, or sliced ridgelet transform, the ridge function is divided into
+several slices of constant length. The projection of each slice at a certain angle
+is computed and followed by a one-dimensional wavelet transform to produce
+the ridgelet coefficients for each slice. The denoising operation corresponds to
+a simple thresholding of these ridgelet coefficients. Finally, inverse wavelet
+transform and inverse Radon transform are applied to the denoised ridgelet
+coefficient, to reconstruct a denoised version of the input image.
+Complex ridgelets: Chen & Kegl (2007) proposed image denoising with
+complex ridgelets by incorporating the dual tree complex wavelets into the
+ordinary ridgelet transform. This method exploits the approximate shift
+
+45
+invariant property of the dual tree complex wavelet and the high directional
+sensitivity of the ridgelet transform. These properties make this technique as a
+very good choice for image denoising. The line or curve singularities in the
+noisy images are well preserved by this method.
+Curvelet Transform: The ridgelet transform is more suitable for line
+singularities. To overcome this difficulty, Candues & Donoho (2000)
+developed the curvelet transform for sparse image representation. Curvelets
+are an appropriate basis for representing images (or other functions) which are
+smooth apart from singularities along smooth curves, where the curves have
+bounded curvature, i.e. where objects in the image have a minimum length
+scale. A curvelet transform differs from directional wavelet transforms in that
+the degree of localization in orientation varies with scale. The curvelet
+reconstructions exhibit higher perceptual quality than wavelet-based
+reconstructions, offering visually sharper images and in particular, higher
+quality recovery of edges and of faint linear and curvilinear features.
+Starck et al (2002) proposed curvelet transform-based image
+denoising. Deng et al (2011) proposed a computed tomography image
+denoising method using curvelet by combining curvelet transform and Monte
+Carlo algorithm. In this work, the curvelet decomposition of the computed
+tomography image is processed. Secondly, Monte Carlo algorithm is used to
+estimate high frequency coefficients. Finally, the coefficients are shrunk
+according to threshold function.
+Contourlet Transform: The curvelet transform is a block-based transform,
+having blocking effects. To avoid blocking effects overlapping is used.
+Overlapping windows increase redundancy (Do 2001). To overcome these
+limitations, Do & Vetterli (2004) pioneered a sparse representation for two-
+dimensional piecewise smooth signals that resemble images called contourlet
+transform; it can be designed to satisfy the anisotropy scaling relation for
+
+46
+curves. It is a directional transform which is capable of capturing contour and
+fine details in an image. The approach in this transformation starts with the
+discrete domain construction and then sparse expansion in the continuous
+domain. The main difference between contourlet and other transformations is
+that in the contourlet transform, Laplacian pyramid (Burt & Adelson 1983)
+along with the directional filter banks (Bamberger & Smith 1992) are used.
+As a result, contourlet transform not only detects the edge discontinuities, but
+also converts all these discontinuities into continuous domain. Since the
+contourlet transform is good at capturing the edges of the images, it can get
+better denoising results than wavelet transform if only an appropriate
+thresholding is chosen.
+Contourlet transform is not a translation invariant transform. Due to
+the lack of translation invariance, image denoising by means of the contourlet
+transform introduces many visual artifacts due to the Gibb s like phenomena.
+To overcome this limitation, Eslami & Radha (2003) proposed a new method
+for image denoising based on the contourlet transform. They used cycle
+spinning-based technique to develop the translation invariant contourlet
+denoising scheme. This scheme achieves enhanced estimation results for
+images that are corrupted with additive Gaussian noise over a wide range of
+noise variance. This approach outperforms the translation invariant wavelets
+both visually and in terms of the PSNR values, especially for the images that
+include mostly fine textures and contours.
+Eslami & Radha (2006) proposed a translation invariant contourlet
+transform and its application to image denoising. In this work, the authors
+studied and developed new methods to convert a general multichannel,
+multidimensional filter bank to a corresponding translation invariant
+framework. In particular a generalized algorithm trous, which is an
+extension of the algorithm trous introduced for 1-D wavelet transforms is
+
+47
+proposed. Using this algorithm, as well as incorporating modified versions of
+directional filter banks, the Translation Invariant Contourlet Transform
+(TICT) is developed. To reduce the high redundancy and complexity of the
+TICT, Semi Translation Invariant Contourlet Transform (STICT) is
+introduced. Then, an adapted bivariate shrinkage scheme is applied to the
+STICT to achieve an efficient image denoising approach. Zhou & Shui (2007)
+proposed contourlet- based image denoising algorithm using directional
+windows which takes an advantage of the captured directional information of
+the images.
+NonSubsampled Contourlet Transform: Cunha et al (2005) proposed Non-
+Subsampled Contourlet Transform (NSCT) to provide a shift invariant
+directional multiresolution image representation. The NSCT is built upon
+nonsubsampled pyramids to ensure multiscale property and nonsubsampled
+directional filter banks to ensure multidirectional property. The design
+framework based on this algorithm yields filters that can be implemented
+efficiently through a lifting factorization. Then the constructed transform is
+applied to image noise removal. The NSCT extracts the geometric
+information of images, which can be used to distinguish noises from weak
+edges. But the NSCT suffers from the following limitation:
+(cid:61623) For an image of size N N, the computational complexity is N2
+times of contourlet transform. Thus the computational
+complexity is severe. Consequently, NSCT is not appropriate
+for large size images.
+Shearlet Transform: To overcome the limitations of the above-said
+multiresolution transforms, one has to use basis elements with much higher
+directional sensitivity and of various shapes, to be able to capture the intrinsic
+
+48
+geometrical features of multidimensional phenomena. Easlay et al (2008)
+developed a new sparse directional image representation using the discrete
+shearlet transform. This approach is based on the shearlet transform,
+combines the power of multiscale methods with a unique ability to capture the
+geometry of multidimensional data and is optimally efficient in representing
+images containing edges. Shearlets have been mathematically proven to
+represent distributed discontinuities such as edges better than traditional
+wavelets and are a suitable tool for edge characterization. The numerical
+experiments presented in this work demonstrate that the discrete shearlet
+transform is very competitive in denoising applications both in terms of
+performance parameters and computational efficiency.
+Easlay et al (2009) proposed a shearlet formulation of the total
+variation method for denoising images. It is proved that it is possible to obtain
+much better estimates from a shearlet representation by constraining the
+residual coefficients using a projected adaptive total variation scheme in the
+shearlet domain. Numerical examples demonstrated that these schemes are
+highly effective at denoising complex images with less iteration than similar
+competitors. The transform domain image denoising schemes using shrinkage
+techniques discussed so far, consist of a few limitations as stated below.
+(cid:61623) Pseudo-Gibb s or ringing artifacts are caused due to shift variant
+nature of the transform.
+(cid:61623) Computational cost is the main limitation of the translation
+invariant transforms.
+(cid:61623) Fake feature type of artifacts are generated due to pseudo
+features.
+
+49
+1.4.3 Combined Techniques
+To improve the efficiency of Gaussian noise removal, spatial filter
+such as bilateral filter and multiresolution transform such as wavelet
+transform are combined in a few works.
+Multiresolution bilateral filter: Zhang et al (2008) proposed multiresolution
+bilateral filtering for image denoising. The choice of bilateral filter parameters
+is a significant issue, when it is applied for image denoising problems. The
+two main contributions of this work are the selection of filter parameters
+based on the empirical study and the extension of bilateral filter into
+multiresolution transform domain. In this combined image denoising scheme
+bilateral filter is applied on the low frequency subband (approximation
+subband) of the wavelet decomposed image. The new image denoising
+technique is structured by combining the multiresolution bilateral filter with
+wavelet thresholding. This procedure is very effective in eliminating noise in
+real noisy images.
+Trivariate shrinkage and joint bilateral filter: The wavelet-based methods
+are efficient in image denoising, but they are prone to producing salient
+artifacts such as low frequency noise and edge ringing which relate to the
+structure of the underlying wavelet. Conversely, most spatial-based image
+denoising techniques provide much better quality denoising image with less
+artifacts with the expense of high computational requirement. To overcome
+these limitations, Yu et al (2009) proposed an efficient algorithm for Gaussian
+noise removal from noisy image by including a wavelet-based trivariate
+shrinkage filter with a spatial-based joint bilateral filter. In this work, in the
+wavelet domain the wavelet coefficients are modeled as trivariate Gaussian
+distribution by considering the statistical dependencies among intrascale
+wavelet coefficients. Then a trivariate shrinkage filter is derived by using the
+Maximum A Posteriori (MAP) estimator. In order to reduce the
+
+50
+computational cost, an efficient joint bilateral filter is designed by using the
+wavelet denoising result rather than directly processing the noisy image in the
+spatial domain. This filter could suppress the noise while preserving image
+details with small computational cost. In this work, extension to color image
+denoising is also presented.
+Hybrid scheme: Roy et al (2010) proposed a new hybrid image denoising
+method based on the hybridization of wavelet and bilateral filters for
+denoising. In this work, bilateral filter is applied before and after wavelet
+decomposition.
+Multiresolution multilateral: Rajpoot & Butt (2012) proposed a
+multiresolution framework for local similarity-based image denoising. In this
+work, a general framework is given for denoising of images corrupted with
+Gaussian noise based on the idea of regional similarity. It employs a
+similarity function using the distance between pixels in a multidimensional
+feature space, whereby multiple feature maps describing various local
+regional characteristics can be utilized, giving higher weight to pixels having
+similar regional characteristics. An extension of this framework into a multi
+resolution setting using wavelets and scale space is also presented. The
+resulting filter named multiresolution multilateral filter eliminates the coarse
+grain noise and also faithfully reconstructs anisotropic features, particularly in
+the presence of high levels of noise. But the above said-hybrid image
+denoising schemes suffer from the following drawbacks.
+(cid:61623) MBF does not take into account local statistical and structural
+characteristics of two noisy pixels.
+(cid:61623) Pseudo-Gibb s phenomenon near the vicinity of discontinuities.
+(cid:61623) All the methods are not suitable for impulse noise reduction.
+(cid:61623) Hybrid method needs more computation time.
+
+51
+1.4.4 Miscellaneous Techniques
+Yan et al (2004) proposed a new approach of image denoising based on a
+neural network, called noisy chaotic neural network. In this work, the original
+Bayesian framework of image denoising is reformulated into a constrained
+optimization problem using continuous relaxation labeling. In the noisy
+chaotic neural network, the simulated annealing technique is combined with
+the Hopfield neural network, is employed to solve the optimization problem.
+It effectively overcomes the local minima problem which may be incurred by
+the Hopfield neural network. Wang et al (2005) proposed a new technique
+for image denoising based on a novel optimization algorithm called stochastic
+chaotic simulated annealing. In this work also, the original Bayesian
+framework of image denoising is reformulated into a constrained optimization
+problem using continuous relaxation labeling. To solve this optimization
+problem, a noisy chaotic neural network is used, which adds noise and chaos
+into the Hopfield neural network to facilitate efficient searching and to avoid
+local minima. Yan & Wang (2010) proposed an image denoising scheme
+using the noisy chaotic neural network for image denoising as a constrained
+optimization problem.
+Motta et al (2011) proposed an extension of the Discrete Universal
+DEnoiser (DUDE) specialized for the denoising of grayscale images. The
+original DUDE proposed by Weissman et al (2005) is a low-complexity
+algorithm aimed at recovering discrete sequences corrupted by discrete
+memory-less noise of known statistical characteristics. But the denoising
+performance of the original DUDE is poor on grayscale images of practical
+size. In the enhanced work of DUDE (referred as iDUDE), Motta et al (2011)
+improved the basic DUDE scheme by incorporating statistical modeling tools.
+This enhanced framework is suitable for the reduction of additive and non-
+additive noises.
+
+52
+1.4.5 Discussion
+The broad classification of image denoising schemes, their
+advantages and limitations are discussed in this section. From the above
+survey it becomes clear that all the works for image denoising are aimed at
+achieving a better PSNR with the preservation of edges. It is also found that
+the selection of denoising technique depends on the type of noise to be
+removed. Traditional mean filter and its extensions are more suitable for
+Gaussian noise reduction with the cost of blurring. But these methods are not
+suitable for impulse noise reduction. Most of the median-based filters are
+useful in the reduction of salt-and-pepper type impulse noise. But a few
+recently developed methods are applicable for both the types of impulse
+noises (uniform impulse and salt-and-pepper noise). The non-linear spatial
+domain techniques such as bilateral filter and its extensions are having better
+image denoising capability with good edge preservation. But the spatial
+domain filters require high computational complexity. The multiresolution
+techniques perform better than the spatial filters. Due to the sparsity of the
+multiresolution transforms, additive white Gaussian noise can be well
+suppressed by a simple thresholding of the transformed coefficients. The
+computation time of the transform domain denoising is also reduced.
+To combine the strengths of both the spatial and multiresolution
+techniques, only few works were carried out. In all the existing combined
+methods, bilateral filter and wavelet transform are used to reduce the effect of
+Gaussian noise only. Also, these combined methods possess some demerits.
+In order to alleviate those drawbacks, new combined image denoising
+schemes are developed and are discussed in the subsequent chapters. In the
+new proposed image denoising schemes, the spatial filters, such as bilateral
+filter, joint bilateral filter and trilateral filter are employed. Also, the spatial
+
+53
+filters are combined with the efficient multiresolution transforms such as
+wavelet transform, contourlet transform, nonsubsampled contourlet transform
+and shearlet transform. The proposed image denoising methods are capable of
+reducing the effects of Gaussian noise, speckle noise, Rician noise, mixed
+noise (mixture of Gaussian noise and impulse noise) and universal noise
+(Gaussian noise or uniform impulse or salt-and-pepper noise or mixed noise).
+1.5 THESIS ORGANIZATION
+The thesis is organized as follows. In Chapter 1, the background
+knowledge on image denoising followed by a concise, but self-contained
+review emphasizing the most relevant aspects for the topic of this thesis is
+presented. In the second chapter a hybrid image denoising scheme by
+combining multiresolution transforms and joint bilateral filter for the efficient
+reduction of Gaussian noise or speckle noise or Rician noise is presented. The
+performance of this method is analyzed in terms of various measures.
+In Chapter 3 the design of extended bilateral filter by including a
+third weight based on the local image statistics in a standard bilateral filter is
+discussed, and the application of this new filter on to the NSCT domain is
+also elaborated. In the fourth chapter, a combined image denoising scheme by
+combining multiresolution transforms and trilateral filter for the efficient
+reduction of mixed noise is presented.
+Chapter 5 discusses the design of multiresolution joint trilateral
+filter for the competent reduction of universal noise (impulse noise and mixed
+noise). In this work, a newly developed discrete shearlet transform is also
+involved. In Chapter 6, some applications of the proposed image denoising
+schemes are discussed. Finally, Chapter 7 is devoted to the conclusion and
+suggestions on the scope for further research in this field.

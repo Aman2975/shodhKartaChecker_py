@@ -1,0 +1,2414 @@
+Chapter 4
+Neuromorphic Cognitive
+Architectures for
+Reinforcement Learning
+This Chapter aims to present Neuromorphic engineering
+as a solution to limitations of modern day computing by
+applying Computational Cognitive Neuroscience principles
+discovered in living organisms to implement such tasks in
+machines using CMOS VLSI technology. Implementation
+starts from the the basic component: Neuron and later on
+proceeds to model synaptic activity, which is the reason for
+Learning and Memory in nervous system. According to the
+levels of implementation proposed in chapter 3, this chapter
+maps various levels in VLSI implementation to that hier-
+archy. After a brief discussion, Spike time-dependent plas-
+ticity(STDP) implementation is done.Spike based learning
+rule, Reinforcement learning based STDP is the main con-
+tribution of this chapter. The chapter concludes with a
+small discussion about the relationship between Learning
+and Memory.
+88
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.1 Definitions
+Neuromorphic VLSI chips: The full custom VLSI chips which are de-
+signed not on Von-Neumann architecture but on bio-inspired computing
+architectures. Devices built on these chips are called Neuromorphic de-
+vices and the domain of designing such systems is known as Neuromorphic
+Engineering.
+VLSI: refers to large scale integration of very high speed integrated cir-
+cuits.
+Sub-threshold region: The region of operation of Metal oxide semi-
+conductor field effect transistor when gate voltage is less then threshold
+voltage, The current(very small) flowing in this region is called as leakage
+current.
+Spike: spike represent an event in Address event representation.
+AER: communication protocol between neuromorphic chips.
+STDP: SynapticTime-Dependentplasticitythatisresponsibleforlearn-
+ing and memory in neurons.
+Learning: Its a result of synaptic plasticity, the potentiation of any
+synaptic connection will result in either increased strength(or new con-
+nections) or decreased strength (or pruning of old connections which are
+weak). Any change in synaptic weight refers to learning process.
+Memory: storage of synaptic weight refers to memory. It can be ana-
+log or digital. It can be classified as volatile(decay with time) and non-
+volatile(long term storage).
+Page 89
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.2 Introduction: Neuromorphic Electronic
+Systems
+Nature is a good teacher. It has many things to offer. Our nervous
+system has been one such inspiration (Miller, 2009) (Lichtneckert and Re-
+ichert, 2010) (Koch and Laurent, 1999). There are many lessons to be
+learnt from nervous system, and if we are capable of not only understand-
+ing it but to mimic it, then we would not only solve many problems and
+limitations of today s computing, but we can create more efficient, effective
+and intelligent systems.
+The bio-inspired approach attempts to mimic some of the perceived
+functions of brain using conventional engineering techniques (Teuscher
+et al., 2003) (P Uaun, 2005) (Mohan, 2008) (Floreano and Mattiussi,
+2008b) (Eshaghian-Wilner, 2009). Biological communication happens on
+completely different set of principles as compared to existing engineering
+approaches. The fundamental difference is the input, which is in unspec-
+ified and non-linear format. The processing is not based on absolute vale
+of input (as it happens in our computers) instead on the relative values of
+inputs.
+The crux of all the limitations is the computational platform being used.
+Serial operations are done on sequential data to emulate the
+highly parallel computing machine: brain. If we do not separate
+memory and processing then we can imitate human cognition. There is a
+need of change at the computational model level (Mead, 1990).
+Neuromorphic Engineering appreciates various concepts of biology and
+allows a designer to incorporate ICs based on bio-inspired architectures
+(Calimera et al., 2013).
+Neuromorphic Engineering is an alternative approach, which aims
+toreproducethespike-basedcomputationofbrain(takingneurophysiology
+and neuroanatomy into account )using custom (analog-digital) Very Large
+Scale Integration circuits (Mead and Conway, 1980) (Bongard, 2009).
+The goal of Neuromorphic Engineering is not only to mimic the un-
+delying computational substrate in biological nervous systems but also to
+exploit properties of biological systems and reproduce human behaviour in
+Page 90
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Table4.1: ComparisionbetweenNeuromorphicengineeringandtraditional
+Engineering
+Processing Application
+Neuromorphic Detect patterns and Good for applications
+VLSI chips predict decisions from where visual and au-
+a large chunk of data, ditory information is
+with relatively less more, and where ma-
+power consumption chine has to adapt by
+changingitsbehaviour
+(learning)
+Traditional Chips Make precise calcula- Anything that can be
+(based on von tions, consumes rela- solved by state ma-
+neumann Archi- tively more power chines or computa-
+tecture) tional techniques
+machines. By existing IC technology we are unable to implement simple
+tasks performed by biological systems .
+NeuromorphicEngineeringisaninterdisciplinary (umbrellaterm)approach,
+which encompasses physics, physiology,mathematics, neuroscience, Com-
+puter science and undoubtedly Electronics. The thesis aims to do neuro-
+morphic engineering by applying Computational Cognitive Neuroscience
+principles discovered in living organisms to implement such tasks in ma-
+chines using CMOS VLSI technology.
+4.2.1 Ascent of Neuromorphic Engineering
+Most of the research work stopped on neural networks when Minsky
+and Papert published a paper in 1969 stating the limitations of computer
+simulations (Minsky and Papert, 1988) (Minsky and Papert, 1969) (Cox,
+2007). Among various issues one which hampered the optimism of NN was
+that computers were not evolved sufficiently not sophisticated enough to
+effectively handle the long run time required by complex neural networks
+1 (Zhang, 2010) (Papert, 1987) (Friehs et al., 2004).
+1Another issue raised was that single layer neural networks were incapable of pro-
+cessing the exclusive-or circuit. By the advent of Back propagation algorithm this got
+solved later.
+Page 91
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Table 4.2: comaparitive study of Neuromorphic Engineering
+and Neural Networks
+Neuromorphic Engineering Artificial Neural Networks
+Asynchronous Global synchronous clock.
+Stochastic Deterministic.
+Shaped waves Scalar values
+storage and compute are at Storage and compute are
+one place separate.
+Learning has to be concep- Back-propagation.
+tualised
+Adaptive network topology Fixed network
+Cycles in topology Cycle-free topology
+1 ANN is assumed to be feed-forward and non spiking.
+2 Ifweallowneuralnetworktohavecyclesthenitisreferred
+as Recurrent Neural Network.
+When the root cause was identified as the underlying substrate of com-
+putation, Neuromorphic Engineering blossomed .
+In pursuit of understanding how the neurons, networks, systems and
+architectures collaborate and give rise to complex behaviors and cognitive
+aspects, Neuromorphic engineering arises as an interdisciplinary domain.
+it takes lessons from biology (on neuroscience, brain structure, network
+interconnection, synaptic activity, information processing etc.), kinesiol-
+ogy (physiological, mechanical, and psychological mechanisms), Psychol-
+ogy (understanding behaviour, )physics (on semiconductor physics, sen-
+sors, potentials, voltages, diffusion in channel between source and drain
+etc.) chemistry (on ion- exchange, information exchange, coding etc.) cog-
+nition (learning, perception, attention, recognition) mathematics (on com-
+putations, complex algorithms etc.) computers (on parallel processing, de-
+cision making, artificial intelligence etc.), electronics engineering (on hard-
+ware implementation using transistor, circuits for dendrites, soma, neuron,
+cell, system and architectures, ICs and chips, Memristors, AERs, FPGAs,
+FPAAs, VLSI etc.). Neuromorphic engineering also takes inspiration from
+interdisciplinary domains such as computational science, Cognitive neuro-
+science, Autonomous systems, Hybrid Intelligent systems etc.
+Page 92
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.2.2 Advent of Neuromorphic Engineering
+Neuromorphic engineering attracted many researchers from various do-
+main since its inception by Carver Mead in 1980s (Mead and Conway,
+1980) (Mead and Mahowald, 1988) (Mead, 1990). Inspired by the idea
+of hardware implementation of brain, Scientists from diverse group came
+under a single umbrella and started exploring neurobiology and exploiting
+state-of-the art of Microelectronics Engineering (van Schaik et al., 2015)
+(Neftci et al., 2013) (Chicca et al., 2014) (Krichmar and Wagatsuma, 2011)
+(Hof, 2014).
+Neuromorphic approach is an alternative to conventional computing,
+i.e. devices built on neuromorphic methods do not depend on binary com-
+putations but instead exploit semconductor physiscs to model neurons.
+The dynamic behaviour exhibited by ion channels is same as that of a
+transistor operating in sub-threshold region. The drift and diffusion is
+inherently present in both.
+In early years of neuromorphic engineering, the sensory neurons were
+modelled. These sensors called as neuromorphic sensors were based on
+biological models of early processing stages. The Dynamic vision sensor is
+one such product of that time. Motion sensors were developed along with
+auditory systems.
+This was followed by hardware implementations of silicon neurons and
+synapses. Silicon retinas and silicon cochleas were implemented as single
+VLSI devices. Though it was a major leap where independent modules de-
+picting human sensory organs were developed but there was a need of com-
+munication between these VLSI devices (Etienne-Cummings and Van der
+Spiegel, 1996) (Indiveri, 2008) (Koch and Mathur, 1996) (Orchard et al.,
+2009) (Serre and Poggio, 2010).
+Address Event Representation (AER) facilitated the next big leap in
+neuromorphic engineering, because of which hybrid neuromorphic systems
+became a reality (Boahen, 1998) (Jung et al., 2001) (Boahen, 2000). AER
+allows representation of spike events with unique address assigned to their
+corresponding sources and destination.
+The large neuromorphic VLSI sensory devices started communication
+withneuromorphicprocessingchipstoperformcognitivetasks. spikebased
+Page 93
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+sensors produced electrical signals(called as spikes), spiking multi neuron
+chips processed it. Recent research focus on Learning mechanisms for op-
+timization of memory requirement and also to produce appropriate be-
+haviour.With Neuromorphic Engineering The future is not only bright but
+also intelligent.
+4.2.3 Emerging Neuromorphic Computing Architec-
+tures
+If we compare transistor and synapse and roughly assume that the transis-
+tor exhibit same operation that of a synapse, then transistor would act as
+building block of neuromorphic chip (since synapse acts as basic building
+block of nervous system)(Diorio et al., 1996).
+Considertheamountofenergynecessarytochargethegateoftransistor
+from 0 to 1. In current scenario 10 13 j of energy to charge up the gate of
+a transistor. In few years (by research) it may go upto 10 15 j, which is
+amount of energy required by synapse. Then where are we loosing energy?
+The capacitance is at nodes, where nodes are made up of wires. Most of
+the energy is charging wire, not gate. This may account for a factor of 100.
+We may have 10,000 transistors which results in a factor of 104 (Mead and
+Mahowald, 1988).
+One way of achieving improvement in the machines would be localising
+the algorithms. The data no need to be shipped all along the way instead
+every component need to have storage and processing, so that algorithms
+are treated locally. These algorithms if implement learning then machines
+would learn to adapt their behaviour according to environment and intel-
+ligence emerges. This may increase the efficiency by a factor of 100.
+One more way is to exploit the semiconductor physics instead of im-
+plementing logic 0/1. To implement one logic we utilize 104 components.
+This reduces efficiency considerably. If we explore the physics and realise
+using 1 or 2 components then efficiency can be improved by a factor of 104.
+Neuromorphic engineering aims at building custom VLSI based on the
+architecture of brain, localising the processing and storage (implementing
+reinforcement learning), and exploiting the semiconductor physics to do
+Page 94
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+just as brain do and to consume power just as brain does.
+4.2.4 Roadmap to achieve large Neuromorphic Hard-
+ware Systems
+How can we realise biology using current technology?
+WecanexplorethesimilaritiesbetweenbrainandVLSI,startexploiting
+them and taking care or things which are dissimilar.
+Similarity1: In both the cases the transmission is done through flow of
+electric charge. Issue Isolation of signals. In nervous system charge at one
+node doesn t leak to other due to an energy barrier2. In VLSI this can be
+achieved by exploiting the energy band gap between Si (silicon) and SiO
+2
+(silicon di-oxide) (Nolan et al., 2007). This will aid us to build energy gap
+and thereby achieving isolation of signal.
+Similarity2: In both the cases the inputs can be aggregated. Issue:
+Data Aggregation, In nervous system data aggregation happens through
+concentration of charges. In custom VLSI it can be achieved by dumping
+all currents at a node (Faisal et al., 2008).
+Similarity3: Currents are exponential funtions of barrier potential or
+voltage. Issue: Controlling the flow of electric charge, In nervous system
+ions will be in equilibrium with their surroundings3 Llina s (1988)(Bizzi
+et al., 1992). The resultant current is exponential i.e. if we increase4 the
+barrier potential then current will rise exponentially. This phenomena is
+responsible for amplification in signal level. The V-I characteristics of FET
+isalsoexponential. WefeelthatFET(exploringmicroelectronics)isaright
+device to imitate neural level of amplification (Bien et al., 2009)(Choquet
+and Triller, 2013).
+Issue: Synapsesarecapableofidentifyingpre-synapticandpost-synaptic
+potentials. This can be achieved by implementing suitable resistors5 .
+Similarity4: Storage is in terms of conductance. Issue: Learning and
+2The electric barrier is build based on the difference between the dielectric constant
+of fat and aqueous solution
+3Hence the energy in neuron is Boltzman distributed
+4If we provide a reinforcement signal of reward
+5Resistorcomputesacomplexnon-linearfunctionofitscontrolandchannelvoltages
+Page 95
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Figure 4.1: Neuromorphic Implementation
+Page 96
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Figure 4.2: plot of gate voltage (V ) Vs Drain current I
+gs ds
+memory are two vital cognitive functions exhibited by brain (and we are
+behind it to implement on custom VLSI). All animals undergo permanent
+changes (thereby storing permanently called long term memory) due to
+life experiences. In nervous system it is possible by storing the charge
+at a point which is accessible in future. In neuromorphic VLSI it can be
+achieved by having a floating poly-silicon node (Lu, 2012). This can be
+made as gate of MOS transistor to retrieve the content in a later time(Liu
+et al., 2012).
+Figure 4.3: Moore s Law
+Page 97
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.3 Background: Neuromorphic Components
+to Neuromorphic Systems, A Bottom
+up Approach
+Therealitythatthereliesahugeresemblanceinnature sbiologyandour
+(man-made)technology boosts out confidence and make us more optimist
+about the path of neuromorphic engineering. This path enables us to envi-
+sion the dream of building entire system based on human nervous system.
+We find this path more dominated by semiconductor device physics and
+start building small components. At the inception we attempt to model a
+neuromorphic neuron, then synapses for interneuron communication and
+finally a Network of neurons in following subsections.
+Computers will help people to understand brains better.
+And understanding brains will help people to build better com-
+puters.
+The Economist, Aug 3rd,2013.
+Neuromorphic Engineering is not Neural Networks. Table 4.2
+distinguishNeuromorphicengineeringfromNeuralNetworks(Indiverietal.,
+2009).
+4.3.1 Neuromorphic Design Methodology
+The main goal of Neuromorphic Engineers is to achieve the three char-
+acteristics of brain (Service, 2014)(Indiveri et al., 2006):
+1 Low power consumption (human brains use about 20 watts, whereas
+the supercomputers currently used to try to simulate them need
+megawatts);
+2 Faulttolerance(losingjustonetransistorcanwreckamicroprocessor,
+but brains lose neurons all the time); and
+3 A lack of need to be programmed (brains learn and change sponta-
+neously as they interact with the world, instead of following the fixed
+paths and branches of a predetermined algorithm).
+Page 98
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Figure 4.4: Mimicking human neuron
+To achieve this neuromorphic scientists are working under the following
+framework.
+Asynchronous signalling: the moment input is presented it has to be
+processedandstoredwithoutwaitingforasynchronousclocksignal,thereby
+increasingtimeresponseanddecreasingpowerconsumption(Hauck,1995).
+Mixedmodesignalprocessing: Allbrainprocessingmaynotbeconfined
+to one domain. Though analog signal processing is dominant everywhere
+in brain, but the communication between synapses which happens through
+chemicals and neurotransmitters follow all-or-none, i.e. logic 0 or logic 1
+(digital). Hence mixed mod signal processing is more near to mimicking
+brains (Indiveri and Liu, 2015).
+Transistors work in sub-threshold domain: Transistors which has input
+gate voltage V < V lesser than Threshold voltage, are off, and consumes
+gs T
+no power. Transistor in sub-threshold region is logically OFF and equiva-
+lent to 0, but will be passing a small current called Leakage current. This
+subthreshold region operation best mimics the ion channel proteins in cell
+membranes. Ionchannelswhichtransportelectricallychargedsodium(Na)
+and Potassium (K) ions in and out of cell, will give rise to action potential.
+Page 99
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+The subthreshold framework not only helps to realise action potentials but
+also consumes negligible power (Fino et al., 2009).
+Speed is not the need: Transistor operations are carried out at same
+speed that of biological systems, usually a few hundred Hertz. High speed
+processing is not necessary as that will not provide sufficient time to inter-
+act with real biological circuits (especially sensory neurons such as human
+speech, cochlea, guesture etc..) (Bogacz et al., 2010).
+Small-world network: The biggest challenge to neuromorphic engineers
+is to emulate the massive connectivity. 95 % of brain accounts for connec-
+tions (Rubinov and Sporns, 2010). Every neuron has tens of thousands of
+synaptic connections with other neurons6. Neuromorphic engineers takes
+the aid of cross-bar architecture. Its a dense grid where neurons are con-
+nected to the periphery of grid and synapses are junctions where wires
+cross7.
+Table 4.3: Neuron and Synapse quantity
+Mouse Rat Cat Human
+Neurons 108 0.160 0.550 7.63 200
+Synapses 1012 0.128 0.442 6.10 200
+Anotherwayaroundissynaptictimemultiplexing(Cruz-Albrechtetal.,
+2013). Here every synapse take role of 10,000 virtual synapses based on
+somecentralclock(necessaryfortimemultiplexing). Thoughbrainoperate
+at 10Hz to 100Hz, This sytem operates at megahertz8. Every snapse get a
+time slot to communicate with other only at chance of one ten thousandth
+time there by approaching to few hundred hertz.
+The neuromorphic trade-off: All VLSI chips work on mixed-mode
+fashion which has good real time performance and dense integration 9.
+6Which means though there 86 billion neurons, each is within reach by two or three
+neurons via myriad potential routes
+7This cross-bar architecture is well suited for small number of neurons and pose
+many challenges as scaling goes on...
+8Thesystemisdesignedforonly576neurons,butsufficienttoresemblebrainoftiny
+nematodeworm(ChatterjeeandSinha,2007). Thishas302neurons(femalesandmales
+have 381 neurons) and around 5000 synapses
+9at silicon fabrication level
+Page 100
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Figure 4.5: Evolution of Neuromorphic Engineering
+To implement complex functionality and massive connectivity, we need
+to increase circuit complexity, this obviously demands more transistors
+thereby increasing the overall demand for more transistors in small (lim-
+ited) area. This can be achieved by circuit heterogeneity10. This hetero-
+geneity can be compensated by increasing the transistor sizes but in-turn
+thatwillcostusspaceandtotalnumberofcircuitsthatcanbeimplemented
+in a given chip. This trade-off between circuit complexity, MOS scaling,
+and their impact on circuit heterogeneity and density can be addressed by
+an approach called simplify and shrink (Arthur, 2006).
+Some redundant structures such as current mirrors have no part in
+computation, can be eliminated. Some structure which are common such
+asinhibitorycurrentsshouldbeshared, whichwillconsiderablyreducesub-
+circuits. It is not recommended to have more details as every biological
+detail increases variability of neuron circuit. Many details enforce the
+neuromorphic chip to enter into valley of death (VOD) (Ahmed, 2015)
+11.VOD is region where neurons are at best individually but have become
+10Assmallvarianceinonetransistoraccumulatesassumofallvariancesoftransistor
+in circuit
+11If we go on adding functionality and complexity by going on adding variances we
+end up in Valley of Death. One should increase the functionality to that level upto
+which neurons adapt and perform as system
+Page 101
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+too complex to work with each other (due to the increased variance).Here
+addition of more functionality degrades system performance and neurons
+fail as a system (Arthur and Boahen, 2011).
+4.3.2 A Neuromorphic Neuron
+Thehumanbrainisacomplexnetwork, andunderstandingitthroughre-
+verse engineering is a mammoth task. Neuroscience is now bifurcated into
+computational neuroscience and neuromorphic engineering. The first ap-
+proach will be modelling spiking neuron network models (in a large scale).
+Temporal dynamics and precise timing will be exhibited by these models
+includingbrainrhythms. Suchspikingneuronsarebestsuitedforhardware
+implementation and are energy efficient as they rely on digital signalling
+coupled with sparse coding (Roopun et al., 2008)(Izhikevich, 2006).
+Neurons fire other neurons based on the input received, spikes or action
+potentials are the electrical signals which can be excitatory or inhibitory12
+(van Vreeswijk and Sompolinsky, 1996)(D amour and Froemke, 2015)(Car-
+valho and Buonomano, 2009).
+If we classify brain based on regions: forebrain, hindbrain and mind-
+brain; the classification can be further proceeded to divide forebrain into
+thalamic region and cerebrum13 (Iveson-Iveson, 1982). Based on the rel-
+ative size of different regions and number of neurons with their synapses
+makes the difference between living things (Murphy, N., & Brown, 2007).
+This brain organisation may depend on animals ecosystem and environ-
+ment; (is that a proof for evolution theory? that brain evolves with the
+ecological niche and lifestyle !!!)14.
+4.3.2.1 Neuronal Modelling Abstraction
+In an hierarchical abstraction approach the brain can be modelled as
+complex massive connections of four important components as shown in
+12They may increse or decrease ability of downstream neuron to spike.
+13All vertebrates follow same structure, including humans.
+14A monkey which has high visual capability has lagre portion of brain being con-
+fined to visual processing, where as mouse a nocturnal animal has large brain portions
+dedicated to audio and odour processing. What about humans? Large portion might
+be dedicated to social living and financial processing !!
+Page 102
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+table 4.4. This neural abstraction is very similar to VLSI circuits frame-
+work, where we aim to simplify complex neurodynamics with best approxi-
+mations. Neurosimulatorsexploitthisarenabytakingadvantageofcurrent
+simulation frameworks available in custom VLSI design.
+Table 4.4: Basic components of brain and their roles
+Basic component Funtionality
+Neurons Computations.
+Synapses Learning and Memory
+Axons Communication.
+Neuromodularity systems control action selection and
+Learning.
+Brain behaviour is a co-ordination at both in level and across level
+neuronal components. These brain modelling approaches can be either
+phenomenological15, or mechanistic 16.While simulating brain functions,
+we may take a hybrid approach where mechanist models often involve phe-
+nomenological details (atleast to some extent). Hence straightforward clas-
+sification of neural models into two distinct category is highly impossible.
+Mcculloh and Pits were influenced by the Kant and Leibnitz ap-
+proach of mapping logic onto neural function (Warren S. McCulloch, 2008)
+(Rorty et al., 1984)(WARREN et al., 1990). This neuron model has mul-
+tiple inputs 17 and a single output. The inputs are weighted 18 and com-
+pared with threshold. This can solve pattern classification problems, but
+the drawback was thecorrespondingphenomenologicalmodelwasverysim-
+ple and formalised model of biological structures with least importance to
+the neurophysiological properties.
+Rall s theory based on cable theory developed by W.Thomson
+postulateddendriticnetworkhasthespatialstructureoftree19. Intheden-
+dritictreeeachbranchismodelledassetequivalentcylinders, andcomplete
+15explainingtherelationshipbetweenvariableswhichareobservedoverexperimenta-
+tion
+16explaining a phenomenon based on realistic mechanisms.
+17Wheretheseinputsareweightedandtheweightedsumispassedthroughnonlinear
+funtion to produce output
+18negative weight for inhibitory whereas positive one for excitatory synaptic input
+19soma is root of the tree
+Page 103
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+network as a large cylinder. Soma is modelled as a parallel combination of
+resistor and capacitor (Rall, 2011).
+In 1950s, Hodgkin and Huxley developed a model where it demon-
+strates the impact of sodium and potassium currents (through correspond-
+ing voltage-sensitive ionic channels) on membrane potential (Hodgkin and
+Huxley, 1952c)(Hodgkin and Huxley, 1952b).
+The crux of HH model is the description of dependence of (time- depen-
+dant and voltage-dependant) conductances (for sodium and potassium) as
+a function of gating variables. HH model is compatible with software simu-
+lations in generating absolute and relative action potentials of appropriate
+shape, refractory periods and threshold. FitzHugh and Nagumo showed
+that second order HH model was sufficient to generate action potentials
+(as compared to fourth order) (FitzHugh.R, 1961).
+Manymeanfiringratemodelsareusedtoemulatefunctionalityofbrain
+and to implement cognitive tasks. However it fails to account for neural
+dynamics as it lacks temporal resolution since the average is taken over
+hundreds of milliseconds.
+AmoresimplifiedmodelofHHneuronmodelling,calledIzhikevichspik-
+ing neuron model finds a optimum trade-off between temporal resolution
+and bio-physical accuracy, while retaining the computation efficiency20.
+This model employs many variables among which two variables are most
+important which track neuron s membrane potential and recovery from a
+spiking event (Izhikevich and Izhikevich, 2003).
+Table 4.5: aVLSI models of neuron
+Neuron model Characteristics
+Electrical nodes mostsimpleandsuitableforimplementationofbig
+networks.
+Perceptrons simple computation, but complicated
+implementation
+Integrate and complex computation, but simple implementation.
+fire
+Compartmental complex computation and slow execution.
+20Though it uses only four variables, it accurately replicates most of the neural dy-
+namics.
+Page 104
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Figure 4.6: Rall s theory for cable model
+4.3.2.2 Ionic channels, membranes and synapses
+Ionic channel play a vital role in defining the neural dynamics. Many
+theorieshavebeendeveloped,supplementedbycomputationalmodelsabout
+the role of ionic channels in defining the physiology of neuron. Permeation,
+selectivity and gating are three important process exhibited by ionic chan-
+nels (McNally and Prakriya, 2012) (Hille, 1978). A microscopic model
+developed by Wu predicts that channel radius and ion-water interactions
+are two important parameters of ion selectivity (Wu, 1991).
+Sansom with his team (Sampson et al., 2010) has provided computa-
+tion tools to understand the interdependency of structure and function
+of membrane proteins. This computational tool has aided in interfac-
+ing(bridging)severaltimescales21. Apartfrommodelsofactivemembranes
+passive membrane properties also have been investigated.
+For any incoming action potential if there is any change in the ampli-
+tude of post-synaptic response then this can be well described as synaptic
+plasticity. Long-term potentiation (LTP) refers to a persistent increase
+in synaptic efficacy and the inverse (decrease) is termed as Long-term De-
+21from sub nanoseconds protein motions to ms motion involved in channel gating
+Page 105
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+(a)ConventionalNeuronabstraction Perceptron alsocalledas
+ Mc Culloch Pitts neurons 
+(b) Neuromorphic abstraction
+Figure 4.7: Comparision of Abstractions of neuron modelling
+pression (LTD). The change in synaptic weight is defined by two variables
+LTP and LTD. There have been many successful attempts in VLSI imple-
+mentation of plastic synapse (Nabavi et al., 2014).
+With the opinion that Glia cells have some role other than acting as
+ glue , many models have been developed to accommodate Glia with extra-
+cellularspace(suchasexternalcalciumconcentration). Anon-homogeneous
+ion-concentration of extracellular space was modelled by Bedrard. The
+Page 106
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Low pass response predicted by this model are in good agreement with the
+practical results (Hartline, 2011)(Allen and Barres, 2009).
+4.3.2.3 Interneuron Network
+Ionic channels have various properties 22 which can be mathemati-
+cally modelled by differential equations describing each compartment as in
+(KochandSegev,1998)(CarnevaleandHines,2006b). Traubandteampro-
+posed whole cell models for neocortical and hippocampal-pyramidal cells
+(Traub et al., 2004).
+In another study it was investigated that change in membrane po-
+tential will dictate the cell firing patterns i.e. cell switches from one
+firing patterns to another 23 (Sherman, 2001) (Marder and Calabrese,
+1996)(Fuhrmann et al., 2002). Previously firing properties were fixed to
+neocortical cells (there was no hopping from one firing pattern to another).
+Single cell modelwasalsodevelopedtounderstandthemorphological
+and functional properties of inter-neurons. Models consisting of about
+200 compartments were used to investigate the diversity of interneuronal
+cells to study the impact of differences in absorbs of axon and dendrite
+along with electro-physiological responses ion channel dynamics to various
+functions (Hormuzdi et al., 2004).
+Distributed Neuronal Network models have also been proposed
+based on synaptic processes as the interconnections (Singer, 2009)(Giere,
+2002) (Changeux and Dehaene, 1989). Traub and team simulated the
+activity of small parts of CA3 (CA: Cornu Amonis) of hippocampus, and
+determined conditions resulting in physiological and pathological rhythmic
+activities (Traub et al., 1989). Pure cortical models have been developed
+to understand cortically generated activity24 (Dirk De Ridder, 2010).
+A detailed investigation is carried out to understand various functional
+features such as attention, drowsiness and epilepsy, mediated by thalamo-
+cortical circuitry (Cstro-Alamancos and Connors, 1997) (Sherman, 2006).
+22Whether voltage-gated, ligand-gated, or second messenger activated properties
+23rhythmic spiking, rhythmic bursting and fast spiking
+24the alpha rhythm, vision system, olfactory system, attention, memory modelling,
+etc..
+Page 107
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.3.3 Synapses and synaptic Plasticity: Building Blocks
+for Learning
+There are 3 type of ions (Johnston and Wu, 1995)(Hill et al., 1985) in
+neurons, whose difference causes an unbalanced condition which results in
+changing the input/output potential. This differential potential leads to
+production of a spike. Spikes are transmitted through axons. This axon
+is in-turn connected to other neuron s dendrites (or soma) via synapses.
+Synapses just like neurons are very complex in their structure and be-
+haviour. They are responsible for cognitive tasks such as Learning, Mem-
+ory and Computations (Rombouts et al., 2015)(Mayford et al., 2012)(Levy
+and Steward, 1979)(Kenyon, 1997)(Gluck et al., 2008).
+Synapse acts as connection sites, where connections occur between a
+pre-synaptic neuron s axon and post-synaptic neuron s dendrite. The axon
+carries action potential (neuron output voltage). Synapse is responsible
+for transmitting neurotransmitter molecules to post-synaptic neuron via
+receptors on the later side (Thompson, 2005)(Chen and Regehr, 2003).
+Synaptic connection is responsible for integration of information, which
+is dependent on type of neurotransmitter (being released by pre-synaptic
+neuron) and time at which this neurotransmitter was received at post-
+synaptic neuron. This integration process is accumulation of electrical
+charges (analogous to capacitor), also called conductance. This conduc-
+tance modelling over time scales can tell us weather the neuron is more
+likely to fire a spike or less likely (i.e. excitatory or inhibitory) (Qian and
+Sejnowski, 1990) (London et al., 2002).
+4.3.3.1 Plastic Silicon Synapses
+Learning and memory are exhibited by the virtue of long lasting con-
+nections between neurons (Feldman, 2012). When a sufficient number of
+inputs arrive at soma (the integral of all inputs is more then threshold)
+then the post-synaptic neuron fires. Based on the timings of spike arrival,
+the neurons are continuously updating their strength25 (Debanne and Poo,
+25which include addition or construction of new synaptic connections and pruning of
+some
+Page 108
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+2010).
+The synaptic strength gets a boost if pre-synaptic spikes come be-
+fore the post-synaptic spikes; i.e. temporal coincidence is necessary to
+strengthen a connection. If the pre-synaptic spike occurs after output of
+post-synaptic neuron then the synaptic weight gets a set back26. This
+learning rule is called spike timing dependent plasticity (STDP) and will
+enable a neural system to learn besed on spatial-temporal patterns (Dan
+and Poo, 2006)(Dan and Poo, 2004).
+Plasticity can affect memory (only some type) over a short duration.
+Working memory is the background information which has least attention
+(Fougnie, 2008). But scene is not complete without background and this
+trivial perceived data need to be stored for a short duration. To store
+such event we use the Short-Term Plasticity (STP) to processing of such a
+synapticevent. STPisandshouldbefasterthatSTDP27.Thiskindoffast
+plasticity contributes to working memory through pre-synaptic facilitation
+and also habituation through pre-synaptic depression (Awh et al., 2006).
+Figure 4.8: A spiking neuron and synapse construction.
+26This condition is referred as anti-casual.
+27on the order of few 100ms.
+Page 109
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.3.3.2 Spiking Neurons Synaptic Plasticity
+There are many hypothesis made by the scientific community to model
+the synaptic efficacy alterations . These hypothesis are termed as synaptic
+plasticity rules. Similar to neuron models the synaptic plasticity models
+which are more near to biology are more complex. If more abstraction
+is taken, then the model is more near to computational modelling and is
+simple.
+Synaptic plasticity rules are simulated and compared based on their
+ability to produce various synaptic plasticity experiments, while their sec-
+ond aspect is their simplicity and suitability to be employed in large-scale
+neural simulations or hardware implementations.
+Before getting into the details and reviewing the synaptic plasticity
+rules, a set of biological experimental protocols are discussed here. This will
+help reader to infer the conditions and protocols under which the synaptic
+plasticity rules are framed.
+A set of protocols govern the working of synaptic plasticity mech-
+anisms (Albensi et al., 2007). After inducing the neurons, the efficacy
+of synapses, and alterations in their ion dynamics are measured for both
+pre and post-synaptic neurons. These variations can enlighten us regard-
+ing impact of various neurodynamics on synaptic plasticity and results
+in Long-term potentiation(LTP) and Long-term Depression(LTD). With
+these cause and effect relationships mathematical models of synaptic plas-
+ticity can be derived.
+These mathematical models provide an approximation of the biological
+experiments. Normalised Mean Square Error(NSME) can be used to find
+thedifferenceandtherebyverifythegivenmathematicalmodelofplasticity
+.
+1 (cid:88) p (cid:26) wi wi (cid:27)2
+NSME = expt modl (4.1)
+p 
+i
+i=1
+where wi , wi and are the mean weight change obtained from
+exp modl i
+biological experiments and standard error mean of wi for a given data
+exp
+point i, respectively.
+Page 110
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.3.4 Electronic Synapse Element: Technology De-
+velopment
+There exist fundamentally two groups of synaptic plasticity rules. Ab-
+stract models also called Phenomenological rules (Morrison et al., 2008)
+are designed with a goal to demonstrate how synaptic plasticity exhibits
+learning and memory, whereas biophysical models try to mimic actual cel-
+lular and molecular mechanisms observed in synapses and gives an insight
+about how synaptic plasticity arises from these real biological mechanisms
+(Brecht and Schmitz, 2008)(Badoual et al., 2006).
+4.3.4.1 Spike based Synaptic Plasticity Rules in Silicon
+Abstract models can be bifurcated into 3 categories including: i) Spike
+Timing-based models ii) Spike rate-based models iii) Hybrid spike time
+and rate-based models.
+Although there are variety of Synaptic plasticity rules, we will inves-
+tigate only those which have been already designed in VLSI(or are more
+suitable for VLSI implementation).
+ Phenomenological Rules
+1 Pair-based STDP
+2 Triplet-based STDP
+3 Suppression model of STDP
+4 Spike Driven Synaptic Plasticity (SDSP)
+5 Voltage-based STDP
+6 Voltage-based BCM
+ Biophysical Rules
+1 Modified ion-based Plasticity
+2 Iono-NeuromorphicIntracellularCalcium-Mediatedplasticitymodel
+Implementing a simple and low power circuit depicting all capabilities
+of Synapses, which accounts for most of the synaptic experiment is the
+biggest challenge for a neuromorphic engineer.
+Page 111
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.3.4.2 NeuromorphicImplementationofSynapticPlasticityRules
+Many Neuromorphic engineers have been involved in hardware realisa-
+tion/implementation of various rules( pertaining to synaptic plasticity).
+Spike based Learning Circuits: In 1997 Haflinger came up with de-
+signs incorporating VLSI designs (Sheik et al., 2012a), His approach to-
+wardsthelearningpartofthesynapticcircuitwasthatthecapacitorcharge
+(stored weight) will get adjusted on reception of any post-synaptic spike.
+The amount of adjustment28 is decided by the width of post-synaptic pulse
+along with the pre-synaptic dynamics.
+In 2000, Fusi and team proposed a learning rule which they called as
+Spike Driven Synaptic Plasticity (SDSP) (Fusi, 2002)(Fusi, 2003). This
+rule considered the dynamics of neuron is dependent on membrane po-
+tential which in turn depends on the frequency of post-synaptic spikes
+generated. Hence this learning rule is function of both occurrence of pre-
+synaptic spike and membrane potential of post-synaptic neuron.
+Spike Timing-Dependent Learning Cicuits: Following various de-
+sign strategies there has been many attempts to design and develop spike
+timing-dependent circuits. These circuits can be classified into following
+seven types:
+ Analog sub-threshold circuits
+ Operational Transconductance Amplifier (OTA) based circuits
+ Analog circuits with Non-volatile Weight Storage Techniques
+ Digital Circuits
+ Analog/Digital circuits
+ Hybrid Spike-Time and Rate based Analog Circuit
+28Magnitude and direction of adjustment, i.e. charging or discharging the capacitor,
+which corresponds to potentiating or depressing the synaptic connection.
+Page 112
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.3.4.3 Applications of Neuromorphic Circuits with Synaptic
+Plasticity
+Vision system: This is the most explored cognitive tasks which has much
+interested audience not only from medicine but also robotics and automo-
+bile field. This huge vested interest is because they have immediate ap-
+plications in sensors and sensory systems. The earliest vision systems was
+proposed by Mahowald and Mead (Mahowald and Douglas, 1991) . Neuro-
+morphicengineershavemadesignificanteffortsincopyingthefunctionality
+of retina by designing analog silicon circuits which has led to wearable and
+implantable chips (Koch and Mathur, 1996) (Indiveri et al., 2011) (Bar-
+tolozzi et al., 2011) (Orchard et al., 2009) (Irick, 2013) (Etienne-Cummings
+and Van der Spiegel, 1996) (Costas-Santos et al., 2007).
+Auditory system: In 1997 researchers at Loughborough University de-
+signed a VHDL-based pitch detection system, and many implementations
+of bionic ears have been carried out in (Coath et al., 2014) (DeSalvo et al.,
+2015) (Sheik et al., 2012b).
+Microelectronic Nose: Mice and Bees demonstrate powerful and effi-
+cient odor discrimination capabilities. In (Lee et al., 2012) (Axel, 1995),
+a microcontroller based electronic nose is explained. This is implemented
+using time domain encoding schemes to achieve gas identification. This pi-
+oneerstranslationofneurophysiologicalphenomenasuchassimplerecogni-
+tion, easy calibration, and training into hardware. The power consumption
+by sensor is of concern.
+Brain: In (Markram et al., 2011) (Markram, 2006) (Machens, 2012)
+(Machens, 2012) (D Angelo, 2012) (Collins et al., 1998) (Arsiwalla et al.,
+2015) (Amunts et al., 2013) the most ambitious project of Human Brain
+Project funded by European countries is aiming towards many aspects of
+Neuromorphic Engineering such as: Neuroinformatics, Brain simulation,
+High speed computing, medical informatics, neuromorphic computing and
+neurorobotics. SYNAPSE of DARPA (Ling, 2013)(Hylton, 2009) aims to
+rebuild brain.
+More applications of neuromorphic engineering can be found in (Chicca
+etal.,2014)(Indiverietal.,2011)(DeSalvoetal.,2015)(Coathetal.,2014)
+(Neftci et al., 2013) (Smith, 2010) (Mathew and George, 2014).
+Page 113
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Table 4.6: Synaptic Plasticity Circuit Comparision
+Learning Network Plasticity Application
+(Neuron, Synapse)
+FeedForward (5,40) STDP Synchrony
+Detection
+Reconfigurable STDP General Purpose
+(32,256)
+Reconfigurable STDP The FACETS
+(384,98304) project
+Reconfigurable STDP Learning
+(1024,21504) patterns
+Adaptive olafactory STDP Odour
+(9,81) Classification
+Hopfield Feedback STDP Associative
+(5,10) Memory
+Single Neuron- STDP Test Design
+synapse(1,1)
+Recurrent/Hopfield STDP Various cogni-
+(256, 64k) tive tasks
+Weight-dependent Weight- STDP test
+STDP (-, 20k) dependent design
+STDP
+Weight-dependent Weight- STDP Test
+STDP (32, 2k) dependent Design
+STDP
+Reconfigurable (5,40) SDSP Pattern
+Classification
+Reconfigurable LCP Beyond STDP
+(16,512) experiments
+Single Synapse (-, 1) Iono- STDP and BCM
+Neuromorphic experiments
+Single synapse (2,2) Iono- STDP and BCM
+Neuromorphic experiments
+1 STDP stands for Synaptic Time- Dependent Plasticity.
+2 source: PhD Thesis
+Page 114
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.3.5 Neuromorphic Communication
+Complex systems designed and developed with the architecture of nervous
+system, need to communicate to each other. These Neuromorphic VLSI
+boards also need to be networked with PCs for the purpose of processing,
+troubleshooting and other interfacing purposes (Ulanovsky, 2011).
+The three dimensional structure of brain contributes largely to its en-
+ergy efficiency. The neural tissue is organised in a hierarchical layered
+fashion (Meunier et al., 2009). Certain layers which focus on communi-
+cation are rich in axons, whereas abundant of cell body and dendrites are
+present in a layer where computation is the main cognitive task. The
+layers are tightly coupled by means of columns, vertically.
+Recent studies have migrated their focus on communication network
+components and postulated many theories about the massive wiring of
+this neural tissue (Sporns, 2007).
+In segmented systems interconnection enables co-ordination among the
+neural oscillators in the central nervous system 29. These oscillators gener-
+ate rhythmic, oscillatory patterns to produce complex activation different
+groups of motor neurons. Hence often called central pattern generators
+(CPG) (Ijspeert, 2008).
+The pattern-generators are interconnected densely. A realistic model
+of biological system should replicate the ability to generate various CPG
+configurations for the both long and short distance connection s implemen-
+tation. This consumes a large amount of space30 if we intend to emulate
+same type of connectivity in neuromorphic VLSI chips. The connections
+in biological systems are slower and densely packed, whereas in VLSI the
+wires are fast and consumes large space31.
+4.3.5.1 AER Protocol
+The necessity of inter chip communication with energy efficiency has led to
+the innovation of a concept called Address Event Representation (AER).
+In AER, whenever an event occurs in a specific location (within an array of
+29spinal cord precisely.
+30Real estate problem in VLSI
+31The wire in biology and technology are grossly mismatched.
+Page 115
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+neurons), signal is transferred to boundary where it is judged and address
+is encoded.
+AERisacommoncommunicationprotocolusedbymanyneuromorphic
+engineers when the system become too complex and needs heavy connec-
+tivity. This will not only resolve the mismatch between biological wires
+and VLSI wires and also solves the silicon real estate problem (Berge and
+Hafliger, 2007).
+Here action potentials are encoded and multiplexed 32 and sent over a
+high-speed communications channel. Since the timing in biology is ran-
+dom, AER should and always operate asynchronously (i.e. data is being
+transmitted asynchronously) (Gomez-Rodriguez et al., 2006).
+In an AER based neuromorphic chip, each cell will be assigned a n-bit
+address which is used to access that particular cell. If the setup has multi-
+chip configuration then the address may refer to different cells in different
+chips. In order to avoid such dichotomy some additional bits are added to
+the address space. These bits encode the channel on which a particular
+chip transmits or receives its output or input spikes respectively. In the
+example(Sheiketal.,2012a)abovethesetuphas3chips(eachwithitsown
+input and output channels), atleast 6 channels are required. 4 bits were
+used for channel information therby facilitating the address space with 16
+bits to access the neurons (and their synapses) on the chips.
+4.3.5.2 Coding in Nervous System
+Many experimental results culminate to state that information pertaining
+to behaviour is encoded in spatio-temporal spike patterns, which are uti-
+lized during decision making. Barn owls calculate the temporal delay in
+spikes coming from both the ears (Wagner, 1991). Precise temporal codes
+were found in crickets (Pollack and Hoy, 1979).
+The spikes encode not only the temporal features but also can embed
+some more information of input. From this we can assert that biological
+systemsrelyonmultiplemechanismforefficientprocessingandonmultiple
+resources for classifying spatio-temporal spike pattern. We infer that it is
+32Time division multiplexing
+Page 116
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Figure 4.9: Real-time multi-chip setup, for demonstration of AER commu-
+nication
+(Sheik et al., 2012a)
+advantageous to encode information in spike timings.
+Computational implications of embedding information in spike
+timing: Neurons communicate by transmitting and receiving rapid sig-
+nals by generating action potentials. Neurons upon receiving input (for
+which they are sensitive) fire spikes in response to the stimuli. These
+spikes are passed to Central nervous system. The information encoded in
+these action potentials are decoded to trigger appropriate motor neurons.
+How encoding and decoding takes place in nervous system? According
+toThropeandteam(Thorpeetal.,2001), therearevariouscodingschemes
+that neurons may potentially use for embedding information in spikes.
+Rate code: firing rate increses for an increasing stimulus intensity.
+Count code: In a given time window, count of firing neurons in given
+population.
+Binary code: The neuronal activity is decided to be in one of the two
+states: active or inactive.
+Timing code: Precise spike timing to encode information.
+Rank order code: instead to relying only on timing, this looks at the
+order in which neurons fire.
+synchrony code neurons are based on their synchronicity33.
+33The capacity is more than the binary coding scheme.
+Page 117
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Population temporal code: is another approach where cumulative activ-
+ity of population is taken into account.
+Table 4.7: Coding schemes in neurons
+Encoding Capacity Equivalent Remarks
+bits
+Count N+1 log (N + 1) = equivalenttoratecode
+2
+code 3.46
+Binary 2N N= 10
+code
+Timing tN N log (t) = 33 for t = 30ms assum-
+2
+code ing time resolution of
+1ms
+Rankorder N! log (N!) = 21
+2
+code
+Synchrony tN N log (t ) = 20 assuming t phases
+ 2 
+code distinguished in 10ms
+is 3.
+1 Various schemes with their Information transmission capacity of N
+neurons .
+Energy Efficiency: Spike generation is one of the costly affair in neu-
+romorphic design. If firing rates are uniform then rate coding is more
+suitable34. Birary code and other are quiet efficient as compared to rate
+code as only few spike are necessary for computation. Synchrony based
+coding lies somewhere between rate coding and timing code with respect
+to energy efficiency (Stanley, 2013) (Reyes, 2003) (Harrison et al., 1998).
+Decoding: Information encoding through spikes doesn t solve, yet give
+risetochallengeofdecoding. Countcodeiseasiesttodecodeandissuitable
+for IF neuron with threshold. Rate code is ideal for LIF35 neurons. Timing
+andrankordercodearenotappreciatedasthedecodingpartisverytedious
+(Sanger, 2002) (Nirenberg and Latham, 2003).
+34fatal if the poisson spike trains are considered and more fatal if a population is
+considered for computation of mean rate.
+35Leaky integrate and fire neuron
+Page 118
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.4 Open Research Issues
+In pursuit of morphing VLSI design, many scientists have followed the
+path of Bottom-up approach. In this approach they start building the
+small basic components and then rise to the system level.
+Synapsebeingoneofthebasicbuildingblockmanyhaveinvolvedthem-
+selves in designing Synaptic plasticity and implementing these plasticity
+mechanisms. Thiswouldthebasiccomponentthatbringsoutthecognitive
+behaviours such as learning, memory and computations in neuromorphic
+system.
+It can be summarised that the timing of pre and post-synaptic activi-
+ties and the spiking behaviour enables the synapse to adapt themselves to
+learning activities. These learning activities are coded as spikes. Therefore
+it is absolutely necessary to have a correct spike coding structure in-order
+to represent data accurately. Then the onus is on ability of synapses to
+adapt to have an efficient learning for current inputs. This implies that
+Learning Mechanism (or the synaptic plasticity rule) can heavily depend
+on structure of the inputs (provided to the network), which turns out to
+be dependent on the application.
+One may have to modify a rule or even the situation may demand
+to combine few rules and apply them to obtain desired output. A best
+strategy would be to first study the input s nature in detail, anticipate
+a required flow to achieve the output and then finalise a design for the
+learning structure.
+4.5 Scope and Delimitation
+After a brief review on neuromorphic engineering and some basic circuit
+building blocks useful for synaptic plasticity rules, design and implementa-
+tionofsynaptictime-dependentplasticitybasedhebbianrulewhichismod-
+ulated by a reinforcement signal is discussed under various design strate-
+gies. Mainchallengesencounteredandmethodstoaddressthosechallenges
+whiledesigningneuromorphicsystemsarepresented. MemristorsandAER
+protocols are beyond the scope.
+Page 119
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.6 Neuromorphic Learning
+When implementing Learning mechanisms according to neurons (synap-
+tic plasticity) for some specific purposes (which includes robotics, controls
+and automation, silicon retina, auditory system etc..), following aspects
+should be considered
+1 The input type
+2 Level of complexity intended to be implemented.
+3 Best possible synaptic rule for the specific application.
+4 The level of modification required in existing synaptic rules for opti-
+mized output.
+4.6.1 Neural Learning Algorithms
+Learning is said to happen when there is a change in behaviour. Learn-
+ing can also be defined (in terms of machine learning) as It is search of
+parameter space with a focus on performance optimization.
+All the learning algorithms can be broadly classified into Supervised,
+Unsupervised and Reinforcement Learning as shown below:
+ Supervised (aid of training set and a teacher)
+* Continuous target functions
+- Error Back-propagation (for interpolation)
+- Gradient Descent (space continuous target functions)
+- Temporal difference learning (time continuous (TD target
+funtions))
+- statistical methods (Bayesian)
+* Supervised classification
+- Supervised LVQ
+- Support vector machines
+ Unsupervised Learning
+Page 120
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+* Optimizing statistics, data reduction or compression techniques
+- Hebbian Learning, Spike based Learning
+- Competitive Hebbian Learning
+- Optimizing data
+ Reinforcement Learning
+* Optimizing Performance
+- weight perturbation
+- associative reward-penalty
+- deduction, predicate logic learning (PROLOG)
+4.6.1.1 Supervised Learning
+In supervised learning the performance is based on feedback. The amount
+of database will also have effect on performance. Large data set, with
+rigorous training will help these algorithms to learn efficiently.
+Error back-propagation algorithm is one of the famous supervised al-
+gorithm applied to multilayer perceptron. Its a potential implementation
+of gradient descent optimization that minimizes an error function which is
+given by
+
+E = || d y || (4.2)
+where:
+E = Error
+
+d = desired output of system
+
+y = behavioural output of system, that changes with learning
+
+w = synaptic weights
+Initially the weights are provided randomly and the error is computed.
+Thecorrectionisdonebasedonderivativeoferrorandtheinversedirection
+of learning rate (if is small, error reduces).
+
+dw dE
+= (4.3)
+
+dt dw
+Page 121
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.6.1.2 Unsupervised Learning
+Unsupervised learning algorithm tries to optimize encoding/compression
+of large chunk of data or input space to a confined channel of information.
+It tries to select the most relevant information to adapt itself.
+Hebbian Learning: In hebbian learning the weight vector s direction is
+updated (with a positive reward) towards the input vector direction. If 
+is the angle between weight vector and input vector then on learning the
+ gets reduced.
+y = f(
+ wT 
+x ) = f(cos ||
+
+w||||
+
+x ||) (4.4)
+where:
+y = output
+
+x = input vector
+
+w = weight vector
+f = monotonically increasing function
+ = angle between weight vector and input vector
+Hebbian learning has been used for training associative memory. When
+training is over one can present a new set of input and let it run freely to
+have recursive connections between neurons.
+Competitive Learning: Eachneuronrespondsaparticulartypeofdata
+36, i.e. individualneuraldynamicsrepresentpresenceofsometypeofinput.
+The essence is that a neuron gets adapted (sensitive to some input) in such
+a way that so as to increase the output.
+One best example of competitive learning is Learning Vector Quantiza-
+tion (LVQ). Here the output is inversely proportional to distance of input
+vector to the weight vector.
+y = || w x || 1 (4.5)
+36cochlear neurons respond to audio input
+Page 122
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Here again the weights arerandomly selected, and thenetworkobserves
+the input space. The neuron which reacts to one particular input corrects
+its weight.
+
+dw
+
+= y( x w) (4.6)
+dt
+If input space is divided according to co-ordinate system, it will repre-
+sent a Hebbian Competitive Learning.
+
+dw
+
+= y( x yw) (4.7)
+0 1
+dt
+Spike Based Learning: All the inputs we discussed were in the form
+of binary. Spikes cannot be simplified to simple frequency signals. Such
+signals have to be expressed as sum of Dirac delta functions to be handled
+in differential equations.
+(cid:88)
+x = (t t ) (4.8)
+i i,k
+k
+(cid:88)
+y = (t t ) (4.9)
+s
+s
+4.6.1.3 Reinforcement Learning
+Reinforcement learning is more similar to supervised learning but with not
+
+an expert, instead with a critic. There is no predefined desired output d
+defined for a set of inputs. Every time the learning rule takes a decision (in
+a known or unknown environment) the current output is compared to the
+expected output, error is calculated and if it is under the the provisions of
+acceptance then it is suitably rewarded; else punished accordingly. This
+suits very much in an unknown terrain. We have discussed reinforcement
+learning in previous 2 chapters in detail.
+Page 123
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.6.2 Neuromorphic Learning Circuits
+D Souza in 2010 developed a learning method to enable learning in a
+perceptron like structure by embracing both STDP and Spike Frequency
+Adaptation technique for updating synaptic weights (D Souza et al., 2010).
+This demonstrates an effective platform for sensory based information.
+Here inputs were from vision system and auditory system which impacted
+the spiking activity of perceptron. Input from vision system was acts as
+teacher in the learning mechanism and auditory inputs aids in updating
+the synaptic weights37.
+Another attempt made by Nere and team was to build a neuromorphic
+architecture based on STDP (modified version) for object recognition and
+navigation (Nere et al., 2012).
+Another attempt in pattern classification was made to have speed se-
+lection and developing direction in visual cortex. PSTDP rule was un-
+able to learn upto third order spatial-temporal correlations though it was
+able to take account of BCM rate-based rule (under specific assumptions)
+(Gjorgjieva et al., 2011). TSTDP was able to generate receptive field de-
+velopment 38 by learning upto third order spatial-temporal correlations 39.
+ThemostprominentalgorithmisgradientbasedErrorBack-propagation
+algorithm in Neuromorphic learning40 (Rehman and Nawi, 2011). Since it
+is a simplified mathematical tool, it is neither more near to biological sys-
+tems not feasible for hardware implementation. This simple circuit s VLSI
+implementation poses challenges41 such as taking care of non-linearities,
+offsets, bounded range and many more.
+OnthecontraryNeuromorphicengineerstrytobuildfromthehardware
+side i.e. use building blocks of VLSI in-place of mathematical model.The
+resulting model will be simple (and more near to mimic biological systems)
+whereas the mathematics has to take the burden to precisely describe the
+developed model. These circuits will be Hebbian learning circuits as that
+is the learning observed in neurophysiology.
+37Also aids in learning the input auditory patterns.
+38which is most famous feature of rate-based BCM rule.
+39which is of priority in neural coding applications.
+40used only with multi-level perceptron.
+41Simple mathematics leads to complicated circuits.
+Page 124
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.6.2.1 Hebbian Learning Circuits
+Hebbian Learning rules modify the synaptic weights based on neuody-
+namics (Caporale and Dan, 2008). Current research experiments validate
+the dependency of synaptic weights (modification mechanisms) on the tim-
+ing of pre and post-synaptic activities (Debanne and Poo, 2010). When
+a pre-synaptic spike arrives just before a post-synaptic spike, the synaptic
+efficacy increases. On the contrary if post-synaptic spike occurs first then
+the weight decreases. Therefore only those spikes which fire together (with
+a small temporal difference) are reinforced.
+Figure 4.10: Hebbian learning rule
+when pres-synaptic spike occurs before post synaptic spike, weight
+increases on the contrary it reduces if opposite sequence occurs.
+Figure 4.11(a) demonstrates the learning circuit based on hebbian rule.
+figure 4.11(b)shows the signals requiredto produce learning. These signals
+are obtained from learning driver circuits called as delayed act pulse gen-
+erator and asynchronous controller for up and down signals. The voltage
+at C is altered based on the spike time-dependent rule presented above.
+w
+A falling edge will trigger a short activation pulse there by charging
+C to V via N1. Capacitor C discharges at a rate guarded by V .
+dec peak dec decay
+Page 125
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Gate of N3 gets sufficient voltage and makes a current flow from P2-P3-N4.
+Even after falling edge of post-synaptic spike if pre-synaptic spike is active
+then low up is applied at P5 gate.
+(a) Hebbian Learning circuit
+(b) Waveforms
+Figure 4.11: VLSI implementation of Hebbian Learning rule.
+The current flowing through N3 is reflected in P4, thereby increasing
+the C , hence a reduction in weight. on the contrary if a post-synaptic
+w
+spike is preceded by pre-synaptic spike an active high down pulse would
+be generated, causing N3 being mirrored to N5-N6 resulting in a discharge
+of C .
+w
+Page 126
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.6.2.2 Spike based Learning Circuits
+Fundamental Circuit elements The important realisation in VLSI is
+memory elements, which is necessary for storage of synaptic weights. The
+most convinient way of realising storage is MOSFET based capacitors (or
+two layers of poly-silicon separated by silicon-di-oxide). The disadvantage
+if such storage circuits is the leakage. Floating gate devices in one alter-
+native. Recent studies have employed Static Random Access Memories
+(SRAMs).
+MOSFETs are active devices while capacitor is a passive device. Neu-
+romorphic engineers are very much interested in sub-threshold region of
+MOSFET operation as it provides exponential relation between Drain cur-
+rent I and its gate voltage V as governed by the following equation: (V
+D gs T
+W
+is threshold voltage, : prosess parameter, :mobility of electron, C :
+n ox
+L
+area capacitance )
+In triode region Drain current is dependent on both V and V
+DS gs
+W 1
+I = C ((V V )V V2 ) (4.10)
+D n ox L gs T DS 2 DS
+Figure 4.12: Subthreshold region is the triode region
+The biggest advantage of sub-threshold region is Low power consump-
+Page 127
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+tion. As the sub-threshold current will be in order of few nano to pico
+Amperes.
+Differential Pairs (DPs) are used in neural analog circuits as they set
+a sigmoid relationship between input voltages (differential) and output
+currents. Differential pairs find their application in spike integration. They
+are building block of Operational Transconductance amplifier. OTA which
+is not linear has been used as an active resistor during formation of leaky
+integrator and also as low-cost comparator. It simply mimic the neural
+function due to its immunity to noise and process variations.
+(a) Differential pair
+(b) Sigmoid funtion
+Figure 4.13: VLSI implementation of Differential pairs
+Page 128
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+In implementing synapse with its plasticity, we need something to rep-
+resent the potentiation. Whenever spike arrives, these potentiation starts
+and may lead to potentiation or depression based on the arrival of another
+spike before this vanishes. figure 4.6.2.2 shows a synaptic potential circuit,
+with its block abstraction, along with decay function of spike.
+Figure 4.14: Synaptic potential circuit with delay funtion
+Along with above features there might be a requirement to have con-
+trollable time constant, and some time the potentiation/depression may be
+realised with another transistor as shown in figure 4.6.2.2.
+Figure 4.15: Synaptic potential circuit with adjustable time constants
+Many attempts have been made to realise spike timing-dependent plas-
+Page 129
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+ticity circuits. The important category Analog subthreshold circuits is
+explored here briefly.
+One of the earliest circuit was proposed by Bofill and team in 2001.
+The transistor working in sub-threshold region was supposed to control the
+flow of current in/out of synaptic weight capacitor C . The voltages that
+W
+control the sub-threshold transistors are V and V . There was another
+pot dep
+circuit to decide the direction of changes in capacitor voltage. This design
+uses same peak voltage, time constants, delays and currents for controlling
+circuit bias parameters that corresponds to Pair based STDP (PSTDP)
+learning rule given by eqn 4.11 .
+
+ w+ = A+e t + if t > 0
+ w = (4.11)
+ w = A e t , if t 0
+where:
+ t = t t
+post pre
+ = time window before occurrence of post-synaptic spike
++
+ = time window after occurrence of post-synaptic spike
+
+A+,A = relevant amplitude parameters
+Figure 4.16: Pair based STDP circuit
+AnothermodfiedversionofthiscircuitwasimplementedbyIndiveriand
+team in 2006. Here the transistor had two branches, where upper branch
+Page 130
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+was responsible for charging the weight capacitor42 and the bottom branch
+for discharging the capacitor 43. Two leaky integrators set the potentiation
+and depression timings, which inturn are set by two voltages V and V .
+tp td
+Figure 4.17: Pair based STDP circuit with leaky integrator circuit 1
+An alternate for above circuit is given below which produces same re-
+sults.
+Figure 4.18: Pair based STDP circuit with leaky integrator circuit 2
+42ifpre-synapticspikeprecedesapost-synapticonewithinapredefinedtimewindow,
+probably 40 sec.
+43if reverse spike occurs in stipulated time.
+Page 131
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+For every output spike a learn up block calculates the duration of
+pulse based on the positive term in weight update rule based on following
+equation:
+
+d c 1
+
+= x c (4.12)
+dt 
+
+dw
+
+= ( c w)y (4.13)
+0 1
+dt
+where:
+
+c = Correlation signal
+
+x = dirac delta functions
+w,y, = are explained in eqn 4.9
+Proposed Scheme: For every input spike, voltage in capacitance is in-
+creased and start decaying with constant leakage current. For every out-
+put spike, additional leakage current and right side current comparator are
+turned on. For every output spike a learn down block calculates the
+pulse duration based on the negative term in weight update rule. The
+pulse length is dependent on monetary weight.
+Figure 4.19: Spike based Learning rule
+Page 132
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.6.2.3 STDP Versus Hebbian
+Spikes are membrane voltages, large voltage of about a few hundred
+mV will result in opening and closing of perticular membrane channels
+to facilitate exchange of ionic and molecular substances. Each synapse is
+characterised by synaptic weight w, this strength of synapse define the
+efficacy of a pre-synaptic spike in triggering an action in post-synaptic neu-
+ron. This phenomena was postulated by Hebb in 1949. This was the first
+machine learning algorithm which was more near in mimicking synaptic
+plasticity. Here the change in synaptic weight w was proportional to
+mean firing rates of pre-and post-synaptic neurons.
+STDP is an improvement (or evolved) of this hebbian rule, where more
+emphasis is given to precise relative timing of individual pre and post-
+synaptic spikes, instead of mere average rate over time.In STDP the incre-
+ment/decrement of synaptic weight w is proportional to time difference
+between post t and pre-synaptic spikes t
+post pre
+ w = ( T)where T = t t (4.14)
+post pre
+ islearningfunctionwhichisdependenton T notonsynapticweightw.
+THis type of weight-independent learning rule in STDP is called as addi-
+tive. We may loose some information as learning cannot be completely
+independent of weight. Multiplicative learning rules in STDP takes weight
+intoconsiderationandalsoincludeaweightdependentfunctionwhichmul-
+tiplies the additive learning function .
+a
+ (w, T) = F(w,(sign )( T)) ( T) (4.15)
+m a
+STDP is set of learning rules (and mechanisms) originally formulated for
+artificialintelligenceandproofofthatwasobtainedthroughcomputational
+neuroscience. It is computational biology approach where much of the
+emphasis is given on relative timings of spikes. Gerstner reported first
+STDP learning algorithm in 1993. Hebbian is overtaken by STDP
+as it assist us in identifying the hidden spike patterns and in performing
+competitive learning of spike pattern.
+Page 133
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.7 Reinforcement Learning based Spike de-
+pendent plasticity
+There have been many models being proposed to implement brain like
+learning mechanisms(face value of model). If this is the only purpose of
+model then it will not be widely accepted in scientific community, as it will
+discard all the non-linearities and underlying complex process. Instead the
+model (learning mechanism) should account for any natural mechanisms
+possiblyplayingaroleindefiningtheLearningandmemory(constructive
+value of model44). Therefore the validation of any experiment cannot be
+carried out in isolation (or sidelining )of the realtime experiments. The
+model if capable of taking right decisions in a complete unpredictable en-
+vironment (for which it hasn t been trained) without any training set or a
+teacher then it would make a huge impact in the domain of that particular
+research (Predictive Value of model) (Gottfried et al., 2003).
+4.7.1 Models of Plasticity:Existing Methodology
+Pitfall 1. Achieving high face value: By default model always give
+an intution about a reduced (less complex) detail. Some details are as-
+sumed, some parameters are assumed to be constant(or less variant) and
+therelationship(interdependency)betweenmanyparametersiscompletely
+ignored and all are treated absolutely. Even in state space representations
+the inter-dependency is not clear. Once the results are near to the exper-
+imental graph, the model will be validated, no matter how we arrived to
+that model.
+If this is a valid proof, lets consider for the sake of argument that the
+response of a neuron is sinusoidal wave, is an AC oscillator a neuron45;
+or if neuron amplifies a signal then is an op-amp a neuron. We are just
+reinventing the wheel back !!!. And if something is not clear then there
+are a few escape routes in electronic implementations such as Nonlinear
+effects, circuit imperfections, reserved for future use and the most famous
+44This value represents how well the proposed model can be implemented at various
+cross sections, which will be widely accepted by large scientific community.
+45Hartley, colpitt s, wein bridge, RC phase shift are they all neurons.
+Page 134
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+is Don t care !!!
+Pitfall 2. Mathematical modelling: There is nothing in this world
+which cannot be expressed in mathematics we took the statement literally
+and tried to model everything mathematically. if something is culmination
+of several variables then it was represented by summation, if it is not
+matching the experimental results then mathematics was changed from
+addition to weighted addition: convolution, if that too didn t fit then once
+again mathematics was replaced by integration and if this is more near to
+experimental results then that would be validated. please observe we are
+altering mathematics every time, neither the model nor parameters.
+Considering the results to be acceptable if the graphs of real time ex-
+periment and simulation/emulation or hardware implementation matches
+then is that model will be able to mimic same behaviour in an alienated
+scenario? If yes, then that model is validated and is said to have a very
+high constructive value.
+My study here believes that if we go on simplifying in such a way that we
+only increase the face value ignoring the constructive value and predictive
+value, then we are in a state of sorry a lot.
+Pitfall 3. Gap between mathematics and Engineering: If the
+model is simplified to an extent that it can be explained easily by sim-
+ple mathematics, then the implementation is very complex. If we mimic
+the motivational model and then try to fit mathematics for that model
+then justifying the model with mathematical proof will be a mammoth
+task.
+Some researchers follow the central path, where first they will start
+with minimal set of parameters and once the results are promising, they
+go on adding complexity46. Finding a right balance between engineering
+implementation and biological abstraction.
+The intention of this subsection is to bring out various trade-offs
+and to propose a novel approach for implementing Reinforcement Learn-
+ing based synaptic plasticity so as to mimic human learning without any
+46This is called as Parsimonious approach.
+Page 135
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+attempt to please mathematics and just to realise more of biological phys-
+iology, thereby reducing the gap between man and machine learning.
+Finding the right trade-off: Indecidingthedegreeofdetailtobestud-
+ied (biological neurons) and implemented (Neuromorphic VLSI) we will be
+posed with many challenges as there are many more parameters to be con-
+sidered. Among them are the hierarchy of levels, dividing the functionality
+according these levels, depth of investigation for a given phenomenon, and
+level of details necessary to implement a specific phenomenon.
+The available resources at out bay to observe a phenomenon is also im-
+portant. This may aid us in finding the right variable and the right amount
+ofdependencyofoutputonthisvariable. Theseparametersmaycontribute
+in validating our results. The available technology (computing speeds, ar-
+chitectural flexibility, reconfigurability) for emulation/simulation/ imple-
+mentation of observed biology also plays a vital role (Indiveri et al., 2011)
+(Hasler and Marr, 2013) (Liu et al., 2009).
+4.7.2 Proposed model of Learning and Memory
+I propose a model of learning which not only have mathematical mod-
+elling, but morenearto reallearningmechanismsin biological system. The
+development of this model held the reader to understand how models are
+created, levels are abstracted, explored, evaluated through experiments,
+and finally how they lead to generate novel mechanisms in mimicking the
+brain.
+A best learning algorithm for mimicking Hippocampus type of learning
+and memory storage would be more of Self organising Hebbian type with a
+trial and error behaviour and is governed by a critic who provides rewards
+based on the action taken. The Memory can be modelled with more of
+episodic type where storage and retrieval is the Key.
+ Supervised by a critic : the term itself suggests that it is pointing
+towards Reinforcement learning. As it famously said One who is fast
+in committing mistakes, learns fast; one who learns fast will be more suc-
+cessful . We learn by our mistakes and Experience is a very important
+database.
+Page 136
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.7.2.1 Hardware essentials of current approach
+A basic implementation of STDP requires tools to extract data regarding
+time differences between pairs of pre and post-synaptic action potentials
+(for a given synapse). This requires memory as the previous pre-synaptic
+spike has to be stored and time duration with post-synaptic spike has to be
+compared47. Time difference has an exponential relationship with change
+in synaptic weight. Here we need a mechanism to measure timing and
+exponentially vary the weight. The requirement of this implementation
+are as below:
+1. Recording and processing of pre and post synaptic activity
+2. Measurement of spatio-temporal patterns
+3. Exponentially varying weights based on step 2.
+4. modification of synaptic weights.
+The STDP commonly used in simulation studies. However to be more
+realistic spike timing only dosn t have the key for everything. Without
+any spike activity synaptic plasticity can be exhibited due to variation
+in membrane potentials. The assumption that only if membrane potential
+crossesthreshold, itwillhaveits say inactionpotentiationfades here. This
+is called as Membrane Voltage-dependent PlasticityMVDP (Clopath and
+Gerstner, 2010) (Mozzachiodi and Byrne, 2010) (Kim and Linden, 2007).
+Before the neuron spike the membrane potential would be high and
+shortly after the neuron spiked, the membrane potential may be reduced.
+The NMDA current depends on both synaptic activity and membrane dy-
+namics. Pure STDP fails to mimic more accurate model. This kind of
+modelling is termed as Phenomenological models as it is more towards
+the implementation of observed computational biology.
+Another observation is the mean firing rate also has its say regarding
+Neural learning mechanisms. This has to be taken into account.
+A study conducted made by Froemke in 2010 revealed that STDP de-
+pends on particular location of synapse in dendritic tree. The Learning
+47The memory need to be localized, very tough to achieve in VLSI as modern day
+computers don t support distributed memory.
+Page 137
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+depends on the distance from soma. Synapses resulted in potentiation
+which are in the near vicinity of soma and synapses which are far, they
+mostly resulted in long term depression even though the sequence and tim-
+ing of pre and postsynaptic spikes is satisfied. Hence we can conclude that
+learning function s fades with distance.
+Studies also revealed that neurodynamics and strength of synaptic
+transmission are heavily influenced by various chemicals called as neu-
+romodulators. They can acts as another variable other than pre and post
+firing times.
+Now when we have realised that membrane potential, firing rates and
+distance from soma affects the synaptic weight, this demands for an weight
+updating mechanism. This will come with a cost of accommodating more
+state variables for each synapse describing their temporal patterns. To
+model the distance dependency and cell types 48new components called
+location and type need to be incorporated in synapse description.
+For phenomenological type of model implementation the requirements
+are as below:
+1. AllthebasicrequirementsposedbySTDPmodelinabovediscussion.
+2. Accessibility of additional state variables such as firing rates, mem-
+brane potential, short term plasticity which impacts on plasticity by
+the virtue of their own dynamics.
+3. Location info w.r.t. various regions and also w.r.t. the dendritic tree.
+4. Different learning mechanisms should demonstrate ability to perceive
+configurable weighting of timing measurement.
+48Plasticity varies heality from one type of cell to another and also their location in
+brain lobes.
+Page 138
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.7.3 Reinforcement based learning in STDP
+Iproposetotakethecentralpathalsoknownasparsimoniousapproach49
+This would be more advanced than STDP but less biological as compared
+to phenomenological models. Here instead of two-factor STDP (which is
+conventional type), I will implement a three-factor STDP 50 where the
+reinforcement signal will do the modulating function (just like the neuro-
+modulators).
+The basic idea is to derive a reinforcement signal which will reward or
+punish a neuron for firing/not firing for a given set of inputs.
+Reinforcement learning tries to mimic the role of meuromodulators in
+signal transmission by providing reward or punishment. Neuromodulators
+such as dopamine and nonadrenaline are responsible for much of reinforce-
+ment learning in human nervous system. I try to create an unsupervised
+environment which will reward/punish the particular synaptic connections
+responsible for the current output. The positive reward is introduced by
+multiplying the current synaptic change with a positive term where as pun-
+ishment is followed by multiplication of synaptic change with a negative
+constant.
+Theseconstantswillatfirstdependonlyonthetraceandlateraccounts
+for membrane potential, location in dendritic tree and firing rates.
+ = f(r,t) (4.16)
+0
+where
+ = learning rate
+ = predetermined value of learning rate
+0
+f = function which will affect the learning rate by making positive/negative
+r = reward/punishment
+t = time
+Initially we set the reward constant to 0.5 and punishment to -0.1. This
+49start from a reduced model and later go on building complex models.
+50This will act as a compromise between computational science and neuroscience.
+Page 139
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+satisfiesthepotentiationgraphwheredepressionisoflessamplitude51. The
+learning rate was given absolute vaues to have good amount of learning.
+In the course of training we observed that the punishment factor rose up
+to 052 and the reward factor came down to 0.1 53.
+Renormalization: Inbrainrenormalizationofsynapseshappensdur-
+ing NREM sleep and causes predominant potentiation during wakeup. By
+default 54 we consider that neural activity are much reduced during sleep.
+This is the time where memory consolidation55 happens. Thus we imple-
+ment a renormalization process to avoid saturation in the synaptic connec-
+tions.
+This renormalization is specific to individual neuron, hence it is rec-
+ommended to be implemented locally with a global presence. As we have
+observed stronger synapses show little change, they tend to remain fairly
+stable. Hence renormalization process plays a vital role in memory con-
+solidation after learning by maintaining good contact weights of synapse,
+whereas pruning the weaker ones.
+w
+Wi = i (4.17)
+renorm w
+max
+This renomalization process will digitize the synapse.EVery iteration
+of renormalization will increase the difference between a strong connection
+and a weaker connection. All the synaptic weights are in the range of 0-
+1, soon after a spike event the connections will be either potentiated or
+weakened, and as the process goes on weaker connections are pruned out
+(representavalue0)andthepotentiatedconnectionswillbestable(almost
+logic 1), i.e. after this process strongest connection is set to 1.
+The biggest advantage of this digitization is the ease of hardware im-
+plementation.One disadvantage of this process is we may loose some degree
+of resolution.
+51Potentiation is always stronger than depression.
+52Zero punishment factor mean learning is effective
+53Representsthatthereisnomuchtoleanbythossynapticconnectionsinceitiswell
+established.
+54with the support of heavy literature
+55a set of processes which stabilizes a trace of memory, often occurs during sleep.
+Page 140
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+However to exploit the full use of hardware we impose following con-
+straints (assumptions) on our design as:
+1. Synapses are to be digitized
+2. neuron membranes behave linearly
+3. excitatory and inhibitory type of Axons with two reward multipliers
+(one for excitatory and another for inhibitory)
+4.7.3.1 Reqirements for RL based STDP
+This requires an environment where criticism (reinforcement signal) is
+passed in-terms of rewards and punishments. In 2007 Izhikevich demon-
+strated the limitation of reinforcement learning that, reinforcement which
+is effect of the spike cause is sent after the occurrence of the event56. This
+can be overcome by considering a trace; where trace documents the recent
+activities of synaptic cleft. Hence a documentation of presynaptic trace is
+must. There are several other requirements which are listed below:
+1. As its an extension of STDP, all requirements of STDP
+2. An intractive environment which is comfortable with critic providing
+rewards and punishments
+3. calculating the modulation/attenuation and distributing it globally
+4. A trace of presynaptic eligibility
+4.7.4 Hardware Abstraction Levels
+I have proposed an abstract model of biology in chapter 3, here based on
+the same observations and implementation levels, I propose an hardware
+abstraction model
+Modelling is a reductionist approach. Models reduce complexity and
+provide simplified representation of real systems. All neuronal dynamics is
+56He termed it as temporal credit assignment problem
+Page 141
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Table 4.8: Neuromorphic correspondence for implementation hierarchy
+(Levels)Hierarchy NeuroScience Electrical science
+(7) Behavior Level Mind Architecture
+(6) System Level Brain System Macro model
+(5) Circuit Level Local Neuronal Population Block/cell
+(4) Component Level Single Neuron Perceptron
+(3) Device Level Synapses CMOS, Memristors
+(2) Membrane Level Channel Ions Transistor
+(1) Protein/Genetic Genes 
+Protein level abstraction will be too realistic and highly unrealisable,
+hence no appropriate abstraction is proposed at that detailed level.
+not yet understood, hence creating an exact replica is not under our grasp.
+Abstraction is done at every level to make our life simple.
+Brain being the most complex system, its implementation can be stud-
+ied in a hierarchy in Table 4.7.4. The interactions of different neuronal
+components give rise to behaviour. Since behaviour is a collective func-
+tion of different neural components, its abstraction is placed above system
+level.
+Protein/Geneticleveldescribesthegenesstructure. It saneglected/not
+yet explored field in Neuromorphic Engineering.
+At Membrane Level, electrical and ion exchange happens. Transis-
+tor is often abstracted as switch: ON or OFF. But the V-I characteristics
+shows that current flowing is smooth and steep function of applied Voltage.
+Transistors work in sub threshold region where the V-I characteristics re-
+semble the current voltage relationships in molecular structures on surface
+of brain cells. Hence membrane level abstractions and implementations are
+done at transistor level.
+Intra-neuron communication happens through synapses. Synaptic plas-
+ticity is the reason for the emergent animal behaviors: adaptation and
+Learning. In recent years the learning process has dragged more attention.
+Selective attention is the main functionality of this Device abstraction
+level. The synaptic plasticity can be implemented using CMOS circuits.
+Memristors are an alternative, which also has answers to memory mod-
+elling. Large scale memristive fabric is yet to be realized. Selective atten-
+Page 142
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+tion, Efficient learning and memory modelling is the biggest open research
+issue at synaptic level.
+component level: Perceptron s implementation in 1950 s was the pi-
+oneering work, which was foundation for implementation of Artificial Neu-
+ral Networks on hardware. Perceptron is computational model of Neuron.
+Hodgkin-Huxley and Morris-Lecar (Hodgkin and Huxley, 1952a) (Morris
+and Lecar, 1981) models are conductance based which has high biologi-
+cal precision but comes with huge cost. Another type (Type II) are spike
+based such as Integrate and fire model which describe temporal behaviour
+of spikes which are earliest and simplest models.
+Spikes are used in nervous system for information transmission. Intra
+neuron Communication is important aspect at system level. Address event
+representation protocol proposed in 1991 to mimic information coding of
+brain. AER assigns a fixed address to every neuron, by using which neu-
+rons continuously update their central system about their excitation levels.
+This updated info is sent to upper/higher layers. AER is a communica-
+tion protocol for spiking neurons between different layers (Georgiou and
+Andreou, 2007) (Jameson et al., 2013) (Chan et al., 2007).This field has
+attracted a huge community of researchers who are engineering various
+protocols for inter and intra chip communication. AER scheme resembles
+to the Internet Protocol (IP) addressing in computer networking where
+information is routed to individual host corresponding to the IP address.
+Selecting the appropriate level of abstraction is very important (Timpf,
+1999) (Juul, 2007) (Floridi, 2008). We have choice of Top-down approach,
+where we arrive to the neuron model keeping behaviour in our mind. Here
+we intend to reflect all biological components due to which it may be ex-
+pensive, and the models become too complex.
+In Bottom-up approach we generalize one model of neuron and climb
+up to behavior level where most of the time the models fail to replicate the
+biological counterpart. This ambiguity whether to choose top down ap-
+proach (complex biological implementation, Biology has the upper hand)
+or Bottom-up approach (abstract level implementations, existing engineer-
+ing technology has the upper hand) leads us to the Valley of Death.
+Page 143
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.7.4.1 Analog and digital computing
+Traditional neuromorphic hardware systems never compromised on analog
+behaviour of human nervous system. The synaptic plasticity dynamics
+were described by differential equations match those of biological model.
+This was more real emulation of neural networks. If we try to simulate it
+through a digital computer, then the differential equations will be encoded
+and were numerically solved. Here the state of system is represented in
+abstract digital values stored in memory.
+Analog approach is efficient and there is no compromise in resolution.
+The problem arises when we try to change the dynamics; it is highly in-
+flexible. In contrast digital systems are highly flexible 57. This will come
+with a cost of large simulation time and less number of neurons i.e. if we
+try to implement more details then we can accommodate only few number
+of neurons and synapses.
+A fully analog model would incorporate all details whereas a digital ap-
+proach may cause large simulation delays, if we model a hybrid by carefully
+choosing the best from each such as spike timings are continuous(analog)
+and higher computations such as modulation and access to other state
+variables are discrete (digital, performed using software).
+4.7.5 Overview of network used
+A model which encompasses the advantages of both analog and digital
+approach in neuron modelling is proposed here.
+Let us create a matrix representation, where all columns are represent-
+ing individual neurons whose synapses are ending at different level of rows
+i.e., all synapses in a column belong to a single neuron, and all synapses
+in a row have same presynaptic input. The STDP implementation needs
+to monitor the spike timings (pre and post) along with the weights. The
+post line is a reinforcement line from neuron (which passes a reinforcement
+signal whenever the neurons fire.)to the inputs.
+57and their flexibility is limited by available memory and computational power.
+Page 144
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+P
+D
+T
+S
+L
+R
+L
+A
+C
+O
+L
+P D
+T
+S
+L
+R
+L
+A
+C
+O
+L
+P
+D
+T
+S
+L
+R
+L
+A
+C
+O
+L
+ni
+muS
+tuo
+muS
+tuptuo
+citpanyS
+tsoP
+tupnI citpanyS erP
+Figure 4.20: Proposed abstract model of RL based STDP Synapse
+Page 145
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.7.5.1 Learning Task
+Capturing the fundamental aspects of a hardware system (exploiting the
+subthreshold region in microelectronics) that is built on the hybrid ap-
+proach is the main motto of this synapse model. The two fold working of
+synapse is as below:
+1. regulate the effect of presynaptic spike on postsynaptic neuron and
+2. calculating local component of RL based STDP.
+The way learning is intended defines the way the network is rewarded.
+Thespiketrainlearningtaskisconsideredwherepostsynapticneuronshave
+to reproduce a desired pattern X . The pattern is generated once
+expected
+with some random reference weights w and the output is documented. If
+ij
+the process goes on then the desired pattern will be achieved where every
+iteration tries to enhance the weights of stronger and prune the weaker
+ones.
+Weighted
+inputs
+w
+1
+w
+1
+PR
+UE
+w NW
+1 I SA
+HR
+MD
+e
+ki p s
+S-
+e r P E N
+T
+/
+sy
+n
+a
+p
+cit
+w
+1
+Modulating signal (RL based STDP)
+Figure 4.21: Reinforcement based STDP weight modulation
+Page 146
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Bythisprocessitisassuredthatwereachexpectedpattern. Wecanob-
+serve that there is no supervision and no labels hence this class of learning
+is a new and more realistic as compared to existing learning mechanisms.
+In computational intelligence58 the agent used to take the best pos-
+sible decision (greedy) so as to increase rewards and also with the fear
+of punishments. The reward signal defines the performance of an agent.
+In Neural systems the synapses need to know from which neuron it has
+received this signal which caused excitation or inhibition so as to modu-
+late (strengthen/weaken a particular connection)the signal from that same
+neuron in near future.
+This can be simplified more if a presynaptic database 59 e(t)is main-
+tained. If we take time derivative of this trace given by
+
+de(t)
+ s( t
+ij
+) ift = t
+ij
+= 1 (4.18)
+dt e(t) otherwise
+
+e
+where:
+ = decay time constant
+e
+t = maxX ,Y time of spike pair
+ij i j
+X = time of presynaptic potential
+i
+Y = time of post synaptic potential
+j
+ = change in weight which is STDP learning function s( t )
+ij
+This model is inspired by the benchmark work of Friedmann in 2013.
+The reference weights are drawn randomly from the uniform distribution
+U(w ,w ). A specific set of weights W is separately generated by eqn
+min max ij
+and used for comparison.
+
+i N
+
+W(cid:99)sin( ) if0 i U
+N 2
+W = U (4.19)
+ij N
+ 0 if u < i < N
+U
+2
+where
+58Here it refers to classical machine learning
+59eligibility trace
+Page 147
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+W(cid:99) is amplitude, N is number of stimulus sources.
+U
+The reinforcement signal is calculated by victor and purpura method
+proposed in 1996.
+Dspike[q](X ,X )
+out,j target
+R = 1 (4.20)
+j
+N +N
+out,j target
+Reward R sent to network is average of R over all neurons.The reward
+j
+is limited in the interval [0,1]. Dspike[q] is Distance between spike trains by
+determining the cost of transforming one into the other by adding, moving
+and deleting spikes. X is output spike train of neuron j with N
+out,j out,j
+spikes and N is number of spikes in in target spike train.
+target
+Table 4.9: Numerical values for all parameters
+serial number Parameter Value
+1 N 250
+U
+2 N N .250
+B T
+3 N 5
+T
+4 C 500pF
+m
+5 g 10nS
+L
+6 E 70mV
+L
+7 E 0mV
+e
+8 10ms
+ref
+9 V 60mV
+reset
+10 V 50mV
+th
+11 A 32pS
+12 20ms
+13 0.1...1000s
+e
+14 w 0nS
+min
+15 W 0.5nS
+max
+16 W(cid:99) 0.45nS
+17 t 1s
+end
+published in Friedmann et al. (2013)
+Page 148
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.8 Guidelines for hardware implementation
+The STDP which is local carry-out timing measurement and exponential
+weighting. The result is stored locally until processor reads it together
+with weight. The program then calculates the new weight, writes it back
+to synapse and inform the local STDP circuit, that the stored information
+was actually utilized in updating the weight. 60 The sum would be set
+back to zero before writing the new weight.
+4.8.1 Design Goals for Neuromorphic Hardware
+This work in chapter 4 focus on three main design goals while designing
+neuromorphic hardware systems.
+4.8.1.1 Large Scale:
+We model simple single neurons, there is a huge difference and challenge
+in scaling this single neuron model to tens of billions of neurons present in
+brain. The entire brain is still five times larger.When we model one brain
+with few connections the mathematics and microelectronics are simple, but
+not suitable when every neuron has to have 10000 synapses and the situ-
+ation still worsens when different neurons in different blocks and different
+regions of brain have to be emulated.
+BybuildingneuromorphicsystemswhichcaneasilyemulateNeuralsys-
+tems it may be possible to reach large scales. Exploiting the subthreshold
+region of operation will also help us to achieve high power efficiency.
+4.8.1.2 Acceleration in time:
+Biological neurons are individually slow, but due to their high dense
+connectivity they outplay modern day sophisticated computing systems.
+Neurons are capable of altering their behaviour based on past experiences
+by learning. Though this seems to be simple but the tedious job is to
+60The local circuit can combine the exponentially weighted time difference between
+pre and post-synaptic spike pair.
+Page 149
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+continuously monitoringtheenvironment andupdatingBeliefs, desiresand
+intentions61.
+To inculcate this in machines we don t have a lifetime to wait it to learn
+and evolve and then say this is a good learning mechanism or still it can
+be improved. Hence reducing this turn-around time is the only escape for
+us to increase efficiency of research.
+All acceleration too is not desired, as in real time execution of tasks it
+has match human speed. Therefore we need to develop an hardware which
+will provide flexibility to operate over wide range of acceleration factors62
+4.8.1.3 Flexibility:
+The more degree of freedom more the scope of neuromorphic hardware,
+but it comes with cost that above two factors cannot be achieved as they
+are very specific. The reconfiguration is a trade-off with the above two
+requirements.
+A neuromorphic engineer tries to find fine balance between Achievable
+size, acceleration time and flexibility. Small memories cause long simula-
+tion delays, fast calculation requires less number of neurons and synapses.
+My work focuses on providing some flexibility while achieving scalability
+and fast acceleration time.
+4.8.2 Mapping Abstract Hybrid model to Hardware
+implementation
+The Abstract model (hybrid) is used to include hardware constraints in
+software simulation. In reinforcement based STDP learning the basic con-
+straintislearningdoesn thappensuntilreinforcementsignalisnotreceived
+i.e., updation is not instantaneous. If s is success modulating signal then
+wheneversis updatedin memory, i.e., atthe endof eachtrial theplasticity
+programs initializes a refreshment program for all synapses.
+61Learning is a lifelong process.
+62ranging from maximum speed to real time human execution.
+Page 150
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.8.2.1 Acceleration in time
+Human brain takes seconds, hours, years for learning but in research we
+cannot afford to but time to keep on waiting to have learning in machine.
+There is a need of an acceleration factor. The hardware and plasticity
+shouldoperateinanacceleratedtimeapproach. Dynamicsofmodelwillbe
+a compressed representation in time. If model uses time T then hardware
+uses t with the relation.
+T = t (4.21)
+where
+ = acceleration factor
+4.8.2.2 Discretized weights
+Weights will be stored as continuous analog values. But in hybrid
+model the weights are discretized or r- resolution, confined to the interval
+[w ,w which defines the discretization step size
+min max
+w w
+max min
+ = (4.22)
+r 2r 1
+4.8.2.3 Local Analog domain STDP
+STDP local circuit has to perform following 3 tasks:Measuring the tim-
+ing of spike pairs, weighting the result in view of learning function and
+accumulation of results.
+The are many possible pairing schemes to select pairs from pre and post
+synaptic trains X and Y , the time difference is
+i j
+ t = X Y (4.23)
+ij i j
+The learning function are necessary to weigh time differences. If a(t) is
+Page 151
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+local variable at time t then
+ij
+
+da(t) s( t ,a) fort t |(i,j) Pwitht > t
+ij ij ij r
+= (4.24)
+dt
+ d(t,a) 0
+4.8.2.4 Global Digital domain processing
+The output of synapses are read by processor calculates new weights and
+writetheweightsbackinsynapses. TheupdatefunctionF thatdetermines
+the weight change is
+ = F(b,w,P) (4.25)
+where
+b = analog result of synapse accumulation trace
+w = synaptic weight
+p = global parameters
+4.8.2.5 Noise
+There are many sources of noise such as Thermal noise and shot noise.
+The error function will produce varying results due to noise. In addition
+there are sone noises because of crosstalk between interconnect lines or
+power supply noise. If a(t) is accumulation trace then
+a (t) = a(t)+ (t) (4.26)
+a
+where
+ (t) = all noise in gaussian distribution with 0 mean and variance of 
+a a
+4.8.2.6 Processing speed
+Analogcontinuoustimecircuitsareclockedwithdigitalprocessors. When
+processor is fetching weights sequentially and processing the nth synapse
+Page 152
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+will be updated at time
+n
+t = t + (4.27)
+n 0
+v
+s
+where
+v = updating speed
+s
+4.8.2.7 Latency in Communication
+The weight update can only happen after the reinforcement signal is
+made available. Hence as processing speed contributes to delay, communi-
+cation latency adds additional delay D . The total delay in eqn 4.27 will
+R
+have an extra term
+n
+t = t| + +D (4.28)
+n 0 v R
+s
+where
+t| = time of first synapse.
+0
+4.8.3 Hardware Design
+4.8.3.1 Specifications
+The STDP in its basic operation has to to find the temporal dependancy,
+thereby overcoming the criticism w.r.t. MVDP.
+The STDP circuit weight must be digitized and stable over time so as
+to enhance the memory capacity and retain memories. Binary weight is
+compatible with read and write operations 63. To reduce noise effect the
+STDP circuit has to integrate its inputs over time.
+To achieve long integration time in Deep-SubMicron CMOS, the circuit
+has to use two capacitors each for LTP and LTD. These capacitors rule-
+out the necessity of postive feedback, thereby reducing the competition of
+input currents with other then leakage currents. and making it Low power
+CMOS VLSI.
+63to and from synapse
+Page 153
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.8.3.2 Analysis
+Here I will analyze the basic behaviour of RL based STDP with all the
+details of pairings at each pre-before-post and post-before-pre intervals.
+The LTP integrator s potential is
+nI (t ) t (n 1)I t
+decay diff pre intlk period
+V = (4.29)
+LTP
+C
+LTP
+where
+n = number of pairings
+t = time difference
+diff
+I (t ) = current from decay subcircuit sampled for t
+decay diff pre
+ t = presynaptic pulse width that drivesC
+pre LTP
+I = integrator s constant leak
+intlk
+(n 1) = no charge can leak until first pair arrives
+when V exceeds threshold V , the memory transitions from de-
+LTP THR
+pressed to potentiated. The number of pairings is given by n = ceil(n )
+c
+where ceil(x) rounds x upto next integer
+(cid:18) (cid:19)
+C V I t
+LTP THR intlk period
+n (4.30)
+C
+I (t ) t I t
+decay diff pre intlk period
+NoticethatotherthanI (t )allareconstants. Furthercombining
+decay diff
+constants we get
+1
+n = (4.31)
+C (1 t diff)2 
+tE
+I (0) t
+decay pre
+ = (4.32)
+C V I t
+LTP THR intlk period
+I t
+intlk period
+ = (4.33)
+C V I t
+LTP THR intlk period
+Page 154
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+4.9 Learning and Memory redefined
+All animals (higher or mammalian) undergo a permanent change in the
+brain as they evolve by learning. This might be a biggest challenge to neu-
+romorphic engineers to mimic. Neurologists are of opinion that memory
+refers to storage of charge at some particular point, which can be retrieved
+later. Neuromorphic engineers aim to imitate this by realising charge stor-
+age at a given place so that it is not distributed or leaked.
+If the weight update is local, then all the weights can be set manually
+to have a meaningful representation of relation between entities. If the
+network appreciates distributed representations it would be not possible
+to update weights manually. A learning procedure is must. Simple Learn-
+ing procedures such as perceptrons are only applicable if all the desired
+states are defined before hand. This would be very easy learning task. If
+the desired state is not specified either by input or output then the layer
+between then is hidden . This makes learning very tedious as the rule has
+to decide the behaviour of the hidden layer. The learning rule results can
+define whether to go for local or distributed representations.
+Learningprocedurescanbedividedintothree broad classes: Ifateacher
+is present and training happens with an expected (desired output vector)
+outcome then it is supervised, whereas unsupervised learning rule doesn t
+have neither teacher not undergo training but goes on constructing mod-
+els by predicting patterns (from input and previous outputs) without any
+additional information. Reinforcement learning procedures need a single
+expected output vector based on which it criticizes the learning rule which
+continuouslyundergoesmodificationsoastobestfittheexpectedoutcome.
+Human learning indicates a sense of knowledge storage and retrieval.
+To understand human learning mechanism, domains such as cognitive sci-
+ence,neuroscience,psychologyandeducationhascomeunderoneumbrella.
+Learning emerges out of interaction of 3 cognitive components: Long-term
+memory, working memory and motivation. Learning is said to be achieved
+if knowledge increases64.
+64Knowledgecanbedeclaritive,procedural,episodicandsensoryorperceptualknowl-
+edge.
+Page 155
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Long term memory resides in cortex65, or in specialized modular pro-
+cessing areas. Working memory refers to present cognition. Fore brain
+and hippocampus actively participate in working memory. Only attended
+knowledge66 will be stored into long term memory. Hence working memory
+seems more to be a process rather a location. In long term memory connec-
+tions between neurons are updated through spikes. This neural dynamics
+is responsible for exhibiting learning and storage.
+Incomputationalmodelling, sincebrainisunbeatableincognitivetasks
+(audio-video processing, image recognition, pattern classification etc..), it
+hasbeenthesubjectmatterofresearchinartificialintelligence. Therehave
+been several bio-inspired learning mechanisms67. The learning of complex
+patternswasexplainedthroughtheHierarchicaltemporalmemoriesmodel.
+Neural networks with back propagation is another class of learning algo-
+rithms with promising results.
+For more realistic learning; models based on spiking neurons have been
+proposed. These models are further classified into biophysical and phe-
+nomenological models. One class may consider spike timings or spike rate
+whereas another class may give emphasis to membrane potentials.
+There has been quiet a number of attempts to implement these learning
+mechanisms. In GPUs all neural networks and deep belief networks were
+implemented by exploiting the possible parallel computations. FPGAs
+reconfigurability has provided a tremendous momentum in implementing
+synapticplasticity. Therearealsoprojectsdevelopingspecializedhardware
+such as Intel ETANN and FACETS. Recent developments in memristor
+technology has made implementation of on-chip plasticity possible.
+Implementation of learning in VLSI has been actively perceived in the
+neuromorphic domain. The use of FPGA by sivilotti in 1991 and Hasler
+project gave much scope for floating gate MOS transistors in configurable
+learning chips.
+Progammable analog VLSI circuits for large scale simulation have been
+emerged in recent decade. Neurogrid, FACETs, and IFTA architecture are
+65procedural knowledge which involves sensory motor cortical regions.
+66which has dragged more attention.
+67but all are of high level abstraction, with sacrificing the minute details of biology.
+Page 156
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+someexamples. SpiNNakerbyKhanandteam, SyNAPSEofIBMaresome
+examplesofmassiveparalleldigitalneuromorphiccomputingarchitectures.
+4.9.1 Analog Storage
+Learning is search of parameter space. To implement Learning in VLSI
+this parameter space and state of search needs to be represented. The
+learning algorithms in continuous parameter space and can be represented
+by vector or real numbers. We have to store such analog parameters in
+VLSI. some of the methods are listed below.
+ Volatile short term storage
+- capacitive storage (dynamic)
+ Volatile long term storage
+- Digital storage and DAC
+- Capacitive storage and refresh
+- multi-level flip-flops
+ Non-volatile storage
+- floating gates, analog flash memory
+4.9.2 synaptic weight storage and stabilization
+Storing the synaptic weight is another domain of neuromorphic engineer-
+ing. While implementing synaptic plasticity in VLSI circuits the weight
+is usually represented as amount of charge stored across a weight capaci-
+tor.But, thisweightisnotstableasthecapacitorstartsdischargingthereby
+decaying the learnt things. The small leakage current responsible for this is
+in fA. Hence one cannot store a weight beyond few seconds. One solution
+was to use bulky capacitors which consumes large space in Chip and will
+hamper our design when we go for large scale design. There were few more
+attempts as shown below.
+Page 157
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Table 4.10: Comparision of various Analog storages
+Storage Advantages Disadvantages
+type
+Dynamic Real analog, Easy to Short term leakage of few
+write, compact mV/s
+Static Easy to write, uninvasive only multi-level, digi-
+direct reading tal control circuitry and
+signals
+Realmulti Real analog for short only multi-level and
+level time, digital control not space consuming
+necessary
+Non Realanalog, uninvasively difficult to write, Tun-
+volatile readable,compact,stores neling and Hot carrier
+value without power sup- injection changes with
+ply use, limited lifetime and
+leaky in most advanced
+prosesses
+source: Haflinger, 2010.
+Accelerated-timesynapticplasticitycircuits: Fast(acceleratedtime)
+computations, hence ideal for long experiments and large density(and in-
+tegration) due to small size capacitors. But cannot be directly coupled to
+realistic biological systems due to high speed.
+Reverse-biased transistor operation: The discharge or leakage cur-
+rent is a big issue in weight storage. Reverse biased transistors at input or
+output of capacitors will enhance the weight stability.
+Bistability mechanism: If we can have long term potentiation or de-
+pression, we can increase weight stability. An amplifier(having positive
+feedback) is employed to update the stored value based on current value
+of synaptic weight.
+Page 158
+
+Chapter 4. Neuromorphic Cognitive Architectures for Reinforcement
+Learning
+Digitizing synaptic weight and storing in memory: Serially and
+periodically refreshing the analog weights stored on capacitor based on
+stored weights in memory. But need bulkier ADC and consumes more
+power.
+Floating Gate: A non-volatile method extensively used for STDP based
+hebbian learning mechanisms. single transistor to realize STDP, hence
+consumes less space. This is available at the cost of transistor mismatches
+and extra control circuitry.
+Memristors: HaspromisingresultsinstoringSTDPasitisnon-volatile,
+low power and has high density. Though it has pothential to mimic more
+realistic biological process but is limited by need for read operation, non-
+linearities and instability.
+4.10 Summary
+Here the neuromorphic engineering is discussed and much focus is provided
+to design and implementation of synaptic time-dependent plasticity based
+hebbian rule which is modulated by a reinforcement signal. Neurons and
+synapses are modelled in detail. Various STDP learning rules have been
+implemented and discussed. Axon and dendrite modelling is not discussed
+in this thesis. The modelling of other higher levels has not been discussed.
+The methodology and scheme has been proposed, with the testing
+protocols, but hardware implementation is yet to be done. There is no
+new chip being designed and to implement this learning rule a hardware-
+software ecosystem has been defined. Memristors are out of the scope. The
+chapter concludes with redefining learning and memory.
+Next chapter discusses the important results obtained. It proposed
+a hardware and software ecosystem to implement and test the proposed
+learning rule and scheme. It also presents the future scope, and outlook
+after conclusion.
+Page 159

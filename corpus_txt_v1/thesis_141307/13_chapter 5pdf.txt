@@ -1,0 +1,716 @@
+111
+CHAPTER 5
+EHCO BY GREAT DELUGE BASED PSO
+This approach also uses the sliding window popularity measure
+which mainly supports for Video on Demand services. VOD is the main
+application considered under IPTV in this work. An Enhanced Hierarchical
+Cache Optimization by Great Deluge based Particle Swarm Optimization
+(EHCO-GDPSO) approach is proposed for attaining the optimal cache
+memory size which in turn minimizes the overall network cost. The analysis
+shows that hierarchical distributed caching can save significant network cost
+through the utilization of the EHCO-GDPSO algorithm compared both GA-
+HCO and EHCO-PSO. The next session discusses about the existing great
+deluge approaches, versions and benefits. Since it support EHCO-GDPSO to
+escape from the infeasible searching area to the feasible region.
+5.1 GREAT DELUGE ALGORITHM
+In Dueck (1993) introduced a local search procedure called the
+Great Deluge Algorithm. It was introduced as an alternative to Simulated
+Annealing. This algorithm like Simulated Annealing accepted worse
+candidate solutions (than the current one) during its run. The worse solution is
+accepted if its fitness is less than or equal to some given upper limit B (in the
+paper by Dueck it was called a level ). Its value does not depend upon the
+current solution: at the beginning the initial value of level B0 is equal to the
+initial cost function and at every iteration it is lowered by the fixed decay rate
+(cid:507)B whose value is the only input parameter for this technique.
+
+112
+During the search, a particular value for B makes the corresponding
+part of the search space infeasible and forces the current solution to escape 
+into the remaining feasible region. Thus the decreasing of B could be thought
+of as a control process, which drives the search towards a desirable solution.
+If the controlling process is relatively slow, the current level does not
+exceed the current solution - it only prohibits the longest backward moves.
+Thus the neighbourhood appears to be cut down from one side. The
+current solution has the chance to produce several successful moves (in both
+directions) inside the remaining neighbourhood and improve its value before
+the level comes too close. While approaching the end of the search, the
+number of possible forward moves in the neighbourhood (and
+correspondingly the chance of improving the current solution) decreases. Here
+a large part of the neighbourhood is cut down and the percentage of
+successful moves is thus reduced. This situation progresses until the level 
+eventually passes the current solution.
+To manage this situation, (Easton et al 2003) it was proposed to
+integrate the acceptance of all better moves into the basic Great Deluge
+algorithm (hybridized it with Hill-Climbing). This extension helps the current
+solution to jump into the unrestricted region (below the level ). Also, at the
+end of the search this algorithm has a chance to make a certain improvement
+of the current solutions independently from the current value of B until
+convergence (when a further improvement becomes impossible). Thus the
+stopping condition of this algorithm can be the same as for Hill-Climbing: no
+improvement during a given number of steps.
+The pseudo code of the final variant of the proposed extended Great
+Deluge Exam Timetabling algorithm is as follows. In this algorithm the decay
+rate (cid:507)B actually defines the speed of the level reduction.
+
+113
+The extended Great Deluge algorithm
+Set the initial solution s
+Calculate initial cost function f(s)
+Initial level B=f(s)
+Specify input parameter (cid:507)B
+While further improvement is impossible
+Define neighbourhood N(s)
+Randomly select the candidate solution s* (cid:559) N(s)
+Calculate f(s*)
+If f(s*) (cid:148) f(s)
+Then accept s*
+Else if f(s*) (cid:148) B
+Then accept s*
+Lower the level B=B-(cid:507)B
+Further experiments with this technique revealed two main
+properties of the Great Deluge algorithm:
+(cid:120) The profile of the process is explicit. The search rigidly
+follows the decreasing of the level . Fluctuations occur only
+at the beginning but later all intermediate solutions lie close to
+the line ( is the desired number of
+(cid:1499)
+moves, is the cost function).
+(cid:1806)(cid:1803) = (cid:1776)(cid:2777) (cid:3398) (cid:959)(cid:1776) (cid:1788)(cid:1813)(cid:1815)(cid:1822) (cid:1788)(cid:1813)(cid:1815)(cid:1822)
+(cid:2188)(cid:2185)
+
+114
+(cid:120) The point of convergence is quite recognizable. At this point
+the improvement of a current solution abruptly stops and the
+consequent process runs idle. The sharpness of this transition
+simplifies its detection and helps to terminate the search
+procedure timely.
+These properties of the algorithm provide an opportunity to fit the
+search procedure into a certain time period. It should be taken into
+consideration that during the search, the level reaches the zero value in the
+number of moves equal to and the cost function of a current solution
+normally does not exceed the current value of level . Thus, for problems
+B(cid:2868)(cid:9)(cid:512)(cid:543)B
+where cost function is always positive (such as exam timetabling problem)
+this algorithm guarantees producing a result in a time, which does not exceed
+the value of TP calculated by the following expression:
+(5.1)
+where is the time of one move in Equation 5.1. However, in most
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:1794)(cid:1790) = (cid:1794)(cid:1813)(cid:1815)(cid:1822).(cid:1788)(cid:1813)(cid:1815)(cid:1822) = (cid:1794)(cid:1813)(cid:1815)(cid:1822).(cid:1776)(cid:2777)(cid:9)/(cid:2722)(cid:1776)
+problems, the algorithm converges before the TP expires. The point of
+T(cid:2923)(cid:2925)(cid:2932)
+convergence is uncertain and problem-dependent. Therefore, if some
+information about the range of possible results is available, it could be used
+for reducing the number of idle steps. If the user estimates the cost function of
+a future result as (as the goal value which he/she intends to reach by
+(cid:4593)
+prolonging the computing time), then is calculated by formula (5.2).
+f(s )
+(cid:543)B
+(5.2)
+(cid:4593)
+(cid:1776)(cid:2777) (cid:3398) (cid:1806)((cid:1819) )
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)S(cid:2722)u(cid:1776)ch= approximation can be done in different ways. For example, if
+(cid:1788)(cid:1813)(cid:1815)(cid:1822)
+the final cost function is completely unknown, a user can apply some quick
+techniques (e.g. Hill-Climbing) for the same problem. Its average-quality
+result will give an idea of the range of possible solutions. Thus, in contrast to
+time predefined Simulated Annealing, the Great Deluge algorithm allows only
+
+115
+an approximate predefinition of the search time. However, practice shows that
+the possible deviation between the expected solution and the real one is
+insignificant (relative to the complete search interval). Therefore, the
+inaccuracy in the predefinition of the operational time does not usually exceed
+a few percent.
+5.2 EHCO BY GREAT DELUGE BASED PSO
+Enhanced Hierarchical Cache Optimization by Great Deluge based
+Particle Swarm Optimization (EHCO-GDPSO) is proposed for cache memory
+optimization. In order to minimize the network cost, first it is necessary to
+find the optimized solution for each one of the parameters mentioned in
+Equations 4.5 & 4.6. Each and every term of the parameters such as
+and in the network cost estimation is considered
+(cid:2873) (cid:2923) (cid:2930) (cid:2930)
+as the particles and initiated using the PSO procedure, once the particles are
+m(cid:2921),(cid:1834)((cid:963)(cid:3038)(cid:2880)(cid:2869)(cid:1865)(cid:3038)),c(cid:2921) c(cid:2921)(cid:2929) c(cid:2921)(cid:2928)(cid:9)
+initiated using the PSO algorithm. Then the Flying velocity
+of each cost optimization parameters (particles ) is
+(cid:9)
+allocated randomly, based on the fitness value of each particles. In this work,
+V(cid:2919) = (v(cid:2919)(cid:2869),v(cid:2919)(cid:2870), ,v(cid:2919)(cid:2903))
+the fitness value of the each particles play a vital role in specifying values for
+each parameters of and . In normal PSO algorithm
+(cid:2873) (cid:2923) (cid:2930) (cid:2930)
+the convergence speed of the algorithm is slow .To improve the results of the
+m(cid:2921),(cid:1834)((cid:963)(cid:3038)(cid:2880)(cid:2869)(cid:1865)(cid:3038)),c(cid:2921) c(cid:2921)(cid:2929) c(cid:2921)(cid:2928)(cid:9)
+cache optimization in the IPTV Standard network, a novel Great Deluge local
+search based on the UP and DOWN values is proposed in this work.
+In the original PSO, the velocity and position updating rule is given
+by Equation (5.3) to (5.4),
+(5.3)
+(cid:2930)(cid:2878)(cid:2869) (cid:2930) (cid:2930) (cid:2930) (cid:2930) (cid:2930)
+(cid:9)(cid:9)v(cid:2919)(cid:2914) = v(cid:2919)(cid:2914) + c(cid:2869)r(cid:2869)(pbest(cid:2919)(cid:2914) (cid:3398)x(cid:2919)(cid:2914)) +c(cid:2870)r(cid:2870)(gbest(cid:2914) (cid:3398)x(cid:2919)(cid:2914))
+(5.4)
+(cid:2930)(cid:2878)(cid:2869) (cid:2930) (cid:2930)(cid:2878)(cid:2869)
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)x(cid:2919)(cid:2914) = x(cid:2919)(cid:2914) +v(cid:2930)(cid:2914) ,i = 1,2, .,n
+
+116
+where and represent constants named acceleration coefficients. and
+are two independent random numbers uniformly distributed in the range of
+(cid:1803)(cid:2778) (cid:1803)(cid:2779) (cid:1818)(cid:2778)
+[0, 1]. where is a problem-dependent constant defined
+(cid:1818)(cid:2779)
+in order to clamp the excessive roaming of particles. is the best
+(cid:1822)(cid:1809) (cid:1488) [(cid:3398)(cid:1822)(cid:1813)(cid:1801)(cid:1824),(cid:1822)(cid:1813)(cid:1801)(cid:1824)] (cid:1822)(cid:1813)(cid:1801)(cid:1824)
+(cid:1820)
+previous position along the dimension of particle in iteration (memorized
+(cid:1816)(cid:1802)(cid:1805)(cid:1819)(cid:1820)(cid:1809)(cid:1804)
+(cid:1820)(cid:1808)
+by every particle); represents the best prior location among all the
+(cid:3)(cid:1804) (cid:1809) (cid:1820)
+(cid:1820)
+particles along the dimension in iteration t (memorized in a general
+(cid:1807)(cid:1802)(cid:1805)(cid:1819)(cid:1820)(cid:1804)
+(cid:1820)(cid:1808)
+storehouse) (Ghatei et al 2012).
+(cid:1804)
+The PSO is improved (Shi et al1998) by modifying Equation (5.5),
+(5.5)
+(cid:2930)(cid:2878)(cid:2869) (cid:2930) (cid:2930) (cid:2930) (cid:2930) (cid:2930)
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)v(cid:2919)(cid:2914) = wv(cid:2919)(cid:2914) +c(cid:2869)r(cid:2869)(pbest(cid:2919)(cid:2914) (cid:3398)x(cid:2919)(cid:2914)) +c(cid:2870)r(cid:2870)(gbest(cid:2914) (cid:3398)x(cid:2919)(cid:2914))
+where is defined as inertia weight factor. The thorough experimental
+investigations of PSO with inertia weight have shown that a relatively large w
+(cid:2205) (cid:3410) (cid:2777)
+have more global search capability while a relatively small w results in a
+faster convergence.
+Convergence Criterion of PSO
+In general, convergence is a phenomenon in which a system or
+process reaches a stable state. For the population based optimization
+approach, the convergence of algorithm can be considered via individual or
+the entire swarm. For instance, there are two convergence definitions for
+Genetic Algorithm. The convergence definition of PSO was suggested by Van
+Den Bergh et al (2002) which is explained below:
+Provided a particle position ) and an arbitrary position p in
+search space, the convergence is defined by the following Equation (5.6),
+(cid:1824)((cid:1820)
+(5.6)
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)lim(cid:9)x(t) = p
+(cid:2930)(cid:1372)(cid:2998)
+
+117
+This definition shows that the convergence of particles is that the
+particle eventually stops at a certain position p in search space. By examining
+the trajectories of particles, Van Den Bergh suggests that all the particles are
+convergent to the positions of the global best solutions. This aspect is very
+important, as it reveals a key characteristic aspect of PSO, i.e., gbest is the
+attractor of the whole swarm. If the entire particles attain the convergence, no
+further alteration exists and the stable state is obtained. Thus, the PSO
+algorithm has attained convergence. As a result, will not alter. Thus,
+another convergence definition of PSO can be given which is discussed
+(cid:1807)(cid:1802)(cid:1805)(cid:1819)(cid:1820)
+below. First definition, Given that the best position of PSO in time t or in tth
+generation is gbest(t), gbest*is a fixed position in search space, the
+convergence definition is written as Equation (5.7),
+(5.7)
+(cid:1499)
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)lim(cid:9)gbest(t) = gbest
+(cid:2930)(cid:1372)(cid:2934)
+Second definition suggests that, if gbest constructed by PSO does
+not alter any more, then convergence is attained. If the gbest is the global best
+solution, then the algorithm achieves the global best convergence. Or else, the
+algorithm is stuck in local optima.
+In the general PSO, after attaining a new result, the obtained result
+is compared with the best solution identified so far and if it is found to be
+better, it will be accepted. But, in this proposed approach, the obtained
+solution is compared with both, the best identified solution so far and with
+another parameter called Water Level or WL. If it is better than both the
+solutions, it is accepted as the new solution. Actually, there is a level of
+acceptance inside the PSO for new solutions and this process provides a
+second chance to particles to get rid of the trap, if it is trapped in the local
+optimum. The proposed algorithm is fundamentally different with the basic
+PSO so that it tries to utilize the basic technique of Great Deluge local search
+
+118
+in the PSO algorithm. The Figure 5.1 gives the overall execution flow of the
+proposed EHCO-GDPSO.
+Initialize particles nodes
+x(cid:2869) =
+(cid:2923) (cid:2930) (cid:2930)
+(m(cid:2921),H(m),c(cid:2921) ,c(cid:2921)(cid:2929),c(cid:2921)(cid:2928))
+Generate particles, assign velocity to
+each node
+22/GB,
+(cid:2923) Calculate fitness value for
+c(cid:2921) =
+(cid:2930) 24,00 (cid:2872) 0 GB
+c(cid:2921)(cid:2929) =(cid:2897)(cid:2912)(cid:2926)(cid:2929) (cid:2923) (cid:2930) (cid:2930)
+m(cid:2921) = (24TB) Initia m liz (cid:2921) e , H cu ( r m re ) n , t c f (cid:2921) it , n c e (cid:2921) s (cid:2929) s , c v (cid:2921) a (cid:2928) lue as
+water level, upper level
+If pbest=WL No
+New selection of the
+Yes particles
+Update current WL as best in IPTV
+network
+Increase water level as WL+UL
+Optimized IPTV network
+Figure 5.1 Flow diagram for EHCO-GDPSO
+Here two parameters the Water Level and the UP called as
+acceptance level plays a vital role in the proposed modified PSO algorithm
+which Enhanced Hierarchical Cache Optimization. The Water Level
+parameter and the pbest values are equal while processing the iterations then
+the particle s values needs to assign new random values. The particles may
+stick into local optima during iterations to come out of this, the particle s
+values are set new. Acceptance level (UP) value helps in setting the WL value
+according to the pbest values. The process of particle values changes
+
+119
+randomly according to the values of WL and UP. While calculating the fitness
+value at all iteration the network cost values are closely monitored. Only then
+the particles values are not change, the conclusion is made that those particles
+values are the expected optimal values.
+The basis of this technique is the PSO algorithm and some
+alterations have been made to the PSO. The WL parameter is used as an
+acceptance level and UP parameter of the great deluge algorithm is used to
+find out the permissible range of the answers. UP parameter is used in
+increasing or decreasing the WL. A novel approach has been evaluated on
+certain standard functions and the performance of the algorithm is compared
+with PSO standard. Test results show that the proposed algorithm extensively
+raises the capability of PSO to escape from the local optimum and the
+accuracy and the convergence rate.
+Pseudo-code of EHCO-GDPSO:
+1. For each particle Randomly initialize nodes in the IPTV network
+with parameters i(cid:9) v(cid:2919)x(cid:2919) = p(cid:2919)
+(cid:2873) (cid:2923) (cid:2930) (cid:2930)
+x(cid:2869) = (cid:3435)m(cid:2921),H(cid:3435)(cid:963)(cid:2921)(cid:2880)(cid:2869)m(cid:2921)(cid:3439),c(cid:2921) c(cid:2921)(cid:2929)(cid:9)and(cid:9)c(cid:2921)(cid:2928)(cid:9)(cid:3439)
+2. Evaluate fitness value for network cost estimation
+f(p(cid:2919))
+3. //initially consider the current results as best network
+p(cid:2917) = co a s r t g o m pt a im x{ iz f( a p ti(cid:2919)o ) n }
+4. End for
+5.Choose and
+(cid:1499)
+(cid:2916)((cid:2934)(cid:3167))(cid:2879)(cid:2916)((cid:2934)(cid:3167) )
+WL = f(x(cid:2919)) Up = (cid:2898)(cid:3171)(cid:3173)(cid:3180)
+N(cid:2923)(cid:2925)(cid:2932) = Total(cid:9)no(cid:9)of(cid:9)moves(cid:9)for(cid:9)each(cid:9)operation(cid:9)
+6. Repeat
+7. Each nodes network cost parameters particle
+i
+
+120
+Update network cost parameters particle position according to equation
+below,
+x(cid:2919)
+v(cid:2919) = x(cid:3427)v(cid:2919) + c(cid:2869)e(cid:2869) (cid:3398) (cid:3435)p(cid:2917) (cid:3398)x(cid:2919)(cid:3439)+ c(cid:2870)e(cid:2870) (cid:3398)(p(cid:2919) (cid:3398) x(cid:2919))(cid:3431),
+x(cid:2919) = x(cid:2919) +v(cid:2919)
+8. Evaluate
+f(x(cid:2919))
+9. If
+(cid:4672)f(x(cid:2919)) > (cid:1858)(cid:3435)p(cid:2917)(cid:3439)(cid:4673)
+p(cid:2919) = x(cid:2919)
+End if
+10. If
+(cid:1) ((f(x(cid:2919)(cid:9)) > f(p(cid:2919)(cid:9)))&&(cid:9)(f(x(cid:2919)) > (cid:1849)(cid:1838))
+p(cid:2917) = argmax{f(p(cid:2919))}
+End if
+11.
+WL = WL(cid:3398) Up
+12.Until termination criterion reached
+5.2.1 Mathematical Formulation for EHCO-GDPSO
+The architecture of hierarchical cache for EHCO-GDPSO is
+structured as follows. From VHO, 22 IOs are connected. To these 22 IOs, 22
+COs are connected to each of IO. CO layer is divided into two levels
+interiorly and so those 22 COs called as main COs. By this the second level
+among two of the COs contain 110 sub COs. This 110 COs are connected to
+main COs by five sub COs to one main CO. Similarly the next layers
+DSLAM also have two levels namely 550 main DSLAM and 9900 sub
+DSLAM. The 550 main DSLAM is connected to 110 sub COs by splitting 5
+main DSLAMs for each sub CO. Then 9900 sub DSLAM is split by 18 and
+
+121
+connected to each main DSLAM. The total number of services requested by
+the server is 65000.
+The values will be changed according to the optimization technique
+in order to reduce the total network cost of the hierarchical cache. Similarly it
+is applied for all three samples which are represented in Table 5.1.
+Table 5.1 Analytical Model for Hierarchical Cache Optimization
+DSLAM TO
+No IO CO CO TO IO DSLAM MAIN SERVICES
+DSLAM
+1 22 22 5 110 5 550 18 9900
+65000
+Hit rate 0.013 0.09 0.08 0.14 0.318
+2 22 22 5 110 9 990 10 9460
+63000
+Hit rate 0.019 0.14 0.16 0.19 0.4715
+3 22 22 5 110 7 770 12 9680
+61000
+Hit rate 0.014 0.098 0.12 0.16 0.298
+4 22 22 5 110 6 660 15 9790
+64000
+Hit rate 0.016 0.089 0.11 0.17 0.321
+5 22 22 5 110 8 880 11 9570 62000
+Hit rate 0.018 0.11 0.105 0.158 0.321
+- The total number of service routers in all IOs, is 22
+- The total number of service switches in all COs, is 132
+- The total number of DSLAMs in the network, is 10,450
+- The maximum cache size per DSLAM is 150 GB
+
+122
+- The maximum cache size per service switch at CO is 14000 GB
+(14TB)
+- The maximum cache size per service router at IO is 26,000 GB
+(26TB)
+= 1,2,3, the cost of flash memory is ` 400/GB
+(cid:3038)
+(cid:1855)(cid:3040)
+the cost of traffic that a DSLAM receives from a CO is
+(cid:3047)
+` 5/Mbps
+(cid:1855)(cid:2869)(cid:3045)
+and , the cost of traffic that a CO sends to a DSLAM and
+(cid:3047) (cid:3047)
+receives from a IO respectively, is `8/Mbps
+(cid:1855)(cid:2870)(cid:3046) (cid:1855)(cid:2870)(cid:3045)
+and , cost of traffic that an IO sends to a CO is `15 /Mbps.
+(cid:3047) (cid:3047)
+(cid:1855)(cid:2871)(cid:3046) (cid:1855)(cid:2871)(cid:3045)
+VHO respectively is, `20 /Mbps.
+Hit rate ratio in percentage,
+For total number of requests received by sub DSLAM is 53 % =0.53
+For total number of requests received by main DSLAM is 14 %
+=0.13
+For total number of requests received by sub CO is 6 % =0.06
+For total number of requests received by main CO is 9 % =0.09
+For total number of requests received by main IO is 12 % =0.12
+
+123
+Sample 1 in Table 5.1,
+=(9900*400*150)+(550*400*150)+(110*400*14000)
++ (22*400*14000)+ (22*400*26,000)+(65000*5)+65000 ((5+8)*(0.682)
+NtwkCost(m(cid:2869), ,m(cid:2921))
++(8+8) *(0.542) + (8+15)*(0.4862) +(15+15)* (0.372)+(15+20)*(0.359))
+= ` 1597917239
+=1597917239 +20*3900=` 159.799 Cr
+TNtwkCost
+Water level= 1597000000, it is compared so it is accepted
+UP=995239/ 1
+UP=995239
+Sample 2 in Table 5.1,
+=(9460*400*150)+(990*400*150)+(110*400*14000)
++ (22*400*14000)+ (22*400*26,000)+(59000*5)+59000 ((5+8)*(0.5248)
+NtwkCost(m(cid:2869), ,m(cid:2921))
++(8+8) *(0.3348) + (8+15)*(0.09748) +(15+15)* (0.0808)+(15+20)*(0.05))
+=`1596288869
+=1596288869 +20*3900=`159.636 Cr
+TNtwkCost
+=0.8*0.2+0.75*0.23*(1597995239-1596366869)+(0.65*0.23)
+*(1597995239-1596366869)=8760107138
+V(cid:2869)
+When compared to water level, it is not accepted, and then water
+level is kept as the same ,
+1597000000
+
+124
+Sample 3 in Table 5.1,
+=(9680*400*150)+(770*400*150)+(110*400*14000)
++ (22*400*14000)+ (22*400*26,000)+(61000*5)+61000 ((5+8)*(0.702)
+NtwkCost(m(cid:2869), ,m(cid:2921))
++(8+8) *(0.56) + (8+15)*(0.422) +(15+15)* (0.324)+(15+20)*(0.31))
+= ` 1597593232
+=1597593232 +20*3900= `159.767 Cr
+TNtwkCost
+=0.73*0.2+0.71*0.23*(1597671232-1596366869)+(0.65*0.23)
+*(1597671232-1596366869)=408004.8924
+V(cid:2870)
+When compared to total network cost to water level it is accepted
+and then water level is increased as.
+WL=WL-UP
+WL=1597000000-995239=1596004761
+Sample 4 in Table 5.1,
+=(9790*400*150)+(660*400*150)+(110*400*14000)
++ (22*400*14000)+ (22*400*26,000)+(65000*5)+65000 ((5+8)*(0.679)
+NtwkCost(m(cid:2869), ,m(cid:2921))
++(8+8) *(0.509) + (8+15)*(0.399) +(15+15)* (0.31)+(15+20)*(0.294))
+= `1597629120
+=1597629120 +20*3900= `159.770 Cr
+TNtwkCost
+When compared to the water level it is accepted.
+=0.78*0.2+0.71*0.23*(1597671232-1597707120) + (0.63*0.19)
+*(1597995329- 1597707120) =90151.9312
+V(cid:2871)
+
+125
+Sample 5 in Table 5.1
+=(9570*400*150)+(880*400*150)+(110*400*14000)
++ (22*400*14000)+ (22*400*26,000)+(62000*5)+62000 ((5+8)*(0.679)
+NtwkCost(m(cid:2869), ,m(cid:2921))
++(8+8) *(0.521) + (8+15)*(0.416) +(15+15)* (0.306)+(15+20)*(0.288))
+= ` 1597659215
+=1597659215 +20*3900= ` 159.773 Cr
+TNtwkCost
+=0. 82*0.2+0.75*0.23*(1597995329-1597737215) + (0.63*0.19)
+*(1597995329- 1597737215) =83112.872
+V(cid:2872)
+In the initial stage of the work first iteration sample 2 is not accepted but after
+the sample is added, the water level is then reduced. So it is considered as
+accepted level and it becomes the best results for network cost optimization.
+The results are represented in Table 5.2.
+Table 5.2 Final results for EHCO-GDPSO
+Total network Accepted
+Sample Network cost Velocity
+cost /rejected
+Sample 1 1597917239 1597995239 Initial Position Accepted
+Sample 2 1596288869 1596366869 8760107138 Accepted
+Sample 3 1597593232 1597671232 408004.8924 Accepted
+Sample 4 1597629120 1597707120 90151.9312 Accepted
+Sample 5 1597659215 1597737215 83112.872 Accepted
+5.3 EXPERIMENTAL SETUP AND RESULTS
+In the following sections, all parameters (unless mentioned
+specifically) have values from this reference scenario.
+
+126
+Sensitivity to Traffic Variation
+The modeling results of the reference scenario are shown in
+Figure 5.2. The graph shows the optimal cache solution in terms of cost gain
+as traffic volume is varied. It is clear from the graph that the cost gain of the
+proposed Hierarchical Cache optimization with EHCO-GDPSO attains better
+cost gain with varying traffic per DSLAM. According to the graph, for a
+traffic volume of 400 Mbps at the DSLAM, cost gains of 52% and 59%
+respectively are obtained for the GA-Hierarchical Cache Optimization
+approach and hierarchical cache optimization technique with EHCO-PSO
+approach. But, the proposed hierarchical cache optimization technique with
+EHCO-GDPSO attains a cost gain of 64%.
+70
+60
+50
+40
+30
+0 100 200 300 400 500 600
+Figure 5.2 Optimal Cache Solution for Varying Traffic
+It is observed that the solution becomes hierarchical (as opposed to
+single level caching) with an increase in traffic volume. As traffic volume
+increases, caches are first deployed at the IO, then at the CO, and ultimately at
+the DSLAM too. Figure 5.3 shows the results of varying the number of
+DSLAMs.
+)%(
+niaG
+tsoC GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+Traffic per DSLAM (Mbps)
+
+127
+Impact of Network Topology
+100
+90
+80
+70
+60
+50
+40
+0 1000 2000 3000 4000 5000
+(a)
+(b)
+Figure 5.3 Optimal Cache Solution for Varying Topology
+Figure 5.3 (a) shows the cost gain achieved for the varying DSLAM.
+The cost gain achieved by the GA-HCO Algorithm approach and Hierarchical
+caching Algorithm with EHCO-PSO approach are 65 % and 71%
+)%(
+niaG
+tsoC
+Total Traffic in Network with Fixed DSLAM, CO and IO
+GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+Number of DSLAM
+90
+80
+70
+60
+50
+40
+30
+20
+0 1000 2000 3000 4000 5000
+)%(
+niaG
+tsoC
+Total Traffic in Network with Fixed DSLAM only
+GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+Number of DSLAM
+
+128
+respectively. But, in the proposed EHCO-GDPSO approach, the cost gain
+achieved is 77%. In Figure 5.3 (b), the solution is limited to DSLAM only,
+and it is clearly observed that the savings decrease as the number of DSLAMs
+increase. The cost gain achieved by the proposed EHCO-GDPSO approach is
+observed to be better than the other approaches considered.
+Performance of the Optimization Algorithms
+The EHCO-GDPSO algorithm outperformed the GA-HCO and the
+EHCO-PSO algorithm in attaining the optimal cache memory size in terms of
+the processing time (Table 5.3).
+Table 5.3 Performance Comparison of the Optimization Techniques
+Optimization Algorithms Processing Time (sec)
+GA-HCO 16
+EHCO-PSO 15
+EHCO-GDPSO 11
+It is observed from the table that the proposed EHCO-GDPSO
+optimization technique takes the processing time of 11 seconds, where as the
+other optimization techniques such as GA-HCO, and EHCO-PSO take
+slightly longer processing time such as 16 and 15 seconds respectively.
+Figure 5.4 shows the comparison of the objective function of the
+GA-HCO, EHCO-PSO and the proposed EHCO-GDPSO approach.
+
+129
+-2
+-2.2 0 20 40 60 80 100 120
+-2.4
+-2.6
+-2.8
+-3
+-3.2
+-3.4
+-3.6
+-3.8
+Figure 5.4 Comparison of Objective Function
+It is observed from the figure that the EHCO-GDPSO converges in
+lesser number of iterations (i.e. 40 iterations) when compared with the other
+optimization techniques such as GA-HCO and EHCO-PSO. Thus the
+proposed EHCO-GDPSO technique is very significant when compared with
+the other optimization approaches taken for consideration. Figure 5.5 shows
+the results of cache hit rate comparison between hierarchical cache
+optimization (GA-HCO), EHCO-PSO (Particle Swarm Optimization) and
+EHCO-GDPSO (Great Deluge based Particle Swarm Optimization).
+Figure 5.5 Cache hit rate comparison
+noitcnuF
+evitcejbO
+GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+Generations
+70
+60
+50
+40
+30
+20
+10
+0
+)%(etar
+tih
+ehcaC
+Cache hit rate comparison
+GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+Number of video files
+
+130
+The graphs show the amount of cache hit rate achieved by the
+proposed EHCO-GDPSO system which is high based on the power
+calculation results using number of video files and the vertical axis
+representing cache hit rate in percentage. It shows that the result of cache hit
+rate comparison between the existing hierarchical cache optimization (GA-
+HCO) (Sofman & Krogfoss 2009) and the proposed approaches in which the
+EHCO-PSO is 5.82 % and EHCO-GDPSO is 15.23 % when compared to GA-
+HCO.
+In Figure 5.6 the amount of requests supported by the proposed
+EHCO-GDPSO is high when compared to the existing EHCO-PSO, GA-HCO
+methods. It optimizes the cache memory in an efficient manner.
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0
+4 4.5 5 5.5 6 6.5
+Figure 5.6 The percentage of supported requests in cache optimization
+methods vs. Different amounts of content requests
+The efficiency was evaluated by means of traffic overhead. The
+results of the analysis are summarized in Table 5.4.
+ehcacyb
+tseuqer
+detroppus
+fo
+egatnecreP
+GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+Amount of requests from server x 104
+
+131
+Table 5.4 Number of Exchanged Messages vs. cache optimization
+methods
+Methods Message exchanged
+GA-HCO 3
+EHCO-PSO 4
+EHCO-GDPSO 5
+Figure 5.7 shows a traffic overhead computation. The traffic
+overhead increases depending on the number of IPTVs that agree to deliver
+part of the content.
+25
+20
+15
+10
+5
+0
+1 2 3 4 5 6 7 8 9 10
+Figure 5.7 The amount of request supported by IPTV provider in
+Cache Optimization Methods vs. Message Exchanged
+Correctly
+The number of the proposed EHCO-GDPSO message exchanged is
+high when compared to the existing methods such as EHCO-PSO, GA-HCO.
+In this world there is no new network launched separately by any of the
+degnahcxe
+segasseM
+GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+IPTV provider
+
+132
+government in and around the world. The IPTVs uses the existing network
+where IP plays a role at network layer. Even though if number of the IPTVs
+increase the number of message exchanged by the proposed EHCO-GDPSO
+is high when compared to the existing methods EHCO-PSO and GA-HCO.
+The delivery time of a high utility service which employs a cache
+optimization along with the access control mechanism is shown in Figure 5.8.
+The cache memory optimization behavior of the IPTV federation dynamically
+balances service provision and efficiently delivers 100% timely-on requests.
+Moreover, the delivery time is reduced proportionally to the number of
+collaborative IPTV providers, saving up to 88% of the original time when ten
+providers contribute to provide service.
+60
+50
+40
+30
+20
+10
+0
+1 2 3 4 5 6 7 8 9 10
+Figure 5.8 The amount of request supported by IPTV provider in
+Cache Optimization Methods vs. Time comparison
+5.4 SUMMARY
+This chapter clearly discusses the proposed EHCO-GDPSO
+approach for IPTV Networks. It shows that the proposed EHCO-GDPSO
+shows the high message information received than the existing methods. The
+)ces(
+emiT
+GA-HCO
+EHCO-PSO
+EHCO-GDPSO
+IPTV provider
+
+133
+process and the other general information about the proposed techniques are
+thoroughly explained in this chapter. This chapter discusses the performance
+evaluation of the proposed approach. The performance of this proposed
+approach is compared with various techniques with certain parameters like
+cost function, etc. It is observed from the experimental results that the
+proposed algorithm provides best results when compared with the GA-HCO
+and EHCO-PSO.

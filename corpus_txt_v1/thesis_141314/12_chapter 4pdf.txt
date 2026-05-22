@@ -1,0 +1,500 @@
+61
+CHAPTER 4
+AN IMPROVED LOW COMPLEX HYBRID WEIGHTED
+BIT-FLIPPING ALGORITHM FOR LDPC CODES
+4.1 INTRODUCTION
+Decoding schemes for LDPC codes are classified into three
+categories: 1) Soft decision decoding 2) Hard decision decoding 3) Hybrid
+decoding scheme. The conventional soft decision based decoding algorithms
+can achieve superior error correcting performance by utilizing iterative
+message passing process. In the soft decision based decoding algorithm all the
+channel information are retained to facilitate optimal decoding performance.
+Among various soft decision based decoding algorithms Belief Propagation
+algorithm (BPA) (Fossorier et al 1999) is proven to achieve best decoding
+performance with largest computational complexity. The conventional Min-
+Sum algorithm (MSA) (Chen et al 2005) which is the simplified version of
+the BPA reduces the computational complexity issue by reducing the total
+number of logarithmic and multiplicative operations involved in the check
+node update process. Due to the reduced computational complexity and
+acceptable decoding performance MSA is preferred for efficient hardware
+realization of LDPC codes.
+When compared to BPA based decoding algorithms, the hard
+decision based decoding algorithms with bit- flipping (BF) methodologies
+(Gallager 1962) were proven to exhibit the least amount of computational
+complexity with average decoding performance. In the hard decision based
+
+62
+decoding algorithms the computational complexity is reduced to a greater
+extent by quantizing the received data as the set of elements belonging to the
+transmitted data. This decoding process significantly leads to the loss of some
+reliable channel information which causes considerable performance
+degradation. For energy-sensitive mobile applications the hard decision based
+decoding algorithms with less computational complexity are most preferred
+over soft decision based decoding algorithms with good decoding
+performance. In recent years, many variants of BF based decoding algorithms
+such as Weighted Bit Flipping (WBF) algorithm (Kou et al 2001), modified
+WBF (MWBF) algorithm (Zhang & Fossorier 2004), improved modified
+WBF (IMWBF) algorithm (Ming Jiang et al 2005), combined MWBF
+algorithm (CMWBF) (Haiyi Huang et al 2013), implementation-efficient
+reliability ratio based (IERRWBF) algorithm (Lee and Wolf 2005), an
+improved WBF (IWBF) algorithm (Shan et al 2005) and improved Parallel
+WBF (IPWBF) algorithm (Kexiang Ma et al 2014) were proposed with
+improved decoding performance, without compromising the decoding
+complexity.
+The hybrid based decoding schemes (Honey Durga et al 2014)
+alleviate the decoding performance gap between hard decision and soft
+decision based decoding schemes. The decoding process of hybrid decoding
+algorithms is much similar to that of hard decision based decoding. However,
+the major difference between the hybrid and hard decision based decoding
+scheme is the utilization of unquantized transmitted data (reliability measures)
+along with the quantized received data. This in turn improves the decoding
+performance of the hybrid decoding schemes with some increase in the
+computational complexity. Most of the hybrid decoding schemes achieve
+tradeoff between decoding performance and computational complexity.
+
+63
+In this chapter, an improved low complex hybrid weighted bit-
+flipping algorithm is proposed for decoding LDPC codes. The proposed
+algorithm utilizes an improved bit flipping (BF) criterion based on the
+conventional MSA (Chen et al 2005). Using this new bit-flipping criterion,
+the proposed algorithm can detect and correct multiple hard decision bits in an
+iteration. Compared to the state-of-the art weighted bit-flipping (WBF)
+algorithms, the proposed algorithm improves both the coding gain and
+decoding speed with low computational complexity.
+4.2 AN IMPROVED LOW COMPLEX HYBRID WEIGHTED
+BIT FLIPPING ALGORITHM
+4.2.1 Notations
+Let the set of variable nodes that participate in mth check node is
+denoted as N(m), and set of check nodes that participate in nth variable nodes
+is denoted as M(n). The following are the notations associated with kth
+iterations for the decoding process:
+H : mth row and nth column of the parity check matrix
+m,n
+Z(k) : nth received sequence (hard decision)
+n
+R(k) : The reliability measure of nth received sequence
+n
+e(k) : Total extrinsic information contributed to the received bit
+n
+z(k) excluding bits that participate in the checksum
+n
+e(k) : extrinsic information contributed to the received bit z(k)
+m,n n
+including bits that participate in the checksum
+ : Quantization factor
+d : Check node degree (Row weight)
+c
+
+64
+d : Variable node degree (Column weight)
+
+R : Code rate
+c
+For a (N, K) LDPC code with parity check matrix H, both d and
+
+d is small compared to the block length N and information length K of the
+c
+code. Let C = (C , C ,....C ) {GF(2)}N denote the codeword C which is
+0 1 N-1
+mapped into the bipolar sequence x = (x , x ,....x ) before transmission,
+0 1 N-1
+where x =(2C -1) with 0 n N 1. Let y = (y , y ,....y ) be the soft
+n n 0 1 N-1
+decision received at the receiver. For 0 n N 1, y = x + w , where w is
+n n n n
+the Gaussian random variable with zero mean and variance 2 which is
+independent of x . Assuming that AWGN has power spectral density N /2 the
+n 0
+variance is given as 2 =(2R E /N ) 1 . The corresponding binary hard
+c b 0
+decision of the received sequence is given by Z(0) =(Z (0),Z (0),.....Z (0)) .
+0 1 N 1
+Then the syndrome of hard decision sequence Z(0) is denoted by
+S =(S ,S ,.....S ).
+0 1 M 1
+4.2.2 Decoding Steps of the Proposed Low Complex Hybrid
+Weighted Bit Flipping Algorithm
+The decoding process of the proposed decoding algorithm is similar
+to that of hard decision based WBF algorithm and its variants, which
+generally involves three main steps, namely: Initialization process, Check
+node process and Variable node process. These three steps predominantly
+determine the overall computational complexity of the algorithm and its
+overall impact on the decoding performance. The detailed steps of the
+proposed decoding algorithm are as follows
+
+65
+Step 1: Initialization process
+For 0 m M 1 and 0 n N 1 the conventional (hard decision based) bit
+,
+flipping process and soft decision (Min-Sum) based bit flipping process is
+given as
+w =min{| y |} and w' = min{| y |} (4.1)
+m n m,n i
+n N(m) i N(m)\n
+Step 2: Initial iteration number is set at k = 0 and the maximum number of
+decoding iterations is set to k .
+max
+Step 3: Check node update process
+Since 0 m M 1 the parity checksums (syndrome bits) are computed
+N 1
+S = Z(k) H (4.2)
+m n m,n
+n=0
+where m = 0, 1, 2,......, M 1.
+If all the parity checksums are zero, then the decoding process is stopped.
+Step 4: Variable node update process
+For 0 n N 1 0< <1
+and compute
+attn
+1
+e(k) = (2S 1) w' (4.3)
+n {y } m m,n attn
+n m M(n)
+Where is an attenuation factor used to improve the accuracy of weighted
+attn
+extrinsic information.
+
+66
+Step 5: k k+1 from tentative hard decision Z(k) based on following
+n
+decision rule: for 0 n N 1
+Z(k) = { 0 if e(k) 0 or 1 if e(k) >0} (4.4)
+n n n
+Step 6: Flip the bit Zk for n= arg max e(k) to obtain a modified received
+n n
+0 n N 1
+sequence Z(k+1) This process is repeated until maximum decoding iterations
+n .
+are reached or parity checksum is zero.
+Step 7: Output Z(k+1) as the decoded codeword.
+Table 4.1 summarizes the overall decoding operations of the
+proposed algorithm with other existing algorithms. From Table 4.1 it can be
+observed that the decoding steps of the proposed algorithm are much similar
+to that of existing WBF algorithms. However, in order to improve the BER
+performance of the proposed algorithm, an attenuation factor is employed in
+the variable node process of the proposed algorithm. This attenuation factor
+facilitates in updating the reliability measure of each received bit during the
+each step of the iterative decoding process. This improves the overall
+accuracy of the weighted extrinsic information as the proposed algorithm
+utilizes the quantized received symbols along with the reliability measure
+extracted from the unquantized symbols. The attenuation factor used in the
+proposed algorithm is found by computer simulations using a heuristic
+methodology (Kexiang Ma et al 2014) to achieve a good trade-off between
+decoding performance and computational complexity.
+
+67
+Table 4.1 Overall decoding process comparison between proposed
+algorithm and other WBF algorithms
+Check node update Initialization
+Algorithm Variable node update process
+process process
+WBF S = N 1 Z(k) H w m = min{| y n |} e n (k) = (2S m 1) w m
+algorithm m n m,n n N(m) m M(n)
+n=0
+MWBF S = N 1 Z(k) H w m ' ,n = min{| y i |} e n (k) = (2S m 1) w m ' ,n |y n |
+algorithm m n m,n i N(m)\n m M(n)
+n=0
+IMWBF S = N 1 Z(k) H w m ' ,n = min{| y i |} e(k) = 1 (2S 1) 2w m ' ,n | 2y n|
+algorithm m n=0 n m,n i N(m)\n n m M(n) m 2 2
+IERRWBF S = N 1 Z(k) H w m = {| y n |} e(k) = 1 (2S 1) ( |y |)
+algorithm m n=0 n m,n n N(m) n |y n | m M(n) m n N(m) n
+e(k) = (2S 1) w' |y |
+n1 m m,n n
+CMWBF S = N 1 Z(k) H w m =min{| y n |} m M(n) and
+algorithm m n m,n n N(m)
+n=0 e(k) = 1 (2S 1) ( |y |)
+n2 | y | m n
+n m M(n) n N(m)
+a P l r g o o p ri o t s h e m d S m = N n= 0 1 Z n (k) H m,n w m ' ,n = i m N( i m n )\n {| y i |} e n (k) = y 1 n m M(n) (2S m 1) w m ' ,n attn
+4.3 SIMULATION RESULTS AND DISCUSSIONS
+To illustrate the decoding performance of the proposed decoding
+algorithm three types of regular LDPC codes based on Progressive edge
+growth (PEG) (Xueqin Jiang et al 2012), Mackay s construction and Finite
+Geometry (FG) (Lingqi Zeng et al 2008) types are considered. The block
+length (m) and the dimension (n) of the regular PEG, Mackay s and FG
+LDPC codes are (1008, 504), (2000, 1000) and (4095, 3367) respectively.
+The MATLAB simulations were carried out assuming that the encoded
+information bits are binary phase shift keying (BPSK) modulated and
+
+68
+transmitted over symmetric Additive White Noise Gaussian (AWGN)
+channel. The number of maximum allowable decoding iterations is set to 100,
+200 and 250 for PEG, Mackay s and FG LDPC codes respectively.
+4.3.1 Decoding Performance
+The decoding performance of the proposed algorithm for three
+different types of regular LDPC codes are illustrated in Figures 4.1 - 4.3.
+Figure 4.1 BER decoding performance comparisons of various Bit
+Flipping algorithms for (1008, 504) PEG regular LDPC
+code for 100 decoding iterations.
+Figure 4.1 shows the decoding performance of rate 0.5 (1008, 504)
+PEG regular LDPC code with =0.725(Haiyi Huang et al 2013). The
+attn
+simulation results show that proposed decoding algorithm exhibits better
+decoding performance with 100 decoding iterations.
+
+69
+Figure 4.2 shows the decoding performance of rate 0.5 (2000,
+1000) Mackay s regular LDPC code with =0.850 (Haiyi Huang et al
+attn
+2013). The simulation results show that proposed decoding algorithm exhibits
+better decoding performance with 200 decoding iterations.
+Figure 4.2 BER decoding performance comparisons of various Bit
+Flipping algorithms for (2000,1000) Mackay s regular
+LDPC code for 200 decoding iterations
+Similarly, Figure 4.3 shows the decoding performance of rate
+0.8222 (4095, 3367) FG regular LDPC code =0.916(Haiyi Huang et al
+attn
+2013). The simulation results show that proposed decoding algorithm exhibits
+better decoding performance with 250 decoding iterations.
+
+70
+Figure 4.3 BER decoding performance comparisons of various Bit
+Flipping algorithms for (4095, 3367) FG-regular LDPC
+code for 250 decoding iterations
+The overall comparison of decoding performance and code gain
+improvements of the proposed decoding algorithm with other variants of
+WBF algorithms are illustrated in Table 4.2 and Table 4.3. From the
+comparison illustrated in Table 4.2 it can be observed that the proposed
+algorithm requires comparatively lesser signal to noise ratio (SNR) to
+achieve a bit error rate (BER) of 10-5 for different types of regular LDPC
+codes. Unlike the conventional hard decision based decoding algorithms, the
+proposed algorithm with simple decoding process achieves noticeable
+performance gain by utilizing new bit flipping criterion which is the
+combined version of the soft- decision based MSA (Fossorier et al 1999) and
+conventional hard- decision based WBF algorithm. In addition, an attenuation
+factor is utilized to enhance the accuracy of the weighted extrinsic
+
+71
+information which in turn results in noticeable performance gain over the
+other conventional WBF algorithms.
+Table 4.2 Overall decoding performance comparison between various
+WBF algorithms
+Comparison of SNR required to achieve BER of 10-5
+Code Length
+Proposed IERRWBF CMWBF IMWBF MWBF WBF
+1008 4.24 4.38 4.48 4.60 4.80 5.0
+2000 6.5 6.8 7.2 7.6 7.8 8.0
+4095 6.0 6.25 6.4 6.5 6.7 6.8
+Table 4.3 Coding gain improvement of the proposed algorithm with
+WBF algorithm and its variants at BER of 10-5
+Regular Coding gain achieved by the proposed algorithm for a
+LDPC Code BER of 10-5
+length and
+IERRWBF CMWBF IMWBF MWBF WBF
+type
+PEG
+0.14 0.24 0.36 0.56 0.76
+(1008,504)
+Mackay s
+0.30 0.70 1.10 1.30 1.50
+(2000,1000)
+FG
+0.25 0.40 0.50 0.70 0.80
+(4095,3367)
+Moreover, from Table 4.3 it is shown that the proposed decoding
+algorithm can achieve the overall coding gain improvement in the range of
+0.14 dB to 1.5 dB when compared with other bit flipping algorithms.
+
+72
+4.3.2 Computational Complexity Analysis
+Compared to BPA the proposed algorithm with a simple decoding
+process can avoid the numerical instabilities by avoiding a lot of logarithmic
+and multiplicative calculations. The average decoding iterations required to
+correct the channel errors by the proposed algorithms and various WBF
+algorithms are illustrated in Figure 4.4, Figure 4.5 and Figure 4.6 respectively.
+Figure 4.4 Average number of decoding iteration comparisons for a
+(1008, 504) PEG regular LDPC code for 100 decoding
+iterations
+From Figure 4.4 it can be observed that the proposed decoding
+algorithm for PEG (1008, 504) regular LDPC code achieves about 22%
+reduction of decoding iterations at SNR of 4dB compared to WBF
+algorithm.
+
+73
+Figure 4.5 Average number of decoding iteration comparisons for a
+(2000, 1000) Mackay s regular LDPC code for 200
+decoding iterations
+Figure 4.6 Average number of decoding iteration comparisons for a
+(4095, 3367) FG-regular LDPC code for 250 decoding
+iterations
+From Figure 4.5 it can be observed that for a (2000, 1000)
+Mackay s regular LDPC code the proposed decoding algorithm achieves
+
+74
+about 12% reduction of decoding iterations at SNR of 5dB compared to WBF
+algorithm. Similarly, for a (4095, 3367) FG-regular LDPC code with large
+check node and variable node degree of 64 the proposed decoding algorithm
+achieves about 14% reduction in the average decoding iterations which is
+shown in Figure 4.6.
+The overall comparison of average decoding iteration reduction
+between proposed algorithm and various WBF decoding algorithms are
+shown in Table 4.4. From the comparison it can be observed that the proposed
+algorithm achieves about 3% to 22% reduction in average decoding iterations,
+i.e.,(100 250) required to correct channel errors without mitigating the
+decoding performance. The proposed algorithm achieves good reduction in
+average decoding iterations because it does not require the numerically
+burdensome arithmetic calculations. Moreover, the requirement of finding an
+optimized weighting factor or normalization factors for making accurate
+decisions is thereby avoided in the proposed algorithm which in turn reduces
+the average number of decoding iterations.
+Table 4.5 and Table 4.6 shows the summary of logic function usage
+at initialization process and variable node process for proposed algorithm and
+other BF algorithms. It is evident from Table 4.5 that the proposed algorithm
+requires similar logic operations in the initialization phase compared to WBF,
+MWBF, IMWBF, and CMWBF algorithms. However, at variable node
+process the proposed algorithm requires fewer logic operations compared to
+MWBF and IMWBF which requires pre-processing operations to find
+optimum value of (Zhang & Fossorier 2004). Compared to IERRWBF
+algorithm which outperforms WBF, MWBF, IMWBF and CMWBF
+algorithms the proposed algorithm requires an additional attenuation factor
+compared to the summation operation of IERRWBF in the variable node
+process which is shown in Table 4.6. Therefore, from an overall decoding
+
+75
+performance and computational complexity comparison with other
+algorithms, the proposed algorithm achieves better decoding performance
+with only modest increase in the computational complexity.
+Table 4.4 Overall comparison of average decoding iteration reduction
+achieved by the proposed decoding algorithm
+Average decoding iteration reduction achieved by the
+proposed algorithm with respect to other decoding
+LDPC Code
+algorithms
+length and
+type
+IERRWBF CMWBF IMWBF MWBF WBF
+algorithm algorithm algorithm algorithm algorithm
+PEG
+(1008,504)
+regular LDPC 6% 10% 15% 19% 22%
+code SNR
+range 4dB
+Mackay s
+(2000,1000)
+regular LDPC
+3% 5% 8% 10% 12%
+code
+SNR range
+5dB
+FG (4095,3367)
+regular LDPC
+3% 6% 9% 12% 14%
+code SNR
+range 6dB
+
+76
+Table 4.5 Summary of overall logic operations required by decoding
+algorithms during the initialization process
+Overall logic operations required by various algorithms
+Decoding
+during the initialization process
+algorithm
+abs min adder multiplier divider sign
+WBF 1 d (d 1) - - - -
+c c
+MWBF 1 d (d 1) - - - -
+c c
+IMWBF 1 d (d 1) - - - -
+c c
+CMWBF 1 2(d (d 1)) - - - -
+c c
+IERRWBF 1 - d (d 1) - - -
+c c
+Proposed 1 d (d 1) - - - -
+c c
+Table 4.6 Summary of overall logic operations required by decoding
+algorithms during the variable node update process
+Overall logic operations required by various algorithms
+Decoding
+during the variable node update process
+algorithm
+abs min adder multiplier divider sign
+WBF - - d - - d
+
+MWBF - - d 1 - d
+
+IMWBF - - d 1 1 d
+
+CMWBF - - 2d 2 1 1 2d
+
+IERRWBF - - d 1 - 1 d
+
+Proposed - - d 1 1 d
+
+77
+Table 4.7 Decoding time comparison and convergence speed
+improvement for different LDPC codes
+snoitaretI
+fo
+.oN
+PEG LDPC
+(1008, 504)
+snoitaretI
+fo
+.oN
+Mackay sLDPC
+(2000, 1000)
+snoitaretI
+fo
+.oN
+FG LDPC
+(4095, 3367)
+FBWRREI
+)sm(
+desoporP
+)sm(
+pU
+deepS
+)%(
+FBWRREI
+)sm(
+desoporP
+)sm(
+pU
+deepS
+)%(
+FBWRREI
+)sm(
+desoporP
+)sm(
+pU
+deepS
+)%(
+5 7.82 5.49 42.44 5 15.40 10.22 50.68 10 58.41 37.79 54.56
+10 14.37 9.81 46.84 10 29.97 19.51 53.61 50 284.26 177.33 60.30
+25 41.23 27.53 49.76 50 138.21 87.88 57.27 100 561.39 345.91 62.29
+50 74.28 49.32 50.61 100 269.85 168.19 60.44 150 836.15 510.68 63.73
+75 115.46 72.94 58.29 150 396.61 245.72 61.41 200 1119.57 682.12 64.13
+100 147.17 91.33 61.14 200 529.48 325.33 62.75 250 1388.76 843.84 64.58
+Table 4.7 shows the average decoding time comparison between
+proposed algorithm and IERRWBF algorithm. The comparisons show that the
+proposed scheme with new bit-flipping criterion achieves faster decoding
+convergence when compared with IERRWBF algorithm when validated with
+three different types of LDPC codes. Furthermore, the results demonstrate
+that the proposed scheme yields about 61.14%, 62.75% and 64.58% faster
+convergence for a (1008, 504) PEG, (2000, 1000) Mackay s and (4095, 3367)
+FG LDPC codes respectively. Moreover, it is evident that as the code length
+increases the decoding convergence also achieves significant improvement
+without mitigating the decoding performance. Therefore, based on the
+aforementioned simulation results it demonstrates that the proposed algorithm
+when compared to the WBF algorithms, achieve significant coding gain
+improvement and faster decoding convergence with low computational
+complexity.
+
+78
+4.4 SUMMARY
+In this chapter, an improved low complex hybrid weighted bit-
+flipping algorithm is proposed for decoding LDPC codes. The proposed
+decoding algorithm with an improved bit-flipping (BF) criterion has been
+proven effective when validated with PEG, Mackay s and FG LDPC codes.
+Simulation results demonstrate that the proposed algorithm achieves coding
+gain improvement in the range of 0.14 dB to 1.5 dB for a BER of 10-5 with
+only a minor increase in the computational complexity compared to the WBF
+algorithms. In addition, the proposed decoding algorithm yields an average
+iteration reduction in the range of 3% to 22% without mitigating the decoding
+performance. Moreover, the proposed algorithm with reduced decoding time
+can be utilized to maintain the reliability and high speed decoding of the
+confidential data transmitted over noisy channels. This decoding methodology
+can be adopted in high data rate communication standards to achieve Shannon
+limit performance with simple decoding procedures for a wide range of
+channels.

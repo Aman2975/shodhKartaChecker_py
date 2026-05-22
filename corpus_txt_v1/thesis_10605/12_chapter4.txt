@@ -1,0 +1,519 @@
+CHAPTER 4
+A RECONFIGURABLE
+NETWORK MANAGEMENT
+PROTOCOL
+This Chapter presents a Group Aware Network Management (GANM)
+Protocol for WSNs. GANM optimally utilizes the closeness of SNs falling
+within a predefined diameter, called the grouping diameter (g ). The set of
+D
+SNs which mutually fall within this diameter with respect to each other can be
+allowed to form a group. The members of a group can be made to go to a low
+energy sleep mode, while one of the members remains awake to represent its
+group. GANM protocol also enables a fault tolerant scheduling scheme among
+the group members such that there is always one member awake to listen to
+the surrounding, i.e., to sense and to transmit. This group is a black box for
+rest of the network and can be treated as a single SN for any routing protocol
+applied at the abstract level.
+Rest of the chapter is organized as follows. In Section 4.1 issues to identify
+the redundant SNs and to remove them from the network is given. System
+model is presented in Section 4.2. GANM protocol is described in Section 4.3
+and implementation of GANM is given in Section 4.4. Simulation and
+performance evaluation in terms of energy efficiency and fault tolerance is
+shown in Section 4.5. Finally, the work done in this chapter is summarized in
+Section 4.6.
+4.1 Issues
+In many existing protocols [5, 6, 13] most of the SNs are in awake mode,
+sensing and transmitting data almost all the time either locally or to the BS
+whenever the communication is initiated. In such a network, SNs which fall in
+a close proximity of each other will sense almost the similar data and leads to
+bandwidth wastage, congestion and an unnecessary dissipation of energy,
+leading to a reduced overall network lifetime.
+49
+
+In [5] some techniques are described to identify redundant SNs and
+remove them from the network. But these techniques are either very complex
+or needs human effort to remove them from the network after the network
+deployment, which is not actually possible in many cases. Another scheme [9]
+uses the duty cycle technique for removing the redundant density of network
+by using the alternate awake and sleep patterns of the SNs, but the main
+drawbacks being the requirement of location awareness of all SNs (which
+increases hardware cost), requires a high setup energy, doesn t guaranty the
+scheduling even if one SN is out of desired range and applies complex logic
+for scheduling. It is required to develop some techniques which remove the
+above gap without increasing the setup cost and use of any human efforts.
+4.2 System Model
+In GANM we have assumed that all SNs are distributed in an evenly
+randomized manner in a square region. Network under GANM has the
+following properties:
+(cid:120) There exists a unique BS, located far away from the deployment area.
+(cid:120) Each SN has a unique identity.
+(cid:120) SNs cannot move after being deployed.
+(cid:120) Network is homogeneous, i.e., all SNs are equivalent in terms of
+computing power and communication capacity.
+(cid:120) The network is location unaware, i.e., physical location of SNs is
+unknown.
+(cid:120) The transmitter can adjust its amplifier power based on the
+transmission distance.
+The assumption about lack of mobility is typical for WSNs employing
+some clustering or grouping methodology for network organization. SNs that
+travel rapidly in the network may degrade the group quality, because they alter
+the organization of SNs in their group. Assumptions viz., SN homogeneity and
+location unawareness are rather advantageous as far as hardware cost and
+resource requirements are concerned. GANM uses the same energy dissipation
+model as shown in Equation (4.1) [7].
+50
+
+4.3 GANM Protocol
+The main emphasis of most of the existing WSN routing protocols [5, 6] is on
+energy conservation of the network. This concept is used in GANM to
+improve the overall network lifetime. The fact that the SNs lying in a small
+diameter, termed as grouping diameter (g ) in presented scheme, certainly
+D
+sense almost the same data. This increases the amount of redundant data that
+travels across the network in given time. This consumes a lot of energy and at
+the same time it leads to the network congestion and thus packet losses.
+Grouping provides an effective way for prolonging the lifetime of WSNs.
+With grouping, a SN is guaranteed to sense and transmit data to the BS during
+its turn. When the network is partitioned into groups, data transmission can be
+classified into two stages, i.e., communication within the group and
+communication to the BS. First awake member of the group send their data to
+the BS and then send a message within the group to awake another member in
+the group before going to sleep mode.
+GANM takes care of redundancy by an efficient group formation strategy.
+In this protocol the SNs that fall in the close proximity of each other combine
+logically to form a group. Then there is a scheduling technique that allows one
+of the SNs to be in awake mode, working like a sentry, who takes care of any
+data that requires to be sensed in its locality and the rest of the SNs go to a
+doze mode. The sleep and awake patterns are taken care of by a simple fault
+tolerant scheduling algorithm.
+The group formation is mainly guided by g that is decided in the
+D
+grouping phase. If the value of g is small then the group covers quiet a small
+D
+area, which can be treated as a single SN, who is actually the SN remaining
+awake to represent the group. After group formation any existing routing
+protocol, like LEACH [5], PEGASIS [6], etc. can be implemented over this
+type of scheduled grouped network. Group in presented scheme is treated as a
+SN by the protocol applied at the abstract level. The group id that GANM
+assigns to the group can become the id of the SN for the protocol used at the
+abstract level. All group IDs are maintained by BS. Figure 4.1 shows the
+various groups formed in the network.
+51
+
+Suppose LEACH [5] is implemented at abstract level, then while
+implementing, it uses the group ids, available with the BS, as the SN ids. The
+abstract level protocol can forget about the grouping at the lower layer. Once
+the protocol is implemented the LEACH re-clustering overheads are also
+reduced because now it s not the single SN that is a CH, rather it s a group and
+there are other members in the group too. They will take over the
+responsibility of the CH in scheduled manner, as defined by presented
+scheduling algorithm. Same is the case with PEGASIS [6], where the
+transmitting SN will actually be the group and can work for a longer duration.
+The grouping algorithm is itself so efficient that it forms a group with a
+complexity of O(1) as compared to O(|V|) in certain clustering algorithms[9].
+There is a negligible load over the individual SN for the group formation;
+rather presented scheme exploits the resources of the BS for all the grouping
+operations.
+Node for abstract level protocol
+Group of GANM
+Figure 4.1 Uneven Grouping of SNs under GANM.
+52
+
+4.4 Implementation of GANM
+We use a simplified model shown in [7] for the communication energy
+dissipation. Both the free space (d2 power loss) and the multi-path fading (d4
+power loss) channel models are used, depending on the distance between the
+transmitter and receiver. The energy spent for transmission of an l-bit packet
+over distance d is:
+E(cid:11)l,d(cid:12)(cid:32) (cid:176) (cid:174) (cid:173)lE elec (cid:14) l(cid:72)f s d2,d (cid:31) d0; (4.1)
+(cid:176)(cid:175) lE
+elec
+(cid:14) l(cid:72)m
+p
+d4,d (cid:116) d0;
+The electronics energy,Eelec, depends on factors such as the digital
+coding, modulation, whereas the amplifier energy, (cid:72)f d2 or(cid:72)m d4, depends
+s p
+on the transmission distance and the acceptable bit-error rate. GANM includes
+three phases: Grouping, Scheduling and Protocol Implementation.
+4.4.1 Grouping
+For enabling the grouping of SNs we propose a novel method which finds all
+the cliques in the given graph of adjacency matrix of deployed SNs. The
+adjacency will be considered as follows. If G(V,E) is graph with V as set of all
+SNs in network and E is the edge set then two SNs are adjacent if:
+d(cid:11)n 1 ,n 2 (cid:12)(cid:100) g D where n 1 ,n 2 (cid:143)V (4.2)
+After the deployment, all SNs broadcast a HELLO packet to each other with a
+signal strength that is enough to transmit the packet to a distance b called
+D
+broadcast distance, such that
+b (cid:32)g (cid:14)(cid:71) (4.3)
+D D
+Where (cid:303) is the very small distance beyondg , this is included such that the
+D
+packet can safely reach the destination. Since initially every SN knows that it
+has to transmit with this signal strength, thus every SN knows other SNs initial
+transmit signal strength (P ). Now using free energy dissipation model [12]:
+tx
+(cid:72)
+P (cid:11)d(cid:12)(cid:32)P (cid:117) (4.4)
+r tx d2
+53
+
+WhereP , is power of received signal, d is distance and(cid:72) is the attenuation
+r
+coefficient. Now distance (d) can be calculated as:
+r
+d (cid:32) (4.5)
+p
+r
+Where, r is constant. If d(cid:100)g (not g + (cid:71)) then the receiving SN will accept
+D D
+the packet else it will be discarded. The format of the HELLO packet will be
+as:
+IDsource
+HELLO packet
+This will include the ID of source only. The receiving SN, if accepting the
+packet, based on (1), makes an entry into its neighborhood list (NL) about the
+sender. After this first transmission, each SN has its NL as shown in Figure
+4.2.
+B E B, C, D
+A, C, D, E D
+A
+F
+B
+D B, E, F
+C
+B, E
+NL
+Figure 4.2 Network SNs with their Neighborhood Information.
+This is something like having local link state information rather than the
+complete network information with each SN as implemented in certain
+protocols. Next, every SN sends a neighborhood list packet (NLP), to the BS
+in the following format.
+ID Source NL
+NLP
+54
+
+E.g. NLP of SN D will be like
+D B, E, F
+The BS adds the NL entry against its ID in its Neighborhood Table (NT). Now
+BS has got neighborhood information of each SN in the network. This is like
+the link state table. Now BS uses the grouping algorithm to find all the groups
+in entire network and assigns a Unique ID to each group, which is equivalent
+to a SNs ID in any other routing protocol. The group ID could be the id of first
+member in the list. After this, the BS broadcasts this group information in the
+network in the form of Group Allocation Packet (GAP), in the following
+format.
+Group ID Group List
+GAP
+Every SN on listening to this packet looks for its own ID in group list (GL). If
+its own ID is there in the list, receive the GAP, maintain an entry about this
+GAP and does not read any other GAP after this. Thus, every member of
+group has list of other member in its group.
+4.4.2 Scheduling
+Every group member on receiving the GAP, receives ID of its group members
+in certain sequence contained in GAP. This sequence determines the
+awakening and sleeping pattern of SNs in the group. The scheduling will take
+place as the following:
+1. The first ID (or SN with first ID), in GAP be the first one to be in
+active mode and rest goes to sleep mode.
+2. The switching will be done
+if
+{
+(a) Time t (cid:33)T (4.6)
+max
+Where T is maximum time given for switching (The > 
+max
+factor is included since SN might be receiving or sending
+packet when, t (cid:32)T ), or
+max
+55
+
+(b) t (cid:31)T &&n (cid:32)c (4.7)
+max p p
+Where n is number of packets yet sent and c is the
+p p
+maximum number of packets allowed to send when it is
+awake. Before going to a low energy state this active SN
+sends a signal to next SN in the sequence. The receiving SN
+becomes active only if:
+(c) E (cid:33)E (4.8)
+remaining cp
+E
+cp
+is the threshold energy required to send c
+p
+number of
+packets
+}
+else
+(d) It must transmit remaining packets (<c ) till it has energy
+p
+to wake up rest of SNs in list one by one (in case the next
+doesn t reply in a given time) and broadcast a NACK (-ve
+acknowledgement) to declare itself dead.
+All members receiving NACK packet from any SN, removes entry of the
+corresponding SN from their list and the SN next after this sends an ACK to
+previous awake SN if it satisfies the Equation (4.8). If the awaken SN doesn t
+get an ACK packet from it in a predefined time, it assumes that the SN is dead
+and informs rest to remove it from their list. Then it tries the next in list.
+Another fault tolerant approach is that if the awaken SN itself is dead then
+next SN in list will wait for a T time after which it signals about the
+max
+previously awake SN as dead to rest of the members and take over the charge.
+56
+
+4.4.3 Algorithm
+The array A[n, n] contains the adjacency matrix of every SN in network based
+on NLP received by BS the list nbr contains the neighborhood list of the
+current SN under consideration. The list group contains all SN IDs which
+can form a group with current SN [A group is a complete sub graph of the
+network graph, i.e., a clique]. The list best contains the biggest group yet
+that could be formed by the SN under consideration. All lists are initially set to
+null.
+1. Repeat thru Step (f) for i = 1 to N
+a. if node_ visited (i) then continue
+[if node already visited or member of some group]
+b. for j in 1 to N Step 1
+if Not (node_visited (j)) AND A[i ,j ] =1
+add_neighbor(nbr, j)
+[add j to neighborhood list ]
+[end of Step b for Loop]
+c. add_group (group, i)
+d. clique (nbr, i)
+[call this function with neighborhood list & rood node ]
+e. broadcast (best)
+f. set nbr (cid:314) null, group(cid:314)null, best(cid:314)null
+[make all lists empty]
+[end of Step 1 For Loop]
+2. Exit
+Function: Clique (nbr, node)
+1. IF(size (nbr) = 1)
+a. add_group (group, node)
+b. checkbest(group)
+[check whether this is the best yet, if yes add it to best list]
+c. remover_group (group, last_two_SNs)
+d. return
+2. Else if size (nbr)=0
+57
+
+a. checkbest (group)
+b. remove_group(group, last_node)
+c. return
+3. For i in 1 to size(nbr) Step1
+a. add_group(group ,i)
+b. checkbest(group)
+c. For L in i+1 to N Step1
+(i) if a [i, L] = l AND contains (nbr, L) and L(cid:314)node
+add_neighbor(xnbr, l)
+[adding neighbor s neighbor to xnbr]
+[End of Step C for loop)
+d. If size(xnbr)>0
+clique(xnbr, i)
+e. Else
+Remove_group(last_node)
+[End of Step 3 loop]
+4. remove_group(last_node)
+5. Return
+4.5 Simulation and Performance Evaluation
+The focus of GANM is not to compare it with some existing algorithm rather
+we emphasize on the comparing any routing methodology, with the GANM
+done over it and without it. This means that we are trying to find out the
+difference in the network lifetime, implementing any routing protocol, with
+the grouping done over the network and without it. The aim is to find out the
+difference that the grouping factor brings about in the network lifetime. For
+performance evaluation we are using three protocols, i.e., Direct, LEACH and
+PEGASIS at the abstract level and see the difference in the network life with
+and without GANM applied at lower level. We could have considered any
+better and more complicated protocol for the abstract level implementation but
+the difference brought about in lifetime by the grouping factor will be in the
+same proportion. The following are the simulation parameters considered for
+the implementation of GANM.
+58
+
+(cid:120) The distance between the BS and the network is taken as 100m.
+(cid:120) The size of data packet is 500 bytes
+(cid:120) The electronic power is 50 nJ/bit
+(cid:120) Free space attenuation coefficient is 12 pJ/bit/m2
+(cid:120) Multi-path attenuation coefficient is 0.0012 pJ/bit/m4
+(cid:120) SNs initial energy is 6.0 J
+(cid:120) A SN is treated as dead when its remaining energy is less than 0.002 J
+(cid:120) Deployment area is 100m x 100m
+(cid:120) Communication channel is assumed to be error free
+In GANM SNs are deployed randomly in the deployment area as shown in
+Figure 4.3.
+120
+100
+80
+60
+40
+20
+0
+0 20 40 60 80 100 1
+etanidrooC(cid:882)Y
+20
+X(cid:882)Coordinate
+Figure 4.3 Random Deployment of 100 SNs in an area of 100m x 100m.
+A WSN of varying network sizes with varying SN density and grouping
+Diameter (g ) were simulated. The variations are done with keeping the
+D
+deployment area constant and then gradually varying the number of SNs
+andg . Finally the deployment area is also varied. The metric evaluated is the
+D
+average grouping degree (avGpDeg).
+g
+avGpDeg (cid:32) ( (cid:166)GpDeg ) / g (4.9)
+i
+i(cid:32)1
+59
+
+GpDeg is the number of members in the ith group and g is the total number
+i
+of groups formed after applying the grouping algorithm. This gives the
+Grouping Factor (GF), on the basis of which we will compare the network
+lifetime. The simulation parameters and results are listed in Table 4.1. The
+result is calculated for many simulations and then the average is taken over it.
+Table 4.1 Simulation Parameters and Results
+Simulation parameters Results
+Area No_SNs g avGpDeg
+D
+100 100 5 1.5196
+100 100 10 2.452
+100 200 5 2.0132
+100 200 10 3.636
+200 200 10 1.8604
+200 200 20 3.5772
+200 300 10 2.2164
+200 300 20 4.6176
+300 300 15 2.2518
+300 300 30 4.7064
+300 400 15 2.5428
+300 400 30 5.4706
+It is clear that as the network density increases the GF also increases, this
+further increases with the increase in the g . From Table 4.1 it is clear that
+D
+the network gives almost the same avGpDeg for certain network
+configurations. This gives the choice at the time of deployment about having
+same efficiency improvements while having different densities andg .
+D
+Next we determine the effect of GF on the network lifetime {Figure 4.4}.
+This clearly shows almost a linear relationship between average grouping
+degree and network lifetime. The reading with avGpDegree as 1, is the case of
+the deployment without GANM implementation and avGpDegree > 1 are with
+GANM implementation.
+60
+
+Thus, to conclude we can say that:
+Lifetime (cid:32) k * avGpDeg - AWK (4.10)
+factor
+Where, k is a constant andAWK depends upon number of times sleep
+factor
+awake pattern take place in lifetime, avGpDeg and g . More is g farther
+D D
+will be the awake packet required to be sent.
+600
+500
+400
+300
+200
+100
+0
+1 2 3 4 5 6 7 8 9 10
+)syad(cid:3)ni((cid:3)efil(cid:3)krowteN
+avarage(cid:3)grouping(cid:3)degree
+Figure 4.4 Effect of average Group Degree (avGpDeg) on Network Life.
+Table 4.2 summarizes the results with/without GANM applied at lower
+level in the network of 100m X 100m with initial energy of SNs is assumed to
+be 1.0 J. The SNs begin to die at a more uniform rate after about 20% SNs die.
+This is because the distance between the SNs becomes greater and SNs have
+to become leaders more often causing the energy to drain rapidly.
+61
+
+Table 4.2 Simulation result obtained with/without GANM applied at abstract
+level
+SN dead (in %)/
+Number of rounds Protocol 1% 20% 50% 100%
+GANM Not applied Direct 56 64 80 122
+LEACH 690 812 911 1077
+PEGASIS 1346 2497 2720 3076
+GANM Applied with
+(gD=5m) Direct 85 97 122 185
+LEACH 1049 1234 1384 1637
+PEGASIS 2045 3794 4133 4674
+GANM Applied
+with (gD=10m) Direct 137 157 196 299
+LEACH 1692 1991 2234 2641
+PEGASIS 3300 6123 6669 7542
+350
+300
+250
+200
+150
+100
+50
+0
+1 20 50 100
+sdnuor
+fo
+rebmuN
+Direct
+Direct(cid:3)with(cid:3)GANM(cid:3)applied(cid:3)(gD=5m)
+Direct(cid:3)with(cid:3)GANM(cid:3)applied(cid:3)(gD=10m)
+Number of nodes dead (in %)
+Figure 4.5 Performance of Direct protocol With/without GANM applied at
+lower level.
+Figure 4.5, Figure 4.6 and Figure 4.7 shows the number of rounds when 1%,
+20%, 50%, 100% SNs die in a network of 100m X 100m with/without GANM
+is applied at lower level in Direct, LEACH and PEGASIS respectively.
+62
+
+3000
+2500
+2000
+1500
+1000
+500
+0
+1 20 50 100
+sdnuor
+fo
+rebmuN
+LEACH
+LEACH(cid:3)with(cid:3)GANM(cid:3)applied(cid:3)(gD=5m)
+LEACH(cid:3)with(cid:3)GANM(cid:3)applied(cid:3)(gD=10m)
+Number of nodes dead (in %)
+Figure 4.6 Performance of LEACH protocol With/without GANM applied at
+lower level.
+8000
+7000
+6000
+5000
+4000
+3000
+2000
+1000
+0
+1 20 50 100
+sdnuor
+fo
+rebmuN
+PEGASIS
+PEGASIS(cid:3)with(cid:3)GANM(cid:3)applied(cid:3)(gD=5m)
+PEGASIS(cid:3)with(cid:3)GANM(cid:3)applied(cid:3)(gD=10m)
+Number of nodes dead (in %)
+Figure 4.7 Performance of PEGASIS protocol With/without GANM applied
+at lower level.
+From the graph we can see that the network life is approximately 1.5 times
+more when GANM with (gD=5m) is applied and approximately 2.5 times
+more when GANM with (gD=10m) is applied as compared to that where
+GANM is not applied in almost every protocols.
+63
+
+4.6 Summary
+This Chapter presents, design and implementation of a Group Aware Network
+Management (GANM) protocol for WSNs. GANM is energy efficient and
+fault tolerant protocol. Like LEACH, the grouping in GANM does not suffer
+from problem of CHs falling in the close area and thus leading to undesirable
+cluster formations. In next Chapter we present a key management protocol for
+WSNs to deal with secure communication within the network.
+64

@@ -1,0 +1,2784 @@
+80
+CHAPTER 4
+REGION OF INTERESTS IDENTIFICATION
+FRAMEWORK
+4.1 INTRODUCTION
+The fundamental step of intelligent medical image analysis is
+segmentation, which partitions an image into individual regions of interest.
+Mass and calcifications are the major abnormities in mammogram. Mass is
+the challenging task since some of the mass lesions are embedded in normal
+tissues and possess poor contrast or ambiguous margins. Besides, the shapes
+and densities of masses in mammograms are various (Ball & Bruce 2007).
+Therefore, mass segmentation is a critical step in IMIDx systems. The
+segmented contour of mass should be close to the actual boundary to provide
+feasible features for subsequent diagnostic decision support. Masses in
+mammograms possess various scales, complex shapes, and ambiguous
+margins. Some of them are embedded and hidden in surrounding
+parenchymal tissues (Wang et al 2011). Thus, mass segmentation is a
+challenging task. Calcifications (both macro-calcification and micro-
+calcification), the second abnormality that can be seen on mammogram
+images, are most of the time not malignant and not a sign of cancer. One of
+the major challenges faced by the current microcalcifications ROIs
+identification techniques lies in the difficulty of analyzing dense tissues. This
+difficulty can be attributed to the breast region which appears white in the
+mammogram images making masses and specifically micro-calcification
+
+81
+highly invisible which are intermixed with the background tissue.
+Mammogram image enhancement is the process of manipulating
+mammogram images to increase their contrast and decrease the noise present,
+in order to aid radiologists in the detection of abnormalities.
+A great variety of segmentation methods have been proposed in the
+task of mammogram image ROIs identification. Some of the ROIs
+identification techniques has focused on using threshold (Bick et al 1995;
+Prewitt 1970), gradients (Somkantha et al 2011; Zou et al 2008; Mudigonda
+et al 2000), and active contours (Wei et al 2008; Wirth & Stapinski 2004; Ball
+& Bruce 2007; Chan & Vese 2001). These techniques can be differentiated by
+the varying algorithms employed at each step. Histogram thresholding and
+slicing techniques are used to segment the image. These techniques may be
+applied directly to an image, but can also be combined with pre- and post-
+processing techniques. Edge based segmentation, with this technique,
+detected edges in an image are assumed to represent object boundaries
+accurately, and are used to identify these objects. The output of edge detectors
+shall form continuous boundaries of the regions of interest that can be used
+for further diagnosis of medical images. Region based segmentation, an edge
+based technique may attempt to find the object boundaries and then locate the
+object itself by filling them in, but a region based technique takes the opposite
+approach, by (e.g.,) starting in the middle of an object and then growing 
+outward until it meets the object boundaries. Clustering techniques are
+primarily used in exploratory data analysis of high-dimensional measurement
+patterns. In this context, clustering methods attempt to group together patterns
+that are similar in some sense. We argue that existing mammogram image
+segmentation approaches failed to identify ROIs.
+In summary, the key contribution of this chapter for the proposed
+IMIDx framework as follows.
+
+82
+The proposed region of interests identification framework contains two
+phases: (i) Image pre-processing, and (ii) Image segmentation.
+ In the image pre-processing phase, a novel RACMLSF
+method is proposed. The proposed RACMLSF is an efficient
+area of interest identification method based on LSM and SRG
+algorithm. The proposed RACMLSF method is employed to
+solve two problems: breast contour identification and pectoral
+muscle extraction in the mammogram images. An important
+removal of the labels and pectoral muscle is achieved with the
+proposed RACMLSF method, to identify the AOI in a
+mammogram, and speed up the whole process.
+ The proposed image segmentation framework contains two
+phases: (i) Edge detection and (ii) Edge refinement. In the
+edge detection phase, a new edge detection algorithm called,
+OrPMEDe is presented. The proposed OrPMEDe is an
+efficient edge detection algorithm based on OPM. The
+OrPMEDe algorithm performs two different tasks in a single
+step: orthogonal feature components extraction and edge
+detection. In the orthogonal feature components extraction
+stage, a set of orthogonal feature components as DC energy
+feature coefficients, AC edge feature coefficients and AC
+texture feature coefficients are extracted from medical image
+based on the polynomials operators. The extracted orthogonal
+feature components are utilized to identify the region edges in
+medical image. In the edge detection stage, the proposed
+algorithm separate out the responses toward edge and noise in
+the orthogonal feature components due to polynomials
+operators. Finally, the image edges are detected by
+
+83
+maximizing SNR. The performance of edge detection
+algorithm is reported by computing SNR. The performances
+of the OrPMEDe algorithm have been applied in the
+mammogram images and computation times were evaluated
+by comparing with two popular edge detection techniques,
+i.e., Marr s LoG (Marr & Hildreth 1980), and Canny (Canny
+1986). The computational results are obtained.
+ In the edge refinement phase, a new algorithm called,
+EACMLSF is presented. The proposed EACMLSF is an
+efficient edge refinement algorithm based on OPM and level
+set formulation. The EACMLSF algorithm is a new
+variational level set formulation in which the regularity of the
+LSF is intrinsically maintained during the level set evolution.
+The level set evolution is derived as the gradient flow that
+minimizes energy functional with a distance regularization
+term and an external energy that drives the motion of the zero
+level set toward desired locations. The distance regularization
+term is defined with a potential function such that the derived
+level set evolution has a unique forward-and-backward
+diffusion effect, which is able to maintain a desired shape of
+the LSF, particularly a signed distance profile near the zero
+level set. This yields a new type of level set evolution called,
+edge based distance regularized level evaluation. The distance
+regularization effect eliminates the need for reinitialization
+and thereby avoids its induced numerical errors. The proposed
+EACMLSF algorithm also allows the use of more general and
+efficient initialization of the LSF. In its numerical
+implementation, relatively large time steps can be used in the
+finite difference scheme to reduce the number of iterations,
+
+84
+while ensuring sufficient numerical accuracy. The EACMLSF
+algorithm identifies an accurate object region in the medical
+image based on an OPs and LSF. The effectiveness of the
+proposed EACMLSF algorithm have been applied in the
+medical image and computation time were evaluated by
+comparing with two popular methods, SBGFRLS (Zhang et al
+2010), and DRLSE (Li et al 2010) techniques, by using the
+skilled doctors opinions as the ground truths. The
+computational results are obtained.
+ Finally, the proposed IMIDx framework validated the
+classification accuracy of the region of interests identification
+method and compared with Na ve Bayes (John & Langley
+1995), and C4.5 (Quinlan 1993) classification algorithms, and
+IDEA (Ribeiro et al 2009) method. The algorithms C4.5 and
+Na ve Bayes can directly classify the medical image from the
+image transaction database. The algorithm IDEA method
+diagnoses medical images based on the association rules. The
+classification accuracy of the proposed OrPMEDe algorithm
+tested and shows the higher values of sensitivity (up to
+92.36%), accuracy (up to 90.38%), and specificity (up to
+66.67%), and it also presents the smallest error rates: false
+positive (up to 33.33%) and false negative (up to 7.64%) for
+the BI-RADS dataset. The classification accuracy of the
+proposed EACMLSF algorithm tested and shows the higher
+values of sensitivity (up to 94.44%), accuracy (up to 92.95%),
+and specificity (up to 75%), and it also presents the smallest
+error rates: false positive (up to 25%) and false negative (up to
+5.56%) for the BI-RADS dataset. The results testify that the
+proposed image segmentation framework is well suited in
+
+85
+favour of accurate identification of region of interests in the
+medical image. The diagnosis results are encouraged.
+4.2 ORTHOGONAL POLYNOMIALS MODEL
+In this section, a simple computational framework based on a class
+of OPM is proposed, for edge detection in the mammogram images. For the
+purpose of devising an image region edges identification process, initially, a
+linear two dimensional image formation system is considered around a
+Cartesian coordinate separable, blurring, point-spread operator, in which the
+image I results in the superposition of the point source of impulse weighted
+by the value of the object function f . Expressing the object function f in
+terms of derivatives of the image function I relative to its Cartesian
+coordinates, is very useful, for analyzing the image in order to detect edges in
+the mammogram images. Hence, the initial requirements of edge detection in
+2D medical images may be stated as follows. Since an edge can be detected
+based on the local properties, a local point spread operator is proposed, which
+is a Cartesian coordinate separable, and debllured from a set of OPs.
+The two dimensional point-spread function M x,y can be
+considered to be a real valued function defined for x,y X Y , where X
+and Y are ordered subsets of real values. In the case of a gray-level image of
+size n n where X (rows) consists of a finite set, which for convenience
+can be labeled as 0,1,2, ,n 1 , the function M x,y reduces to a sequence
+of functions.
+M i,t u t , i,t 0,1,2, ,n 1 (4.1)
+i
+
+86
+The process of image analysis can be viewed as a linear two
+dimensional transformation, and defined by the point-spread operatorM x,y 
+ M i,t u t as shown in the following relationship:
+i
+ , M ,x M ,y I x,y dxdy (4.2)
+x X y Y
+Considering both X and Y to be a finite set of values, , can
+be written in matrix notation as follows.
+ M M t I (4.3)
+ij
+where is the outer product, and I are n2 matrices arranged in the
+ij
+dictionary sequence, I is the image, s are the coefficients of
+ij
+transformation and the point spread operator M is
+u t u t u t 
+0 0 1 0 n 1 0
+u t u t u t 
+M 0 1 1 1 n 1 1 (4.4)
+u t u t u t 
+0 n 1 1 n 1 n 1 n 1
+We consider the set of orthogonal polynomials
+u t ,u t , ,u t of degrees 0,1,2, ,n 1 , respectively, to construct the
+0 1 n 1
+polynomials operators of different sizes for n 2 and t i. The generating
+i
+formula for the polynomials is as follows.
+u t t u t b n u t for i 1, (4.5)
+i 1 i i i 1
+u t t and u t 1,
+1 0
+
+87
+u ,u n u2 t 1 n
+where b n i i = i 1 i and t.
+i u ,u n u2 t n
+i 1 i 1 i 1 i 1 i 1
+Considering the range of values of t to be t i, i 1,2,3, ,n, we
+i
+get
+i2 n2 i2 
+1 n n 1
+b n , t = .
+i 4 4i2 1 n 2
+i 1
+Next, we can construct point-spread operators M of different
+sizes, using the above OPs as follows.
+u t u t u t 
+0 0 1 0 n 1 0
+u t u t u t 
+M 0 1 1 1 n 1 1 (4.6)
+u t u t u t 
+0 n 1 1 n 1 n 1 n 1
+for n 2 and t i.
+i
+Note: For the convenience of point-spread operations, and for
+reducing the computational complexities, the elements of M are scaled to
+make them integers.
+4.2.1 A Complete Set of Difference Operators
+For the sake of computational simplicity, the finite Cartesian
+coordinate set X and Y are labeled as 1,2,3 . The point-spread operator in
+equation (4.4), that defines the two dimensional linear transformation of
+mammogram images, can be obtained as M M where M is computed
+and scaled from equation (4.5) as shown below:
+
+88
+u t u t u t 1 1 1
+0 0 1 0 2 0
+M u t u t u t =1 0 2 (4.7)
+0 1 1 1 2 1
+u t u t u t 1 1 1
+0 2 1 2 2 2
+The set of nine 2D polynomials basis operators On, 0 i, j n 1 
+ij
+can be computed as follows.
+O u u 
+ij i j
+where u is the i 1 column vector of M .
+i
+The following symmetric finite differences for estimating the
+partial derivatives at x,y position of the gray-level image I , are analogous
+to the 8 finite difference operators Ons excluding On , because is the DC
+ij 00 00
+component.
+ I 1
+ I x i, y 1 I x i, y 1 
+
+ y
+x,y i 1
+ I 1
+ I x 1, y i I x 1, y i 
+
+ x
+x,y i 1
+ 2I 1
+ I x i, y 1 2I x i, y I x i, y 1 
+
+ y2
+x,y i 1
+ 2I 1
+ I x 1, y i 2I x, y i I x 1, y i (4.8)
+
+ x2
+x,y i 1
+and so on. In general,
+ i j i jI
+
+ O and O , I , 0 i, j 2 and i j 0 (4.9)
+ xi yj ij xi yj ij ij
+
+89
+where indicates the arrangement in dictionary sequence and , indicates
+the inner product and s are the coefficients of the linear transformations
+ij
+defined as follows.
+ t I (4.10)
+ij
+where is the 2D point-spread operator defined as .
+Now we will show that the orthogonal transformation equation
+(4.10) defined by the orthogonal system is complete. We may obtain an
+orthogonal system by normalizing as follows.
+ t 12 
+ (4.11)
+Consider the following orthonormal transformations
+ t I = t 12 t I = t 12 as
+ij
+ t 12 (4.12)
+Since, is unitary,
+2 2
+I = = O (4.13)
+ij ij
+i 0 j 0
+where t 1 and .
+ij
+As per equation (4.13) the image region I can be expressed as a
+linear combination of the 9 basis operators, of which O is the local
+00
+
+90
+averaging operator and the remaining 8 are finite difference operators shown
+in equation (4.9). From equation (4.13) we obtain the completeness relation
+or Bessel s equality as follows.
+2 2 2 2
+ I , I i.e., I2 = 2.
+ij ij
+i 0 j 0 i 0 j 0
+4.2.2 Responses Towards Edges and Noise
+4.2.2.1 Approximation in the mean of the sample
+In the preceding section, the completeness criterion of the proposed
+class of polynomials has been established. Here, we will estimate their
+measures of independence during approximation in the mean of the sample.
+The approximation I t of any piecewise continuous function I t by the
+proposed set of polynomials u t ,u t , ,u t can be obtained as
+0 1 p 1
+follows:
+I t u t (4.14)
+i 1 i 1
+1 i p
+where s are expansion coefficients, and can be obtained by the least square
+i
+method as follows.
+ I t u t 
+ 1 t n i (4.15)
+i u2 t 
+1 t n i
+The value of p in equation (4.14) can be obtained by measuring
+the linear independence of the set u t ,u t , ,u t of the OPs for the
+0 1 p 1
+largest value of p. To measure the linear independence, we will prove the
+following theorem.
+
+91
+Theorem 4.1: The cardinality of the proposed set of orthogonal
+polynomials u t ,u t , ,u t with the increasing degrees
+0 1 p 1
+0,1,2, ,p 1 of the polynomial used in the approximation in the mean of the
+sample must be equal to the one less than the sample size n for linear
+independence.
+Proof 4.1. The Gram determinant u ,u ,u , ,u for the set of
+0 1 2 p 1
+polynomials may be obtained as
+u ,u u ,u u ,u
+0 0 0 1 0 p 1
+u ,u u ,u u ,u
+1 0 1 1 1 p 1
+u ,u u ,u u ,u
+p 1 0 p 1 1 p 1 p 1
+The vanishing of the Gram-Determinant is a necessary and
+sufficient condition for the linear dependence of a set of OPs. Here,
+ u ,u ,u , ,u = u ,u u ,u u ,u u ,u (4.16)
+0 1 2 p 1 0 0 1 1 2 2 p 1 p 1
+u ,u u ,u
+Since b n i i , for i 1, b 1 1 . Hence u ,u nb ,
+i u ,u 1 u ,u 1 1 1
+i 1 i 1 0 0
+since u ,u n. Similarly u ,u nbb and u ,u nbbb b . Hence
+0 0 2 2 1 2 i i 1 2 3 i
+ u ,u,u ,...,u u,u =n n b =np b
+0 1 2 p 1 i i k k
+1 i p 1 1 i p 1 1 k i 1 i p 1 1 k i
+ k2 n2 k2 
+= np 
+ 4 4k2 1 
+1 i p 1 1 k i 
+since the range of values of the spatial coordinates x may be considered to be
+x i, i 1,2, ,n. For these values of x we obtain the b s as
+i
+
+92
+b n u,u u ,u =i2 n2 i2 4 4i2 1 . In order to make the
+i i i i 1 i 1
+ u ,u ,u , ,u non-zero, the maximum value of p must be equal to n.
+0 1 2 p 1
+Corollary 1. If p n then the set of polynomials used in the
+approximation will be linearly dependent.
+Corollary 2. If p n then the completeness criterion of the
+approximation by the set of polynomials may not be satisfied.
+It is evident that the coefficients s of expansion during
+i
+approximation equation (4.14) are the same as the coefficients s of the
+i
+following linear transformation by One Dimensional (1D) polynomial
+operator M .
+ M t M 1 M t I ,
+i
+where the jth column 0 j n 1 of M is formed with the scaled integer
+values of the jth degree polynomial u t at t 1,2, ,n.
+j
+We may conclude from the above theoretical results, that a set of
+n n n 2 polynomial operators form a basis.
+The set of polynomial basis operatorsOn, 0 i, j n 1 can be
+ij
+computed as follows.
+On u u t
+ij i j
+where u is the i 1 st column vector of M . The complete set of basis
+i
+operators of sizes 2 2 and 3 3 is given below.
+
+93
+The polynomial basis operators of size 2 2 are
+ 1 1 1 1 1 1 1 1 
+ O2 , O2 , O2 , O2 
+ 00 
+ 1 1
+
+ 01 
+ 1 1
+
+ 10 
+ 1 1
+
+ 11 
+ 1 1
+
+The polynomial basis operators of size 3 3 are
+ 1 1 1 1 0 1 1 2 1 
+
+ O3 = 1 1 1 , O3 = 1 0 1 , O3 = 1 2 1 ,
+ 00 01 02 
+ 1 1 1 1 0 1 1 2 1 
+
+ 1 1 1 1 0 1 1 2 1 
+
+ O3 = 0 0 0 , O3 = 0 0 0 , O3 = 0 0 0 ,
+ 10 11 12 
+ 1 1 1 1 0 1 1 2 1 
+
+ 1 1 1 1 0 1 1 2 1 
+
+ O3 = 2 2 2 , O3 = 2 0 2 , O3 = 2 4 2
+ 20 21 22 
+ 1 1 1 1 0 1 1 2 1 
+
+4.2.2.2 Responses of the basis operators
+Now, it will be shown, that the coefficients of the proposed
+polynomial transformation are mean-squared amplitude responses of the
+polynomial basis operators Ons. In 1D case, for an image sample size n, the
+ij
+set of polynomials u ,u , ,u is used to form the 1D point-spread
+0 1 n 1
+operator M . The last n 1 number of column vectors of M is the n 1 
+basis operators, which are symmetric difference operators. The relationship
+between the mean squared amplitude response of this polynomial basis,
+difference operators and the coefficients of expansion during approximation
+
+94
+by the proposed polynomial operators is as shown below. The mean squared
+amplitude response per unit length of the jth operator is
+j
+ I t u t 
+ 1 t n j , 0 j n 1 (4.17)
+j u2 t 1 2
+1 t n j
+In a similar way, the coefficients of the complete 2D
+ij
+orthogonal transformation defined by the set of polynomials, are the mean
+squared amplitude responses per unit length of the n2 n 3 basis operators.
+In general, M t I are the mean squared amplitude responses of the
+ij
+operators, where
+ M t M 1 2 (4.18)
+ij ij
+The division of each component of by the corresponding
+ij
+element of M t M 1 2 results in unity noise gain during convolution, with
+each of the 8 finite difference operators On. In the presence of random noise
+ij
+only, each of the eight finite difference operator values which give the
+ij
+estimate of the standard deviation of a component, is the same as the standard
+deviation of the noise.
+4.2.3 Separation of Responses Towards Edges Present in Medical
+Images from Responses Towards Noise
+The objective of this subsection is to reveal the statistical
+counterpart of the proposed polynomials based 2D transformation vis-`a-vis
+approximation. This statistical counterpart will be used for computing the
+
+95
+mean square variances corresponding to the polynomial basis operators 
+responses, and devising simple statistical procedures for the separation of the
+operators responses towards edges from their responses towards noise.
+In the presence of additive noise, the proposed polynomials based
+model for the image I is
+n 1 n 1
+I x,y u x u y x,y (4.19)
+ij i j
+i 0 j 0
+where the s are the additive noise, which is normally distributed with zero
+mean and constant variance 2, and is uncorrelated. Since
+n 1 n 1 n 1 n 1
+ I2= 2 (4.20)
+ij ij
+i 0 j 0 i 0 j 0
+where 2 is the mean squared amplitude response of the operator On, each 2
+ij ij ij
+is a 2 2 variate with one degree of freedom. In other words, due to the
+completeness criterion, the local variance of the image region is decomposed
+into n2 1 number of nonnegative quadratic forms 2 as
+ij
+n 1 n 1 n 1 n 1
+ I 2 = 2 at not i j 0 (4.21)
+ij 00 ij
+i 0 j 0 i 0 j 0
+where is the local mean
+
+1
+n2 n 1 n 1
+I .
+00 i 0 j 0 ij
+Without any ambiguity 2 may be termed as the variances
+ij
+corresponding to the responses of the last n2 1 basis, difference operators.
+The next task of the proposed method is to group these n2 1 variances into
+two disjoint subsets, say and , as responses toward edges and noise,
+e s
+
+96
+respectively. In order to accomplish the desired grouping, we shall use the
+criterion which is based on the related visual properties of edges, established
+through rigorous experimentation. This grouping criterion is described in the
+following subsection.
+4.2.4 Grouping Criterion Based on Related Visual Properties of
+Edges
+Edges may be assumed to be observed due to the effects of linear
+contrasts (first or higher orders) either in the x direction only or in the y
+direction only. Numerically, contrast E can be defined as
+E x x x (4.22)
+1 1 2 2 k k
+where X x ,x , ,x is an image sample and s are some values, such
+1 2 k i
+that k 0. Two contrasts E and T , where T x x x , are
+i 1 i 1 1 2 2 k k
+uncorrelated if and are orthogonal. It can be shown easily that
+uncorrelated contrasts are unbiased statistical estimates, the physical
+significance of which is that, their effects are mutually independent of each
+other. Furthermore, if
+E
+E (4.23)
+ 2 12
+i 1 i
+then E may be considered to be a linear contrast per unit length. From the
+visual perspective, the coefficients s (except ) of the complete 2D
+ij 00
+orthogonal transformation is uncorrelated, linear contrasts per unit length.
+The coefficient is jointly the ith order linear contrast in the directionx,
+ij
+and jth order in the directiony. Hence,
+
+97
+
+ 2 
+at i 0, j 1,2 and j 0, i 1,2
+s ij
+are considered to be the estimates of variances corresponding to the mean
+squared amplitude responses per unit area toward edges, and 
+ 2 
+e ij
+excluding the members of are the estimates of the noise variance.
+s
+4.2.5 Criterion for Grouping the Responses Towards Textures
+As per the grouping criterion based on related visual properties of
+edges, the responses of the operators, O s at i 0, 0 j 2 and j 0,
+ij
+0 i 2 are considered to be the responses toward edges and the responses of
+the remaining four operators, namely, O ,O ,O ,O are assumed to be the
+11 12 21 22
+responses toward Gaussian noise. As per the intuitive guidelines given by
+Canny (Canny 1986), the proposed technique models the texture as the
+response of the operators O ,O ,O ,O . The responses of the remaining
+11 12 21 22
+operators O ,O ,O ,O are considered to be the responses toward noise
+01 02 10 20
+present in the non-edge image.
+4.2.6 A Statistical Procedure for Separation of the Responses
+Towards Noise from the Responses Towards Signal (Edges)
+Let be the set of estimated variances corresponding to the mean
+s
+squared amplitude responses toward signal (i.e., edges), and be the set of
+e
+estimated variances corresponding to the mean squared amplitude responses
+toward noise. The mean squared error variance can be computed as the sum
+of those estimated variances in which are basically estimates of the same
+e
+noise variance 2. In order to ensure that a set of 2 2 varieties with known
+o
+degrees of freedom is basically the estimates of the same variance, the
+following statistical procedure may be used.
+
+98
+Let v ,v , ,v be the set of variances (k mean squares) with
+a a a
+1 2 k
+, , , degrees of freedom respectively. Then the average variance is
+1 2 k
+1 k
+v 
+
+v *
+
+av a i
+i
+i 1
+where is the total degrees of freedom given as
+k
+
+i
+i 1
+Then the criterion for computing the divergence among variances is
+k
+D ln v ln v (4.24)
+av i a
+i
+i 1
+The D values for various significance levels with different degrees
+of freedom are given in (Bishop & Nair 1939), and a portion of the table is
+shown in Table 4.1.
+Table 4.1 Nair s table for different degrees of freedom
+Values of k 2 3 4 5 6 7 8 9 10
+5% points 5.1 7.7 10.0 12.0 14.1 15.9 17.9 19.9 21.3
+1% points 8.3 11.5 14.0 16.5 18.9 21.0 23.1 25.2 27.2
+In our case, since each estimated variance is a 2 2 variate with 1
+degree of freedom, 1. If the computed value D is greater than
+1 2 k
+the tabulated value, then the divergence among the variances is more, i.e.,
+they do not estimate the same variance. Finally, the mean square error
+variance 2 is computed as the sum of the estimated noise variance divided
+o
+by their total degrees of freedom. After computing the error variance 2, the
+o
+
+99
+significance of the set of estimated variances corresponding to the mean
+s
+squared amplitude responses towards signal, may be measured to select only
+the significant responses toward signal (i.e., edges). Since 2 2 is
+ij s o
+distributed as the F-distribution with 1, and m degrees of freedom (Fisher &
+Yates 1963), wherem is the number of 2 taken from to compute the error
+ij e
+variance 2, the F- test is conducted with each 2 at the desired level of
+o ij s
+significance to determine whether this can be accounted for the signal in the
+presence of noise. Actually, the F-test (Fisher & Yates 1963) is conducted to
+determine whether the null hypothesis that 2 is the estimate of the same
+ij s
+error variance 2 is to be rejected or accepted. The hypothesis is rejected, if
+o
+the tabulated value at the desired significance in the F-distribution shown in
+Table 4.2. is less than the value computed for 2 2 .
+ij o
+Table 4.2 F-distribution values, assuming the numerator has one degree
+of freedom
+Degree of freedom
+5% 10% 20% 25% 50%
+in denominator
+2 18.51 8.53 3.56 2.59 0.667
+3 10.13 5.54 2.68 2.02 0.585
+4 7.71 4.54 2.35 1.8 0.548
+4.3 IMAGE PREPROCESSING
+4.3.1 Breast Contour Identification
+The proposed RACMLSF method identifies the breast contour
+based on the LSM. The RACMLSF method considers the following
+multiplicative model of intensity inhomogeneity for the identification of
+breast contour in the mammogram image I based on (Li et al 2011).
+
+100
+I bJ n (4.25)
+where J is the true image, bis the component that accounts for the intensity
+inhomogeneity, and nis the additive noise. The component bis referred to as
+a bias field (or shading image). The true image J measures an intrinsic
+physical property of the objects being imaged, which is, therefore, assumed to
+be piecewise (approximately) constant. The bias field b is assumed to be
+slowly varying. The additive noise ncan be assumed to be zero-mean
+Gaussian noise.
+In this research, the proposed method considers the image J as a
+function I: defined in a continuous domain . The true image J and
+the bias field bcan be stated more specifically with the following
+assumptions.
+(a1) The bias field bis slowly varying, which implies that bcan be
+well approximated by a constant in the neighbourhood of each
+point in the image domain.
+(a2) The true image J takes approximately N distinct constant
+valuesC , ,C in disjoint regions , , , respectively,
+1 N 1 N
+where N forms a partition of the image domain, i.e.,
+i i 1
+N
+ and for i j , based on the
+i 1 i i j
+multiplicative model in (4.25) and the assumptions (a1) and
+(a2); the RACMLSF method estimates the regions N , the
+i i 1
+constants C N , and the bias field b. Their obtained estimates
+i i 1
+are denoted by N , the constants C N , and the bias field
+i i
+i 1 i 1
+
+b, respectively. The obtained bias field b should be slowly
+
+101
+varying, and the regions , , should satisfy certain
+1 N
+regularity property, to avoid spurious mammogram image
+contour results caused by image noise. The proposed
+RACMLSF defines a criterion for seeking such estimates
+based on the above image model and assumptions a1 and a2.
+This criterion will be defined in terms of the regions ,
+i
+constants C , and bias field b, as an energy in a variational
+i
+level set framework, which is minimized for finding the
+optimal regions N , constants C N , and bias field b . As
+i i
+i 1 i 1
+a result, the proposed RACMLSF method achieves both breast
+contour and bias field estimations simultaneously.
+The RACMLSF method relies on a specific region descriptor (e.g.
+intensity mean or a Gaussian distribution) of the intensities in each region to
+be segmented. However, it is difficult to give such a breast region descriptor
+for mammogram images with intensity inhomogeneities. Moreover, intensity
+inhomogeneities often lead to overlap between the distributions of the
+intensities in the regions , , . Therefore, it is impossible to segment
+1 N
+these regions directly, based on the pixel intensities. Nevertheless, the
+property of local intensities is simple, which can be effectively exploited in
+the formulation of the proposed RACMLSF method, for the identification of
+the image contour, and estimation of the bias field simultaneously.
+Based on the image model in (4.25) and the assumptions a1 and a2,
+the proposed RACMLSF method derives the useful property of the local
+intensities, with the local intensity clustering property. To be specific, the
+proposed RACMLSF method considers the circular neighbourhood with a
+radius centered at each point y , defined by x: x y . The
+y
+
+102
+partition N of the entire image domain induces a partition of the
+i i 1
+ N
+neighbourhood , i.e., forms a partition of . For a slowly
+y y i i 1 y
+varying bias field b, the values b x for all x in the circular neighbourhood
+are close to b y as follows:
+y
+b x b y for x (4.26)
+y
+Thus, the intensities b x J x in each sub region are
+y i
+close to the constantb y C , i.e.,
+i
+b x J x b y C for x (4.27)
+i y i
+Then, in view of the image model in (4.25), the RACMLSF derives
+the following equation (4.28).
+I x b y C n x for x (4.28)
+i y i
+where n x is the additive zero-mean Gaussian noise. Therefore, the
+intensities in the set
+ i I x :x (4.29)
+y y i
+form a cluster, with the cluster center m b y C , which can be considered
+i i
+as samples drawn from a Gaussian distribution with mean m . Obviously, the
+i
+N clusters 1, , N , are well-separated, with distinct cluster
+y y
+centersm b y C ,i 1, ,N. This local intensity clustering property is used
+i i
+to formulate the proposed RACMLSF method, for the identification of breast
+contour and bias field estimation.
+
+103
+The above described local intensity clustering property indicates
+that the intensities in the neighbourhood can be classified into N clusters,
+y
+with centersm b y c , i 1, ,N. The K-means clustering algorithm
+i i
+classifies these local intensities present in the mammogram image.
+Specifically, for the intensities I x in the neighbourhood , the K-means
+y
+algorithm is an iterative process to minimize the clustering criterion
+(Theodoridis & Koutroumbas 2008). Therefore, the proposed RACMLSF
+method defines the energy as follows.
+ N 
+ K y x I x b y c 2 dx dy (4.30)
+ i 
+ i 1 
+i
+where K y x is introduced as a nonnegative window function, also called
+the kernel function, such thatK y x 0 for x . The proposed breast
+y
+contour identification and bias field estimation achieves this, by minimizing
+the energy with respect to the regions , , , constants c , ,c , and bias
+1 N 1 N
+field b.
+The choice of the kernel function K is flexible. For example, it can
+be a truncated uniform function, defined as K u a for u and
+K u 0for u , with a being a positive constant such that K u 1.
+The Gaussian kernel function K is defined by
+
+1 e u2 2 2
+, for u 
+K u a (4.31)
+ 0, otherwise
+where a is a normalization constant such that K u 1, is the standard
+deviation (or the scale parameter) of the Gaussian function, and is the
+radius of the neighbourhood .
+y
+
+104
+The proposed energy in (4.30) is expressed in terms of the
+regions , , . It is difficult to derive a solution to the energy
+1 N
+minimization problem from this expression of . In this section, the energy
+ is converted to a level set formulation, by representing the disjoint regions
+ , , with a number of LSFs, with a regularization term on these LSFs. In
+1 N
+the level set formulation, the energy minimization can be solved by using
+well-established variational methods (Li et al 2011).
+In the LSMs, a LSF is a function that takes positive and negative
+signs, which can be used to represent a partition of the domain into two
+disjoint regions and . Let : be a LSF, and then its signs define
+1 2
+two disjoint regions and (4.31),
+
+ x : x 0 and x: x 0 (4.31)
+1 2
+which form a partition of the image domain . For the case of N 2, two or
+more LSFs can be used to represent N regions , , . The level set
+1 N
+formulation of the energy for the cases of N 2 and N 2, is called two-
+phase and multiphase formulations, respectively. Note that the proposed
+RACMLSF method achieves the breast contour, using the two-phase level set
+formulation.
+ ,c,b ,c,b v (4.32)
+p
+with ,c,b , and being the regularization terms as defined
+p
+below. The energy term ,c,b is defined by
+N
+ ,c,b e x M dx (4.33)
+i i
+i 1
+
+105
+where e x is the function defined by
+i
+2
+e x K y x I x b y c dy (4.34)
+i i
+The functions e x can also be computed using the following
+i
+equivalent expression:
+e x I21 2c I b K c2 b2 K (4.35)
+i K i i
+where is the convolution operation, and 1 is the function defined by
+K
+1 x K y x dy, which is equal to constant 1 everywhere, except near
+K
+the boundary of the image domain .
+The energy term is defined by
+ H dx (4.36)
+which computes the arc length of the zero level contour of and therefore
+serves to smooth the contour of the breast image by penalizing its arc length
+(Li et al 2010). The energy term is defined by
+p
+ p dx (4.37)
+p
+with a potential (energy density) function p: 0, such that
+
+p s p 1 for all s ; i.e., s 1 is a minimum point of p. The proposed
+RACMLSF method uses the potential p function defined
+byp s 1 2 s 1 2. With such a potentialp, the energy is minimized
+p
+when 1, which is the characteristic of a signed distance function, called
+
+106
+the signed distance property. Therefore, the regularization term is
+p
+called the Distance Regularized Level Set Evolution (DRLSE) formulation,
+which was introduced by Li et al (2010).
+The energy minimization is achieved by the proposed RACMLSF
+method is an iterative process: in each iteration, we minimize the energy
+ ,c,b with respect to each of its variables ,c , and b, given the other two
+updated in the previous iteration. The energy minimization of ,c,b with
+respect to is fixed for c , and b. This can be achieved by using the standard
+gradient descent method, and solving the gradient flow equation
+
+ (4.38)
+ t 
+where is the G teaux derivative of the energy . The proposed
+RACMLSF method computes the G teaux derivative and the corresponding
+gradient flow equation as
+ e -e v div div d (4.39)
+ t 1 2 p
+
+where is the gradient operator, div is the divergence operator, and the
+function d is defined as
+p
+p s 
+d s (4.40)
+p s
+The finite difference scheme in the above is the same
+implementation of DRLSE, as described in (Li et al 2010), can be used for the
+level set evolution (4.39). During the evolution of the LSF according to
+
+107
+(4.39), the constants c and c in c and the bias field b are updated by
+1 2
+minimizing the energy ,c,b with respect to c andb, respectively, which
+are described in (Li et al 2011).
+The computational cost of a LSM can be greatly reduced by
+confining the computation to a narrowband around the zero level set. For
+conventional level set formulations, the narrowband implementation requires
+even more frequent reinitialization or an additional step of velocity extension,
+adding further sophistication to the implementation. The proposed
+RACMLSF method implementation is straightforward. The level set
+evolution in (4.39) can be implemented by using the finite difference scheme
+based on DRLSE (Li et al 2011). In numerical implementation, the Heaviside
+function H is replaced by a smooth function that approximatesH , called the
+smoothed Heaviside functionH . At each time step, the constant
+
+c c , ,c and the bias field bare updated according to (4.39),
+1 N
+withu M . The choice of the parameters and the time step t in the
+i i
+RACMLF method is easy, and can be fixed as 1.0 and t 0.1. The
+proposed RACMLSF model is not sensitive to the choice of the parameters.
+The parameter v is usually set to 0.001 2552as a default value for most of the
+digital images with an intensity range of [0, 255]. The parameter and the
+size of the neighbourhood (specified by its radius ) should be relatively
+y
+smaller for images with more localized intensity inhomogeneities. Once the
+breast contour is identified in the mammogram image the proposed
+RACMLSF method removes the pectoral muscle for automated classification.
+The pectoral muscle extraction method is discussed below.
+
+108
+4.3.2 Pectoral Muscle Extraction
+The proposed RACMLSF method segments the pectoral muscle in
+the breast contour image based on the SRG (Adams & Bischof 1994)
+algorithm. In order to perform the pectoral muscle segmentation, the proposed
+RACMLSF method needs to determine the breast profile orientation (left or
+right) in the breast contour image. The breast profile orientation image is
+cropped left to right and then cropped top to bottom, such that the breast
+profile touches all four borders (left, right, top and bottom) of the image.
+Then, the sum of the first and last 5 columns of the breast profile values in the
+cropped breast profile orientation image, is calculated. The breast profiles are
+classified, using a simple if-else logic, such that, if Sum Sum then the
+first last
+breast is right oriented; else, it is left-oriented.
+After the breast orientation is determined, the proposed method
+performs the pectoral muscle segmentation using the SRG algorithm. In order
+to implement the automated SRG, an initial seed needs to be placed inside the
+pectoral muscle in the breast contour image. Using the results obtained from
+the above, if the breast profile is left-oriented a seed is placed inside the first
+5th column and 5th row of the mammogram image, while if the breast profile
+is right-oriented, a seed is placed inside the last 5th column and 5th row. The
+proposed RACMLSF method performs the following four steps (a to d):
+a. The RACMLSF method identifies that the region is iteratively
+grown, by comparing all unallocated neighbouring pixels to the
+pectoral muscle region.
+b. The difference between the pixel of interests intensity value
+and the regions mean is used as a measure of similarity.
+
+109
+c. The pixel with the smallest difference measure is allocated to
+the respective region.
+d. The process stops, once the proposed method finds the
+intensity difference between the region mean and the new pixel
+become larger than the threshold value (maximum intensity
+distance).
+The proposed method is tested with reputed mammogram data sets,
+and the assigned threshold value of T=35, which is the optimum threshold
+satisfying all mammogram images, to perform reliably the pectoral muscle
+segmentation. After the pectoral muscle segmentation process is complete,
+the proposed method obtained the segmented pectoral muscle.
+In general, there is normally only one breast profile object present
+in the breast contour image after the segmentation of the pectoral muscle.
+However, in some mammograms, other smaller objects, i.e., parts of the
+pectoral muscle near the segmented pectoral muscle border are retained. In order
+to cater for this situation, the proposed RACMLSF method needs to apply level
+set equation (4.39) in the extracted pectoral muscle image.
+The RACMLSF method finds six points in the segmented pectoral
+musclex ,x ,x ,y ,y , and y . Then the straight line equation y mx c is
+1 2 3 1 2 3
+used to construct a straight line, in order to remove the rough edges of the
+pectoral muscle boundary. Finally, the RACMLSF method identifies the AOI
+image in the mammogram image for automated classification. The proposed
+RACMLSF method is employed to solve two problems: breast contour
+identification and pectoral muscle extraction in the mammogram images. An
+important removal of the labels and pectoral muscle is achieved with the
+proposed RACMLSF method, to identify the AOI in a mammogram, and
+speed up the whole process.
+
+110
+4.4 EDGE DETECTION
+In this research, the IMIDx method introduces a new edge detection
+algorithm, called OrPMEDe. The proposed OrPMEDe algorithm is a simple
+computational framework based regions edge detection algorithm, which
+performs two different tasks in a single step: orthogonal feature components 
+extraction, and edge detection.
+4.4.1 Orthogonal Feature Components Extraction
+The orthogonal feature component extraction task performed by the
+OrPMEDe algorithm is in an n n image. The algorithm OrPMEDe applies
+the polynomials operators to the AOI image of size n n . The proposed
+OrPMEDe partitions the image into non-overlapping blocks of size (3 3) and
+obtains transformed blocks as given in equation (4.41). The polynomials 
+ij
+operators design method has been discussed in Section 4.2. The resultant
+transformed matrix is given by
+ij
+
+00 01 02
+
+ M I M 
+
+(4.41)
+ij 10 11 12 
+
+ 20 21 22 
+u t u t u t 1 1 1
+0 0 1 0 2 0
+where M u t u t u t 1 0 2 (4.42)
+0 1 1 1 2 1
+u t u t u t 1 1 1
+0 2 1 2 2 2
+Being unitary and complete, the averaging factor of the OPT,
+namely , is taken as the DC energy coefficient and the remaining s
+00 ij
+values are the AC edge coefficients and AC texture coefficients. The
+OrPMEDe algorithm extracts 9 orthogonal feature components for each
+ij
+
+111
+(3 3) sub-block of region of interests image, as represented in the equation
+(4.41). From each sub block, the first coefficient is a DC energy
+00
+coefficient which represents the average energy coefficiency or intensity of
+the block, and the remaining 8 AC coefficients represent different patterns of
+image variations as 4 AC edge coefficients , , , , and 4 AC
+01 02 10 20
+texture coefficients , , , with directional information. Figure
+11 12 21 22
+4.1 shows the pictorial representation of each (3 3) sub-block that contains
+one DC energy coefficiency, and the others are 8 AC edge and texture
+coefficients. The image coefficients of (3 3) sub block of the most upper
+ij
+region , are represented in yellow color, and those of the most left
+01 02
+region , are represented in red color in an OPT domain, to represent
+10 20
+some vertical and horizontal AC edge information, respectively and is shown
+in Figure 4.1(c). The remaining image 4 AC texture coefficients
+ , , , of (3 3) sub block is represented in brown color, and is
+11 12 21 22
+shown in Figure 4.1(c).
+DC DC
+(a) (b) (c)
+Figure 4.1 The orthogonal polynomials based AC edge and texture
+coefficients representation. (a) OPT basis patterns s, (b)
+ij
+ s from frequency components, and (c) s from
+ij ij
+directional components
+
+112
+4.4.2 Edge Extraction
+The edge extraction task performed by the OrPMEDe algorithm is
+in an n n image. The observed gray-level I x,y at any pixel, where x and
+y are the two spatial coordinates, may be considered as a random variate in
+the presence of noise. The occurrences of gray-levels in an n n image
+region can be thought of (Bhattacharyya & Ganesan 1997) as the yields of a
+n2factorial experiment, where the factors are two spatial coordinates
+considered at ndifferent levels. Hence,
+I x,y g x,y x,y (4.43)
+where g x,y accounts for spatial variation in I x,y due to the edges, and
+ x,y is the spatial variation due to noise. At different pixels, x,y may
+be considered to be independent of the normally distributed variates, with
+zero mean and constant variance 2.
+
+The spatial variation g x,y can be parameterized in two different
+forms for two major classes of mammogram images, namely, edge response
+in untextured images, and texture response in the case of textured images. The
+OrPMEDe algorithm is concerned here only with the representation of edges;
+the representation of texture has already been reported (Bhattacharyya &
+Ganesan 1997). The edges can be divided into k different classes
+C ,L 1,2, ,k , corresponding to various types of edges, like step and line
+L
+edges with different orientations. In the proposed OrPMEDe algorithm there
+is no unique characterization for the roof edge, because it is detected as a line
+edge or a step edge. In order to study the independent sources of spatial
+variations for various classes of the OrPMEDe algorithm, it is first assumed
+
+113
+that the image regions with edges have gray-level variations, either
+horizontally or vertically as shown in Figure (4.1). Next, the OrPMEDe
+algorithm represents each of the classes in terms of amplitude responses per
+unit length of a suitably chosen closed set of polynomials operators. Let
+ On x,y i, j 0,1,2, ,n 1 denote this basis, where On are the
+ij ij
+normalized version of the proposed polynomials operators.
+After conducting experiments with different classes, we consider
+that a proper subset of is sufficient to specify uniquely any member of
+L
+a class C . This implies that in the absence of noise, the gray-level variation
+L
+of C is characterized by
+L
+g x,y On x,y (4.44)
+L ij ij
+On 
+ij L
+In the presence of noise the observed gray-level variation of C
+L
+may be expressed as
+I x,y On x,y On x,y g x,y x,y (4.45)
+ij ij ij ij
+On On 
+ij L ij L
+where , is the i, j th element of
+ij
+ M t M 12 M t M 12 M t I (4.46)
+ij ij
+where is the amplitude response per unit length of the polynomial
+ij
+operator On. The division of the amplitude response of On by the
+ij ij ij
+
+114
+corresponding element of M t M 12 results in unity noise gain during its
+computation, by convolving the image region with On.
+ij
+Since is an orthogonal basis, g and in equation (4.45) are
+independent. It can also be shown that each , On , has an expected
+ij ij L
+value zero and variance 2. Since for an n n image region, the
+
+observations of gray-level have a total of n2 degrees of freedom of which 1
+degree of freedom is accounted for n the local mean, i.e., the DC
+00
+component, each of the remaining n2 1 independent 2 is a 2 2 variate
+ij 
+with 1 degree of freedom. As per the statistical design of experiments
+paradigm, let us call and
+
+ 2
+respectively, the estimates of the
+ij ij ij
+orthogonal effect and variation due to the polynomial source On.
+ij
+In order to detect whether an edge is lying on a given n n image
+pixel, the proposed OrPMEDe algorithm describes a two-stage hypothesis
+testing procedure. In the first stage, the proposed algorithm determines
+whether the observed polynomial representation at a given pixel falls into any
+class C . The algorithm OrPMEDe considers this a pre-condition for an edge
+L
+to appear at the given pixel. Finally, if the pre-condition is satisfied, the
+OrPMEDe algorithm obtains 2, an estimate of the noise variance.
+
+In the second stage the proposed OrPMEDe algorithm decides
+whether the characterization of the edge by , or any of its non-null subsets
+L
+is admissible in the presence of noise. The OrPMEDe algorithm considers
+that a characterization of the edge is admissible in the presence of
+L L
+noise, provided the variation due to every polynomial source in is
+L
+
+115
+significant at a given level of the signal-to-noise ratio or the F-ratio (Fisher &
+Yates 1963).
+4.4.2.1 First stage
+To test the hypothesis that an edge belonging to a class C is lying
+L
+on a given pixel, the OrPMEDe algorithm conducts a test as to whether the
+variations due to the set of polynomials source are homogeneous.
+L
+The homogeneity of the set of variations
+
+ 2 On (4.47)
+e ij ij L
+is tested by applying Nair s criterion for homogeneity (Bishop & Nair 1939).
+The statistical procedure based on this homogeneity criterion is given in
+Section 4.2.6.
+After studying the variations due to the polynomials sources for
+various edge classes, and some widely used edge operators including LoG
+operators with different scales and widths, the proposed algorithm introduce
+the following two conjectures for an edge to appear at a given pixel, in the
+mammogram image under analysis.
+Edge conjecture 1. The gray-level variations due to the set
+ On i 0 or j 0 and i, j n of polynomial sources are not homogeneous
+s ij
+in the presence of an edge.
+Edge conjecture 2. In the presence of an edge the gray-level
+variations due to the set On i 0 and j 0 and i, j n of polynomial
+e ij
+sources are the estimates of the noise variance 2.
+
+116
+These two conjectures can be validated by applying the Nair s
+criterion given in Algorithm 4.1. During the validation of the conjectures, the
+proposed algorithm may have to obtain a proper sequence in which the test
+for homogeneity is conducted. A proper sequence can be obtained based on
+the fact that
+if then (homogeneous ( ) = = TRUE) (homogeneous ( ) = = TRUE)
+i j i j
+where each member of is a variation due to a polynomial source
+i
+in .
+i
+Since the edge conjectures embody only the necessary conditions
+for an edge to appear at a given n n image pixels, the conditions may also
+be satisfied by the undesirable weak responses to edges, occurring in the
+neighbouring pixels. To overcome this problem, the proposed algorithm
+introduces the notion of the admissibility of the set of polynomial sources,
+s
+which characterize the edge in the presence of noise. In order to decide on the
+admissibility of , the OrPMEDe algorithm tests in the second stage,
+s
+another hypothesis that every member of is statistically significant at a
+s
+given level of F-ratio, i.e., maximizing the SNR.
+4.4.2.2 Second stage
+After validating the edge conjectures in the preceding stage, the
+proposed algorithm computes the estimated noise variance as
+ 2 2
+ 2 i 2 j e ij i 2 j e ij (4.48)
+ total degs. of freedom 
+e
+
+117
+where is the cardinality of . The OrPMEDe algorithm tests next, one
+e e
+at a time, whether each member of is a significant grey-level variation at a
+s
+given level of SNR. This can be tested, by estimating the F-ratio, i.e., the
+SNR for every member of as
+s
+ 2 
+ij s (4.49)
+ 2
+
+Since this estimate is F-distributed with 1 and degrees of
+e
+freedom (Fisher & Yates 1963), the F-test can be conducted finally at a given
+level of significance. The test is positive if the estimated F-value is greater
+than the value tabulated in the F-distribution table, at a given
+level of significance with 1: degrees of freedom. A portion of the
+e
+F-distribution table which is used to conduct the F-test is shown in
+Table 4.2. Finally, the presence of an edge is confirmed if there exists a non-
+null set of significant variations. The corresponding admissible
+s s
+set of polynomials source characterizes the edge. The algorithm
+s s
+OrPMEDe is employed to solve two problems: orthogonal feature component
+extraction and edge detection in the mammogram images. An important
+reduction of irrelevant orthogonal feature components is achieved with the
+proposed OrPMEDe algorithm, to identify the region edges in a mammogram,
+and speed up the whole process. The detailed process of Algorithm 4.1 is
+given below.
+
+118
+Algorithm-4.1 The OrPMEDe Algorithm
+Input: (Training and test area of interest images). I (Training and test
+a
+AOI images of size ROW COL ). (Denotes the matrix, and the suffix
+denotes the elements of the matrix). Let M be the (3 3) orthogonal
+polynomials operator and I be a (3 3) image region extracted from training
+and testing AOI images.
+a
+Output: (Region edges).
+e
+1. Procedure OrPMEDe , I , M .
+a
+2. Read input image of size is ROW COL .
+3. for i 0 to ROW 2 do
+4. for i 0 to COL 2 do
+5. Extract a small (3 3) image region I from the image 
+a
+centered at i 1, j 1 .
+ 1 1 1 
+
+6. Compute M I M , where M 1 0 2 and extract
+ ij 
+ 1 1 1 
+
+the orthogonal feature components as described in Section
+ ij 
+4.2.
+7. Compute W M t M .
+8. Compute M t M 1 M t I M M t M 1 =
+
+ W W , where W M t M .
+i,i j,j
+9. Compute 2 such that 2 2 W W =
+ ij ij ij i,i j,j
+ M t M 1 M t I M M t M 1 where W M t M .
+
+119
+10. Let A 2, 2 , 2, 2 be the variances of AC edge coefficiency,
+01 02 10 20
+due to the main effects, and B 2, 2, 2, 2 be the variances of
+11 12 21 22
+AC non-edge coefficiency, due to the interaction effects.
+11. It performs Nair s test for sets A (to be more divergent) and B(to
+be more convergent). While performing Nair s test, if all the four
+variances do not pass the test, then it eliminates one variance at a
+time, and performs the test again. In the worst case, there must be
+two variances present.
+12. Let set V A have variance terms which pass Nair s test, and let
+V be the cardinality of set V .
+13. if (Nair s test fails) go to end
+ 2
+ 2 A ij
+14. Compute the mean square error variance msv, msv ij ,
+A
+where A is the cardinality of A. (Or) Compute the mean
+ 2
+ 2 B ij
+square error variance msv, msv ij , where B is the
+B
+cardinality of B.
+15. Compute the significant mean square response, sms
+ 2
+sms sms 2 A if ij F .
+ij msv tabulated value
+16. Mark the edge point at i 1, j 1 if sms T , a threshold.
+e
+17. end for
+18. end for
+19. Return .
+e
+20. end procedure
+The (2 2) and (3 3) size of polynomials operators, except the
+local averaging operators, namelyO2 and O3 , can be considered to be the
+00 00
+
+120
+gradient edge detectors, because of their large values in regions having
+prominent edges, and small values on nearly uniform gray-level regions. The
+gradient magnitude is compared against a threshold T for detecting the
+presence of significant edges. If the gradient magnitude is greater than
+threshold T , then the image block has a significant edge, and the center of the
+image block is replaced by the original pixel values. Otherwise, the center of
+the image block is replaced by a zero pixel value. As shown by the results in
+Section 4.6.2 of the experiments, the proposed OrPMEDe algorithm is well-
+suited for the detection of accurate region edges in the medical images.
+4.5 EDGE REFINEMENT
+Due to infiltration into surrounding tissues, benign and malignant
+breast lesions often permeate larger areas than is apparent in mammograms.
+As a result, mass margins in mammographic images do not reveal a clear-cut
+transition or gradient information. Hence, it is difficult for an automated
+detection procedure to realize precisely the boundaries of mammographic
+masses, as there cannot be any objective measure of such precision. Also,
+when manual segmentation is used, as is the case in the present study, there
+are bound to be large inter-observer variations in the location of mass
+boundaries, due to subjective differences in the notions of edge sharpness.
+Considering the above, it is appropriate for gradient-based measures to
+characterize the global gradient phenomenon in the mass margins without
+being sensitive to the precise location of the mass boundary. In the present
+study, we endeavor to develop a new edge based region object identification
+method, that tolerates the uncertainties in the location of mass boundaries.
+The proposed method aims to find the accurate boundary of objects
+(region of interests) in the noisy medical image. Most of the edge-based
+models take into account the edge magnitude, as the primary information for
+the identification of region of interests. However, this edge magnitude
+
+121
+information is not enough for searching the correct boundary of objects in
+noisy medical images, because it can be very weak in some contour areas.
+This is exactly the reason why many edge-based models fail to extract the
+correct boundary of objects in noisy images. To remedy the problem, a new
+edge based region of interests identification algorithm called, EACMLSF is
+proposed. The EACMLSF algorithm is aimed to identify the correct region of
+interests in the medical image, based on the edge field and the zero level of
+the LSF.
+4.5.1 Edge Based Distance Regularization with Level Set
+Formulation
+In the proposed EACMLSF algorithm, a contour (or more generally
+a hyper-surface) of interest is embedded as the zero level set of LSF.
+Although the final result of a LSM is the zero level set of the LSF, it is
+necessary to maintain the LSF in a good condition, so that the level set
+evolution is stable and the numerical computation is accurate. This requires
+that the LSF is smooth, and not too steep or too flat (at least in the vicinity of
+its zero level set) during the level set evolution. This condition is well
+satisfied by signed distance functions with their unique property 1,
+which is referred to as the signed distance property. For the 2D case as an
+example, the algorithm EACMLSF considers a signed distance function
+z x,y as a surface. Then, its tangent plane makes an equal angle of 45
+with both the xy-plane and the z -axis, which can be easily verified by the
+signed distance property. For this desirable property, the signed distance
+functions have been widely used as LSFs in LSMs. In conventional level set
+formulations, the LSF is typically initialized and periodically reinitialized as a
+signed distance function. The proposed EACMLSF level set formulation has
+an intrinsic mechanism of maintaining this desirable property of the LSF.
+
+122
+The general level set formulation equation (2.6) in Chapter 2 can be
+used in various applications with different definitions of the external
+energy . For image segmentation applications, a variety of image
+ext
+information, including region-based or edge-based, can be used to define the
+external energy. In this research, an active contour model using the edge field
+ x is an external energy, computed from edge information based on
+e e
+the OrPMEDe algorithm and Fast Marching Method (FMM) (Sethian 1999).
+For an LSF, : the algorithm EACMLSF defines an image
+plane . The algorithm EACMLSF defines an energy functional by
+ (4.50)
+p ext
+where is the level set regularization term defined in the following,
+p
+ 0 is a constant, and is the external energy that depends upon the
+ext
+region of interests in the medical image. The level set regularization term
+ is defined by
+p
+ p dx (4.51)
+p
+
+where p is a potential (or energy density) function p: 0, . The energy
+ is designed, such that it achieves a minimum when the zero level set
+ext
+of the LSF is located in the region of interests in the medical image.
+In the calculus of variations (Evans 1998), a standard method to
+minimize the energy functional in equation (4.38), is to find the steady
+state solution of the gradient flow equation (4.50). This is an evolution
+equation of a time-dependent function x,t with a spatial variable x in the
+image plane and a temporal variable t 0, and the evolution starts with a
+
+123
+given initial function x,0 x . The evolution of the time-dependent
+0
+function x,t is in the opposite direction of the G teaux derivative of the
+functional , which is the steepest descent direction of the
+functional . Therefore, the gradient flow is also called the steepest
+descent flow or gradient descent flow.
+The G teaux derivative of the functional in (4.51) is
+p
+
+p div d (4.52)
+ t p
+where div is the divergence operator, and the function d in the equation
+p
+(4.40) is introduced by Li et al (1997).
+From (4.50) and the linearity of G teaux derivative, we have
+
+ p ext (4.53)
+
+where is the G teaux derivative of the external energy functional 
+ext ext
+with respect to . Then, the gradient flow of the energy is
+
+ p ext (4.54)
+ t 
+which, combined with (4.51), can be further expressed as
+
+ div d ext (4.55)
+ t p 
+This PDE is the level set evolution equation derived from the
+proposed variational formulation (4.50). The algorithm EACMLSF solves the
+
+124
+PDE with the Neumann boundary condition (Evans 1988), and a given initial
+function. The level set evolution (4.54) is proposed by (Li et al 2010) for its
+intrinsic capability of preserving the signed distance property of the LSF,
+which is associated with the distance regularization term in (4.52). The
+p
+algorithm EACMLSF does not need to reinitialize in the region of interests 
+identification, due to the intrinsic distance regularization effect embedded in
+the level set evolution.
+4.5.2 Edge-Based External Energy Model
+The proposed method computes the region edges based on the
+OrPMEDe algorithm discussed in Section 4.4. To further make region
+boundaries (the zero level set) quickly snap to salient edges without being
+trapped in local minima, the EACMLSF algorithm performs the global
+mechanism to facilitate distant interactions between detected edges and level
+sets. The EACMLSF algorithm achieves this goal by computing an unsigned
+distance transform of the edges using a revised version of the FMM (Sethian
+1999). Since edges are not closed curves, we cannot compute a signed
+distance transform. We further clamp and normalize the distances using a
+prescribed maximal distance, d .
+max
+ IW IH 
+d (4.56)
+
+max 8 
+where IW is the image width and IH is the image height. The result is called
+an edge field x .
+e
+ 0 for x 
+i e
+
+ x min d ,min d x ,x (4.57)
+e max x i j
+ j e for x 
+d i e
+
+max
+
+125
+where is the set of edge pixels, and d x ,x is the Euclidean distance
+e i j
+between two edge pixels x and x .
+i j
+The algorithm EACMLSF introduces a new edge indicator function
+that supports the accurate identification of regions of interest. Let I be an
+image in a domain ; the algorithm EACMLSF defines an edge indicator
+function e by
+1
+e (4.58)
+1 x I 2
+e
+where x is an edge field. The convolution in (4.58) is used to smooth the
+e
+image to reduce the noise. This function e usually takes smaller values at
+object boundaries than at other locations.
+For an LSF : , the algorithm EACMLSF defines an
+energy functional by
+ (4.59)
+e e e
+where 0 and are the coefficients of the energy functions and
+e
+ , which are defined by
+e
+ e dx (4.60)
+e
+
+and
+ eH dx (4.61)
+e
+
+126
+where and Hare the Dirac delta function and the Heaviside function,
+respectively.
+With the Dirac delta function , the energy computes the
+e
+line integral of the function g along the zero level contour of . By
+parameterizing the zero level set of
+
+as an active contourC: 0,1 the
+energy can be expressed as a line integral 1 e C s C s ds. The
+e
+0
+energy is minimized when the zero level contour of is located at the
+e
+object boundaries. Note that the line integral 1 e C s C s dswas first
+0
+introduced by Caselles et al (1997), as the energy of a parameterized contour
+Cin their Geodesic Active Contour (GAC) model.
+The energy functional computes a weighted area of the
+e
+region x: x 0 . For the special case g 1, this energy is exactly the
+
+area of the region . This energy is introduced to speed up the motion
+ e
+of the zero level contour in the level set evolution process, which is necessary
+when the initial contour is placed far away from the desired object
+boundaries. In this research, the algorithm EACMLSF uses LSFs that take
+negative values inside the zero level contour, and positive values outside, as
+proposed by Li et al (2010). In this case, if the initial contour is placed outside
+the object, the coefficient in the weighted area term should be positive, so
+that the zero level contour can shrink in the level set evolution. If the initial
+contour is placed inside the object, the coefficient should take a negative
+value to expand the contour. From the level set evolution given in (4.55), we
+can see that the role of e in this energy term is to slow down the
+e
+shrinking or expanding of the zero level contour, when it arrives at object
+boundaries where e takes smaller values.
+
+127
+4.5.3 Numerical Implementation
+In practice, the Dirac delta function and Heaviside function Hin
+the functionals and are approximated by the following smooth functions
+e e
+ and H , as introduced in many LSMs, such as Li et al (2010), Osher &
+
+Fedkiw s (2002), and Zhao et al (1996), and defined by
+ 1 x 
+ 1 cos , if x 
+ x 2 (4.62)
+
+0, if x 
+
+and
+ 1 x 1 x 
+ 1 sin , if x 
+ 2 
+
+H x 1, if x (4.63)
+
+0, if x 
+
+Note that is the derivative of H , i.e., H . The parameter is
+
+usually set to 1.45.
+With the Dirac delta function and Heaviside function H in
+(4.62) and (4.63) being replaced by and H , the energy functional is
+
+approximated by
+ p dx e dx eH dx (4.64)
+
+This energy functional (4.59) can be minimized by solving the
+following gradient flow:
+
+128
+
+ div d div e e (4.65)
+ t p 
+
+given an initial LSF x,0 x . The first term on the right hand side in
+0
+(4.65) is associated with the distance regularization energy , while the
+second and third terms are associated with the energy terms and
+e
+ , respectively. Equation (4.59) is an edge-based geometric active
+ext
+contour model, which is an application of the general EACMLSF model
+(4.50).
+4.5.4 Narrowband Implementation
+The computational cost of the proposed EACMLSF algorithm can
+be greatly reduced, by confining the computation to a narrowband around the
+zero level set. For conventional level set formulations, the narrowband
+implementation requires even more frequent reinitialization (Osher & Sethian
+1988), or an additional step of velocity extension (Osher & Sethian 1988),
+adding further sophistication in the implementation. For the EACMLSF
+algorithm, neither reinitialization nor velocity extension procedures are
+needed in the narrowband implementation, due to the intrinsic distance
+regularization effect in the level set evolution. The narrowband
+implementation of the EACMLSF algorithm is simple and straightforward, in
+which the iteration process only consists of updating the LSF according to the
+difference equation (4.50), and constructing the narrowband, as described
+below. Moreover, the narrowband implementation of the EACMLSF model
+(4.64) allows the use of a large time step in the finite difference scheme, to
+significantly reduce the number of iterations and computation time, as in its
+full domain implementation. Further, the details of the level set evolution in
+
+129
+(4.50) and (4.64) can be implemented, by using the same finite difference
+scheme as for the DRLSE (Li et al 2010).
+We consider the 2D case with a time dependent LSF x,y,t . The
+spatial derivatives x and y in our model are approximated by the
+central difference. We use fixed space steps x y 1 for computing spatial
+derivatives. The temporal partial derivative t is approximated by the
+forward difference. The time dependent LSF x,y,t is given in discretized
+form k with spatial index i, j and temporal index k . Then, the level set
+i,j
+evolution equation is discretized as the following finite difference equation
+ k 1 k t L k , where L k is the approximation of the right hand
+i,j i,j i,j i,j
+side in the evolution equations. This equation can be expressed as
+ k 1 k tL k , k=0,1,2, (4.66)
+i,j i,j i,j
+which is an iteration process used in the numerical implementation of
+EACMLSF algorithm.
+We denote by an LSF defined on a grid. A grid point i, j is
+i,j
+called a zero crossing point, if either and are of opposite signs or
+i 1,j i 1,j
+ and are of opposite signs. The set of all the zero crossing points of
+i,j 1 i,j 1
+the LSF is denoted by Z . Then, we construct the narrowband as
+B N r (4.67)
+r i,j
+ i,j Z
+where N r is a 2r 1 2r 1 square block centered at the point i, j . We
+i,j
+can set r to be the smallest value r 1, in which case, the narrowband B is
+r
+the union of the (3 3) neighbourhoods of the zero crossing points.
+
+130
+The algorithm EACMLSF heavily relies on the accuracy achieved
+for the identified object region, based on the OrPMEDe algorithm and LSM.
+Algorithm 4.2 shows the detailed steps for the narrowband implementation of
+the proposed EACMLSF algorithm. As the result shown in Section 4.6.3 of
+the experiments, the proposed EACMLSF algorithm is well-suited for the
+identification of the accurate region object in the medical images.
+Algorithm-4.2 The EACMLSF Algorithm
+Input: ((Training and test area of interest images). I (Training and test
+a
+AOI images of size ROW COL ). x (Edge field). Let I be a
+e
+(3 3) image region extracted from image I . (Level set function).
+Output: (Object region).
+o
+1. Procedure EACMLSF x , I , .
+e
+2. Read input image of size as ROW COL .
+3. Initialize an LSF to a function . Then, construct the initial
+0
+narrowband B0 N r , where Z0 is the set of the zero
+r i,j
+ i,j Z0
+crossing points of 0.
+4. Update the LSF k 1 k L k on the narrowband Bk as in
+i,j i,j i,j r
+(4.63).
+5. Update the narrowband in which the EACMLSF determines the
+set of all the zero crossing pixels of k 1 on Bk, denoted by Zk 1.
+i,j r
+Then, update the narrowband by setting Bk 1 N r .
+r i,j
+ i,j Zk 1
+6. Assign values to new pixels on the narrowband. For every point
+ i, j in Bk 1 but not in Bk, set k 1 to h if k 0, or else set
+r r i,j i,j
+ k 1to h, where h is a constant, which can be set to r 1 as a
+i,j
+default value.
+
+131
+7. Determine the termination of iteration. If either the zero
+crossing points stop varying for m consecutive iterations, or k
+exceed a prescribed maximum number of iterations, then stop the
+iteration; otherwise, go to Step 2.
+8. Object region computed from the AOI based on
+o a
+edge field x image and final level set function .
+e
+9. Return .
+o
+10. end procedure
+4.6 EXPERIMENTAL RESULTS
+4.6.1 Experiment on the RACMLSF Method
+4.6.1.1 The performance of the RACMLSF method
+The proposed area of interest identification method has been
+applied on the 140 mini-MIAS, 472 BI-RADS, and 4959 Client mammogram
+images. The detail of the mammogram image datasets are discussed in
+Chapter 3. The RACMLSF method employed to identify the breast profile
+contour and the pectoral muscle based on the level set method and SRG
+algorithm. For the identification of breast profile contour in the image,
+a
+the performance of the RACMLSF method evaluated with different
+initializations and settings of parameters. The RACMLSF method identifies
+the breast profile contour with the fixed parameters 1.0, and the time step
+ t 0.1. The parameter is the standard deviation of the Gaussian function,
+and is the size of the neighbourhood (specified by its radius) should be
+y
+relatively smaller for images with more localized intensity inhomogeneities.
+The performance of RACMLSF method tested with different scale parameters
+ , which is the most important parameter in the RACMLSF method. The
+
+132
+algorithm EACMLSF is applied to the mammogram image with 6 different
+values from 4 to 9. The parameter v is set to 0.001 2552 as a default value
+for most of the mammogram images with an intensity range of [0, 255].
+Figure 4.2 shows the AOI results of the proposed RACMLSF method
+a
+with mini-MIAS mammogram image. First, the proposed RACMLSF method
+applied to the mini-MIAS image with two different initializations of the
+contour and the constants c c ,c . Figure 4.2 (b & d) shows one of the two
+1 2
+initial contours (blue contour) and the corresponding result (red contour). In
+this contour initialization, the initial contour encloses inside of the area of
+interest (Figure 4.2(b)). Despite the great difference of these initial contours,
+the corresponding object boundary results are almost the same. The
+RACMLSF method identifies the breast profile contour with the fixed
+parameters 1.0, and the time step t 0.1. The standard deviation of the
+Gaussian function parameter is set to 4. Once the breast profile contour is
+identified, the proposed RACMLSF method segments the pectoral muscle
+presents in the breast profile contour image using SRG algorithm. The
+threshold value T=35 used for segment the pectoral muscle by the SRG
+algorithm. Figure 4.2 (e) shows the segmented result of the proposed
+RACMLSF method with the pectoral muscle boundary points x , x , and x .
+1 5 6
+Once the pectoral muscles boundary is identified, the proposed RACMLSF
+method removes the pectoral muscle present in the breast profile contour
+image shown in Figure 4.2 (g). Finally, the AOI image is identified by
+a
+removing pectoral muscles present in the breast profile contour shown in
+Figure 4.2 (h). The extracted AOI image supports the identification of
+a
+the ROIs in the medical image.
+
+133
+(a) (b) (c)
+(d) (e) (f)
+(g) (h)
+Figure 4.2 Area of interest extraction of the proposed RACMLSF
+method with mini-MIAS image. (a) Input image, (b) Initial
+contour image, (c) Bias corrected breast contour image, (d)
+Breast profile image, (e) Pectoral muscle segmented image,
+(f) Pectoral muscle contour image, (g) Breast contour image
+after removal of the pectoral muscle, and (h) Area of
+interest image
+
+134
+4.6.1.2 The classification accuracy of the RACMLSF method
+The diagnoses suggested by the RACMLSF method were
+compared to the real diagnoses of the 140 mini-MIAS, 472 BI-RADS, and
+4959 Client datasets, and the biopsy results given by specialists. For the
+classification of RACMLSF method, first we apply the Otsu (Otsu 1979)
+segmentation method to the AOI image. Second, we extract 140 texture
+a
+features from the segmented image based on the GLCPs method, discussed in
+Chapter 2. Table 2.1 shows the Gray-level texture feature vectors and their
+positions. Table 4.3 shows the classification accuracy of the proposed
+RACMLSF method using 140 mini-MIAS, 472 BI-RADS and 4959 Client
+datasets. The proposed RACMLSF method compared with the Na ve Bayes
+(John & Langley 1995), and C4.5 (Quinlan 1993) classification algorithms,
+and IDEA (Ribeiro et al 2009) method. The classification accuracy of the
+proposed RACMLSF algorithm tested and shows the higher values of
+sensibility (up to 86.27%), accuracy (up to 85.27%), and specificity (up to
+52.08%), and it also presents the smallest error rates: false positive (up to
+47.92%) and false negative (up to 13.73%) for the Client dataset. The detail
+of the datasets and performance measures are discussed in Chapter 3. Figure
+4.3 shows the classification accuracy of the proposed RACMLSF method
+with 140 mini-MIAS, 472 BI-RADS and 4959 Client datasets. The
+experimental result shows all the three mammogram image datasets, the
+proposed RACMLSF based area of interest identification method supports the
+IMIDx framework for the diagnosis of medical images, and produces better
+classification accuracy.
+
+135
+, )
+S
+A
+5
+9 A
+d
+o 7 7 8 2 3
+I M 9 1 E D h t e 2 . 5 2 . 6 0 . 2 9 . 7 7 . 3
+i - y e I M 8 8 5 4 1
+n l
+i
+m
+g
+n d
+0 a L o h t n 5 5 2 5 5 8
+h
+4 1 & t e m e i l
+C
+. 4 C 8 . 8
+7
+9 . 9
+7
+5 . 2
+4
+4 . 7
+5
+0 . 0
+2
+t i w n h ) 9
+o 0
+d
+o h t e m
+J
+( s e y a
+0
+2 l a t e e v a N s e y a B 2 1 . 5 7 3 1 . 6 7 4 6 . 8 3 6 3 . 1 6 7 8 . 3 2
+B
+o
+F S
+L
+e v
+
+r i e
+b A
+d
+o 5 2 7 3 8
+M C A a N e h i R ( A E D I h t e M 0 . 2 8 8 . 5 8 6 . 6 4 3 . 3 5 1 . 4 1
+R t E
+g D S
+d e s o p o r p n i s u d e r a I d n a , s m D A I R B - 5 . 4 C 8 0 . 3 7 4 5 . 7 7 9 8 . 8 3 1 1 . 1 6 6 4 . 2 2
+e p h
+h m t e s 8 9 3 7 1
+t f o ) e g s t e o c , i r o g l a n v a N e y a B 3 . 5 6 7 . 8 6 3 . 3 3 6 . 6 6 2 . 1 3
+a t n e c s a t a d o i t a c A E d o h 2 7 3 3 4 6 6 3 7 6
+r e p t n i f i s D I t e M . 8 7 . 3 8 . 3 6 . 6 3 . 6 1
+(
+y c
+e
+i l C
+s
+a l c S A
+a r u c 9 5 9 ) 3 9 9 I M - 5 . 4 C 1 2 . 0 1 9 4 . 5 1 . 6 5 8 . 3 9 5 . 0
+c 4 1 i n 7 7 4 5 2
+a
+d n i m
+n n a
+o a l
+i t a c i f i
+s
+s
+A S
+R
+D n i u Q (
+5
+e v a N s e y a B 7 . 1 6 7 5 . 8 6 7 6 . 1 4 3 3 . 8 5 3 4 . 1 3
+a I - . 4
+l c B C e e
+e h
+T
+2 7
+4
+d n
+a
+s t n
+e m y c y t i y t i
+t a r
+e v
+t a r
+e v
+3 . 4
+e l b a
+e r u s a
+e M
+a r u c c A v i t i s n e
+S
+c i f i c e p
+S
+i t i s o p
+e s l a F
+i t
+e
+a
+s
+g
+l a
+e
+F
+n
+T
+
+136
+RACMLSF Method
+s
+100 e
+y
+7 a
+8 9 0 0 7 8. 7 2
+7
+0. 2 1 8 2. 0 5 7 3. 0 8
+3
+8 8 5. 2 7 8. 8 5 7 5. 1 2 A E D I 5 . 4 C B e v ia N
+70 1. 7 6
+5.
+6
+60
+)%
+(
+y 50
+c
+a
+r
+u
+c 40
+c
+A
+30
+20
+10
+0
+mini-MIAS BI-RADS Client
+Datasets
+Figure 4.3 The classification accuracy (percentage) of the proposed
+RACMLSF method with 140 mini-MIAS, 472 BI-RADS and
+4959 Client datasets, compared using the Na ve Bayes (John
+& Langley 1995) and C4.5 (Quinlan 1993) classification
+algorithms, and IDEA (Ribeiro et al 2009) method
+4.6.2 Experiment on the OrPMEDe Algorithm
+4.6.2.1 The performance of the OrPMEDe algorithm
+The proposed OrPMEDe edge detection algorithm has been applied
+on the 140 mini-MIAS, 472 BI-RADS, and 4959 Client mammogram AOI
+ images. For the detection of region edges, first the algorithm OrPMEDe
+a
+is employed to extract the orthogonal feature components s in the AOI
+ij
+image. Second, the algorithm OrPMEDe is performed to separate the
+
+137
+responses toward the edge and noise due to the polynomials operators.
+Finally, the image edges are detected by maximizing SNR. Figure 4.4 shows
+the region edge result of the proposed OrPMEDe algorithm with a mini-
+e
+MIAS mammogram image. First, the algorithm OrPMEDe is applied to the
+mini-MIAS AOI image for the extraction of orthogonal feature components
+ s. The algorithm OrPMEDe extracts 9 orthogonal feature components 
+ij ij
+for each (3 3) sub-block of AOI image. Second, the algorithm OrPMEDe
+conducts a Nair test (Bishop & Nair 1939) in the orthogonal feature
+components as to whether the variations due to the set of
+L
+polynomials source are homogeneous. Finally, the algorithm OrPMEDe
+conducts the F-test with the given level of significance as the estimated F-
+distribution value 1 and degrees of freedom (Fisher & Yates 1963). The
+e
+test is positive if the estimated F-value is greater than the value tabulated in
+the F-distribution table, at a given level of significance with 1: degrees
+e
+of freedom. The threshold value for detecting region edges in the AOI
+e
+with maximizing SNR case is T=35. The detected region edge image
+e
+supports the identification of the accurate ROIs in the medical image. Figure
+4.4 shows the edge detection results of the proposed OrPMEDe algorithm and
+compared with the Marr s LoG (Marr & Hildreth 1980), and Canny (Canny
+1986) region edge detection methods.
+
+138
+(a) (b)
+(c) (d) (e)
+Figure 4.4 Region edges identification of the proposed OrPMEDe
+algorithm using maximization of the SNR criteria with (3 3)
+operators with mini-MIAS image. (a) Original image. (b)
+Area of interest image. Result of edge images from (c) Marr s
+LoG (Marr & Hildreth 1980), (d) Canny (Canny 1986), and
+(e) the proposed OrPMEDe algorithm
+4.6.2.2 The classification accuracy of the OrPMEDe algorithm
+The diagnoses suggested by the OrPMEDe algorithm were
+compared to the real diagnoses of the 140 mini-MIAS, 472 BI-RADS, and
+4959 Client datasets, and the biopsy results given by specialists. For the
+classification of OrPMEDe algorithm, we extract 140 texture features from
+the region edge image based on the GLCPs method, discussed in Chapter
+e
+
+139
+2. Table 2.1 shows the Gray-level texture feature vectors and their positions.
+Table 4.4 shows the classification accuracy of the proposed OrPMEDe
+algorithm using 140 mini-MIAS, 472 BI-RADS and 4959 Client datasets. The
+proposed OrPMEDe algorithm tested using the Na ve Bayes (John & Langley
+1995) and C4.5 (Quinlan 1993) classification algorithms, and IDEA (Ribeiro
+et al 2009) method. The classification accuracy of the proposed OrPMEDe
+algorithm tested and shows the higher values of sensibility (up to 92.57%),
+accuracy (up to 91.69%), and specificity (up to 62.5%), and it also presents
+the smallest error rates: false positive (up to 37.5%) and false negative (up to
+7.43%) for the Client dataset. The detail of the datasets and performance
+measures are discussed in Chapter 3. Figure 4.5 shows the classification
+accuracy of the proposed OrPMEDe algorithm with 140 mini-MIAS, 472 BI-
+RADS and 4959 Client datasets. The experimental result shows all the three
+mammogram image datasets, the proposed OrPMEDe algorithm based region
+edge detection method supports the IMIDx framework for the classification of
+medical images, and produces better diagnosis accuracy.
+Table 4.5 shows the classification accuracy of the proposed
+OrPMEDe algorithm with 140 mini-MIAS, 472 BI-RADS and 4959 Client
+datasets. The proposed OrPMEDe algorithm compared using the Na ve Bayes
+(John & Langley 1995), and C4.5 (Quinlan 1993) classification algorithms,
+and IDEA (Ribeiro et al 2009) method. The experimental result shows all the
+three mammogram image datasets, the proposed OrPMEDe algorithm
+provides better classification results, compared to the Marr s LoG (Marr &
+Hildreth 1980) and Canny (Canny 1986) region edge detection methods.
+Figure 4.5 shows the classification accuracy of the proposed OrPMEDe
+algorithm with 140 mini-MIAS, 472 BI-RADS and 4959 Client datasets. The
+experimental result shows all the three mammogram image datasets, the
+proposed OrPMEDe algorithm based region edges detection method supports
+the IMIDx framework for the diagnosis of medical images, and produces
+better classification accuracy.
+
+140
+- y
+i n
+i m 0
+e
+l g n a L d o h A E D I
+d
+o h t e M 9 6 . 1 9 7 5 . 2 9 5 . 2 6 5 . 7 3 3 4 . 7
+4
+1 & t e
+m
+h
+t i w
+n
+h o J (
+m
+) 9 0 0 2 t i l n C e 5 . 4 C 9 6 . 8 8 5 0 . 0 9 2 7 . 1 5 8 2 . 8 4 5 9 . 9
+s
+h e l a
+t
+i r o g l a e
+y
+a B e v a t e o r i e b e v a N s e y a B 1 6 . 6 8 6 8 . 7 8 1 9 . 0 5 9 0 . 9 4 4 1 . 2 1
+D N i R
+E e (
+M h
+t
+A
+A
+d
+o 8 6 7 3
+P r O g n i s E D I E D I h t e M 3 . 0 9 3 . 2 9 6 . 6 6 3 . 3 3 4 6 . 7
+u d
+d n
+e s
+o p o r p
+d e
+r a p m
+a
+, s m h t
+S
+D A R - 5 . 4 C 4 5 . 6 8 4 4 . 9 8 4 1 . 7 5 6 8 . 2 4 6 5 . 0 1
+o i I
+e c r o B
+h , g
+f o ) e t s t e s a t a l a n o i t e v a N s e y a B 3 3 . 3 8 2 5 . 6 8 3 3 . 3 5 7 6 . 6 4 . 3 8 1 4
+g d a
+a c
+t n e c r e p t n e i l C 9 i f i s s a l c A E D d o h t e 6 3 . 9 9 8 . 1 0 8 0 2 1 1 . 8
+( 5 ) 3 I M 8 9
+y
+9
+4
+9
+9 S
+c
+a d 1 A
+r u n a n a I M 5 . 8 9 1 1 3 7 7 2 9 8
+c
+c
+S
+l
+n -
+4
+C
+.
+2
+.
+6
+.
+2
+.
+7
+.
+3
+a D i u i n 8 8 7 2 1
+n A Q i m
+o R (
+i t a c i f i s I B 2 7 - 5 . 4 C d e v a N s e y a B 6 . 6 7 5 3 . 2 8 4 5 . 1 6 6 4 . 8 3 5 6 . 7 1
+s 4 n
+a
+l , a
+c
+e h T
+S
+A I M ) 5 9 9 1 s t n e m y c y t i y t i e t a r e v e t a r e v
+. 4
+e l b a
+4 e r u s a
+e M
+a r u c c A v i t i s n e
+S
+c i f i c e p
+S
+i t i s o p
+e s l a F
+i t
+e
+a
+s
+g
+l a
+e
+F
+n
+T
+
+141
+- d m n
+i n i m
+0 4 1 ) 0 8 9 1
+n a h t i
+r o g l a
+o i t a
+c i f i s s
+A E
+D I
+d o h
+t e M
+6 3
+. 9 8
+8 3
+. 0 9
+9 6
+. 1 9
+g n i s u m h t e r d l i H e D E M P
+a
+l c ) 3 9 9 1
+e
+D E M P r 5 . 4 C 8 9 . 2 8 4 5 . 6 8 9 6 . 8 8
+h r O
+t i & O n a
+r
+o g l a r r a M d e s o l n i u Q e v a N s e y a B 6 . 6 7 3 3 . 3 8 1 6 . 6 8
+e p (
+D ( o
+E M G o r p
+5
+. 4 C A d o 8 1
+P r O L s r e h T d n a E D I h t e M 9 . 2 8 9 . 5 8 7 . 7 8
+d e
+r
+a M . s d ) 5
+s o p o r h t i o h t e m 9 9 1 y y n n a 5 . 4 C 7 4 . 4 9 6 . 2 5 2 . 3
+p
+e
+w
+s n
+e
+l g
+n
+d
+o
+C 7 8 8
+h t e o a h
+t f o ) e g a s a t a d t n i t c a r t x e L & n h t e m ) 9 0 0 e v a N s e y a B 1 2 . 0 7 5 8 . 8 7 8 4 . 1 8
+t e o 2
+n e c r e p (
+y c a r
+i l C 9 5 9 4
+d n a
+n o e
+i
+g
+g
+d
+e r
+e J ( s e y a B
+e v a
+l a t e o r i
+e b i R G o L
+A E D I
+5
+d o h t e M 2
+4
+7 . 8 7 7
+9
+9 . 3 8 7
+8
+2 . 5 8
+c c a
+n
+u S D A ) 6 8 9
+1
+N e h
+t
+( A E D s r r a
+M
+. 4 C 3 . 2 7 4 . 9 7 3 . 0 8
+o
+i t a c i f i s I B 2 7
+R
+- y n n a C
+g
+n i s u d
+I
+d n a , s m e v a N s e y a B 5 9 . 8 6 4 6 . 5 7 5 5 . 8 7
+s 4 ( e
+a
+l c
+e
+, S A y n
+n
+r
+a p
+m
+h
+t i r
+o
+h
+T
+I
+M
+a
+C o c
+g
+l a s S A S
+. 4 e 5
+t e s a
+t a D i n
+I
+i
+M
+m -
+D A
+I B R -
+t n e
+i l C
+l
+b
+a
+T
+
+142
+OrPMEDe Algorithm
+s
+1 8 9 0 0 0 0 8 9. 3 6 8 2. 9 8 7 6. 6 9 0. 3 8 8 6. 5 4 8 3. 3 3 9 1. 6 9 8 8. 6 9 8 6. 6 1 A E D 5 . 4 C e y a B e v ia N
+I
+70
+60
+)%
+(
+y 50
+c
+a
+r
+u
+c 40
+c
+A
+30
+20
+10
+0
+mini-MIAS BI-RADS Client
+Datasets
+Figure 4.5 The classification accuracy (percentage) of the proposed
+OrPMEDe algorithm with 140 mini-MIAS, 472 BI-RADS
+and 4959 Client datasets, compared using the Na ve Bayes
+(John & Langley 1995) and C4.5 (Quinlan 1993)
+classification algorithms, and IDEA (Ribeiro et al 2009)
+method
+4.6.3 Experiment on the EACMLSF Algorithm
+4.6.3.1 The performance of the EACMLSF algorithm
+The performance of the proposed EACMLSF algorithm has been
+applied on the 140 mini-MIAS, 572 BI-RADS, and 4959 Client mammogram
+images. For the identification of region object in the AOI image, the
+o
+algorithm EACMLSF is employed to identify the region objects based on the
+OPM and LSM. An edge based distance regularization level set formulations
+(i.e., edge field x and LSM ) are employed in the EACMLSF
+e
+algorithm to detect the region of interests in the AOI image. We apply the
+
+143
+quantitatively evaluation method to test the performance of the EACMLSF
+algorithm with different initializations and different settings of parameters for
+the identification of region object in the AOI image. The proposed
+o
+EACMLSF algorithm identifies the object regions with the fixed
+parameters 1.0, and the time step t 0.1. Figure 4.6 shows the region
+object results of the proposed EACMLSF algorithm with mini-MIAS dataset.
+The algorithm EACMLSF is applied to the mini-MIAS AOI image with two
+different initializations of the contour and the constants c c ,c . Figure 4.6
+1 2
+(d and g) shows one of the two initial contours (blue contour) and the
+corresponding EACMLSF result (red contour). In this contour initialization,
+the initial contour encloses inside of the area of interest (Figure 4.6 (d)).
+Despite the great difference of these initial contours, the corresponding object
+boundary results are almost the same. The algorithm EACMLSF identifies the
+object regions in the image with the fixed parameters 1.0, and the time
+step t 0.1. The identified region objects image supports the extraction
+o
+of visual texture features for the classification of the medical image. Figure
+4.6 shows the region object results of the proposed EACMLSF algorithm and
+compared with the SBGFRLS (Zhang et al 2010), and DRLSE (Li et al 2010)
+region object identification methods.
+(a) (b)
+Figure 4.6 (Continued)
+
+144
+(c) (d)
+(e) (f) (g)
+Figure 4.6 Region of interests identification of the proposed
+EACMLSF algorithm with mini-MIAS image. (a) Original
+image. (b) Doctor s delineation. (c) Area of interest image.
+(d) Initial contour image. Result of ROIs images from (e)
+SBGFRLS (Zhang et al 2010), (f) DRLSE (Li et al 2010)
+region object identification methods, and (g) the proposed
+EACMLSF algorithm
+
+145
+To further evaluate the efficiency of the proposed EACMLSF
+algorithm in addition to the visual inspection, we evaluate the boundary
+region detection method numerically, using the Hausdorff distance and the
+probability of error . The objects surrounded by the contours obtained,
+e
+using the two level sets such as SBGFRLS (Zhang et al 2010), and DRLSE
+(Li et al 2010) techniques, and the proposed EACMLSF algorithm, are
+compared with those manually drawn by skilled doctors from the Medical
+College and Hospital. Figure 4.6 shows the region of interests identification
+results in the medical images of the three level set methods compared with the
+skilled doctors opinions. The results from the proposed EACMLSF
+algorithm are visually better than those from the two level sets models. It
+yields the contours that are very close to the experts opinions. This leads us
+to the investigation of the variation among the experts opinions. Table 4.6
+shows the probability of error and the Hausdorff distances between the
+e
+experts. The results showing disagreements among them confirm that the
+object segmentation by the experts is subjective. The detail of the
+performance measures are discussed in Chapter 3.
+Table 4.6 Probability of error in percentage and Hausdorff
+e
+distance for the identification of region of interests by
+EACMLSF algorithm between two skilled doctors with mini-
+MIAS, BI-RADS and Client datasets
+Datasets Probability of Error Hausdorff
+(Categorization) (%) Distance (pixels)
+e
+BIRADS-3 8.76 6.94
+BIRADS-4 10.86 5.01
+BIRADS-5 8.72 4.13
+MIAS (Benign) 6.30 3.8
+MIAS (Malignant) 9.25 6.5
+Client image (Benign) 5.25 3.68
+Client image (Malignant) 7.58 5.79
+
+146
+4.6.3.2 The efficiency of computation cost for the EACMLSF
+algorithm
+We compare the efficiency of time consumption between the
+proposed EACMLSF algorithm, with two well-known level set models on
+mini-MIAS, BI-RADS, and Client mammogram images. The sizes of images
+used in this experiment were varied from (32 32) pixels to (512 512) pixels.
+The maximum number of iteration of the two level set models was set as 50
+for all the images. Figure 4.7 shows the calculation time comparisons of the
+SBGFRLS (Zhang et al 2010), DRLSE (Li et al 2010) level set models, and
+the proposed EACMLSF algorithm for the identification of region object 
+o
+in the mini-MIAS image. Figure 4.7 shows the existing two level set (e.g.,
+SBGFRLS and DRLSE) methods are found to require huge computation cost.
+mini-MIAS Dataset
+100
+EACMLSF
+90
+DRLSE
+SBGFRLS
+80
+)
+d
+n
+o 70
+c
+e
+S
+( 60
+e
+m
+iT 50
+n
+o
+it 40
+a
+t
+u
+p
+m 30
+o
+C
+20
+10
+0
+32x32 64x64 128x128 256x256 512x512
+Image Size
+Figure 4.7 Computation time comparisons of the proposed EACMLSF
+algorithm, with SBGFRLS (Zhang et al 2010), and DRLSE
+(Li et al 2010) region object identification methods for the
+identification of region object in the mini-MIAS image
+
+147
+On the other hand, the proposed algorithm achieves the object
+region much faster than existing level set models. The experimental result
+shows all the three mammogram image datasets, the proposed algorithm
+provides much more efficient computation time than the existing two level set
+models. The reason is that the EACMLSF algorithm achieves object
+boundary based on OPM and LSM with (3 3) neighbourhood, while the other
+methods consider much larger neighbourhoods for each iteration. This is
+another advantage of the proposed EACMLSF algorithm over the classical
+contour models to identify the correct object boundary.
+4.6.3.3 The classification accuracy of the EACMLSF algorithm
+The diagnoses suggested by the EACMLSF algorithm were
+compared to the real diagnoses of the 140 mini-MIAS, 472 BI-RADS, and
+4959 Client mammogram images given by specialists, and the biopsy results.
+For the classification of EACMLSF algorithm, we extracted 140 texture
+features from the region object image based on the GLCPs method, are
+o
+discussed in Chapter 2. Table 2.1 shows the Gray-level texture feature vectors
+and their positions. The proposed EACMLSF algorithm compared using the
+Na ve Bayes (John & Langley 1995) and C4.5 (Quinlan 1993) classification
+algorithms, and IDEA (Ribeiro et al 2009) method. Table 4.7 shows the
+classification accuracy of the EACMLSF algorithm using 140 mini-MIAS,
+472 BI-RADS and 4959 Client datasets. The classification accuracy of the
+proposed EACMLSF algorithm tested and shows the higher values of
+sensitivity (up to 93.77%), accuracy (up to 93.03%), and specificity (up to
+68.09%), and it also presents the smallest error rates: false positive (up to
+31.91%) and false negative (up to 6.23%) for the Client dataset. The detail of
+the datasets and performance measures are discussed in Chapter 3.
+
+148
+- y
+i n
+i m 0 4
+e
+l g n a L d o h A E D I
+d
+o h t e M 3 0 . 3 9 7 7 . 3 9 9 0 . 8 6 1 9 . 1 3 3 2 . 6
+1 & t e
+m
+h
+t i w
+n
+h o J (
+m
+) 9 0 0 2 t n e i l C 5 . 4 C 8 2 . 0 9 8 5 . 1 9 7 5 . 3 5 3 4 . 6 4 2 4 . 8
+h t s e y l a
+i r a t
+o g l a F B e v a e o r i e b e v a N s e y a B 2 0 . 8 8 3 . 9 8 3 6 . 2 5 7 3 . 7 4 7 . 0 1
+S N i R
+L
+e (
+M
+C A E
+h
+t g n i s
+A
+E D I A E D I
+d
+o h t e M 5 9 . 2 9 4 4 . 4 9 5 7 5 2 6 5 . 5
+u d
+d n
+e d a S
+s o p o r e r a p m , s m h D A R 5 . 4 C 4 7 . 9 6 9 . 2 4 1 . 7 6 8 . 2 4 0 . 7
+p t - 8 9 5 4
+o i I
+e c r o B
+h , g
+t f o ) e s t e s a t a l a n o i t e v a N s e y a B 9 . 5 8 3 7 . 8 8 4 1 . 7 5 6 8 . 2 4 7 2 . 1 1
+g d a
+a t c i
+t n f
+n
+e c r e p (
+e
+i l C 9 5
+i s
+s a l c ) 3 A E D I
+d
+o h t e M 9 4 . 1 9 4 4 . 4 9 2 8 . 1 8 8 1 . 8 1 6 5 . 5
+y
+9
+4
+9
+9 S
+c a d 1 A
+r u c
+c a
+n a
+S D
+n a l
+n i u i n
+I M
+-
+5 . 4
+C
+3 2 .
+7 8
+7 6 .
+1 9
+3 7 .
+2 7
+7 2 .
+7 2
+3 3
+. 8
+n A Q i m
+o R (
+i t a c I B - 5 . 4 e v s e y 8 9 7 5 7 5 3 3 3 4
+i f i s 2 7 C d a N a B . 2 8 . 8 8 . 6 6 . 3 3 . 1 1
+s 4 n
+a
+l , a
+c
+e h T
+S
+A I M ) 5 9 9 1 s t n e m y c y t i y t i e t a r e v e v e t a r
+. 4
+e l b a
+7 e r u s a
+e M
+a r u c c A v i t i s n e
+S
+c i f i c e p
+S
+i t i s o p
+e s l a F
+i t a g e n
+e s l a F
+T
+
+149
+Table 4.8 shows the classification accuracy of the proposed
+EACMLSF algorithm with 140 mini-MIAS, 472 BI-RADS and 4959 Client
+datasets. The proposed EACMLSF algorithm compared using the Na ve
+Bayes (John & Langley 1995), and C4.5 (Quinlan 1993) classification
+algorithms, and IDEA (Ribeiro et al 2009) method. The experimental result
+shows all the three mammogram image datasets, the proposed EACMLSF
+algorithm provides better classification results, compared to the SBGFRLS
+(Zhang et al 2010), and DRLSE (Li et al 2010) region object identification
+methods. Figure 4.8 shows the classification accuracy of the proposed
+EACMLSF algorithm with 140 mini-MIAS, 472 BI-RADS and 4959 Client
+datasets. The experimental result shows all the three mammogram image
+datasets, the proposed EACMLSF algorithm based region object
+identification method supports the IMIDx framework for the diagnosis of
+medical images, and produces better classification accuracy.
+
+150
+- t g A
+i n i m e i L n i s u E D A E d o h 9 4 5 9 3 0
+0 4 ( E S d e I d n D I t e M . 1 9 . 2 9 . 3 9
+1 L r a a F
+g n R D p m , s m S L 5 3 4 8
+i s u d n a o c m h t i r M C . 4 C 2 . 7 8 7 . 9 8 . 0 9 2
+m o A
+h , ) 0 h t g l E
+t i
+r o g l a
+1
+0 2 l a
+t
+i r
+o g l a
+F
+a
+n o i t a
+c
+e v a N s e y a B 8 9 . 2 8 9 . 5 8 2 0 . 8 8
+F
+S
+e
+g
+S
+L
+i f
+i
+L
+M
+n
+a
+M s s
+a A
+d
+o 1 6 2
+C A E h Z ( S C A E l c ) 3 9 E D I h t e M 1 . 5 8 4 . 8 8 1 . 9 8
+L d 9
+d
+e s o p
+R
+F G B
+e
+s o p o
+1
+n a l n E S L 5 . 4 5 8 . 4 5 . 3 3 .
+o r
+p
+e h
+t
+h t
+i w
+S p
+e h
+T
+r i u Q
+(
+5 .
+4
+R D
+e
+C
+s 7
+0 8
+5
+6 8
+6
+5 8
+f o ) e g a
+t
+n
+s t e s a t a d
+t
+n
+. s d o h t e m
+n
+C d n a ) 5
+9
+9 A
+v a N
+d
+o
+e y a B 4 . 4 7
+8 6
+0 . 2 8
+9
+5 . 3 8
+e e o 1 E h 9 2 5
+c r i l C i t y D t e . 2 . 5 . 7
+e a e I M 8 8 8
+p ( y c
+a r u c c a
+9 5 9 4
+d n a S D i t c e j
+c i f i t n
+e d
+l g n a L
+& n h o
+d
+o h t e m )
+S L
+R F G B S 5 . 4 C 6 . 6 7 1 4 . 1 8 6 8 . 3 8
+n A b J 9
+o i t R -
+o
+n
+(
+s e
+0
+0 2 e v s e y 4 3 5 8 2 3
+a c i f i s
+s a
+I B 2 7
+4
+o i g e r
+)
+y a B e
+v
+l a t e
+o
+ a N a B . 2 7 . 8 7 . 0 8
+l c , S 0 1 a r i
+e A 0 2 N e b
+h T I M l a e h t i R ( s t e s a S A I M S D A t n e
+4 8 . t a D i n i m - I B R - i l C
+e
+l
+b
+a
+T
+
+151
+EACMLSF Method
+5 3
+1 9 0 0 0 9 1. 4 9 8 7. 2 3 2. 9 8 9 2. 9 8 9. 7 4 8 5. 9 9 3. 0 9 0. 2 8 8 8. 0 2 s e y a B
+8
+80 A E 5 . 4 e v ia
+D
+CN
+I
+70
+60
+)%
+(
+y 50
+c
+a
+r
+u
+c 40
+c
+A
+30
+20
+10
+0
+mini-MIAS BI-RADS Client
+Datasets
+Figure 4.8 The classification accuracy (percentage) of the proposed
+EACMLSF algorithm with 140 mini-MIAS, 472 BI-RADS
+and 4959 Client datasets, compared using the Na ve Bayes
+(John & Langley 1995) and C4.5 (Quinlan 1993)
+classification algorithms, and IDEA (Ribeiro et al 2009)
+method
+4.7 CONCLUSION
+In this chapter, the proposed region of interest identification
+framework is discussed. Three new approaches are introduced, based on OPs,
+and LSM for the identifications of ROIs in the mammogram image. The
+computational results are obtained, and compared with those of the existing
+edge detection and contour identification algorithms. It is evident that the
+proposed region of interest identification method supports the IMIDx
+framework and produces better classification accuracy.

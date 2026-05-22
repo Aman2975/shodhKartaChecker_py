@@ -1,0 +1,603 @@
+82
+CHAPTER 5
+SUITABILITY OF MULTISCALE TRANSFORMS FOR
+IMAGE DENOISING
+5.1 INTRODUCTION
+The multiscale transforms possess remarkable characteristics such
+as multiresolution, localization, critical sampling, directionality, anisotropy,
+sparsity, etc. These characteristics influence the use of multiscale transforms
+in image processing applications such as image compression, image
+segmentation, feature extraction, object recognition, etc., and assist multiscale
+transforms to achieve better performance in a wide range of image processing
+applications over Fourier and discrete cosine transform (DCT) based
+approaches. These multiscale transforms are also extensively used in image
+denoising.
+Identifying a superior transform for denoising is considered as a
+challengeable task. This chapter presents a comprehensive treatise on the
+suitability of various multiscale image representations for denoising
+application. In this context, a comparative study is presented on various
+aspects of the different multiscale transforms and their characteristics with
+their performance on image denoising. This theoretical study offers an insight
+into various multiscale image representation schemes and their desirable
+features for image denoising.
+
+83
+5.2 IMPORTANCE OF MULTISCALE TRANSFORMS
+The major limitation of the wavelet transform is its limited ability
+(Po & Do 2006) in capturing directional information. Even though the
+wavelet-based denoising has merits such as less computational complexity,
+multiresolution representation and high energy compaction, the resultant
+denoised images encompass checkerboard artefacts. This is due to the fact
+that the wavelet basis functions are nonlocal, signal independent and have a
+fixed shape. Therefore, the sharpness of the edges in the natural images is not
+retained with wavelet denoising. Hence, it is not a suitable method for the
+denoising applications where the fine details of the images such as edges are
+to be preserved.
+To overcome this limitation, multiscale and directional
+representations are used to capture the intrinsic geometrical structures (Do &
+Vetterli 2005) such as smooth contours in natural images. This leads to the
+formulation of multiscale image representations that are sparse,
+multiresolution, and local. These multiscale and directional representations
+perform scale and directional decomposition using a geometrical transform,
+and local directional transform respectively. Further, adjacent wavelet bases
+are grouped together in order to represent local geometrical features
+effectively.
+In this context, a good number of such representations are
+proposed in the literature that are used as efficient mathematical
+representations for various image processing applications such as denoising
+(Do & Vetterli 2005, Starck et al 2002), image compression (Esakkirajan et al
+2007), image segmentation (Moayedi et al 2010, Zhang et al 2010), image
+retrieval (Chun et al 2008) (Zhang et al 2012), feature extraction (Nabti &
+Bouridane 2008, Dong & Ma 2013), and so on. These multiscale
+representations are found suitable for numerous applications including
+
+84
+medical imaging, remote sensing and SAR imaging. The multiscale
+representations can represent fine details of the natural images; therefore,
+these transforms are often preferred over other representations, even though
+most of the multiscale representations are overcomplete and possess high
+computational complexity. A theoretical study of several multiscale
+transforms and their salient features in the view of image denoising is
+presented in Section 5.3.
+5.3 MULTISCALE REPRESENTATIONS FOR DENOISING
+This section discusses the various multiscale image representation
+schemes such as Gabor wavelet, ridgelet, curvelet, steerable pyramid,
+shearlet, contourlet, and multiscale directional filter banks in detail, focusing
+the suitability of these multiscale representations for image denoising.
+5.3.1 Gabor Wavelet
+Gabor wavelet was developed based on the principle of human
+visual system (HVS). In HVS, the cortical cells and their respective fields are
+approximated by the Gabor function. Gabor wavelet is generally used for
+representing the images in image enhancement and restoration applications.
+However, the classic Gabor expansion is computationally expensive as it is
+computed with unusual dual basis functions (Nestares et al 1998). A Gabor
+basis function is a Gaussian function modulated with an exponential or
+sinusoidal function that is defined in terms of the product of a Gaussian and
+an exponential function. The 2D Gabor function (Nezamoddini-Kachouie &
+Fieguth 2005) is expressed in Equation (5.1). The parameters f, (cid:305) , and (cid:305)
+r x y
+determine the subbands of the Gabor filter.
+
+85
+(cid:167) (cid:167) 2 2(cid:183)(cid:183)
+1 (cid:168) 1(cid:168) x y (cid:184)(cid:184) (cid:11) (cid:12)
+h(x,y) (cid:32) exp (cid:16) (cid:14) exp(cid:16)2(cid:83)jf x (5.1)
+2(cid:83)(cid:86)x(cid:86)y (cid:168) (cid:168) 2 (cid:168) (cid:86) 2 x (cid:86) 2 y (cid:184) (cid:184) (cid:184) r
+(cid:169) (cid:169) (cid:185)(cid:185)
+where
+f Center frequency of the Gabor function
+r
+(cid:305) , (cid:305) Bandwidth of the filter
+x y
+Gabor function has several advantages (Nestares et al 1998) as
+listed below.
+1. It provides maximized joint localization in both the spatial and
+frequency domains.
+2. Gabor function can be freely tuned to a range of spatial
+positions, frequencies, and orientations using the arbitrary
+bandwidths.
+3. Gabor function has orientation selectivity and can be exactly
+expressed as the sum of only two separable filters.
+4. Gabor function performs better in a large variety of
+applications.
+Gabor function is suitable for performing the preprocessing tasks in
+multipurpose environments of image analysis and machine vision. On the
+other hand, Gabor function requires the support of iterative algorithms, neural
+networks, or the inversion of huge matrices for reconstruction, which makes
+the inverse problem complex. Constructing complete orthogonal bases of
+Gabor function is not possible. Therefore, the non-orthogonal bases need to
+be used. Unless an overcomplete basis is considered, the exact reconstruction
+is not possible. As the Gabor wavelet is bandpass in nature, the lower and
+
+86
+upper extremes of the frequency spectrum cannot be covered (Fischer et al
+2007). As discussed by Watson (1987), the total number of real operations
+required to obtain the 4 4 even channels of an N N image (Nestares et al
+1998) is approximated as in Equation (5.2).
+3 (cid:167) N2(cid:183)
+5N2log
+2
+N (cid:14)4(cid:166)
+(cid:168)
+(cid:168)
+(cid:184)
+(cid:184)[1(cid:14)5(log
+2
+N (cid:16)k)](cid:14)5N2log
+2
+N (cid:14)N2
+(5.2)
+(cid:169) k (cid:185)
+k(cid:32)0
+where
+N Number of rows or columns in an N N image
+k Resolution index
+The Gabor functions require complex reconstruction algorithm and
+do not support perfect reconstruction. The images reconstructed using Gabor
+wavelets are indistinguishable from the original images. The denoising
+performance of Gabor functions (Nezamoddini-Kachouie & Fieguth 2005) is
+superior to the conventional wavelet-based denoising.
+5.3.2 Ridgelet
+The wavelet-based denoising is fairly difficult, because it requires a
+large number of wavelet coefficients to recover the edge details properly and
+the edges of the images are repeated scale after scale. Yet, considerable
+wavelet coefficients are present along the edges even in the fine scales. This
+drawback is overcome by the ridgelet transform (Do & Vetterli 2003), and the
+ridgelet bases are constructed so as to provide sparse representation of both
+smooth functions and perfectly straight edges.
+The algorithm for ridgelet transform is described below. A 1-D
+wavelet transform is applied to the slices of a Radon transform in order to get
+the ridgelet transform (Preeti et al 2011). The projection-slice theorem
+
+87
+(Bracewell 1990) is applied to obtain the Radon transform by applying the 1-
+D inverse Fourier transform to the 2-D Fourier transform of a function
+restricted to radial lines through the origin. Then, the 1-D wavelet transform is
+applied along the radial variable in Radon space. Finally, the continuous
+ridgelet transforms of both smooth functions and perfectly straight edges can
+be represented with sparsity. This is represented in the flow graph (Starck
+et al 2002) as shown in Figure 5.1.
+Algorithm
+Step 1: Apply the Trous algorithm with J scales (Xu et al 2007).
+Step 2: Apply the Radon transform on the detail subbands of J scales.
+Step 3: Calculate ridgelet coefficients by applying a one-dimensional
+wavelet transform on Radon coefficients.
+Step 4: Get the multiscale ridgelet coefficients for J scales.
+Ridgelet localization is also possible at various scales by combining
+a ridgelet transform with a spatial bandpass filtering operation to isolate
+different scales. An image of size N N results in a ridgelet transform
+coefficients of size 2N 2N (Starck et al 2002). This introduces a redundancy
+factor of 4. The redundancy and over completeness of the ridgelet transform
+offers advantages, especially in avoiding visual artefacts, in spite of weak
+critical sampling and orthogonality. But, ridgelets have global length and
+variable widths exhibiting fixed anisotropy. In addition, each step of the
+ridgelet transform is invertible, therefore performs exact reconstruction. A
+discrete version of the ridgelet transform is computationally efficient with
+O(N2log N) floating point operations for an N N image. The ridgelet
+transform (Starck et al 2002) significantly improves the visual quality of the
+
+88
+denoised images over wavelet denoising (Chen & K gl 2007). The denoised
+images contain only a few artefacts and exhibit good visual quality.
+Figure 5.1 Flow graph of ridgelet transform
+5.3.3 Curvelet
+The most important member of the multiscale family is called
+curvelet transform. It provides an optimal non-adaptive sparse representation
+of objects with edges (Starck et al 2002), by combining multiscale ridgelets
+with a spatial bandpass filtering operation for isolating different scales.
+Figure 5.2 depicts the curvelet decomposition (Do & Vetterli 2001) that is
+described in the following steps.
+Step 1: Subband decomposition of the object into a sequence of subbands.
+
+89
+Step 2: Windowing each subband into blocks of appropriate size, based on
+its center frequency.
+Step 3: Applying the ridgelet transform on those blocks.
+The curvelet transform has a redundancy factor of 16J + 1 with J
+scales. Faster implementations of discrete curvelet transform exhibit a
+reduced redundancy factor of about 2.8 when wavelets are chosen at the finest
+scale (Candes et al 2006), and 7.2 otherwise. The major advantage of curvelet
+transforms is that exact reconstruction is possible. In addition, curvelet bases
+have variable anisotropy with a variable width and variable length (Starck
+et al 2002), obeying the parabolic scaling law width (cid:167) length2.
+The curvelet transform is much more attracted by several fields in
+image processing such as denoising (Patil & Singhai 2010, Palakkal & Prabhu
+2012), medical image processing (Eltoukhy et al 2010, Hamdi 2012), image
+compression (Li et al 2010, Ma & Plonka 2010), image retrieval (Sumana et
+al 2008), feature extraction (Eltoukhy et al 2010), pattern recognition
+(Majumdar 2007), and the most recent application of seismic data processing
+(Tang & Ma 2011).
+The curvelet transform works with adaptive algorithms for
+denoising (Youssif et al 2010) and the denoised images have very less
+artefacts compared to wavelet and contourlet-based denoising approaches
+(Starck et al 2002, Youssif et al 2010, Monica Goyal & Sumeet Kaur 2011).
+Still, it suffers with a limitation that, curvelets are not singly generated and
+rotation operations do not preserve the digital lattice that is used in the
+construction of curvelet bases (Guo & Labate 2013). The curvelet
+construction is simple in the continuous domain rather than discrete domain
+(Do & Vetterli 2005, Po & Do 2006), as the discrete implementation needs
+sampling on a rectangular grid. Conversely, the curvelet construction
+
+90
+demonstrates the representation of the images with smooth contours through a
+fixed transform (Starck et al 2002) to remove the noise from the images with
+very less artefacts.
+Figure 5.2 Flow graph of curvelet transform
+5.3.4 Shearlet
+Shearlet is another member of the multiscale family (Guo et al
+2006, Kutyniok et al 2012), that is able to represent anisotropic features
+sparsely by optimal encoding of several classes of multivariate data. In
+contradiction to curvelet, shearlet uses shearing to control the directional
+selectivity. A single or a finite set of generators develop the shearlet system
+ensuring unified handling of the continuum and digital world as the shear
+
+91
+matrix reserves the integer lattice. The elements of shearlet representation
+(Kutyniok et al 2012) are listed below:
+(cid:120) A single or a finite set of generating functions
+(cid:120) Optimally sparse approximations of anisotropic features in
+multivariate data
+(cid:120) Compactly supported analyzing elements
+(cid:120) Fast algorithmic implementations
+(cid:120) A unified treatment of the continuum and digital realms
+(cid:120) Association with classical approximation spaces
+The compactly supported shearlets achieve the naturally adapted
+directionality and excellent spatial localization (Lim 2010, Kittipoom et al
+2012). The compactly supported shearlets are tight frames, hence require
+iterative methods for synthesis process, yet possess the property of stable
+reconstruction (Kutyniok & Labate 2012).
+One needs to consider the trade-off among compact support of
+shearlet generators, tightness of the associated frame, and separability of the
+shearlet generators (Kutyniok et al 2012). The frequency support of the
+shearlet satisfies parabolic scaling as shown in Figure 5.3 where (cid:91) and (cid:91) are
+1 2
+frequency variables.
+In the shearlet approach, there is no restriction on the number of
+directions and the size of the supports for shearing, unlike the construction of
+the directional filter banks in contourlet transforms (Easley et al 2008). The
+inversion of this discrete shearlet transform is formed by summing up all the
+shearing filters rather than inverting a directional filter bank. The shearlet
+
+92
+transform denoises the images with very less Gibbs-type residual when the
+shearing filters of small support sizes are used (Easley et al 2008). An
+overcomplete decomposition of the image is introduced to prevent the
+blocking artefacts, and then it is synthesized by a lapped window scheme
+(Starck et al 2002).
+Figure 5.3 The tiling of the frequency plane R2 induced by the shearlet
+supporting parabolic scaling of frequency
+The decomposition is significantly redundant in shearlet, as the
+downsampling is only applied in the vertical and horizontal directions with no
+anisotropic sub-sampling. For an image of size N N, three-level
+j 2 j(cid:16)1 2 2
+decomposition would result in 2 N (cid:14)2 (N /4) (cid:14)(N /16) coefficients,
+while 2j directional subbands are chosen at the first decomposition level
+(Easley et al 2008).
+As stated by Lim (2010), the discrete shearlet transform has a
+redundancy ratio less than or equal to 2 and shows significant improvement in
+redundancy ratio with O(N2logN) computations. The shearlet approach can
+also be extended to multidimensional (Labate et al 2005) and multiresolution
+analysis (Han et al 2011).
+
+93
+5.3.5 Steerable Pyramid
+The steerable pyramid is a multiscale and multidirectional
+representation similar to a 2D discrete wavelet transform with directional
+subbands of the image. Critically sampled translation-variant schemes such as
+wavelets suffer from instability and aliasing in the presence of noise.
+Steerable pyramids deal with these issues using an overcomplete basis that is
+rotation and translation invariant and optimized for increased orientation
+selectivity (Simoncelli et al 1992, Tzagkarakis et al 2006). As proved by
+E.P.Simoncelli et al (1992), this representation is overcomplete by a factor of
+4K
+(cid:14)1, where K is the number of orientation bands utilized (Raphan &
+3
+Simoncelli 2008). The overcompleteness is very useful in image analysis.
+Translations and rotations of a single function are the basis filters of the
+steerable pyramid. The filter at any orientation can be computed as a linear
+combination of the basis filters (Vo et al 2007).
+Figure 5.4 shows the decomposition scheme of the steerable
+pyramid, where
+HPF Highpass filter
+LPF Lowpass filter
+DF Directional filter
+(cid:315)2 Downsampling by a factor 2
+The image is decomposed into lowpass and highpass subbands and
+decomposition is iterated in the lowpass subband (Saad 2008, Rabbani 2009).
+The spectral decomposition of steerable pyramids for four orientation bands is
+shown in Figure 5.5 where (cid:550) and (cid:550) are frequency variables.
+x y
+
+94
+Figure 5.4 Steerable pyramid decomposition
+Figure 5.5 Spectral decomposition performed by the steerable pyramid
+for K=4
+
+95
+Natural images contain oriented or elongated structures (such as
+lines, edges, and textures), while noise components do not possess any
+preferred orientations. Hence, an image representation based on steerable
+pyramid easily determines whether the structure is due to noise or image.
+Therefore, the steerable pyramid can be effectively used for image
+enhancement and restoration (Simoncelli et al 1992) as it tends to preserve the
+contents of the image representation that correspond to visually significant
+oriented structures in the image.
+5.3.6 Bandelet
+The geometric regularity in images along the edges exhibits an
+anisotropic regularity, but wavelet bases exploit only the isotropic regularity
+of square domains of varying sizes. The bandelet transform exploits
+anisotropic regularity in images by constructing orthogonal vectors that are
+elongated in the direction of maximum regularity. Critically sampled
+orthogonal bandelet bases are obtained from a wavelet bases with an
+additional cascade of orthogonal operators parameterized by the local
+geometry of the image (Mallat & Peyr 2007).
+Bandelet decomposition is derived with a wavelet filter bank
+followed by directional orthogonal filters. Each geometric direction leads to a
+different transform and the optimal set of filters can be found using a best
+basis algorithm (Peyr & Mallat 2005, Maalouf et al 2007). The bandelet
+bases are obtained with a bandeletization of warped wavelet bases, which take
+advantage of the image regularity along the geometric flow. Orthogonal
+bandelet bases are constructed by dividing the image into various regions
+based on parallel geometric flow inside the region.
+
+96
+A fast discrete bandelet (FDB) transform was introduced by Le
+Pennec Erwan and Mallat (2005). This is computed from a fast separable
+wavelet transform along a fixed direction and the image flow lines. The image
+partitioning associated with the FDB transform comprises three phases as
+stated below:
+Phase 1: A resampling that computes the image sample values in each region
+of the partition along the flow lines.
+Phase 2: A warped wavelet transform with a subband filtering along the flow
+lines, which goes across the boundaries of the region.
+Phase 3: A bandeletization that transforms the warped wavelet coefficient
+into computed bandlet coefficients along the flow lines.
+The fast inverse bandlet transform includes the three inverse steps:
+Step 1: An inverse bandeletization that recovers the warped wavelet
+coefficient along the flow lines.
+Step 2: An inverse warped wavelet transform with an inverse subband
+filtering.
+Step 3: An inverse resampling that computes image samples along the
+original grid from the samples that are along the flow lines in each
+region using fast algorithms that implement these three steps, with
+O(N2) operations for an image of N pixels.
+The direct reconstruction of an image from its bandelet coefficients
+leads to blocking effects. Hence, the reconstruction can be performed with the
+classical iterative frame algorithm on the full bandelet frame in order to avoid
+the blocking effect. In addition, it requires an iterative reconstruction
+
+97
+algorithm. Furthermore, a bandelet lifting scheme was proposed (Erwan &
+Mallat 2005) to remove the blocking effects. The bandelet estimator
+outperforms the wavelet estimator in image compression and denoising. The
+quantitative denoising results with the optimized bandelet bases are improved
+significantly over the results obtained with wavelet bases.
+5.3.7 Contourlet
+The conventional wavelet transform is separable and it fails to
+exploit the directional information in natural images because of its limited
+directional selectivity. Contourlet transform overcomes this by introducing
+basis functions which are local, directional, and with multiresolution
+expansion.
+Initially, a wavelet-like multiscale transform is applied, and then, a
+local directional transform is used to gather the nearby basis functions at the
+same scale into linear structures. This representation has two basic building
+blocks namely the Laplacian pyramid (LP) and the directional filter bank
+(DFB) as discussed in Section 3.4.
+A computationally efficient iterative double filter bank structure
+(Figure 5.6) wss proposed (Do & Vetterli 2005, Po & Do 2006),
+which uses LP (Burt & Adelson 1983) to capture the point discontinuities,
+then followed by a DFB (Bamberger & Smith 1992) to connect point
+discontinuities into linear structures as shown in Figure 3.3. Contourlets can
+efficiently approximate a smooth contour at multiple resolutions as they have
+elongated bases at various scales, directions, and aspect ratios. The discrete
+contourlet transform achieves perfect reconstruction with redundancy ratio of
+
+98
+4/3 if the LP and DFB use perfect reconstruction filters. Contourlet frames are
+compactly supported with flexible anisotropy that follows width (cid:167) length2.
+According to Cheng et al (2007a), if M is the length of the FIR
+filter, N is the number of pixels, and L is the levels of decomposition in DFB,
+d
+the number of computations involved in a contourlet transform is
+approximated to(cid:168)
+(cid:167)16
+(cid:14)
+8Ld
+(cid:184)
+(cid:183)
+MN , where the first term is the contribution from
+(cid:169) 3 3 (cid:185)
+the pyramidal filter and the second is from the directional filter.
+Random noise generates a few significant contourlet coefficients
+unlike wavelet representation. Hence, significant denoising performance is
+achieved with simple shrinkage methods on contourlet coefficients (Po & Do
+2006). The contourlet transform is shown to be more effective in recovering
+smooth contours (Varshney 2004, Zhou & Shui 2007, Xiaobo & Jingwen
+2008), both visually as well as in terms of PSNR.
+5.3.8 Multiscale Directional Filter Banks (MDFB) and Fast
+Multiscale Directional Filter Banks (FMDFB)
+Pyramidal directional filter banks (PDFB) or contourlet transform
+discussed above, are computationally efficient while providing a high angular
+resolution. In the literature, a modification to the PDFB was proposed, namely
+the multiscale directional filter bank (MDFB) that has a fine high-frequency
+decomposition (Chan et al 2003). Similar to contourlet, the LP and the DFBs
+are combined in order to support the multiscale property in MDFB. The
+MDFB is redundant, and a number of possible structures are available based
+on the choice of lowpass filter and the number of directional decomposition,
+as in the one proposed by Chan et al (2003). The major advantage of MDFB
+is that, the bandpass images derived from MDFB decomposition do not suffer
+
+99
+from aliasing. According to Cheng et al (2007), MDFB introduces an
+additional decomposition in the high-frequency band and thereby improves
+the radial frequency resolution at a cost of one set of extra scale and
+directional decompositions on the full image size. This results in an increased
+(cid:167)22 14L (cid:183)
+number of computations, approximately(cid:168) (cid:14) d(cid:184)MN where L is the
+d
+(cid:169) 3 3 (cid:185)
+number of DFB levels for the first scale, M is the length of the FIR filters, and
+N is the number of image pixels. In addition, MDFB has higher redundancy
+than contourlet transforms. The over completeness and increased frequency
+resolution of MDFB make it an efficient tool for the applications (Chan et al
+2003) like texture characterization and retrieval.
+A fast and reduced redundancy structure for this MDFB (FMDFB),
+shown in Figure 3.14 was proposed by Cheng et al (2007a). The idea behind
+achieving reduced redundancy and computational complexity is that,
+directional decomposition on the first two scales is performed prior to the
+scale decomposition. This allows sharing of directional decomposition
+between the two scales, thus reducing the computational complexity
+significantly. The resultant scheme has the same redundancy as the contourlet
+transform and 33% reduction in number of computations as compared to
+MDFB. FMDFB exhibits a perfect reconstruction irrespective of the choice of
+lowpass filters. Since the directional decomposition with lower angular
+resolution is performed before scale decomposition, one set of operations for
+directional decomposition with lower angular resolution is saved by sharing
+between the scales. .
+The total number of subband coefficients is the same as the size of
+the original image due to the critically sampled DFB. Therefore, no extra
+computations are introduced by the scale decomposition. The computational
+
+100
+(cid:167)19 8 (cid:183)
+complexity of FMDFB is approximated as (cid:168) (cid:14) L (cid:184)MN where L is the
+d
+(cid:169) 3 3 d(cid:185)
+number of DFB levels for the first scale, M is the length of the FIR filters, and
+N is the number of image pixels.
+5.4 OBSERVATIONS
+The multiscale image representation schemes discussed in
+Section 5.3 have their own distinct characteristics, pros and cons. Even
+though wavelets were proved as an efficient tool for many image processing
+applications, they lack in achieving the directionality, which is a key factor in
+natural images. Hence, wavelets fail in situations where the image details are
+very important. Multiscale image representations are a better choice in
+applications where fine details such as edges, contours, and textures need to
+be preserved. Almost all multiscale transforms are overcomplete with a
+significant redundancy ratio. Even so, some schemes like bandelet and
+FMDFB are quite appealing because of their maximally decimated (critical
+sampling) property. Nevertheless, representations such as Gabor wavelet and
+bandlet do not support perfect reconstruction; hence, the overall
+reconstruction is lossy in nature. Anisotropy is another important feature as
+far as multiscale representations are concerned, and most of them follow the
+parabolic scaling law. A comparison of the salient features of various
+multiscale transforms is shown in Table 5.1.
+From the image denoising perspective, the need for a multiscale,
+multiresolution, and sparse image representation that can preserve image
+details continues to grow. Wavelets were the best tool for denoising because
+of lower computational complexity and effective multiresolution structures.
+Nevertheless, the denoised images have some checkerboard artefacts, mainly
+
+101
+due to the square basis functions. The multiscale transforms discussed in
+Section 5.3 are used to denoise the images. Gabor wavelets perform better
+than conventional wavelets and they require complex reconstruction
+algorithm, therefore do not support perfect reconstruction.
+Ridgelet, curvelet, shearlet, and bandelet induce some artefacts in
+the denoised images. Steerable pyramids are effectively used for image
+enhancement and restoration, as they preserve the details of the image that
+corresponds to visually significant oriented structures in the image. Yet, the
+redundancy ratio increases linearly with the number of orientation banks that
+is undesirable. In spite of a redundancy ratio of 1.33, contourlet transforms
+are shown to be more effective in recovering smooth contours in images, both
+visually as well as in terms of PSNR. The key advantage of contourlet-based
+denoising is that, it can use simple thresholding schemes to apply on
+contourlet coefficients. Even though better frequency resolution is achieved at
+the cost of increased computational complexity, the denoising performance of
+MDFB is similar to that of the contourlet transform.
+FMDFB is better than the multiscale transforms discussed in terms
+of overcompleteness and computational complexity. It is an orthogonal
+scheme with elongated shaped support, and the reconstruction is perfect
+irrespective of the filters used. As it is evident from the proposed work, the
+FMDFB outperforms conventional wavelet and contourlet-based denoising,
+visually and in terms of PSNR. Even so, large number of FMDFB subbands at
+finer decomposition scales can complicate the denoising process and FMDFB
+can be applied only for square images of dyadic size (integer power of two).
+
+102
+Table 5.1 Comparison of salient features (orthogonality, basis function, reconstruction, overcompleteness, and
+computational complexity) of various multiscale transforms. Unless specified, J is the level of decomposition, K
+is the number of orientation bands, N is the number of image pixels, and M is the length of the FIR filters
+Multiscale
+Basis Over Computation
+representation Orthogonality Reconstruction
+function completeness complexity
+/ characteristics
+1 (critically
+Wavelet Orthogonal Square Perfect O(N)
+sampled)
+Gabor wavelet Non-orthogonal Gaussian Not exact Overcomplete O(N log N)
+Weakly Fixed aniso-
+Ridgelet Perfect 4 O(N2log(N))
+orthogonal tropy
+16J+1
+Variable O(N2log N) for
+Curvelet Near orthogonal Perfect 7.8 (Fast
+anisotropy N N image
+curvelet)
+Shearlet Parabolic
+Orthogonal Stable 2 O(N2logN)
+scaling
+Steerable Gaussian
+Non-orthogonal Perfect 4K/3+1 O(N logN)
+pyramid
+
+103
+Table 5.1 (Continued)
+Multiscale
+Over Computation
+representation / Orthogonality Basis function Reconstruction
+completeness complexity
+characteristics
+Elongated Small approxi- 1 (critically O(N3/2) to
+Bandelet Orthogonal
+shape mation error sampled) O(N)
+Contourlet Orthogonal
+Elongated
+Perfect 1.33 (cid:168)
+(cid:167)16
+(cid:14)
+8
+L (cid:184)
+(cid:183)
+MN
+shape (cid:169) 3 3 d(cid:185)
+MDFB Orthogonal
+Elongated
+Perfect 1.33 (cid:168)
+(cid:167)22
+(cid:14)
+14
+L (cid:184)
+(cid:183)
+MN
+shape (cid:169) 3 3 d(cid:185)
+1
+FMDFB Orthogonal
+Elongated
+Perfect (critically (cid:168)
+(cid:167)19
+(cid:14)
+8
+L (cid:184)
+(cid:183)
+MN
+shape (cid:169) 3 3 d(cid:185)
+sampled)
+
+104
+5.5 CONCLUSION
+The various multiscale image representation schemes such as
+Gabor wavelets, ridgelet, curvelet, steerable pyramid, shearlet, contourlet, and
+multiscale directional filter banks are discussed in this chapter with a focus on
+image denoising. Also the features of these transforms such as orthogonality,
+basis function, reconstruction, overcompleteness, and computational
+complexity are analysed. From the analysis, it is concluded that each of the
+representations possesses its own merits and demerits. The trade-off among
+the several features of these multiscale representations can be considered
+before choosing a multiscale representation for a particular application. In
+image denoising point of view, the representations that can preserve fine
+details such as edges would be preferred because the fine details describe the
+essential features that are required for applications such as image analysis. In
+addition, the computational complexity can also be taken into account as it
+aids for real-time image processing and analysis.

@@ -1,0 +1,409 @@
+107
+CHAPTER 5
+CLUSTERING THE WEB RESULTS USING ENHANCED
+K-MEANS ALGORITHM
+5.1 INTRODUCTION
+Clustering of web search results is an attempt to organize the
+websites into a number of relevant groups. For this process, only documents
+that match the query are considered while forming the topical groups.
+Clustering is performed after the searching process is applied on the resulting
+documents of the user query (Wen et al 2001). Although there have been a lot
+of ranking algorithms proposed to improve the searching effectiveness, it
+increases the resultant Web data volume in huge amount based on the
+attributes of the documents, that is processed and grouped by the various
+clustering algorithms. Clustering of web search results was first introduced in
+the Scatter-Gather system. The clustering process forms the resultant clusters
+based on the contents and the links of the document. Aiming at solving this
+problem, researchers proposed to cluster the search results, in which the
+search results are clustered in terms of several topics, with each topic
+containing some related Web pages.
+Traditional clustering approaches only consider the textual
+relevance between query terms. A clustering algorithm performs well if points
+that are similar are assigned the same cluster and points that are dissimilar are
+assigned to different clusters (Ravi Kannan et al 2004). To partially overcome
+this problem, query expansion and query refinement techniques are
+commonly applied with WorldNet. For this purpose, researchers use more
+
+108
+comprehensive resources, the encyclopedia Wikipedia, as the basis for query
+refinement. Capturing user query context is severely slowed down by the fact
+that user preference varies in time. With an enormous growth of the Internet it
+has become very difficult for the users to find relevant documents. The
+proposed algorithm is easy to implement, requiring a simple data structure to
+keep some information in each iteration and it is used in the next iteration
+(Taher Niknam et al 2011). Based on the experimental results the proposed
+scheme improves the computational speed of the k-means algorithm by the
+magnitude in the total number of distance calculations and the overall time of
+computation. Moreover, the internal relationships among the documents are in
+the search results that are rarely presented and are left for the user. In
+response to the user s query, currently available search engines return a
+ranked list of documents along with their partial content called snippets. If the
+query is general, it is extremely difficult to identify the specific document
+which the user is interested. Hence the users are forced to shift through a long
+list of off-topic documents (Shi Yu et al 2011).
+The most natural way of obtaining user s subjective information
+and preferences is by using models that incorporate online learning from the
+user interactions with the search engine. The basic idea for this model is to
+integrate the relevance feedback loop into the interaction between the system
+and the user. The concept of relevance feedback is based on the analysis of
+the user deciding decisions and preferences (Ashish Kathuria et al 2010,
+Shraddha Shukla & Naganna 2014). K-means is an iterative algorithm in
+which clusters are built around K central points, called centroids. The
+algorithm starts with a random set of centroids and assigns each object to its
+closest centroid. Then, repeatedly, for each group, based on its members, a
+new central point is calculated and objects assigned to their closest centroids.
+The objects are usually described by sets of numerical attributes K, which is a
+parameter of the algorithm and must be known before the clustering starts.
+
+109
+The algorithm finishes when no object reassignments are needed or when
+certain amount of time elapses (Abdul Nazeer & Sebastian 2009).
+The K-means clustering algorithm is composed of the following steps:
+1. Place K points into the space represented by the objects that are
+being clustered. These points represent initial group centroids.
+2. Assign each object to the group that has the closest centroid.
+3. When all objects have been assigned, recalculate the positions of
+the K centroids.
+4. Repeat steps 2 and 3 until the centroids no longer move. This
+produces a separation of the objects into groups from which the
+metric to be minimized can be calculated.
+Figure 5.1 Various cluster results
+In this Figure 5.1, the result of k-means clustering contradicts the
+obvious cluster structure of the dataset. The small circles are the data points,
+the four ray stars are the centroids. The tendency of k-means to produce equi-
+sized clusters leads to bad results; the number of clusters in k is an invalid
+output parameter. An inappropriate choice of datasets for k may yield poor
+
+110
+results. Hence for clustering the online dataset, enhanced k-means algorithm
+is more suitable than k-means algorithm. Here the choice of the optimal value
+for the parameter keywords ultimately depends on the users preferences
+(Dawid Weiss & Jerzy Stefanowski 2003, Chandramouli et al 2008).
+The organization of this chapter is as follows: Section 5.2
+discusses about the proposed algorithm for clustering. Section 5.3 discusses
+about the performance of proposed algorithm based on the experimental
+results. Section 5.4 concludes the work and discusses the scope for future
+work.
+5.2 PROPOSED ALGORITHM
+The proposed algorithm is done after five phases that are processed below.
+A. Preprocessing
+1: D input documents (or snippets)
+2: for all d D do
+3: perform text segmentation of d; {Detect word boundaries etc.}
+4: if language of d is recognized then
+5: apply stemming and mark stop-words in d;
+6: end if
+7: end for
+Description: Here the input documents are received as snippets and the word
+boundaries are detected by applying stemming and mark stop-words.
+
+111
+B. Frequent Phrase Extraction
+8: concatenate all documents;
+9: Pc discovers complete phrases;
+10: Pf p: {p Pc ^ frequency (p) > Term Frequency Threshold};
+Description: Here all documents are concatenated and complete phrases are
+discovered by obtaining frequency terms.
+C. Cluster Label Induction
+11: A term-document matrix of terms not marked as stop-words and with
+frequency higher than the Term Frequency Threshold;
+12: U, V SVD (A);
+{Product of SVD decomposition of A}
+Description: The term document matrix is marked with stop-words and higher
+frequencies are composed to a single value. The terms are phrased as matrix
+and clusters are labeled by enhanced k-means. Calculating the cosine
+similarities between the cluster label and the one with highest score among
+similar labels is chosen.
+D. Enhanced k-means
+D = {d , d , d ,..., d,..., d } // Set of n data points.
+1 2 3 i n
+d = { x , x , x ,..., x,..., x } // Set of attributes of one data point.
+i 1 2 3 i m
+13: In the given dataset D, if the data points contain both positive and
+negative attribute values then convert the negative values to positive values
+by subtracting it from initial data points and then go to next step.
+14: Find the minimum attribute value in the given dataset D.
+
+112
+15: For each data point attribute, subtract the data point value from the
+minimum attribute value.
+16: For each data point calculate the distance from origin.
+17: Sort the distances obtained from the data point s accordance with the
+distances.
+18: Partition the sorted data points into k equal sets.
+19: In each set, take the middle point as the initial centroid.
+20: Compute the distance between each data point, d (1 <= i<= n) and for all
+i
+the initial centroids, c (1 <= j <= k).
+j
+21: Repeat steps 22 through 27 until the convergence criteria is met (finding
+the distance between each data point and centroids)
+22: For each data point d, find the closest centroid c and assign d to cluster j.
+i j i
+23: Set ClusterId[i] =j. // j: Id of the closest cluster.
+24: Set NearestDist[i] = d (d, c).
+i j
+25: For each cluster j (1 <= j <= k), recalculate the centroids (for better
+cluster formation).
+26: For each data point d perform step 27.
+i
+27: Compute its distance from the centroid of the present nearest cluster.
+
+113
+If this distance is less than or equal to the present nearest distance, the data
+point stays in the same cluster Else for every centroid c (1<=j<=k) compute
+j
+the distance d (d , c).
+i j
+Description: If the dataset contains negative value attributes then
+transforming all data points in the dataset to the positive space is done by
+subtracting the minimum attribute value from each data point attribute in the
+given dataset. In the proposed enhanced algorithm, the transformation is
+required to calculate the distance from origin to each data point in the dataset.
+In the next step, for each data point, the distance from origin is calculated.
+Then, the original data points are sorted in accordance with the sorted
+distances. After sorting, the sorted data points are partitioned into k equal sets.
+In each set, the middle point is taken as the initial centroid. These initial
+centroids lead to better unique clustering results.
+E. Cluster Content Discovery
+28: for all L Cluster Label Candidates do
+29: create cluster C described with L;
+30: add to C all documents whose similarity to C exceeds the Snippet
+Assignment Threshold;
+31: end for;
+32: put all unassigned documents in the Others group;
+Description: Documents are assigned to column matrix by vector space
+model, the document is assigned with the cluster and the remaining is put in
+others group. At last, the snippet assigned documents are retrieved for input.
+
+114
+F. Final Cluster Formation
+33: for all clusters do
+34: cluster score label score IICII;
+35: end for
+36: End
+Description: Here C is the number of documents assigned to cluster. The
+clusters are displayed with high score by calculating cluster score formulae.
+5.2.1 Clustering Method
+A. Preprocessing
+The aim of the preprocessing phase is to prune from the input of all
+characters and terms that can possibly affect the quality of group descriptions.
+Text filtering removes html tags, entities, non-letter characters except for
+sentence boundaries. Each snippet language is identified and finally processes
+the appropriate stemming and stop words removal. The preprocessing phase is
+automatically generated and summarized of the original documents and hence
+it is usually very small in one or two sentences.
+B. Frequent Phrase Extraction
+This work uses the SVD-decomposed term document matrix to
+identify abstract concepts and single subjects or groups of related subjects that
+are collectively different from other abstract concepts. To be a candidate for a
+cluster label, a frequent phrase or a single term must:
+
+115
+ Appear in the input documents at least certain number of times (term
+frequency threshold)
+ Not cross sentence boundaries
+ Be a complete phrase
+ Not begin or end with a stop word.
+C. Cluster Label Induction
+The frequent phrases and single frequent terms that exceed the
+term frequency thresholds are used for cluster label induction. There are three
+steps to this: term-document matrix building, abstract concept discovery, and
+phrase matching and label pruning. The term-document matrix is constructed
+out of single terms that exceed a predefined term frequency threshold. Weight
+of each term is calculated using the standard term frequency. The SVD
+method is applied to the term-document matrix to find its orthogonal basis. As
+discussed earlier, vectors of this basis SVD s matrix represent the abstract
+concepts appearing in the input documents in the phrase matching and label
+pruning step, where group descriptions are discovered, relies on an important
+observation that both abstract concepts and frequent phrases are expressed in
+the same vector space and the column space of the original term-document
+matrix A. Thus, the classic cosine distance can be used to calculate how a
+nearest phrase or a single term is to an abstract concept. Here matrix size is,
+t (p+t) where t is the number of frequent terms and p is the number of
+frequent phrases. It can be easily built by treating phrases and keywords as
+pseudo-documents (Hua He et al 2013) and using one of the term weighing
+schemes.
+
+116
+D. Enhanced K-means
+This proposed method is used to find better initial centroids and it
+also provides an efficient way of assigning the data points to the suitable
+clusters. The transformation is required, because in the proposed algorithm,
+there is a need to calculate the distance from origin to each data point in the
+dataset. This method ensures the total mechanism of clustering is obtained in
+O(n log n) time without loss of the correctness of clusters. This approach does
+not require any additional inputs like threshold values. The proposed
+algorithm produces more accurate unique clustering results.
+E. Cluster Content Discovery
+In the cluster content discovery phase, the classic vector space
+model (VSM) is used to assign the input documents to the cluster labels
+induced in the previous phase. In a way, the input document set is re-queried
+with all induced cluster labels. The assignment process resembles document
+retrieval based on the VSM model. A matrix Q is defined, in which each
+cluster label is represented as a column vector. Let C = QTA, where A is the
+original term-document matrix for input documents. This way, element c of
+ij
+the C matrix indicates the strength of membership of the jth document to the ith
+cluster. A document is added to a cluster if c exceeds the Snippet
+ij
+Assignment Threshold, yet another control parameter of the algorithm.
+Documents not assigned to any cluster end up in an artificial cluster called
+other clusters.
+F. Final Cluster Formation
+Finally, clusters are sorted for display based on their score,
+calculated using the following simple formula: C score = label score kCk,
+where kCk is the number of documents assigned to cluster C. The scoring
+
+117
+function, although simple, prefers well-described and relatively large groups
+over smaller, possibly noisy ones. The cluster merging strategy or hierarchy
+induction strategy is not included in this algorithm.
+5.3 PERFORMANCE ANALYSIS AND DISCUSSION
+The proposed algorithm is implemented in JAVA based system
+with MySQL database. For this implementation process economics domain
+dataset is used for testing the proposed algorithm with existing one. The
+dataset contains the collection of 1000 different websites with snippets in
+each web source. The clustering results are summarized in Table 5.1.
+Table 5.1 Cluster result for the user query of economics policies in
+India 
+No. of websites
+Cluster
+Cluster Name under the
+No.
+cluster
+1 Political policies 11
+2 Country policies 10
+3 Economic reforms 9
+4 Indian economy 7
+5 New economic policy 8
+6 Business policy 8
+Various types of user queries are processed into the economics
+domain and summarized the final results in Table 5.2. The query processing
+time and the accuracy of the results are the two main factors to evaluate the
+efficiency of the two methods. The query processing time includes the query
+processing and clustering time exhibits the query results.
+
+118
+Table 5.2 Comparison results for processing time and accuracy
+Accuracy % Processing Time
+User Query in No. of
+Enhanced K-means Enhanced K-means
+Economics Websites
+K-means Algorithm K-means Algorithm
+Domain processed
+Algorithm Algorithm
+Importance of 35 38
+200 sites 96% 92%
+Economics Seconds Seconds
+Best Economic
+39 41
+Industry in 400 sites 92% 88%
+Seconds Seconds
+India
+Different
+41 43
+Meaning of 600 sites 85% 71%
+Seconds Seconds
+Economics
+Definition of 44 46
+800 sites 80% 68%
+Economics Seconds Seconds
+Top most
+economic 47 49
+1000 sites 72% 63%
+industry in Seconds Seconds
+India
+The graph in Figure 5.2 shows the processing time for clustering
+the websites based on the user query of both methods. The y axis shows the
+time taken for query processing and clustering the websites and x axis shows
+the number of websites participated in the query process.
+Generally accuracy is calculated based on the value of true positive
+and true negative results. Here the enhanced k-means algorithm used the
+centroid point by reassigning initial value for nearest data points
+continuously. For each query, minimum of two centroid points are included
+with actual data points for accuracy. The accuracy of result using modified
+lingo algorithm is calculated based on,
+
+119
+ K1 K2 K3
+Accuracy =
+N
+Where, k1 is the number of websites retrieved based on initial
+centroid value and k2, k3 are number of websites retrieved based on
+reassigned centroid values for each cluster. N is the total number of web sites
+in given data set.
+Processing Time Comparison
+60
+)
+s
+d 50
+n
+o
+c
+e
+s
+n
+40
+i
+(
+e m 30
+iT
+Enhanced K-means
+g
+n 20 Algorithm
+is
+s K-means Algorithm
+e
+c o 10
+r
+P
+0
+200 400 600 800 1000
+Number of Websites
+Figure 5.2 Processing time comparison for enhanced K-Means vs.
+K-Means algorithm
+The graph in Figure 5.3 shows the accuracy of cluster results based
+on the user query of both methods. The y axis shows the accuracy percentage
+for query result and x axis shows the volume of dataset for the query process.
+
+120
+Enhanced K-means Algorithm K-means Algorithm
+96
+92 92
+88
+e 85
+g 80
+a
+t n 71 68 72
+e
+c 63
+r
+e
+P
+y
+c
+a
+r
+u
+c
+c
+A
+200 400 600 800 1000
+No. of Web Sites
+Figure 5.3 Accuracy of results comparison for enhanced K-Means vs.
+K-Means algorithm
+5.4 CONCLUSION
+One of the most popular clustering algorithms is k-means, but in
+this method the quality of the final clusters relies heavily on the initial
+centroids, which are selected randomly. Moreover, the k-means algorithm is
+computationally very expensive with respect to query cost. The enhanced
+method also chooses the initial centroids based upon the random selection,
+but it is very sensitive to the initial starting points and it produces the unique
+clustering results. In this less similarity based clustering method the initial
+cluster centers will not be selected randomly, so the accuracy of the result will
+be high. The experimental results show that the proposed algorithm provides
+better results for various sizes of datasets. In the proposed method the suffix
+sorting process reduces the running time of the proposed algorithm.
+Especially in case of web snippets, proposed algorithm is very effective for
+thematic filtering and removes the redundant results.

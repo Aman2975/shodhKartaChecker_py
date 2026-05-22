@@ -1,0 +1,826 @@
+Chapter 3
+Various Attacks on Text Based CAPTCHA
+This chapter discusses different types of attacks on Text based CAPTCHAs (TBCs) of
+various websites reported in literature. Initially, generation process of TBCs is
+discussed so as to get knowledge of defending techniques employed with TBCs.
+Depending on type of defending techniques, the existing attacks are designed and
+TBCs are cracked. Most of the attacks discussed here are based on defending
+techniques of segmentation resistant TBCs due to its robustness.
+3.1 Generation process of various types of TBCs
+To attack a particular system, it is essential to consider the generation process of a
+system, the behavior of a system and its vulnerabilities. Initially, we studied steps of
+the generation process, as explained below, which in turn resulted in the collection of
+data samples and observation of TBCs. The observations help to determine the
+vulnerabilities as well as to categorize TBCs.
+When designing defensive TBC techniques, a good TBC system should give
+consideration to both computer security and human-friendliness. In practice, balancing
+these two needs, which are in opposition to one another, is quite difficult [32]. While
+studying the generation process of well-known TBC systems, we collected more than
+2800 images of different CAPTCHA providers and CAPTCHA users from their
+websites, as there was no access to code base generation of TBCs. TBC image is
+generated using a random text generator having 5-7 characters and the noise is added
+to the background after characters are transformed as shown in Figure 3.1. The
+observations of these samples show that many well-known websites have different
+security techniques at preprocessing, segmentation and character recognition layers.
+The observations listed in Table 3.1 supported us to find vulnerabilities. As mentioned
+in [9], anti-recognition techniques are the techniques that aim at preventing the
+recognition of individual characters. The anti-segmentation techniques are the
+techniques that aim at preventing the solver from splitting the characters in TBC and
+thus in turn make segmentation harder. The TBCs which deploy such types of
+techniques are called as segmentation resistant TBCs [9]. On these parallel lines, we
+have defined anti-preprocessing, anti-segmentation and anti-character recognition
+39
+
+techniques. The TBCs of different websites such as Income Tax (I-Tax) employs
+heuristics in the form of a mesh of wavy lines whereas Ebay employs noise in the form
+of arcs. The TBCs of website CAPTCHA.net has noise in the form of dots whereas
+PHP CAPTCHA has a mesh of straight lines along with an arc passing through
+colorful characters. The observation shows that most of the TBCs deploy anti-
+preprocessing techniques such as a mesh of lines, dots, arcs, color, variations in
+representation of characters such as hollow characters, characters embedded in the
+chess board form and a single character having multiple colors. Such TBCs have fixed
+number of characters which can be explored to identify the exact position of the
+characters and thus helpful in attacking TBCs. Apart from these, few websites such as
+Botdetect doesn't have space between characters. There are variations in anti-
+segmentation techniques of different websites such as CAPTCHAs.net,
+Spamprotect.net has unaligned fixed number of characters with spacing between
+characters, whereas CAPTCHAcreator and ReCAPTCHA have no spacing between
+characters with variable length making segmentation of characters in TBC difficult.
+Thus we have considered spacing between characters along with its variation in length,
+width and thickness as anti-segmentation techniques. Most of the websites have anti-
+character recognition techniques such as multiple fonts, the combination of uppercase,
+lowercase and digits. In addition to these, the recent TBCs have blurred and tilted
+characters. Although the security of these TBCs is increased by these defensive
+techniques, the human-friendliness of them is decreased. Accordingly, many
+researchers are trying to find other useable principles which will help human users to
+pass a TBC test more easily, while still presenting difficulties to automated programs
+[40] [41] [68].
+Random text Transformation Add Background Human Human enters
+generator (wraping or tilt) and Noise interprets image text
+Figure 3.1 TBC generation process.
+40
+
+3.2 Behavior of a TBC
+A TBC mechanism resembles a challenge-response protocol system from the web
+security point of view. The authentication is performed in four steps as mentioned
+below:
+i) Initialization: The user initiates the process and has to be authenticated.
+ii) TBC Challenge: The server generates a challenge in the form of a TBC and
+issues it to the user.
+iii) User Response: The user enters the text hidden in TBC challenge and
+returns it to the server.
+iv) Verification: The server verifies the user response. If the response is
+correct; then server grants access to the user otherwise rejects the
+transaction.
+The TBC image is issued to the user either by two options. The first option is as
+mentioned above wherein the server can generate the image and include it in the initial
+request for the login and registration form. Since there is no secure way to transmit the
+solution in the same Hyper Text transfer Protocol (HTTP) GET message the server
+would have to remember whom it submitted the TBC to and the solution and also
+perform the TBC validation.
+As an alternative, the server generally posts the form with an image link that point to
+another script file [38]. When the browser parses the Hyper Text Markup language
+(HTML) form statements, it immediately tries to retrieve the image by getting the
+script Uniform Resource Locator (URL). The script is then responsible to return the
+image to the web browser and posts a cookie to the machine containing the calculated
+hash value. Under such scenario, it is possible that the text in the cookie file can be
+replaced with the new hash value by a hacker and then he submits the form. Now the
+string that he used to calculate the hash to the server is presented. The server allows
+the hacker access once he performs the hash calculation, verifies that the hash
+matched. To prevent this intrusion, at the server side TBC systems append the random
+string with some unique key or identification number that only the server knows.
+Similarly, during validation, the system appends the TBC solution that the user
+submitted with the same key. Now the hacker is unable to produce his own bogus
+string-hash combinations as he doesn t have the unique key. Once the user enters the
+TBC solution and submits the form, the server calculates the hash based on the user
+input and retrieves the cookie containing the hashed solution. If the two values match,
+41
+
+server grants access to the user otherwise the registration process fails just as if the
+user had missed an input or typed an illegal input into the personal information fields.
+With its frequent usage, now a day s, TBCs have become an effective mechanism to
+prevent Voice over Internet Protocol (VoIP) Spam, dial attacks, DOS attacks and so on
+[6]. However, the TBCs have been gradually facing the risk of being attacked by
+automated software or malicious programs for example, many experiments have
+shown that the TBCs of websites such as Microsoft, Yahoo, Google and
+CAPTCHA.net has been cracked in different degree [37] [42] [43] [47]. The
+following section describes various attacks carried on various versions of TBCs since
+2004.
+Table 3.1: Observations of CAPTCHA provider websites
+Sr.No. CAPTCHA provider CAPTCHA Observations
+websites
+1 Re-CAPTCHA Consist of connected and disconnected
+Characters.
+Consist of upper, lower case letters and digits.
+Connected characters are tilted and wavy.
+Consist of variable character length.
+2 Captchas.net Consist of disconnected but unaligned tilted characters.
+Consist of dotted noise in the background.
+Consist of only lower case letters.
+Consist of fixed length which is 6.
+3 PhpCaptcha.org Consist of disconnected but unaligned characters.
+Consist of arcs and vertical and horizontal lines as noise
+in background.
+Consist of only uppercase characters and digits.
+Consist of fixed length of 4.
+4 Webspamprotect.com Consist of disconnected and tilted characters.
+Consist of only upper case letters.
+Consist of fixed length which is 6.
+No noise in background.
+5. Snaphost.com Consist of disconnected characters.
+Consist of uppercase letters and digits.
+Consist of fixed length which is 5.
+Consist of dotted noise in the background.
+6. Captchacreator.com Consist of disconnected and tilted characters.
+Consist of upper case and lower case letters and digits.
+Consist of variable length.
+42
+
+No noise in background.
+Consist of hollow characters in some TBCs.
+7. Mollom.com Consist of disconnected but unaligned characters.
+Consist of upper case and lower case letters and digits.
+Consist of fixed length which is 5.
+Consist of hollow characters in some CAPTACHAs.
+Consist of arcs as noise in the background.
+8. Botdetect CAPTCHA Consist of connected characters and disconnected
+characters with single character having multiple colors.
+Consist of uppercase letters and digits.
+Consist of fixed CAPTCHA length which is 5.
+Consist of arcs and dots as noise in the background.
+The characters embedded in chess board form do not
+touch to first row and column of the image.
+9. Textdisguise.com Consist of disconnected characters.
+Consist of upper case and lower case letters.
+Consist of variable CAPTCHA length.
+Consist of arcs, lines and dots as noise in background.
+10. Thecaptcha.com Consist of disconnected and unaligned characters.
+Consist of uppercase letters and digits.
+Consist of fixed length which is 5.
+Consist of arcs as noise in the background.
+11. Ajax Captcha Consist of disconnected and hollow characters.
+Consist of only upper case letters.
+Consist of fixed length which is 5.
+12. Protectwebform.com Consist of disconnected characters.
+Consist of only lower case letters.
+Consist of arcs as noise in the background.
+Consist of variable length.
+13. PUREMANGO.CO.UK Consist of disconnected and tilted characters.
+Consist of lower case and upper case letters.
+Consist of variable length.
+43
+
+14. Cryptographp.com Consist of disconnected and unaligned characters.
+Consist of lower case and upper case letters.
+Consist of fixed length which is 4.
+Consist of arcs and dots as noise in background.
+15. Opencaptcha.com Consist of disconnected characters.
+Consist of lower case letters and digits.
+Consist of variable length.
+Consist of arcs and dots as noise in the background with
+light background and dark foreground.
+3.3 Breaking of EZ-Gimpy and Gimpy TBCs based on Shape Context matching
+The initial version of TBCs designed at Carnegie Mellon University (CMU) for (and in
+collaboration with) Yahoo website is called as Gimpy which is based on word
+recognition in the presence of clutter. The task is to identify 3 of the approximately 7
+words in a cluttered image whereas EZ-Gimpy involves only a single word. The
+dictionary based on Ogden s basic English is referred for selection of the words used
+in Gimpy. Mori et. al. [47] are the first researchers to defeat EZ-Gimpy and Gimpy
+TBCs based on shape context matching.
+To deal with the problem of deformable matching algorithm to a large database of
+models, Mori et al. [47] described a two stage approach to object recognition, namely
+Fast pruning and Detailed matching, helpful in defeating EZ-Gimpy and Gimpy TBCs.
+Fast pruning
+Based on representative shape contexts, one should be able to quickly retrieve a small
+set of likely candidate shape and location pairs from a potentially very large collection
+of stored shapes for a given query image. The matching process is carried out by
+following manner.
+For each of the known shapes , a large number s (about 100) of shape contexts
+{ } is computed.
+For query image Q, r sample points from the image are randomly selected and r
+number of representative shape contexts is computed.
+The distance between Q & is computed using equation 3.1
+)
+D(Q, ) = 
+)
+(3.1)
+Where ) )
+44
+
+is a normalizing factor that measures how discriminating the representative shape
+context is and given by equation 3.2.
+)
+= 
+)
+(3.2)
+| |
+The ones with the smallest distances for each of the known shapes are considered as
+the best k representative shape contexts. This set of indices is referred .
+Detailed matching
+Once a small set of candidate shapes is retrieved, an accurate matching procedure is
+performed to find the best matching shapes to the query image. A deformable template
+approach is used in detailed matching stage. Here, a query shape is compared to a
+candidate model shape by attempting to deform the model into alignment with the
+query shape. This is implemented using iterations of correspondence through shape
+context matching and deformation. Along with the shape context distance, a cost for
+performing this deformation is used as the matching cost between the model and the
+query. The two algorithms are developed. The first algorithm takes a bottom-up, parts-
+based approach, finding characters first and using the lexical information to decide
+which characters can be formed into words at a later stage. The second algorithm uses
+a holistic approach and tries to find words immediately.
+3.4 Attack to defeat anti-preprocessing techniques
+The Chellapella and Simard [40] aimed at an automatic process for breaking TBCs of
+websites namely Yahoo v1, Yahoo v2, Mailblocks, MSN, Register.com, Ticketmaster
+and Google, with minimum human intervention, using machine learning technique.
+The TBCs of mentioned websites had variations in anti-preprocessing techniques as
+shown in Figure 3.2. The process of breaking TBC is as shown in Figure 3.3. The
+original TBC image is converted to gray scale followed by converting to binary image
+having only two
+(a) (b) (c)
+(A)
+45
+
+(B)MSN (C)Register.com
+(D) Yahoo V1.2/Ez-Gimpy (E) Yahoo V2
+(F)Ticketmaster.com (G) Google
+Figure 3.2: TBCs of various websites A) Yahoo v1.1Gimpy a) no mesh b) black mesh c) white mesh
+B) MSN C) Register.com D) Yahoov1.2 EZ-Gimpy E) Yahoo v2 F) Ticketmaster.com G) Google
+Identification Recogni
+Conversion Erosion Character
+of largest Separated zed
+TBC of TBC Binary and Clean connected Characters recognition Charact
+image imag e i n t o image Dila ti o n image using
+components ers
+two valued process machine
+(Image
+image (Image learning
+labeling)
+opening) technique
+Figure 3.3: Process of breaking TBC
+values and enlarging it. For each website, the image is preprocessed to get a clean
+image based on variations in anti-preprocessing techniques. The EZ-Gimpy TBCs had
+varieties in the representation of backgrounds with limited number (600) of words
+which means that a random guess attack would get a success rate of 1 in 600. To
+overcome random guess attack, Yahoo introduced their second version with a
+combination of uppercase, lowercase letters and digits from August 2000. The Google
+TBC was unique due to warping of images as a means of distorting the characters,
+arranging closed to one another and following a curved baseline.
+In case of EZ-Gimpy TBCs, the horizontal and vertical straight line pixels that don t
+have adjacent pixels are removed whereas for Ticketmaster TBCs the dilation-erosion
+combination is implemented to remove slanting lines as well as any thin objects. The
+erosion process erases the character border pixels one at a time where as dilation
+mends borders one pixel at a time [66]. The dilation-erosion combination is called as
+image opening. Yahoo v2 had border which was removed initially, followed by
+dilation-erosion combination to get a clean image.
+46
+
+The position of characters is identified by the image labeling step and characters are
+recognized using machine learning techniques. The position of characters is located
+based on identification of the largest connected component close to TBC character
+size. It was observed that till 2004, a single constant color (black) was used for
+foreground even though there was a change in background color and the length of
+characters embedded in TBC image was fixed. These facts were utilized to find largest
+connected components corresponding to character length and eliminate other
+connected components. Thus the characters were separated in TBCs of websites such
+as Yahoo v1, Yahoo v2, MSN (before April 28th 2004), Register.com, Ticketmaster
+and Google in 2005. In case of TBCs of website such as Mailblocks, the largest
+connected components were broken down into two or three components, if they are
+less than character length. If the length exceeds, then the broken components were
+merged.
+The recognition engine implemented is based on neural networks [53] [39]. It yielded
+a 0.4% error rate on the Mixed National Institute of Standards and
+Technology database (MNIST) database, uses little memory, and is very fast for
+recognition. [40]
+3.5 Pixel Count Attack
+In 2006, a publicly available web service Captchaservice.org, the sole purpose of
+which was the generation of TBC challenges; deployed four schemes of TBCs based
+on a technique of random-shearing distortion. In random-shearing distortion the pixels
+in each column of the image are translated up or down by an amount that varies
+randomly yet smoothly from one column to the next [36]. Then to each row of pixels,
+the same kind of translation is applied with a smaller amount of translation on average.
+The main difference between these schemes was the alphabets used as well as the
+length of text allowed in each challenge as shown in Figure 3.4. For example, two
+schemes used uppercase letters with length of characters embedded in the image was
+six while other scheme used only numbers, which could be up to 7 digits. The next
+scheme was designed to accept any user-supplied string of utmost 15 characters that
+consisted of digits and uppercase and lower-case letters. A careful examination of
+TBCs resulted into the observation that although a character was distorted into a
+different shape each time, it (almost always) consisted of a constant number of
+foreground pixels. The TBC challenge used only two colors where challenge text is a
+foreground color.
+47
+
+Figure 3.4: Four schemes of CAPTCHAservice.org
+The pixel count attack [19] designed based on above two observations is as follows:
+1. Build a character pixel count lookup table for the alphabet set used in a
+scheme.
+2. Convert TBC image into a binary image with the use of threshold method.
+3. Remove small noise dots by counting number of pixels. If pixel count is much
+smaller than any legitimate character pixel count, then remove it considering as
+a noise.
+4. Divide the image into multiple segments with the Color filling segmentation
+algorithm. The Color filling segmentation algorithm is explained in a later
+section 3.5.2.
+5. Count the number of foreground pixels in each segment.
+6. Search the corresponding pixel count in the lookup table to identify each
+candidate character. If a pixel count cannot be found in the table, it is very
+likely that the corresponding segment is just a component of a broken
+character. Combine this segment with its left and right neighbor segments
+respectively and the combination that returns a meaningful result in the lookup
+table will be treated as a single character. When both combinations are likely,
+randomly select one of them.
+7. Analyze the geometric layouts for the characters with identical pixel counts
+such as J and L , K and O , and P and V .
+3.6 Attack on segmentation-resistant TBCs
+3.6.1 Projection based segmentation attack
+Segmentation is a much more difficult problem than Recognition since machine
+learning algorithms can efficiently solve the recognition problem [40]. To make
+segmentation difficult; a new version of TBC was deployed by website such as MSN
+Passport for Hotmail registrations (www.hotmail.com) as well as by Yahoo as shown
+in Figure 3.5. To make TBCs segmentation resistant; the clutter in the form of random
+arcs of different thickness categorized as Non-intersecting thick arcs and Intersecting
+thin arcs were added in the background. The Non-intersecting thick arcs were the same
+color as characters in a TBC image and their thickness was the same as the thick
+48
+
+portions of characters. To maintain the usability of TBC, they were not directly
+intersecting with any characters. The Intersecting thin arcs were the same color as
+characters in a TBC image; their thickness was less than Non-intersecting thick arcs,
+but sometimes it could be equal to the thin portions of characters. They used to
+intersect with thick arcs, characters or both [25]. Such intersection of arcs and
+characters confused state of the art segmentation methods provided strong
+segmentation resistance. The segmentation algorithm [40] failed in identifying two or
+more characters intersecting with arcs.
+Figure 3.5: Segmentation resistant TBC of MSN and Yahoo
+To address such issues, Huang and other researchers [32], proposed Projection based
+segmentation algorithm for breaking segmentation resistant Yahoo and MSN TBCs.
+The projection technique in this paper is based upon the idea of projecting the image
+data onto the X-axis. In practice, this is implemented by summing the number of black
+pixels in each column of the image parallel to the Y-axis. Therefore, by computing a
+component s projected value and its variance value, it is possible to differentiate
+between components that are cluttered and components that are characters.
+The connected components are separated using a sliding window to check the
+projection value continually. When the projection values in the sliding window are
+smaller than the threshold, the algorithm marks the position as containing a clutter
+item, so that it may be erased. Thus the original TBC image gets separated into many
+different connected components. Under the scenario; TBC image containing
+characters, such as 0 , O , D , 8 , or B can have projection values smaller than
+the threshold continually over a region of the image, these characters can be damaged
+by the projection method. Such closed regions are not considered by sliding window
+technique. Thus the modified algorithm has five phases namely preprocessing,
+opening, labeling, projection and character extracting. The final phase, the character
+extracting phase, deletes the redundant components which have smaller and smooth
+projection values and outputs the location of the characters that have the biggest and
+most unsmooth projection values in the X-axis. The remaining components are sorted
+by their size and the algorithm outputs the largest 8 components (for MSN TBCs) or
+the largest 6 components (for Yahoo TBCs).
+49
+
+3.6.2 A low cost segmentation attack [25]
+Yan and et. al. carried out segmentation attack as shown in Figure 3.6 to exploit
+critical vulnerability of MSN TBCs. Initially, binarization which converts a color TBC
+image to a black-white image is carried out. Then broken characters are fixed having 1
+pixel gap if either top and bottom pixel or left and right pixel is of foreground color.
+The binary image is segmented vertically into several chunks with a standard vertical
+segmentation method. Each chunk might contain one or more characters. The
+projection of the image is plotted by summing the number of foreground pixels per
+column in the image onto X-axis. The vertical segmentation lines are drawn to
+separate the image into several chunks by cutting through columns that have zero
+projection value.
+Start
+Binarization
+Fixing broken characters
+Vertical Segmentation
+Color filling Segmentation
+Arc removal algorithm
+Locating connected characters
+Segmenting connected characters
+Stop
+Figure 3.6: A low cost segmentation attack
+50
+
+The connected components referred as objects in a chunk are identified using Color
+filling segmentation algorithm.
+The Color filling segmentation algorithm works as follows:
+1. Detect first foreground pixel in a first chunk.
+2. Trace all its foreground neighbor pixels until all pixels in this chunk are
+traversed with a particular color.
+3. Proceed to the next chunk.
+4. Repeat step 1-3 until all chunks are located.
+This algorithm is effectively like using a distinct color to flood each character, so the
+algorithm is termed as a Color filling segmentation . The number of colors used to
+fill the image is the number of objects in the image. The objects can be an arc,
+connected arcs, character or connected characters. The arcs are removed taking into
+consideration pixel count, its shape and patterns relative to positions of objects in a
+chunk which could tell arcs and real characters. The arc removal algorithm follows
+three steps as mentioned below to detect and remove arcs.
+1) Circle detection detects if an object contains a circle. If an object contains a
+circle, it is definitely not an arc, and all other arc removal methods can be
+skipped. The circle detection method works as follows.
+ Draw a bounding box around an object in a manner such that this bounding
+box does not touch any part of the object.
+ Fill the background pixels of bounding box connected to its top-left pixel
+with a color that is different from the foreground and background.
+ Scan the bounding box for the background color pixel. If such a pixel is
+found, then a circle is detected. Otherwise, no circle is detected.
+2 Scan all objects that contain no circles for discriminating features. If an object
+has a pixel count smaller than or equal to 50, it is removed as an arc.
+3 Relative position checking step examines the relative position of objects in a
+chunk as shown in Table 3.2 and is applied to all chucks that contain more than
+one object.
+At the end of each step, the histogram of the image is updated. If the number of chunks
+n > 8, then this process repeats until the image has exactly 8 objects remaining. If n<8,
+then the number of objects in a chunk is measured using Color filling segmentation
+algorithm and the width of chunk is compared with the estimated width of character
+and the one with larger width is segmented into equal parts.
+51
+
+Table 3.2: Typical relative position patterns
+Relative Position Patterns Decision
+Layout Description Example
+O1 O2 Three objects in a O3 is arc and can be
+O3 chunk: two objects removed
+more or less aligned
+along the base line,
+third object under
+either of them
+O3 O1 Three objects in a O3 is arc and can be
+O2 chunk: two objects removed
+more or less aligned
+along the base line, the
+third object on top of
+either of them
+O1 O2 O3 Four objects in a O4 is arc and can be
+O4 chunk: three objects removed
+more or less aligned
+along the base line, 4th
+object under either of
+them
+O1 Four objects in a O1 and O4 are arcs
+O2 O3 chunk: two objects and can be removed
+O4 more or less aligned
+along the base line,
+third & forth object
+under and on top of
+them respectively
+O1 Two objects in a An object that is less
+O2 chunk: vertically aligned with the base
+juxtaposed line is removed as an
+arc
+3.6.3 Attack based on Estimation [3]
+Since 2000, Yahoo has upgraded their TBCs a number of times. In March
+2008, Yahoo rolled out a new version as shown in Figure 3.7 with two types namely
+angular TBCs and regular TBCs, in which additional effort was put into making it
+segmentation resistant. The characters were compressed and either touch with each
+other or were connected by intersecting random lines. The length of characters
+embedded in TBC image was not fixed which resulted in difficulty for an automated
+52
+
+software or attack to segment a TBC challenge. The angular TBCs employed a rotation
+that shifts character pixels by an angle while maintaining the shapes of the characters.
+In spirit, this rotation was similar to change characters from a regular shape in the
+italic form but in an opposite direction. The other type named as regular TBCs , did
+not have such a rotation. The length of TBC image was estimated by measuring the
+width of the characters in the image.
+(a) (b)
+Figure 3.7: Yahoo s March 2008 scheme a) angular TBC b) regular TBC
+Segmentation of regular TBCs: The original TBC image is pre-processed. After
+binarization, Color filling segmentation algorithm and arc removal algorithm is
+applied. The number of characters in an image, denoted by n, is directly estimated
+using text width. If there is only a single connected component, i.e. an object in the
+image, the object will be evenly and vertically cut into n chunks, each being a
+segment. If there are two or more objects, the relative size of these objects will be used
+to estimate the number of characters in each object, denoted by . For example, if a
+challenge is estimated to contain 5 characters and there are two objects in the
+challenge, then the algorithm will determine that the object with a larger width
+contains 3 characters and the other object contains 2 characters. Next, object is evenly
+and vertically divided into chunks, each being a segment.
+Segmentation of angular TBCs: The angle used for the angular transformation was
+almost always the same. This fact was utilized to create a histogram that represents the
+number of foreground pixels per column in the image at an angle to the vertical of 33.5
+degrees after preprocessing. The length of the histogram is used to estimate n (the
+number of characters) in the TBC image. Next, the histogram is divided into n even
+chunks which give n+1 boundary points in the X-axis. Starting with each of the points,
+a line is drawn at an angle of 56.5 degrees to the horizontal line to cut the TBC image
+into n segments, each being supposed to contain a single character.
+53
+
+3.6.4 Divide and Conquer Attack [2]
+The attack is based on extraction and segmentation that can effectively and efficiently
+segment TBCs generated by the Yahoo in 2008. The steps of the attack are as follows:
+1. Pre-processing removes the noise pixels and fixes the broken characters.
+2. Identify and then erases some characters to divide the text depending on guide
+line principle.
+3. Extraction segments the remaining large chunks which contain two or more
+characters.
+Each step is explained below in detail:
+1. Pre-processing: The scattered pixels around the characters are removed using a
+threshold filtration. The unexpected pixels generated as an effect of the threshold
+filtration is removed with 8 connectivity concept [66]. A pixel that is of background
+white color will be regarded as the isolated and scatted background pixel and
+converted to gray pixel when it has more than 6 neighbors with foreground gray color.
+2. Guide line principle: The base line and main line are effectively used to divide
+challenge text into three parts (named top, middle and bottom layer separately). The
+upper cases and digits are located in the top and middle layers. The lower case letters p
+and y are located in the middle and bottom layers, d is located in the top and middle
+layers and other lower cases are in middle layer. These three categories are defined by
+different distributions of the characters. Category I are the characters written at the top
+and middle parts. Category II are the letters written in the middle part. Category III are
+the letters written in both the middle and bottom parts.
+3. Extraction: The five methods namely Extraction of p and y, Cut head and tail
+(CHT), Loop principle, Projection with guidelines and Even cut are used to
+accomplish the extraction step by step.
+Extraction of p and y: With the Color filling algorithm, the loop of p is extracted to
+distinguish p from y.
+Cut head and tail (CHT): The first and the last characters both have one neighbor are
+extracted with horizontal projection and area color filling (ACF - The directions and
+size of color filling are limited).
+Projection with Guide lines: The projection technique in this phase is based on
+analyzing the projection characteristics of the TBCs. The top part and middle parts are
+projected to the mean line and base line separately. Two side windows are used on the
+two projection areas for extraction.
+Even Cut: The chunks which contain more than one character are divided into
+54
+
+individual characters taking into consideration pixel count of the chunk. The chunks
+containing two characters can be segmented satisfactorily. However for the chunks
+with three and four characters the result is unsatisfactory.
+3.6.5 Pattern based detection Attack [7]
+ReCAPTCHA is a user-dialogue system originally developed by Luis von Ahn and
+et.al. at CMU, United States of America (USA) and acquired by Google in September
+2009 [26]. ReCAPTCHA is a TBC in which two words are embedded which is
+helpful to digitize the words in books those cannot be recognized by OCR software. As
+shown in Figure 3.8, a ReCAPTCHA challenge employs two text strings where the
+answer to one of these is known to the server and thus functions as a TBC whereas the
+answer to the second one is unknown and it is used for labeling functionality.
+Figure 3.8: ReCAPTCHA TBC
+A pattern based detection attack on Re-CAPTCHA has basically three phases as
+mentioned below:
+1. Preprocessing: The ReCAPTCHA image is divided into two strings each
+containing TBC strings.
+2. Pattern based detection of characters: A set of algorithms is used to locate
+characters with their detectable shape patterns.
+3. Character segmentation: A set of rules and heuristics is applied to segment
+undetected characters whereas vertical segmentation algorithm is applied to
+segment detected characters.
+1. Preprocessing: In this step a TBC image is divided into two images, each containing
+a TBC string. The vertical histogram of the image is plotted and searched for the
+column with zero value and closest to the mid value of the image width. This column
+is cut through to divide the challenge into two images. Next, each of the two images is
+up-sampled by a factor of three and then binarised.
+2. Pattern based detection of characters: This step aimed at locating individual
+characters using shape patterns found in the characters and their connections. The
+characters in ReCAPTCHA are classified into three categories as follows:
+55
+
+a. Characters with dots: The Color filling segmentation algorithm is applied to
+the foreground components (black color). A component is considered to be a
+dot, if it is located in the upper middle part of the image and has a smaller pixel
+count.
+b. Characters using the S Vertical Histogram : The unique shape characteristic
+of the character s is that it contains three vertically overlapping strokes in its
+shape which is utilized to detect character s .
+I. Plot vertical histogram of an image that represents the total number of
+foreground pixels in each column.
+II. Search the histogram for consecutive occurrence of columns with the
+approximate equal value in each column; such occurrence of columns is termed
+as the s-span . Finally, if a s-span has a width larger than a threshold for the
+character s minimum width (25 pixels), then a bounding box around the
+characters s is drawn with the use of the s-span s leftmost and rightmost
+columns as a reference.
+c. Characters with Loops: First, Color filling segmentation algorithm is applied to
+the background color (i.e., white) of the image. The background components
+with loop are detected and identified by different colors. Such step returns two
+types of loop components, character loops and connection loops .
+Connection loops are created as a result of the crowding of characters together.
+A loop with a small width compared to its height is considered as a connection
+loop.
+3. Character segmentation:
+Segmenting Detected Characters
+A vertical segmentation algorithm is applied to segment detected characters. Initially,
+the histogram that represents the number of foreground pixels per column in the image
+is plotted. Using the position of every detected character shape pattern as a reference,
+columns with the lowest number of pixels indicate the position of the left or the right
+side of a character. For detected characters, a chunk is located between the left and the
+right vertical lines of a detected shape and contains one character.
+Segmenting Undetected Characters
+If the horizontal distance denoted by d between the boundaries of two detected
+characters is large enough, then it is assumed that there are undetected characters
+between the detected characters. These undetected characters define a new chunk of a
+width d. The average width of detected characters in a word, denoted by w , is
+56
+
+calculated. By comparing d and w, number of undetected characters between the two
+detected characters is estimated and segmented them properly with application of the
+following heuristics:
+The chunk of undetected characters is analyzed using Color filling segmentation,
+provided that d is larger than or equals to w but smaller than or equal to 2w. If two
+foreground components with a relatively large pixel count are detected with Color
+filling segmentation algorithm, then the chunk is divided into two characters. This
+method is directed at segmenting overlapping small characters with no shape patterns
+such as the characters r and l . The bounding box of the chunk contents is analyzed
+if d is larger than 2w. If the bounding box is double or more of its width, then the
+contents are separated evenly into two chunks, each containing one character. The
+drawbacks of this approach are the troublemaker characters with a large width, such as
+the characters m and w and chunks containing a combination of connected
+characters with a small width such as ll , rr , rt , ln .
+3.6.6 The DEFCON Attack [74]
+The attack works as follows:
+1. Initially the image is binarized and then the waving of words is removed with
+the help of blanket algorithm. The slope of neighboring pixels along the
+contours is compared and a series of tangents along the top/bottom side of the
+word is plotted to estimate the severity of each column along the x-axis. Then
+the position of each column in the word is interpolated up or down to straighten
+the words, additional parameters were used to insure smooth straightening.
+2. The characters used in ReCAPTCHA are compiled into templates each of
+which contains the average feature of a character such as, its average width, its
+average height and the location of its pixels.
+3. The image is segmented into multiple dips and the word s upper and lower
+contours are plotted using the blanket algorithm. The algorithm draws a
+vertical line at each valley in the upper contour or peaks in the lower contour.
+4. The template matching algorithm is deployed to compare the content between
+adjacent dips with the character templates. It is possible that the algorithm
+could return more than one character with high resemblance for combination of
+adjacent dips but initially the character with the highest resemblance is
+assumed.
+57
+
+5. Finally, a dictionary comparison algorithm is used to verify that the sequence
+of characters returned by the character templates matching algorithm is an
+actual dictionary word.
+It was seen that from 2000, the design of TBC has undergone extensive improvement
+in terms of both robustness and usability [2]. The widely accepted segmentation
+resistance principle and the commonly accepted robustness criteria were established
+by Microsoft team. Designed to be segmentation resistant, this scheme was a
+collaborative effort of an interdisciplinary team of diverse expertise in Microsoft
+including document processing and understanding, machine learning, Human
+Computer Interaction (HCI) and security specialists [3]. Microsoft has also filed three
+US patent applications to protect the underlying technology [40]. To avoid the
+potentially complicated consequences of usability and security, a TBC should use a
+simple color scheme; using color should aim at increasing a TBC s usability rather
+than its security. In particular, a TBC should rely on better-understood segmentation-
+resistant mechanisms, rather than complex color management, to provide security [1].
+There is a friendly arm race between academic researchers; few are trying to attack
+TBCs whereas few are designing TBCs taking into consideration these anticipated
+attacks. After 2008, most of the websites deployed TBCs with characters touching
+each other and variable length that resulted in difficulty to segment TBC image. The
+most of the work related to the breaking of TBC is found in area of segmentation
+resistance TBC challenge. The Table 3.3 lists the various attacks carried out on
+segmentation resistance TBCs and their success rate. A common method to estimate a
+TBC s robustness is as follows: given the average percentage of challenges that can be
+entirely segmented correctly, s, and an achievable individual character recognition
+rate, r, the estimated overall success rate for breaking a scheme is s , where n is
+the average length of text strings in the scheme [3]. State of the art of machine learning
+can achieve a success rate of at least 95% for recognising individual characters in the
+MSN scheme, after they are properly segmented [40].
+58
+
+Table 3.3: Success rate of various attacks as per various versions of TBCs
+Name of Attack Name of website & Segmentation Character Success
+Year Rate recognition rate
+rate
+Chellapella Algorithm[37] Yahoo 2000 60.57% 95% 44.52%
+MSN 2000 41.33% 95% 27.41%
+Google 2000
+Projection Based segmentation Yahoo 2000 60.90% 95% 44.76%
+[32]
+MSN 2000 55.13% 95% 36.57%
+An low cost segmentation attack Yahoo 2004 77% 95% 60%
+[25]
+MSN 2004 90% 95% 60%
+Estimation based attack [3] Yahoo 2008 33.4% 95% 25.9%
+Divide and Conquer Attack [2] Yahoo 2008 78% 95% 54.7%
+Pattern detection based attack [7] ReCAPTCH 2010 46% 95% 33%
+Defcon Attack[74] ReCAPTCHA 2010 10% 95% 7.19%
+As shown in Table 3.3, the observations are as follows:
+1) The TBCs deployed from 2000 till 2010 are broken with success rate varying
+from 33% to 60%.
+2) Most of the attacks used machine learning techniques for recognizing
+characters which has 95% success rate.
+3) The success rate of breaking of TBCs decreases with segmentation rate even if
+recognition rate is high.
+4) The Yahoo and Re-CAPTCHA TBCs have a least segmentation rate as
+compared to others. This is due to the fact that these TBCs are designed to be
+segmentation resistant with different variations in it.
+5) The TBCs has gone through an iterative process of evolutionary development
+in which successful attacks lead to the development of more robust TBCs.
+6) The problem of segmentation in attacking of TBCs deployed from 2008 is still
+an open problem.
+59
+
+3.7 Existing TBC Breaking Tools
+Today there exists TBC breaking tools such as TesserCap from McCaffe, CAPTCHA
+Sniffer from CAPTCHAsniffer.com and CAPTCHA Infinity which are described
+below:
+3.7.1 TesserCap (A Visual CAPTCHA solving tool)
+The TesserCap tool [76] is highly flexible and interactive CAPTCHA analysis
+tool with the features of a generic image preprocessing engine that can be configured
+as per the CAPTCHA type being analyzed. The Tesseract is its OCR engine which
+retrieves text from pre-processed TBCs and has support for character set selection. The
+original TBC image is converted into a gray scale image using various operations
+which are time consuming. It is trial and error method. The noise removal algorithm is
+an iterative method which follows on the image mask concept. The numbers of
+iterations are controlled by user which represents human intervention in solving TBC
+image.
+Figure 3.9: GUI of TesserCap 1.0 software
+60
+
+Table 3.4: TesserCap 1.0 success rate
+Sr. CAPTCHA website TessarCap 1.0 Sr. CAPTCHA website TessarCap 1.0
+No provider s name accuracy No. User s name accuracy
+1) Webspamprotect 40+%
+1) Wikipedia 20-30%
+2) RECAPTCHA 0%
+2) Ebay.com 20-30%
+3) Cryptographp 10-20%
+3) Reddit.com 20-30%
+4) CNBC 50+%
+4) Captchacreator 10-20%
+5) dailymail.co.uk 30+%
+5) Snaphost 60+%
+6) Pastebin.com 80+%
+7) Cavenue.com 80+%
+As shown in Table 3.4, the following observations are made:
+I. TessarCap gives satisfactory results for TBC images with spacing between the
+characters and represented in hollow form. However its accuracy decreases for
+the vertically overlapped characters.
+II. TessarCap fails in solving TBCs having noise in form mesh of wavy lines with
+accuracy in the range of 20-30%.
+III. TessarCap has 10-20% accuracy in solving TBCs having colorful characters.
+IV. It is unable to solve TBCs if there is no spacing between two or more
+characters.
+61
+
+3.7.2 CAPTCHA Sniper Tool
+CAPTCHA Sniper tool [78] is a TBC solver that will break the CAPTCHA images.
+The CAPTCHA Sniper quickly solves a TBC code and sends it to the specified user.
+CAPTCHA Sniper works faster and has success rate varying from 60% to 76% for
+TBCs having colorful characters which is better as compared to other paid CAPTCHA
+services. The GUI of CAPTCHA Sniper is as shown in Figure 3.10.
+Figure 3.10: CAPTCHA Sniper screen
+Table 3.5: CAPTCHA Sniper success rate
+Platform/Footprint CAPTCHA Image Success Rate
+Wordpress Blogs 76%
+Typepad/Movable Type Blogs 41%
+Lifetime Blogs 100%
+BlogEngine Blogs 71%
+74%
+76%
+B2Evolution Blogs 48%
+ArticleMS Article Directories 64%
+62
+
+Pligg Bookmarking 73%
+As shown in Table 3.5, the following observations are made:
+I. CAPTCHA Sniper solves TBCs having noise in the form of distinct color
+difference between foreground and background color with 100% accuracy.
+However accuracy drops down to 40% with reduction between foreground and
+background color variations.
+II. The accuracy of TBCs with noise in the form of color lines and arcs varies
+from 60% to 76% provided there exists dissimilarity between color of noise
+and color of the characters.
+III. It is capable of solving TBCs having vertically overlapped characters and
+accuracy ranges from 70 to 76%.
+3.7.3 CAPTCHA Infinity
+The CAPTCHA Infinity software [76] is commercial software for breaking TBCs. It
+auto solves TBCs in conjunction with the best automated tools in the market.
+CAPTCHA Infinity can solve over 50 kinds of TBCs and has an 83 % success rate
+with a recent test on over 10,000 CAPTCHA Images. CAPTCHA Infinity costs $46.
+The data for individual website is not available for this particular tool.
+Figure 3.11: CAPTCHA Infinity screen
+The comparison of existing tools is as shown in Table 3.6.
+63
+
+Table 3.6: Comparison of existing tools
+Parameters CAPTCHA Sniper CAPTCHA Infinity TesserCAP 1.0
+To break and bypass the
+Objective To break and bypass the TBCs To break the TBCs
+TBCs
+Cost 96 Dollars 46 Dollars Free
+Human Yes. 50% automated and remaining Yes. Completely
+No. Fully automated
+Intervention 50% human dependent human dependent
+Accuracy 85-90% 83 % 60-65 %
+Response time Seconds Seconds Seconds
+Limita tion Unable to break Connected TBCs Unable to break Unable to break
+Connected TBCs Connected TBCs
+The [31] has covered the most popular TBCs and listed examples of good and bad
+TBC images. The good TBCs use letter overlapping and/or noise, which make it
+harder for hackers or bots to separate the letters. In literature, it was observed that an
+attack is specific to particular TBC. Our research work has proposed generalize system
+which gauges the strength of TBCs deployed by CAPTCHA providers and users.
+TBCs declared as good TBCs mentioned in previous literature are assessed by the
+proposed system and categorized as weak TBCs. The comparison of existing tools
+with our proposed work is given in Chapter 6.
+3.8 Summary:
+The chapter has discussed the parameters to attack a particular system and exploited
+the vulnerabilities that exist in current TBCs. The chapter has also presented the
+various attacks since 2000 till date that have resulted into robustness and effectiveness
+of TBCs. The type of attack differs from one version to another version and hence its
+success rate. The comparison of existing techniques with our proposed work is given
+in subsequent chapters. Today there exist online TBC breaking tools for TBCs having
+spacing between the characters but the success rate is decreasing with progress in
+attacking techniques and negligible in case of segmentation resistant TBCs. Most of
+the websites have deployed TBCs with anti-preprocessing, anti-segmentation and anti-
+character recognition techniques which are gradually increasing their robustness.
+64

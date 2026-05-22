@@ -1,0 +1,533 @@
+CHAPTER 5
+MULTI OBJECTIVE OPTIMIZATION OF
+FLEXIBLE JOB SHOP SCHEDULING
+5.1 Introduction
+In single objective optimization, one tries to find the best decision, which is
+usually the global minimum or the global maximum. In case of multiple objectives,
+there may not exist one solution, which is best with respect to all the objectives. In
+multi-objective optimization problems, there exists a set of solutions, which are
+superior to the rest of solutions in the search space when all the objectives are
+considered but are inferior to the other solutions in the set in one or more objectives.
+These solutions are known as Pareto optimal solutions or non-dominated solutions
+and the rest of the solutions are known as dominated solutions [7]. Since none of the
+solutions in the non-dominated set is absolutely better than any other solution, any
+one of them is an acceptable solution. The choice of a solution requires problem
+knowledge and a number of problem related factors. The schematic framework of
+multi-objective optimization is shown in Fig. 5.1.
+Multi-objective optimization
+Minimize f
+1
+Minimize f
+2
+Subjected to constraints
+Multi-objective
+Optimizer
+Multiple trade -off solutions Problem k nowledge
+Solution
+Pareto set Decision-making
+Fig. 5.1: Multi-objective optimization
+60
+
+5.1.1 Multi-objective Problem
+A general multi-objective optimization problem consists of a number of
+objectives and is associated with a number of constraints [92].
+Mathematically, the problem can be written as given below.
+Minimize/maximize f(x) i=1,2,.., N
+i
+subject to
+g(x) 0 j=1,2,..,J
+i
+h (x)= 0 k=1,2,..,K
+k
+The parameter x is a n dimensional vector having n decision variables.
+5.2 Non dominated sorting algorithm
+The algorithm compares each solution with the other solutions of the
+population for all the objectives and identifies all non dominating solutions. All such
+superior solutions of the population are stored in an external archive and updated after
+every generation and finally present the last generation non dominated string as the
+output.
+5.2.1 Pseudo code for Non dominated sorting algorithm
+Non dominated sorting ( p and q are two individuals )
+if p dominates q
+include p in non dominated set
+else if p is dominated by q
+include q in non dominated set
+if no solution dominates the other
+include both p and q in non dominated solution set
+5.3 Local Search Algorithm
+A simple swapping mechanism is implemented in which two positions of the
+vector are selected randomly and swapped. If there is an improvement in the objective
+function the swap is accepted, otherwise it is not considered. Once a swap is accepted,
+there is a change in the sequence and further improvements in the solutions can be
+identified by swapping other positions of the vector. The process continues till the
+search completes for all combinations of swapping.
+61
+
+5.3.1 Pseudo Code for Local Search algorithm
+Local search (Current Solution)
+do
+{
+Current Solution Updated = False
+Determine the sequence of Current Solution
+While
+{ New Solution: = swap two random positions in the Current Solution
+if Makespan (New Solution) < Makespan (Current Solution)
+then Current Solution = New Solution
+Current Solution Updated = true
+End if
+}
+Until Current Solution Updated = false
+Return Current Solution
+5.4 Hybrid Multi Objective Differential Evolution
+Algorithm(MODE)
+A local search and a non dominated sorting algorithm are embedded in the
+proposed hybrid differential evolution approach for addressing the multi objective job
+shop scheduling problems. The local search is performed on each vector of the
+population to improve the solution by swapping mechanism and the non dominated
+sorting algorithm compares each string of the population with the other strings to
+identify the non dominating strings of the particular generation
+The multi objective differential evolution steps are given below and the
+corresponding flowchart is shown in Fig.5.2.
+Step 1: Generate randomly a population of target vectors of size NP, where each
+vector is a D- dimensional solution vector.
+x = { x , x , x }, i =1,2, NP
+i.g, i,1.g i,2.g i, D.g
+ g denotes the generation number.
+Step 2: For each population member, i, a mutant vector (V ) is generated using a
+i.g + 1
+mutation strategy stated in equation 3.1. Select 3 target vectors randomly
+from target vectors and add the weighted difference of two vectors to the third
+vector to generate mutant vector.
+62
+
+Step 3: Crossover controls the amount of diversity of mutant vectors, the mutant
+vectors and target vectors are subjected to crossover operation to generate the
+trial vectors (U ).
+i.g + 1
+V if Rand CR
+ij.g + 1 j
+U = X otherwise ------------------------- (5.1)
+i.g + 1 ij.g
+Cr [0-1] is the crossover constant which represents the probability of trial
+vector that inhibits the parameter values from the mutant/target vector. A
+random number is generated and if it is less than the crossover constant copy
+the target vector gene otherwise the mutant vector gene.
+Step 4: Evaluate the objective values of target and trial vectors and apply local search
+algorithm for further improvements in the solution. The trial vectors thus
+obtained are compared with the corresponding target vectors to determine the
+member that participates in the next generation and the fittest is passed to the
+next generation.
+If f(U ) f(X ) set X = U ------------------- (5.2)
+i.g + 1 i.g i.g + 1 i.g + 1
+Otherwise X = X
+i.g + 1 i.g
+Step 5: Truncate the selected set of solutions equal to population size and pass onto
+the next generation using the rank assignment strategy.
+Step 6a: Perform non dominated sorting on the selected set and copy in an external
+archive (elitism) to ensure that the best strings are not disturbed during the
+evolution process.
+Step 6b: Upgrade the archive with the best non-dominated solutions of every
+generation.
+Step 7: Continue the above process until the termination criterion is satisfied, and
+finally a set of non- dominated solutions are given as the output.
+63
+
+Fig.5.2: Hybrid Differential Evolution algorithm flow chart
+5.5 Experiments on Standard Test Instance
+The detailed step by step working procedure of the proposed multi-objective
+differential evolution algorithm is presented in the following section with a numerical
+illustration of Kacem (4 jobs x 5 machines) test instance [117]. In this flexible job
+scheduling problem three conflicting objectives like Makespan (T ), Total work load
+M
+( W ) and Critical work load(W )are addressed.
+T M
+5.5.1 Flexible Job shop set details
+The processing times of operations on specific machines for the given flexible
+job shop scheduling problem are given in Table 5.1.
+64
+
+Table 5.1: Job set details
+Job Operation Processing time
+No\Machine
+M1 M2 M3 M4 M5
+J1 O11 2 5 4 1 2
+O12 5 4 5 7 5
+O13 4 5 5 4 5
+J2 O21 2 5 4 7 8
+O22 5 6 9 8 5
+O23 4 5 4 5 5
+J3 O31 9 8 6 7 9
+O32 2 5 4 5 4
+O33 2 5 4 2 4
+J4 O41 1 5 2 4 12
+O42 5 1 2 1 2
+5.5.1 (a) Random Keys Encoding
+As the total number of operations for the example problem are 11, the floating point
+vector contains 11 random keys as shown in Table 5.2.
+Table 5.2: Random Keys encoding
+Job No. 1 2 3 4
+Random 0.26 0.12 0.62 0.13 0.42 0.21 0.56 0.11 0.23 0.34 0.19
+keys
+5.5.1 (b) Decoding Procedure
+All random keys of the vector are assigned a rank based on their value and the
+decoding procedure is shown in Table 5.3.
+Table 5.3: Decoding Procedure
+Random keys 0.2 0.12 0.62 0.13 0.42 0.21 0.56 0.11 0.23 0.34 0.19
+Assign Rank 6 2 11 3 9 5 10 1 7 8 4
+Ranks in 1 2 3 4 5 6 7 8 9 10 11
+ascending
+order
+Operation 3 1 2 4 2 1 3 4 2 3 1
+Sequence
+Machine assignment: For a given job operation sequence the machine assignment
+heuristic first checks for all the alternate machines available on which the operation
+can be performed and the algorithm always assigns the best possible machine that
+65
+
+results in minimum operation completion time considering the machine ready time
+and operation processing time.
+5.5.2 Hybrid Algorithm Step by step procedure
+Step 1: Initial Population (Randomly generated Target Vectors)
+Initial population of target vectors are generated using random keys,
+corresponding decoded chromosomes (operation sequences), machine sequences and
+their corresponding objective function values are given in Table 5.4 and solutions are
+shown in Fig. 5.3
+Table 5.4: Target Vectors
+S. Float point Vector Operation Machine t W W
+M T M
+No Sequence sequence
+1 0.8762 0.4948 0.0498 3 1 3 2 3 1 3 4 2 1 4 5 1 12 34 11
+0.3296 0.6243 0.9335 2 4 4 1 2 1 2 3 5
+0.1402 0.4742 0.0390
+0.8565 0.7311
+2 0.1582 0.1422 0.8144 3 1 1 4 2 3 3 4 2 1 1 5 1 12 35 10
+0.3566 0.2602 0.8386 2 3 1 2 4 4 2 3 2
+0.0950 0.2745 0.6192
+0.2463 0.9515
+3 0.7302 0.6378 0.3564 3 1 3 2 2 3 3 4 2 1 5 4 1 12 32 12
+0.6548 0.5609 0.4480 1 4 2 1 4 1 3 1 2
+0.4421 0.5772 0.0693
+0.6525 0.9696
+4 0.0762 0.8579 0.4991 2 1 2 4 1 3 1 4 5 3 2 3 2 12 36 12
+0.0865 0.8803 0.0629 3 3 4 1 2 4 1 1 3
+0.6277 0.6830 0.5058
+0.8577 0.4815
+5 0.5237 0.2837 0.3446 3 3 3 2 1 1 3 2 1 4 5 5 3 17 40 12
+0.8949 0.2791 0.8192 1 4 2 4 2 1 5 2 4
+0.2262 0.1079 0.0991852
+0.882077 0.767357
+Solutions of Initial Population
+20
+18
+12
+n16
+a
+p
+s e14
+k
+a
+M12 12 11 10 12 Bubblesize= Critical
+10
+Workload
+8
+30 32 34 36 38 40 42
+Total Workload
+Fig.5.3: Solutions of Initial Population ( 1st Generation)
+66
+
+Step2: Non-dominated solutions of 1st Generation
+In each generation the non-dominated solutions are identified and copied in an
+external archive and are updated after every generation. Non dominated solutions of
+the first generation are shown in Table 5.5 and Fig.5.4
+Table 5.5: Non-dominated Solutions
+Seq. Float point Vector Operation Machine t W W
+M T M
+No Sequence sequence
+1 0.8762 0.4948 0.0498 0.3296 3 1 3 2 3 4 2 1 12 34 11
+0.6243 0.9335 0.1402 0.4742 3 1 2 4 4 5 1 1
+0.0390 0.8565 0.7311 4 1 2 2 3 5
+2 0.1582 0.1422 0.8144 0.3566 3 1 1 4 3 4 2 1 12 35 10
+0.2602 0.8386 0.0950 0.2745 2 3 2 3 1 5 1 4
+0.6192 0.2463 0.9515 1 2 4 2 3 2
+3 0.7302 0.6378 0.3564 0.6548 3 1 3 2 3 4 2 1 12 32 12
+0.5609 0.4480 0.4421 0.5772 2 3 1 4 5 4 1 1
+0.0693 0.6525 0.9696 2 1 4 3 1 2
+Fig.5.4: Non-dominated solutions of Initial population
+Step 3: Mutant Vectors (After Mutation)
+Mutation strategy is performed on each vector of the initial population to generate
+mutant vectors and is presented in the Table 5.6.
+Table 5.6: Mutant Vectors
+Seq. Float point Vector
+No
+1 0.5833 0.00079 0.72163 0.7260 0.05266 0.0889 0.0255 0.2057 0.335511 0.11297
+0.268851
+2 0.0632 0.2351 0.01367 0.5680 0.2190 0.5230 0.2913 0.3414 0.6388 0.1137
+0.1066
+3 0.3618 0.3782 0.1064 0.1986 0.4266 0.2727 0.4119 0.4102 0.9225 0.2471
+0.7893
+4 0.0986 0.4268 0.4373 0.5256 0.4867 0.5689 0.3468 0.1767 0.3828 0.0154
+0.4501
+5 0.3618 0.3782 0.1064 0.1986 0.4266 0.2727 0.4119 0.4102 0.9225 0.2471
+67
+
+0.7893
+Step 4: Trail Vectors (After Crossover)
+Trail Vectors are generated using crossover operation and are given in the Table 5.7.
+Table 5.7: Trail Vectors
+Seq. Float point Vector
+No
+1 0.8762 0.4948 0.0498 0.3296 0.6243 0.9335 0.1402 0.4742 0.0390 0.8565
+0.7311
+2 0.1582 0.1422 0.8144 0.3566 0.2602
+0.8386 0.09509 0.2745 0.6192 0.2463 0.9515
+3 0.7302 0.6378 0.3564 0.6548 0.5609 0.4480 0.4421 0.5772 0.06933 0.6525
+0.9696
+4 0.07620 0.8579 0.4991 0.08655 0.8803 0.0629 0.6277 0.6830 0.5058 0.8577
+0.4815
+5 0.5237 0.2837 0.3446 0.8949 0.2791 0.8192 0.2262 0.1079 0.0991 0.8820
+0.7673
+Step 5: Target and Trail Vectors (undergoes non dominated sorting)
+The target vectors of first generation are compared with its corresponding trail
+vectors and the non-dominated ones are selected for participation in next generation.
+Each selected vector is assigned a rank based on its dominance strength over the other
+solutions. After assigning ranks to all the vectors, the set is truncated to population
+size which undergoes local search and finally passed onto next generation. The
+vectors that are selected for next generation after local search and sorting are given in
+Table 5.8 and corresponding solutions are shown in Fig. 5.5
+Table 5.8: Population for Second Generation
+Seq. Float point Vector Operation Machine t W W
+M T M
+No Sequence Sequence
+1 0.8762 0.4948 0.0498 0.3296 3 1 3 2 3 3 4 2 1 4 12 34 11
+0.6243 0.9335 0.1402 0.4742 1 2 4 4 1 5 1 1 2 3
+0.0390 0.8565 0.7311 2 5
+2 0.1582 0.1422 0.8144 0.3566 3 1 1 4 2 3 4 2 1 1 12 35 10
+0.2602 0.8386 0.0950 0.2745 3 2 3 1 2 5 1 4 2 3
+0.6192 0.2463 0.9515 4 2
+3 0.7302 0.6378 0.3564 0.6548 3 1 3 2 2 3 4 2 1 5 12 32 12
+0.5609 0.448 0.4421 0.5772 3 1 4 2 1 4 1 1 3 1
+0.06933 0.6525 0.9696 4 2
+4 0.0762 0.857 0.4991 0.0865 2 1 2 4 1 1 4 5 3 2 12 36 12
+0.8803 0.0629 0.627705 0.683 3 3 3 4 1 3 2 4 1 1
+0.505 0.857723 0.481 2 3
+5 0.8949 0.2837 0.3446 0.5237 3 3 3 2 1 3 2 1 4 5 17 40 12
+0.2791 0.8192 0.2262 0.1079 1 2 4 2 4 5 5 3 2 4
+0.0991852 0.882 0.7673 1 1
+68
+
+Solutions of Second Generation
+18
+n 12
+a
+p
+s
+e k 13
+a 12 11 10 12
+M
+8
+30 32 34 36 38 40 42
+Total Workload
+Fig. 5.5: Solutions of 2nd Generation
+5.5.2 Output:
+The process continues for a specified number of generations (10 in this case)
+and finally a set of non dominated solutions are presented as output. The non-
+dominated solutions are presented in Table 5.9 and the Pareto front is shown in Fig
+5.6. The Gantt charts corresponding to non-dominated solutions are shown in Fig.5.7
+and 5.8.
+Table 5.9:Non dominated solutions
+Seq. Operation Sequence Machine Sequence t W W
+M T M
+No
+1 2 1 1 3 1 2 4 3 3 2 4 1 4 2 3 4 5 1 2 1 3 2 11 31 10
+2 3 2 1 1 2 1 2 3 4 4 3 3 1 4 2 5 4 1 2 3 2 4 11 32 8
+32.2
+32 8
+d 31.8
+a
+o
+lk 31.6
+r
+o
+w
+la
+31.4 Critical Workload
+t o 31.2
+T
+31 10
+30.8
+10 11 12 13
+Makespan
+Fig. 5.6: Optimal Solutions
+69
+
+Fig.5.7: Non dominated solution 1
+Fig.5.8: Non dominated solution 2
+5.6 Optimum Parameters for Hybrid MODE
+The most important parameters which can influence the performance of the
+algorithms are Population size (NP), Number of Generations, Amplification Factor
+(F) and Crossover Probability (CR). These parameters are fixed based on considerable
+70
+
+number of experiments conducted on MT06 under single objective optimization. The
+same parameters used for multi objective optimization, however, the convergence of
+the algorithm is tested against a typical Kacem instance Ka8x8 (8 jobs and 8
+machines) and the details of test case are given in Table 5.10.
+Table 5.10: Kacem 8x8 Instance
+Job Operation Processing time
+No\Machine
+M1 M2 M3 M4 M5 M6 M7 M8
+J1 O11 5 3 5 3 3 - 10 9
+O12 10 - 5 8 3 9 9 6
+O13 - 10 - 5 6 2 4 5
+O21 5 7 3 9 8 - 9 -
+J2
+O22 - 8 5 2 6 7 10 9
+O23 - 10 - 5 6 4 1 7
+O24 10 8 9 6 4 7 - -
+O31 10 - - 7 6 5 2 4
+J3
+O32 - 10 6 4 8 9 10 -
+O33 1 4 5 6 - 10 - 7
+O41 3 1 6 5 9 7 8 4
+J4
+O42 12 11 7 8 10 5 6 9
+O43 4 6 2 10 3 9 5 7
+O51 3 6 7 8 9 - 10 -
+O52 10 - 7 4 9 8 6 -
+J5
+O53 - 9 8 7 4 2 7 -
+O54 11 9 - 6 7 5 3 6
+O61 6 7 1 4 6 9 - 10
+J6 O62 11 - 9 9 9 7 6 4
+O63 10 5 9 10 11 - 10 -
+O71 5 4 2 6 7 - 10 -
+J7 O72 - 9 - 9 11 9 10 5
+O73 - 8 9 3 8 6 - 10
+O81 2 8 5 9 - 4- - 10
+O82 7 4 7 8 9 - 10 -
+J8
+O83 9 9 - 8 5 6 7 1
+O84 9 - 3 7 1 5 8 -
+71
+
+5.6.1 Convergence of the Multi objective Algorithm
+The convergence of the algorithm towards the optimum region and the unique
+number of Pareto optimal solutions at particular generations are presented in Table
+5.11 and Fig. 5.9. After extensive pilot studies it is observed that the algorithm has
+good convergence at Population size = 5D, Amplification Factor= 0.65, Probability of
+crossover = 0.35, and Number of generations = 100. The Fig. 5.10 to 5.12 shows
+convergence of the algorithm.
+Table 5.11: Pareto Optimal solutions of Kacem 8x8
+Objective function values
+Number of
+Number of Pareto
+generations Total Maximal
+Makespan solutions
+work load workload
+1 19 85 15 2
+18 86 13
+5 16 77 13 3
+17 81 12
+16 75 14
+10 16 77 13 5
+16 83 12
+17 81 12
+15 75 14
+18 80 12
+15 16 77 13 5
+16 83 12
+17 81 12
+15 75 14
+18 80 12
+30 16 78 12 5
+16 77 13
+15 75 14
+20 77 12
+18 76 13
+50 16 78 12 4
+18 75 13
+15 75 14
+14 79 14
+75 16 73 13 6
+16 77 12
+15 75 14
+15 78 12
+18 75 12
+14 79 14
+100 16 73 13 6
+16 77 12
+15 75 14
+15 78 12
+18 75 12
+14 79 14
+72
+
+22
+Gen 1
+20
+Gen 5
+18 12 Gen 10
+n Gen 15
+a
+p
+s e16 13 12
+k
+a Gen 30
+M 14 12
+14 14 Gen 50
+Gen 75
+12
+Gen 100
+10
+70 72 74 76 78 80 82 84 86 88 90
+Total Workload
+Fig. 5.9: Pareto fronts (Generation wise)
+20
+18
+n
+a16
+p
+s
+e
+k a14
+M
+12
+10
+1 5 10 15 30 50 75 100
+No.of Generations
+Fig.5.10: Makespan Vs No. of Generations
+73
+
+90
+85
+d
+a o80
+lk
+r
+o75
+w
+la
+t70
+o
+T
+65
+60
+1 5 10 15 30 50 75 100
+No.of Generations
+Fig. 5.11: Total Workload Vs No.of Generations
+13.5
+d 13
+a
+o
+lk
+r o 12.5
+W
+la 12
+m
+ix
+a M 11.5
+11
+1 5 10 15 30 50 75 100
+No.of Generations
+Fig. 5.12: Maximal Workload Vs No.of Generations
+74

@@ -1,0 +1,611 @@
+CHAPTER 5
+AI APPLICATIONS FOR INCIPIENT FAULT PROTECTION
+5.1. Introduction
+Some of the faults produced due to lightning, switching transients, mechanical
+flaws, and chemical decomposition of oil or insulation are incipient in nature. Hence
+to protect from this kind of faults Buchholz relay in conjunction with any pressure
+relief device are conventionally used. In the recent past focus is made on preventive
+maintenance action. For that, a most widely used method is incipient fault protection
+based on Dissolved Gas Analysis (DGA) [39]. The transformers use oil for insulation
+and cooling purposes. Mineral oil filled transformers are most commonly used by
+many power utilities. For such cases, Dissolved Gas Analysis (DGA) is best suited to
+determine incipient faults [40].This chapter describes ANN and ANNEPS based
+protection schemes for power transformers using dissolved gas analysis (DGA)
+method for incipient fault protection.
+5.2. Problem Formulation and Objectives
+Dissolved Gas Analysis (DGA) method is widely used for detection and
+diagnosis of incipient faults in large oil filled power transformers. Unplanned outage
+of power transformer can be avoided by using Dissolved Gas Analysis (DGA) and
+their interpretation methods. In this research, at first ANN architecture is developed
+to diagnose the transformer internal faults. Then a combined artificial neural network
+and expert system tool (ANNEPS) is developed for transformer fault diagnosis and
+maintenance action recommendations using DGA method. In ANNEPS approach,
+since the outputs of the two algorithms are compared eventually, the combination of
+the ANN (Artificial Neural Network) and EPS (Expert System) output shall produce
+an optimization mechanism to ensure high diagnosis accuracy for different kinds of
+transformer faults.
+5.3. DGA method
+In this method fault diagnosis is done according to the concentration of the
+dissolved gases and gas ratios. The concentration of various gases dissolved in oil is
+obtained by Gas chromatography. Commonly used gases for DGA include hydrogen
+(H ), methane (CH ), acetylene(C H ), ethylene(C H ), ethane (C H ),carbon
+2 4 2 2 2 4 2 6
+
+monoxide(CO) and carbon dioxide (CO ). DGA techniques can determine the
+2
+condition of the transformers according to the concentration of the dissolved gases,
+their generation rates, specific gas ratios and the total combustible gases in the oil
+[40].
+An ANSI/IEEE standard describes three important DGA methods namely Key
+gas analysis, Dorenberg ratio method and Roger ratio method.
+Table 5.1. The L1 norms of gases in-oil (concentration in ppm) from different
+sources
+Sources H CH C H C H C H CO CO TDCG
+2 4 2 2 2 4 2 6 2
+Values used for the proposed
+100 120 1 50 65 200 2500 536
+ANN and ANNEPS method
+IEEE[C57.104] 100 120 35 50 65 350 2500 720
+Doble 100 100 5 100 60 250 ---- 610
+General electric 200 100 25 100 200 200 2000 ----
+The norms being used by different utilities are listed in Table 5.1.The values
+selected for the proposed schemes were based on IEEE (C57.104) standard values
+except for C H , CO and TDCG. For these three, the values were intentionally
+2 2
+selected well below than the IEEE (C57.104) standard values in order that no suspect
+can escape the screening. The following are the detailed implementation of the
+proposed schemes.
+5.4. Development of ANN Approach
+The above mentioned conventional fault diagnosis methods such as Key gas
+analysis, Dorenberg ratio method and Roger ratio method are used as a general
+guideline by experts. In an actual diagnosis process, other information such as the
+variability of dissolved gas data, influence of loading and environmental factors on
+these data are also taken into considerations. So, for this complex problem, AI
+techniques shall provide effective solutions [41, 42]. In this approach a single ANN
+with multi output is developed for incipient fault diagnosis.
+50
+
+ANN based incipient fault detector
+The topology of the proposed ANN based incipient fault detector for power
+transformer is shown in figure 5.1.
+Input Data
+ANN Based incipient fault detector
+Normal
+Diagnosed output
+No action
+Abnormal
+Maintenance action recommendations
+Figure 5.1. The topology of the ANN based power transformer protection
+Incipient faults of power transformers considered for the proposed scheme are:
+(cid:57) Overheating of oil (OHO)
+(cid:57) Overheating of cellulose (CD)
+(cid:57) Electrical corona (LED) or (CORONA)
+(cid:57) Electrical arcing (HEDA) or (ARCING)
+Data for training and testing of ANN architecture
+The network has been trained to distinguish five kinds of operating conditions
+(Normal, OHO, CD, Corona, and Arcing). The DGA test data of these operating
+conditions for different power transformers are obtained from ref [40]. The gas
+analysis data for 103 test samples are collected and are utilized for classifying the
+above-mentioned five operating conditions using ANN technique. Thus the training
+data set for different power transformers are obtained. (Appendix-I). Then these 103
+sets of available data samples containing five different operating conditions of the
+power transformer are considered as inputs for the ANN developed for the proposed
+scheme.
+51
+
+These inputs are used to build a trained matrix in such a way that the network is
+trained to produce binary output to indicate whether the given DGA test data sample
+is corresponding to normal, OHO, CD, CORONA and ARCING.
+ANN Architecture
+Several ANN architectures responsible for doing incipient fault diagnosis are
+developed and tested in this study. Also, several number of tests were performed, with
+one hidden layer and varying its number of neurons from 4 to 32. The input data shall
+include all information related to oil sample and transformer data. Regarding oil
+sample the gas-in-oil concentration and gas evolving rates of H , CH C H , C H ,
+2 4 2 2 2 6
+C H , CO, CO are key input parameters for fault diagnosis. Regarding transformers,
+2 4 2
+the manufacturer, transformer type, core type, number of phases, number of windings,
+rated voltage, size (capacity), with/without LTC, age, oil volume, water content, etc
+are the major parameters to be considered. In the proposed module input information
+include all information related to an oil sample i.e. dissolved gas information is used
+as inputs. i.e. 103 sets of available data samples containing five different operating
+conditions of the power transformer are considered as inputs for the ANN developed
+for the proposed scheme. In each data sample, 8 different gas concentration values are
+present. Hence in input layer 8 numbers of neurons are used to feed inputs into the
+ANN architecture.
+The most critical problem in constructing ANN is the choice of number of
+hidden layers and the number of neurons in each layer. In this study also several
+numbers of tests was performed, with one hidden layer and varying its number of
+neurons from 4 to 32. After enough experimentation it is inferred that one hidden
+layer with 8 neurons gave optimum results and hence it is selected for further
+analysis.
+The architecture produces 5 outputs (0 0 0 1 Normal, 0 0 1 0 OHO, 0 1 0 0
+CD, 1 0 0 0 Corona and 1 0 0 1 Arcing) using 4 neurons in the output layer. In this
+study a multilayered feed-forward back propagation network with sigmoid activation
+function has been selected because it is more suitable for pattern recognition
+problems.
+52
+
+Training and testing
+Several ANN architectures responsible for doing incipient fault diagnosis are
+developed and tested. At first single ANN architecture is formulated with one input
+layer consisting of eight input neurons, one hidden layer consisting of 8 neurons and
+one output layer consisting of four output neurons. Then the number of neurons in the
+hidden layer was varied to different values up to 32. But the training and testing
+results were not getting much improved. Hence, finally, ANN based incipient fault
+detector which uses a single ANN architecture as 8-8-4 was selected for further
+analysis to detect the abovementioned faults was used because this architecture has
+higher diagnosis accuracy and training speed than ANN developed with 8-16-4 and 8-
+32-4 architectures. Multi-layered feed forward network with back-propagation
+algorithm is used for training the networks. Log sigmoid activation function is
+selected. The momentum factor used was 0.85.In the proposed scheme input
+information include all information related to oil sample i.e. dissolved gas information
+is used as inputs. Once the network is trained by using the selected 8-8-4 architecture
+to a desired accuracy, i.e. when the indication corresponding to the actual operating
+condition of the DGA test sample is given as output of ANN the training is stopped
+and tested with the data sample which were not used for training.
+5.5. Results and Analysis
+Throughout this research work all the simulation studies are performed
+by applying MATLAB 6.5 version tools and all the simulations studies are carried
+out in Intel Pentium IV computing system, whose processor speed is 2.4 GHz.
+The simulated training and testing results obtained for the considered TNEB
+103 data sample using different ANN architectures are given in Table 5.2 and Table 5.3
+respectively. From these it is found that an optimum result with accuracy of about 99%
+is obtained after 1500 iterations for the developed ANN architectures.
+Table 5.2. Training Results of In cipient fault detector using ANN
+Training Samples taken : 83
+ANN No. of Time taken for Accuracy
+Error
+Architecture Iterations Convergence(seconds) (%)
+8-8-4 1500 9 0.0057 99.43
+8-16-4 1500 16 0.0065 99.35
+8-32-4 1500 25 0.0064 99.36
+53
+
+Table 5.3.Testing Results of Incipient fault detector using ANN
+Testing Samples taken : 20
+Output
+operating ANN
+1* 2** 3*** 4**** error
+condition Architecture
+A T A T A T A T
+Normal 8-8-4 0.0135 0 0.0000 0 0.0002 0 1.0000 1 0.0000
+OHO 8-8-4 0.0127 0 0.0035 0 0.9890 1 0.0002 0 0.0110
+CD 8-8-4 0.0008 0 1.0000 1 0.0118 0 0.0000 0 0.0000
+Corona 8-8-4 1.0000 1 0.0000 0 0.0000 0 0.0210 0 0.0000
+Arcing 8-8-4 0.9985 1 0.0000 0 0.0023 0 1.0000 1 0.0015
+A-Actual, T-Target
+1*, 2**, 3***, 4****--output of first, second, third and fourth output neurons respectively
+1000 Normal; 0100-inrush; 0010-over excitation; 0001-CT saturation
+From the results it is inferred that an optimum result with accuracy of 99.43%
+is obtained after 1500 iterations with an error of 0.0057 for 8-8-4 architecture. Also
+the time taken for convergence was drastically reduced to 9 seconds in this proposed
+ANN whereas the 8-16-4 and 8-32-4 (other two developed ANNs) architectures took
+16 seconds and 25 seconds respectively to converge nearly to the same accuracy.
+Hence the ANN based incipient fault protection scheme with 8-8-4 was selected for
+the proposed scheme. The results show that the scheme was operating satisfactorily
+for different power transformers.
+Comparing to the results obtained using conventional methods like Rogers
+ratio method, ANN based proposed scheme gave better accuracy because of the
+application of ANN, a very powerful tool for pattern classification. But to obtain still
+improved results ANNEPS approach is done. The next section deals with still
+improved ANNEPS approach for power transformer incipient fault diagnosis using
+DGA method.
+5.6. Development of ANNEPS Approach
+The above mentioned conventional fault diagnosis methods are used as a
+general guideline by experts. In an actual diagnosis process, other information such as
+the variability of dissolved gas data, influence of loading and environmental factors
+on these data are also taken into considerations. So, for this complex problem, AI
+54
+
+techniques shall provide effective solutions. Especially if ANN and EPS are combined
+the self-learning and mapping capability of ANN and Expertise knowledge based
+rules shall provide best solutions.
+ANN architecture
+Several ANN units responsible for individual fault diagnosis are developed in
+the ANNEPS module. At first single ANN architecture is formulated with one input
+layer consisting of six input neurons, one hidden layer consisting of 18 neurons and
+one output layer consisting of four output neurons .The training speed and diagnosis
+accuracy was not good. Then the number of neurons in the hidden layer was varied to
+different values up to 32. But the training and testing results were not getting much
+improved. Hence, finally, ANN based individual fault detector which uses an
+individual ANN architecture for each type of fault was used. This arrangement has
+higher diagnosis accuracy and training speed than the initially developed single ANN
+with multi outputs. Finally the proposed method had individual ANN architectures for
+individual fault detection. The individual ANN architecture was formulated with N
+neurons in one input layer, 3N neurons in one hidden layer and one neuron in single
+output layer. Log sigmoid activation function is selected and back-propagation
+algorithm is used for training the networks.
+Knowledge based rules (EPS) formulation
+The knowledge base of the expert system integrates IEEE and IEC standards
+with new code combinations added and gas ratio interval boundaries slightly revised.
+The expert system in ANNEPS module consists of a few diagnosis modules that
+integrate knowledge base and inference engine functions.
+System architecture of ANNEPS based power transformer protection
+The topology of the proposed ANNEPS method for power transformer
+protection is shown in figure 5. 2.
+55
+
+Input Data
+ANN based EPS based
+Normal/Abnormal Normal/Abnormal
+classifier classifier
+Normal
+Abnormal
+Output integration of N/ABN
+classifiers
+ANN based EPS based individual
+individual fault fault detector
+detector
+Combined ANNEPS fault diagnosis
+Diagnosed output
+Maintenance action Recommendations
+Figure 5.2. The topology of the ANNEPS based power transformer protection
+Input data
+The input data shall include all information related to oil sample and
+transformer data. Regarding oil sample the gas-in-oil concentration and gas evolving
+rates of H , CH C H , C H , C H , CO, CO are key input parameters for fault
+2 4 2 2 2 6 2 4 2
+diagnosis. Regarding transformers, the manufacturer, transformer type, core type,
+number of phases, number of windings, rated voltage, size (capacity), with/without
+LTC, age, oil volume, water content, etc are the major parameters to be considered. In
+the proposed module input information include all information related to an oil
+sample i.e. dissolved gas information is used as inputs.
+56
+
+ANNEPS module consists of the following function modules:
+ ANN based Normal/Abnormal classifier, used to screen out abnormal cases
+for further diagnosis.
+ EPS based Normal/Abnormal classifier, used to screen out abnormal cases for
+further diagnosis.
+ ANN based individual fault detector, used to detect each fault type
+individually.
+ EPS based individual fault detector, used to detect each fault type individually.
+ Combined fault diagnosis used to integrate outputs of ANN and EPS based
+individual fault detectors.
+The following are the detailed implementation of the major modules in the system.
+ANN based Normal/Abnormal classifiers
+Input
+ANN Classifier 1. ANN Classifier 2.
+Only gas-in-oil concentrations are used as Gas-in-oil concentrations plus gassing
+inputs rates are used as inputs
+Output integration of ANN classifier 1 and 2
+Diagnosed output
+Figure 5.3. ANN based Normal/Abnormal Classifier.
+As in figure 5.3, the ANN based normal/abnormal classifiers use either gas-in-
+oil concentration (ANN classifier1) or gas-in-oil concentration plus gassing rates
+(ANN classifier 2) for detection of abnormal cases.
+In ANN classifier 1 the inputs are concentrations of H , CH , C H , C H and
+2 4 2 2 2 4
+C H This architecture consists of one input layer with 5 neurons, one hidden layer
+2 6 .
+with 15 neurons and one output layer with one output neuron.In ANN classifier 2 the
+inputs are concentrations of H , CH , C H , C H , C H and total combustible gas
+2 4 2 2 2 4 2 6
+57
+
+rate. In this architecture one input layer with 6 neurons, one hidden layer with 18
+neurons and one output layer with one output neuron. The output neuron indicates
+whether the condition is normal or abnormal. .Log sigmoid activation function is
+selected for each neuron and back propagation algorithm is used to train the network.
+The result is normal only if both units indicate normal status.
+EPS based Normal/Abnormal detector
+Input
+.
+Absolute gassing rate Relative gassing rate TCG gassing rate based
+Gas-i n-oil concentration
+limits based classifier limits based classifier classifier
+limits based classifier
+(Module# 1)
+(Module# 2) (Module# 3) (Module#4)
+Output integration of abnormal detector
+Diagnosed output
+Figure 5.4. Knowledge based Normal/Abnormal detector.
+As in figure 5.4, the knowledge (EPS) based normal/abnormal classifiers
+consist of four numbers of limits based classifier modules .All the limits are based
+upon IEEE [C57.104] standards.
+Module#1 It compares the gas-in-oil concentrations (ppm) of H , CH , C H , C H ,
+2 4 2 2 2 4
+C H , CO, CO , TDCG (total dissolved combustible gas) with the preset limit norms
+2 6 2
+(L1). If any one of them is greater than its norms, the detector flags an abnormal 
+sign. The norms being used by different standards/utilities are listed in table (2). IEEE
+(C57.104) standard values except C H value were intentionally selected to be
+2 2
+conservative in order that no suspect can escape the screening.
+Module#2 It compares the absolute gassing rate of H , CH , C H , C H C H CO
+2 4 2 2 2 4, 2 6,
+and TDCG represented in ppm/day, with a universal limit of 10 ppm/day.
+58
+
+Module#3 It compares the relative gassing rate of H , CH , C H , C H , C H CO
+2 4 2 2 2 4, 2 6,
+and TDCG represented in percentage per month, with a universal limit of 10 % per
+month.
+Module#4 It compares TCG (total combustible gases) gassing rate, represented in
+ft3/day, with a limit of 0.1 ft3/day.
+In the output integration process, any abnormal output of four detectors will flag an
+overall abnormal sign
+ANN based individual fault detector
+After identifying an abnormal case, the data is passed to the individual fault
+detector. As in figure 5.5, the ANN based individual fault detector uses 4 individual
+ANN detectors. Each of them is responsible for detecting one individual fault. This
+arrangement has higher diagnosis accuracy and training speed than a single
+ANN architecture with 4 outputs. Hence in this work, 4 individual ANN
+detectors were used for fault detection.
+Initially many number of different ANN architectures responsible for
+individual fault diagnosis is developed. All the architectures have 6 numbers of
+neurons in one input layer corresponding to concentrations of H , CH , C H , C H ,
+2 4 2 2 2 4
+C H and total combustible gas rate and one output layer with single output which
+2 6
+indicates whether normal or abnormal condition exists. But the number of neurons
+present in the single hidden layer is varied from 18 neurons to 32 neurons in different
+steps and the experimentation is done. After enough experimentation, the architecture
+for individual fault detector is finalized as shown in figure 5.6. Each of the individual
+architecture corresponding to individual fault detection has the same structure. It
+consists of one input layer with 6 neurons, one hidden layer with 18 neurons and one
+output layer with one output neuron. The inputs are concentrations of H , CH , C H ,
+2 4 2 2
+C H , C H and total combustible gas rate. The output neuron indicates whether
+2 4 2 6
+0(normal) or 1(abnormal). Log sigmoid activation function is selected for each neuron
+and back propagation algorithm is used to train the network. The result is normal only
+if all the individual units indicate normal status.
+59
+
+Input
+ANN based ANN based Low ANN based ANN based
+ overheating of Energy Dischrge High Energy Cellulose
+oil detector detector Discharge or Degradation 
+Arcing detector detector
+Output integration of abnormal detector
+Diagnosed output
+Figure 5.5. ANN based individual fault detector
+OUTPUT
+(Normal or Abnormal condition)
+Output layer (1)
+Hidden layer (18)
+Input layer (6)
+INPUTS (concentrations of H , CH , C H , C H , C H and total
+2 4 2 2 2 4 2 6
+combustible gas rate)
+Figure 5.6.Architecture of ANN based individual fault detector
+Knowledge (EPS) based individual fault detector
+The EPS based fault detectors are formulated by using if-then rules. For
+simplicity three modules are taken and good results are obtained for doing the
+required fault classification. Hence finally for the proposed method only three
+modules were present in Knowledge based (EPS) individual fault detector.
+60
+
+Table 5.4. Draft revision Table of IEC 599
+Characteristic Fault CH / H (R1) C H / C H (R2) C H / C H (R5)
+4 2 2 2 2 4 2 4 2 6
+Partial discharge <0.2 Not significant <0.2
+Discharge of low energy 0.1-0.5 >1 >1
+Discharge of high energy 0.1-1 0.6-0.5 >2
+Thermal fault, T<300 0 C Not significant <0.2 <1
+Thermal fault
+>1 <0.1 1-4
+300 0 C <T< 700 0 C
+Thermal fault, T>700 0 C >1 <0.2 >4
+Figure 5.7. Fault classification zones
+To frame the rules for the formation of the knowledge based transformer fault
+diagnosis system, popular guidelines given by IEC and IEEE are used. The
+guidelines of IEC 599 and revision draft IEC 599r is summarized in Table 5.4.
+The fault classification zones based on IEC 599 are shown in figure 5.7 and
+fault type abbreviations meanings of figure 5.7 are given in table 5.5.
+61
+
+Table 5.5. Meanings of fault type abbreviations in figure 5.7
+Abbreviations Faults
+Normal Normal aging condition
+LED Partial discharge
+HEDA_1,HEDA_2 Low energy discharge
+HEDA_3,HEDA_4 High energy discharge and arcing
+OH_T1 Low temperature overheating<150 0 C
+OH_T2 Thermal fault(overheating), 150 0 C <T< 300 0 C
+OH_T3 Thermal fault(overheating)300 0 C <T< 700 0 C
+OH_T4 High Low temperature overheating T< 700 0 C
+Input
+EPS based EPS based Normal , overheating EPS based
+ overheating of (OH) , Low Energy Discharge Cellulose
+oil (OHO) _ (LED) , High Energy Discharge or Degradation (CD)
+detector Arcing (HEDA) detector detector
+(Module # 3)
+(Module #1) (Module # 2)
+Output integration of abnormal detector
+Figure 5.8. Knowledge based (EPS) individual fault detector
+Table 5.5 lists eight fault types, where the low-energy discharge and high-
+energy discharge faults can be generally called HEDA fault, and the four types of
+ overheating fault can be generally called OH fault. .NR and LED is used to
+represent normal aging condition and partial discharge , respectively. These
+terminologies will be used in subsequent sections.
+62
+
+Based on the above, Knowledge (EPS) based individual fault detector has
+been formulated and it has three modules as in figure 5.8.Out of these three modules
+the major part is normal , overheating (OH) , low energy discharge (LED) , high
+energy discharge or arcing (HEDA) detector (Module #2) whose rules are derived
+from IEC standard 599 with new code combinations added and ratio interval
+boundaries are slightly revised. The rules for Overheating of oil (module#1) and
+Cellulose Degradation (module# 3) are revision of industrial experiences.
+In Module #1 the ratio C H /C H is more effective for OHO and the rule is as
+2 6 2 2
+follows:
+((C2H6/C2H2)>5000) OR ((C2H6/C2H2)>0.2 AND (C2H4>250ppm)).
+In Module #3 the ratio CO/CO is the major factor in CD diagnosis and rule is:
+2
+(CO/CO2)>0.3) OR (CO/CO2<0.07).
+The rule reads, if ((CO/CO2>0.3) OR (CO/CO2<0.1)) AND (CO>200 ppm) then CD,
+OH and OHO exist.
+Combined ANNEPS fault diagnosis
+The output combination of ANN and rule based detectors is based on
+competition and compromise. Assuming an output confidence EPSi is from the
+knowledge based individual fault detector and ANNi is from the ANN based
+individual fault detector. for a particular fault type i the combined output confidence
+COCi of ANN and EPS is given according to the following rule for OH,OHO,LED
+and CD.
+If (ANNi>0.6 OR ANNi<0.4) let COCi=ANNi
+Else let COCi = EPSi x ANNi
+For HEDA, COCi is given as
+If (EPSi>0.9) let COCi= EPSi
+Else let COCi = EPSi x ANNi
+ANN output dominates the combined output, if sufficient and consistent data
+are available for training. When the ANN output is ambiguous, a compromise is made
+between the two outputs to get help from the knowledge (EPS) base.
+63
+
+Maintenance action recommendations based on TCG (in ppm) is determined
+from IEEE C57.104 1991 standards and given in Table 5.7.
+5.7. Results and Discussion
+The proposed ANNEPS is tested with 103 different power transformer data
+samples collected from practical DGA test reports of different utilities including
+Tamilnadu Electricity Board (TNEB) system, among which 28 are normal cases, 29
+are overheating of oil, 16 are cellulose degradation, 13 are arcing and 17 are corona.
+The total tested data samples for training and testing are 70 and 33 respectively. The
+simulated results of the proposed scheme using ANN, EPS and combined ANNEPS
+using MATLAB 6.5 are shown in table 5.6.
+Table 5.6. Test accuracy (%) of training and testing data set
+ANN based detector Rule based (EPS) detector ANNEPS based detector
+Tool
+Test accuracy Test accuracy Test accuracy
+Data Training Testing Overall Training Testing Overall Training Testing Overall
+set (%) (%) (%) (%) (%) (%) (%) (%) (%)
+OHO 100 95 98.6 99.3 90 96.6 100 95 98.6
+LED 100 95 98.6 95.3 90 93.8 100 95 98.6
+HEDA 98 88.3 95.2 96.7 85 93.4 99.3 96.7 98.6
+CD 98.7 91.7 96.7 90.7 91.7 91 99.3 93.3 97.6
+Both training and testing accuracy of ANNEPS can be seen from table 5.6.It is
+inferred that the overall accuracy of the ANNEPS is better than ANN or EPS alone.
+For instance for HEDA fault, if ANN alone is used accuracy is 95.2% and if EPS
+alone is used accuracy is 93.4%. But for the same sample if ANNEPS is used
+accuracy is improved to 98.6%.For CD fault, if ANN alone is used accuracy is 96.7%
+and if EPS alone is used accuracy is 91%. But for the same sample if ANNEPS is
+used accuracy is improved to 97.6%. For OHO and LED faults, ANNEPS results are
+as same as obtained in ANN alone case ie.98.6 %. For OHO and LED faults when
+EPS alone detector is used accuracy obtained is 96.6% and 93.8% respectively. But
+accuracy is improved to 98.6% in ANNEPS method for both OHO and LED faults.
+If ANN alone used it is inferred that the training accuracy for HEDA and CD faults
+are 98% and 98.7% respectively. These training accuracy of the training data reflects
+the inconsistency of training data samples and this number should be close to 100%
+for perfect training data selection. The ANN test accuracy of the training data set
+64
+
+reflects its diagnosis capability is quite impressive at a glance but it was quite
+improved in the ANNEPS.
+Table 5.7 gives the ANNEPS diagnosis results and maintenance action
+recommendations for the study made for the sample test data. In this study EPS based
+detector dominates for HEDA (High Energy Discharge Arcing) fault diagnosis. For
+other three types of faults namely OHO, LED and CD ANN based detector
+dominates. However it depends upon the different factors like transformer type and
+characteristics, location etc. The combination of ANN and EPS takes advantage of
+superior features of each and let them dominate the diagnosis of different faults
+according to the individual cases.
+Table 5.7.ANNEPS diagnosis results and maintenance action recommendations
+Example number 1 2 3 4 5
+Actual fault type CD OHO,CD HEDA HEDA LED
+H (ppm) 22 1770 86 34 142
+2
+I CH (ppm) 40 3630 30 39 3
+4
+N C H (ppm) 1 78 19 9 1
+2 2
+P C H (ppm) 6 8480 35 40 8
+2 4
+U C H (ppm) 36 1070 10 9 2
+2 6
+T CO (ppm) 194 832 134 48 146
+CO (ppm) 3020 7940 5090 443 2230
+2
+ANN 0.00 1.00 0.00 0.00 0.00
+OHO EPS 0.01 0.99 0.01 0.01 0.01
+O
+ANNEPS 0.00 1.00 0.00 0.00 0.00
+U
+ANN 0.00 0.00 0.00 0.00 0.65
+T
+LED EPS 0.01 0.01 0.01 0.01 0.61
+P
+ANNEPS 0.00 0.00 0.00 0.90 0.65
+U
+ANN 0.00 0.00 0.99 0.99 0.01
+T
+HEDA EPS 0.00 0.01 0.99 0.99 0.00
+ANNEPS 0.00 0.00 0.99 0.99 0.01
+ANN 0.92 0.42 0.57 0.57 0.00
+CD EPS 0.91 0.92 0.01 0.01 0.01
+ANNEPS 0.92 0.65 0.08 0.08 0.00
+Recommended Retest inspection inspection inspection Retest
+action monthly monthly
+65
+
+Performance comparison of the proposed ANN and ANNEPS approach with
+different approaches used for transformer incipient fault diagnosis
+Table 5.8 lists the comparison of diagnosis accuracy for different approaches
+used for transformer incipient fault diagnosis (published results) with the diagnosis
+accuracy of the proposed ANNEPS approach.
+Table 5.8. Diagnosis accuracy for different approaches
+Overall
+Approaches diagnosis
+accuracy in %
+Fuzzy diagnosis approach 93.3
+Artificial neural networks approach 90.32
+Standard Genetic Algorithm based Wavelet networks approach 96.19
+Genetic-based wavelet networks approach with automatic
+tuning of network parameters, translation, dilation in the 96.19
+wavelet nodes & weighting values in the weighting nodes.
+Proposed ANN approach 99.43
+Proposed ANNEPS approach 99.02
+It is clear that, proposed ANN and ANNEPS approach achieves higher
+diagnosis accuracy comparing to other available methods [43]. But to obtain the same
+accuracy the number of iterations taken by ANNEPS approach is drastically reduced
+because of the usage of individual ANN fault detectors. This confirms that the
+proposed ANNEPS approach is better suited for transformer fault identification than
+the existing methods do.
+Table 5.9 is formed from the testing results obtained with some of the popular
+conventional ratio methods used for transformer fault diagnosis on the same 103
+transformer data sample [40]. In Table 5.9 success counts whenever a fault is
+correctly diagnosed, no matter how many fault type exist, error counts when the
+diagnosis is totally wrong and Not identifiable counts when no decision occurs.
+From Table 5.9 it is inferred that from Dorenberg to Rogers and to IEC 599 the
+ success rate is increasing but the best is still below 50%. Comparatively, there is a
+significant success rate improvement, with the proposed ANN and ANNEPS
+approaches.
+66
+
+Table 5.9.Test accuracy in % of some popular conventional ratio methods
+Fault Diagnosis method Success (%) Error (%) Not Identifiable (%)
+Dorenberg Ratio 22.3 67.15 10.55
+Rogers ratio 25.24 12.6 62.16
+IEC 599 42.7 24.27 33.03
+Proposed ANN approach 99.43 0.0057 0.56
+Proposed ANN EPS approach 99.02 0.98 0
+5.8. Conclusion
+In this work, at first, a new algorithm based on ANN for discriminating
+different incipient fault types in power transformer is developed and tested
+successfully. From the simulation results obtained, it is inferred that the proposed
+scheme is able to discriminate the various operating conditions accurately (in terms of
+sum squared error) for all kinds of power transformers. But to obtain still improved
+results (in terms of number of iterations) by refining this method a combined ANN
+and Expert system tool (ANNEPS) is developed for power transformer incipient fault
+diagnosis. The input information is processed in parallel by the two algorithms using
+ANN and EPS individually. Then the outputs of the two algorithms are compared
+eventually. All Artificial neural networks in the system are three layer networks that
+have the best performance for individual fault diagnosis. The Artificial neural
+networks are trained using selected data so that they can obtain experiences even
+unknown to human experts. So they provide additional diagnosis information, have
+high diagnosis repeatability and possibly high diagnosis accuracy. The diagnosis rules
+of the EPS detectors which are derived from IEEE and IEC DGA criteria support very
+well when insufficient and inconsistent data are available for ANN training. It is clear
+that ANNEPS takes the advantage of both artificial intelligence and human expertise
+by integrating ANN and expert system results together. The ability of ANN to
+interpolate and extrapolate from its experiences permits the best fit of the data,
+providing at least the best guess under the given circumstances and avoid no-
+decision problem which occurs sometimes in the conventional methods. Moreover
+the oil-sampling interval and suitable maintenance actions are recommended based on
+Total Combustible Gas (TCG) level and its generation rate per day. Thus ANNEPS
+approach has been proved as a better choice for transformer incipient fault
+protection.
+67

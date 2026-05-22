@@ -1,0 +1,1037 @@
+86
+CHAPTER 4
+FUZZY WEIGHTED ASSOCIATION RULE MINING
+CLASSIFIER BASED ON GAIN RATIO RANKING
+4.1 INTRODUCTION
+The earlier method is used to obtain an accurate and compact fuzzy
+rule based classifier for high dimensional database with low computational
+cost but it is not suitable when large number of distinct values exist in the
+attributes. To support large number of distinct values in the attribute set, a
+gain ratio ranking based fuzzy weighted association rule mining is proposed.
+The gain ratio applies the split up information to estimate information gain
+value which attempts to overcome this bias. In this classifier, number of rules
+generated is reduced through improved gain ratio based fuzzy weighted
+association measure. The potential causes of the diseases are assessed by gain
+ratio and weight value is given to those attributes. The proposed classifier is
+developed by combining gain ratio feature selection and weighted fuzzy
+association classifier.
+4.2 GAIN RATIO RANKING BASED ATTRIBUTE RANKING
+SELECTION
+Information gain ranking based fuzzy weighted association rule
+mining is proposed to improve the classification accuracy but information
+gain measure is biased towards attributes with a large number of values. For
+example, consider an attribute that is identity (ID) of the patient in patient
+database. A split on patient ID would result in a large number of partitions; as
+each record in the database has a unique ID for each patient. So, the
+
+87
+information required to classify database with this partitioning would be
+nearly a small value and such a partition is useless for classification. Even in
+an extreme situation, a test condition results in large number of outcomes
+which may not be desirable for predictions as the number of records is too
+small. There are two strategies for overcoming this problem. The first strategy
+is to restrict the test conditions to binary splits only. Another strategy is to
+modify the splitting criterion to take into account the number of outcomes
+produced by the attribute test condition. It corrects the information gain by
+taking the intrinsic information of a split into account.
+Intrinsic information is the entropy of distribution of instances into
+branches (i.e. how much information is needed to branch an instance it
+belongs to). In the decision tree algorithm C4.5, the splitting criterion known
+as gain ratio is used to determine the goodness of a split. The basic decision
+tree induction algorithm ID3 (Quinlan 1986) was enhanced by C4.5 (Quinlan
+1993, 1996). C4.5, a successor of ID3 uses an extension of information gain
+known as gain ratio, which attempts to overcome this bias (normalization to
+information gain). The C4.5 algorithm is used to identify the significant
+attributes from the entire dataset. The splitting information gain for the
+attribute A is defined as follows:
+v |D | |D |
+SplitInfo (D) (cid:32)(cid:16)(cid:166) j (cid:117)log ( j )
+A |D| 2 |D|
+j(cid:32)1
+where D is the number of samples which belongs to the split with respect to
+j
+the total number of samples in D and v is the total number of splits. The gain
+ratio is a non symmetrical measure that is used to normalize the information
+gain by dividing by the entropy of attribute A and is given by,
+Gain Ratio (A) = Gain (A)/SplitInfo (A)
+
+88
+Due to this normalization, the Gain Ratio (GR) value always falls in the range
+[0, 1].The value of GR = 1 indicates that the knowledge of A completely
+predicts class variable and GR = 0 means that there is no relation between
+class variable and A. The attribute with the maximum gain ratio is selected as
+the splitting attribute. Referring the dataset from the table 4.1, the gain ratio
+calculation is represented as follows:
+Calculation of splitinfo for each attributes from the Table 4.1 of 10 samples:
+Splitting of age attribute is given in the Figure 4.1.
+age
+young (0-30) middle(30-50) old(>50)
+Figure 4.1Splitting of age
+From the 10 samples, no sample belongs to young (0-30), 2 samples belong to
+middle (30-50) and 8 samples belongs to old (>50)
+Splitinfo (age) = = 0.7218
+(cid:2870) (cid:2870) (cid:2876) (cid:2876)
+(cid:3398)(cid:2869)(cid:2868)log(cid:2870) (cid:2869)(cid:2868)(cid:3)(cid:3398)(cid:2869)(cid:2868)log(cid:2870)
+(cid:2869)(cid:2868)
+Splitting of sex attribute is shown in Figure 4.2
+Sex
+male (0) female(1)
+Figure 4.2 Splitting of sex
+
+89
+From the 10 samples, 3 samples belongs to male (0) and 7 samples belong to
+female (1)
+Splitinfo (sex) = = 0.8812
+(cid:2871) (cid:2871) (cid:2875) (cid:2875)
+(cid:3398)(cid:2869)(cid:2868)log(cid:2870) (cid:2869)(cid:2868)(cid:3)(cid:3398)(cid:2869)(cid:2868)log(cid:2870)
+(cid:2869)(cid:2868)
+Splitting of restecg attribute is shown in Figure 4.3
+restecg
+normal (0) abnormal (1) confirm(2)
+Figure 4.3 Splitting of restecg
+From the 10 samples, 3 samples belongs to normal (0), no sample belong
+toabnormal(1) and 7 samples belong to confirm (2)
+Splitinfo (restecg) = = 0.8812
+(cid:2871) (cid:2871) (cid:2875) (cid:2875)
+(cid:3398)(cid:2869)(cid:2868)log(cid:2870) (cid:2869)(cid:2868)(cid:3)(cid:3398)(cid:2869)(cid:2868)log(cid:2870)
+(cid:2869)(cid:2868)
+Splitting of thal attribute is described in the Figure 4.4
+thal
+normal (3) fixed defect(6) reversible defect(7)
+Figure 4.4 Splitting of thal
+From the 10 samples, 6 samples belongs to normal (3), one sample belong to
+fixed defect(6) and 3 samples belongs to reversible defect(7)
+
+90
+Splitinfo (thal) = = 1.2953.
+(cid:2874) (cid:2874) (cid:2869) (cid:2869) (cid:2871) (cid:2871)
+(cid:3398)(cid:2869)(cid:2868)log(cid:2870) (cid:2869)(cid:2868)(cid:3)(cid:3398)(cid:2869)(cid:2868)log(cid:2870) (cid:2869)(cid:2868)(cid:3)(cid:3398) (cid:2869)(cid:2868)log(cid:2870) (cid:2869)(cid:2868)
+Then, the gain ratio calculated as follows:
+Gain ratio (age)
+(cid:3008)(cid:3028)(cid:3036)(cid:3041)((cid:3028)(cid:3034)(cid:3032)) (cid:2868).(cid:2870)(cid:2871)(cid:2874)(cid:2873)
+= (cid:3020)(cid:3043)(cid:3039)(cid:3036)(cid:3047)(cid:3036)(cid:3041)(cid:3033)(cid:3042)((cid:3028)(cid:3034)(cid:3032)) = (cid:2868).(cid:2875)(cid:2870)(cid:2869)(cid:2876) = 0.3277
+Gain ratio (sex)
+(cid:3008)(cid:3028)(cid:3036)(cid:3041)((cid:3046)(cid:3032)(cid:3051)) (cid:2868).(cid:2868)(cid:2871)(cid:2872)(cid:2877)
+= (cid:3020)(cid:3043)(cid:3039)(cid:3036)(cid:3047)(cid:3036)(cid:3041)(cid:3033)(cid:3042)((cid:3046)(cid:3032)(cid:3051)) = (cid:2868).(cid:2876)(cid:2876)(cid:2869)(cid:2870) = 0.0396
+Gain ratio (restecg)
+(cid:3008)(cid:3028)(cid:3036)(cid:3041)((cid:3045)(cid:3032)(cid:3046)(cid:3047)(cid:3032)(cid:3030)(cid:3034)) (cid:2868).(cid:2871)(cid:2877)(cid:2874)
+= (cid:3020)(cid:3043)(cid:3039)(cid:3036)(cid:3047)(cid:3036)(cid:3041)(cid:3033)(cid:3042)((cid:3045)(cid:3032)(cid:3046)(cid:3047)(cid:3032)(cid:3030)(cid:3034)) = (cid:2868).(cid:2876)(cid:2876)(cid:2869)(cid:2870) = 0.4494
+Gain ratio (thal)
+(cid:3008)(cid:3028)(cid:3036)(cid:3041)((cid:3047)(cid:3035)(cid:3028)(cid:3039)) (cid:2868).(cid:2872)(cid:2872)(cid:2877)(cid:2869)
+= (cid:3020)(cid:3043)(cid:3039)(cid:3036)(cid:3047)(cid:3036)(cid:3041)(cid:3033)(cid:3042)((cid:3047)(cid:3035)(cid:3028)(cid:3039)) = (cid:2869).(cid:2870)(cid:2877)(cid:2873)(cid:2871) = 0.347
+From the above gain ratio calculation, attribute restecg has the highest gain
+ratio and attribute sex has the lowest gain ratio. Using this information gain
+based ranking value; weight value is assigned to that attribute as shown in the
+following Table 4.1.
+Table 4.1 Feature ranking and weight based on gain ratio
+Ranking Attribute Gain ratio value Weight value
+1 Restecg 0.9
+2 Thal 0.7
+0.4494
+3 Age 0.3
+0.347
+4 Sex 0.1
+0.3277
+0.0396
+Comparing with the information gain, gain ratio also selects the
+attribute with more or less similar ranking value but the top most ranking
+attribute is varied. As the split information of attribute thal value is
+
+91
+increased, the gain ratio of attribute thal is decreased for the 10 samples.
+This gain ratio ranking based weight value is used for generating fuzzy
+weighted association rules. From this illustration, the lowest weight gain ratio
+attribute is removed from the dataset for further fuzzy weighted association
+rule mining process. Since the irrelevant attributes are removed and the
+information gain problem is not biased, the accuracy of fuzzy weighted
+association rule mining will be improved as shown in the next sections. The
+algorithm for gain ratio based feature ranking and weighting is given as
+follows:
+Algorithm for Gain Ratio Ranking (GRR):
+Input :
+C - Condition Attribute of Datasets
+D - Decision Attribute of Datasets
+Output:
+B - Selected Attribute
+R - Ranking of Attribute
+W -Weight value for each Attribute
+i
+Step 1: Let R = ;
+Step 2: For ever(cid:1486)y attribute a C (cid:237) B, compute the significance of condition
+attributes, Gain Ratio (a, B, D);
+(cid:1488)
+Step 3: Select the attribute which maximizes the Gain ratio (a, B, D), record
+it as a; and B (cid:312) B {a};
+Step 4: If Gain Ratio (a, B(cid:1515), D) > 0, then B (cid:312) B {a},then goto Step 2,
+else goto Step 5;
+(cid:1515)
+Step 5: The set B contains the selected attribute with the ranking value R
+based on gainratio value;
+Step 6: Assign weight value W for each selected feature B;
+i
+
+92
+4.3 FUZZY WEIGHTED ASSOCIATIONRULE GENERATION
+BASED ON GAIN RATIO RANGING
+The attribute set obtained from the gain ratio ranking is used for
+fuzzy weighted association rule generation. The process of fuzzy weighted
+association rule mining is same as described in the chapter three. The
+parameter varied here is the fuzzy weighted support value and thefuzzy
+weighted confidence value based on the gain ratio ranking. The gain ratio
+ranking based weight value and fuzzy membership value associated with each
+attribute are used to calculate the fuzzy weighted support. For a single
+itemset, the support is the sum of the product of each weighting/fuzzy
+member ship pair (w*f). For 2item-datasets and larger, the support is the sum
+of the products of all the weightings and fuzzy membership calculations
+which is described in the chapter three in equation (3.6) and (3.7). Thus, the
+sample calculation for the given data set is shown below
+<age=young, 0.25><thal=normal, 0.5><chest pain=very high, 1.0>
+<age=middle, 0.5><chest pain=high, 0.75>
+<age= middle, 0.5>< thal =low, 0.25>
+For example, the gain ratio ranking based weight value for the above dataset
+is:
+Age: 0.2,Thal: 0.95,Chest pain: 0.9
+The fuzzy weighted support calculations will be as follows:
+{Age}= 0.233
+(((cid:2868).(cid:2870)(cid:1499)(cid:2868).(cid:2870)(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2870)(cid:1499)(cid:2868).(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2870)(cid:1499)(cid:2873))) ((cid:2868).(cid:2873)(cid:2868)(cid:3)(cid:2878)(cid:3)(cid:2868).(cid:2869)(cid:2868)(cid:3)(cid:2878)(cid:3)(cid:2868).(cid:2869)(cid:2868))
+(cid:2871) = (cid:2871) =
+{Thal}= 0.2375
+(((cid:2868).(cid:2877)(cid:2873)(cid:1499)(cid:2868).(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2877)(cid:2873)(cid:1499)(cid:2868).(cid:2870)(cid:2873))) (cid:3)((cid:2868).(cid:2872)(cid:2875)(cid:2873)(cid:2878)(cid:2868).(cid:2870)(cid:2871)(cid:2875)(cid:2873))
+(cid:2871) = (cid:2871) =
+
+93
+{Chest pain}= 0.525
+(((cid:2868).(cid:2877)(cid:1499)(cid:2869))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2877)(cid:1499)(cid:2868).(cid:2875)(cid:2873))) (cid:3)((cid:2868).(cid:2877)(cid:2878)(cid:2868).(cid:2874)(cid:2875)(cid:2873))
+(cid:2871) = (cid:2871) =
+{Age, Thal}= 0.08708
+(((cid:2868).(cid:2870)(cid:1499)(cid:2868).(cid:2870)(cid:2873)(cid:1499)(cid:2868).(cid:2877)(cid:2873)(cid:1499)(cid:2868).(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2870)(cid:1499)(cid:2868).(cid:2873)(cid:1499)(cid:2868).(cid:2877)(cid:2873)(cid:1499)(cid:2868).(cid:2870)(cid:2873))) (cid:3)((cid:2868).(cid:2868)(cid:2870)(cid:2871)(cid:2875)(cid:2873)(cid:2878)(cid:2868).(cid:2868)(cid:2870)(cid:2871)(cid:2875)(cid:2873))
+(cid:2871) = (cid:2871) =
+{Age, Chest pain}= 0.0375.
+(((cid:2868).(cid:2870)(cid:2873)(cid:1499)(cid:2868).(cid:2870)(cid:1499)(cid:2869)(cid:1499)(cid:2868).(cid:2877))(cid:2878)((cid:2868).(cid:2873)(cid:1499)(cid:2868).(cid:2870)(cid:1499)(cid:2868).(cid:2875)(cid:2873)(cid:1499)(cid:2868).(cid:2877))) ((cid:2868).(cid:2868)(cid:2872)(cid:2873)(cid:2878)(cid:2868).(cid:2868)(cid:2874)(cid:2875)(cid:2873)
+(cid:2871) = (cid:2871) =
+{Thal, Chest pain}= 0.4275.
+(((cid:2868).(cid:2873)(cid:1499)(cid:2868).(cid:2877)(cid:2873)(cid:1499)(cid:2869)(cid:1499)(cid:2868).(cid:2877))) (cid:2868).(cid:2868)(cid:2874)(cid:2875)(cid:2873)
+(cid:2871) = (cid:2871) =
+Table 4.2 Fuzzy weighted support value based on gain ratio ranking
+S.No Fuzzy Attributes Fuzzy weighted support
+1. {Age} 23 %
+2. {Thal} 23.75 %
+3. {Chest pain} 52.5 %
+4. {Age, Thal} 8.7 %
+5. {Age, chest pain} 3.75 %
+6. {Thal, Chest pain} 42.75 %
+Using the fuzzy weighted support, the frequent attribute set is
+identified and fuzzy weighted confidence value is used to obtain the gain ratio
+ranking based fuzzy weighted association rules as described in the chapter
+three.
+4.4 DATASET COLLECTION
+This method uses a dataset available from the UCI Machine
+Learning Repository, which was obtained from the University of Wisconsin
+Hospitals. (http://archive.ics.uci.edu/ml/datasets.html)
+
+94
+The Wisconsin breast cancer dataset, heart disease dataset, hepatitis
+dataset, liver dataset and Pima Indian diabetes dataset are used to evaluate the
+effectiveness of gain ratio based fuzzy weighted association classifier
+algorithm. The aim of the classification is to diagnosis the diseases based on
+the available measurements (attributes). This datasets has 9 input features
+(attributes) and 2 classes of 699 samples from breast cancer dataset, 13 input
+features (attributes) and 2 classes of 303 samples from heart disease dataset,
+156 input features (attributes) and 2 classes of 156 samples from hepatitis
+dataset, 10 input features (attributes) and 2 classes of 345 samples from liver
+cancer dataset, 8 input features (attributes) and 2 classes of 768 samples from
+Pima Indian diabetes datasetas shown in the Table 4.2. The input attributes
+have both numerical and nominal attribute. The incomplete and noisy data are
+removed during data preprocessing.
+Table 4.3 Medical datasets used for the experiment
+No of Numeric Nominal No of classes
+Medical problem
+instances
+Breast cancer 699 0 2 2
+Heart disease 303 6 7 2
+Hepatitis 156 6 13 2
+Liver 345 7 0 2
+Pima Indian diabetes 768 8 0 2
+4.5 EXPERIMENTAL SETUP
+4.5.1 Gain Ratio Ranking Based Weight Calculation
+Initial attribute selection based on gain ratio ranking based weight
+method is processed on 303,699 ,156,345and768 instances from the heart
+disease, breast cancer data, hepatitis data, liver cancer data, Pima Indian
+
+95
+diabetes datasets from UCI repository respectively. The following tables
+illustrate the results obtained from ranking based information gain and gain
+ratio feature selection methods. Table 4.4 gives the attribute ranking based on
+information gain for all datasets and Table 4.5 gives the attribute ranking
+based on gain ratio for all datasets. The information gain based ranking is also
+calculated for comparing performance with the gain ratio ranking. The
+ranking table is used to select the potential attributes and assign weight value
+to that potential attribute.
+Comparing these results shown in the Tables 4.4 and 4.5, the
+attributes Antivirals, Steroid, Alk Phosphate Liver firm, Liver big, , Anorexia,
+Sgot from hepatitis dataset, attributes Chol, Trestbps, Fbs from heart disease
+dataset and attribute Total Proteins from liver dataset has information gain
+and gain ratio value as zero value. The zero information gain and gain ratio
+attributes are eliminated from the entire dataset. When compared to the Table
+4.4, the attributes Restecg from heart disease dataset, Albumin, Gender from
+Indian Liver Patient dataset, Clump Thickness from breast cancer dataset and
+Triceps skin fold and Diastolic blood pressure from Pima Indian diabetes
+which have lowest gain ratio are eliminated from the Table 4.5. Tables 4.4
+and 4.5 shows that the attributes are ranked based on their gain and gain ratio
+values. The weighting value is assigned to the selected attributes based on this
+ranking value. For the highest ranked attribute, the weight is assigned a high
+value and lowest ranked attribute is assigned a low value. This weight value is
+used to calculate fuzzy weighted support value for fuzzy weighted association
+rule generation. As the weight values are different for information gain and
+gain ratio method, the fuzzy weighted support values are also different for
+both the methods. The number of fuzzy weighted association rules also varies
+for both information gain and gain ratio values. The classification accuracy
+for decision making is also slightly improved when compared with the
+information gain that is shown in further sections.
+
+96
+atad
+lacidem
+tnereffid
+rof
+gniknaR
+etubirttA
+desaB
+niaG
+noitamrofnI
+4.4elbaT
+gniknaR
+serutaef
+desab
+gniknar
+niaG
+noitamrofnI
+setebaid
+naidnI
+amiP
+recnac
+tsaerB
+reviL
+esaesid
+traeH
+sititapeH
+ofnI
+niaG
+ofnI
+erutaeF
+erutaeF
+niaG
+ofnI
+erutaeF
+niaG
+ofnI
+erutaeF
+niaGofnI
+erutaeF
+niag
+lleC
+fo
+ytimrofinU
+6890.0
+esoculg
+amsalP
+4.0
+5501.0
+niburiliB
+latoT
+4602.0
+lahT
+6912.0
+nimublA
+.1
+eziS
+lleC
+fo
+ytimrofinU
+3680.0
+xedni
+ssam
+ydoB
+593.0
+3180.0
+esarefsnartonimA
+enimalA
+1202.0
+pC
+3761.0
+niburiliB
+.2
+epahS
+6270.0
+egA
+683.0
+ielcuN
+eraB
+2270.0
+niburiliB
+tceriD
+1271.0
+aC
+1351.0
+seticsA
+.3
+5150.0
+nilusnI
+mureS
+573.0
+nitamorhC
+dnalB
+8560.0
+esarefsnartonimA
+etatrapsA
+6251.0
+kaepdlO
+9041.0
+sredipS
+.4
+lleC
+lailehtipE
+elgniS
+4930.0
+dlof
+nikS
+specirT
+413.0
+750.0
+esatohpsohP
+enilaklA
+4821.0
+gnaxE
+111.0
+ygolotsiH
+.5
+eziS
+semit
+fo
+rebmuN
+nilubolG
+dna
+nimublA
+oitaR
+6220.0
+203.0
+iloelcuN
+lamroN
+1130.0
+6111.0
+calahT
+2390.0
+eugitaF
+.6
+tnangerp
+oitaR
+eergidep
+setebaiD
+4220.0
+992.0
+ssenkcihT
+pmulC
+7820.0
+egA
+5201.0
+epolS
+1090.0
+esialaM
+.7
+noitcnuf
+doolb
+cilotsaiD
+4900.0
+172.0
+noisehdA
+lanigraM
+7120.0
+nimublA
+3360.0
+egA
+2680.0
+seciraV
+.8
+erusserp
+421.0
+sesotiM
+600.0
+redneG
+4060.0
+xeS
+5580.0
+emitorP
+.9
+0
+sneitorP
+latoT
+4220.0
+gcetseR
+5380.0
+egA
+.01
+210.0
+lohC
+4670.0
+xeS
+.11
+neelpS
+0
+spbtserT
+7740.0
+.21
+elbaplaP
+0
+sbF
+5930.0
+slarivitnA
+.31
+0
+dioretS
+.41
+0
+mrif
+reviL
+.51
+0
+gib
+reviL
+.61
+klA
+0
+.71
+etahpsohP
+0
+aixeronA
+.81
+0
+togS
+.91
+
+97
+atad
+lacidem
+tnereffid
+rof
+gniknaR
+etubirttA
+desaB
+oitaR
+niaG
+5.4
+elbaT
+gniknaR
+serutaef
+desab
+gniknar
+oitar
+niaG
+setebaid
+naidnI
+amiP
+recnac
+tsaerB
+reviL
+esaesid
+traeH
+sititapeH
+niaG
+niaG
+niaG
+erutaeF
+erutaeF
+oitar
+niaG
+erutaeF
+erutaeF
+oitar
+niaG
+erutaeF
+oitar
+oitar
+oitar
+1091.0
+esoculg
+amsalP
+476.0
+iloelcuN
+lamroN
+8201.0
+niburiliB
+tceriD
+8402.0
+lahT
+5281.0
+seticsA
+.1
+lleC
+lailehtipE
+elgniS
+9470.0
+xedni
+ssam
+ydoB
+66.0
+190.0
+niburiliB
+latoT
+7102.0
+pC
+6521.0
+niburiliB
+.2
+eziS
+5270.0
+egA
+465.0
+eziS
+lleC
+fo
+ytimrofinU
+3680.0
+esarefsnartonimA
+etatrapsA
+1861.0
+AC
+4421.0
+nimublA
+.3
+semit
+fo
+rebmuN
+5950.0
+245.0
+ielcuN
+eraB
+5760.0
+esatohpsohP
+enilaklA
+2451.0
+gnaxE
+6201.0
+seciraV
+.4
+tnangerp
+lleC
+fo
+ytimrofinU
+3440.0
+nilusni
+mures
+505.0
+8560.0
+esarefsnartonimA
+enimalA
+1931.0
+calahT
+9480.0
+sredipS
+.5
+epahS
+eergidep
+setebaiD
+2930.0
+664.0
+nitamorhC
+dnalB
+7720.0
+egA
+621.0
+epolS
+2480.0
+egA
+.6
+noitcnuf
+dna
+nimublA
+oitaR
+2800.0
+dlof
+niks
+specirT
+854.0
+sesotiM
+1120.0
+3111.0
+kaepdlO
+9080.0
+eugitaF
+.7
+oitaR
+nilubolG
+doolb
+cilotsaiD
+4400.0
+344.0
+noisehdA
+lanigraM
+5600.0
+nimublA
+2060.0
+xeS
+6470.0
+emitorP
+.8
+erusserp
+891.0
+ssenkcihT
+pmulC
+8400.0
+redneG
+3750.0
+egA
+3860.0
+ygolotsiH
+.9
+0
+snietorP
+latoT
+4400.0
+gcetseR
+4950.0
+esialaM
+.01
+1300.0
+lohC
+6630.0
+xeS
+.11
+0
+spbtserT
+4430.0
+elbaplaP
+neelpS
+.21
+0
+sbF
+0
+slarivitnA
+.31
+0
+dioretS
+.41
+0
+etahpsohP
+klA
+.51
+0
+mrif
+reviL
+.61
+0
+aixeronA
+.71
+0
+gib
+reviL
+.81
+0
+togS
+.91
+
+98
+4.5.2 Experimental Results
+The proposed system Gain Ratio Ranking based Fuzzy Weighted
+Association Rule Mining (GRR-FWARM) is implemented and the result is
+compared with IGR-FWARM, C4.5, and FARM. The performance of the
+proposed method is evaluated with heart disease, breast cancer, hepatitis and
+liver cancer, Pima Indian diabetes datasets. The entire dataset is divided into
+testing and training sets. The performance of this system is evaluated in terms
+of execution time and classification accuracy.
+4.5.3 Evaluation of Execution Time by Varying the Support Value
+The proposed Gain Ratio Ranking based Fuzzy weighted
+Association Rule Mining algorithm is compared with IGR-FWARM, C4.5,
+and FARM for 5 different medical datasets to evaluate the performance of the
+GRR-WARM. The execution time is varied based on different minimum
+support values.Figures4.5, 4.6, 4.7, 4.8 and 4.9 shows the execution time of
+heart disease, breast cancer, Pima Indian diabetes and Indian Liver patient and
+hepatitis datasets for the four classifier algorithms with different support
+values respectively. Figures4.5, 4.6, 4.7, 4.8 and 4.9show that the proposed
+GRR-FWARM needs less execution time when compared with other Fuzzy
+Associative Classification algorithm because the lowest ranking attributes get
+eliminated which in reduces the number of rules generated.
+
+99
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+ces
+ni
+emit
+noitucexE
+Heart Disease Dataset
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+FARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation C4.5
+IGR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation GRR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+min_support
+Figure 4.5 Comparative Analysis of Execution Time for min_support
+value for heart disease dataset
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+ces
+ni
+emit
+noitucexE
+Breast Cancer Dataset
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+FARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation C4.5
+IGR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation GRR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+min_support
+Figure 4.6 Comparative Analysis of Execution Time for min_support
+value for breast cancer dataset
+
+100
+42
+40
+38
+36
+34
+32
+30
+28
+26
+24
+22
+20
+18
+16
+14
+12
+10
+8
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+ces
+ni
+emit
+noitucexE
+Pima Indian Diabetes
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+FARM
+C4.5
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+IGR-FWARM
+GRR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+min_support
+Figure 4.7 Comparative Analysis of Execution Time for min_support
+value for Pima Indian diabetes dataset
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+ces
+ni
+emit
+noitucexE
+Indian Liver Patient Dataset
+FARM
+O riginPro 8 Evaluation OriginPro 8 Evaluation
+C4.5
+IGR-FWARM
+O riginPro 8 Evaluation OriginPro 8 Evaluation
+GRR-FWARM
+O riginPro 8 Evaluation OriginPro 8 Evaluation
+O riginPro 8 Evaluation OriginPro 8 Evaluation
+O riginPro 8 Evaluation OriginPro 8 Evaluation
+O riginPro 8 Evaluation OriginPro 8 Evaluation
+O riginPro 8 Evaluation OriginPro 8 Evaluation
+min_support
+Figure 4.8 Comparative Analysis of Execution Time for min_support
+value for Indian Liver patient diabetesdataset
+
+101
+45
+40
+35
+30
+25
+20
+15
+10
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+ces
+ni
+emit
+noitucexE
+Hepatitis Dataset
+OriginPro 8 Evaluation OriginPro 8 Evaluation FARM
+C4.5
+OriginPro 8 Evaluation OriginPro 8 Evaluation IGR-FWARM
+GRR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+min_support
+Figure 4.9 Comparative Analysis of Execution Time for min_support
+value for hepatitis dataset
+4.5.4 Evaluation of Classification Accuracy for Different Medical
+Dataset
+The classification accuracy of all the algorithms is determined by
+the number of classes correctly classified. The datasets are split up into
+training and testing datasets. Figures4.10, 4.11, 4.12, 4.13 and4.14 shows the
+variation of classification accuracy of four classifiers in five different medical
+datasets. Figures4.10, 4.11, 4.12, 4.13 and 4.14show that proposed Gain Ratio
+Ranking based Fuzzy weighted Association Rule Mining algorithm has better
+classification accuracy in the decision making process when compared with
+other fuzzy associative classifiers.
+
+102
+90
+88
+86
+84
+82
+80
+78
+76
+74
+72
+70
+C4.5 FARM IGR-FWARM GRR-FWARM
+Figure 4.10 Comparative Analysis of Classification Accuracy for heart
+disease dataset
+Figure 4.11 Comparative Analysis of Classification Accuracy for Breast
+cancer dataset
+%
+ni
+ycaruccA
+Classifier Accuracy
+Heart disease dataset
+Classifiers
+86
+84
+82
+80
+78
+76
+74
+72
+70
+68
+C4.5 FARM IGR-FWARM GRR-FWARM
+%
+ni
+ycaruccA
+Classifier Accuracy
+Breast cancer dataset
+Classifiers
+
+103
+86
+84
+82
+80
+78
+76
+74
+72
+70
+C4.5 FARM IGR-FWARM GRR-FWARM
+Figure 4.12 Comparative Analysis of Classification Accuracy for
+Hepatitis dataset
+Figure 4.13 Comparative Analysis of Classification Accuracy for Indian
+Liver Patient dataset
+%
+ni
+ycaruccA
+Classifier accuracy
+Hepatitis dataset
+Classifiers
+84
+82
+80
+78
+76
+74
+72
+70
+68
+66
+%
+ni
+ycaruccA
+Classifier Accuracy
+Indian Liver Patient
+dataset
+Classifiers
+
+104
+86
+84
+82
+80
+78
+76
+74
+72
+70
+68
+Figure 4.14 Comparative Analysis of Classification Accuracy for Pima
+Indian diabetes dataset
+4.6 SUMMARY
+In this chapter, GRR-FWARM is proposed to identify the potential
+causes of any real time detecting systems. The framework is outlined as
+follows. First, the potential attributes including the attributes having distinct
+values are ranked by gain ratio (split up method) ranking based feature
+selection method. According to the ranking, the weight value is assigned to
+potential attributes and lowest gain ratio attributes get eliminated in the
+second step. In the third step, the assigned weight value is combined with the
+fuzzy membership function to calculate the fuzzy weighted support value and
+generates the fuzzy weighted association rules.
+Experimental results shows that the proposed GRR-FWARM and
+IGRFWARM select the same potential attributes but the ranking and
+weighting value is different . It also shows that the GRR-FWARM reduces
+%
+ni
+ycaruccA
+Classifier Accuracy
+Pima Indian Diabetes
+dataset
+Classifiers
+
+105
+the computation time and exponential growth of rules produced by fuzzy
+partitioning and increases the classification accuracy in decision making
+processes when compared with existing fuzzy weighted association rule
+mining. The accuracy has slightly improved by 1 %, exponential growth of
+rules has been reduced to 7 % and computation time is also reduced by 3%
+when compared to previous approach.

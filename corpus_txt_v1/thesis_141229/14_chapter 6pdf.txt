@@ -1,0 +1,232 @@
+100
+CHAPTER 6
+CLASSIFICATION OF ROI USING SELF ADAPTIVE
+RESOURCE ALLOCATION NETWORK CLASSIFIER
+This chapter discusses the architecture and working principle of
+SRAN classifier. It also compares the performance of SRAN classifier with
+existing state-of-art classifier.
+6.1 INTRODUCTION
+To reduce the diagnosis time and to improve the diagnosis
+accuracy, it has become quite necessary to develop reliable and powerful
+medical decision support systems to support the increasingly complicated
+diagnosis decision process. The medical diagnosis, by nature, is complex and
+fuzzy cognitive process, hence soft computing methods such as neural
+networks have shown great potential to be applied in the development of
+decision support systems. The objective of the classical batch learning
+algorithm, is constructing a network that can predict the output of new data
+based on complete training dataset. In most practical applications like cancer
+classification, complete set of training samples may not be available a priori.
+Hence, classical batch learning is experienced to be rather infeasible and so
+sequential learning is used for classification.
+
+101
+6.2 SRAN CLASSIFIER
+The SRAN classifier is a recently proposed sequential learning
+algorithm for multi category classification with a self-regulated control
+mechanism built in it (Suresh et al 2010). SRAN used RBF as a basic
+building block along with a set of self-regulated control parameters. The
+most commonly used activation function in RBF networks is the Gaussian
+basis function. Assume that the observation data {(x ,y ), (x ,y ),
+1 1 2 2
+ .(x,y),..} where is an m-dimensional features of observation t
+t t
+and is its coded class label, where, n represents the total number of
+classes. If the feature observation x is assigned to the class label c, then cth
+element of y=[ y y ..y y ]T is 1 and the other elements are -1.
+1, 2 c, n
+The observation data are random variables and the observation x
+provides some useful information on probability distribution to predict the
+corresponding class label with certain accuracy. Hence, the classification
+problem lies in predicting the coded class label y of a new observation x.
+This requires the estimation of a functional relationship between the coded
+class label and the feature space from sequential training data.
+The output of SRAN classifier is defined with k hidden neurons
+as in Equation (6.1).
+(6.1)
+where is the weight connecting the ith output neuron and jth Gaussian
+ij
+neuron and is Gaussian basis function as defined in Equation (6.2).
+
+102
+(6.2)
+where and are the mean and standard deviation respectively and ||_||
+denotes the Euclidean norm. In this learning algorithm, the hinge loss function
+is used to calculate the error e=[e ,e , e ]T as given in Equation (6.3).
+1 2 n
+(6.3)
+The maximum absolute hinge error (E) is defined as
+(6.4)
+The architecture of SRAN is shown in Figure 6.1 as defined by
+Suresh et al (2010).
+As each new sample is presented to the network, according to the
+sample error, the self-regulatory system would perform any one of the
+following three actions.
+1) The sample is used for
+a) Network growing: if the predicted and actual class label is
+not the same and the error E is greater than self-regulated
+control parameter ( ), then the sample is used to add a new
+g
+hidden neuron in the network.
+(6.5)
+
+103
+b) Network learning: if the predicted and actual class label is
+the same and the error E is greater than the self-regulated
+learning control parameter ( ), then the network parameters
+l
+are updated.
+(6.6)
+The SRAN classifier uses the extended Kalman Filter to
+update the network parameters as defined in Equation (6.6).
+W = W +KL e (6.7)
+(t) (t-1) (t)
+where KL(t) is the Kalman gain and e is the error obtained from
+hinge loss function. The self-regulated control parameters
+are updated using the Equations (6.8) and (6.9).
+(6.8)
+(6.9)
+where is a parameter that controls the slope of the decrease of
+the control parameter which is close to 1. The value of is
+restricted between [0.05, 0.50], initialized with 0.15 and is
+restricted between [0.75, 1.5] and initialized with 1.5.
+2) If Equations (6.5) and (6.6) are not satisfied, then the sample
+will move to the rear end of the stack for learning in future.
+3) If the sample error E is lesser than 0.05, the sample has to be
+deleted from the dataset without using the sample as a training
+sample to construct the network and thus it prevents
+overtraining.
+
+104
+Figure 6.1 Architecture of SRAN classifier
+6.3 RESULTS AND DISCUSSION
+The performance of the SRAN classifier is compared with that of
+C4.5, RBFN and SVM classifiers. Total of 322 and 464 samples from MIAS
+data repository and DDSM data repository are used. The number of samples,
+number of neurons, training time in seconds and the accuracy of C4.5, RBFN,
+SVM and SRAN classifier for MIAS dataset and DDSM dataset are presented
+in Table 6.1 and Table 6.2 respectively.
+
+105
+Table 6.1 Performance comparison of SRAN with C4.5, RBFN and
+SVM classifiers for MIAS dataset
+Samples Neurons
+Classifier Time(s) Accuracy (%)
+Used Used
+C4.5 322 -- 78 94.41
+RBFN 322 120 75 96.89
+SVM 322 135 78 95.96
+SRAN 280 78 22 98.44
+From Table 6.1, it is observed that the SRAN classifier uses only
+280 samples out of 322 samples for training the classifier and discards 42
+samples without learning. In addition, to train the classifier, SRAN uses only
+78 neurons and the learning time is only 22 seconds. Hence, it avoids
+overtraining, reduces learning time and minimizes the computational effort.
+Moreover, it uses only a minimum number of neurons for constructing the
+model with lesser learning time than that of C4.5, RBFN and SVM classifiers.
+With minimum learning time and less number of neurons, the SRAN
+classifier produces 98.44% of accuracy while C4.5, RBFN, SVM and SRAN
+produce 94.41%, 96.89% and 95.96% respectively. The same type of
+performance is achieved for DDSM dataset as shown in Table 6.2.
+Table 6.2 Performance comparison of SRAN with C4.5, RBFN and
+SVM classifiers for DDSM dataset
+Classifier Samples Neurons Time(s) Accuracy
+Used Used (%)
+C4.5 464 -- 102 93.96
+RBFN 464 140 98 95.26
+SVM 464 152 103 94.83
+SRAN 402 101 30 97.14
+
+106
+From Tables 4.1 and 4.2, it is found that since SRAN uses
+minimum number of neurons, it simplifies the architecture of the learning
+model, reduces the learning time by removing the similar samples from
+learning and improves the classification speed. So, it is clear that the SRAN
+classifier outperforms C4.5, RBFN and SVM classifiers.
+The performance of the C4.5, RBFN, SVM and SRAN with respect
+to the number of neurons used, training time and classification accuracy are
+presented graphically from Figures 6.2 to 6.4.
+160
+140
+N
+120
+e
+100
+u RBFN
+r 80
+SVM
+o 60
+SRAN
+n
+40
+s
+20
+0
+MIAS DDSM
+Figure 6.2 Number of neurons used by RBFN, SVM and SRAN
+classifiers
+120
+)
+s100
+d
+n
+o
+c e 80 C4.5
+S
+(
+e m 60 RBFN
+iT
+g 40
+SVM
+n
+in
+SRAN
+ia
+r 20
+T
+0
+MIAS DDSM
+Figure 6.3 Training time of C4.5, RBFN, SVM and SRAN classifiers
+
+107
+99
+98
+A 97
+c
+c 96 C4.5
+u
+95 RBFN
+r
+SVM
+a 94
+c SRAN
+y 93
+92
+91
+MIAS DDSM
+Figure 6.4 Classification accuracy of C4.5, RBFN, SVM and SRAN
+classifiers
+Figure 6.2 shows that the neurons used by RBFN, SVM and SRAN
+to train the network using samples from MIAS dataset is 120, 135 and 78
+respectively. As SRAN used only 65% and 42% of the neurons used by
+RBFN, SVM, it simplifies the architecture of the classifier than RBFN and
+SVM. Same type of result is achieved for DDSM dataset also.
+Figure 6.3 shows that the training time taken by the SRAN
+classifier to build the model with 464 samples from MIAS dataset is 20
+seconds which is nearly one fourth of the training time used by RBFN and
+SVM classifiers.
+Figure 6.4 shows that the SRAN classifier produces better
+classification results than RBFN and SVM. From the above results it is
+concluded that the SRAN classifier outperforms the other RBFN and SVM
+classifiers in terms of learning time, simplicity of the model and classification
+accuracy.
+
+108
+6.4 SUMMARY
+In this chapter, the ROIs are classified using SRAN wherein the
+sequence of the training sample is controlled internally using self- regulated
+control parameters. The sample without significant information is removed
+from the training set which avoids overtraining, reduces learning time and
+minimizes the computational effort. Therefore the SRAN classifier generates
+the best sequence of training samples from a given training sequence such
+that the classifier produces better generalization performance (Suresh et al
+2010). In addition, it provides better classification accuracy.

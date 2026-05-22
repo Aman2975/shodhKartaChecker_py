@@ -1,0 +1,810 @@
+Chapter 7
+Fault Tolerant Controller for AUV
+7.1 Introduction
+Nowadays AUVs are used for longer and deeper missions and it can face uncertainties
+and environmental disturbances, due to which thruster or sensor failure may occur.
+This may lead to loss of vehicle or even termination of mission. In case of failure,
+redundant sensors are usually much easier and less expensive; however redundant
+thrusters [124] are impossible due to their size and cost. In case of failure of thrusters
+to maintain the performance, design of proper fault tolerant controller is essential
+[125].
+A fault tolerant control in dynamic system is traditionally achieved using parallel
+hardware redundancy. Parallel redundancy protects against sensor or actuator failure
+in a passive way, as the system remains insensitive to failures. This type of controller
+is straight forward and is preferred in aircraft systems, nuclear plants, where safety is a
+critical issue. The major problem with hardware redundancy is cost of redundant
+hardware, weight and additional space required for hardware. For autonomous systems
+both weight and additional space are not affordable.
+Analytical redundancy [126] is a signal conditioning technique in which state
+estimation, adaptive filtering and decision making are significant. Analytical
+redundancy can be improved by improving computation speed. Component
+redundancy is not required in analytical redundancy. A fault tolerant controller is
+classified into two types namely active and passive [127]. In passive type, the
+controller is fixed and robust against predefined faults. In active type the controller
+reacts to the faults actively by reconfiguring the control actions. This is done in
+different categories like control input adaptation, control parameter alteration and
+system modification. The majority fault tolerant controllers in marine vehicles modify
+the parameters in control matrix or alter the control inputs.
+Under fault tolerant control, system continues its operation with decreased
+performance within acceptable limits after occurrence of fault. Analytical redundancy
+makes it possible the reduction of hardware and maintenance of the systems in AUV.
+In AUV four thrusters provide 4 DOF namely surge, heave, pitch and yaw [128].
+Vertical thrusters provide control over depth as well on heave and pitch. Vehicle
+141
+
+moving with nonzero surge velocity, the heave and pitch make vertical motion control
+redundant [129]. In brief the vehicle remains controllable when one of these 2 DOF is
+working well.
+By taking into account the distribution of the actuators on the vehicle, it is possible to
+decouple the horizontal and vertical motion. The common approach in this is to
+consider decoupled model in order to simplify the design analysis of controller.AUV
+system is modeled in three subsystems. For each subsystem fault tolerant control
+system is designed separately considering thruster and sensor faults. A fault tolerant
+controller is designed for over actuated AUV. When fault is not manageable on
+actuator or sensor level then it is reconfigured. The reconfiguration is up to acceptable
+level and it starts after occurrence of fault [130].
+In previous methods to detect and identify possible faults, it was done by
+monitoring the system and estimating the relevant state variables. In [131] Wu and
+Zang have developed an algorithm based on Kalman filter to predict deviation from
+input actuation from a linear system. In this approach the loss of control effectiveness
+factor is added for the state estimation. The corresponding estimate lies in defined
+interval, is guaranteed. The corresponding Eigen values boundaries are fixed to avoid
+impetuous corrections. In proposed control, the system becomes active and self
+controlling. When there is failure in the system, the system is modeled in state space.
+In multi model fault tolerant approach, for each thruster failure state space model is
+generated. There are four gain matrices with all off diagonal terms are zero. The robust
+fault tolerant controller provides specified stability.
+In this chapter the focus is on thruster failure and design of fault tolerant controller
+using multi model technique is proposed for depth system of AUV. The controller that
+preserves stability of the system under normal operating conditions and under different
+failure conditions is necessary. Here linear state models of AUV are obtained at
+normal operating conditions and at different failure modes of thrusters. Output
+injection gains could be obtained using desired states. An LMI formulation is used to
+find periodic output feedback gain matrix. This makes the system less sensitive to
+noise as well poor error dynamics.
+In preceding chapters attention was focused on controlling Autonomous Underwater
+Vehicle described by a single fixed model. However the performance of this controller
+is not guaranteed under the failure of one of the subsystems or model inaccuracies or
+disturbed operating conditions.
+142
+
+This chapter addresses some of such concerns. Particularly, the controller would
+preserve the stability of the vehicle under normal as well in different operating
+conditions encountered due to failure of any subsystem, is to be designed. This chapter
+also deals with the fault tolerant controller design based on degraded model. This
+chapter deals with simultaneous stabilization problem of Autonomous Underwater
+Vehicle. Linear state models are obtained corresponding to normal operating
+conditions and different failure conditions of AUV. Common output feedback gain is
+considered for this multi-model system. Hence all the states are not needed for
+feedback purpose. An LMI formulation is used to find the periodic output feedback
+gain matrix. This reduces the noise sensitivity of the system.
+In other approach of fault tolerant control, the steady state performance is dealt with a
+command input adjustment technique. In this method a reconfigurable controller is
+designed using an Eigen structure assignment technique, following the degraded
+reference model. In the same method the command input is also adjusted to prevent the
+actuators from saturation.
+7.2 Fault Tolerant Control
+In dynamic system like AUV the fault occurs due to failure of actuators [133], sensors
+or other components. When one or more of such failures occur the only solution is the
+abortion of ongoing mission and come to the surface to avoid further damage. Thus the
+reliability and stability of vehicle is the major importance. The need of fault tolerance
+has become major concern. In most of the AUVs adaptive controllers are used, the
+response of controller is active but failures are not identified. It is always desirable to
+detect fault and indentify it so that the faulty sensor or actuator can be identified and
+compensative measures can be taken. This type of controller is called as fault tolerant
+controller. For fixed model of AUV, controller is designed in such a way that it will
+behave properly for nominal model and closed loop stability is obtained. But the
+question arises whether the designed controller can preserve stability in case of
+modelling inaccuracies or failures in subsystems of AUV. Hence designed controller
+would preserve stability under normal as well under failure conditions. In this chapter
+periodic output feedback technique is used to design fault tolerant controller with multi
+model theory [134]. Linear state models are obtained under different thrusters failure
+of the AUV. For each thruster failure condition, separate model is generated with
+periodic output feedback gain. For high degree of reliability and stability of AUV,
+143
+
+proper thrust distribution is necessary even when one or more thrusters fail during
+operation.
+7.3 Stabilization using Periodic Output feedback
+Simultaneously, stabilizing family of processes has impressed the researchers for so
+many years.Multi model state space approaches is an interesting alternative to
+frequency domain methods. In given family of linear models, the feedback gains are
+searched and accordingly all the models are considered for stability. Simultaneous
+state feedback gain has to be obtained and full order observer gain is stabilized by
+developing suitable algorithm. If previous state feedback gain is not available then
+there may exist stabilizing observers for different feedback gains. A set of all static
+output feedback gains cannot be mapped into convex set. The other way is to select
+matrix which belongs to convex set and inverse belongs to other set. Sequence of
+convex is solved and but its convergence is not guaranteed.
+The alternative to this problem is periodic output feedback method. In this method
+simultaneously stabilizing gains are obtained for multi model system. The stabilizing
+gains are refined using linear matrix inequalities.
+7.4 Review of adopted output feedback control
+The proposed control strategy is developed for four thruster models. There are four
+thruster inputs and corresponding sensor outputs. Multivariable model of AUV is
+developed using decentralized periodic output feedback control. As per conventional
+control theory the poles of a LTI (Linear time invariant) controllable system can be
+arbitrarily placed by state feedback. In many cases all the state variables are not
+directly available for feedback purposes. The solution is output feedback design. The
+static feedback design is the simplest method in closed loop control. However
+complete pole assignment is not possible in static output feedback. In static output
+feedback availability of entire state vector or estimator is required. The periodic output
+feedback control was studied by Chamma and Leodes, Werner and Furuta for linear
+time invariant system [135]. They have shown that using time varying piecewise
+constant output feedback gains, the poles of discrete system can be placed arbitrarily,
+provided the number of gain changes during one sampling interval should not be less
+than the system controllability index. The feedback gains are piecewise constant [136]
+and this method can be easily implemented. The larger order system can be stabilized.
+The effect of piece wise periodic output gain can be viewed for increased number of
+inputs of concern discrete time system. This set of inputs becomes state space. Here
+144
+
+output feedback is linear function of output variable and gain is allowed to vary at
+discrete instants of time.
+7.4.1 Periodic Output Feedback Control
+Controllers are designed for various models developed for the failure of one of the four
+thrusters, placed at vertical and horizontal positions of AUV. Simulations are carried
+out in Matlab using LMI toolbox. The various responses for the four models of the
+single plant with output injection gains G, periodic output feedback gains K and
+control input are observed. Sampling interval is selected based on maximum
+bandwidth for all the thrusters. Then using existing empirical rules system is sampled.
+The sampling interval can be selected based on maximum Eigen value of the system
+on right side of s plane.
+In large systems like AUV, there are several state variables but all the states may not
+be available or difficult to measure. In such cases the optimal control requires design
+of state observer. Because of this the actual implementation cost of controller
+increases. So also the reliability of the control system reduces. One more disadvantage
+of the observer based control system is that, if any of the parameter value changes
+slightly from its nominal value, it may result in considerable degradation of the
+performance of the system. Hence output feedback design method is preferred for
+controller.
+The static output feedback method is most versatile method used for solving the
+control problems. The complete pole assignment and closed loop stability is not
+achieved in static output feedback. Hence the periodic output feedback method is best
+alternative. Here periodic time varying output is taken and fed back. The controllable
+and observable system can be discrete pole assignable with periodic output feedback.
+This can stabilize the system than static output feedback.
+In large dynamic systems like AUVs computation of output injection gain for AUV
+controller, using periodic output feedback gain is very difficult. Hence periodic output
+feedback gain can be computed for reduced order model of AUV. Later aggregation
+technique can be used for actual higher order model. Here the proposed technique is
+designed for depth subsystem of AUV.
+LTI system model with sampling rate as 1/ is as under:
+ +1 = + (7.1)
+
+145
+
+ = ( ) (7.2)
+ - Input matrix of linear discrete system sampled at 1/ 
+
+ - system matrix of linear discrete system sampled at 1/ 
+
+ -state vector of the system
+ -output vector of the system
+ -input vector of the system
+ -output matrix of linear continuous time system
+ = , = 0,1,2 . .the output sampling time interval is divided into N subintervals
+of = / . Thus the control input with periodic output feedback [137] is:
+ = ( ) (7.3)
+
+ + < +( +1) , = (7.4)
+ + 
+For = 0,1,2 ..( 1).
+Considering system (7.1) at sampling time interval = / as:
+ +1 = + (7.5)
+ = ( ) (7.6)
+ - system matrix of linear discrete system sampled at 1/ 
+ - Input matrix of linear discrete system sampled at 1/ 
+Lemma :
+Assume , is observable and , is controllable with controllability index ,
+
+such that > then the gain for the closed loop system selects desired set of eigen
+
+values:
+ = [ , , . ] (7.7)
+0 1 1
+ -feedback gain for controller.
+The control input ( ) is:
+ ( )
+ + 
+.
+ = (7.8)
+.
+.
+ ( + )
+146
+
+The state space model of system is:
+ + = + ( ) (7.9)
+ = ( )
+ = [ 1 , . ]
+With periodic output feedback the closed loop system becomes:
+ + = ( + ) ( ) (7.10)
+= ( + ) ( ) (7.11)
+=( + ) ( )
+
+The injection matrix G is such that:
+ + < 1, (7.12)
+ is spectral radius. The periodic output feedback gain is obtained by solving following
+equation:
+ = (7.13)
+7.4.2 Fault Tolerant controller with Multi model approach
+For the multi model [138] representation of a system it is necessary to design a
+controller which can stabilize all the models and robust in nature. Multi model
+approach can be represented using several ways. When non-linear system has to be
+stabilized at different operating point, even for parametric uncertain systems different
+linear models can be obtained from extreme values of parameters. These models are
+used for maintaining the stability of the systems.
+While designing the controller it is important to consider the modelling inaccuracies
+and possibilities in changing the operating conditions of the system. In short the
+robustness of the controller depends on these conditions. It is always taken into
+account whether the designed controller for nominal model could work satisfactory in
+the presence of modelling inaccuracies or when the operating conditions vary from
+their normal values due to failure of one of the subsystems.
+Particularly the controller is required to be designed which will maintain stability
+under normal operating conditions as well as in different operating conditions due to
+failures in the system. Hence the multi model approach is incorporated in the controller
+147
+
+design. The convex programming theory may be used to obtain robust control in state
+feedback method but again actual implementation is difficult due to unavailability of
+state variables. In case of AUV, thrusters the variable like torque cannot be sensed due
+to expensive torque sensors. In multi model approach under state observer design the
+observer model and the actual model of the system will not coincide.
+In this method multi model representation of the AUV depth system can be realized by
+sampling the output with fast sampling rate. It is practically possible through the use of
+computers. The fault tolerant control strategy in AUV is the effective control of AUV
+under failure of one of the thrusters. Fault model of AUV is obtained by replacing
+ column of input matrix by zero i.e. column of input matrix is zero indicates
+that actuator of AUV has failed [ref eq. (7.14)]. The appropriate element from
+output matrix ( ) is replaced by zero [ref. eq. (7.15)]. This leads to solve the problem
+and find a suitable control law to stabilize under different failure conditions. In AUV
+four thrusters are considered, hence failure of one thruster at a time will lead to four
+models corresponding to four failure modes. Consider a family of a system
+{ ( ), ( ), ( )} which is to be stabilized simultaneously can be defined as:
+ = ( )z+ ( ) (7.14)
+ = ( ) (7.15)
+ ( ), ( ), ( )- system, input, output matrices for system.
+{ ( ), ( ), ( )} is controllable and observable. When one of the thrusters gives failure,
+the designed controller maintains stability of the system. Four models are obtained by
+considering failure of one thrusters at a time. = 0.002 , = 4, = , k
+=0,1.....sampling interval is divided into N subintervals = / .
+ ( )
+ ( + )
+ = , ( ) = . (7.16)
+.
+ ( + )
+Where,
+ = { , . } (7.17)
+0 1 1
+ + + +1 , = (7.18)
+ + 
+ = 0,1, .( -1) .
+148
+
+ gain matrices are { , , } generates output feedback gain for
+0 1 1
+0 .
+The periodic output feedback control design for single model can be applied and
+simultaneously prescribed closed loop poles are obtained. But instead single system
+family of models are considered at different instances.
+Let ( ( ) , ( ) , ( ) ) and ( ( ), ( ), ( )) models are obtained by sampling 
+
+ , at 1/ and 1/ respectively, then for each model ( ) is chosen. It is
+obtained by solving quations (7.16), (7.17) and (7.18) simultaneously. This is achieved
+with the help of periodic output feedback method. By replacing
+( , , )and G(i) by an auxiliary system
+
+( , , ) and where,
+ (1) 0 . 0
+ = 0 (2) . . (7.19)
+0 . . .
+ (1) 0 . 0 (1) 0 . 0
+ = 0 (2) . . , = 1 , 2 .. , = 0 (2) . .
+0 . . . 0 . . .
+(7.20)
+ = is solved and
+ (1) 0 . 0
+ = 0 (2) . .
+0 . . .
+The value of is significantly large. In practical implementation the system may face
+noise sensitivity. Hence the problem is solved by using LMI optimization technique
+[139]. For getting proper value of following inequalities are solved:
+ < (7.21)
+1
+ < (7.22)
+2
+ 2 
+1 < 0 (7.23)
+
+149
+
+In four models of AUV other than input and output matrices all other matrices are
+identical. Once ( ) is obtained, it is used to obtain for optimal fault tolerant control
+system [140].
+If the LMI constraints given in (7.21), (7.22) are solved using , the robust periodic
+output feedback gain matrix is achieved. The desired matrices =
+[ , , , ] are obtained by solving LMI constraint.
+0 1 2 3
+ = [ 0.6908 -1.4720 1.0000 2.7450]
+0
+ = [ 0.7218 1.6731 0.987 2.0497] (7.24)
+1
+ = [ 0.8377 1.8183 0.791 1.9821]
+2
+ = [ 0.9745 1.9754 0.6636 1.76594]
+3
+The closed loop response with this controller for all four models of AUV (after failure
+of one of the thrusters), are satisfactory in performance and able to stabilize the output
+in lesser time. Smaller magnitude of control input is required to control under failure.
+The periodic output feedback controller with multi model approach requires only
+constant gains and hence easier to implement. Designed fault tolerant controller is
+applied to REMUS-100 AUV depth model and simulation results are obtained and
+discussed in following section.
+7.5 Simulation Results and Analysis
+The method described in previous section is used to design stable controller for AUV
+with four thrusters. It is found stable in closed loop under no fault and no disturbance
+conditions as well as failure of one of the four thrusters. For simulation purpose
+REMUS-100 AUV model is considered. Under failure of one of the thrusters the
+simulations are carried out. Various values of are tried refer equations (7.19)
+1 2
+and (7.20). It was observed that when is within 0.01 to 0.5 better results are
+1
+obtained. Similarly for values of 0.8 better results are obtained. Here = 0.5 and
+2 1
+ is 0.8. The values of are within -0.6908 to -3.
+2
+Simulation results of different states of AUV under failure conditions are obtained.
+Four state space models are obtained under four possible failures of one thruster at a
+time. Simulations are done in MATLAB and various responses are obtained for the
+specified state space model. All the four models meet the requirements. In simulation
+results of designed controller control input of each controller is a function of
+150
+
+corresponding sensor. The gain matrix has all the off diagonal elements are zero or
+negligibly small. This makes the periodic output feedback controller robust in nature.
+It requires only constant gains hence implementation is easier. An output injection
+gain for each model out of four models is obtained, such that the poles for each model
+are placed inside unit circle. The system will have good settling time.
+AirFuelRatio
+9
+8
+7
+e
+d
+u 6
+tilp
+m 5
+a
+h 4
+tp
+e
+D 3
+2
+1
+0
+0 2 4 6 8 10
+Time in sec
+Fig.7.1 Depth Control output without Thruster Failure Depth is set as 8m
+AirFuelRatio
+8.4
+8.2
+8
+e
+d
+u 7.8
+tilp
+m
+7.6
+a
+h
+tp
+7.4
+e
+D
+7.2
+7
+6.8
+0 10 20 30 40 50
+Time in sec
+Fig.7.2 Thruster fails at t=45sec and depth o/p =7.2meter
+151
+
+0.35
+0.3
+0.25
+0.2
+e
+lg
+n 0.15
+a
+h
+c 0.1
+tiP
+0.05
+0
+-0.05
+-0.1
+0 10 20 30 40 50
+Time in sec
+Fig. 7.3 Pitch angle variation after occurrence of Fault
+3.4
+3.2
+3
+2.8
+y
+tic
+o 2.6
+le
+V 2.4
+e
+g
+r 2.2
+u
+S
+2
+1.8
+1.6
+1.4
+0 10 20 30 40 50
+Time in sec
+Fig.7.4 Surge velocity at thruster failure
+8.5
+8
+7.5
+m
+n
+7
+i
+h
+tp
+e6.5
+D
+6
+5.5
+5
+50 60 70 80 90 100
+Time in sec
+Fig.7.5 Depth output after thruster 2 failure with increased
+Controller gain
+152
+
+8.5
+8
+7.5
+m
+n
+7
+i
+h
+tp
+e6.5
+D
+6
+5.5
+5
+50 60 70 80 90 100
+Time in sec
+Fig.7.6 Depth output after thruster 3 failure with increased
+Controller gain
+8.5
+8
+7.5
+m
+n
+7
+i
+h
+tp
+e6.5
+D
+6
+5.5
+5
+50 60 70 80 90 100
+Time in sec
+Fig.7.7 Depth output after thruster 4 failure with increased
+Controller gain
+Fig 7.1 shows the depth of vehicle under normal condition. In Fig. 7.2, one of the
+thrusters gives failure at t=45sec.The fault tolerant controller overcomes the degraded
+performance of controller and achieves stability. The new value of depth is 7.2 meter
+and it remains stable. For maintaining stability of vehicle the other parameters in the
+system are varying after occurrence of fault. The surge velocity rises from 3meter/sec
+to 3.4 meter/sec (ref. Fig. 7.4); similarly, pitch angle also changes from earlier value to
+0.3rad (ref. Fig. 7.3). In short when one of the thruster stops working, it is necessary to
+maintain the specified depth and stability of the controller. Here the reference depth is
+8meter and after failure, the fault tolerant controller maintains the depth at 7.2meter.
+The stability of vehicle is maintained with increase in surge velocity and pitch angle.
+The simulation results are obtained for different depths and failures of different
+thrusters.
+153
+
+7.6 Fault Tolerant Controller with Degraded Reference Model
+In Fault Tolerant Control (FTC) overwork is expected from actuators to maintain
+specified system performance. Actuators if work beyond their capacity may lead to
+saturation. In AUV there are normally four actuators. Two for vertical movement and
+two for horizontal movement. Here depth model of AUV is considered. If one of the
+two actuators fails, in FTC other will work more. Dynamic model in degraded
+performance is used as a reference model for it. To avoid saturation of remaining
+actuator new command input is set for controller. In this article FTC is considered for
+two models namely one for normal condition and other one under fault condition. New
+command input [141] will be set for later reference model.
+7.6.1 Modeling of AUV Actuator under Fault
+Consider a normal system and which can be explained in differential equation form as
+under:
+ ( ) = ( )+ + (7.25)
+ = (7.26)
+
+ = + ( ) (7.27)
+The equivalent discrete time representation can be :
+ = + + (7.28)
+ +1 
+ = (7.29)
+
+ = + (7.30)
+
+ -system input
+
+ - system output
+
+ - system state
+
+F= , G=( ) B, H=C, = , T stands for sampling period. represents
+0 
+modeling uncertainties and represents noise. To model actuator faults, it is written
+as:
+ = + + (7.31)
+ +1 
+ is post fault input. is control effectiveness factor. i =1 , = ( ),
+
+where
+154
+
+ 0 0
+
+ = 0 2 0 (7.32)
+
+0 0 
+
+ is diagonal matrix.
+
+ indicates that actuator is healthy and is means total failure, in between value
+
+shows partial loss of actuator. The total control effectiveness model can be
+represented as:
+ = + + + (7.33)
+ +1 
+ = + (7.34)
+1+ 
+ = (7.35)
+
+ = + (7.36)
+
+ subscript to represent model after fault.
+Above model is model for fault diagnosis. The actuator fault if occurs at instant the
+ becomes non-zero.
+
+7.6.2 FTC Design Objectives
+While designing FTC the system performance under dynamic and under steady state
+conditions and under normal and under faults must be studied. Under normal
+conditions system must perform as per specifications. Under faults, system should
+survive with specified acceptable performance. In AUV when fault occurs it is
+necessary to maintain its stability. Other objectives are battery life, AUV
+maneuverability and approach safely at the surface. The prominent factor is stability.
+In actual AUV control, when any of the actuator gives failure system becomes
+handicapped; to avoid this, actuator redundancy [142] is one solution. But practically
+in AUV, size and weight restrictions are the limitations on redundancy. Hence in initial
+actuator failure, actuator may cause further damage of rest of the system. In AUV,
+degraded performance lowers the speed and depth in case of failure of vertical
+thrusters. In this article suitable reference model is used to propose the strategy for
+reference input adjustment so that the system will not deteriorate under failure
+conditions.
+155
+
+Adjustment
+Command Ref. Model after
+as per ref.
+I/P Fault (Degraded)
+model
+After fault
+Control
+AUV Depth
+Actuator Sensor
+Adjustment
+system
+Fault Detection
+Reconfiguration
+Fig7.8 FTC system for AUV
+The structure of FTC [143] for AUV is as shown in Fig. 7.8. It consists of command
+input management, reference model and reconfiguration of controller. Before any fault
+occurs system is under normal conditions and model is represented as normal model.
+When actuator fault occurs performance of system degrades and is taken as degraded
+reference model. Controller is reconfigured for degraded reference model. To prevent
+saturation of healthy actuator, command input is readjusted from new degraded
+reference model [144]. To design FTC, active model after fault occurrence has to be
+obtained. Parameter estimation and state space model are to be provided.
+7.6.3 Reference Model after Occurrence of Fault and Command Input
+Here reference model after occurrence of fault is degraded model. The degraded
+reference model is obtained mathematically.
+7.6.3.1 Reference Model after Degradation of the System
+Desired reference model without fault can be given as:
+ = + (7.37)
+
+ = (7.38)
+
+156
+
+When fault occurs the eigen values of closed loop transfer function move towards
+imaginary action as the stability of system gets reduced. Hence eigen values of
+degraded reference model will be:
+ = 1 , = 1 = (7.39)
+ , 
+ - weighing matrix.
+ = diag [ , , .. ] > 1 this is degradation matrix as per desired reference
+1 2 3 
+model. From this new can be obtained.
+7.6.3.2 Command Input after Occurrence of Fault
+When fault occurs in one of the actuators others may go into saturation, so to avoid this
+situation command input is adjusted to appropriate value during control
+reconfiguration. Model is tested using changed command input. Command input under
+normal condition is .When fault occurs in actuator there is reduction in control. At
+
+time t suppose a fault occurs the system degrades in performance hence control input
+signal has to be reduced to protect actuator from saturation.
+Command input of faulty actuator should be less than the command input on other
+actuators. Hence the command input should be reconfigured so that control distribution
+will be proper. Weighing matrix is used to assign proper weights for redistribution of
+available control among all the actuators. Closed loop control signal is and
+
+command input is under steady state. At steady state the command input can be
+
+given as:
+ = = (7.40)
+
+ is steady state closed loop control input for normal conditions and is weighing
+
+matrix. Degraded performance of system at steady state is improved by , but
+
+immediately after changing command input, the transition occurs may cause saturation
+of actuator. Hence gain of controller should be properly selected.
+7.6.3.3 Design of Model after Reconstructing Command Input
+During normal conditions state space model is presented as:
+ = + + , k < t1 is under normal condition
+ + 1 
+ = + + k > t2 is faulty condition of actuator.
+ + 2 ,
+Once a fault occurs new controller gains are set as per the degraded reference model.
+Here the controller is tuned for new gains after occurrence of fault. There are two
+models one is desired model and other is degraded.
+157
+
+7.7 Simulation results and analysis
+When the stern planes deflect due to horizontal fin movements the lift force on fins
+changes and changes corresponding pitch angle. This results in changing the depth of
+AUV. In depth system four state variables are involved namely heave velocity ,
+pitch rate , pitch angle and depth . Control variable is deflection angle of stern,
+ . As mentioned in earlier chapter the depth model is taken as reference model. The
+
+transfer function of the depth system is as:
+6.406
+ . .= (7.41)
+ 3+0.82 2+0.69 
+7.7.1 Reference Model & Command Input
+Referring design considerations in earlier section and if the weighing matrix is selected
+as:
+ = 3,1,4 (7.42)
+The parameters of the system model as normal model and as degraded reference model
+and their Eigen values [145] are shown in Table 7.1.
+Table 7.1 Eigen Values
+Model A B Eigen values of A
+Open Loop 0.82 0 0.69 4.16 0
+0 0 1.54 0 0.41+0.7224 
+Model
+1 0 0 0 0.41 0.7224 
+ 0.2733 0 0.23 1.3867 0
+Desired
+0 0 1.54 0 0.1367 + 0.197 
+Model
+0.2500 0 0 0 0.1367 0.197 
+ 0.0911 0 0.0767 0.4622 0
+Degraded
+0 0 1.5400 0 0.0456 + 0.0521 
+Model
+0.0625 0 0 0 0.0456 0.0521 
+Normal model gives performance as per specifications. Step input is considered as 4.
+The steady state response of depth model under no fault condition is as shown in
+Fig.7.9.
+158
+
+4.5
+4
+3.5
+3
+m
+n
+2.5
+i
+h
+tp
+e 2
+D
+1.5
+1
+0.5
+0
+0 5 10 15 20 25 30 35 40 45 50
+Time in sec
+Fig.7.9 Depth response under no fault condition (normal)
+4
+3.5
+3
+2.5
+m
+n
+i h 2
+tp
+e
+D
+1.5
+1
+0.5
+0
+0 5 10 15 20 25 30 35 40 45 50
+Time in sec
+Fig.7.10 Performance degradation under partial failure of actuator (degraded)
+12
+10
+8
+6
+4
+h
+tp 2
+e
+D
+0
+-2
+-4
+-6
+-8
+0 10 20 30 40 50 60 70 80 90 100
+Time
+Fig.7.11 Degraded model without reconfiguration
+159
+
+5
+4.5
+4
+3.5
+3
+h
+tp e2.5
+D
+2
+1.5
+1
+0.5
+0
+0 5 10 15 20 25 30 35 40 45 50
+Time
+Fig.7.12 Model with reconfiguration (Desired)
+From Fig. 7.11 it is seen that without reconfiguration the system output does not track
+the input. From Fig. 7.10 it is seen that fault occurs output tends to reduce in closed
+loop system. The system output recovers back after reconfiguration of controller
+[Fig.7.12] as well reduction/ modification in control input.
+From the above simulation results it is seen that the response of the system before
+occurrence of fault and in degraded reference model the response after reducing
+command input, output tries to track the input satisfactorily. The performance
+parameters are shown in Table 7.2.
+Table 7.2 Performance Parameters
+Closed Loop
+Desired Degraded
+Name of the parameter System
+System System
+(normal)
+Rise Time (sec) 4.05 9.62 23.7
+Settling Time (sec) 18.7 52 256
+Overshoot 7.06 14.6 8.28
+Peak 1.07 1.16 1.08
+When fault occurs the system performance degrades but using degraded model and
+reduction in command input, the system response approaches within limit.
+160

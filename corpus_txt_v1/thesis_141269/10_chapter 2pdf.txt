@@ -1,0 +1,3160 @@
+20
+CHAPTER 2
+DESIGN OF OPTIMIZED PID CONTROLLERS
+- QUARTER CAR
+2.1 INTRODUCTION
+Quarter Car (QC) models are often used for suspension system
+analysis and design, because they are simple with 2 Degrees of Freedom
+(DOF) and capture many important characteristics of the Full Car (FC) model
+(Lin & Kanellakopoulos 1997). A 2 DOF QC automotive suspension system
+is shown in Figure 2.1. It represents the automotive system at each wheel i.e.
+the motion of the axle and of the vehicle body at one of the four wheels of the
+vehicle. The suspension system is shown to consist of a spring k , a damper c
+s s
+and a force produced by an actuator F . The active force can be set to zero in
+a
+a passive suspension.
+Figure 2.1 Two degree of freedom quarter car model 0
+2
+
+21
+The sprung mass m represents the QC equivalent of the vehicle
+s
+body mass. An unsprung mass m represents the equivalent mass due to axle
+u
+and tyre. The vertical stiffness of the tyre is represented by the spring k . The
+t
+variables y , y and y represent the vertical displacements from static
+s u r
+equilibrium of the sprung mass, unsprung mass and the road respectively.
+The Proportional Integral and Derivative (PID) controller is
+probably the most widely-used feedback controller. The PID controller
+attempts to minimize the error in output by adjusting the process control
+inputs but does not guarantee optimal control of the system or system
+stability. Almost every modern controller will include an auto tuning function.
+This function effectively enables an operator to automatically tune a
+controller to a process even where they have little or no knowledge of that
+process.
+Optimization Algorithm
+ , , Performance
+
+Index
+Control
+Signal Error
+ = + + 
+
+PID Controller
+System Model
+Figure 2.2 Block diagram representation - optimization of PID
+controller parameters
+1
+2
+
+22
+Optimal control deals with the problem of finding a control law for
+a given system such that a certain optimality criterion is achieved. For the
+given system parameters, run a simulation, compute PID tuning parameters
+such as k , k & k to optimize the performance index over the three PID gains
+p i d
+using any Optimization Algorithm (OA) as shown in Figure 2.2. In
+optimization, the design objective is to minimize or to maximize the cost
+function that is a function of state and control variables. An OA is a procedure
+which is executed iteratively by comparing various solutions till an optimum
+or a satisfactory solution is found. With the advent of computers, optimization
+has become a part of computer-aided design activities.
+There are two distinct types of optimization algorithms widely used
+today- deterministic and stochastic approaches. Deterministic approaches use
+specific rules for moving one solution to other. These algorithms are in use to
+suite sometimes and have been successfully applied for many engineering
+design problems. The stochastic algorithms are in nature with probabilistic
+translation rules. These are gaining popularity due to certain properties which
+deterministic algorithms do not have. The formulation of an optimization
+problem begins with identifying the underlying design variables, which are
+primarily varied during the optimization process. The constraints represent
+some functional relationships among the design variables and other design
+parameters satisfying certain physical phenomenon and resource limitations.
+The nature and number of constraints to be included in the formulation
+depend on the user.
+The simplified steps to be followed for optimized control are
+1. Initially get a precise definition of the problem, all relevant
+data and information on it.
+2
+2
+
+23
+2. Construct the mathematical model of the problem and build
+objective functions and form the required equality/ inequality
+constraints.
+3. Solve the model by applying the most appropriate algorithms
+for the problem.
+4. Finally implement the solution. (Philip Gill et al 1981)
+2.2 MATHEMATICAL MODEL - QUARTER CAR
+The mathematical model of any system describes the mathematical
+relationships among elements in that system.
+Applying force balancing equations on QC model (Jiangtao Cao
+et al 2008),
+m y + c (y - y ) + k (y - y ) = F (2.1)
+s s s s u s s u a
+m y - c (y - y ) - k (y - y ) - k (y - y ) = - F (2.2)
+u u s s u s s u t t u a
+MATLAB Simulink software has been used to develop the block
+diagram representation of the above mathematical model of QC.
+2.3 PID CONTROLLER
+Simple conventional PID controller that can improve the transient
+and steady state response of the system still proves to be good in most of the
+industrial processes. PID controller (Kothandaraman Rajeswari &
+Ponnusamy Lakshmi 2011) which is a combination of proportional, integral
+and derivative controller can improve the total performance of the system. A
+simple PID controller output is given by the following equation.
+3
+2
+
+24
+t de(t)
+G = k e(t) + k e(t)dt + k (2.3)
+c p i d
+dt
+0
+where The controller output
+G
+c
+k Proportional gain
+p
+Integral gain
+k
+i
+Differential gain
+k
+d
+e(t) Input to the controller
+ e(t)dt Time integral of the input signal
+de(t)
+Time derivative of the input signal
+dt
+Road disturbance
+inpu
+QC
+PID G
+u
+G
+a Model
+Sprung mass velocity
+G
+v
+(a)
+Road disturbance
+PID
+1 inpu
++
+QC
+PID
+2
+G
+u
+G
+a Model
++
+Sprung mass velocity
+G
+v
+Suspension deflection
+G
+e
+(b)
+Figure 2.3 (a) Control structure 1 (b) Control structure 2 with PID
+controller
+4
+2
+
+25
+To reduce the effect of road disturbance input, in the past, Control
+Structure (CS) like either single input single output (Jyh-Chyang Renn &
+Tsung-Han Wu 2007) or multi input single output (Muhammad Mahbubur
+Rashid et al 2011) have been used. In this work, for first Control Structure
+(CS1), only the sprung mass velocity ( ) is given as feedback to the
+y
+s
+controller as shown in Figure 2.3(a) and for the second Control Structure
+(CS2) two QC suspension parameters such as suspension deflection (y -y )
+s u
+and sprung mass velocity ( ) are given as feedback (Rajeswari & Lakshmi
+y
+s
+2011) to the controllers with feedback gains and as shown in
+G G
+e v
+Figure 2.3(b). The output control signals are amplified by a gain and then
+G
+u
+given as the input to the actuator. In this work, the nonlinear dynamics of
+actuator is not considered and the gain of the linear actuator is taken as .
+G
+a
+The actuator force , which is the additional input to the system is
+F
+a
+proportional to the controller output to have better comfort. The PID
+controller tuning parameters are k k & k for CS1 and k k k k k & k
+p, i d p1, i1, d1, p2, i2 d2
+for CS2.
+The Matlab simulation with the two control structures has been
+carried out for the QC model with the selection of parameters from (Rajeswari
+& Lakshmi 2010b) which are listed below.
+Sprung mass ( m ) = 290 kg
+s
+Unsprung mass ( m ) = 59 kg
+u
+Damper coefficient ( b ) = 1,000 Ns/m
+s
+Suspension stiffness ( k ) = 16,812 N/m
+s
+Tyre stiffness ( k ) = 190,000 N/m
+t
+5
+2
+
+26
+0.08
+0.07
+0.06
+)m
+(
+edu 0.05
+tilpm
+A0.04
+tupnI
+daoR 0.03
+0.02
+0.01
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 2.4 Dual bump road input
+In this work, the PID controllers are designed using robust response
+tuning method (Morimasa Ogawa & Tohru Katayama 2001) for the QC
+system (Equation 2.1 and 2.2), when moving over a dual bump (speed
+breaker) kind of the road disturbance as shown in Figure 2.4 which
+represented mathematically by Equation (2.4) with bump amplitudes
+a = 0.06m and a = 0.03m.
+1 1
+a (1-cos(8 t))
+y (t) = 1 if 1.0 t 1.25
+r 2
+a (1-cos(8 t))
+2 if 3.0 t 3.25
+2
+0 Otherwise (2.4)
+Table 2.1 Tuned PID controller parameters
+PID controller Robust
+tuning Parameters response tuning
+CS1 CS2
+- k 0.0102
+p1
+- k 0.4137
+i1
+- k 0.0030
+d1
+k k 0.3836
+p p2
+k k 0.5621
+i i2 6
+k k 0.0163
+d d2
+2
+
+27
+5
+Passive
+4 CS1
+CS2
+3
+2s )
+/m 2
+(
+n
+o 1
+ita
+re
+0
+le
+c
+c
+A-1
+y
+d
+o-2
+B
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.04 Passive
+CS1
+)m
+0.03
+CS2
+(
+tn
+e
+m 0.02
+e
+c
+a
+lp
+s id 0.01
+s
+s
+a
+m 0
+g
+n
+u
+rp-0.01
+S
+-0.02
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+Passive
+0.04
+CS1
+CS2
+)m
+(
+n
+0.02
+o
+itc
+e lfe 0
+D
+n
+o
+is-0.02
+n
+e
+p
+su
+S-0.04
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 2.5 (Continued)
+7
+2
+
+28
+0.01 Passive
+CS1
+0.008
+CS2
+0.006
+)m
+0.004
+(
+n o 0.002
+itc
+elfeD-0.00 0
+2
+e
+ry-0.004
+T
+-0.006
+-0.008
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Passive
+0
+)zH 10 C
+C
+S
+S
+1
+2
+4-ce /
+2m s 10 -2
+(
+n
+o
+ita
+re
+le -4
+c ca 10
+y
+d
+o
+B
+fo
+D
+10
+-6
+S
+P
+-8
+10
+0.5 1 5 10
+Frequency (Hz)
+(e)
+Figure 2.5 Comparison between the two control structures (a) Body
+acceleration (b) Sprung mass displacement (c) Suspension
+deflection (d) Tyre deflection (e) PSD of body acceleration
+The tuned PID controller parameters are listed in Table 2.1.
+Figure 2.5 shows the Matlab simulation results with the two control
+structures. It is observed that the CS2 works well in reducing the body
+acceleration with reduced sprung mass displacement and suspension
+deflection compared to CS1. The PSD in the lower frequency region also
+reduced with the CS2 and thus enhances the travel comfort. Table 2.2 which
+lists out the RMS values of the time responses that also indicates the
+efficiency of CS2. Compared to passive system, % Reduction (%R) of body
+8
+2
+
+29
+acceleration with CS1 and CS2 are calculated as % R =
+CS1
+= % and % R = = .
+CS2
+Table 2.2 RMS values of the time responses of quarter car model with
+bump input
+Sprung Mass Body Suspension Tyre
+Controller Displacement Acceleration Deflection Displacement
+x10-3 (m) x10-3(m/s2) x10-3(m) x10-3(m)
+Without
+Controller 11.8 940.1 12.05 1.717
+(Passive)
+PID CS1 8.335 679.4 10.29 1.592
+CS2 3.947 580.8 8.786 1.883
+Further enhancement of travel comfort can be achieved with the
+selection of CS2 and designing the controller with OAs. The Root Mean
+Square (RMS) value of body acceleration (y ) is taken as the performance
+s
+index as in Biral et al 2008 and is shown in Figure 2.6. Hence the objective is
+to find the optimal parameters of PID and PID , to minimize the cumulative
+1 2
+RMS value of body acceleration signal (y ) by maintaining the suspension
+s
+deflection and tyre deflection within the static limits. In other words,
+1 T
+MinimizeJ (K)= y 2dt (2.5)
+T s
+0
+PID
+1
+Road disturbance input
+OA
+QC Model
+PID G G
+2 u a
+Sprung Mass velocity
+G
+v
+RMS value of body acceleration
+Suspension Deflection
+G
+e
+Figure 2.6 Block diagram representation for closed loop system with
+9
+optimization based PID controller
+2
+
+30
+where T is the total time period and the tuning parameters of both the PID
+controllers [ k k , k k k , k ] represent an individual K. Hence there are
+p1, i1 d1, p2, i2 d2
+six members in a solution. The fitness function f is the performance index
+J (K).
+f = J(K)
+(2.6)
+2.4 OPTIMIZATION ALGORITHMS
+In this section OAs such as Particle Swarm Optimization (PSO),
+Biogeography Based Optimization (BBO), Differential Evolution (DE), DE
+based BBO (DEBBO), Fish Swarm (FS) Optimization and FS based on DE
+(FSDE) are discussed in detail.
+2.4.1 Particle Swarm Optimization (PSO)
+A population based stochastic optimization technique PSO which is
+developed because of the insight of group actions of bird flocking or fish
+schooling is having immense curiosity among the optimizing techniques. In
+PSO, the procedure starts with the initialization of the population of random
+solutions as in Genetic Algorithm (GA) and searches for optima by updating
+generations (Oscar Castillo & Patricia Melin 2012). Compared to other
+evolutionary algorithms, in PSO, the individual solutions called particles fly
+through the problem space by following the current optimum particles with
+the change of its velocity and position. Each and every particle keeps the
+pathway of its coordinates in the problem space, which are associated with the
+best solution it has achieved so far in each generation. In every iteration, each
+particle is updated by two "best" values Pbest and Gbest. Out of which the
+Pbest is the best solution (fitness) it has achieved so far and the Gbest is the
+best solution obtained so far by any particle in the population. Each particle
+knows Pbest and Gbest. Each particle tries to modify its position using the
+0
+current velocity and the distance from Pbest and Gbest. The modified velocity
+3
+
+31
+and position of each particle can be calculated using Equations 2.7 and 2.8
+given below. Figure 2.7 shows the flowchart for optimization steps of PSO
+algorithm (Juing-Shian Chiou et al 2012).
+Start
+Generate an initial population
+Calculate the fitness value
+Yes
+Satisfi Stop
+No
+Update particle velocity
+Update particle position
+Update individual
+best velocity
+Update global
+best position
+Perform Mutation
+Perform Reproduction
+Figure 2.7 The flow chart for PSO
+vk+1=w*vk +c *rand *(Pbest -xk )+c *rand *(Gbest -xk ) (2.7)
+i,g i,g 1 1 i,g i,g 2 2 g i,g
+x
+i
+k
+,
++
+g
+1 = x
+i
+k
+,g
++ v
+i
+k
+,
++
+g
+1
+(2.8)
+1
+3
+
+32
+where i =1, 2, .. n and g =1, 2, .. m
+g p
+n - number of particles in a group
+g
+m - number of members in a particle
+p
+- weight factors
+c , c
+1 2
+vk - velocity of the particle i in kth iteration
+i , g
+xk - position of particle i in kth iteration
+i , g
+- random numbers between 0 and 1
+rand , rand
+1 2
+Pbest - Pbestof particle i
+i,g
+Gbest - Gbestof the group
+g
+Proper selection of inertia weight parameter w by (2.9) provides a
+balance between global and local explorations.
+t
+w = w - ((w - w ) 1 ) (2.9)
+max max min
+t
+max
+where
+w
+and
+w
+are the upper and lower bounds forw.
+max min
+- current iteration number
+t
+1
+- maximum number of iterations
+t
+max
+2.4.2 Biogeography Based Optimization (BBO)
+A population based BBO technique has been developed based on
+the theory of Biogeography by Dan Simon (2008) which describes how
+species voyage from one habitat to other, how new species come up and how
+2
+species become vanished. A habitat is a geographically isolated island from
+3
+
+33
+other habitats. Each habitat has its individual features which are specified by
+the Habitat Suitability Index (HSI) variables. A habitat with high HSI is well
+suited for species living. The migration of a species among habitats takes
+place when the high HSI habitats have more species or habitat has low HSI.
+This process is known as emigration. Another process called immigration
+takes place when the species move towards the habitat with high HSI having
+few species. The emigration and immigration of species from a habitat are
+called migration. The emigration rate ( ) and immigration rate ( ) are varying
+with the number of species available in the habitat as shown in Figure 2.8.
+With no species the immigration rate touches the upper limit and with
+maximum number of species it is zero where as the emigration rate increases
+with increase in the number of species. The change in HSI due to natural
+disaster is taken into account with the mutation operation.
+.
+I=E
+rate 
+
+Number of species
+Figure 2.8 The relationship between the fitness of habitats (number of
+species, emigration rate ( ) and immigration rate ( ))
+The optimization steps of BBO algorithm (Jamuna & Swarup 2012)
+are described as follows:
+1. Initialize the optimization problem and the BBO parameters.
+2. Initialize randomly the habitats.
+3
+3
+
+34
+3. Perform BBO migration operation and mutation operation and
+compute the HSI (fitness).
+4. Use the emigration and immigration rates (Equation 2.10 and
+2.11) of each solution for probabilistically sharing the
+information between the habitats. In each generation, the
+fitness of every solution (habitat) is used to find the
+emigration and immigration rates by which the survival of a
+habitat in the search space can be decided. Good solutions can
+be achieved by increasing the diversity of population by
+mutation operation. ie. modify each solution with the habitat
+modification probability and recompute the HSI.
+d
+ = I(1 - ) (2.10)
+S
+max
+E d
+ = (2.11)
+S
+max
+where d is the number of species at the instant of time and
+S is the maximum number of species.
+max
+5. Check the stopping criteria. If not achieved, repeat from step 3.
+Final values of individual K are taken after checking the fitness
+function.
+2.4.3 Differential Evolution (DE)
+Technically, simple population based Differential Evolution (DE)
+algorithm (Qin et al 2009) having self organizing ability is suitable even for
+non-linear systems and can be used for continuous function optimization for
+tuning of PID controller parameters. Basic steps involved in DE algorithm are
+4
+3
+
+35
+ Initialization,
+ Evaluation,
+ Repeated mutation,
+ Recombination,
+ Evaluation and Selection until fitness function is minimized.
+Generate the mutant vector (Equation 2.12) for each target
+,
+vector , i=1, 2, 3 . N where N is the number of parameter vectors in
+, p p
+the population.
+= + , , , { , , } (2.12)
+, , , ,
+The real and constant scaling factor for differential variation is
+,
+The trial vector for cross over operation is
+= , (2.13)
+, , , ,
+where = =
+, ,
+,
+= , , (2.14)
+where , is the crossover constant, , is the jth
+evaluation of uniform random number, , , randomly
+chosen index which ensures that gets atleast one parameter from
+,
+. Using the fitness criterion to decide whether the trial vector is a
+,
+member of next generation. If the fitness value of the trial vector is better
+,
+than that of target vector , then in next generation, target vector is
+, ,
+assigned to be . Otherwise first generation value is retained. 5
+, ,
+3
+
+36
+2.4.4 Fish Swarm (FS) Optimization
+A novel random search algorithm (Mehdi Neshat et al 2012) first
+proposed by Li et al (2002) for global optimum imitating the intelligence of
+fish schooling inside water has certain adaptive ability in the search space. It
+has the capability to resolve nonlinear high dimensional problems. Initially
+the search starts with a set of randomly generated potential solutions and then
+performs the search interactively like searching, swarming and chasing
+behaviors of the fish for attaining the optimum results.
+Let = , , and = , , ,
+where is the current state of fish, is the optimizing variable, nm is the
+number of variables and is the visual position at some moment from the
+current state.
+= + , , (2.15)
+where is the visual distance and rand ( ) produces random numbers
+between 0 to 1.
+If position is better than , fish moves forward towards that
+position and arrives to position given by (Equation 2.16) otherwise, it
+continues an inspection tour in the vision by which it can acquire more
+knowledge about the overall sates.
+= + (2.16)
+
+here Step is the step length of fish.
+6
+3
+
+37
+The try_ number and crowd factor (0< < 1) plays a vital role in
+imitating the behavior of fish such as prey, swarm, follow, move, leap and
+evaluate that can change depending on the objective function.
+= + is the state selected randomly in its visual distance
+(2.17)
+Let Y is the food concentration or the objective function. If
+f
+in the maximization problem it moves to the new position.
+Otherwise after series of random trials, depending on try_ number it will
+attain a new state. To guarantee the existence of group to avoid dangerous
+situations, the fish moves forward a step to the companion center. If
+and which means the companion center has highest fitness value and
+not crowded. is the number of companions in the current neighbourhood
+and is the total number of fish. Moving of a fish towards the fittest while
+other fish finds food is done with (Equation 2.18) if and .
+Otherwise they seek food and companion in large ranges.
+= + (2.18)
+
+2.4.5 Differential Evolution based Biogeography Based Optimization
+(DEBBO)
+BBO algorithm without hybridizing with any evolutionary
+algorithms has not much diversity in local or sub optimal solutions (Guojiang
+Xiong et al 2014). In DEBBO, a hybrid migration operator of BBO is applied
+along with mutation, crossover and selection operators of DE which combines
+the searching of DE with the operation of BBO effectively to speed up the
+7
+3
+
+38
+convergence property (Aniruddha Bhattacharya & Chattopadhyay 2011) and
+to find better quality results.
+2.4.6 Fish Swarm based on Differential Evolution (FSDE)
+An artificial FSDE has been proposed and proved to be accelerating
+convergence and improve the accuracy of FS optimization after evolution
+(Zhang Da-bin et al 2013). Fish can execute DE to come out of local minima
+in the stagnation stages and overcome the lack of fish search by it. The
+hybrid of the two is implemented by . When > , where is a
+limitative number of the artificial fish, there are enough information around
+the fish, then the FSO can be executed. When < , there are not enough
+information around the fish, then the DE can be executed. DE can search the
+best solution in this condition.
+2.5 SIMULATION RESULTS
+Optimization of the body acceleration with PID controller has been
+carried out with the choice of the upper and lower bounds as shown in
+Table 2.3 and a choice of respective parameters of each OAs as listed below.
+Table 2.3 Range of the controller tuning parameters
+Tuning Lower Upper Bound
+Parameter Bound
+k 0.001 1
+p1
+k 00.1 5
+i1
+k 0.01 0.5
+d1
+k 0.001 10
+p2
+k 0.01 2
+i2
+k 0.001 1
+d2
+8
+3
+
+39
+ Parameter Initialization for PSO
+Population size : 100
+Number of variables to be tuned : 6
+Initial population : Random selection
+Initial velocity : 0
+Mutation rate : 0.5
+Number of iterations : 100
+Weight factors (c , c ) : 0.5, 0.5
+1 2
+Number of trials : 100
+ Parameter Initialization for BBO
+Population size : 100
+Number of decision variables n : 6
+d
+The max. species count S : 2000
+max
+Migration probability : 1
+Mutation probability : 0.05
+Max migration rate I : 1
+Max emigration rate E : 1
+Step size used for numerical integration : 1
+Lower bound and Upper bound for immigration probability per
+gene: [0.01, 1]
+Number of trials : 100 9
+3
+
+40
+ Parameter Initialization for DE
+Number of decision variables n : 6
+d
+Scaling factor Fs : 0.5
+Crossover constant CR : 0.5
+Number of trials : 100
+ Parameter Initialization for FS
+Number of decision variables n : 6
+d
+: 200
+Step : 150
+Crowd factor : 0.056
+try_number : 5
+Number of parameter vectors in
+each population N : 50
+f
+Number of trials : 100
+For each OA applied, the convergence characteristics for the best
+results are shown in Figure 2.9. The swarm intelligent based OAs such as
+PSO and FS produces relatively same characteristics of convergence as shown
+in Figure 2.9(a). BBO having improved performance compared to swarm
+intelligent techniques. DE having smooth search and decided to use for
+overcoming the limitations of swarm intelligence and BBO. Figure 2.9(b), the
+statistics of the search process shows the effectiveness of hybrid DEBBO and
+FSDE in attaining the minimum in a rapid manner by avoiding stagnation in
+the local minima.
+0
+4
+
+41
+1
+0.9
+e 0.8
+u
+l
+a 0.7
+v
+n
+o 0.6
+i PSO
+t
+c 0.5
+n
+u BBO
+f 0.4
+s
+s e 0.3 DE
+n
+t i 0.2 FS
+F
+0.1
+0
+0 20 40 60 80 100 120
+No. of iterations
+(a)
+1
+0.9
+e 0.8
+u
+l
+a 0.7
+v
+n
+o 0.6
+i BBO
+t
+c 0.5
+n
+u DEBBO
+f 0.4
+s
+s FS
+e 0.3
+n
+t i 0.2 FSDE
+F
+0.1
+0
+0 20 40 60 80 100 120
+No. of iterations
+(b)
+Figure 2.9 Statistics of the search process
+The PID controller tuning parameters obtained with the discussed
+OAs are listed in Table 2.4.
+1
+4
+
+42
+Table 2.4 The PID controller parameters tuned with different
+optimization algorithms
+PID OA PSO BBO DE FS DEBBO FSDE
+Controller
+Parameters
+k 0.02 0.0475 0.0446 0.04200 0.0381 0.0488
+p1
+k 4 4.8 4.5689 4.83250 0.2863 4.4752
+i1
+k 0.2 0.1450 0.1526 0.02187 0.1182 0.1871
+d1
+k 6.1 6.75 6.7782 6.08972 2.3007 6.5200
+p2
+k 0.90 0.875 0.8434 0.85398 0.5685 0.8097
+i2
+k 0.012 0.0375 0.0383 0.03210 0.0242 0.0308
+d2
+The simulation results with dual bump input are presented in
+Figure 2.10 Figure 2.14 and the RMS values of time responses of QC model
+are listed in Table 2.5. The performance comparison has been carried out for
+PSO tuned PID (PSOPID), BBO tuned PID (BBOPID), FS tuned PID
+(FSPID), DE tuned PID (DEPID), DEBBO tuned PID (DEBBOPID) and
+FSDE tuned PID (FSDEPID) controllers.
+3 PID
+PSOPID
+BBOPID
+2
+2ces/m )
+1
+(
+n
+o
+ita 0
+re
+le
+ccA-1
+ydo
+B
+-2
+-3
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+Figure 2.10 (Continued)
+2
+4
+
+43
+BBOPID
+1 DEPID
+DEBBOPID
+0.5
+2ces/m )
+( noitareleccA
+ydoB
+-0.
+0
+5
+-1
+-1.5
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+1
+DEBBOPID
+0.8 FSPID
+0.6 FSDEPID
+2ces/m )
+0
+0
+.
+.
+2
+4
+( noita
+0
+releccA
+ydoB-
+-
+-
+0
+0
+0
+.
+.
+.
+6
+4
+2
+-0.8
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+1.5 PSOPID
+BBOPID
+1 DEPID
+2ces/m )
+0.5
+D F
+F
+S
+S
+E P
+D
+B I
+E
+B D
+P
+O
+I
+P
+D
+ID
+(
+n o 0
+ita
+re
+le-0.5
+ccA
+ydo -1
+B
+-1.5
+-2
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.10 Comparison of body acceleration (a) PID, PSOPID and
+BBOPID controllers (b) BBOPID, DEPID and DEBBOPID
+controllers (c) DEBBOPID, FSPID and FSDEPID controllers
+(d) Optimization based PID controllers - bump input
+3
+4
+
+44
+x 10-3
+20
+PID
+18 PSOPID
+)m16 BBOPID
+( tnem 14
+ecalpsiD
+1
+1
+0
+2
+ssaM 8
+gnurpS
+4
+6
+2
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+x 10-3
+7
+BBOPID
+6 DEPID
+)m DEBBOPID
+( tnem 5
+ecalpsiD
+4
+ssaM 3
+gnurpS 2
+1
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+x 10-3
+7
+DEBBOPID
+6 FSPID
+)m FSDEPID
+( tnem 5
+ecalpsiD
+4
+ssaM 3
+gnurpS 2
+1
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+x 10-3
+7
+PSOPID
+6 BBOPID
+DEPID
+)m DEBBOPID
+( tnem
+ecalpsiD
+3
+4
+5 F F S S P D I E D PID
+ssaM
+2
+gnurpS
+1
+0
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.11 Comparison of sprung mass displacement (a) PID, PSOPID
+and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+bump input 4
+4
+
+45
+0.02 PID PSOPID BBOPID
+0.01
+)m 0
+( noitcelfed
+noisnepsuS-
+-
+-
+-
+-
+0
+0
+0
+0
+0
+.
+.
+.
+.
+.
+0
+0
+0
+0
+0
+5
+4
+3
+2
+1
+-0.06
+-0.07
+-0.08
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.02
+0.01
+0
+)m
+( noitcelfed
+noisnepsuS
+-
+-
+-
+-
+-
+0
+0
+0
+0
+0
+.
+.
+.
+.
+.
+0
+0
+0
+0
+0
+5
+4
+3
+2
+1
+-0.06 BBOPID
+DEPID
+-0.07 DEBBOPID
+-0.08
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.01
+0
+)m-0.01
+( noitcelfeD-
+-
+0
+0
+.
+.
+0
+0
+3
+2
+noisnepsuS
+-
+-
+0
+0
+.
+.
+0
+0
+5
+4
+-0.06 DEBBOPID
+FSPID
+-0.07 FSDEPID
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+.002
+0
+)m-0.01
+( noitcelfed
+noisnepsuS
+-
+-
+-
+-
+0
+0
+0
+0
+.
+.
+.
+.
+0
+0
+0
+0
+7
+6
+5
+2
+P
+B
+D
+S
+B
+E
+O
+O
+PI
+P
+P
+D
+I
+I
+D
+D
+DEBBOPID
+-0.08 FSPID
+FSDEPID
+-0.07
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.12 Comparison of suspension deflection (a) PID, PSOPID and
+BBOPID controllers (b) BBOPID, DEPID and DEBBOPID
+controllers (c) DEBBOPID, FSPID and FSDEPID controllers
+(d) Optimization based PID controllers - bump input 5
+4
+
+46
+PID
+0.015 PSOPID
+BBOPID
+0.01
+)m
+( noitcelfeD
+eryT
+0.005
+0
+-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.015 BBOPID
+DEPID
+DEBBOPID
+0.01
+)m
+( noitcelfeD
+eryT
+0.005
+0
+-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.015 DEBBOPID
+FSPID
+FSDEPID
+0.01
+)m
+( noitcelfeD
+eryT
+0.005
+0
+-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+0.015 PSOPID
+BBOPID
+DEPID
+0.01 DEBBOPID
+FSPID
+)m
+( noitcelfeD 0.005 FSDEPID
+eryT 0
+-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.13 Comparison of tyre deflection (a) PID, PSOPID and BBOPID
+controllers (b) BBOPID, DEPID and DEBBOPID controllers
+(c) DEBBOPID, FSPID and FSDEPID controllers (d)
+Optimization based PID controllers - bump input
+6
+4
+
+47
+PID
+2
+4-
+m
+)
+c
+z
+e
+H
+s
+/ 10-2 P B S B O O P P I I D D
+( noitareleccA
+ydoB 1
+1
+0
+0
+-
+-
+6
+4
+fo
+D
+S P10-8
+1 5 10 15
+Frequency (Hz)
+(a)
+100
+BBOPID
+2
+4-
+m
+)
+c
+z
+e
+H
+s
+/10-2 D D E E P B I B D OPID
+( noitareleccA 10-4
+ydoB 10-6
+fo
+D
+S P10-8
+1 5 10 15
+Frequency (Hz)
+(b)
+100
+DEBBOPID
+2
+4-
+m
+)
+c
+z
+e
+H
+s
+/10-2 F F S S P D I E D PID
+( noitareleccA 10-4
+ydoB 10-6
+fo
+D
+S P10-8
+1 5 10 15
+Frequency (Hz)
+(c)
+PSOPID
+)zH 10-2 B
+D
+B
+E
+O
+PI
+P
+D
+ID
+2
+4-
+m ( noitareleccA
+ydoB
+ces /
+1
+1
+0
+0
+-
+-
+6
+4
+D
+F F S S
+E
+P D
+B
+I E
+B
+D P
+O
+I
+P
+D
+ID
+fo
+D
+S P10-8
+1 5 10 15
+Frequency (Hz)
+(d)
+Figure 2.14 Comparison of PSD of body acceleration (a) PID, PSOPID
+and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID
+7
+controllers - bump input
+4
+
+48
+Table 2.5 RMS values of the time responses of quarter car model with
+bump input
+Controller Sprung Mass Body Suspension Tyre
+Displacement Acceleration Deflection Displacement
+x10-3 (m) x10-3(m/s2) x10-3(m) x10-3(m)
+PID (CS2) 3.947 580.8 8.786 1.883
+PSOPID 3.229 100.3 10.01 2.236
+BBOPID 3.397 98.2 10.12 2.264
+FSPID 3.521 96.49 9.97 2.807
+DEPID 3.452 67.73 10.25 2.250
+DEBBOPID 3.376 62.8 9.526 2.112
+FSDEPID 3.372 56.87 9.89 2.469
+Figure 2.10(a) shows that the BBOPID controller reduces the peak
+value of body acceleration compared to active system with PID and PSOPID
+controllers with bump input. Further from Figure 2.10(b) it is clear that
+DEBBOPID controller reduces the body acceleration compared to DEPID
+controller which produces less than that with BBOPID controller. Comparison
+of DEBBOPID controller with FSPID and FSDEPID controllers in Figure
+2.10(c) shows the effectiveness of FSDEPID controller in reducing the peak
+value of the body acceleration. The sprung mass displacement with various
+controllers has been shown in Figure 2.11. Figure 2.12 and Figure 2.13 show
+the suspension and tyre deflections are within the static limits 0.08m and
+0.018m specified by Mouleeswaran Senthil Kumar (2007). Figure 2.14(a)-(d)
+shows the comparison of PSD of body acceleration with the various OAs and
+the best reduction is with the FSDEPID controller in the human sensitive
+frequency range 4-8 Hz. Table 2.5 highlights the effectiveness of the
+FSDEPID controller in reducing the RMS value of the body acceleration to
+improve the comfort to the passengers.
+8
+4
+
+49
+From the results it is observed that the PSOPID, BBOPID, FSPID
+controllers reduce the RMS value of body acceleration by 82.73%, 83.09%,
+83.39% respectively compared to PID controller where as DEPID,
+DEBBOPID, FSDEPID controllers reduce the same by 88.34%, 89.19% and
+90.21%. In order to check the robustness of the designed controllers,
+additionally three road inputs such as sinusoidal, random and trapezoidal are
+considered.
+ Sinusoidal Input
+The sinusoidal input with peak amplitude 3cm and frequency
+2rad/sec is shown in Figure 2.15.
+0.03
+0.02
+)
+m
+(
+e
+d u 0.01
+tilp
+m
+A 0
+tu
+p
+n I
+d
+-0.01
+a
+o
+R
+-0.02
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 2.15 Sinusoidal road input
+Figure 2.16- Figure 2.20 shows the simulation results of the system
+with sinusoidal road input. The corresponding RMS values are tabulated in
+Table 2.6.
+9
+4
+
+50
+0.4 Passive
+PID
+PSOPID
+0.3 BBOPID
+2ces/m ) 0.2
+( noitareleccA
+ydoB-
+0
+0
+.
+.
+0
+1
+1
+-0.2
+-0.3
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+BBOPID
+0.15 DEBBOPID
+DEPID
+2ces/m ) 0.1
+( noitareleccA
+ydoB
+0.05
+0
+-0.05
+0 0.5 1 1.5 2 2.5
+Time (sec)
+(b)
+DEBBOPID
+0.15 F F S S P D I E D PID
+2ces/m ) 0.1
+( noitareleccA
+ydoB
+0.05
+0
+-0.05
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+PSOPID
+0.15 BBOPID
+DEPID
+2ces/m ) 0.1 D F
+F
+S
+S
+E P
+D
+B I
+E
+B D
+P
+O
+I
+P
+D
+ID
+( noitareleccA
+0.05
+0
+ydoB
+-0.05
+-0.1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.16 Comparison of body acceleration (a) Passive, PID, PSOPID
+and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+0
+sinusoidal input
+5
+
+51
+0.04
+0.03
+)m
+( tnem 0.02
+ecalpsiD 0.01
+0
+ssaM-0.01
+gnu-0.02
+Passive
+rp S PID
+-0.03 PSOPID
+BBOPID
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+x 10-3
+15 BBOPID
+DEPID
+)m DEBBOPID
+(
+tnem 10
+ecalpsiD
+5
+ssaM
+gnurp 0
+S
+-5
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(b)
+x 10-3
+15 DEBBOPID
+FSPID
+)m FSDEPID
+(
+tnem 10
+ecalpsiD
+5
+ssaM
+gnurp 0
+S
+-5
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(c)
+x 10-3
+PSOPID
+15 BBOPID
+)m
+( tnem10
+D
+D F
+F
+S
+S
+E
+E P
+D
+P
+B I
+I
+E
+B D
+D
+P
+O
+ID
+PID
+ecalpsiD
+5
+ssaM
+gnurpS 0
+-5
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(d)
+Figure 2.17 Comparison of sprung mass displacement (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID
+controllers - sinusoidal input 1
+5
+
+52
+0.05
+Passive
+0.04 PID
+PSOPID
+)m 0.03 BBOPID
+(
+noitcelfeD
+0
+0
+.
+.
+0
+0
+1
+2
+noisnepsu
+-0.0
+0
+1
+S-0.02
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.05
+BBOPID
+0.04 DEPID
+DEBBOPID
+)m 0.03
+(
+no 0.02
+itcelfeD
+0.01
+no 0
+isnep
+-0.01
+su
+S-0.02
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.05
+DEBBOPID
+0.04 FSPID
+FSDEPID
+)m 0.03
+(
+no 0.02
+itcelfeD
+0.01
+no 0
+isnep
+-0.01
+su
+S-0.02
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+0.04 PSOPID
+BBOPID
+0.03 DEPID
+)m DEBBOPID
+( no itcelfeD
+0
+0
+.
+.
+0
+0
+1
+2 F F S S P D I E D PID
+no 0
+isnep
+-0.01
+su
+S-0.02
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.18 Comparison of suspension deflection (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+sinusoidal input 2
+5
+
+53
+x 10-3
+1
+Passive
+0.8 PID
+0.6 PSOPID
+BBOPID
+)m 0.4
+( noitcelfeD- 0
+0
+.
+.
+0
+2
+2
+eryT -0.4
+-0.6
+-0.8
+-1
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(a)
+x 10-3
+1
+BBOPID
+0.8 DEPID
+0.6 DEBBOPID
+)m 0.4
+( noitcelfeD- 0
+0
+.
+.
+0
+2
+2
+eryT -0.4
+-0.6
+-0.8
+-1
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(b)
+x 10-3
+1
+DEBBOPID
+0.8 FSPID
+0.6 FSDEPID
+)m 0.4
+( noitcelfeD- 0
+0
+.
+.
+0
+2
+2
+ery-0.4
+T
+-0.6
+-0.8
+-1
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(c)
+x 10-3
+1
+PSOPID
+0.8 BBOPID
+0.6 DEPID
+DEBBOPID
+)m 0.4 FSPID
+( noitcelfeD- 0
+0
+.
+.
+0
+2
+2
+FSDEPID
+eryT -0.4
+-0.6
+-0.8
+-1
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(d)
+Figure 2.19 Comparison of tyre deflection (a) Passive, PID, PSOPID and
+BBOPID controllers (b) BBOPID, DEPID and DEBBOPID
+controllers (c) DEBBOPID, FSPID and FSDEPID controllers
+(d) Optimization based PID controllers - sinusoidal input 3
+5
+
+54
+Passive
+PID
+PSOPID
+)zH BBOPID
+2
+4-
+m
+ces
+/
+(
+noitareleccA
+ydoB
+fo
+D
+SP
+1 5 10 15
+Frequency (Hz)
+(a)
+100
+BBOPID
+DEPID
+DEBBOPID
+)zH
+2
+4-
+m
+ces /
+(
+noitareleccA
+ydoB
+fo
+D
+SP
+1 5 10 15
+Frequency (Hz)
+(b)
+10-2
+)zH D
+FS
+E
+P
+B
+I
+B
+D
+OPID
+2
+4-
+m
+ces / 10-4 FSDEPID
+(
+noitareleccA1 1
+0
+0
+-
+-
+8
+6
+ydoB
+fo
+D
+10-10
+S
+P
+10-12
+1 5 10 15
+Frequency (Hz)
+(c)
+10-2
+)zH PSOPID BBOPID DEPID DEBBOPID FSPID FSDEPID
+2
+4-
+m
+ces / 10-4
+(
+noitareleccA
+ydoB 1
+1
+0
+0
+-
+-
+8
+6
+fo
+D S10-10
+P
+1
+Frequency (Hz)
+5 10 15
+(d)
+Figure 2.20 Comparison of PSD of body acceleration (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and FSDEPID
+controllers (d) Optimization based PID controllers - sinusoidal
+input 4
+5
+
+55
+Table 2.6 RMS values of the time responses of quarter car model with
+sinusoidal input
+Sprung Mass Body Suspension Tyre
+Controller Displacement Acceleration Deflection Deflection
+x10-3 (m) x10-3(m/s2) x10-3(m) x10-4(m)
+Without Controller
+22.48 128.2 2.091 2.286
+(Passive)
+PID 14.19 61.59 9.726 1.444
+PSOPID 6.93 24.36 23.33 1.099
+BBOPID 7.629 16.23 24.27 1.98
+DEPID 7.34 9.528 23.97 1.953
+DEBBOPID 6.424 21.7 18.16 1.346
+FSPID 8.54 19.75 25.15 2.265
+FSDEPID 7.346 13.04 23.87 1.922
+From Figure 2.16 - Figure 2.20 and Table 2.6 it is clear that for system
+with sinusoidal kind of road disturbances, even though the DEPID controller
+produces the minimum RMS value of body acceleration compared to other
+controllers, the hybrid, PSO and FSPID controllers reduce the PSD of body
+acceleration in the low frequency regions. Figure 2.16(b) has been shown for 2.5
+sec to visualize the body acceleration of the system with various controllers.
+Compared to PID controller, PSOPID, BBOPID, DEPID, DEBBOPID, FSPID
+and FSDEPID controllers reduce the RMS value of body acceleration by
+60.45%, 73.65%, 84.53%, 64.77%, 67.93% and 78.83%.
+ Random Input
+0.02
+0.015
+0.01
+)m(
+edutilpmA
+tupnI
+daoR -
+0
+0
+.
+.
+0
+0
+0
+0
+5
+0
+5
+-0.01
+-0.015
+-0.02
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 2.21 Random road input
+Figure 2.22 - Figure 2.26 show the simulation results of the system
+with random road input with peak amplitude 0.02m which is shown in Figure
+5
+2.21. The corresponding RMS values are tabulated in Table 2.7.
+5
+
+56
+6
+Passive
+PID
+PSOPID
+4 BBOPID
+2s/m ) 2
+( noitareleccA
+ydoB-
+0
+2
+-4
+-60 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+4
+BBOPID DEPID DEBBOPID
+3
+2
+2s/m
+( noitareleccA
+ydoB
+)
+-
+0
+1
+1
+-2
+-3
+-40 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+4
+DEBBOPID FSPID FSDEPID
+3
+2
+2s/m
+( noitareleccA
+ydoB
+)
+-
+0
+1
+1
+-2
+-3
+-40 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+4 PSOPID BBOPID DEPID DEBBOPID FSPID FSDEPID
+3
+2s/m ) 2
+( no 1
+itareleccA
+-
+0
+1
+ydo -2
+B
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.22 Comparison of body acceleration (a) Passive, PID, PSOPID
+and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+random input 6
+5
+
+57
+0.03
+Passive
+PID
+PSOPID
+0.02 BBOPID
+)m
+( tnem 0.01
+ecalpsiD
+0
+ssaM
+gnurpS -0.01
+-0.02
+-0.030 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+5x 10-3
+4
+3
+)m
+( tnem 2
+ecalpsiD
+0
+1
+ssaM-1
+gnurpS
+-2
+-3
+-4
+BBOPID DEPID DEBBOPID
+-50 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+5x 10-3
+4
+3
+)m
+( tnem 2
+ecalpsiD
+0
+1
+ssaM-1
+gnurpS
+-2
+-3
+-4
+DEBBOPID FSPID FSDEPID
+-50 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+x 10-3
+5
+4
+)m
+(
+tnem
+ecalpsiD
+1
+2
+3
+ssaM 0
+PSOPID
+gnurpS- -
+2
+1 B
+D
+D
+B
+E
+E
+O
+P
+B
+I
+B
+P
+D
+O
+ID
+PID
+FSPID
+-3 FSDEPID
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(d)
+Figure 2.23 Comparison of sprung mass displacement (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID
+7
+controllers - random input
+5
+
+58
+0.08
+Passive
+PID
+0.06 PSOPID
+BBOPID
+)m 0.04
+( noitcelfeD
+0.02
+noisnepsuS-0.0 0
+2
+-0.04
+-0.060 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+BBOPID DEPID DEBBOPID
+0.06
+0.04
+)m
+( noitcelfeD
+0.02
+noisnepsuS-0.0 0
+2
+-0.04
+-0.060 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+DEBBOPID FSPID FSDEPID
+0.06
+0.04
+)m
+( noitcelfeD
+0.02
+noisnepsuS-0.0 0
+2
+-0.04
+-0.060 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+0.06
+0.04
+)m
+(
+no 0.02
+itcelfeD
+0
+no
+isnepsu
+-0.02
+PSOPID
+S BBOPID
+-0.04 DEPID
+DEBBOPID
+FSPID
+FSDEPID
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.24 Comparison of suspension deflection (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+8
+random input
+5
+
+59
+0.05 Passive
+PID
+0.04 PSOPID
+)m 0.03 BBOPID
+c(
+noitcelfeD
+0
+0
+.
+.
+0
+0
+1
+2
+0
+ery -0.01
+T-0.02
+-0.03
+-0.04
+-0.05
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.05
+BBOPID DEPID DEBBOPID
+0.04
+0.03
+)m 0.02
+c(
+noitcelfeD- 0
+0
+.
+.
+0
+0
+1
+0
+1
+ery
+T-0.02
+-0.03
+-0.04
+-0.05
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.05 DEBBOPID FSPID FSDEPID
+0.04
+)m 0.03
+c(
+noitcelfeD
+0
+0
+.
+.
+0
+0
+1
+2
+0
+ery -0.01
+T-0.02
+-0.03
+-0.04
+-0.05
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+0.04
+0.03
+)m 0.02
+c(
+noitcelfeD
+eryT- -
+0
+0
+0
+.
+.
+.
+0
+0
+0
+1
+0
+2
+1
+PSOPID
+BBOPID
+-0.03 DEPID
+DEBBOPID
+FSPID
+-0.04 FSDEPID
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.25 Comparison of tyre deflection (a) Passive, PID, PSOPID and
+BBOPID controllers (b) BBOPID, DEPID and DEBBOPID
+controllers (c) DEBBOPID, FSPID and FSDEPID controllers
+(d) Optimization based PID controllers - random input
+9
+5
+
+60
+101
+100
+)zH10-1
+2
+4-
+m
+ces / 10-2
+( noitareleccA
+ydoB
+fo
+D SP 1
+1
+1
+1
+1
+0
+0
+0
+0
+0
+-
+-
+-
+-
+-
+7
+6
+5
+4
+3
+P
+P
+P B
+a
+I
+S B
+D
+s
+O O
+s
+P P
+iv
+I I
+e
+D D
+10-8
+10-9
+1 5 10 15
+Frequency (Hz)
+(a)
+100
+)zH
+2
+4-
+m
+ces
+/10-2
+( noitareleccA
+10-4
+ydoB 10-6
+fo
+D SP10-8 B
+D
+B
+E
+O
+PI
+P
+D
+ID
+DEBBOPID
+10-10
+1 5 10 15
+Frequency (Hz)
+(b)
+100
+)zH
+2
+4-
+m
+ces
+/10-2
+( noitareleccA
+10-4
+ydoB
+fo
+D SP1
+1
+0
+0
+-
+-
+8
+6
+D FS E P B I B D OPID
+FSDEPID
+10-10
+Frequency (Hz)
+101
+(c)
+100
+)zH
+2
+4-
+m
+ces
+/10-1
+( noitareleccA
+1
+1
+0
+0
+-
+-
+3
+2
+ydoB 10-4 P
+B
+S
+B
+O
+O
+P
+P
+I
+I
+D
+D
+fo
+D10-5
+D
+D
+E
+E
+P
+B
+I
+B
+D
+OPID
+S P FSPID
+10-6 FSDEPID
+1 5 10 15
+Frequency (Hz)
+(d)
+Figure 2.26 Comparison of PSD of body acceleration (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+random input 0
+6
+
+61
+Table 2.7 RMS values of the time responses of quarter car model with
+random input
+Sprung Mass Body Suspension Tyre
+Controller Displacement Acceleration Deflection Displacement
+x10-3 (m) x10-3(m/s2) x10-3(m) x10-5(m)
+Without Controller
+11.92 1686.0 16.14 6.711
+(Passive)
+PID 3.839 1472.0 13.06 7.623
+PSOPID 1.79 1271.0 20.68 17.26
+BBOPID 1.88 1003.0 21.06 17.17
+DEPID 1.801 984.0 20.95 17.07
+DEBBOPID 1.59 1047.0 15.52 10.52
+FSPID 2.07 754.3 20.03 15.36
+FSDEPID 1.845 865.0 20.46 16.71
+From the body acceleration response of the system shown in
+Figure 2.22, the peak value is much reduced with the FSPID controller.
+Figure 2.24 and Figure 2.25 show the road holding ability of the designed
+controllers. From Table 2.7, it is clear that FSPID controller produces the
+minimum RMS value of body acceleration compared to other controllers.
+Compared to PID controller, PSOPID, BBOPID, DEPID, DEBBOPID,
+FSPID and FSDEPID controllers reduce the RMS value of body acceleration
+by 13.65%, 31.86%, 33.15%, 28.87%, 48.76% and 41.24% respectively.
+ Trapezoidal Input
+0.02
+0.018
+)m
+(
+edutilpm0
+0
+0
+.
+.
+.
+0
+0
+0
+1
+1
+1
+2
+4
+6
+A
+tupnI
+daoR
+0
+0
+.
+.
+0
+0
+0
+.
+0
+0
+0
+6
+8
+1
+0.004
+0.002
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+Figure 2.27 Trapezoidal road input
+Figure 2.28 - Figure 2.32 show the simulation results of the system
+with trapezoidal road input with peak amplitude 0.02m which is shown in Figure
+1
+6
+
+62
+2.27 that represents a road reflector paved on the road. The corresponding RMS
+values are tabulated in Table 2.8.
+1.5
+Passive
+PID
+1 PSOPID
+2ces/m )
+0.5
+BBOPID
+( noitareleccA
+ydoB
+-0.
+0
+5
+-1
+-1.5
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.6
+BBOPID
+DEPID
+0.4 DEBBOPID
+2ces/m )
+0.2
+( noitareleccA
+ydoB -0.
+0
+2
+-0.4
+-0.6
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.6
+DEBBOPID
+FSPID
+0.4 FSDEPID
+2ces/m )
+0.2
+( noitareleccA
+ydoB -0.
+0
+2
+-0.4
+-0.6
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+0.6
+PSOPID
+BBOPID
+0.4 DEPID
+DEBBOPID
+2ces/m )
+0.2
+F
+F
+S
+S
+P
+D
+I
+E
+D
+PID
+( noitareleccA
+ydoB -0.
+0
+2
+-0.4
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(d)
+Figure 2.28 Comparison of body acceleration (a) Passive, PID, PSOPID
+and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+2
+trapezoidal input
+6
+
+63
+0.03 Passive
+PID
+)m 0.025 PSOPID
+( tnem 0.02 BBOPID
+ecalpsiD 0.
+0
+0
+.
+1
+0
+5
+1
+ssaM
+0.005
+gnu 0
+rp
+S-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+x 10-3
+12 BBOPID
+DEPID
+)m10 DEBBOPID
+(
+tnem
+8
+ecalpsiD
+6
+ssaM
+4
+gnurp
+2
+S
+0
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(b)
+x 10-3
+15
+DEBBOPID
+FSPID
+)m FSDEPID
+(
+tnem10
+ecalpsiD
+ssaM
+5
+gnurp
+S
+0
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(c)
+x 10-3
+12 PSOPID
+BBOPID
+)m
+( tnem 10
+D
+D F
+F
+S
+S
+E
+E P
+D
+P
+B I
+I
+E
+B D
+D
+P
+O
+ID
+PID
+ecalpsiD
+6
+8
+ssaM
+gnurpS
+2
+4
+0
+0 0.5 1 1.5 2
+Time
+2 .
+(
+5
+sec)
+3 3.5 4 4.5 5
+(d)
+Figure 2.29 Comparison of sprung mass displacement (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+trapezoidal input 3
+6
+
+64
+0.02
+0.015
+)m 0.01
+(
+no 0.005
+itcelfeD
+0
+no -0.005
+isnepsu
+S-0
+-
+.
+0
+0
+.
+1
+0
+5
+1
+P
+P
+a
+ID
+ssive
+PSOPID
+-0.02 BBOPID
+-0.025
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.01
+)m 0.005
+(
+no
+itcelfeD-0.00 0
+5
+no
+isnepsu
+-0.01
+S-0.015 BBOPID
+DEPID
+-0.02 DEBBOPID
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+DEBBOPID
+0.015 FSPID
+FSDEPID
+)m 0.01
+(
+no 0.005
+itcelfeD
+0
+no -0.005
+isnep
+-0.01
+su
+S-0.015
+-0.02
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+0.01
+)m
+(
+no
+itcelfeD 0
+no
+isnep -0.01 P
+B
+S
+B
+O
+O
+P
+P
+I
+I
+D
+D
+su DEPID
+S DEBBOPID
+FSPID
+-0.02 FSDEPID
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.30 Comparison of suspension deflection (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+trapezoidal input 4
+6
+
+65
+x 10-3
+4
+Passive
+3 PID
+PSOPID
+BBOPID
+)m 2
+( noitcelfeD
+0
+1
+eryT -1
+-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+x 10-3
+4
+BBOPID
+3 DEPID
+DEBBOPID
+2
+)m
+( noitcelfeD
+0
+1
+eryT -1
+-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+x 10-3
+5
+DEBBOPID
+4 FSPID
+FSDEPID
+3
+)m
+2
+( noitcelfeD
+0
+1
+ery-1
+T
+-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+x 10-3
+4 PSOPID
+BBOPID
+3 DEPID
+DEBBOPID
+)m 2 FSPID
+( noitcelfeD
+0
+1 FSDEPID
+eryT -1
+-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(d)
+Figure 2.31 Comparison of tyre deflection (a) Passive, PID, PSOPID and
+BBOPID controllers (b) BBOPID, DEPID and DEBBOPID
+controllers (c) DEBBOPID, FSPID and FSDEPID controllers
+(d) Optimization based PID controllers - trapezoidal input
+5
+6
+
+66
+2 4- m ) c z e H s / 1 1 0 0 - 0 2 P P P B a I S B D s O O s P P iv I I e D D
+( noitareleccA
+ydoB 1
+1
+0
+0
+-
+-
+6
+4
+fo D S10-8
+P
+10-10
+1 5 10 15
+Frequency (Hz)
+(a)
+100 BBOPID
+2
+4-
+m
+)
+c
+z
+e
+H
+s
+/
+10-2
+D D E E P B I B D OPID
+( noitareleccA
+ydoB 1
+1
+0
+0
+-
+-
+6
+4
+fo D S10-8
+P
+10-10
+1 5 10 15
+Frequency (Hz)
+(b)
+100 DEBBOPID
+2
+4-
+m
+)
+c
+z
+e
+H
+s
+/
+10-2
+F F S S P D I E D PID
+( noitareleccA
+ydoB 1
+1
+0
+0
+-
+-
+6
+4
+fo D S10-8
+P
+10-10
+1 5 10 15
+Frequency (Hz)
+(c)
+10-2 PSOPID
+BBOPID
+2
+4-
+m ( noitareleccA
+)
+c
+z
+e
+H
+s
+/
+1
+1
+1
+0
+0
+0
+-
+-
+-
+5
+4
+3 D D
+F F S S
+E E
+P D
+P B
+I E
+I B
+D
+D
+P
+O
+I
+P
+D
+ID
+ydoB 10-6
+fo
+D S10-7
+P
+10-8
+1 5 10 15
+Frequency (Hz)
+(d)
+Figure 2.32 Comparison of PSD of body acceleration (a) Passive, PID,
+PSOPID and BBOPID controllers (b) BBOPID, DEPID and
+DEBBOPID controllers (c) DEBBOPID, FSPID and
+FSDEPID controllers (d) Optimization based PID controllers -
+trapezoidal input 6
+6
+
+67
+Table 2.8 RMS values of the time responses of quarter car model with
+trapezoidal input
+Sprung Mass Body Suspension Tyre
+Controller Displacement Acceleration Deflection Displacement
+x10-3 (m) x10-3(m/s2) x10-3(m) x10-4(m)
+Without
+Controller 10.61 336.6 4,81 6.168
+(Passive)
+PID 6.389 157.9 4.637 5.544
+PSOPID 7.329 100.7 10.22 10.22
+BBOPID 7.82 92.36 10.60 9.743
+DEPID 7.679 91.66 10.55 9.664
+DEBBOPID 4.294 101.3 7.575 7.292
+FSPID 8.06 89.02 10.71 9.842
+FSDEPID 7.664 92.61 10.47 9.58
+The peak value of body acceleration is much reduced with the
+FSPID controller as shown in Figure 2.28. Figure 2.30 and Figure 2.31 show
+the ability of designed controllers to keep the suspension deflection and tyre
+deflection within the static limits. From Table 2.8, it is clear that FSPID
+controller produces the minimum RMS value of body acceleration compared
+to other controllers. Compared to PID controller, PSOPID, BBOPID, DEPID,
+DEBBOPID, FSPID and FSDEPID controllers reduce the RMS value of body
+acceleration by 36.23%, 41.51%, 41.95%, 35.85%, 43.62% and 41.35%
+respectively. The reduction of RMS value of body acceleration with each of
+the controller seems to be nearer with this kind of road input. The FSPID
+controller reduces by 2.27% more than the FSDEPID controller. The designed
+controllers are robust enough but not producing always the optimum results
+with different kind of road disturbances.
+7
+6
+
+68
+2.6 CONCLUSION
+PID controllers have been designed for QC model and the
+controller parameters are tuned with different optimization techniques to
+minimize the RMS value of body acceleration. From the statistics of search
+process, FSDE controller is found to be the best in terms of attaining the
+minimum in a rapid manner with dual bump as the road input. The
+computational time for attaining the optimum is more and requires more
+effort to tune the controller parameters using OA. The selection of parameters
+also plays a vital role in the performance of each algorithm. The performances
+of swarm intelligence and BBO have been improved by combining with DE.
+As the vehicle suspension system is too complex and highly nonlinear, it is
+difficult to design a controller and analyze the system performance with the
+model dependent controllers like this. Intelligent controllers are useful for
+such nonlinear complex systems and are discussed in the fore coming chapter.
+8
+6

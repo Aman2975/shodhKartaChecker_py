@@ -1,0 +1,964 @@
+54
+CHAPTER 3
+INFORMATION GAIN RANKING BASED FUZZY
+WEIGHTED ASSOCIATION RULE MINING CLASSIFIER
+3.1 INTRODUCTION
+Identifying the most important risk factor is one of the main tasks
+in medical data mining. Elimination of irrelevant attributes from large
+medical databases and diagnosis of diseases need effective feature selection
+and classification. The proposed information gain ranking based fuzzy
+weighted association rule classification method is used to obtain an accurate
+and compact fuzzy rule based classifier for high dimensional database with
+low computational cost. In this classifier, number of rules generated is
+reduced by improved filter based fuzzy weighted association measure.
+3.2 FEATURE SELECTION
+Feature selection is a process that chooses an optimal subset of
+features based on an objective function. The objective of the feature selection
+is to reduce dimensionality and improve fuzzy weighted association rule
+mining performance by ranking the features and increase the speed of
+learning and predictive accuracy. In machine learning, feature selection is an
+important step for predictive modeling. The predictive modeling is
+constructed by a set of features and associated outcomes which is used to
+predict the target. For example, in medical diagnosis, predictive modeling
+needs potential causes of diseases as a set of features which predicts the
+
+55
+health status. The objective is to predict the health condition of a new patient
+(test data). The objective of the feature selection process is to find the set of
+relevant features related to targeting and identifying the minimal subset of
+features that optimize prediction accuracy. It is important to know the
+differences between these two objectives in practice. For instance in
+biomedical fields, the first objective is to find the potential causes of the
+diseases and the second objective is to eliminate the noise and improve the
+prediction accuracy. The above process is general for diagnosis system
+implementation and experiment design. Feature selection has been broadly
+used to improve prediction accuracy of classifiers. The potential marker
+(causes of diseases) of diseases is more important for biomedical research and
+diseases study. The selection of optimal features is more complex when
+compared with finding optimal parameters for full set of features in predictive
+modeling. First, optimal feature subset is to be found and the model
+parameters are to be optimized as presented by Daelemans et al 2003.
+The following are the benefits of feature selection: The well
+selected subset of feature leads to discovery of rules with higher predictive
+accuracy than that of the entire dataset. Running the classification algorithm
+with the selected feature takes less running time compared with the entire
+dataset. The selected attribute subset can lead to simpler discovered rules
+when comparing with the full set of original features. In feature weighting, the
+goal is to assign each feature a numerical weight that indicates relevance of
+the feature for classification. The relevance of the feature can be increased by
+increasing the weight value of that feature which gives optimal classification
+performance. To select the feature without loss of generality, the feature
+weights vary in the range [0 1].
+
+56
+Generally, the feature selection process is classified into 3 types:
+filters, wrappers and embedded approach. This research work uses filter based
+approach to obtain effective classification.
+Filter Approach: Filters estimate a relevance index for each feature to
+measure how a feature relevant to the target. Then, filters rank options by
+their relevance indices and perform search as per the ranks or significance
+level supported by some applied mathematical criterion e.g. significance
+level. The most distinguishing characteristic of filter is relevance index, which
+can be calculated solely based on a single feature without considering the
+values of other features. In the filter based approach, the feature selection
+method is independent of the data mining algorithm and ranks the relevance
+of features by looking only at the essential properties of data. In most cases, a
+feature relevance rank is calculated and low ranking features are removed.
+The remaining subset of features after feature removal is given as input to the
+classification algorithm.
+Advantages of filter techniques are that they compute high
+dimensional datasets easily. As the filter approach does not depend upon the
+mining algorithm, feature selection needs to be performed only once and then
+different classifiers can be evaluated as shown in the Figure 3.1. The
+disadvantage of filter method is that it discards the interaction with the
+classifier. Many techniques are univariate, removing feature dependencies,
+which may lead to bad classification performance when compared with other
+types of feature selection techniques. In order to remove feature
+dependencies, numerous variable filter techniques were introduced, aiming at
+the incorporation of feature dependencies to a point.
+
+57
+Filter Methods
+FS Sp ace
+Classifier
+Figure 3.1 Filter Approach
+Filter based feature selection methods depend on ranked list of features,
+correlation and selection of subset of features. The features are listed based on
+information gain, gain ratio and relief .Correlation may be high or low with
+class attribute. The selection of subset of features may be done by forward
+selection, best search and random search such as genetic algorithm.
+Information Gain Ranking Based Fuzzy Weighted Association Rule
+Mining Classifier Algorithm is proposed in the first research work. The
+proposed classifier is developed by combining information gain and weighted
+fuzzy association classifier. It is done in two phases. The phase one rank the
+features based on information gain value and the phase two generate the fuzzy
+weighted association rule generation.
+3.3 INFORMATION GAIN BASED FEATURE RANKING
+SELECTION
+Feature selection is an important process for extracting relevant
+attributes in very large databases. Instead of generating new features, the
+Feature Selection (FS) approach selects the "best" ones from the original set
+of features. Depending on the outcome of a FS procedure, the result can be
+either a set of weighted score ranking or a subset of features as proposed by
+Minas et al(2010) and Petr Somol et al(2010).Filter based feature selection
+methods are commonly applied in bio-informatics studies since they are
+
+58
+computationally simple, fast and independent of other analysis algorithms.
+They also allow features to be quantified and prioritized according to the
+scores, which is particularly important for biological interpretation. Filter
+methods assess the relevance of features based on the information of the
+dataset. Features can be sorted by their scores and low scoring features can be
+removed. Feature ranking is used for weighting and ranking individual
+features and selecting top-ranked ones.
+Information gain is a powerful filter based feature ranking selection
+approach suitable for multi class problems. The evaluation measure used here
+is filter based information gain method for ranking and selecting features. The
+significance of the individual attribute is identified by information gain
+measure. Information gain is an impurity-based criterion which uses entropy
+measure as the impurity measure as stated by Quinlan(1993). Entropy comes
+from information theory. Entropy has the foundation of the information gain
+feature ranking methods. High entropy contains more information content. It
+measures the number of samples of information obtained for class prediction
+by knowing the presence or absence of a feature in a dataset.
+Given a training data set, for each unique feature, information gain
+is computed and the features whose information gain is less than some
+predetermined threshold are removed from the feature space. The
+computation involves the estimation of the conditional probabilities of a
+category given a dataset and entropy calculation. The ID3 algorithm (Quinlan
+1986) is considered as a very simple decision tree algorithm used for
+information gain measure.
+Let S be a set consisting of s data samples with m distinct classes.
+The expected information or entropy needed to classify a given sample is
+defined by
+
+59
+m
+E(s)(cid:32)(cid:166) p log p (3.1)
+i 2 i
+i(cid:32)1
+where is the probability that an arbitrary sample belongs to class and is
+estimated by s/s.
+(cid:1868)(cid:3036)(cid:3)(cid:3) i (cid:1855)(cid:3036)(cid:3)
+Let attribute A has v distinct values and s be number of samples of
+ij
+class in a subset s. s contains those samples in S that has value a of A. The
+j j j
+expected information or entropy based on partitioning A into subsets is given
+c(cid:2919)
+by
+v s (cid:14)s (cid:14)...s
+E(A) (cid:32)(cid:166) ij 2j mjE(s ,s ,...s ) (3.2)
+s ij 2j mj
+j(cid:32)1
+The information that would be gained by attribute A is
+Gain (A) = E(s) E (A) (3.3)
+The above information gain calculation is explained with the following heart
+disease dataset consisting of 10 samples.
+Table 3.1 Sample data tuples from UCI heart disease dataset
+S.No Age Sex(Male-1 Restecg(Resting Thal(Maximum Class
+Female-0) Electrocardiograph) heart rate)
+1. 63 1 2 6 No
+2. 67 1 2 3 Yes
+3. 67 1 2 7 Yes
+4. 37 1 0 3 No
+5. 41 0 2 3 No
+6. 56 1 0 3 No
+7. 62 0 2 3 Yes
+8. 57 0 0 3 No
+9. 63 1 2 7 Yes
+10. 53 1 2 7 Yes
+
+60
+The Table3.1 contains four numerical attributes and one class
+attribute of heart disease dataset. The ranks based on information gain for
+these four attributes are computed. The expected information or entropy for
+entire sample consists of two classes, heart diseases {yes, no} i.e. m=2
+E(s ,s ) = E(yes, no)= =1
+1 2
+(cid:2873) (cid:2873) (cid:2873) (cid:2873)
+(cid:3398)(cid:4674)(cid:2869)(cid:2868)(cid:1864)(cid:1867)(cid:1859)(cid:2870) (cid:2869)(cid:2868)(cid:4675)(cid:3398)(cid:4674)(cid:2869)(cid:2868)(cid:1864)(cid:1867)(cid:1859)(cid:2870) (cid:2869)(cid:2868)(cid:4675)
+The entropy of each attribute from the table 3.1 is calculated as follows:
+Age attribute is split up to three categories like age = <=30 , age = 31-50 
+and age = >50 
+For age = <=30 , the subset of attributes S (yes) =0, S (no) =0
+11 21
+Expected information E (S S ) = 0
+11, 21
+For age = 31-50 , the subset of attributes S (yes) =0, S (no) =2
+12 22
+Expected information E (S S ) = 0
+12, 22
+For age = >50 , the subset of attributes S (yes) =5, S (no) =3
+13 23
+Expected information E (S S ) = 0.9544
+13, 23
+E (age) = E (S S )+ E (S S )+ E (S S )= 0.7635
+11, 21 12, 22 13, 23
+(cid:2868) (cid:2870) (cid:2876)
+Informati(cid:2869)o(cid:2868)n gained by at(cid:2869)t(cid:2868)ribute age is (cid:2869)(cid:2868)
+Gain (age) = E (S ,S )- E (age)=0.2365
+1 2
+In the same way, gain for other attributes sex, rectecg and thal are calculated
+as follows:
+Gain (sex) = E (S , S2) - E (sex) =0.0737
+1
+Gain (rectecg) = E (S , S2) - E (rectecg) =0.396
+1
+Gain (thal) = E (S , S2) - E (thal) =0.4491
+1
+
+61
+Comparing these four attributes the attribute thal has the highest
+information gain and sex has the lowest information gain. Using this
+information gain based ranking value, assign weight value to that attribute as
+shown in the Table3.2.
+Table 3.2 Feature ranking and weight based on Information gain
+Ranking Attribute Information gain Weight value
+value
+1 Thal 0.4491 0.9
+2 Restecg 0.396 0.7
+3 Age 0.2365 0.3
+4 Sex 0.0737 0.1
+The Table 3.2 shows the attribute ranking and weighting based on information
+gain value. The feature thal which has the highest information gain is
+ranked as first and assigned highest weight value, Feature sex has the
+lowest information gain value. It is ranked as last and assigned lowest weight
+value. Similarly other features are ranked and weighted. The weight values
+are user defined values vary from 0.1 to 0.9 which is assigned based on ranks.
+This information gain ranking based weight value is used for generating fuzzy
+weighted association rule. From the above illustration, the attribute which has
+the lowest information gain is removed from the entire dataset for further rule
+mining.
+Due to this removal of irrelevant attribute from the dataset, the
+number of (exponential growth of) fuzzy weighted association rules will be
+decreased. Since the weight values are assigned based on the importance of
+the class (information gain based ranking), this will improve the accuracy of
+
+62
+fuzzy weighted association rule mining. The algorithm for information gain
+based feature ranking and weighting is given as follows:
+Algorithm: Information Gain based Attribute Ranking
+Input :
+C - Condition Attribute of Datasets
+D - Decision Attribute of Datasets
+Output:
+B - Selected Attribute
+R - Ranking of Attribute
+W -Weight value for each Attribute
+i
+Algorithm
+Step 1: Let R = ;
+Step 2: For eve(cid:1486)ry attribute a C (cid:237) B, compute the significance of
+condition attributes a, Information Gain Ratio (a, B, D);
+(cid:1488)
+Step 3: Select the attribute which maximize the Information Gain (a, B,
+D),and record it as a; B (cid:312) B {a};
+Step 4: If Information Gain (a, B, D) >(cid:1515) 0, then B (cid:312) B {a}, then goto
+Step2, else goto Step 5;
+(cid:1515)
+Step 5: The set B contains the selected attributes with the ranking
+value R based on information gain value;
+Step 6: Assign weight value W for each selected feature in the set B
+i
+based on information gain ranking;
+
+63
+3.4 FUZZY WEIGHTED ASSOCIATION RULE GENERATION
+Based on information gain ranking and classical association rules, a
+new fuzzy weighted association rule mining approach has been proposed as
+shown in the Figure 3.2. The approach can be used to reduce the exponential
+growth of rules and length of the rules produced by fuzzy association rule
+mining. The sharp boundary problem in association rule mining also handled
+by fuzzy association rule mining. The generation of fuzzy weighted
+association rule mining is a two step process. The first step is to convert the
+quantitative attributes into fuzzy attributes. The second step is to generate the
+fuzzy weighted association rules by using information gain ranking based
+weight value incorporated with the support and confidence values. The
+membership function of each attribute, minimum support and minimum
+confidence are the quality measures used for generating fuzzy weighted
+association rule.
+Figure 3.2 Attribute ranking fuzzy weighted association rule mining
+3.4.1 Fuzzy Partition and Membership of Quantitative Attribute
+If the dataset contains both quantitative and categorical attributes,
+fuzzy partitioning is done by using quantitative approach in this
+method.(Kuok et al 1998) have described mining fuzzy association rulesusing
+
+64
+fuzzy set concepts such that the quantitative attribute can be handled. Let I=
+{i , i i } represents all the attributes appearing in the transaction database
+1 2 m
+with tuples E= {t , t .t }contain all the possible items with different
+1 2 n
+combinations of database called as itemsets. Each attribute i will associate
+k
+with many fuzzy sets represented as F = {f1 , f2 fn } where fj is the jth
+ik ik ik ik ik
+fuzzy set in F and k=1, 2...n As an example, the attribute age would look as
+ik .
+follows: F = F = {age_young, age_middle-aged, age_old}. Fuzzy sets and
+i1 age
+their corresponding membership functions have to be defined by user. Each of
+the fuzzy sets can be viewed as a [0,1] valued attribute, called fuzzy attribute.
+For example, the attribute Age is partitioned in to three fuzzy sets.
+The convenient way is to define the borders of the sets and split the
+overlapping part equally between the so generated fuzzy sets.The attribute age
+is defined by:
+age_young ={0-33}; age_middle-aged ={27- 55}; age_old ={48-110}.
+The generated fuzzy sets are shown in Figure 3.3. If there is an
+overlap, the membership can be computed by using the borders of the
+overlapping fuzzy sets. The formula for computing the membership varies
+depending on whether it is at the upper border of a set or at the lower border:
+ (3.4)
+(cid:3289)
+(cid:3035)(cid:3029)(cid:3435)(cid:3033)(cid:3284)(cid:3286) (cid:3439)(cid:2879)(cid:3051)
+(cid:3289) (cid:3289)(cid:3126)(cid:3117)
+((cid:1876)) = (cid:3035)(cid:3029)(cid:3435)(cid:3033)(cid:3284)(cid:3286) (cid:3439)(cid:2879)(cid:3039)(cid:3029)(cid:3435)(cid:3033)(cid:3284)(cid:3286) (cid:3439)
+for the computation of membership at the high border,
+ (3.5)
+(cid:3289)
+(cid:3051)(cid:2879)(cid:3039)(cid:3029)(cid:3435)(cid:3033)(cid:3284)(cid:3286) (cid:3439)
+(cid:3289) (cid:3289)(cid:3126)(cid:3117)
+((cid:1876)) = (cid:3035)(cid:3029)(cid:3435)(cid:3033)(cid:3284)(cid:3286) (cid:3439)(cid:2879)(cid:3039)(cid:3029)(cid:3435)(cid:3033)(cid:3284)(cid:3286) (cid:3439)
+for the lower border. & are the lower and higher borders of
+(cid:3041) (cid:3041)
+the nth fuzzy set for attribute i and is the original value of the attribute.
+(cid:1864)(cid:1854)((cid:1858)(cid:3036)(cid:3038) )k (cid:1860)(cid:1854)((cid:1858)(cid:3036)(cid:3038) )
+(cid:1876)
+
+65
+Figure 3.3 Fuzzy Partition of age
+After fuzzy partition, depending on the membership function,
+membership values have to be defined each quantitative and categorical
+attributes. For example, for the attributes age and restecg (resting
+electrocardiograph) given in the Table 3.1, the corresponding membership
+values are shown in the following Tables 3.3a and Table 3.3b respectively.
+Table 3.3a fuzzy membership value for age
+Level: Level: Age: Age: Age:
+junior Senior Low Medium High
+0 1 0.1 0.5 0.9
+Table 3.3b Fuzzy membership value for restecg
+Level: Level: restecg: restecg :
+normal abnormal Low high
+0 1 0.1 0.9
+The categorical attribute Level can have any number of attributes,
+and still one of them will contribute the value 1, all other values show 0.The
+
+66
+quantitative attribute age and restecg represented by fuzzy sets and their
+corresponding membership values are shown in the above Table3.3 a and b.
+The quantitative attribute age contributes 1.5 membership value in this case
+compared with the attribute restecg which has membership value equal to one.
+It is unreasonable for one transaction to contribute membership value greater
+than one. Here, fuzzy normalization is used to transform the transaction to
+values of age that sum up to 1. The new values can be calculated easily by
+dividing the value of a single element by the sum of all the fuzzy values
+corresponding to that attribute as shown in Table 3.3 c.
+Table 3.3c Fuzzy membership value for age after normalization
+Level: Level: Age: Age: Age:
+junior Senior Low Medium High
+0 1 0.067 0.33 0.6
+3.4.2 Quality Measures
+In order to evaluate fuzzy association rules, support and confidence
+measures are used. If the support and confidence value are greater than the
+minimum threshold value, fuzzy association rules are generated. The higher
+the minimum support and minimum confidence, the fewer rules are generated.
+The greatest accuracy can be achieved during intermediate levels of support.
+In this approach, information gain ranking based fuzzy weighted association
+rules are generated. The information gain ranking based weight value is used
+for support value calculation. The algorithm is stated s follows:
+
+67
+Algorithm for Fuzzy weighted support
+Inputs :
+F - Fuzzy membership
+ij
+W - Weight value
+ij
+Support values
+M - Size of Medical Datasets
+N - Total Number of Features
+Output:
+Q - Fuzzy Weighted Support of the entire dataset
+ij
+The algorithm
+Step1: For each transaction, find the occurrence of attribute (Supportvalue).
+Step2: Calculate the fuzzy membership value associated with the attribute
+and weighting value based on information gain ratioF (cid:117) W for the
+ij ij
+single attribute.
+Step3: Calculate the sum of product of fuzzy membership values with the
+corresponding weight values for two or more attributes.
+Step4: Divide this sum of product by support measurement from the entire
+Data.
+Fuzzy Weighted Support: Calculation of fuzzy weighted support for each
+fuzzy region is represented as follows. The support measure is very important
+to determine frequent itemsets with respect to the user-defined minimum
+support, like in binary association rules. The information gain ranking based
+weight value and fuzzy membership value associated with each attributes are
+used to calculate the fuzzy weighted support. Each transaction database
+contains combination of single item and multiple items. The fuzzy weighted
+support value for single item is calculated by,
+
+68
+(3.6)
+(cid:3020)(cid:3048)(cid:3040)(cid:3)(cid:3042)(cid:3033)(cid:3)(cid:3043)(cid:3045)(cid:3042)(cid:3031)(cid:3048)(cid:3030)(cid:3047)(cid:3)(cid:3042)(cid:3033)(cid:3)(cid:3050)(cid:3032)(cid:3036)(cid:3034)(cid:3035)(cid:3047)(cid:3)(cid:3028)(cid:3041)(cid:3031)(cid:3)(cid:3033)(cid:3048)(cid:3053)(cid:3053)(cid:3052)(cid:3)(cid:3040)(cid:3032)(cid:3040)(cid:3032)(cid:3029)(cid:3032)(cid:3045)(cid:3046)(cid:3035)(cid:3036)(cid:3043)(cid:3)(cid:3049)(cid:3039)(cid:3028)(cid:3048)(cid:3032)(cid:3)
+(cid:1832)(cid:1875)(cid:1871) = (cid:3021)(cid:3042)(cid:3047)(cid:3028)(cid:3039)(cid:3)(cid:3041)(cid:3042)(cid:3)(cid:3042)(cid:3033)(cid:3)(cid:3045)(cid:3032)(cid:3030)(cid:3042)(cid:3045)(cid:3031)(cid:3046)
+where weight is the information gain based weight value and fuzzy
+membership value is the fuzzy membership value associated with each
+transaction of that item. The fuzzy weighted support value for more than one
+item is calculated by,
+(3.7)
+(cid:3020)(cid:3048)(cid:3040)(cid:3)(cid:3042)(cid:3033)(cid:3)(cid:3043)(cid:3045)(cid:3042)(cid:3031)(cid:3048)(cid:3030)(cid:3047)(cid:3)(cid:3042)(cid:3033)(cid:3)(cid:3)(cid:3028)(cid:3039)(cid:3039)(cid:3)(cid:3047)(cid:3035)(cid:3032)(cid:3)(cid:3050)(cid:3032)(cid:3036)(cid:3034)(cid:3035)(cid:3047)(cid:3036)(cid:3041)(cid:3034)(cid:3)(cid:3028)(cid:3041)(cid:3031)(cid:3)(cid:3033)(cid:3048)(cid:3053)(cid:3053)(cid:3052)(cid:3)(cid:3040)(cid:3032)(cid:3040)(cid:3032)(cid:3029)(cid:3032)(cid:3045)(cid:3046)(cid:3035)(cid:3036)(cid:3043)(cid:3)(cid:3049)(cid:3039)(cid:3028)(cid:3048)(cid:3032)(cid:3)
+(cid:1832)(cid:1875)(cid:1871) = (cid:3021)(cid:3042)(cid:3047)(cid:3028)(cid:3039)(cid:3)(cid:3041)(cid:3042)(cid:3)(cid:3042)(cid:3033)(cid:3)(cid:3045)(cid:3032)(cid:3030)(cid:3042)(cid:3045)(cid:3031)(cid:3046)
+Thus the sample calculation for the given data set is shown below
+<Age=young, 0.25><Thal=normal, 0.5><Chest pain=very high, 1.0>
+<Age=middle, 0.5><Chest pain=high, 0.75>
+<Age= middle, 0.5><Thal =low, 0.25>
+where age, thal, chest pain are the attributes of heart disease dataset along
+with the fuzzy membership values lies between 0.1 and 1.
+For example, the information gain ranking based weight value of the above
+data set is
+Age: 0.3,Thal: 0.95,Chest pain: 0.9
+The fuzzy weighted support calculation will be done as follows:
+{Age}= 0.35
+(((cid:2868).(cid:2871) (cid:2868).(cid:2870)(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2871) (cid:2868).(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2871) (cid:2868).(cid:2873))) ((cid:2868).(cid:2875)(cid:2873)(cid:3)(cid:2878)(cid:3)(cid:2868).(cid:2869)(cid:2873)(cid:3)(cid:2878)(cid:3)(cid:2868).(cid:2869)(cid:2873))
+(cid:2871) = (cid:2871) =
+{Thal}= 0.2375
+(((cid:2868).(cid:2877)(cid:2873) (cid:2868).(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2877)(cid:2873) (cid:2868).(cid:2870)(cid:2873))) (cid:3)((cid:2868).(cid:2872)(cid:2875)(cid:2873)(cid:2878)(cid:2868).(cid:2870)(cid:2871)(cid:2875)(cid:2873))
+(cid:2871) = (cid:2871) =
+{Chest pain}= 0.525
+(((cid:2868).(cid:2877) (cid:2869).(cid:2868))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2877) (cid:2868).(cid:2875)(cid:2873))) (cid:3)((cid:2868).(cid:2877)(cid:2878)(cid:2868).(cid:2874)(cid:2875)(cid:2873))
+(cid:2871) = (cid:2871) =
+
+69
+{Age, Thal}= 0.024
+(((cid:2868).(cid:2871) (cid:2868).(cid:2870)(cid:2873) (cid:2868).(cid:2877)(cid:2873) (cid:2868).(cid:2873))(cid:3)(cid:2878)(cid:3)((cid:2868).(cid:2871) (cid:2868).(cid:2873) (cid:2868).(cid:2877)(cid:2873) (cid:2868).(cid:2870)(cid:2873))) (cid:3)((cid:2868).(cid:2868)(cid:2871)(cid:2874)(cid:2878)(cid:2868).(cid:2868)(cid:2871)(cid:2874))
+(cid:2871) = (cid:2871) =
+{Age, Chest pain}=
+(cid:3435)((cid:2868).(cid:2871) (cid:2868).(cid:2870)(cid:2873) (cid:2868).(cid:2877) (cid:2869).(cid:2868))(cid:3439)(cid:2878)((cid:3)((cid:2868).(cid:2871) (cid:2868).(cid:2873) (cid:2868).(cid:2877) (cid:2868).(cid:2875)(cid:2873)) ((cid:2868).(cid:2868)(cid:2874)(cid:2876)(cid:2878)(cid:2868).(cid:2869)(cid:2868)(cid:2869))
+(cid:2871) = (cid:2871)
+= 0.0563
+{Thal, Chest pain}= 0.1425
+(cid:3435)((cid:2868).(cid:2877)(cid:2873) (cid:2868).(cid:2873) (cid:2868).(cid:2877) (cid:2869).(cid:2868))(cid:3439) ((cid:2868).(cid:2872)(cid:2870)(cid:2875)(cid:2873))
+(cid:2871) = (cid:2871) =
+The following Table3.4 gives the fuzzy weighted support value for
+the attributes in the given data set.
+Table 3.4 Information gain based fuzzy weighted support values
+S.No Fuzzy Attributes Fuzzy weighted support(%)
+1. {Age} 35%
+2. {Thal} 24%
+3. {Chest pain} 53%
+4. {Age, Thal} 2.4%
+5. {Age, Chest pain} 5.63%
+6. {Thal, Chest pain} 14.25%
+Fuzzy Weighted Confidence Measurement: The confidence is particularly
+used for investigating the interestingness of the discovered rules. A rule will
+be interesting only if its confidence is above the specified minimum threshold
+value. It becomes more interesting when it has high support. Confidence
+factor of a fuzzy association rule is denoted by fwc(X is A =>Y is B) and
+defined as:
+fwc (X is A =>Y is B) = fws (<X is A =>B is Y>) / fws (<X, A>)
+
+70
+A fuzzy weighted association rule is considered frequent if its fuzzy weighted
+confidence is greater than or equal to a fuzzy minimum confidence (fminconf)
+threshold specified by users. This means that the fuzzy weighted confidence
+must satisfy the condition below:
+fwc (X is A =>Y is B) (cid:149) fminconf.
+3.4.3 Algorithm for Ranking based on Fuzzy Weighted Association
+Rule Mining
+The generation of fuzzy weighted association rules is usually
+decomposed into two following phases: The phase one finds all possible
+frequent fuzzy itemsets<X, A> from the input database, i.e. fws (<X, A>) (cid:149)
+fminsup. Fuzzy weighted support is a well- known evaluation measure for
+associated rule mining which shows the usefulness of a fuzzy attribute set. If
+FWS of a fuzzy attribute set is larger than a predefined value ((cid:540)), it is called a
+frequent fuzzy attribute (Maybin et al2010). Fuzzy weighted support is first
+used to find frequent itemsets by exploring its downward closure property to
+prune the search space. The phase two generates all possible confident fuzzy
+weighted association rules from the discovered frequent fuzzy itemsets above.
+This secondary problem is relatively simple and less time-consuming
+comparing to the first step. If <X, A> is a frequent fuzzy itemset, the rules
+received from <X, A> has the form of X ' is A' X \ X ' is A \ A , in which, X 
+(cid:3033)(cid:3050)(cid:3030)
+and A are non-empty subsets of X and A respectively. The inverse slash (i.e.
+(cid:4657)(cid:1755)(cid:4654)
+\ sign) in the implication denotes the subtraction operator between two sets.
+fwc is the fuzzy weighted confidence factor of the rule and must satisfy the
+condition fwc (cid:149) fminconf.
+Input is the dataset D with attribute set I and record set T, minimum support-
+fminsup, minimum confidence- fminconf, Fuzzy weighted support of entire
+data set, Fws.
+
+71
+Output is all possible confident fuzzy weighted association rules. (FWAR)
+Table 3.5 Notations used in fuzzy association rule mining algorithm
+Notations Descriptions
+D Relational or transactional database
+I Attribute set in D
+T Record set in D
+D The output database after applying fuzzification over the original
+F
+database D
+I Set of fuzzy attributes in D , each of them is attached with a
+F F
+fuzzy set
+F Each fuzzy attribute set I with fuzzy weighted support
+ws F
+T Set of records in D , value of each record at a given fuzzy
+F F
+attribute is in [0, 1]
+C Set of fuzzy k-itemset candidates
+k
+F Set of frequent fuzzy k-itemsets
+k
+F Set of all possible frequent itemsets from database D
+F
+fminsup Fuzzy minimum support
+fminconf Fuzzy minimum confidence
+Fuzzy weighted Association Rule MiningAlgorithm
+1 BEGIN
+2 (D , I , T ) = Fuzzy Materialization (D, I, T);
+F F F
+3 F1 = Scan (D , I , F , T , fminsup);
+F F ws F
+4 k = 2;
+5 while (F (cid:143) (cid:1131)) {
+k-1
+6 C = Join (F );
+k k-1
+
+72
+7 C = Prune (C );
+k k
+8 F = Checking (C , IF, Fws, fminsup);
+k k
+9 F = F (cid:1168) F ;
+k
+10 k = k + 1;
+11 }
+12 Generate Rules (F, fminconf);
+13 END
+From the above algorithm, entire dataset is converted into fuzzy set attributes
+by(DF, IF, TF) = Fuzzy Materialization (D, I, T): This function is to
+convert the original database D into the fuzzified database DF using the
+equations(3.4) and (3.5). After I and T are also transformed to IF and TF
+respectively. For example, with the database in Table 3.1, after executing this
+function, the final result will be:
+IF={{Age,Age_young}(1),{Age,Age_middle}(2),{Age,Age_old}(3),
+{Restecg,Restecg_normal}(4), {Restecg,Restecg_medium}(5),
+{Restecg,Restecg_high}(6), {Thal,Thal_mediuml}(8),
+{Thal,Thal_high}(9), {class(Heart disease), Heart disease_ yes}(10),
+{class(Heart disease), Heart disease_ no}(11)}.
+After converting, I contains 11 new fuzzy attributes comparing to 4 in I.
+F
+Each fuzzy attribute is a pair including the name of original attribute and the
+name of corresponding fuzzy set surrounded by curly braces. In addition, the
+function Fuzzy Materialization also converts T into T (fuzzy
+F
+normalization)as shown in the following Table 3.6.
+
+73
+Table 3.6 Values of attributes after fuzzifying and fuzzy normalizing
+Age 1 2 3 Restecg 1 2 3 Thal 1 2 3 Class 1 2
+63 0 0 1 2 0 0 1 6 0 1 0 No 0 1
+67 0 0 1 2 0 0 1 3 1 0 0 Yes 1 0
+67 0 0 1 2 0 0 1 7 0 0 1 Yes 1 0
+37 0 1 0 0 1 0 0 3 1 0 0 No 0 1
+41 0 1 0 2 0 0 1 3 1 0 0 No 0 1
+56 0 0 1 0 1 0 0 3 1 0 0 No 0 1
+62 0 0 1 2 0 0 1 3 1 0 0 Yes 1 0
+57 0 0 1 0 1 0 0 3 1 0 0 No 0 1
+63 0 0 1 2 0 0 1 7 0 0 1 Yes 1 0
+53 0 0.3 0.7 2 0 0 1 7 0 0 1 yes 1 0
+F1 = Scan (D , I , F , T , fminsup): This function is to generateF1, which is
+F F ws F
+the set of all frequent fuzzy 1-itemsets. All elements in F1 must have fuzzy
+weighted support greater than or equal to fminsup. For instance, when user
+defined minimum support fminsup is 25%, F1 looks like the table 3.7.
+
+74
+Table 3.7Set of candidate 1-itemsets
+Fuzzy weighted Is Frequent?
+Fuzzy-1 itemset
+support fminsup=25%
+{Age,Age_young}(1) 0 No
+{Age,Age_middle}(2) 4.1 % No
+{Age,Age_old}(3) 26 % Yes
+{Restecg,Restecg_normal}(4) 21 % No
+{Restecg,Restecg_medium}(5) 0 No
+{Restecg,Restecg_high}(6) 49 % Yes
+{Thal,Thal_normal}(7) 54 % Yes
+{Thal,Thal_mediuml}(8) 9 % No
+{Thal,Thal_high}(9) 27 % Yes
+{class(Heart disease), Heart
+50 % Yes
+disease_ yes}(10)
+{class(Heart disease), Heart
+50 % Yes
+disease_ no}(11)
+F = {{3}, {6}, {7}, {9}, {10}, {11}}C = {{3,6}, {3,7}, {3,8}, {3,9}, {3,10},
+1 2
+{6,7}, {6,9}, {6,10}, {6,11}, {7,9}, {7,10}, {7,11}, {9,10}, {9,11}}
+C =Self Join (F ): This function is to produce the set of all fuzzy candidate
+k k-1
+k-itemsets (C ) based on the set of frequent fuzzy (k-1)-itemsets (F )
+k k-1
+discovered in the first step. The following SQL statement indicates how
+elements in F are combined to form candidate k-itemsets.
+k-1
+
+75
+INSERT INTO C
+k
+SELECT p.i , p.i p.i , q.i
+1 2 k-1 k-1
+FROM L p, L q
+k-1 k-1
+WHERE p.i = q.i p.i = q.i , p.i < q.i AND p.i .o (cid:143) q.i .o;
+1 1 k-2 k-2 k-1 k-1 k-1 k-1
+In which, p.i and q.i are index numbers of jth fuzzy attributes in itemsets p
+j j
+and q respectively. p.i.o and q.i.o are the index number of original attribute.
+j j
+Two fuzzy attributes sharing a common original attribute must not exist in the
+same fuzzy itemset. For example, after running the above SQL command,
+candidate 2-itemset C2 = {{3,6}, {3,7}, {3,8}, {3,9}, {3,10}, {6,7}, {6,9},
+{6,10}, {6,11}, {7,9}, {7,10}, {7,11}, {9,10}, {9,11}}.
+C = Prune (C ): This function helps us to prune any unnecessary candidate
+k k
+k-itemset in C based on downward closure property all subsets of a frequent
+k
+itemset are also frequent, and any superset of a non-frequent itemset will be
+not frequent . To evaluate the usefulness of any k-itemset in C , the Prune
+k
+function must make sure that all (k-1)-subsets of C are present in Fk-1.For
+k
+instance after pruning,C = {{3,6}, {3,7}, {3,8}, {3,9}, {3,10}, {6,7}, {6,9},
+2
+{6,10}, {6,11}, {7,9}, {7,10}, {7,11}, {9,10}, {9,11}}.
+F = Checking (C , D , fminsup): This function first scans over the whole
+k k F
+transactions in databases to update support factors for candidate itemsets in
+C . it then eliminates any infrequent candidate itemset whose support is
+k
+smaller than fminsup. All frequent itemsets are retained and put into F . After
+k
+running F = Checking (C2, DF, 25%), then F = {{6,10},{7,11},{9,10}}.
+2 2
+The following Table 3.8 displays the detailed information
+
+76
+Table 3.8Set of candidate 2-itemsets
+Candidate-2itemset Fuzzy Weighted Support Is it Frequent
+{3,6} 12.4 % No
+{3,7} 15 % No
+{3,8} 6 % No
+{3,9} 13 % No
+{3,10} 13.23 % No
+{6,7} 19 % No
+{6,9} 19 % No
+{6,10} 35 % Yes
+{6,11} 14 % No
+{7,9} 0 % No
+{7,10} 18 % No
+{7,11} 36 % Yes
+{9,10} 27 % Yes
+{9,11} 0 % No
+F = {{6, 10}, {7, 11}, {9, 10}}
+2
+With the above example, after finishing the first phase (finding all possible
+frequent itemsets), then
+F = F1 (cid:1168)F2 = {3}, {6}, {7}, {9}, {10}, {11}, {6, 10}, {7, 11}, {9, 10}}.
+F3 is not created because C3 is empty (subset is not frequent). The following
+table lists discovered fuzzy association rules.
+Generate Rules (F, fminconf): This function is used to generate the fuzzy
+weighted association rules based on minimum confidence threshold value.
+
+77
+Table 3.9 Fuzzy weighted association rules generated from database
+in Table 3.6
+S.No Fuzzy WAssociation Rule Support Confidence
+1. Restecg_high Heart disease_ yes{6, 10} 35 % 71.4 %
+2. Heart disease_ yes Restecg_high{6, 10} 35 % 70 %
+(cid:1436)
+3. Thal_normal Heart disease_ no{7, 11} 36 % 67 %
+(cid:1436)
+4. Heart disease_ no Thal_normal{7, 11} 36 % 72 %
+(cid:1436)
+5. Thal_high Heart disease_ yes{9, 10} 27 % 100 %
+(cid:1436)
+6. Heart disease_ yes Thal_high{9, 10} 27 % 54 %
+(cid:1436)
+(cid:1436)
+Since the minimum confidence is 70 %, the 3rd rule and 6th rules are
+eliminated.
+3.5 RESULTS AND DISCUSSION
+3.5.1 Ranking Based Weight Calculation
+Initial attribute selection is based on information gain based
+ranking method processed on 303 and 699 instances from heart disease and
+breast cancer datasets from UCI repository using WEKA tool. Table 3.10
+gives the attribute set for heart disease and Table 3.11 gives the attribute set
+for breast cancer. WEKA tool has a collection of machine learning algorithms
+for data mining tasks. The algorithms can be directly applied to dataset from
+Java code. It contains tools for data visualization, data analysis and predictive
+modeling. The input files to the WEKA are datasets, in Comma Separated
+Values (CSV) format. From the tool, the information gain values of the
+individual attribute are obtained. Then, the attributes are ranked based on their
+information gain values. The results show the attribute thal has highest
+information gain which is ranked as first and attribute restecg has lowest
+information gain which is ranked as last in the heart disease database as
+
+78
+shown in Table 3.12. The attribute Uniformity of cell size has highest
+information gain which is ranked as first and attribute Mitoses has lowest
+information gain ranked as last in the breast cancer database as shown in
+Table 3.13.
+Ranking value is used to select the potential attributes (causes of
+diseases) and also used for weighting the attributes which is illustrated in the
+Table 3.12 and Table3.13 for heart disease and breast cancer datasets
+respectively. The attributes fbs , trestbps and chol have information gain
+value zero or value nearer to zero in the heart disease database and the
+attribute Mitoses has lowest information gain value in the breast cancer
+database and are eliminated from the attribute set. The reduced set of relevant
+attributes selected by the information gain based ranking is given as input
+attribute set for fuzzy weighted association rule generation.
+Table 3.10Attribute and value ranges for Heart Disease Dataset
+S.No Attribute Value Range
+1. Age 30-75
+2. Sex 0-1
+3. Cp 1-4
+4. Trestbps 110-170
+5. Chol 175-330
+6. Restecg 0-2
+7. Thalac 90-180
+8. Exang 0-1
+9. Old Peak 0.2-4.4
+10. Slope 1-3
+11. Ca 0-3
+12. Thal 3-7
+13. Fbs 0-1
+
+79
+Table 3.11Attribute and value ranges for Breast Cancer Dataset
+S.No Attribute Value Range
+1. Clump Thickness 1-10
+2. Uniformity Of Cell Size 1-10
+3. Uniformity Of Cell Shape 1-10
+4. Marginal Adhesion 1-10
+5.. Single Epithithelial Cell Size 1-10
+6. Bare Nuclei 1-10
+7. Bland Chromatin 1-10
+8. Normal Nuceoli 1-10
+9. Mitoses 1-10
+10. Class Benign, Malignant
+Table 3.12 Information Gain based Attribute Ranking and Weighting
+for Heart Disease Dataset
+S.No Attribute Ranking Weight value
+1 Thal 0.2064 0.95
+2 Cp 0.2021 0.9
+3 Ca 0.1721 0.8
+4 Oldpeak 0.1526 0.7
+5 Exang 0.1284 0.6
+6 Thalac 0.1116 0.5
+7 Slope 0.1025 0.4
+8 Age 0.0633 0.3
+9 Sex 0.0604 0.2
+10 Restecg 0.0224 0.1
+11 Chol 0.012 0
+12 Trestbps 0 0
+13 Fbs 0 0
+
+80
+Table3.13 Information Gain based Attribute Ranking and Weighting
+for Breast Cancer Dataset
+S.No Attribute Rank Weight value
+1. Uniformity of Cell Size 0.4 0.9
+2. Uniformity of Cell Shape 0.395 0.8
+3. Bare Nuclei 0.386 0.7
+4. Bland Chromatin 0.375 0.6
+5. Single Epithelial Cell 0.314 0.5
+6. Normal Nucleoli 0.302 0.4
+7. Clump Thickness 0.299 0.3
+8. Marginal Adhesion 0.271 0.2
+9. Mitoses 0.124 0.1
+3.5.2 Generation of Fuzzy Weighted Association Rules
+The fuzzy weighted association rules are generated using KDD
+software tool and the input given to this tool is reduced set of relevant
+attributes selected from the information gain based ranking. Before the
+generation of rules, the entire reduced dataset is transformed into fuzzy
+attribute dataset. The fuzzy membership function as defined in the equation
+(3.4) is used to convert the entire dataset into fuzzy attribute set. As the
+reduced set of attribute is given for fuzzy partitioning of attributes, the
+resultant fuzzy attribute set is also an optimal reduced set of entire data set.
+After this conversion process, the fuzzy weighted association rule is generated
+using the algorithm described in the section 3.6.The antecedent part of the
+rule consists of any number of frequent fuzzy weighted attributes, but in the
+consequent, only one class is allowed.
+For the frequent fuzzy weighted attribute set, fuzzy weighted
+support associated with each attribute is compared to the user defined support
+
+81
+value. The methods for calculating the fuzzy weighted support will be utilized
+and the frequent fuzzy weighted attribute set will be found. Every attribute in
+the dataset will be given the role of the consequent and the fuzzy weighted
+confidence will be compared to the specified minimum confidence value. The
+methods for calculating fuzzy weighted confidence will also be utilized and
+interesting rules (i.e. these rules where the confidence exceeds the minimum
+confidence threshold) will be stored. From the above information gain based
+ranking, 10 attributes are selected from 13 attributes in the heart disease
+dataset and 8 attributes are selected from 9 attribute in the breast cancer
+dataset. This reduced set of attributes is first converted into fuzzy attribute for
+further processing. Based on the fuzzy weighted support and fuzzy weighted
+confidence measurement, the rules are generated as shown for ten samples of
+dataset in the table3.9. As the number of input attribute set is reduced, the
+number of rules and rule length are reduced which will reduce the
+computation time as shown in the following sections.
+3.5.3 Experimental Results
+The proposed Information Gain Ranking based Fuzzy Weighted
+Association Rule Mining (IGR-FWARM) is implemented and the result is
+compared with existing Fuzzy Association Rule Mining (FARM) and C4.5
+rule based classifier algorithm for breast cancer and heart disease datasets.
+The entire dataset is divided into testing and training set. The performance of
+this system is evaluated in terms of execution time and classification
+accuracy.
+3.5.4 Evaluation of Execution Time by Varying the Minimum
+Support Value
+The performance of enhanced IGR-FWARM is compared with the
+existing FARM and C4.5 for breast cancer and heart disease datasets. The
+
+82
+execution time varies based on the values of minimum support. Figures
+3.4and 3.5 show the execution time of heart disease and breast cancer datasets
+for three algorithms with different support values. The Figures 3.4 and 3.5
+show that proposed IGR-FWARM algorithm needs less execution time when
+compared with C4.5and FARM algorithms. As the lowest ranking attributes
+get eliminated and the information gain ranking based fuzzy weighted support
+value is also used for pruning rule generation, the time taken to generate the
+fuzzy weighted association rules is reduced. When compared to existing
+methods, IGRFWARM reduces the computation time by 5-10%.
+45
+40
+35
+30
+25
+20
+15
+10
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+ces
+ni
+emit
+noitucexE
+Breast Cancer Dataset
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+FARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+C4.5
+IGR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+min_support
+Figure 3.4 Comparative Analysis of Execution Time for min_support
+valueofBreast cancer dataset
+
+83
+45
+40
+35
+30
+25
+20
+15
+10
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+ces
+ni
+emit
+noitucexE
+Heart Disease Dataset
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+FARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation C4.5
+IGR-FWARM
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+OriginPro 8 Evaluation OriginPro 8 Evaluation
+min_support
+Figure 3.5 Comparative Analysis of Execution Time for min_support
+value of Heart disease dataset
+3.5.5 Evaluation of Classification Accuracy for Different Medical
+Dataset
+The performance of the enhanced ranking based fuzzy weighted
+classifier accuracy is determined by the number of classes correctly classified.
+The training and testing sets of different medical datasets are used to evaluate
+the classifier accuracy affecting the decision making process. The
+classification accuracy of the proposed algorithm is compared with the
+existing fuzzy association rule mining classifier for breast cancer & heart
+disease datasets as shown in the Figures 3.6 and 3.7 respectively. Figures 3.6
+and 3.7 shows that the proposed Information Gain Ranking based Fuzzy
+
+84
+weighted Association Rule Mining algorithm has better accuracy performance
+of decision making for diagnosing the diseases when compared with existing
+C4.5 and FARM classifiers. As the most potential attributes are selected by
+the ranking based fuzzy association classifier, the accuracy of decision
+making process has improved by 2-3% as compared with the traditional fuzzy
+association classifier.
+88
+86
+84
+82
+80
+78
+76
+74
+72
+70
+C4.5 FARM IGR-FWARM
+Figure 3.6 Comparative Analysis of Accuracy for breast cancer dataset
+Figure 3.7 Comparative Analysis of Accuracy for Heart disease dataset
+%
+ni
+ycaruccA
+Classifier Accuracy
+Heart disease dataset
+Classifiers
+85
+80
+75
+70
+65
+C4.5 FARM IGR-FWARM
+%
+ni
+ycaruccA
+Classifier Accuracy
+Breast cancer dataset
+Classifiers
+
+85
+3.6 SUMMARY
+In the first research work, information gain ranking based fuzzy
+weighted association rule algorithm has been proposed to ranks the risk
+factors of diseases accurately and reduces the computation time by proper
+selection of information gain ranking based weight value to the reduced set of
+relevant attribute. Experimental results show that the IGR-FWARM algorithm
+improves the accuracy of the decision making process of fuzzy weighted
+association rule mining evaluated using C4.5 and FARM classifier with heart
+disease and breast cancer dataset. The information gain value is used for both
+ranking and weighting the potential attributes in the dataset. The ranking
+value is also used to select the reduced set of relevant attribute which reduces
+the number of rules generated by fuzzy partitioning of attributes. As the
+potential attributes are selected for classification, it makes the decision
+process easier. But, this information gain method is not suitable for dataset
+with large number of distinct values in the individual attributes. The next
+chapter describes gain ratio based feature selection algorithm to support the
+large number of distinct values in the attribute set and also improves the
+classification accuracy of the steps involved for decision making.

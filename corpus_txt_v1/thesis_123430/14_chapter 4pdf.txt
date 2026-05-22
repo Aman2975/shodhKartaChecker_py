@@ -1,0 +1,401 @@
+CHAPTER 4
+DESIGN OF A GENETIC ALGORITHM FOR TASK
+SCHEDULING IN CLOUD COMPUTING ENVIRONMENT
+4.1 Introduction
+Task scheduling problem is of vital importance which directly speaks about the efficiency of the
+cloud computing system. In the past many researchers have conducted research studies on task
+scheduling problem in which the objective is centered in the minimization of the make span. In
+reality, there exist other objectives, such as minimization of total cost of that might help to
+improve efficiency.
+Genetic Algorithms are adoptable and produce good near optimal results when the search space
+is huge. GA has many advantages like simple structure, easy implementation and short search
+time. In the past, limited research has conducted in GA to address the multiple objectives found
+in the task scheduling problem. Therefore in this chapter we have presented a GA which makes a
+scheduling decision by evaluating the all the tasks in the job queue. The initial sections of the
+chapter describe the design of a genetic algorithm, how initial chromosome is designed, how
+variables in GA are encoded and how fitness ftmction is calculated. Implementation details are
+explained by taking a problem instance. Metrics of comparison, experimental data, results, result
+analysis and die conclusion is explained in subsequent sections.
+4.2 Design of Genetic Algorithm Components
+Following components are essential to solve any complex optimization problem using the
+GA paradigm.
+a) Encoding the Chromosome to represent the solution,
+b) Method to create some random initial population of solutions,
+66
+*
+
+c) An evaluation function to rate the solution in terms of their Fitness ,
+d) Crossover and Mutation to alter the genetic structure of-the solutions, and values like
+population size, cross over rate, mutation rate and number of generations or termination
+condition.
+e) Decoding of resultant chromosome
+Figure 4.1 illustrates the the basic design and mode of operation of GA.
+Figure 4.1: Basic design of Genetic Algorithms
+In the subsequent sections we elaborate the steps of genetic algorithm: --------- "
+-****---
+HOT FOR LOAM
+4.2.1 Representation of a Chromosome
+To solve the optimization problems by using GA, one need to use appropriate data
+structure to code unknown variables. This data structure is called as chromosome. Many data
+structures such as arrays, lists, trees are used in many ways for representing the individual genes.
+In our example a simple array data structure is used to represent the chromosome. Each
+resource is assigned a unique number ranging from 1 to R. Each task is assigned a unique
+67
+136625
+
+number from 1 to T. Array elements which are also called as genes represents resources where as
+indices of the array represents the tasks. Each chromosome represents allocation of batch of tasks
+on to resources as shown in Figure 4.2.
+DC1 DC2 DC4 DC1 DC3 DCi DCi+1 DC4
+Ti t2 Tj Tj Tv
+Figure 4.2: Encoding of tasks as chromosome
+The batch size of the tasks is equal to the length of the chromosome. Representation of
+the chromosome in this way ensures that each task is hosted on only one resource. Thus
+implicitly satisfying our first constraint defined in mathematical model.
+4.2.2 Generation of random initial population
+The initial chromosome is used to generate the initial population. Initial population
+generator function takes the initial chromosome as input to generate new chromosomes which
+form population of initial generation. To design a new chromosome the gene values of
+chromosome are taken as the key elements. The digits are randomly arranged in the positions of
+the new chromosome. Initially one hundred unique individuals are generated and for all these
+individuals boundary conditions were applied. The individual that satisfies these boundary
+conditions formed as Initial Population. This is called as the initialization step. After this
+initialization we conduct an iterative process in which each cycle of it is called as generation
+where we:
+ Use roulette wheel selection to choose the two parents.
+ Apply crossover operator to create the new individuals.
+ Apply Mutation operator to mutate some variables of the new individual.
+ Evaluate the fitness of the individual, by taking care of fixing constraints.
+ Insert this fit individual into the population, and removing the lowest fitness individual.
+68
+
+4.2.3 Selection of the new individual based on Roulette Wheel
+From the population two chromosomes must be chosen and are combined to produce a
+pair of new chromosomes in the new population for the next generation. Random selection of
+two chromosomes would be undesirable because poor solutions may have an equal chance of
+being chosen as good solutions. So roulette wheel selection method is used.
+Roulette Wheel selection method can be easily simulated and it has been the reason for
+choosing for this application. This form of selection is also very simple. Other selection
+methods like tournament selection there is a higher chance of less fit individuals being chosen.
+This is because the chance of an agent being chosen is largely dependent on the fitness of its
+randomly chosen competitor.
+The principle of individual selection in the Roulette Wheel selection strategy is
+proportional to its fitness. Individuals are not removed from the source population that is why'
+those with a high fitness will be chosen more times than those with a low fitness. The
+chromosomes which are nearer to the fitness function will have lot of chances to be selected
+from the population. We can summarize this as
+Fitness of ith chromosome =
+Sum the fitness of all the population members and call the result as
+Total fitness (F) =E;=1 fj
+Probability of each chromosome being selected in the population is calculated based on the
+fitness function using the the following formula
+fi
+Pi
+=----------------------
+Here p, is probability of selected ift chromosome and n is the population size.
+The objective function that is minimization of cost (1) is the fitness function selected for
+our problem. The Roulette Wheel that is shown in Figure 4.3 is a wheel on which all the
+chromosomes are places based on their probabilities. Selection function is used to select one of
+the chromosomes..
+69
+
+Figure 4.3: Roulette Wheel selection
+When the wheel is rotated it may stops at random point. The selection function selects the
+fittest chromosomes from population with high probability. However it will be done randomly.
+This is happened because the probability of stopping at pi is more than probability of stopping at
+P3. Figure 4.4 describes the selection function.
+ffc................................................ -ff:'...............................................
+|:f;;; Vfr :G:
+1
+, . .,.. -
+T:
+Figure 4.4: Selection function for selecting the chromosome
+A random number between 0 and Total fitness F, which is called as generator r will return the
+first population member where Roulette Wheel stopped.
+4.2.4 Design of a Fitness Function
+Rating the solution in terms of their Fitness is evaluated by fitness function which that
+plays the role of environment. In general, fitness function F(x) is derived from the objective
+function and is used in successive genetic operations.
+70
+
+In our problem to find out optimal/ near optimal solution for placements of tasks on to the
+resources the following cost function is considered as fitness function. Minimize the Total Cost,
+F(x) = Td+Tc + To+Te+Tm
+where
+Td : Cost of Downtime.
+Tc : Cost of communication
+To Operational Overhead Cost.
+Te ; Execution Cost.
+Tm : Migration cost.
+The detailed explanation of these total cost function is already described in chapter 2.
+4.2.5 Genetic operators that change the structure of the solutions
+Create the new individuals by a crossover operator: Genetic operator Crossover is used to
+combines two chromosomes to produce a new offspring. By this crossover, the new chromosome
+may be better than both of the parents . We used a single point crossover that selects a
+crossover point randomly within a chromosome then interchanges the two parent chromosomes
+at this point to produce two new offspring.
+In GA literature, the crossover rate varies from 0 to 1 .This is calculated by finding out the
+ratio of the number of pairs to be crossed to some fixed population. Typically for a population
+size of30 to 200 cross overrates are ranged from 0.5 to 1.
+Application of Mutation Operator: When the optimal solution is probably away then we need
+to change many variables. Generally a more complex dynamic mutation rate will be adopted,
+with higher rate for the initial generations and then gradually lowering it as the generations 
+passes away.
+71
+
+Generally mutation rate varying from 0.001 to 0.5 is used for a population size of 30 to
+200. High mutation rate could destroy the stability of the genetic algorithm, and a low rate could
+end up in being trapped in a local minimum. So Mutation operator is a critical parameter and can
+be used wisely. In our algorithm we fixed the mutation rate, and it is chosen as 0.001 to mutate
+the bits. Mutated children are validated finally.
+Termination Condition: The termination criterion is very important issue which is to be
+designed carefully. In our application for the initial few generations of GA run, large
+improvements were observed in the objective function value of the best solution in the
+population. For the next few hundreds of generations, smaller improvement was observed. Very
+small improvement was observed after a thousand generations. Depending on the rate of
+improvement observed in every successive hundred generations, termination condition is defined
+in GA.
+Decoding of resultant chromosome: The resultant chromosome obtained at the termination is
+decoded to get the desired output
+4.3 Implementation of GA for Problem Instance
+Genetic Algorithm is implemented to solve the task scheduling problem. Tasks arrives
+into the system randomly then group them as batches. The batch of tasks generated is given as
+input to the genetic algorithm. The GA schedules these tasks onto the available resources. GA
+generates new solution and test the solution by evaluating the fitness. Each solution is scored and
+either accepted or rejected before considering it for the next generation.
+72
+
+43.1 Data values to describe task scheduling problem Instance
+Notation Description Value
+R Total Number of Resources 4
+T Total Number of Tasks 6
+Pi Maximum Processing capacity available on data center i Table-4.2
+Mi Maximum Memory capacity available on data center i
+N, Maximum bandwidth capacity available on data center i
+Pj Processing time requirements of the task j Table-4.3
+mj Memory requirements of the taskj
+Cm Cost of Migration per bytes memory footprint of a task 10
+Coj Cost of Downtime during migration .of the taskj 20
+Coi Operational cost of the resource i Table 4.2
+Xji It represents the position of the taskj. {0,1}
+If the taskj was hosted on the datacenter i, it has 1. Otherwise 0.
+Xi It represents the operational status of the resource. If the resource i {0,1}
+is powered on and hosts any task on it, it has 1. Otherwise it is 0.
+Table 4.1: Data values to describe task scheduling problem Instance
+Data Centre # 1 2 3 4
+Available processing capacity 60 70 55 65
+Available Memory 40 60 . 30 35
+Available network bandwidth 8 4 10 15
+Table 4.2: Avai able Resources in 4 data centers
+Task# 1 2 3 4 5 6
+Process Time 20 25 30 15 35 40
+Memory requirement 30 20 15 20 40 25
+Table 4.3: Resource Requirements for 6 tasks
+73
+
+The task dependencies are represented as a Task Dependence Graph (TDG), as depicted
+in Fig. 4.5
+Figure 4.5: Task Dependence-communication cost Graph (TDG)
+Task# 1 2 3 4 5 6
+1 0 0 0. 1 0 0
+2 0 0 1 3 4 0
+3 0 1 0 0 3 0
+4 1 3 0 0 0 5
+5 0 4 3 0 0 2
+6 0 0 0 5 2 0
+Table 4.4: Task dependency cost Matrix representation
+Cloud is collection of Data centres represented as weighted graph as shown in figure 2. In
+the graph each node represents a data centre or resource. The cost of communication between the
+Data centres is represented using the variable dc For example dcy is the cost of communication
+between data centres i and j.
+Figure 4.6: Resource dependency with communication cost Graph
+74
+
+, Date Centre # 1 2 3 4
+1 0 1 2 4
+2 1 0 3 1
+3 2 3 0 2
+4 4 1 2 0
+Table 4.5: Resource dependency communication cost Matrix representation
+If two tasks are assigned on the same data centre then cost of communication is zero i.e
+ey = 0 if task i and j are on same data centre.
+One possible allocation instance initially considered for task scheduling can be
+represented as Task-Resource Allocation Graph (TRAG), as shown figure 4.7
+Task 2
+Taskl Task5
+Figure 4.7: Task-Resource Allocation Graph (TRAG)
+For example, the task 1 and task 4 are dependent i.e. they need to communicate during
+execution. However the task 1 and task 4 are scheduled on different data centers. Furthermore,
+tasks 4 and 5 are scheduled on the same data centre results zero communication cost between
+them. The computation of communication cost is done by multiplying the the communication
+cost (link cost) with the edge weight. Therefore, the total cost for data centre 1 of possible
+solution case (a) is (1 x4) = 4. The computational results for Cost of Communication of all the
+four Data Centers are shown in the table 1. The table also shows the total cost of communication
+for the task allocation arrangement shown in figure2.
+75
+
+Cost of
+Communication Cost Calculation
+DC 1 (1*4) 4
+DC 2 (3*l+4*0+l*l)+(3*2+4*0+3*1) 13
+DC 3 (5*2+2*3) 16
+DC 4 (l*l+3*l)+(l*4+3*l+5*2) 21
+Total Cost 54
+Table 4.6: Total cost of communication for the task allocation arrangement of figure 4.7
+4.3.2 Chromosomal representation of solution to the given problem instance
+We have considered 6 tasks and 4 resources. Initial arrangement is shown in Table
+Ti . t2 t3 t4 Ts ' T6
+DC 1 1 0 0 0 0 0
+0 1 0 0 1 0
+DC 2
+0 0 0 0 0 1
+DC 3
+DC 4 0 0 1 1 0 0
+Table 4.7: Initial arrangement of tasks onto Data Centers
+The above table represents the existence of tasks on the resources. If task j is hosted on
+resource i then xy is set to 1 otherwise 0. The above table is converted as per our chromosome
+design. The chromosome representation is shown in Figure.
+DC1 DC2 DC4 DC4 DC2 DC3
+T, t2 t3 t4 t5 t6
+Figure 4.8: Encoding of Tasks as chromosome for the example
+In the above Figure tasks 2 and 5 are hosted on a data Centre 1. Tasks 3 and 4 are hosted
+on a data centre 4. A task 1 is hosted on a data centre 1 and task 6 is hosted on a data centre 3.
+The chromosome is: 12 4 4 2 3
+76
+
+43.3 Creation of random initial population of solutions to the problem instance
+ The initial chromosome is 1 2 4 4 2 3
+ The key elements in generating the initial population are 1,2,3,4.
+ The total no. of possible positions are 6.
+ The 4 key elements are arranged in the available 6 positions randomly to produce initial
+population.
+ The size of population is fixed to some random integer number.
+ The population may contain the new chromosomes in the following maimer
+333241
+233232
+324442
+1 1 2433 and so on...
+As soon as the new chromosome is generated it has to be validated first before adding to the
+population.
+43.4 Fitness Function:
+Minimize Total Cost (T) = Tm+ Td+ T0+ Te +T0
+Data Centres Total Cost (T)
+DC 1 4 4
+DC 2 13 13
+DC 3 16 16
+DC 4 21 21
+Total Cost 54
+Table 4.8:Tota Cost for execution of all task in four data centres
+43.5 Create the new individuals by a crossover operator
+In the example considered, roulette wheel selection a criterion is applied on two parents
+selected. The crossover point and resultant off springs are shown in Figure 4.9.
+77
+
+Crossover point
+Parentl: 2 2 3 1 3 3
+Parent2: 3 3 1 1 3 1
+Offspring 1: 2 2 3 1 3 1
+3 3 1 1 3 3
+Offspring 2:
+Figure 4.9: Create the new individuals by a crossover operator
+4.3.6 Create the new individuals by a Mutation operator
+To generate new chromosome two random positions are selected and they are mutually
+interchanged. Consider the following chromosome.
+Figure 4.10: Applying Mutation operator on selected chromosome
+A random variable is used as a deciding factor while changing the position of the value of
+1 in every 4 bits combination. For example if the random variable chooses 2nd and 4th
+combinations to mutate the position of 1 is changed to any of remaining 3 positions in the
+combination.
+Before mutation after mutation
+2nd position 3 1
+4th position 1 3
+The resultant chromosome will be shown in Figure. 4.11
+78
+
+3 1 1 3 3 3
+Ti t2 t3 t4 t5 t6
+Figure 4.11: The resultant chromosome for the example after mutation
+Till the desired population is obtained the crossover and mutations are repeatedly applied
+which is called new generation of previous population. The new generation may contain better
+chromosomes which help in obtaining near optimum results.
+4.3.7 Decoding the resultant chromosome
+Figure 4.12: shows the resultant chromosome after application of GA for five hundred
+generations.
+Ti T2 T3 T4 T5 T6
+Figure 4.12: Resultant chromosome after application of GA over five hundred generations.
+In the above figure tasksl, 3, 4 and 6 are hosted on a resource2. Tasks2, 5, 7 and 8 are
+hosted on a resource3.
+Ti t2 t3 t4 t5 t6
+0 0 0 0 0 0
+DC1
+1 0 1 1 0 1
+DC 2
+0 1 0 0 1 0
+DC 3
+0 0 0 0 0 0
+DC 4
+Tabled .9: Final arrangement oftascs onto physical noces
+The Table represents the final arrangement, of tasks on the data centers. When it is
+compared with the initial arrangement in Table 6.1 the following sequence of migration
+operations has taken place.
+79
+
+Taskl is migrated from datacenter 1 to datacenter 2 and Task 4 is migrated from 1 to
+data center 2. Thus the tasks from Data center 1 and Data center 4 are migrated to minimize the
+number of running resources.
+4.4 Experimental Results & Analysis
+This section presents the metric of comparison, the experimental data, the results and
+result analysis. As a measure of performance, we used total cost function described in chapter 2.
+We computed the total cost using two heuristics: GA based cost optimization, and best resource
+selection based on minimum completion time by selecting a resource with maximum cost.
+Data and Implementation results: The total numbers of tasks were set 10 to 100, the
+processing times of tasks are uniform distribution in [5, 10] and the memory requirement is also
+uniform distribution in [50, 100]. The numbers of Data Centres are from 5 to 20, the total
+available memory is uniform distribution in [250, 500]. The interactive data between of tasks are
+varying from 1 to 10, and the communications between Data Centers are varied by uniform
+distribution from 1 to 10. Simulation results demonstrate that more iterations or number of
+particles obtain the better solution since more solutions were generated as displayed in Table
+4.10 and figure 4.11.
+(Task, Resource) BRS GA
+(10,5) 7402 1605
+(20,5) 9342 2256
+(30,10) 12934 3671
+(40,10) 15789 5028
+(50,15) 19625 5426
+(60,15) 23412 6855
+(70,20) 27512 7523
+(80,20) 30684 8642
+(90,20) 33497 9315
+(100,20) 36827 10800
+Table 4.10: Simulation Result comparison ofBRS and GA
+80
+
+Result Analysis: The reason for GA s improvement over BRS is due to GA s ability to find near
+optimal solutions for mapping all tasks to the given set of resources. The linear increase in GA s
+cost also implies that it takes into account of both computation and communication cost.
+However, BRS simply maps a task to the resource that has a minimum completion time. The use
+of BRS leads to more costs due to the affinity towards better resource, irrespective to the size of
+data as the resource costs increase, Whereas, GA minimizes the total cost of assignment by all
+tasks to resources.
+- BRS
+HB GA
+(Task, Resource)
+Figure 4.13: Experimental observation of GA and BRS
+4.5 Chapter Summary
+This chapter presents the Design of genetic algorithm for task scheduling in cloud
+computing environment. The Genetic algorithm heuristic is used to minimize the total cost of
+placement of tasks in Cloud environment. Total cost values are obtained by varying the
+communication cost between resources, task dependency cost values, and the execution cost of
+compute resources. In addition, GA balances the load on compute resources by distributing tasks
+81
+tsoC
+latoT
+
+to available resources. The heuristic we proposed is generic as it can be used for any number of
+tasks and resources by simply increasing the length of the chromosome.
+The results demonstrate that GA could produce more optimal solutions than Best
+Resource Selection (BRS) heuristic. The results of our performance measurement also reveales
+that the proposed GA algorithm outperforms the heuristics in minimizing the total cost. Next
+chapter presents design of an Ant Colony Optimization (ACO) algorithm to the same task
+scheduling problem with multiple objectives.
+82

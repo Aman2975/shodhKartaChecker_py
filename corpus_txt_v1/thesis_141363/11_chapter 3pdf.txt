@@ -1,0 +1,933 @@
+30
+CHAPTER 3
+METHODOLOGY
+The thermal images considered from online database are subjected
+to various preprocessing methods such as BM3D and OWTSURELET which
+could simultaneously smoothen the image and improve the edges near lower
+breast boundaries and infra mammary folds. The performance of
+preprocessing algorithms is evaluated by estimation of SNR of raw and
+preprocessed images.
+Breast Segmentation of Feature
+Preprocessing
+Thermograms Breast Tissues Extraction
+Segmentation Methods
+Reaction Diiffusion Transform Techniques
+based Level Set
+Method (cid:127) Wavelet Transform
+Adaptive Level Set (cid:127) Radon Transform
+Online database Denoising Technique Method
+(http://visual.ic.u Phase based Transforms
+ff.br/en/proeng) (cid:120) BM3D Validation of Segmented
+(cid:120) OWTSURELET results (cid:127) Quarternion Hilbert
+Transform
+Regional Statistical (cid:127) Riesz Transform
+Measures (cid:127) Multiscale
+Overlap Measures Quadrature Filter
+Figure 3.1 Flow diagram describing the pipeline of processes
+
+31
+The segmentation of breast tissues is attempted on denoised images
+using Reaction Diffusion Level Set Method (RDLSM) and Adaptive Level
+Set Method (ALSM). The intensity based edge maps are integrated into
+RDLSM and ALSM methods. In order to improve the segmentation accuracy,
+further experiments are carried out by incorporating phase based edge map.
+The segmented breast tissues are analyzed by extracting transform
+based statistical texture features. The pipe line of the processes adopted in this
+work is shown in Figure 3.1.
+3.1 IMAGE ACQUISITION AND EXPERIMENTAL PROTOCOL
+3.1.1 Online Image Database
+Images available in online database
+(http://visual.ic.uff.br/en/proeng/motta/images.php) are used in this work.
+These images were acquired using FLIR ThermaCam S45 by the Federal
+University of Pernambuco (UFPE). Patients older than 35 years were
+examined at the Clinical Hospital of UFPE. A consent form is obtained from
+them for allowing the use of their images. The patients were made to wait in a
+temperature controlled room for about 10 minutes for acclimatization and to
+stabilize their metabolism (Motta et al 2010a).
+The most common position for image acquisition was frontal breast
+region. These images are gray scale of size 320 240, in which the maximum
+intensity values of pixels represent the relatively highest temperature. The
+original images and their corresponding Ground Truth (GT) images can be
+viewed or downloaded in the database website. A set of 42 images with 12
+normal and 30 abnormal images that are diagnosed and confirmed with
+biopsy as carcinoma (10), nodule (10), fibroadenoma (6) and cyst (4) are
+considered in this study.
+
+32
+3.2 PREPROCESSING OF BREAST THERMAL IMAGES
+The acquired noisy image is represented as
+(cid:3)(cid:1835)(cid:3)((cid:1865)(cid:481)(cid:1866))
+(3.1)
+I(m,n) (cid:3404) (cid:3)G(m,n) (cid:3397)(cid:3)N(m,n)
+where, is the original noise free image and is the noise
+image. The aim of denoising technique is to estimate the noise free image
+(cid:10)(cid:3)(m,n) N((cid:3)m,n)
+according to the thermal image statistics.
+(cid:10)(cid:3)(m,n)
+For optimum performance of denoising techniques, the Poisson
+distribution is converted to approximately standard Gaussian distribution with
+constant standard deviation using variance stabilizing transformation such as
+Anscombe transformation (Kafieh & Rabbani 2011; Romualdo et al 2013).
+The transformation of is given as
+(cid:12)(cid:3)(m,n)
+(3.2)
+F(m,n) (cid:3404) (cid:3)(cid:884)(cid:3493)I(m,n) + (3(cid:932)8)
+These transformed images are further subjected to two different
+denoising algorithms which include BM3D and Orthonormal Wavelet
+Transform Stein s Unbiased Risk Estimator with Linear Expansion of
+Thresholds (OWTSURLET).
+After estimating the denoised version of , i.e., , the
+inverse Anscombe transformation is applied to convert the Gaussian
+F(m,n) F(cid:3552)(m,n)
+distributed data to Poisson process (Kafieh & Rabbani 2011; Romualdo et al
+2013) which is given by
+(3.3)
+(cid:2870)
+G(cid:3553)(m,n) (cid:3404)(cid:3)(1(cid:932)4)F(cid:3552)(m,n) (cid:3398) (1(cid:932)8)
+where is the denoised image that follows Poisson distribution.
+(cid:3)(cid:3553)G(m,n)
+
+33
+3.2.1 Block Matching and 3D Filtering based Denoising
+BM3D performs denoising based on grouping and collaborative
+filtering. The basic steps involved in this algorithm are 3D
+transformation of groups, shrinkage of transform spectrum and inverse
+3D transformation. The square block of size 5x5 of noisy image is
+considered. The blocks that are similar are stacked together to form 3D array
+F(m,n)
+such that there is maximum similarity between blocks and minimum overlap
+between blocks (Dabov 2010). Maximum of 16 blocks are stacked. The
+collaborative filtering is done on these blocks and the blocks are grouped
+using 3D transformation. The 2D discrete cosine transform is applied across
+the grouped blocks and 1D Harr transform is performed across the third
+dimension of a group along which blocks are stacked (Shao et al 2008). The
+block estimates are determined using element by element multiplication of 3D
+transformed coefficients of noisy data with Wiener shrinkage coefficients.
+The inverse transform produces group of estimates. The final estimate is
+obtained by weighted averaging of overlapping block estimate at all pixel
+position (Garcia 2010).
+3.2.2 OWTSURELET based Denoising
+The breast thermal images are also subjected to denoising using
+OWTSURELET. The inter-scale and linear expansions of thresholds principle
+are integrated in the framework of OWT to preserve the edge details. The
+orthonormal wavelet transform is applied to input image and j subbands of
+(cid:3037)
+wavelet coefficients are derived. These coefficients are subjected to soft
+(cid:1877)(cid:3041)
+thresholding with a level dependent threshold value T (Benazza & Pesquet
+2005). The noise free subbands xj are estimated using a pointwise denoising
+function as given by
+(cid:581)(cid:3)
+
+34
+(cid:11) (cid:12)
+x(cid:3) j (cid:32) (cid:11) (cid:84)j (cid:11) yj(cid:12)(cid:12) (3.4)
+n n
+n(cid:143)(cid:170) (cid:172)1,N j (cid:186) (cid:188) n(cid:143)(cid:170) (cid:172)1,N j (cid:186) (cid:188)
+The optimal threshold determined using SURE based objective
+function is given by
+(3.5)
+(cid:2870) (cid:2869) (cid:2870) (cid:2898) (cid:2870)
+SURE(T;y) (cid:3404)(cid:3)(cid:592) (cid:3398)(cid:2898)(cid:1499)((cid:884)(cid:592) {n:|y(cid:2924)| (cid:3409) T}(cid:3398) (cid:963)(cid:2924)(cid:2880)(cid:2869)min(cid:3)(|y(cid:2924)|,T) )
+The noise variance is estimated by median absolute deviation
+estimator. Then the optimal threshold value estimated is
+(cid:592)
+T (cid:32)argmin (cid:11)SURE(T;y)(cid:12) (3.6)
+opt T
+SURE represents the image-domain minimization of an estimate of
+the mean squared error in denoising process (Luisier & Blu 2008). The
+sensitivity of SURE function in finding optimal threshold is improved by
+implementing a non linear search algorithm in which the denoising function is
+defined as
+(3.7)
+(cid:3012)
+(cid:2016)((cid:1877)) = (cid:963)(cid:3038)(cid:2880)(cid:2869)(cid:1853)(cid:3038)(cid:2030)(cid:3038)(cid:4666)(cid:1877))
+where K, the number of parameters is chosen as 2, are linear parameters
+and are basis functions. To improve the denoising quality, the interscale
+a(cid:2921)
+predictor y obtained from filtered version of lowpass subband is integrated in
+(cid:2030)(cid:3038)(cid:3) p
+pointwise denoising function (Luisier et al 2007) and is given as
+(3.8)
+(cid:2895) (cid:2895)
+(cid:2016)(cid:3435)y,y(cid:2926)(cid:3439) = f(y(cid:2926))(cid:963)(cid:2921)(cid:2880)(cid:2869)a(cid:2921)(cid:596)(cid:2921)(y) (cid:3397)(cid:4672)(cid:883) (cid:3398)(cid:136)(cid:3435)y(cid:2926)(cid:3439)(cid:4673)(cid:963)(cid:2921)(cid:2880)(cid:2869)b(cid:2921)(cid:596)(cid:2921)(y)
+where is the function of interscale predictor and are linear
+paramet (cid:136) e (cid:3435) r y s(cid:2926) o (cid:3439) b (cid:3) tained by minimizing mean square error given as b(cid:2921)
+
+35
+(3.9)
+(cid:3118)
+(cid:3183)(cid:3174)
+(cid:2879)(cid:3118)(cid:3152)(cid:3118)
+(cid:136)(cid:3435)y(cid:2926)(cid:3439) = e
+The denoising is applied independently in every subbands. The
+denoised image is reconstructed by applying inverse discrete wavelet
+transform from the processed wavelet subimages .
+(cid:2920)
+(cid:3)(cid:154)(cid:3548)
+The performance of denoising algorithms is evaluated by
+estimating the signal to noise ratio of both raw and denoised images (Garcia
+2010) which is expressed as
+(3.10)
+SNR(dB) (cid:3404) (cid:3)10log(cid:2869)(cid:2868)(Image(cid:3)variance(cid:932)Noise(cid:3)variance)
+3.2.3 Gradient Magnitude Similarity Deviation
+The edge preserving capability is evaluated using Gradient
+Magnitude Similarity Deviation (GMSD). The gradient magnitudes of raw (r)
+and denoised (d) at location i, denoted by and , are computed as
+follows
+m(cid:2928)(i) m(cid:2914)(i)
+(3.11)
+(cid:2870)
+(cid:2870)
+(cid:1865)(cid:3045)((cid:1861)) = (cid:3495)((cid:1870) (cid:1620)(cid:1860)(cid:3051)) (cid:4666)(cid:1861))+(cid:3)(cid:3435)(cid:1870) (cid:1620)(cid:1860)(cid:3052)(cid:3439) (cid:4666)(cid:1861))
+(3.12)
+(cid:2870)
+(cid:2870)
+(cid:1865)(cid:3031)((cid:1861)) = (cid:3495)((cid:1856) (cid:1620)(cid:1860)(cid:3051)) (cid:4666)(cid:1861))+(cid:3)(cid:3435)(cid:1856) (cid:1620)(cid:1860)(cid:3052)(cid:3439) (cid:4666)(cid:1861))
+where symbol denotes the convolution operation, and are the Prewitt
+filters along h
+(cid:1620)
+orizontal and vertical directions. T
+(cid:1860)
+h(cid:3051)e
+(cid:3)
+Gra
+(cid:1860)
+d(cid:3052)ient Magnitude
+Similarity (GMS) map is defined as
+(3.13)
+(cid:2870)(cid:3040)(cid:3293)((cid:3036))(cid:3040)(cid:3279)((cid:3036))(cid:2878)(cid:3030)
+(cid:3118) (cid:3118)
+(cid:1833)(cid:1839)(cid:1845)((cid:1861)) = (cid:3040)(cid:3293)((cid:3036))(cid:2878)(cid:3040)(cid:3279)((cid:3036))(cid:2878)(cid:3030)
+
+36
+where c is a positive constant that supplies numerical stability. Gradient
+Magnitude Similarity Deviation index is computed as standard deviation of
+GMS map and is given by
+(3.14)
+(cid:2869) (cid:3015) (cid:2870)
+(cid:1833)(cid:1839)(cid:1845)(cid:1830) = (cid:3495)(cid:3015)(cid:963)(cid:3036)(cid:2880)(cid:2869)(cid:4666)(cid:1833)(cid:1839)(cid:1845)((cid:1861)) (cid:3398)(cid:1833)(cid:1839)(cid:1845)(cid:1839))
+where , N is the total number of pixels in the
+(cid:3015)
+image (Xue et al 2014). The value of GMSD is zero which reflects the range
+(cid:1833)(cid:1839)(cid:1845)(cid:1839) (cid:3404)(cid:3)(cid:883)(cid:932)(cid:1840)(cid:963)(cid:3036)(cid:2880)(cid:2869)(cid:1833)(cid:1839)(cid:1845)((cid:1861))
+of deviation in the edges of an image.
+3.3 ANALYSIS OF SEGMENTATION OF BREAST TISSUES
+USING LEVEL SETS
+The segmentation of breast tissues is carried out using RDLSM and
+ALSM.
+3.3.1 Reaction Diffusion Level Set Method
+Active contour models are dynamic curves or surfaces that are
+represented as 2, [0,1] and [0, . The curve or surface
+under evolution is given by
+C(s,t) (cid:1527)(cid:1372) R (cid:149)(cid:3)(cid:1488) (cid:150) (cid:1488) (cid:955)]
+(3.15)
+(cid:2986)(cid:2887)((cid:2929)(cid:481)(cid:2930))
+(cid:2986)(cid:2930) = F(cid:3)(cid:1840)(cid:4652)(cid:4652)(cid:1318)
+where F is the parameter to influence motion of the contour and is the
+inward normal vector to the curve . The general form of rate equation can be
+(cid:3)(cid:1840)(cid:4652)(cid:4652)(cid:1318)
+written as
+C
+(3.16)
+(cid:3)(cid:2986)(cid:6309)
+(cid:2986)(cid:2930) (cid:3)(cid:3404) (cid:3)Reg((cid:6309)) +F(cid:577)((cid:6309))(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)
+
+37
+where = (cid:302) , can be any existing conventional
+diffusion rate equations, (cid:302) is a small constant and is the force term.
+(cid:3)(cid:3)Reg((cid:6309)) (cid:1856)(cid:1861)(cid:1874)(cid:4670)(cid:1870)((cid:6309))(cid:1487)(cid:6309)] (cid:1870)((cid:6309))
+Although many diffusion rate equations exist, they do not give stable solution
+F
+in the level set equation and thereby lead to boundary leakage problems. A
+level set evolution method is derived by adding diffusion term in the
+LSE equation to provide stable solutions (Zhang et al 2013). The constructed
+(cid:2013)(cid:543)(cid:6309)"
+reaction diffusion rate equation is given by
+(3.17)
+(cid:2986)(cid:6309) (cid:2869) (cid:2924)
+(cid:2986)(cid:2930) (cid:3)(cid:3404) (cid:3)(cid:578)(cid:543)(cid:6309)(cid:3)-(cid:2965)L((cid:6309)), x (cid:1488) (cid:563)(cid:1483)R
+where is a small constant, is the reaction term, is the
+(cid:2879)(cid:2869)
+Laplacian operator and force term F in the equation is given
+(cid:3)(cid:3)(cid:2013) (cid:3)(cid:2013) L((cid:6309)) = F(cid:577)((cid:6309)) (cid:543)
+by
+(cid:3)L((cid:6309)) = -(cid:9)(cid:577)(cid:4666)(cid:6309))
+(3.18)
+(cid:2917)(|(cid:1487)(cid:2893)(cid:3226)|)(cid:1487)(cid:6309)
+F = div(cid:4672) |(cid:1487)(cid:2893)(cid:3226)| (cid:4673)+ v(cid:1859)
+where constant and is an edge indicator function, which is given by
+(cid:3)(cid:152)(cid:3)is (cid:1859)
+(3.19)
+(|(cid:1487)(cid:3010)(cid:3345)|)
+(cid:1859)(|(cid:1487)(cid:1835)(cid:3097)|) (cid:3404) (cid:1857)(cid:1876)(cid:1868)(cid:4672)(cid:3398) (cid:3038) (cid:4673)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)
+where is the smoothened image which is obtained by convolving the
+original image with the Gaussian kernel of standard deviation and k > 0 is a
+(cid:3)(cid:3)(cid:1835)(cid:3097)
+contrast parameter. This edge indicator function, which represents the
+(cid:592)
+intensity gradient of Gaussian filtered image is used as the stopping criterion
+for level set function. The edge maps are also generated using coherence
+enhanced diffusion, total variation and Phase Congruency (PC) methods. As
+the accuracy of segmentation depends on the edge indicators and diffusion
+rate of level set method, improved gradient based edge indicators which
+include coherence enhanced diffusion, total variation and phase based edge
+indicators are adopted in this work.
+
+38
+In CED, the tensor product of gradient of Gaussian smoothed
+version of an image is used as the structure descriptor and is given as
+(cid:1835)(cid:4666)(cid:1876)(cid:481)(cid:1872))
+(3.20)
+(cid:3)(cid:1836)(cid:3096)((cid:1487)(cid:1835)(cid:3097)) (cid:3404)(cid:3)(cid:1837)(cid:3096) (cid:1499)(cid:1487)(cid:1835)(cid:3097)(cid:1770)(cid:1487)(cid:1835)(cid:3097) (cid:3)(cid:3)(cid:3)(cid:4666)(cid:2025) (cid:3410) 0)
+Where is the Gaussian kernel, is the gradient smoothed version of the
+image (cid:1837)(cid:3096)(cid:3)(cid:3) and the matrix (cid:1487)(cid:1835)(cid:3097) is structure tensor or second-moment
+matrix. (cid:1835) ((cid:1876)(cid:481)(cid:1872))(cid:3) (cid:3)(cid:1836)(cid:3096)((cid:1487)(cid:1835)(cid:3097))
+The Eigen values of provide useful information on the coherence
+of a structure, i.e. the actual (cid:1836)(cid:3096)a
+(cid:3)
+mount of anisotropy and tend to zero for
+isotropic structures (Weikert 1999). By integrating this structure tensor based
+image gradient in the reaction diffusion level set formulation, the force term F
+is given by
+(3.21)
+(cid:2894)(cid:3225)((cid:1487)(cid:2893)(cid:3226))(cid:1487)(cid:6309)
+F = div(cid:4672) |(cid:1487)(cid:2893)(cid:3226)| (cid:4673)+ vJ(cid:2977)((cid:1487)I(cid:2978))
+where constant.
+(cid:3)(cid:152)(cid:3)is
+Image gradient is also derived using total variational non-linear
+filter that uses variational approach of energy functional minimization. The
+classical TV minimization process of Rudin Osher Fatemi formulation is
+given by
+(3.22)
+(cid:2869) (cid:2870)
+(cid:1831)(cid:3021)(cid:3023) = (cid:1516)(cid:3078) (cid:4672)|(cid:1487)(cid:1835)| +(cid:2870)(cid:2019)(cid:3435)(cid:1835)(cid:4632)(cid:3398)(cid:1835)(cid:3439) (cid:4673)(cid:1856)(cid:1876)(cid:1856)(cid:1877)
+where I is the noisy input image, is the TV norm of the input image and is
+the scalar fidelity term (Leonid et al 1992). The (cid:1866) formulation is used to
+(cid:1835)(cid:4632)(cid:3)(cid:3) (cid:2019)
+generalize this function and is given by
+(3.23)
+(cid:2869) (cid:2870)
+(cid:1831)(cid:6309) = (cid:1516)(cid:3078) (cid:4672)(cid:6309)|(cid:1487)(cid:1835)| +(cid:2870)(cid:2019)(cid:3435)(cid:1835)(cid:4632)(cid:3398) (cid:1835)(cid:3439) (cid:4673)(cid:1856)(cid:1876)(cid:1856)(cid:1877)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)
+
+39
+An approximation of TV is obtained by standard discretization of
+the Euler Lagrange equation which is given by
+(3.24)
+(cid:4593) (cid:1487)(cid:3010)
+(cid:1832) (cid:3404) (cid:1856)(cid:1861)(cid:1874)(cid:4672)(cid:6309) (.)(cid:513)(cid:1487)(cid:3010)|(cid:4673)(cid:3397) (cid:2019)(cid:3435)(cid:1835)(cid:4632)(cid:3398) (cid:1835)(cid:3439) = 0
+The processed image is obtained by solving the above equation
+using steepest decent method (Gilboa et al 2003). The edge map g is obtained
+(cid:3)(cid:1835)(cid:3021)(cid:3023)
+by taking image gradient of the image.
+(cid:3)(cid:1835)(cid:3021)(cid:3023)(cid:3)
+The phase based edge indicator that helps in robust convergence at
+edges is derived using PC function. PC image have maximally high
+magnitude values at features such as edges and lines and low values at all
+other points (Kovesi 1999). The peaks in local energy function correspond to
+the points of maximum PC and are related as
+(3.25)
+(cid:1831)((cid:1876)) (cid:3404) (cid:1842)(cid:1829)(cid:4666)(cid:1876))(cid:963)(cid:3041)(cid:1827)(cid:3041)
+where PC represents Phase Congruency function, is the amplitude of
+frequency components and E is the energy function given as
+A(cid:2924)
+, where is the intensity profile and that can
+(cid:2870) (cid:2870)
+be obtained by convolving the image with a band of even wavelet filters.
+E(x) = sqrt(cid:3)(P (x) (cid:3397)(cid:1834) (x)) P(x)
+H is the Hilbert transform of and can be obtained by the convolving
+the image with band of odd wavelet filters but shifted by in phase
+(x) P(x)
+(cid:2868)
+(Kovesi 1999). For an image I, with and representing the even and
+90
+(cid:2915) (cid:2925)
+odd symmetric quadrature at scale n, and H are approximated as
+M(cid:2924) M(cid:2924)
+(cid:1842)(cid:4666)(cid:1876)) (cid:3)(cid:4666)(cid:1876))
+(3.26)
+(cid:3032)
+(cid:1842)(cid:3)((cid:1876)) = (cid:963)(cid:3041)(cid:1835)((cid:1876)) (cid:1499)(cid:1839)(cid:3041)
+(3.27)
+(cid:3042)
+(cid:1834)((cid:1876)) = (cid:963)(cid:3041)(cid:1835)((cid:1876))(cid:1499)(cid:1839)(cid:3041)
+
+40
+The sum of amplitudes of frequency components of is given
+by
+(cid:19)(cid:3)(x)
+(3.28)
+(cid:3032) (cid:2870) (cid:3042) (cid:2870)
+(cid:963)(cid:3041)(cid:1827)(cid:3041)((cid:1876)) = (cid:963)(cid:3041)(cid:3493)(cid:4666)(cid:1835)((cid:1876)) (cid:1499)(cid:1839)(cid:3041)) +((cid:1835)((cid:1876))(cid:1499)(cid:1839)(cid:3041))
+Thus the PC measure (Venkatesh & Owen 1989) is given by
+(3.29)
+(cid:1842)(cid:1829)((cid:1876)) (cid:3404)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1831)((cid:1876))(cid:932)((cid:1857)(cid:1868)(cid:1871) + (cid:963)(cid:3041)(cid:1827)(cid:3041)(cid:4666)(cid:1876)))
+where eps is a small constant used to prevent the equation from becoming
+unstable. In an image to detect features at all orientations (Kovesi 1999),
+filters were designed in multiple orientations and the PC is obtained by
+summing up the orientations as given by
+(3.30)
+(cid:1842)(cid:1829)((cid:1876)) = ((cid:963)(cid:3042)(cid:4666)(cid:1849)(cid:3042)((cid:1876))((cid:1831)(cid:3042)((cid:1876)) (cid:3398)(cid:1846)(cid:3042))))(cid:932)((cid:963)(cid:3042)(cid:963)(cid:3041)(cid:4666)(cid:1827)(cid:3041)(cid:3042)((cid:1876)))+ (cid:1857)(cid:1868)(cid:1871))
+where, o defines the orientation, W is the weighting function that reduces
+PC at narrow filter response regions and is the noise threshold along the
+orientation and is given by
+T
+.(cid:2868) The obtained PC map is used as
+(cid:2922)(cid:3364)(cid:2925)(cid:3364)(cid:3364)(cid:2917)(cid:3364)(cid:3364)(cid:4666)(cid:3364)(cid:3364)(cid:2885)(cid:3364)(cid:3364)(cid:3182)(cid:3364))(cid:3364)
+an edge indicator in Eq. (3.14) for level set contour evolution.
+T(cid:2868) = exp
+3.3.2 Adaptive Level Set Method
+The denoised images are also subjected to adaptive level set
+method to segment the breast tissues. The adaptive level set evolution
+equation is defined as
+(cid:79) (3.31)
+(cid:2986)(cid:2982) (cid:1487)(cid:2982) (cid:1487)(cid:2982)
+(cid:2986)(cid:2930) (cid:3404)(cid:3)(cid:3398)(cid:586)(cid:4674)(cid:959)(cid:596) (cid:3398)div(cid:4672)|(cid:1487)(cid:2982)|(cid:4673)(cid:4675)(cid:3398) (cid:577)((cid:596))div(cid:4672)(cid:137)(cid:3)|(cid:1487)(cid:2982)|(cid:4673)(cid:3397) (cid:3)v(x,y)g(cid:3)(cid:577)(cid:4666)(cid:596))
+where is the initial contour, is Dirac delta function, (cid:79)are constants that
+are used to control the movement of the contour and is an adaptive
+(cid:3)(cid:596)(cid:3) (cid:3)(cid:577) (cid:586), (cid:3)
+direction function which is described as
+v(x,y)
+
+41
+(3.32)
+(cid:93)
+(cid:2869)
+v(x,y) (cid:3404) (cid:3)(cid:141)(cid:4674)(cid:2869)(cid:2878)(cid:2915)(cid:2934)(cid:2926)(cid:3)(cid:4666)(cid:2879) (cid:3)(cid:2885)(cid:2914)(cid:2916)(cid:4666)(cid:2934)(cid:481)(cid:2935)))(cid:3398) (cid:3)0.5(cid:4675)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)
+where controls the amplitude and (cid:535) denotes the nonlinear degree of the
+velocity, respectively (Wang et al 2014) and the direction term
+(cid:3)k
+(cid:58) where (cid:58) is a posterior probability
+i
+A
+ll
+d
+u
+f
+s
+(
+t
+x
+ra
+,y
+ti
+)
+ng
+(cid:3404)
+t
+(cid:3)
+h
+(cid:19)
+e
+(cid:3435)
+p(cid:2869)r
+(cid:3627)
+o
+I
+b
+(x
+ab
+,y
+il
+)
+i
+(cid:3439)
+ty
+(cid:3398)
+th
+T
+a(cid:2900)t
+(cid:481)(cid:3)
+the pix
+P
+el
+(
+s b(cid:2869)(cid:932) el
+I
+o
+)
+ng to the object and t
+p
+is
+threshold chosen as 0.5. The posterior probability is determined by bayesian
+rule. When this direction term is positive, the closed curve expand to include
+the pixel (x,y) that belongs to the object and the closed curve shrink to include
+the pixel to the background for negative values.
+A edge and region based stopping force is formulated by combining
+the local and global features and is given as
+(3.33)
+(cid:58) (cid:58)
+(cid:2869)
+g = (cid:2869)(cid:2878)(cid:2900)( (cid:3117)(cid:932)(cid:2893))(cid:2900)( (cid:3118)(cid:932)(cid:2893))(cid:3)(cid:2891)
+where (cid:58) is a posterior probability illustrating the probability that the
+pixels belong to the background (Wang et al 2014) and G is the edge indicator
+(cid:3)P( (cid:2870)(cid:932)I)
+function that can be derived using Gaussian, CED, TV and PC filters.
+3.3.3 Validation of Segmented Results
+The efficiency of segmentation algorithms can be quantitatively
+analyzed by computing a metric that best describes similar or dissimilar
+regions of the segmented image to the expected image. The expected image is
+the GT image, which is a reference image that is manually segmented by a
+radiologist or a trained professional. The performance of proposed
+segmentation methods on breast thermal images is evaluated quantitatively
+using similarity metrics based on geometry and overlap measures. These
+measures take values between 0 and 1. High similarity measure indicates
+good agreement of segmented and GT images (Frounchi et al 2011).
+
+42
+3.3.3.1 Regional Statistics Measures
+Regional statistics measures consider the number of pixels that are
+segmented as ROI and non-ROI. True Positive (TP) that counts the number of
+pixels that are correctly segmented as ROI, True Negative (TN) that counts
+the number of pixels that are correctly identified as non-ROI, False Positive
+(FP) that counts for the pixels that are incorrectly identified as in ROI and
+False Negative (FN) that counts for the pixels that are incorrectly identified as
+non-ROI are calculated. Based on these values, statistical evaluation of
+accuracy, sensitivity, specificity, Positive Predictive Rate (PPR) and Negative
+Predictive Rate (NPR) are calculated. Accuracy is defined as the ratio of
+number of correctly identified pixels to the total number of pixels that gives
+the degree of similarity between GT and segmented image. Sensitivity
+measures the number of positive results among all positives. Specificity
+measures the number of negative results among all negatives (Machado et al
+2013). These measures are defined as the following
+(3.34)
+(cid:1827)(cid:1855)(cid:1855)(cid:1873)(cid:1870)(cid:1853)(cid:1855)(cid:1877) (cid:3404)(cid:3)(cid:4666)(cid:1846)(cid:1842) (cid:3397) (cid:1846)(cid:1840))(cid:932)((cid:1832)(cid:1840) (cid:3397) (cid:1832)(cid:1842) (cid:3397)(cid:1846)(cid:1840) (cid:3397)(cid:1846)(cid:1842))
+(3.35)
+(cid:1845)(cid:1857)(cid:1866)(cid:1871)(cid:1861)(cid:1872)(cid:1861)(cid:1874)(cid:1861)(cid:1872)(cid:1877) (cid:3404) (cid:1846)(cid:1842)(cid:932)(cid:4666)(cid:1846)(cid:1842) (cid:3397)(cid:1832)(cid:1840))
+(3.36)
+(cid:1845)(cid:1868)(cid:1857)(cid:1855)(cid:1861)(cid:1858)(cid:1861)(cid:1855)(cid:1861)(cid:1872)(cid:1877) (cid:3404)(cid:3)(cid:1846)(cid:1840)(cid:932)(cid:4666)(cid:1846)(cid:1840) (cid:3397)(cid:1832)(cid:1842))
+(3.37)
+(cid:1842)(cid:1842)(cid:1844) (cid:3404) (cid:1846)(cid:1842)(cid:932)(cid:4666)(cid:1846)(cid:1842) (cid:3397)(cid:1832)(cid:1842))
+(3.38)
+(cid:1840)(cid:1842)(cid:1844) (cid:3404) (cid:1846)(cid:1840)(cid:932)(cid:4666)(cid:1846)(cid:1840) (cid:3397)(cid:1832)(cid:1840))
+3.3.3.2 Overlap Measures
+Overlap measures are determined by identifying intersecting and
+non-intersecting regions of segmented results and GT images. The classic
+measures commonly used are Jaccard Coefficient (JC), TaniMoto coefficient
+(TM), Dice Similarity (DS) and Volume Similarity (VS) indices (Cardemes et
+
+43
+al 2009). If X represents the segmented result and Y represents the GT
+V V
+image, these measures are defined as following:
+(3.39)
+(cid:1836)(cid:1829) (cid:3404)(cid:3)|(cid:1850)(cid:3023) (cid:1514)(cid:1851)(cid:3023)|(cid:932)|(cid:1850)(cid:3023) (cid:1515)(cid:1851)(cid:3023)|
+(3.40)
+(cid:1830)(cid:1845) (cid:3404)(cid:3)2|(cid:1850)(cid:3023) (cid:1514)(cid:1851)(cid:3023)|(cid:932)(|(cid:1850)(cid:3023)|+ |(cid:1851)(cid:3023)|)
+(3.41)
+(cid:1846)(cid:1839) (cid:3404)(cid:3)|(cid:1850)(cid:3023) (cid:1514)(cid:1851)(cid:3023)|+ |(cid:3364) (cid:1850) (cid:3364)(cid:3364)(cid:3023)(cid:3364)(cid:3364)(cid:3364) (cid:1515) (cid:3364)(cid:3364)(cid:3364) (cid:1851) (cid:3364)(cid:3023)(cid:3364)(cid:3364)|(cid:932)(|(cid:1850)(cid:3023) (cid:1515)(cid:1851)(cid:3023)|+|(cid:3364) (cid:1850) (cid:3364)(cid:3364)(cid:3023)(cid:3364)(cid:3364)(cid:3364) (cid:1514) (cid:3364)(cid:3364)(cid:3364) (cid:1851) (cid:3364)(cid:3023)(cid:3364)(cid:3364)|)
+(3.42)
+(cid:1848)(cid:1845) (cid:3404) (cid:3)(cid:883) (cid:3398) (cid:3627)|(cid:1850)(cid:3023)|(cid:3398) |(cid:1851)(cid:3023)|(cid:3627)(cid:932)(|(cid:1850)(cid:3023)|+ |(cid:1851)(cid:3023)|)
+3.4 ANALYSIS OF BREAST TISSUES USING TRANSFORM
+BASED FEATURE EXTRACTION
+The left and right regions of the segmented breast tissues are
+separated using midpoint of infra mammary folds. The separated breast
+regions are grouped as normal and abnormal breast tissues. Normal and
+abnormal breast tissues are grouped based on healthy and pathological
+conditions of the separated breast regions. These breast tissues are subjected
+to wavelet, radon transform and phase based transform which include QHT,
+Riesz transform, steerable Riesz transform and multi scale quadrature filter.
+The statistical features are extracted from the transformed coefficients and
+analysed.
+3.4.1 Wavelet Transform
+The separated normal and abnormal breast tissues are subjected to
+wavelet analysis. The wavelet analysis decomposes images into four sub-
+bands namely A1, H1, V1 and D1. The subband A1 corresponds to coarse level
+or approximation coefficients and the subbands labelled H1, V1 and D1
+represent the finest level or detail coefficients. The approximate and detail
+coefficients are computed by convolving signals with the low-pass filter and
+
+44
+high-pass filter respectively. The convolved coefficients are down-sampled by
+keeping the even indexed elements. An image f(x, y) with a spatial resolution
+of 2j decomposed at first level is represented as
+(cid:2869) (cid:3168) (cid:2879)(cid:2920) (cid:2879)(cid:2920) (cid:2869) (cid:2869) (cid:3168) (cid:2879)(cid:2920) (cid:2879)(cid:2920)
+f(x,y) = A (cid:596)(cid:2870) ((cid:27)(cid:3398)2 n,Y(cid:3398)2 m)+H (cid:6883)(cid:2870) ((cid:27) (cid:3398)2 n,Y(cid:3398) 2 m)
+(3.43)
+(cid:2869) (cid:2870) (cid:2879)(cid:2920) (cid:2879)(cid:2920) (cid:2869) (cid:2871) (cid:2879)(cid:2920) (cid:2879)(cid:2920)
+(cid:3168) (cid:3168)
++V (cid:6883)(cid:2870) ((cid:27)(cid:3398)2 n,Y(cid:3398)2 m)+ D (cid:6883)(cid:2870) ((cid:27)(cid:3398) 2 n,Y(cid:3398) 2 m)
+where integer j is a decomposition level, m, n are integers, (cid:2213)(x) is a one-
+dimensional scaling function which provides low frequency information, and
+(cid:549)(x) is a one-dimensional wavelet function which provides high frequency
+information. The wavelet decomposition can thus be interpreted as image
+decomposition in a set of independent, spatially oriented frequency channels
+(Mallat 1989), so that and can be defined as:
+(cid:2038)((cid:1872)) (cid:2032)((cid:1872))(cid:3)
+Dilation equation (3.44)
+(cid:2038)((cid:1872)) = (cid:958)2(cid:963)(cid:3038)(cid:1855)((cid:1863))(cid:2038)(2(cid:1872) (cid:3398)(cid:1863))
+Wavelet equation (3.45)
+(cid:2032)((cid:1872)) = (cid:958)2(cid:963)(cid:3038)(cid:1856)((cid:1863))(cid:2038)(2(cid:1872) (cid:3398) (cid:1863))
+Haar wavelet has coefficients: c(0)=c(1)=1/ d(0)= 1/ , and
+d(1)= - 1/ . Thus its dilation equation and wavelet equation can be
+(cid:958)2, (cid:958)2
+expressed as:
+(cid:958)2
+(cid:73)(t)(cid:32)(cid:73)(2t)(cid:14)(cid:73)(2t(cid:16)1)
+(3.46)
+(cid:92)(t) (cid:32)(cid:73)(2t)(cid:16)(cid:73)(2t(cid:16)1)
+(3.47)
+The statistical features are derived from approximation coefficients
+A1.
+
+45
+3.4.2 Radon Transform
+The Radon transform of a 2D function is defined on the space of
+straight lines L in R2 by the line integral along each such line which is
+expressed as
+(cid:102) (cid:102)
+R(s,(cid:68))=(cid:179) (cid:179) f(x,y)(cid:71)(x(cid:16)xcos(cid:68)(cid:16)ysin(cid:68))dxdy (3.48)
+(cid:16)(cid:102)(cid:16)(cid:102)
+where is perpendicular distance of a line L from the origin and is angle
+formed by the distance vector to L makes with the x axis. Fourier slice
+(cid:1871) (cid:2009)
+theorem states that for a 2D function f (x,y), the 1D Fourier transforms of the
+Radon transform along s, are the 1D radial samples of the 2D Fourier
+transform of f(x,y) at the corresponding angles (Boehm et al 2009). The
+statistical features are extracted from these transformed coefficients.
+3.4.3 Hilbert Transform
+The Hilbert transform f of a real 1D-signal f is given by:
+Hi
+(3.49)
+(cid:2869)
+(cid:1858)(cid:3009)(cid:3036)((cid:1876)) (cid:3404) (cid:1858)((cid:1876))(cid:1499)(cid:3095)(cid:3051)
+where * denotes convolution. The complex analytic signal representation of f
+is given as
+(3.50)
+(cid:1858)(cid:3002)((cid:1876)) (cid:3404) (cid:1858)((cid:1876))(cid:3397) (cid:1861)(cid:1858)(cid:3009)(cid:3036)((cid:1876)) (cid:3404) (cid:1858)((cid:1876)) (cid:1499)(cid:4666)(cid:2012)((cid:1876))(cid:3397) (cid:1861)(cid:512)(cid:2024)(cid:1876))
+The real part of f is identical to the input signal, while the
+A
+imaginary part is a phase-shifted version (or the Hilbert transform f ) of f. In
+Hi
+the frequency domain, the Hilbert transform is defined by
+(3.51)
+(cid:3036)(cid:3048)
+(cid:1832)(cid:3009)(cid:3036)((cid:1873)) (cid:3404) (cid:3398)|(cid:3048)|(cid:1832)(cid:4666)(cid:1873))
+
+46
+where F and F are the Fourier transforms of f and f , respectively.
+Hi Hi
+The polar representation of analytic signal can be written as
+(3.52)
+f(cid:2885)(x) = |f(cid:2885)(x)|exp(cid:3435)(cid:139)(cid:1284)(x)(cid:3439)
+where |f (x) | is called the local amplitude and (cid:2213)(x) is the local phase of f
+A
+(Granlund & Knutsson 1995). Two dimensional analytic signal is designed by
+generalization of Hilbert transform using quaternion, Riesz and MQF analysis
+(Nunes et al 2005).
+3.4.3.1 Quaternion Hilbert transform
+A quaternion is represented in hypercomplex form (Bulow &
+Sommer 2001) as
+(3.53)
+(cid:1869) (cid:3404) (cid:1853) (cid:3397)(cid:1854)(cid:1861) (cid:3397)(cid:1855)(cid:1862) (cid:3397) (cid:1856)(cid:1863)
+where a, b, c and d are real, i, j and k are complex operators which obey the
+following rules
+(3.54)
+(cid:2870) (cid:2870) (cid:2870)
+(cid:1861) (cid:3404) (cid:1862) (cid:3404) (cid:1863) (cid:3404) (cid:3398)1,(cid:1861)(cid:1862) (cid:3404) (cid:3398)(cid:1862)(cid:1861) (cid:3404) (cid:1863)(cid:481)(cid:1862)(cid:1863) (cid:3404) (cid:1861)(cid:481)(cid:1863)(cid:1862) (cid:3404) (cid:3398)(cid:1861)(cid:481)(cid:1863)(cid:1861) (cid:3404) (cid:1862)(cid:481)(cid:1861)(cid:1863) (cid:3404) (cid:3398)(cid:1862)
+The modulus and conjugate of a quaternion are given by
+(3.55)
+(cid:2870) (cid:2870) (cid:2870) (cid:2870)
+|(cid:1869)| = (cid:958)(cid:1853) (cid:3397)(cid:1854) (cid:3397) (cid:1855) (cid:3397) (cid:1856)
+(3.56)
+(cid:1869) (cid:3404) (cid:1853) (cid:3398)(cid:1854)(cid:1861) (cid:3398)(cid:1855)(cid:1862) (cid:3398) (cid:1856)(cid:1863)
+The quaternion in polar form is represented as , where u
+(cid:3048)(cid:3101)
+and (cid:307) are referred to as the Eigen-axis and Eigen-angle of the quaternion
+(cid:1869) = |(cid:1869)|(cid:1857)
+respectively. The u identifies the direction of the vector part and may be
+
+47
+regarded as a true generalization of the complex operator i and is the
+argument of a complex number given as
+(cid:2030)(cid:3)
+(3.57)
+|(cid:3023)(cid:4666)(cid:3044))|
+(cid:2030) (cid:3404) (cid:1853)(cid:1870)(cid:1855)(cid:1872)(cid:1853)(cid:1866) (cid:3020)(cid:4666)(cid:3044))
+where ) is the real part and is the imaginary part of
+quaternion.
+(cid:1845)(cid:4666)(cid:1869) (cid:1848)((cid:1869)) (cid:3404) (cid:1854)(cid:1861) (cid:3397) (cid:1855)(cid:1862) (cid:3397)(cid:1856)(cid:1863)
+Let f be a real two-dimensional signal and Fq be quaternionic
+Fourier transform (Ell & Sangwine 2007). In the quaternionic frequency
+domain, the quaternionic analytic signal of a 2D real signal is defined as
+(3.58)
+(cid:3044) (cid:3044)
+(cid:1832)(cid:3002) (cid:4666)(cid:2020)) = (cid:3435)1+ (cid:1871)(cid:1859)(cid:1866)((cid:1873))(cid:3439)(cid:3435)1 +(cid:1871)(cid:1859)(cid:1866)((cid:1874))(cid:3439)(cid:1832) (cid:4666)(cid:2020))
+where (cid:541) = (u,v). This can be expressed in the spatial domain as follows
+(3.59)
+(cid:3044) (cid:3021)
+(cid:1858)(cid:3002) ((cid:1876)) (cid:3404) (cid:1858)((cid:1876)) (cid:3397)(cid:1866) (cid:1858)(cid:3009)(cid:3036)(cid:4666)(cid:1876))
+where nT = (i, j, k)T and f is a vector which consists of the total and the
+Hi
+partial Hilbert transforms of f (Xu 2012) and is given by
+(3.60)
+(cid:1858)(cid:3009)(cid:3036)(cid:3117)
+(cid:4666)(cid:1876))
+(cid:1858)(cid:3009)(cid:3036) (cid:3404) (cid:4684)(cid:1858)(cid:3009)(cid:3036)(cid:3118) (cid:4666)(cid:1876))(cid:4685)
+(cid:1858)(cid:3009)(cid:3036)(cid:4666)(cid:1876))
+The instantaneous phase is defined as the triple of phase angles of
+the quaternionic value at each position. The polar representation of analytic
+signal of quaternion Hilbert transform (Qiao et al 2009) is represented as
+(3.61)
+(cid:3044) (cid:3048)(cid:3101)
+(cid:1858)(cid:3028) ((cid:1876)) (cid:3404) (cid:1827)(cid:1857)
+where A, amplitude and (cid:307), phase is given by
+
+48
+(3.62)
+(cid:2870) (cid:2870) (cid:2870) (cid:2870)
+(cid:1827) = (cid:3493)(cid:1858)(cid:4666)(cid:1876)) (cid:3397) (cid:1858)(cid:3009)(cid:3036)(cid:3117) (cid:4666)(cid:1876)) (cid:3397) (cid:1858)(cid:3009)(cid:3036)(cid:3118) (cid:4666)(cid:1876)) (cid:3397) (cid:1858)(cid:3009)(cid:3036)(cid:4666)(cid:1876))
+(3.63)
+(cid:2030) = arctan(cid:3435)(cid:3)(cid:3627)(cid:1858)(cid:3009)(cid:3036)(cid:3117)((cid:1876))(cid:1861) (cid:3397) (cid:1858)(cid:3009)(cid:3036)(cid:3118)((cid:1876))(cid:1862) (cid:3397) (cid:1858)(cid:3009)(cid:3036)((cid:1876))(cid:1863)(cid:3627)(cid:512)(cid:1858)(cid:4666)(cid:1876)(cid:4667)(cid:3439)
+(3.64)
+(cid:1873) (cid:3404) (cid:3435)(cid:4666)(cid:1858)(cid:3009)(cid:3036)(cid:3117)((cid:1876))(cid:1861)(cid:3397)(cid:1858)(cid:3009)(cid:3036)(cid:3118)((cid:1876))(cid:1862)(cid:3397)(cid:1858)(cid:3009)(cid:3036)((cid:1876))(cid:1863))/(cid:3627)(cid:1858)(cid:3009)(cid:3036)(cid:3117)((cid:1876))(cid:1861)(cid:3397)(cid:1858)(cid:3009)(cid:3036)(cid:3118)((cid:1876))(cid:1862)(cid:3397)(cid:1858)(cid:3009)(cid:3036)((cid:1876))(cid:1863)(cid:3627)(cid:3439)
+The statistical features are extracted from amplitude and phase of
+quaternion Hilbert transformed coefficients.
+3.4.3.2 Riesz transform
+The monogenic signal, 2D generalization of Hilbert transform is
+derived using Riesz transform (Luo et al 2015; Felsberg & Sommer 2001).
+Riesz is the scalar-to-vector signal transformation R (Unser & Van De Ville
+2010) whose frequency-domain definition is
+(3.65)
+(cid:3104)(cid:3297)
+(cid:1844)(cid:3554)(cid:3049)(cid:1858)((cid:600)) (cid:3404)(cid:3)(cid:3398)j(cid:1313)(cid:3104)(cid:1313)f(cid:4632)(cid:4666)(cid:600))
+where is a real-valued function and is the Fourier transform of the
+input signal f(x). The monogenic signal represented by Riesz (Storath 2010) is
+(cid:1844)(cid:3049)(cid:1858) f(cid:4632)((cid:600))
+defined as
+(3.66)
+(cid:1839)(cid:1858) (cid:3404) (cid:1858) (cid:3398) (cid:1861)(cid:1844)(cid:2869)(cid:136) (cid:3398)(cid:1861)(cid:1844)(cid:2870)f
+The amplitude and phase of Riesz is given by
+(3.67)
+(cid:2870) (cid:2870) (cid:2870)
+|(cid:1827)| = (cid:3493)(cid:1858)(cid:4666)(cid:1876)) (cid:3397)(cid:1844)(cid:2869)f((cid:1876)) (cid:3397) (cid:1844)(cid:2870)f((cid:1876))
+(3.68)
+(cid:2870) (cid:2870)
+(cid:2030) = arctan(cid:3)(|(cid:1844)(cid:2869)f((cid:1876)) (cid:3397)(cid:1844)(cid:2870)f((cid:1876)) |(cid:512)(cid:1858)(cid:4666)(cid:1876)))
+The statistical features are extracted from amplitude and phase of
+Riesz transformed coefficients.
+
+49
+3.4.3.3 Steerable Riesz transform
+For a two dimensional signal f(x), the different components of the
+second Nth order Riesz transform R is defined as
+(3.69)
+(cid:3172)(cid:3117) (cid:3172)(cid:3118)
+(cid:2924)(cid:3117)(cid:2878)(cid:2924)(cid:3118)(cid:2879)(cid:2920)(cid:2985)(cid:3117) (cid:2879)(cid:2920)(cid:2985)(cid:3118)
+((cid:2924)(cid:3117)(cid:481)(cid:2924)(cid:3118))
+R (cid:3555) f((cid:600)) (cid:3404)(cid:3)(cid:3495)(cid:2924)(cid:3117)(cid:488)(cid:2924)(cid:3118)! (cid:1313)(cid:2985)(cid:1313) (cid:3172)(cid:3117)(cid:3126)(cid:3172)(cid:3118) f(cid:4632)(cid:4666)(cid:600))
+for all combinations of (n , n ) with n + n = N and n N, denotes the
+1 2 1 2 1,2
+Fourier transform of f(x), where the vector (cid:90) is (cid:3) (cid:1302)(cid:3) com f(cid:4632)(cid:4666) p (cid:600) os ) ed by (cid:90) 1,2
+corresponding to the frequencies in the two image axes. The multiplication by
+j(cid:90) in the numerator corresponds to partial derivatives of f and the division
+1,2
+by the norm of (cid:90) in the denominator results in only phase information being
+retained (Depeursinge et al 2011).
+The considered second order Riesz transform R corresponds to an
+all pass filter bank with directional kernels h. Riesz transform with steerable
+filter bank allows to analyse the thermal patterns in any direction. Every Riesz
+component is mapped to a multiscale representation by convolving them with
+four Laplacian of Gaussian filters with a dyadic scale progression. The Riesz
+coefficients corresponding to first and second scale are considered for further
+analysis. The Riesz filters h is rotated to obtain maximal response with
+dominant orientation given by
+(cid:581)(cid:2914)(cid:2925)(cid:2923)
+(3.70)
+argmax (cid:4666)(cid:2968))
+(cid:581)(cid:2914)(cid:2925)(cid:2923)(cid:3435)x(cid:2926)(cid:3439) (cid:3404)(cid:3) (cid:4672)(cid:3435)h (cid:1499)(cid:137)(cid:3439)(cid:1499) (cid:136)(cid:4673)(x(cid:2926))
+(cid:581) (cid:1488) [0,(cid:590)]
+where (x) is h rotated by at the position and g(x) is a Gaussian
+(cid:4666)(cid:2968))
+kernel
+(cid:3)(cid:3)
+(
+h
+Depeursinge et al 2014)
+(cid:581)
+. 2nd order Riesz
+x
+(cid:2926)coefficients are acquired
+after performing local orientation. The statistical features are extracted from
+2nd order Riesz coefficients.
+
+50
+3.4.3.4 Multiscale quadrature filtering
+Quadrature filters transform a real-valued signal to an analytic
+signal with the addition of weighting the frequency components. The
+generalization of quadrature filters to 2D based on the directional formulation
+is defined with respect to half spaces w and is given as
+(3.71)
+2F(cid:3435)(cid:2033)(cid:3051)(cid:3)(cid:481)(cid:2033)(cid:3052)(cid:3439)(cid:481) (cid:600)(cid:484)(cid:1866)(cid:3548) > 0
+(cid:1832)(cid:3044)((cid:600)) (cid:3404) (cid:3420) (cid:3424)
+0,(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1867)(cid:1872)(cid:1860)(cid:1857)(cid:1870)(cid:1875)(cid:1861)(cid:1871)(cid:1857)
+where = denote the spatial frequency coordinates, is a 2D unit
+vector
+(cid:600)
+de
+(cid:3)
+fin
+(cid:3435)
+i
+(cid:600)
+ng(cid:2934)(cid:3)
+(cid:481)
+t
+(cid:600)
+he(cid:2935)
+(cid:3439)
+h
+(cid:3)
+alf-space. The transfer function of the ana
+(cid:144)(cid:3548)
+ly
+(cid:3)
+tic signal in
+multiple dimensions preserves the frequency components on one side of the
+half-space. A drawback of the directional formulation is that it is not
+isotropic. The quadrature filters from multiple orientations are combined to
+address the anisotropy of the half-space formulation. Four filter of directions
+{ , , and } are generated with kernel size of 15 x 15 using
+
+lognormal radial functions with bandwidths of 4 octaves and center
+0 (cid:3)45 90 135
+frequencies of 5 / 7 (Soleimani et al 2013) . The filter kernel is applied in
+four uniformly distributed directions respectively. Thus, the local phase is a
+(cid:3)(cid:590)(cid:3)
+characteristic along particular direction. A rotation invariant phase map is
+generated by summing the filter responses for all directions.
+The local phase information which present observable magnitudes
+of structural variations at different scales are integrated to generate the global
+phase map. This is obtained by weighted sum over all scales, to get high
+strength response and is expressed as
+(3.72)
+(cid:3263) (cid:3329)
+(cid:963)(cid:3284)(cid:3128)(cid:3117)(cid:513)(cid:3044)(cid:3284)| (cid:3044)(cid:3284)
+(cid:3263) (cid:3329)
+(cid:1869) (cid:3404)(cid:3) (cid:963)(cid:3284)(cid:3128)(cid:3117)(cid:513)(cid:3044)(cid:3284)|
+
+51
+where N is the number of scales, is the combined response for each scale
+and is a weight parameter. The output magnitude is normalized by
+q(cid:2919)
+(cid:574)
+(3.73)
+(cid:2869)
+(cid:3118)
+(cid:1853)((cid:2026)) (cid:3404)(cid:3)(cid:4666)(cid:2869)(cid:2878)(cid:4666)(cid:3097)(cid:932)(cid:3028)) )
+where a = |q|, q is the global phase map and is a data dependent threshold
+parameter. The scaling issues associated with different inputs are removed by
+(cid:592)
+performing normalization (Ali et al 2007). As both positive and negative
+values are obtained, thresholding is employed to retrieve only the positive
+values. The statistical texture features are extracted from the global phase map
+of breast tissues.
+3.4.4 Statistical Analysis
+The statistical features such as mean, kurtosis, skewness,
+coarseness, contrast and directionality are derived from transformed
+coefficients of breast tissues. The transformed coefficients are obtained using
+Wavelet, Radon, QHT, Riesz, steerable Riesz and MQF analyses.
+Mean of transformed coefficients is given by
+G(cid:16)1
+Mean: (cid:80)(cid:32) (cid:166)ip(cid:11)i(cid:12)
+i(cid:32)0
+(3.74)
+where p(i) is the probability density of occurrence of the ith magnitude value.
+The skewness is a measure of the inequality of distribution about
+mean. The value may be positive or negative of the skewness. The negative
+value represents that the tail of the block pixel values on the left side of the
+probability distribution is skewed or longer than the right side and the bulk of
+
+52
+the values lie to the right of the mean. A positive value represents that the tail
+on the right side is longer than the left side and the bulk of the values lie to the
+left of the mean. A zero value of skewness means that the values on both sides
+of the mean are relatively equally distributed. The skewness can be calculated
+as
+G(cid:16)1
+Skewness: (cid:80) (cid:32)(cid:86)(cid:16)3(cid:166)(i(cid:16)(cid:80))3p(i) (3.75)
+3
+i(cid:32)0
+Where is the mean and (cid:305) is the standard deviation of the values of a
+transformed image. The fourth moment kurtosis is a measure of the
+peakedness of the probability distribution of pixel values of transformed
+image (Myint et al 2002). For high value of kurtosis, the distribution has a
+sharper peak and longer, fatter tails, while for low value, distribution gives
+more rounded peak and shorter thinner tails. Kurtosis can be defined as
+G(cid:16)1
+Kurtosis: (cid:80) (cid:32)(cid:86)(cid:16)4(cid:166)(i(cid:16)(cid:80))4p(i) (3.76)
+4
+i(cid:32)0
+Coarseness measures the granularity measurement of texture. The
+moving average A (s, t) over the neighborhood of size 2z 2z (z=0, 1, 2, 3, 4,
+z
+5) at the point (s, t) is computed as
+(3.77)
+(cid:3184)(cid:3127)(cid:3117) (cid:3184)(cid:3127)(cid:3117)
+(cid:2920)(cid:2880)(cid:2929)(cid:2878)(cid:2870) (cid:2921)(cid:2880)(cid:2930)(cid:2878)(cid:2870)
+A(cid:2936)(s,t) (cid:3404)(cid:3)(cid:963)(cid:2920)(cid:2880)(cid:2929)(cid:2879)(cid:2870) (cid:3184)(cid:3127)(cid:3117) (cid:963)(cid:2921)(cid:2880)(cid:2930)(cid:2879)(cid:2870) (cid:3184)(cid:3127)(cid:3117)x(i,j) (cid:3415) (cid:2870)(cid:2936)
+2
+where x(i, j) is the transformed coefficient at (i, j). The differences between
+pairs of non-overlapping moving averages in the horizontal and vertical
+directions for each coefficients are computed as
+(3.78)
+(cid:2936)(cid:2879)(cid:2869) (cid:2936)(cid:2879)(cid:2869)
+E(cid:2936)(cid:481)(cid:2918)(s,t) = |(cid:3)A(cid:2936)(s+ 2 ,t)(cid:3398)(cid:3)A(cid:2936)((cid:149)(cid:3398)2 ,t)|
+
+53
+(3.79)
+(cid:2936)(cid:2879)(cid:2869) (cid:2936)(cid:2879)(cid:2869)
+E(cid:2936)(cid:481)(cid:2918)(s,t) = |(cid:3)A(cid:2936)(s,t +2 )(cid:3398) (s,t(cid:3398) 2 )|
+The best neighborhood size that maximizes E in either direction is
+determined as . The global coarseness is calculated by
+(cid:2936)
+averaging S over the transformed image
+best S(cid:2912)(cid:2915)(cid:2929)(cid:2930)(s,t) (cid:3404)(cid:3)2
+(3.80)
+(cid:2869) (cid:2897) (cid:2898)
+Coarseness =(cid:3)(cid:2897)(cid:2898)(cid:3)(cid:963)(cid:2920)(cid:2880)(cid:2869)(cid:963)(cid:2921)(cid:2880)(cid:2869)S(cid:2912)(cid:2915)(cid:2929)(cid:2930)(j,k)
+Contrast is derived as mean of local contrast value of image. The
+local contrast ( ) over the neighborhood of size W W is computed as
+(cid:142)(cid:3)_con
+(3.81)
+(cid:2923)(cid:2911)(cid:2934)(cid:3182)(cid:1488)(cid:3155)(cid:3182)(cid:3155)((cid:2934))(cid:2879)(cid:2923)(cid:2919)(cid:2924)((cid:2934))(cid:3)
+(cid:142)(cid:3)_con(i,j) (cid:3404)(cid:3)(cid:2923)(cid:2911)(cid:2934)(cid:3182)(cid:1488)(cid:3155)(cid:3182)(cid:3155)((cid:2934))(cid:2878)(cid:2923)(cid:2919)(cid:2924)((cid:2934))(cid:3)
+where and min represent the maximum and minimum magnitude
+x
+of transformed coefficients. The global contrast ( ) is derived using
+(cid:154) (cid:1488) (cid:26)(cid:3)(cid:154)(cid:3)W
+Con
+. (3.82)
+(cid:2869) (cid:2897) (cid:2898)
+Con =(cid:3)(cid:2897)(cid:2898)(cid:3)(cid:963)(cid:2919)(cid:2880)(cid:2869)(cid:963)(cid:2920)(cid:2880)(cid:2869)l_con(i,j)
+Directionality measures the frequency distribution of orientation of
+local edges against their directional angle. The edge strength e(x,y) and the
+directional angle a(x,y) are computed using
+e(x,y) = 0.5(|(cid:507) (x,y)| + |(cid:507) (x,y)|) (3.83)
+x y
+a(x,y) = tan-1(cid:11)(cid:507) (x,y) / (cid:507) (x,y)) (3.84)
+y x
+where (cid:507) (x,y) and (cid:507) (x,y) are the horizontal and vertical grey level
+x y
+differences between the neighboring pixels, respectively (Muwei & Lei
+2009).
+A histogram of quantized direction values H (a) is constructed by
+dir
+counting numbers of the edge pixels of transformed image with the
+
+54
+corresponding directional angles and edge strength greater than a predefined
+threshold. The histogram is relatively uniform for images without strong
+orientation and exhibits peaks for highly directional images. The degree of
+directionality is given by
+(3.85)
+(cid:2924)(cid:3174)
+(cid:2870)
+F(cid:2914)(cid:2919)(cid:2928) = 1(cid:3398) rn(cid:2926)(cid:963)(cid:2926)(cid:2880)(cid:2869)(cid:963)(cid:2911)(cid:1488)(cid:2933)(cid:3174) (a (cid:3398)a(cid:2926)) H(cid:2914)(cid:2919)(cid:2928)(a)
+where n is the number of peaks, a is the quantized directional angle
+p
+(cyclically in modulo 180o), a is the position of the pth peak, w is the range
+p p
+of the angles attributed to the pth peak (that is, the range between valleys
+around the peak) and r denotes a normalizing factor related to quantizing
+levels of the angles a.

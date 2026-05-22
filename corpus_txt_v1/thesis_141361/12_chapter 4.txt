@@ -1,0 +1,803 @@
+79
+CHAPTER 4
+PROPOSED RANKING BASED PARTICLE SWARM
+OPTIMIZATION FOR OBJECT IDENTIFICATION
+4.1 INTRODUCTION
+This chapter presents DENCLUE based GLCLL for feature
+extraction and Ranking based PSO for feature selection to improve the
+accuracy of classification in object identification. In the previous chapter,
+DENCLUE based GLCM technique is proposed for feature extraction which
+has improved the accuracy. In this chapter, GLCM is replaced by GLCLL to
+upgrade the accuracy. The drawbacks of feature selection which are discussed
+in the literature review motivate to introduce Ranking based PSO in the
+proposed system and the same is discussed in this chapter. The results prove
+that the expected better accuracy can be achieved using the proposed system.
+Rest of this chapter discusses about the system architecture,
+Grabcut segmentation, texture extraction using density clustering based
+GLCLL, Ranking based PSO and finally concluded with performance
+analysis. Figure 4.1 shows the architecture of this chapter.
+4.2 IMAGE SEGMENTATION
+Segmentation plays a major role in image analysis. Existing
+segmentation techniques are discussed in chapter 1. Here, the GrabCut
+algorithm which is a combination of graph cut and the max flow min cut
+7
+9
+
+80
+(MFMC) is adopted. The following section describes the steps and equations
+involved in the GrabCut method.
+Input Image
+Image
+Segmentation
+Feature Extraction
+GLCLL feature Feature
+Density based
+Extraction on Extraction
+Clustering
+each Clustering Values
+Feature Selection
+Find the Fitness
+Find Gain Ratio Ranking the
+Function
+for all features Gain Ratio
+Use Ranking based PSO for
+select optimized features
+FSVM based Adaboost
+Classifier
+Similarity Measurements for Object
+Identification
+Figure 4.1 System architecture
+8
+0
+
+81
+4.2.1 Image Segmentation using Grabcut Algorithm
+In grabcut algorithm, the first process is to mark the object of
+interest using a rectangular box. Once after marking, outside of the
+rectangular box (marking) is called as sure background image and inside the
+box is called as unknown label. The next process is to label the background
+and foreground object in the rectangular box. Based on this labelling a graph
+is constructed for subtracting the background from target object. The energy
+minimization is used to cut the minimum value from the graph (MFMC).
+Figure 4.2 shows the steps involved in grabcut algorithm.
+Input Image
+Mark the
+Target Image
+Find the background
+Image
+Take the
+unknown Label
+Find Target and background
+image using known Label
+Figure 4.2 Steps in Grabcut Image Segmentation
+The image inside the rectangular box has unknown labels L and set
+of sites which are denoted as S. It assigns the label f and f . Here,f and f L
+p q p q
+and p, q S. The value of this label L is represented as L = {0, 1} where 0
+corresponds to the background and 1 corresponds to the foreground of the
+8
+1
+
+82
+unknown object. The function f is defined as f = {f , f L}. The energy
+p q
+function E (f) is defined as follows:
+E(f) p SD
+p
+(f
+p
+) W
+pq
+(f
+p
+,f
+q
+) (4.1)
+p,q N
+Equation 4.1 shows two terms which are data term and
+smoothness term. Data term contains the constraints from an observed data
+and it is a measure of how the unknown pixels fit into the prior data. It has
+low cost, if the pixels are similar to f Otherwise, it produces high cost among
+P.
+the pixels. Smoothness term gives the discontinuities between the
+neighbouring pixels p and q. If the cost is high, then the pixels are similar
+otherwise they are different. The following Equations 4.2 and 4.4 are used to
+represent the data and smoothness terms. Equations 4.3 and 4.5 show the
+conditions for foreground detection.
+ (I )
+D f (4.2)
+P P 
+Where,
+I Pixel Intensity
+ - Standard Deviation
+ - Mean
+ D (f ) K P ixels are Same 
+ P P 
+f
+P
+
+D (f ) K Dissimilar
+ (4.3)
+ P P 
+8
+2
+
+83
+ 2
+I -I 1
+W e- p q . (4.4)
+pq 2 2 dist(p,q)
+ W C f f 
+ pq p q 
+f (4.5)
+pq W C f f
+
+ pq p q 
+Equation 4.4 is used to calculate the parameters w where I
+pq p
+and I are the color values of sites p and q. Dist (p, q) is the distance between
+q
+the sites p and q. is the level of variation between the neighbouring sites.
+The parameter controls the data terms and smoothness terms. In Equations
+4.3 and 4.5, the parameters K and C represent the threshold value of data term
+and smoothness term. Here, the values of K and C are 2.5 and 1 respectively.
+Figure 4.3 Sample Images for Segmentation
+Figure 4.3 gives some sample images for segmentation and Figure
+4.4 discusses about the Max Flow and Min Cut algorithm. A graph is
+8
+3
+
+84
+constructed using energy function and MFMC is used to select nodes related
+to the foreground.
+Figure 4.4 Max flow and Min Cut
+4.3 FEATURE EXTRACTION
+Saka Kezia et al (2013) proposed the GLCM for texture extraction
+which provides the spatial relationships between the pixels. The main
+drawback of this approach is that it has to store more number of zero s in the
+offset which consumes more time for extraction. To overcome this limitation,
+chapter 3 introduces the DENCLUE based GLCM algorithm for texture
+extraction. Section 4.3.1 of this chapter discusses about the DENCLUE based
+GLCLL algorithm which shows improved performance over the DENCLUE
+based GLCM algorithm. The equations used in color feature extraction
+methods are already discussed in chapter 3.
+4.3.1 Texture Extraction using DENCLUE based GLCLL
+Clausi et al (2002) proposed a linked list structure method for
+GLCM which is called as GLCLL. It stores only the non-zero elements in the
+8
+4
+
+85
+list and the columns having zero values are omitted from the linked list. It
+contains an array of N elements stored in the list. In which, each linked list
+is equal to the row in co-occurrence matrix. It consumes less memory space
+and computation time when compare to GLCM. GLCLL is more efficient and
+it does not store the gray level pairs that have zero probability. Figure 4.5
+shows the structure of GLCLL.
+Figure 4.5 Structure of GLCLL
+The GLCLL method follows 13 Haralick features for feature
+extraction. The features and the corresponding equations are already
+discussed in chapter 3. These features are calculated from a cluster.
+4.4 FEATURE SELECTION USING BIO INSPIRED
+ALGORITHMS
+Bio inspired algorithms are based on the principle behavior or the
+phenomena that exists in living organisms and creatures such as insect
+swarming, bird swarming, food foraging, etc (Olariu & Zomaya 2006). It is
+one of the well known feature selection algorithms for optimization and it
+converges to an optimized solution through evolutionary interactions between
+the individuals in the solution space. The bio inspired algorithms are such as
+8
+5
+
+86
+Genetic algorithm (GA), Particle Swarm Optimization (PSO) and Ant Colony
+Optimization (ACO). These algorithms result in better performance when
+compare to its counterparts. These algorithms adopt a function called fitness
+function which is used to evaluate the optimum solution. It dictates the
+accuracy of a learning algorithm. The fitness function evaluates each
+algorithm based on its learning accuracy using individual feature sets. Finally,
+best features are evaluated using bio-inspired algorithm. This chapter mainly
+concentrates on Particle Swarm Optimization (PSO) algorithm for feature
+subset selection.
+In PSO, the candidate sets are generated using fitness functions. As
+the user randomly initializes the features for candidate set, the fitness function
+consumes more time for processing and some of the best features may not be
+considered from the candidate sets. To overcome these problems, this paper
+introduces the ranking based fitness function to evaluate the candidate sets.
+4.4.1 Ranking Based Particle Swarm Optimization (PSO)
+PSO is one of the population methods developed by Eberhart &
+Kennedy in 1995. It is inspired by the social behavior of fish schooling or bird
+flocking. The population of PSO is called as swarm. The candidate solutions
+that are generated by the fitness function are the particles of PSO. This
+algorithm is similar to the Genetic Algorithm. This algorithm finds a random
+solution and it searches for the optimum solution using its updating
+generation. But, PSO has no operators such as crossover and mutation
+(Weijuan et al 2009). Figure 4.6 shows the algorithm of Ranking based PSO.
+In PSO, each particle coordinates are in the form of problem space.
+This problem space is stored with its best solution achieved using fitness
+function. This fitness value is called as pbest . The next best value is tracked
+by the PSO using its neighborhood particles. The location of next best value is
+8
+6
+
+87
+Select the Set of
+Features
+Fitness Function
+Evaluation
+Use the Scatter
+Function
+If P_best >
+Yes
+Nearest P_best
+No
+G_ best = P_best
+Update P_best using
+Yes
+Velocity and Position
+Yes
+If G_best<
+G_best = new
+ne w P_bes t No
+P_best
+Stop the Swarm
+Process
+Figure 4.6 Flowchart of Ranking based Particle Swarm Optimization
+called as lbest . PSO considers all the lbest and finally computes the global
+best called as gbest . PSO starts with random initialization and the swarm
+moves in the search space to find out best solution by updating the position of
+each particle using its own experience and neighboring particles. During each
+movement of the particle, velocity is changed towards the pbest and lbest .
+8
+7
+
+88
+4.4.1.1 Fitness function for Ranking based PSO
+During feature selection, combination of feature values produces
+better accuracy in classification when compare to a single feature value. The
+combined feature subset is generated using fitness function. This function
+gives accurate features subset for classification. It is defined in terms of
+scatter index or class separation, which provides expected fitness for the
+selected feature subset. The fitness function is represented as P = F F F ....F ,
+1 2 3 N
+where N = 1, 2, 3...., m. The parameter P represents a particle, which
+belongs to the fitness function of each feature subset. Value 1 indicates the
+selection of feature subset and 0 indicates the rejection of feature subset. In
+fitness function, the features are selected based on its ranking. This ranking is
+performed using gain ratio. Calculation of gain ratio is shown in Equation
+3.31 of chapter 3. Maximum accuracy is retained using the fitness function of
+the selected feature subset. The scatter index is calculated using the following
+formulae:
+Let C , C ....C and N , N ....N denote the classes and number of
+1 2 N 1 2 L
+images in a particular class respectively. The values of M , M ...M and M
+1 2 L 0
+represent the mean of corresponding classes and the grand mean of the feature
+space. The mean (M) can be calculated as follows:
+i
+1 N
+Mi M ,i 0,1,2,3,...,L (4.6)
+N i 1 i
+Where, Ci is the sample images in the class C. The grand mean (M , M ...
+j j 0 1
+M ) is calculated from the weight factor as follows:
+N
+N 1 L
+ M W F ,i 1,2,3,...,L (4.7)
+i 1 i N i i 1 i i
+8
+8
+
+89
+Where,
+F Features of an image,
+i
+W Weight factor
+i
+The scatter function or class separate function F is computed
+using the following fitness function.
+L
+t
+F (M M ) (M M ) (4.8)
+i 0 i 0
+i 1
+4.4.1.2 Selection of Optimized Features
+In PSO, the swarm elements are called as particles. Each particle is
+computed using Equation 4.8. In PSO, each particle represents a candidate
+solution and it identifies the coordinates in an N dimensional search space.
+Here, the position of a particle is represented as P = (P , P ... P ) and the
+i i1 i2 iN
+position change between the current and next position is called as velocity.
+Velocity of a particle is denoted as V= (V , V ...V }. The fitness function is
+i i1 i2 iN
+evaluated for each particle in the swarm and it is compared with previous best
+particle p_best . The optimized new particle is called as g_best . After
+finding these two values, the particle s position is changed from its current
+position. The velocity of a particle can be calculated using the following
+formula:
+t 1 t t t
+V w*V c *rand1(Pbest P ) c *rand2*(gbest P ) (4.9)
+i i 1 i 2 i
+t 1 t t 1
+P P V ,i 1,2,...,N (4.10)
+i i i
+Where,
+8
+9
+
+90
+c and c Cognitive and Social parameters,
+1 2
+ rand 1 and rand 2 Random numbers with uniform
+distributions.
+Here, rand 1 and rand 2 are the random numbers between 0 and
+1. c1 (Cognitive) and c2 (Social) are the learning factors which are capable
+of controlling the relative importance of particles private experience
+(individuality) versus swarms social experience (sociality). This parameter
+can also pull each particle towards Pbest and Gbest positions. The adjustment
+of these parameters is taken carefully to achieve better solution. The typical
+values of c1 and c2 are in the range of 1 to 2. If c > c , then the particle
+1 2
+has the tendency to converge to the best position found by itself (P ) rather
+best
+than the best position found by the population G and vice versa. Pt 
+best i
+represents the current particle at current velocity Vt and Pt+1 represents the
+i i
+next particle with velocity Vt+1 . W is the inertia weight to control the
+i
+global exploration and provide a balance between the global and local search
+capabilities. It also specifies the impact of previous history of velocities on
+the current velocity. W takes the value that ranges from 0.2 to 1.2. Larger
+value of w enables global exploration and smaller value of w enables local
+exploration. Often researchers find the value of w ranging from w to w .
+max min
+The weighting function w (t) is defined as follows:
+ w w 
+w(t) w high low *i (4.11)
+high i 
+
+max
+ W and w are the upper and lower bounds of inertia weight
+high low
+ w . I is the maximum iteration of the algorithm. Selection of w also
+max
+provides the balance between the local and global exploration. The best
+optimized feature contains only small number of iterations.
+9
+0
+
+91
+4.5 FSVM USING ADABOOST CLASSIFIER
+SVM is a simplest form of supervised classification for linearly
+separable problems. To map the nonlinear data, SVM uses the kernel
+functions. Different types of kernel functions and the equations for FSVM are
+already discussed in chapter 3. The Adaboost algorithm is combined with
+FSVM to increase the performance of classification.
+4.5.1 Adaboost
+Adaboost is one of the boosting algorithms used in classification.
+Generally, boosting algorithms are used to increase the efficiency of
+classification algorithm. During boosting, some weight is assigned to each
+tuples in order to increase the computational efficiency of algorithms. First
+step in boosting algorithm is to study k classifier for learning M . After this
+i
+iteration, the weights are updated and the M are learned. Same process is
+i+1
+repeated until achieving the required classification efficiency. The data set D 
+consists of tuples in the form of (X , y ), (X , y )... (X , y ), where X X ... X
+1 1 2 2 d d 1 2 d
+represent the tuples and corresponding class labels are represented as y y ...y .
+1 2 d
+Initially, Adaboost assigns equal weights of 1/d to all the tuples. The classifier
+model (M) is calculated using the training set (D) and the error value is
+i i
+calculated for M . Based on these values, the weights are updated for the
+i
+tuples. The error rate is computed using Equation 4.12.
+d
+
+Error M W *err(X ) (4.12)
+i j j
+i 1
+In Equation 4.12, the term err(X) represents the misclassification
+j
+error for the tuple X. If misclassification error is identified, then the value of
+j
+err(X) is 1, otherwise 0. If the error exceeds 0.5, it indicates the poor
+j
+performance of the classifier model (M). Han & Kamber proposed a boosting
+i
+9
+1
+
+92
+algorithm for increasing the efficiency of classifier model. This algorithm is
+as follows:
+1. Initialize the weight of each tuple.
+2. For i=1 to k do // for each round
+3. Sample D with replacement according to the tuple weights to
+obtain D .
+i
+4. Use training set D to derive the classifier model M .
+i i
+5. Compute error (M) using Equation 4.12.
+i
+6. If Computed error (M) > 0.5 then
+i
+Reinitialize the weights to 1/d.
+Go back to step 3 and repeat these steps again:
+End if
+7. For each tuple in D that was correctly classified, do
+i
+Multiply the weight of the tuple by
+Error (M) / (1- Error (M));
+i i
+Normalize the weight of each tuple;
+End for
+A Composite model is used to classify tuple X . The algorithm is
+as follows:
+1. Initialize weight of each class to zero.
+2. For i=1 to k do // for each classifier.
+9
+2
+
+93
+w = ((1-error(M) / error(M)), // weight for classifier vote.
+i i i
+C= M(X); // get the prediction for X from M.
+i i
+3. End for
+4. Return the class that has highest weight.
+4.6 EXPERIMENTAL RESULTS
+4.6.1 Image Database
+Proposed method is implemented using MATLAB with the
+database of images of different types such as vehicle, flower and animal. In
+each specific type, there are 150 images. Hence, the database has totally 1350
+images. In animal image database, the images such as dinosaur, tiger and
+elephant are considered. In vehicle image database, the images such as bus,
+car and bike are considered and in flower image database, the images such as
+rose, lilly and dahlia are considered. Sample images are shown in Figure 4.7.
+Figure 4.7 Sample Images
+4.6.2 Results of Image Segmentation
+The query images contain some unwanted background images.
+These background images are detected and eliminated using grabcut
+segmentation technique. Figure 4.8 shows the rectangular selection for
+foreground images. Even within the box, there exist some background
+9
+3
+
+94
+images, which are eliminated in Figure 4.9. This technique uses for
+representing the standard deviation to identify the foreground images from a
+specific background. value is taken as 0.2 for controlling the terms used in
+segmentation. For identification, this method increases the performance from
+90.25% to 94.75% and reduces the generalization error to 5.3% (0.0530).
+Figure 4.8 Detection of Foreground Image
+Figure 4.9 Output of Grabcut Method
+4.6.3 Results of Feature Extraction by DENCLUE based GLCLL
+This work is carried out using GLCLL with thirteen Haralick
+features at four directions such as 0o, 45o, 90o and 135o. Here, the linked list
+contains only the non zero offset values. The Haralick features are applied on
+each clustering for obtaining the local information of an image. From the
+above said four directions, 5720 features are generated for training set and
+9
+4
+
+95
+2080 features are generated for testing set. To improve the performance of
+identification, 22,880 features are generated for training set and 8,320 features
+are generated for testing set.
+Tables 4.1 and 4.2 provide the texture value and the normalized
+feature value for rose images. During color extraction, color moments are
+used to produce the value of mean, standard deviation and the skewness value
+of an image. The mean values of HSV images are 0.2436, 0.5723 and 0.4219
+for tiger, lilly and car images respectively. The standard deviation of HSV
+images are 0.3162, 0.31739 and 0.3820 for tiger, lilly and car images
+respectively. These images also produce the color means of 3.9271, 6.7321
+and 5.6224. The calculated standard deviations are 5.1207, 3.3062 and
+4.7194.
+4.6.4 Results of Feature Selection using Ranking Based PSO
+The fitness function generates 363450 feature subsets for 52
+features with 8 combinations. This combination of features is achieved using
+ranking based feature selection with some specific threshold value of more
+than 0.5. Here, the PSO is used to find out the optimum feature subset from
+various combinations of feature subsets.
+A fitness function is generated using the weight factor (w). This
+weight factor (w) is given as w = 0.1, 0.2, 0.3, 0.4... N. This factor is used to
+find out the mean value of features in an image. Table 4.3 shows the split
+information, information measure and gain ratio for all the features of lilly
+flower images.
+The mean values of each image are 0.18075, 0.25791, 0.19244,
+0.17201, 0.35061, 0.13011, 0.3671, 0.2453 and 0.4653. The total mean value
+ M for an image is 2.36153.The value of grand mean and the mean value of
+i
+9
+5
+
+96
+each class are used to find out the scatter function of an image. Each value is
+stored in the form of a particle and the optimized feature is evaluated using
+the changes in velocity v and position p of each particle based on time (t)
+taken for each movement. The time (t) is specified in seconds such as 0, 0.1,
+0.2... N. Table 4.4 shows the number of features selected by each algorithm.
+9
+6
+
+Table 4.1 Feature Extraction using Density Clustreing based GLCLL for Rose Image
+Information Information
+GLCLL Sum Sum Sum Difference Difference Measure of Measure of
+Energy Contrast Entropy Variance Correlation IDM
+Features Average Variance Entropy variance Entropy Correlation Correlation
+Feature 1 Feature 2
+0.2402 0.3877 5.1903 114.0718 0.9667 0.9343 166.1651 10.6804 6.5762 57.85 5.2943 6.92 7.65
+0.2240 0.9383 5.0932 114.5792 0.9195 0.8907 165.4256 18.45 9.0964 94.35 5.8045 8.72 9.04
+0o 0.2133 1.4719 6.7235 114.2904 0.8736 0.8595 178.9034 36.75 6.1875 67.65 7.2174 3.01 5.63
+Degrees 0.2048 1.9409 5.8201 118.9032 0.8332 0.8349 189.5643 14.32 8.6390 89.09 8.6238 3.65 9.87
+0.1974 2.3388 6.4398 117.6549 0.7988 0.8137 186.7894 15.49 9.2189 67.29 4.0483 8.76 5.49
+0.1907 2.6652 5.8930 119.8090 0.7706 0.7960 168.9349 14.30 6.0982 82.15 6.2964 5.93 8.39
+0.2340 0.5650 5.4267 117.8439 0.9515 0.9211 176.5937 13.04 9.7420 73.49 7.7185 9.84 7.65
+0.2212 0.9956 7.8346 116.7945 0.9145 0.8870 174.0945 17.83 8.9439 27.65 8.2816 9.87 7.43
+45 0 0.21111 1.4832 6.7216 117.0937 0.8726 0.8580 173.9630 14.84 6.3265 37.03 8.7619 6.92 6.51
+Degrees 0.2029 1.9347 7.6743 116.4924 0.8336 0.8335 169.9045 15.78 8.2791 75.48 9.2775 5.18 6.38
+0.1956 2.3248 6.0564 116.5289 0.7999 0.8128 194.9036 14.83 7.1674 47.06 5.2478 3.82 9.20
+0.1892 2.6522 6.9403 115.7043 0.7716 0.7953 158.7825 16.70 7.4302 84.22 8.0289 9.84 6.58
+9
+7
+
+Table 4.1 (Continued)
+Information Information
+GLCLL Sum Sum Sum Difference Difference Measure of Measure of
+Energy Contrast Entropy Variance Correlation IDM
+Features Average Variance Entropy variance Entropy Correlation Correlation
+Feature 1 Feature 2
+0.2434 0.3790 8.2970 114.3178 0.9675 0.9418 165.4196 14.03 8.7849 75.57 7.3045 9.82 7.43
+0.2290 0.8728 7.6459 113.1023 0.9251 0.9051 165.0439 12.48 9.0430 88.49 3.2309 7.61 9.52
+0.2189 1.3125 4.0893 114.5023 0.8873 0.8783 166.2764 19.68 5.7491 58.94 6.4923 5.63 6.54
+90 0
+Degrees 0.2106 1.6947 6.7828 117.9827 0.8543 0.8556 156.9487 16.97 6.4627 56.40 7.3194 9.36 6.92
+0.2033 2.0331 5.4920 118.2784 0.8250 0.8356 178.4053 15.48 6.5643 56.43 7.3276 6.83 9.42
+0.1970 2.3316 5.1472 117.6594 0.7992 0.8186 179.0179 16.08 8.8243 58.96 8.3258 7.68 8.72
+0.2325 0.6575 6.7024 118.0956 0.9436 0.9164 187.6105 15.94 9.7323 57.83 7.6458 6.34 4.68
+0.2144 1.4353 6.0198 117.7654 0.8767 0.8693 165.9270 15.07 7.5436 55.03 6.5924 8.39 7.62
+135 0 0.2011 2.0668 7.6026 120.9380 0.8222 0.8346 175.0486 14.32 5.2186 58.76 6.3409 7.20 6.73
+Degrees 0.1901 2.5351 6.5038 119.8045 0.7815 0.8068 169.0453 16.43 6.2594 48.92 5.7865 5.19 6.59
+0.1804 2.8718 7.6043 116.5493 0.7519 0.7845 184.0287 17.39 6.1286 56.74 7.8934 7.83 6.63
+0.1717 3.1356 4.8961 115.4920 0.7286 0.7671 163.2760 16.59 5.3921 56.45 6.2456 6.93 6.59
+9
+8
+
+Table 4.2 Nomalized Density Clustreing based GLCLL Features
+Information Information
+Normalized
+Sum Sum Sum Difference Difference Measure of Measure of
+GLCLL Energy Contrast Entropy Variance Correlation IDM
+Average Variance Entropy variance Entropy Correlation Correlation
+Features
+Feature 1 Feature 2
+0.40 0.00 0.18 0.24 0.94 0.83 0.37 0.33 0.28 0.00 0.07 0.47 0.54
+0.35 0.14 0.17 0.30 0.83 0.71 0.35 0.95 0.81 0.13 0.18 0.71 0.78
+0.31 0.27 0.40 0.27 0.72 0.63 0.68 2.42 0.19 0.67 0.46 0.04 0.18
+0o Degrees
+0.29 0.39 0.27 0.82 0.63 0.56 0.94 0.62 0.72 0.27 0.74 0.05 0.93
+0.26 0.49 0.36 0.67 0.55 0.50 0.87 0.71 0.84 0.79 0.15 0.71 0.16
+0.24 0.57 0.28 0.93 0.48 0.45 0.44 0.62 0.17 0.67 0.28 0.34 0.67
+0.38 0.05 0.22 0.70 0.90 0.80 0.63 0.52 0.95 0.85 0.56 0.85 0.54
+0.34 0.15 0.56 0.57 0.82 0.70 0.56 0.90 0.78 0.44 0.68 0.85 0.50
+0.31 0.27 0.40 0.61 0.72 0.62 0.56 0.66 0.22 0.40 0.77 0.47 0.34
+45 0 Degrees
+0.28 0.39 0.54 0.53 0.63 0.56 0.46 0.74 0.64 0.40 0.88 0.24 0.32
+0.26 0.48 0.31 0.54 0.55 0.50 1.07 0.66 0.40 0.25 0.06 0.07 0.81
+0.24 0.56 0.44 0.44 0.49 0.45 0.19 0.81 0.46 0.42 0.62 0.85 0.35
+9
+9
+
+Table 4.2 (Continued)
+Information Information
+Normalized
+Sum Sum Sum Difference Difference Measure of Measure of
+GLCLL Energy Contrast Entropy Variance Correlation IDM
+Average Variance Entropy variance Entropy Correlation Correlation
+Features
+Feature 1 Feature 2
+0.41 0.00 0.63 0.27 0.94 0.85 0.35 0.60 0.75 0.38 0.48 0.85 0.50
+0.36 0.12 0.54 0.13 0.84 0.75 0.35 0.47 0.80 0.43 0.15 0.56 0.87
+0.33 0.23 0.02 0.30 0.75 0.68 0.38 .05 0.10 0.30 0.31 0.30 0.34
+0
+90 0 Degrees
+0.30 0.33 0.41 0.71 0.68 0.62 0.15 0.83 0.25 0.40 0.48 0.79 0.41
+0.28 0.41 0.23 0.75 0.61 0.56 0.67 0.71 0.27 0.40 0.48 0.46 0.85
+0.26 0.48 0.18 0.67 0.55 0.51 0.68 0.76 0.76 0.76 0.68 0.57 0.73
+0.37 0.07 0.40 0.73 0.88 0.78 0.89 0.75 0.95 0.45 0.55 0.40 0.02
+0.32 0.26 0.30 0.69 0.73 0.65 0.37 0.68 0.48 0.29 0.34 0.66 0.53
+135 0 0.27 0.42 0.53 0.07 0.60 0.56 0.59 0.62 0.27 0.37 0.28 0.51 0.38
+Degrees
+0.24 0.53 0.37 0.93 0.51 0.48 0.44 0.79 0.21 0.56 0.17 0.25 0.35
+0.21 0.62 0.53 0.54 0.44 0.42 0.81 0.87 0.18 0.92 0.60 0.59 0.36
+0.18 0.68 0.14 0.41 0.39 0.37 0.30 0.80 0.02 0.65 0.27 0.47 0.35
+1
+0
+0
+
+Table 4.3 Measures of Feature Selection
+Info. Info.
+Sum Sum Sum Difference Difference
+Measures Degree Energy Contrast Entropy Variance Correlation IDM Measure Measure
+Average Variance Entropy variance Entropy
+of CF1 of CF2
+0o 0.35 0.68 0.61 0.63 0.19 0.65 0.65 0.87 0.54 0.76 0.98 0.45 0.65
+Split 45o 0.54 0.59 0.53 0.52 0.65 0.91 0.54 0.78 0.19 0.64 0.56 0.74 0.54
+Information 90o 0.47 0.85 0.42 0.76 0.78 0.53 0.12 0.67 0.56 0.71 0.34 0.43 0.36
+135o 0.38 0.38 0.68 0.75 0.81 0.63 0.36 0.56 0.47 0.34 0.76 0.28 0.26
+0o 0.53 0.56 0.58 0.53 0.9 0.75 0.54 0.53 0.52 0.93 0.29 0.75 0.67
+Information 45o 0.62 0.63 0.83 0.62 0.94 0.62 0.59 0.64 0.67 0.74 0.65 0.86 0.75
+Measure 90o 0.29 0.72 0.29 0.51 0.56 0.43 0.67 0.98 0.87 0.36 0.57 0.98 0.37
+135o 0.18 0.61 0.19 0.47 0.73 0.56 0.87 0.87 0.74 0.64 0.48 0.47 0.62
+0o 0.56 0.54 0.29 0.53 0.62 0.29 0.94 0.67 0.27 0.38 0.27 0.43 0.46
+Gain 45o 0.47 0.29 0.49 0.32 0.61 0.43 0.65 0.75 0.68 0.42 0.16 0.27 0.72
+Measure 90o 0.73 0.26 0.54 0.43 0.52 0.32 0.47 0.18 0.25 0.53 0.13 0.43 0.17
+135o 0.84 0.17 0.75 0.62 0.43 0.1 0.36 0.36 0.35 0.56 0.43 0.17 0.65
+0o 1.60 0.79 0.48 0.84 3.26 0.45 1.45 0.77 0.50 0.50 0.28 0.96 0.71
+45o 0.87 0.49 0.92 0.62 0.94 0.47 1.20 0.96 3.58 0.66 0.29 0.36 1.33
+Gain Ratio
+90o 1.55 0.31 1.29 0.57 0.67 0.60 3.92 0.27 0.45 0.75 0.38 1.00 0.47
+135o 2.21 0.45 1.10 0.83 0.53 0.16 1.00 0.64 0.74 1.65 0.57 0.61 2.50
+1
+0
+1
+
+Table 4.4 Number of Features Selected for Classification
+Feature Directions Total Animal Categories Flower Categories Vehicle Categories
+Selection Number of
+Images Dinosaur Tiger Elephant Rose Lilly Dahlia Bus Car Bike
+Algorithms Features
+0o 52 35 32 30 35 36 34 39 35 32
+45o 52 32 36 36 34 34 29 28 31 30
+PSO SVM
+90o 52 30 28 32 31 30 31 33 35 34
+135o 52 34 37 29 33 28 37 30 31 29
+0o 52 34 30 28 35 30 32 35 30 29
+45o 52 28 35 32 28 31 25 25 29 27
+PSO FSVM
+90o 52 30 29 29 28 28 29 30 32 30
+135o 52 32 35 27 25 25 31 27 29 29
+0o 52 27 25 22 25 25 27 25 24 23
+Ranking based
+PSO - FSVM 45o 52 24 26 28 22 27 21 14 21 19
+with Adaboost 90o 52 25 28 25 24 24 28 24 19 25
+(Proposed)
+135o 52 28 30 24 19 20 18 20 16 18
+1
+0
+2
+
+103
+4.6.5 Results of FSVM with Adaboost Classifier
+The features selected using Ranking based PSO are applied on
+fisher SVM with Adaboost Classifier for identification of objects in an image.
+The support vector values for rose images in flower category are 0.0433,
+0.1287, 0.4728, 0.3960, 0.9860, 0.9629, 0.2172, 0.9297, 0.3286 and 5.234. It
+reduces the number of support vectors from 17 to 10 for increasing the
+performance of object identification. Addition of fisher kernel reduces the
+generalization error from 6.21% (SVM) to 5.26%. The misclassification can
+be avoided using boosting classifier with Fisher SVM. Here, the
+generalization error is reduced to 4.53% (0.0453). The similarities between
+the objects are measured using Euclidean distance based similarity
+measurements. The objects that have largest similarity value are identified
+from an image and it is denoted using a rectangular box. Figure 4.10 shows
+the images for object identification.
+Figure 4.10 Identification of Flower Objects
+1
+0
+3
+
+104
+4.6.6 Results of Performance Analysis
+The performance of texture extraction and feature selection is
+analyzed using the measurement of ground truth. The ground truth is analyzed
+by different user using the measures such as precision and recall with
+different types of query images relevant to the categories such as animal,
+flower and vehicle. In each category, three different query images are used for
+ground truth measurement. Therefore, totally 27 different types of query
+images are used to measure the performance of these algorithms.
+The performance of image classification algorithm is discussed in
+chapter 3.The precision and recall rate of the proposed method are 94.32%
+and 92.04% for lilly images, 95.16% and 93.41% for dahlia images and
+96.79% and 93.58% for rose images. The accuracy of this algorithm is
+95.946% and the computation times for above said images are 1.08s, 1.23s
+and 1.06s respectively. Tables 4.5 and 4.6 give the summary of precision and
+recall rate for different texture feature extraction and feature selection
+techniques.
+1
+0
+4
+
+Table 4.5 Precision and Recall for Feature Extraction
+Feature Animal Categories Flower Categories Vehicle Categories
+Performance
+Extraction
+Measure Dinosaur Tiger Elephant Rose Lilly Dahlia Bus Car Bike
+Algorithms
+Execution Time 1.53s 1.87s 1.84s 1.08s 1.89s 1.82s 1.48s 1.63s 1.56s
+DENCLUE based Precision % 93.50% 92.74% 89.45% 95.28% 92.31% 94.37% 94.60% 90.45% 93.21%
+GLCM (Proposed) Recall % 90.60% 88.29% 86.15% 91.61% 89.73% 92.57% 89.52% 90.69% 92.86%
+Accuracy % 93.16% 92.51% 91.32% 94.86% 94.52% 93.69% 94.19% 93.52% 94.61%
+Execution Time 1.08s 1.05s 1.25s 1.06s 1.19s 1.36s 1.23s 1.14s 1.06s
+DENCLUE based
+Precision % 95.86% 93.29% 92.32% 96.79% 94.32% 95.16% 96.18% 92.30% 94.31%
+GLCLL
+Recall % 93.42% 90.24% 88.76% 93.58% 92.04% 93.41% 92.37% 91.28% 94.21%
+(Proposed)
+Accuracy % 95.21% 94.69% 93.49% 96.52% 96.20% 95.28% 95.61% 95.62% 96.58%
+1
+0
+5
+
+Table 4.6 Precision and Recall for Feature Selection
+Feature Animal Categories Flower Categories Vehicle Categories
+Performance
+Selection
+Measure Dinosaur Tiger Elephant Rose Lilly Dahlia Bus Car Bike
+Algorithms
+Execution Time 1.28s 1.36s 1.43s 1.23s 1.38s 1.35s 1.36s 1.51s 1.53s
+Precision % 83.52% 83.20% 84.91% 84.62% 85.61% 84.20% 85.93% 84.38% 85.45%
+PSO - SVM
+Recall % 80.71% 81.43% 80.43% 82.41% 82.34% 80.64% 83.28% 81.24% 83.32%
+Accuracy % 86.73% 84.32% 85.93% 85.76% 86.73% 85.20% 87.83% 88.53% 87.05%
+Execution Time 1.25s 1.25s 1.35s 1.19s 1.30s 1.28s 1.28s 1.36s 1.35s
+Precision % 85.86% 86.52% 88.53% 86.29% 87.54% 87.46% 87.39% 86.32% 89.38%
+PSO - FSVM
+Recall % 82.58% 84.61% 84.49% 83.35% 84.52% 82.39% 85.71% 83.92% 84.21%
+Accuracy % 89.41% 88.73% 89.28% 88.93% 88.47% 87.29% 93.45% 90.43% 89.56%
+Ranking Execution Time 1.16s 1.17s 1.29s 1.12s 1.27s 1.16s 1.20s 1.17s 1.18s
+based PSO -
+Precision % 88.96% 88.94% 89.21% 90.13% 90.57% 91.26% 90.27% 88.35% 91.43%
+FSVM using
+Recall % 85.29% 85.69% 88.49% 88.41% 86.74% 88.71% 88.31% 85.48% 88.12%
+Adaboost
+(Proposed) Accuracy % 92.53% 91.59% 94.93% 93.16% 94.91% 95.25% 94.91% 90.54% 93.36%
+1
+0
+6
+
+107
+The performance analyses of the proposed methods are shown in
+Figures 4.11 and 4.12. The graphs shown in Figures 4.11 and 4.12 reveal that
+the performance of DENCLUE based GLCLL and raking based PSO
+techniques are increased when compare to DENCLUE based GLCM and PSO
+techniques.
+Figure 4.11 Precision Vs Recall for Feature Selection
+Figure 4.12 Precision Vs Recall for Feature Extraction
+1
+0
+7
+
+108
+Figure 4.13 Execution Time of Feature Extraction
+Figure 4.14 Accuracy of Feature Extraction
+1
+0
+8
+
+109
+Figure 4.15 Execution Time of Feature Selection
+Figures 4.13, 4.14, 4.15 and 4.16 bring out the comparison between
+different methods for feature selection and extraction algorithms. It proves the
+upgraded performance of the proposed algorithms.
+Figure 4.16 Accuracy of Feature Selection
+1
+0
+9
+
+110
+4.7 SUMMARY
+This chapter discusses about the significance of feature extraction
+and selection for increasing the performance of classifiers. This chapter also
+discusses about the importance of Grabcut segmentation method for
+eliminating the background images and it introduces many algorithms for
+feature extraction, selection and classification. In this chapter, DENCLUE
+based GLCLL method is used for feature extraction and Ranking based PSO
+is used for feature selection. This chapter also discusses about the
+identification of similar objects using similarity measurements.
+1
+1
+0

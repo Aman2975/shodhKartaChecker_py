@@ -1,0 +1,2333 @@
+69
+CHAPTER 3
+DESIGN OF INTELLIGENT CONTROLLERS
+- QUARTER CAR
+3.1 INTRODUCTION
+Design of conventional controller for the system to attain the
+desired task requires the construction of the mathematical model of the
+system which contains the information about all the dynamics of the system
+that affects the process variable. Whereas the design of intelligent controller
+does not require the knowledge about the internal dynamics of the system as it
+is not necessary to model the system. Hence it can be applied to highly
+nonlinear time varying complex systems like VASS.
+An intelligent control is a nonlinear control that involves the
+intelligence and control theory. Intelligent control describes how control
+methods are developed that try to imitate main feature of human intelligence.
+These features include adaptation and learning, planning under large
+uncertainty and coping with large amount of data. Today, the area of
+intelligent control tends to include everything that is not characterized as
+conventional control. Intelligent control is interdisciplinary as it combines and
+extends theories and methods from various science and engineering
+disciplines such as control engineering, mathematics, robotics, mechanical
+engineering, chemical engineering, computer science etc. Using the
+fundamental theories from mathematics, inspiration and ideas from biological
+9
+systems, computer aided control design can be done for a number of real
+6
+
+70
+world systems. Any intelligent system should show the signs of any of the
+following human behavior.
+ Data to knowledge
+ Learning from past experience
+ Adaptability
+ Flexibility
+ Generalization
+ Robustness
+ Improved efficiency
+This chapter starts with the brief discussion of intelligent control
+techniques such as Fuzzy Logic Controller (FLC), Artificial Neural Network
+(ANN) and Adaptive Neuro Fuzzy Inference System (ANFIS) etc. and
+implementation of those for the control of VASS in a QC model. FLC (Juan
+Manuel Ojeda et al 2014) implements a human s knowledge represented in
+the form of if then rules in the knowledge base of fuzzy structure about
+how to control a system. ANN requires data for training, testing and
+validation. ANN works similar to biological neuron. Feed forward ANNs
+with nonlinear, continuous and differentiable activation functions
+have universal approximation capability.
+Both Neural Network and Fuzzy Logic are model-free estimators
+and share the common ability to deal with the uncertainties and noise. Both of
+them encode the information in a parallel and distribute architecture in a
+numerical framework. Hence, it is possible to convert fuzzy logic architecture
+to a neural network and vice-versa. This makes it possible to combine the
+0
+advantages of neural network and fuzzy logic. A network obtained in this way
+7
+
+71
+could use excellent training algorithms that neural networks have at their
+disposal to obtain the parameters that would not have been possible in fuzzy
+logic architecture. Moreover, the network obtained this way would not remain
+a black box, since this network would have fuzzy logic capabilities to
+interpret in terms of linguistic variables. ANFIS architecture can identify in
+close proximity to-best possible membership functions of fuzzy logic for
+achieving preferred input-output mappings with fuzzy reasoning and network
+calculation.
+3.2 CONTROL STRUCTURE
+Road disturbance input
+y
+s
+F
+a
+QC Model
+T1FLC/T2FLC G u G a
+ANN/ANFIS
+Sprung mass velocity
+G
+v
+Suspension deflection
+G
+e
+Figure 3.1 Block diagram representation of system with intelligent
+controllers
+With the intelligent controllers such as Type-1 FLC (T1FLC),
+Type-2 FLC (T2FLC), ANN and ANFIS, the control has been carried out
+with the control structure as with the PID controller. The reduction in number
+of controllers required is achieved to attain the same task and it is clear from
+Figure 3.1 in which G , G and G represent the scaling factors in case of FLC
+e v u
+and feedback gains in case of ANN and ANFIS. Except FLC, the other two
+controllers need the training for carrying out the control action. The data
+required for training the ANN and ANFIS have been obtained from the VASS
+1
+7
+
+72
+using FSDEPID controller which produces minimum RMS value of body
+acceleration with dual bump kind of road input in Chapter 2.
+3.3 FUZZY LOGIC CONTROLLER (FLC)
+Fuzzy control is a control method based on fuzzy logic. Jan Jantzen
+in 1993 stated fuzzy logic can be described simply as computing with
+words (linguistic variables) rather than numbers . Fuzzy control can be
+described simply as control with sentences (if-then rules) rather than
+equations . The idea was first proposed by (Mamdani & Assilian 1975).
+During the past decade, fuzzy logic control has emerged as one of the most
+active and fruitful research areas in the application of fuzzy set theory, fuzzy
+logic and fuzzy reasoning.
+3.3.1 Type-1 Fuzzy Logic Controller (T1FLC)
+Fuzzy Fuzzy Crisp
+C in r p i u sp t Scaling input Inference output Scaling output
+Factors Fuzzification Engine Defuzzification Factors
+Knowledge Base
+Figure 3.2 Block diagram representation of T1FLC
+The block diagram representation of FLC (Ali Jamshidi et al 2013)
+is shown in Figure 3.2. The fuzzy controllers carry out the following
+operations in the fuzzy system components to produce a crisp output
+corresponding to a crisp input.
+2
+7
+
+73
+ Scaling factors are used for normalization and
+denormalization of the input and output crisp data
+ Fuzzification is the process of transforming the numeric crisp
+inputs into a form of fuzzy that are used by the inference
+mechanism.
+ The inference mechanism uses the fuzzified inputs and
+decides which rules from the knowledge base apply in the
+current situation, and forms conclusions about what the plant
+input should be in fuzzified form.
+ Defuzzification converts the conclusions reached by the
+inference mechanism into a numeric crisp input for the plant.
+Type-1 fuzzy sets represent uncertainty by numbers in the range
+[0, 1]. FLC design is a simple systematic rule based approach with AND, OR
+and NOT logical operation connectors.
+3.3.2 Type-2 Fuzzy Logic Controller (T2FLC)
+Output Processing
+Defuzzifier Crisp Output
+Crisp input Fuzzifier
+Knowledge Type reduced
+Base Type reducer Sets (Type-1)
+Fuzzy Input
+Sets
+Fuzzy Output
+Sets
+Inference
+engine
+3
+Figure. 3.3 Block diagram of a T2FLC
+7
+
+74
+T2FLC (Jerry M Mendel 2014) works under the concept of Type-2
+Fuzzy Sets (T2FS) introduced by Zadeh (Lin et al 2010) and it is the
+extension of Type-1 Fuzzy Sets (T1FS). The block diagram of a T2FLC
+shown in Figure 3.3 includes the components like fuzzifier, rule base,
+inference engine, type-reducer and defuzzifier. T2FS are described by
+membership functions which themselves are fuzzy and used for representing
+the input and output. This allows T2FLCs to model and handle the ambiguity
+of measurement and any rule uncertainty. T1FS are not sufficient because of
+the changes in the environment and the associated uncertainties. This leads to
+degradation in the T1FLC performance, which results in poor control and
+inefficiency and this limitation can be overcome by T2FLC. In the working of
+T2FLC, the fuzzifier maps a crisp input into input T2FS. The input T2FS
+activate the inference engine and the rule base to produce the output T2FS.
+The type-2 fuzzy outputs of the inference engine are then type reduced to
+type-1 fuzzy outputs by the type reducer. Finally the T1FS is defuzzified to
+give the crisp output. The working of T2FLC is similar to T1FLC.
+3.4 ARTIFICIAL NEURAL NETWORK (ANN) CONTROLLER
+The ANN is enthused by human knowledge of biological nervous
+systems. The ANN control is generally non-linear and adaptive in nature. The
+key inspiration behind proposing an ANN controller for this problem is the
+ease, its ability to handle nonlinearity and unspecified data and also it s
+reasonable performance. A supervised learning method Back Propagation
+(BP) algorithm can be used for training (Wafa Batayneh et al 2013) the feed
+forward ANN with an objective to achieve the global minima. The BP
+network (Jyh-Chyang Renn & Tsung-Han Wu 2007) shown in Figure 3.4
+consists of three layers: an input layer, one intermediate hidden layer, and an
+output layer with n, p, m number of units in the respective layers. A sigmoid
+activation function is chosen for the hidden layer and a linear activation 4
+7
+
+75
+function for the output layer. The weights of each layer of the NN controller
+are adjusted to lessen the error.
+1 1
+w
+01
+v
+01
+v 0j w 0k
+v
+0p
+w
+0m
+Input 1 x v 11 z w 11 y 1 Output 1
+1 1
+v 1j w 1k
+w
+1m
+v
+ 1p 
+w
+j1
+v
+i1
+v w
+Input i x i ij z j jk y k Output k
+v
+ip
+w
+jm
+
+v n1 w p1 w pk
+v
+nj
+Input n x n v np z p w pm y m Output m
+Figure 3.4 Back propagation neural network with one hidden layer
+The BP algorithm for a three layered network is as follows.
+x Input training vector
+x = (x , .x,.....x )
+1 i n
+t Output target vector
+v
+t = (t ,. t , ..t )
+v 1 k m
+5
+z Output of hidden unit
+7
+
+76
+z = (z , .z, .z )
+1 j p
+y Output from output unit
+y = (y , .y , .y )
+1 k m
+v is the weight connecting the input node to the hidden node
+ij
+w is the weight connecting the hidden node to the output node.
+jk
+v is the bias on hidden unit j and w the bias on output unit k are
+0j 0k
+taken as 1 and during training, the propagation error is calculated as
+in Laurene Fausett (1994) .
+Weights between the input layer and hidden layer are updated as in
+(Ikbal Eski & Sahin Yildrim 2009).
+ E (t)
+ v (t)=- 1 + v (t-1) (3.1)
+ij ij
+ v (t)
+ij
+Weights between the hidden layer and output layer are updated as
+ E (t)
+ w (t)=- 2 + w (t-1) (3.2)
+jk jk
+ w (t)
+jk
+where is learning rate
+ is the momentum term
+E (t) is the propagation error between hidden layer and input
+1
+layer
+E (t) is the propagation error between output layer and hidden
+2
+layer
+6
+7
+
+77
+3.5 ADAPTIVE NEURO FUZZY INFERENCE SYSTEM (ANFIS)
+CONTROLLER
+Adaptive Neuro Fuzzy Inference System (ANFIS) defined by Jyh-
+Shing Roger Jang (1993) is a kind of adaptive ANN that is based on Takagi 
+Sugeno Fuzzy Inference System (FIS). In view of the fact that it integrates
+both neural networks and fuzzy logic principles, it has the benefits of both in
+a single structure. IF-THEN rules in a FLC that uses a fuzzy set which is fully
+determined by its membership function have to be framed by knowledge
+acquisition from an expert where as in case of the ANFIS approach, it learns
+the rules and membership functions from data. It creates a fuzzy decision tree
+to classify the data into one of (or ) linear regression models to
+minimize the Sum of Squared Error (SSE) given by Equation 3.3. Here
+represents the number of fuzzy partitions of each variable and
+represents the number of input variables.
+ni
+SSE= e2 (3.3)
+j
+j=1
+where is the error between the desired and the actual output
+ANFIS architecture with two inputs and single output is as shown
+in Figure 3.5. X and Y are the input vectors fed through the network layer by
+layer. The required output vector is F. The first layer executes a fuzzification
+process, the second layer executes the fuzzy AND of the antecedent part of
+the fuzzy rules, the third layer normalizes the Membership Functions (MFs),
+the fourth layer executes the consequent part of the fuzzy rules, and finally the
+last layer computes the output of fuzzy system by summing up the outputs of
+fourth layer. With a choice of 2 membership functions A , A and B , B for
+1 2 1 2
+X and Y, a two rule Sugeno ANFIS has rules of the form:
+7
+7
+
+78
+IFXisA andYisB THENf =pX+q Y+r
+1 1 1 1 1 1
+IFXisA andYisB THENf =p X+q Y+r
+2 2 2 2 2 2
+p,q and r are the consequent parameters to be determined.
+i i i
+Layer 1 Layer 2 Layer 3 Layer 4 Layer 5
+A
+1 w w w f
+1 1 1 1
+X
+A
+2
+ F
+B
+1
+Y w w w f
+2 2 2 2
+B
+2
+Figure 3.5 ANFIS architecture for a two rule Sugeno system
+In Layer 1, the output of each node is given by
+O = (X) fori=1,2
+1,i A
+i
+ (Y) fori=3,4
+(3.4)
+B
+i-2
+where (X), (Y)is the membership grade for X and Y.
+A B
+i i
+Every node in Layer 2 is fixed and the t-norm is used to do the
+logical AND operation on the membership grades. The output of each node in
+this layer is given by
+O =w = (X) (Y), i=1,2
+2,i i A B (3.5)
+i i
+Layer 3 also contains fixed nodes and it calculates the ratio of the
+8
+firing strengths of the rules and is calculated as
+7
+
+79
+w
+O =w = i , i=1,2
+3,i i w +w
+1 2 (3.6)
+In Layer 4, the nodes are adaptive and perform the consequent of
+the rules. The output of this layer is given by
+O =wf =w (pX+qY+r), i=1,2
+4,i i i i i i i (3.7)
+Layer 5 is a single node that computes the overall output:
+ wf
+O = wf = i i i , i=1,2
+5,i i i w
+i i i (3.8)
+The ANFIS learns by the hybrid learning algorithm proposed by
+(Jang et al 1997) which uses a combination of Steepest Descent and Least
+Squares Estimation (LSE).
+The total parameter set is divided into three sets:
+S = set of total parameters
+a
+S = set of premise (nonlinear) parameters
+a1
+S = set of consequent (linear) parameters
+a2
+ANFIS uses a two pass learning and guarantees the optimum point.
+During the forward pass, S is unmodified and S is computed using a LSE
+a1 a2
+algorithm and during the backward pass, S is unmodified and S is
+a2 a1
+computed using a gradient descent algorithm such as back propagation. Thus
+the ANFIS architecture can make out in close proximity to best possible
+membership functions of fuzzy logic for achieving preferred input-output
+9
+mappings.
+7
+
+80
+3.6 SIMULATION RESULTS
+The QC model used for simulation in chapter 2 is now simulated
+with the controllers discussed in section 3.3, 3.4 and 3.5 of this chapter with
+the selection of parameters for each controller as listed below.
+ Choice of parameters for T1FLC
+The universe of discourse for both the input and output variables
+are normalized to [-1 1] and divided into 5 sections using the linguistic
+variables, Negative Large (NL), Negative Small (NS), Zero (Z), Positive
+Small (PS) and Positive Large (PL). The Gaussian membership function as
+shown in Figure 3.6 is chosen and using the linguistic variables, a set of fuzzy
+rules (5x5) are developed. Fuzzy rule base is in the form of linguistic
+variables using fuzzy conditional statements. Fuzzy rule base is a combination
+of all possible control rules and it is summarised in Table 3.1 (Rajeswari &
+Lakshmi 2010b). The Centre of gravity method is used to defuzzify the
+inferred output.
+(a)
+Figure 3.6 (Continued)
+0
+8
+
+81
+(b)
+(c)
+Figure 3.6 Type-1 membership functions of (a) Suspension deflection
+(b) Sprung mass velocity (c) Actuator force
+Table 3.1 Rule base - T1FLC
+Suspension
+Deflection
+NL NS Z PS PL
+Sprung Mass
+Velocity
+NL PL PL PS PS Z
+NS PL PS PS Z NS
+Z PS PS Z NS NS
+PS PS Z NS NS NL
+PL Z NS NS NL NL 1
+8
+
+82
+ Choice of parameters for T2FLC
+The universe of discourse for both the input and output variables
+are normalized to [-1 1] and divided into 5 sections using the linguistic
+variables, Negative Large (NL), Negative Small (NS), Zero (Z), Positive
+Small (PS) and Positive Large (PL) as in case of T1FLC. The same Gaussian
+membership function as shown in Figure 3.7 with T2 representation is chosen
+and the same rules are being used as in case of T1FLC. Centre of set method
+(WU-Mendel algorithm) of type reduction as in Hani Hagras (2007) is being
+done and the Centre of gravity method is used to defuzzify the inferred
+output. The Mamdani method is used for the fuzzy inference system.
+(a)
+(b)
+Figure 3.7 (Continued) 2
+8
+
+83
+(c)
+Figure 3.7 Type-2 membership functions of (a) Suspension deflection
+(b) Sprung mass velocity (c) Actuator force
+ Choice of Structural and training parameters of ANN
+Number of units in the input layer n = 2
+Number of units in the hidden layer p = 30
+Number of units in the output layer m = 1
+Total number of samples for training = 10,000
+Training = 70% of data
+Validation = 15% of data
+Testing = 15% of data
+Sampling time = 0.001
+Learning rate = 0.25
+Momentum term = 0.4
+Training function : TRAINLM
+3
+Adaption learning function : LEARNGDM
+8
+
+84
+Performance function : MSE
+Number of layers = 2
+Transfer function : TANSIG
+ Choice of ANFIS information
+An ANFIS structure with two inputs - suspension deflection and
+sprung mass velocity and one output - control signal to actuator is used and
+shown in Figure 3.8. In this work, the first-order Sugeno model with two
+inputs and fuzzy IF-THEN rules of Takagi and Sugeno s type is used.
+Figure 3.8 ANFIS structure
+Initial FIS structure : Grid partition
+Number of membership functions : 5
+Type of membership functions : gaussmf
+Optimization method : Hybrid
+Error Tolerance : 0 4
+8
+
+85
+Number of epochs : 100
+Number of training data pairs : 62209
+Number of checking data pairs : 0
+Number of fuzzy rules : 25
+(a)
+(b)
+Figure 3.9 Membership functions of input variables (a) Suspension
+deflection (b) Sprung mass velocity
+5
+8
+
+86
+Figure 3.10 Control surface
+With the above parameter selections, it results in the input Gaussian
+membership functions as indicated by Figure 3.9. With two inputs -
+suspension deflection and velocity and one output control signal, the input-
+output mapping is a surface and is shown in Figure 3.10. The surface results
+from a rule base with twenty five rules, and it is more or less bouncy. The
+horizontal plateaus are due to flat peaks on the input sets. The plateau around
+the origin implies a low sensitivity towards changes in either suspension
+deflection or velocity near the reference.
+The simulation results with dual bump road input disturbance are
+shown in Figure 3.11- Figure 3.15 and the RMS values of time responses of
+QC model are listed in Table 3.2.
+6
+8
+
+87
+4
+FSDEPID
+T1FLC
+3 T2FLC
+2
+2ces/m )
+1
+(
+no
+ita
+re 0
+leccA
+ydoB -1
+-2
+-3
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+FSDEPID
+1
+ANN
+2c )
+ANFIS
+e
+s
+/m
+0.5
+(
+n
+o
+ita
+re
+0
+le
+c
+c
+A
+y
+d o-0.5
+B
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+4
+FSDEPID
+3
+T1FLC
+2c ) T2FLC
+e 2
+s
+/m ANN
+(
+n
+1 ANFIS
+o
+ita
+0
+re
+le
+c-1
+c
+A
+y d-2
+o
+B
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.11 Comparison of body acceleration - bump input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+7
+ANN and ANFIS controllers (c) All controllers
+8
+
+88
+0.025
+FSDEPID
+T1FLC
+T2FLC
+0.02
+)m
+( tn 0.015
+em
+e
+calp
+siD 0.01
+ssa
+M
+g
+n u 0.005
+rp
+S
+0
+-0.005
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.02
+FSDEPID
+ANN
+0.015
+)m ANFIS
+(
+tn 0.01
+e
+m
+e
+c
+a 0.005
+lp
+s
+iD
+s s 0
+a
+M
+g
+n-0.005
+u
+rp
+S
+-0.01
+-0.015
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.025
+FSDEPID
+0.02 T1FLC
+)m T2FLC
+(
+tn
+e
+0.015 A
+A
+N
+N
+N
+FIS
+m
+e 0.01
+c
+a
+lp
+s iD 0.005
+s
+s
+a M 0
+g
+n
+u rp -0.005
+S
+-0.01
+-0.015
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.12 Comparison of sprung mass displacement - bump input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+8
+ANN and ANFIS controllers (c) All controllers
+8
+
+89
+0.03
+FSDEPID
+0.02 T1FLC
+T2FLC
+0.01
+)m 0
+(
+n
+o
+itce -0.01
+lfe
+D
+no -0.02
+isne
+p-0.03
+su
+S
+-0.04
+-0.05
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.02
+0.01
+)m 0
+(
+n-0.01
+o
+itc
+e-0.02
+lfe
+D
+n
+-0.03
+o
+is
+n-0.04
+e
+p
+s u-0.05
+S
+-0.06 FSDEPID
+ANN
+-0.07 ANFIS
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.02
+0.01
+)m
+0
+(
+n
+o-0.01
+itc
+e
+lfe -0.02
+D
+n-0.03
+o
+is
+n-0.04
+e FSDEPID
+p
+s u-0.05 T1FLC
+S
+T2FLC
+-0.06
+ANN
+-0.07 ANFIS
+-0.08
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.13 Comparison of suspension deflection - bump input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+9
+ANN and ANFIS controllers (c) All controllers
+8
+
+90
+0.015 FSDEPID
+T1FLC
+T2FLC
+0.01
+)m
+(
+n
+0.005
+o
+itce
+lfeD
+e 0
+ryT
+-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.015
+FSDEPID
+ANN
+ANFIS
+0.01
+)m
+(
+n 0.005
+o
+itc
+e
+lfe
+D 0
+e
+ry
+T
+-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.015 FSDEPID
+T1FLC
+T2FLC
+0.01 ANN
+)m ANFIS
+(
+n o 0.005
+itc
+e
+lfe
+D
+e
+0
+ry
+T
+-0.005
+-0.01
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.14 Comparison of tyre deflection - bump input (a) FSDEPID
+controller, T1FLC and T2FLC (b) FSDEPID, ANN and
+0
+ANFIS controllers (c) All controllers
+9
+
+91
+1
+10
+FSDEPID
+10 0 T1FLC
+T2FLC
+-1
+10
+)zH
+2
+4-
+m ( no
+ces /
+1
+1
+0
+0
+-
+-
+3
+2
+ita
+re10 -4
+leccA
+-5
+ydo 10
+B
+fo10
+-6
+D
+S
+P10 -7
+-8
+10
+-9
+10
+1 5 10 15
+Frequency (Hz)
+(a)
+)
+z
+H
+0
+4/10 FSDEPID
+-
+c
+e ANN
+s
+2m ANFIS
+(
+n
+o
+i -5
+ta10
+re
+le
+c
+c
+A
+y
+d -10
+o10
+B
+fo
+D
+S
+P 1 5 10 15
+Frequency (Hz)
+(b)
+)z
+H 0 FSDEPID
+10
+4 -c / T1FLC
+e
+s T2FLC
+2m
+ANN
+(
+n o ANFIS
+ita
+re
+le
+c -5
+c10
+A
+y
+d
+o
+B
+fo
+D
+S
+P
+1 5 10 15
+Frequency (Hz)
+(c)
+Figure 3.15 Comparison of PSD of body acceleration - bump input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+1
+ANN and ANFIS controllers (c) All controllers
+9
+
+92
+Table 3.2 RMS values of quarter car model with bump input
+Controller Sprung Mass Body Suspension Tyre
+Displacement Acceleration Deflection Deflection
+X10-3 (m) x10-3(m/s2) x10-3(m) x10-3(m)
+FSDEPID 3.372 56.87 9.89 2.469
+T1FLC 5.306 633.8 9.091 1.812
+T2FLC 3.683 426.6 9.255 1.899
+ANN 3.743 120.9 8.806 1.841
+ANFIS 3.331 40.20 10.389 2.389
+Figure 3.11 shows ANFIS controller reduces the peak value of
+body acceleration compared to as that with T1FLC, T2FLC which are not
+data dependant, the data driven ANN and FSDEPID controller. Figure 3.12
+shows the sprung mass displacement with various controllers. Figure 3.13 and
+Figure 3.14 show the suspension defection and tyre deflections are within the
+static limits. Figure 3.15 shows the variation of PSD of body acceleration with
+different controllers. In the low frequency region FSDEPID controller is the
+best and other controllers also prove their own efficiency. Table 3.2 highlights
+the effectiveness of the ANFIS controller in reducing the RMS value of the
+body acceleration over other controllers to improve the comfort to the
+passengers. The designed ANN controller reduces the RMS value of the body
+acceleration by 80.93%, 71.66% compared to T1FLC and T2FLC
+respectively. The ANFIS controller reduces it by 93.66%, 90.58%, 66.75%,
+29.3% compared to T1FLC, T2FLC, ANN and FSDEPID controllers.
+For robustness checking, the same sinusoidal, random and trapezoidal
+kinds of road disturbances as discussed in the previous chapter have been taken
+and the simulation results are given below.
+2
+9
+
+93
+ Sinusoidal Input
+0.3
+FSDEPID
+0.25 T1FLC
+T2FLC
+2)
+c 0.2
+e
+s
+/m
+(
+n
+0.15
+o
+ita
+0.1
+re
+le
+c c 0.05
+A
+y
+d o 0
+B
+-0.05
+-0.1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.25 FSDEPID
+ANN
+0.2 ANFIS
+2c
+e
+)
+0.15
+s
+/m
+(
+n
+0.1
+o
+ita
+re 0.05
+le
+c
+cA 0
+y
+d
+o
+B-0.05
+-0.1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.3
+FSDEPID
+0.25 T1FLC
+T2FLC
+2 c ) 0.2 ANN
+e
+s /m 0.15 ANFIS
+(
+n
+o 0.1
+ita
+re
+le 0.05
+c
+c
+A 0
+y
+d
+o-0.05
+B
+-0.1
+-0.15
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.16 Comparison of body acceleration - sinusoidal input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+ANN and ANFIS controllers (c) All controllers
+3
+9
+
+94
+0.03
+0.02
+)m
+(
+tn
+e m 0.01
+e
+c
+a
+lp
+s iD 0
+s
+s
+a
+M
+g
+-0.01
+n
+u
+rp
+S FSDEPID
+-0.02
+T1FLC
+T2FLC
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.03
+) m 0.02
+(
+tn
+e
+m 0.01
+e
+c
+a
+lp
+s iD 0
+s
+s
+a
+M-0.01
+g
+n
+u
+rp
+S-0.02 FSDEPID
+ANN
+ANFIS
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.03
+0.02
+)m
+(
+tn
+e m 0.01
+e
+c
+a
+lp
+s iD 0
+s
+s
+a
+M
+g
+-0.01
+FSDEPID
+n
+u rp T1FLC
+S T2FLC
+-0.02
+ANN
+ANFIS
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.17 Comparison of sprung mass displacement - sinusoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+4
+ANN and ANFIS controllers (c) All controllers
+9
+
+95
+0.04 FSDEPID
+T1FLC
+0.03 T2FLC
+)m
+(
+n
+0.02
+o
+itc
+e lfe 0.01
+D
+n o 0
+is
+n
+e
+p-0.01
+s
+u
+S
+-0.02
+-0.03
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.04 FSDEPID
+ANN
+0.03 ANFIS
+)
+m
+( n 0.02
+o
+itc
+e 0.01
+lf
+e
+D 0
+n
+o
+is
+n-0.01
+e
+p
+s
+u-0.02
+S
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.04 FSDEPID
+T1FLC
+0.03 T2FLC
+ANN
+)m
+(
+n
+0.02 ANFIS
+o
+itc
+e 0.01
+lfe
+D
+n
+0
+o
+is
+n e-0.01
+p
+s
+u
+S-0.02
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.18 Comparison of suspension deflection - sinusoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+5
+ANN and ANFIS controllers (c) All controllers
+9
+
+96
+-3
+x 10
+1
+FSDEPID
+T1FLC
+0.5 T2FLC
+)m
+(
+n o 0
+itc
+e
+lfe
+D-0.5
+e
+ry
+T
+-1
+-1.5
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+-3
+x 10
+1 FSDEPID
+0.8 ANN
+ANFIS
+0.6
+)m
+0.4
+(
+n o 0.2
+itc
+e 0
+lfe
+D-0.2
+e
+ry-0.4
+T
+-0.6
+-0.8
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+-3
+x 10
+1 FSDEPID
+T1FLC
+0.8
+T2FLC
+0.6 ANN
+)m 0.4 ANFIS
+(
+n
+o 0.2
+itc
+e 0
+lfe
+D-0.2
+e
+ry-0.4
+T
+-0.6
+-0.8
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.19 Comparison of tyre deflection - sinusoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+6
+ANN and ANFIS controllers (c) All controllers
+9
+
+97
+10
+-2
+)z FSDEPID
+H T1FLC
+4 -c
+e
+/
+10
+-4 T2FLC
+s
+2m
+(
+n o ita 10 -6
+re
+le
+c c A10 -8
+y
+d
+o
+B -10
+fo 10
+D
+S
+P
+-12
+10
+1 5 10 15
+Frequency (Hz)
+(a)
+-2
+10
+FSDEPID
+)z ANN
+H -4
+4/10 ANFIS
+-c
+e
+s
+2m
+-6
+(
+n
+10
+o
+ita
+re10 -8
+le
+c
+c
+A
+y -10
+d10
+o
+B
+fo
+D10 -12
+S
+P
+-14
+10
+1 5 10 15
+Frequency (Hz)
+(b)
+-2
+) 10 FSDEPID
+z H T1FLC
+4/ T2FLC
+-c -4 ANN
+e s 10 ANFIS
+2m
+(
+n
+o -6
+ita 10
+re
+le
+c
+c -8
+A10
+y
+d
+o
+B
+fo 10
+-10
+D
+S
+P
+-12
+10
+1 5 10 15
+Frequency (Hz)
+(c)
+Figure 3.20 Comparison of PSD of body acceleration sinusoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+7
+ANN and ANFIS controllers (c) All controllers
+9
+
+98
+Table 3.3 RMS values of the time responses of quarter car model with
+sinusoidal input
+Sprung Mass Body Suspension Tyre
+Controller Displacement Acceleration Deflection Deflection
+x 10-3 (m) x10-3(m/s2) x10-3(m) x10-4(m)
+FSDEPID 7.346 13.04 23.87 1.922
+T1FLC 18.32 75.97 10.07 1.618
+T2FLC 15.43 61.26 13.48 1.491
+ANN 17.55 76.15 10.08 1.654
+ANFIS 7.564 12.73 23.75 2.192
+Figure 3.16 - Figure 3.20 show the simulation results with sinusoidal
+kind of road input disturbance and the corresponding RMS values are tabulated
+in Table 3.3. From Figure 3.16 it is clear that the reduction in peak value of
+body acceleration is achieved with ANFIS controller for the sinusoidal road
+input. It is clear from Figure 3.17 that the sprung mass displacement with
+ANFIS controller is reduced nearly as with that of T1FLC. The peak values
+for the suspension deflection shown in Figure 3.18 and tyre deflection shown
+in Figure 3.19 with ANFIS and FSDEPID controllers are more than that of
+other controllers but are within the static limits. The PSD of body acceleration
+shown in Figure 3.20 is also good in the low frequency region for the ANFIS
+controller. Also Table 3.3 indicates that the ANFIS controller reduces the
+RMS value of the body acceleration by 83.25%, 79.22%, 83.28%, 2.38%
+compared to T1FLC, T2FLC, ANN and FSDEPID controllers respectively.
+8
+9
+
+99
+ Random Input
+4 FSDEPID
+T1FLC
+3
+T2FLC
+2s ) 2
+/m
+( n 1
+o
+ita
+re 0
+le
+c
+c A-1
+y
+d
+o B-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+4
+FSDEPID
+3 ANN
+ANFIS
+2s ) 2
+/m
+( n 1
+o
+ita
+re 0
+le
+c
+c A-1
+y
+d
+o-2
+B
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+4 FSDEPID T1FLC T2FLC ANN ANFIS
+3
+2s ) 2
+/m
+(
+n 1
+o
+ita
+re 0
+le
+c
+c A-1
+y
+d
+o-2
+B
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.21 Comparison of body acceleration - random input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+ANN and ANFIS controllers (c) All controllers 9
+9
+
+100
+-3
+x 10
+8
+)m 6
+(
+tn 4
+e
+m
+e 2
+c
+a
+lp 0
+s
+iD
+s -2
+s
+a
+M -4
+g
+n
+u -6
+rp FSDEPID
+S
+-8 T1FLC
+T2FLC
+-10
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+-3
+x 10
+5
+FSDEPID ANN ANFIS
+4
+)m
+3
+(
+tn
+e m 2
+e
+c
+a lp 1
+s
+iD
+s 0
+sa
+M
+g
+-1
+n
+u
+rp-2
+S
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+-3
+x 10
+8
+) m 6
+(
+tn 4
+e
+m
+e 2
+c
+a
+lp 0
+s
+iD
+s
+-2
+s
+a
+M -4
+g
+n u -6
+rp
+S -8
+-10 PID T1FLC T2FLC ANN ANFIS
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.22 Comparison of sprung mass displacement - random input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+0
+ANN and ANFIS controllers (c) All controllers
+0
+1
+
+101
+0.06
+FSDEPID
+T1FLC
+0.04 T2FLC
+)
+m
+(
+n
+o 0.02
+itc
+e
+lf
+e D 0
+n
+o
+is
+n-0.02
+e
+p
+s
+u
+S
+-0.04
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.06
+FSDEPID
+ANN
+0.04 ANFIS
+)
+m
+(
+n
+o 0.02
+itc
+e
+lfe
+D 0
+n
+o
+is
+n e-0.02
+p
+su
+S
+-0.04
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.06
+0.04
+)
+m
+(
+n
+o 0.02
+itc
+e
+lf
+e D 0
+n
+o
+is
+n-0.02
+e
+p FSDEPID
+s
+u T1FLC
+S
+-0.04 T2FLC
+ANN
+ANFIS
+-0.06
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.23 Comparison of suspension deflection - random input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+0
+ANN and ANFIS controllers (c) All controllers
+1
+1
+
+102
+0.04
+FSDEPID
+T1FLC
+0.03 T2FLC
+)m 0.02
+c
+(
+n 0.01
+o
+itc
+e lfe 0
+D
+e ry -0.01
+T
+-0.02
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.04
+FSDEPID
+ANN
+0.03
+ANFIS
+)m 0.02
+c
+(
+n 0.01
+o
+itc
+e lfe 0
+D
+e-0.01
+ry
+T
+-0.02
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.05
+0.04 FSDEPID
+T1FLC
+T2FLC
+0.03 ANN
+)m ANFIS
+c 0.02
+(
+n
+o itc 0.01
+e
+lfe 0
+D
+e ry -0.01
+T
+-0.02
+-0.03
+-0.04
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.24 Comparison of tyre deflection - random input (a) FSDEPID
+controller, T1FLC and T2FLC (b) FSDEPID, ANN and
+0
+ANFIS controllers (c) All controllers
+2
+1
+
+103
+) 0
+z10
+H
+4/
+-c
+2m
+e s10 -2
+(
+n
+o
+ita10 -4
+re
+le
+c
+c A10 -6
+y
+d
+o
+B
+fo
+D
+10
+-8 F
+T1
+S
+F
+D
+L
+E
+C
+PID
+S T2FLC
+P
+-10
+10
+1 5 10 15
+Frequency (Hz)
+(a)
+0
+10
+)z
+H -1
+4/10
+-c
+e
+s -2
+2m10
+(
+n
+o -3
+ita 10
+re
+le -4
+c10
+c
+A
+y d o10 -5
+B
+fo -6 FSDEPID
+D10 ANN
+S P ANFIS
+-7
+10
+1 5 10 15
+Frequency (Hz)
+(b)
+)
+z
+H 0
+4/10
+-c
+e
+s
+2m
+( n o10 -2
+ita
+re
+le
+c
+c -4
+A10
+y
+d
+o
+B
+fo -6
+D10
+S FSDEPID T1FLC T2FLC ANN ANFIS
+P
+1 5 10 15
+Frequency (Hz)
+(c)
+Figure 3.25 Comparison of PSD of body acceleration - random input (a)
+FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+0
+ANN and ANFIS controllers (c) All controllers
+3
+1
+
+104
+Table 3.4 RMS values of the time responses of quarter car model with
+random input
+Sprung Mass Body Suspension Tyre
+Controller Displacement Acceleration Deflection Deflection
+x10-3 (m) x10-3(m/s2) x10-3(m) x10-3(m)
+FSDEPID 1.845 865.0 20.46 16.71
+T1FLC 4.487 1477.0 13.09 7.46
+T2FLC 3.282 1329.0 14.07 8.55
+ANN 1.776 1142.9 13.34 7.481
+ANFIS 1.602 604.25 19.29 16.18
+Figure 3.21- Figure 3.25 show the simulation results with random
+road input disturbance and the corresponding RMS values are tabulated in
+Table 3.4. ANN and ANFIS controllers are working well in reducing the peak
+values of the body acceleration and are shown in Figure 3.21. T1FLC and
+T2FLC produces more sprung mass displacement as shown in Figure 3.22
+compared to other controllers. Suspension deflection shown in Figure 3.23
+and tyre deflection shown in Figure 3.24 with the ANN controller are less
+than as that with FSDEPID controller. The ANN and ANFIS controllers
+exhibit good PSD in the low frequency region as shown in Figure 3.25
+compared to FSDEPID controller when subjected to random kind of road
+input. The ANFIS controller reduces the RMS value of body acceleration by
+59.09%, 54.53%, 47.13% and 30.14% compared to T1FLC, T2FLC, ANN
+and FSDEPID controllers respectively.
+0
+4
+1
+
+105
+ Trapezoidal Input
+1 FSDEPID
+0.8 T1FLC
+T2FLC
+0.6
+2c )
+e s 0.4
+/m
+( n 0.2
+o
+ita
+0
+re
+le c-0.2
+cA
+y-0.4
+d
+o
+B-0.6
+-0.8
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+FSDEPID
+1
+ANN
+0.8 ANFIS
+2)
+c 0.6
+e
+s
+/m 0.4
+(
+n 0.2
+o
+ita
+0
+re
+le-0.2
+c
+c
+A-0.4
+y
+d-0.6
+o
+B
+-0.8
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+1 FSDEPID
+0.8 T1FLC
+T2FLC
+0.6
+2c ) ANN
+e s 0.4 ANFIS
+/m
+(
+n
+0.2
+o
+ita 0
+re
+le-0.2
+c
+c
+A-0.4
+y
+d o-0.6
+B
+-0.8
+-1
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.26 Comparison of body acceleration - trapezoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+ANN and ANFIS controllers (c) All controllers 0
+5
+1
+
+106
+-3
+x 10
+20
+FSDEPID
+18 T1FLC
+16 T2FLC
+)m
+(
+tn14
+e
+m
+e12
+c
+a
+lp
+s10
+iD
+s sa 8
+M
+g 6
+n
+u
+rp 4
+S
+2
+0
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+-3
+x 10
+20
+FSDEPID
+ANN
+)m
+15 ANFIS
+(
+tn
+e
+m
+e
+c a10
+lp
+s
+iD
+s s 5
+a
+M
+g
+n
+u
+rp 0
+S
+-5
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+-3
+x 10
+20
+FSDEPID
+T1FLC
+)m T2FLC
+( tn 15 ANN
+e m ANFIS
+e
+c a10
+lp
+s
+iD
+s
+sa 5
+M
+g
+n
+u
+rp
+S 0
+-5
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.27 Comparison of sprung mass displacement - trapezoidal
+input (a) FSDEPID controller, T1FLC and T2FLC (b)
+FSDEPID, ANN and ANFIS controllers (c) All controllers
+0
+6
+1
+
+107
+0.02
+FSDEPID
+0.015 T1FLC
+T2FLC
+0.01
+)m
+(
+n 0.005
+o
+itc
+e lfe 0
+D
+n o-0.005
+is
+n
+e p -0.01
+s
+u
+S
+-0.015
+-0.02
+-0.025
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+0.02
+FSDEPID
+0.015 ANN
+ANFIS
+0.01
+)m
+(
+n 0.005
+o
+itc
+e lfe 0
+D
+n o-0.005
+is
+n
+e p -0.01
+s
+u
+S
+-0.015
+-0.02
+-0.025
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+0.02
+0.015
+)m 0.01
+(
+n o 0.005
+itc
+e lfe 0
+D
+n-0.005
+o
+is
+n
+e p -0.01 FSDEPID
+s
+u S-0.015 T1FLC
+T2FLC
+-0.02 ANN
+ANFIS
+-0.025
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.28 Comparison of suspension deflection - trapezoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+0
+ANN and ANFIS controllers (c) All controllers
+7
+1
+
+108
+-3
+x 10
+4
+FSDEPID
+3 T1FLC
+T2FLC
+2
+)m
+( n 1
+o
+itc
+e 0
+lfe
+D
+e-1
+ry
+T
+-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(a)
+-3
+x 10
+5
+FSDEPID
+4 ANN
+ANFIS
+3
+)m
+2
+(
+n
+o 1
+itc
+e
+lfe 0
+D
+e-1
+ry
+T
+-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(b)
+-3
+x 10
+4 FSDEPID
+T1FLC
+3 T2FLC
+ANN
+) m 2 ANFIS
+(
+n
+o 1
+itc
+e lfe 0
+D
+e-1
+ry
+T
+-2
+-3
+-4
+0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+Time (sec)
+(c)
+Figure 3.29 Comparison of tyre deflection - trapezoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+ANN and ANFIS controllers (c) All controllers 0
+8
+1
+
+109
+0 FSDEPID
+10
+)z T1FLC
+H
+4/ T2FLC
+-c e s10 -2
+2m
+(
+n
+o ita10 -4
+re
+le
+c
+c
+A -6
+y10
+d
+o
+B
+fo
+D10
+-8
+S
+P
+-10
+10
+1 5 10 15
+Frequency (Hz)
+(a)
+0
+10
+FSDEPID
+)z ANN
+H
+4 -c / 10 -2 ANFIS
+e
+s
+2m
+(
+n
+o -4
+ita10
+re
+le
+c
+c
+A
+y d10 -6
+o
+B
+fo
+D
+S -8
+P10
+1 5 10 15
+Frequency (Hz)
+(b)
+0 FSDEPID
+)z 10 T1FLC
+H
+4/ T2FLC
+-c
+e s10 -2 ANN
+2m ANFIS
+(
+n
+o ita10 -4
+re
+le
+c
+c A -6
+y
+10
+d
+o
+B
+fo -8
+D10
+S
+P
+-10
+10
+1 5 10 15
+Frequency (Hz)
+(c)
+Figure 3.30 Comparison of PSD of body acceleration - trapezoidal input
+(a) FSDEPID controller, T1FLC and T2FLC (b) FSDEPID,
+0
+ANN and ANFIS controllers (c) All controllers
+9
+1
+
+110
+Table 3.5 RMS values of the time responses of quarter car model with
+trapezoidal input
+Sprung Mass Body Suspension Tyre
+Controller Displacement Acceleration Deflection Deflection
+x10-3 (m) x10-3(m/s2) x10-3(m) x10-4(m)
+FSDEPID 7.664 92.61 10.47 9.58
+T1FLC 8.041 158.4 4.666 5.359
+T2FLC 7.241 122.7 5.735 5.986
+ANN 7.126 156.2 4.643 5.380
+ANFIS 7.517 89.78 10.563 9.512
+Figure 3.25 - Figure 3.30 show the simulation results with trapezoidal
+road input disturbance and the corresponding RMS values are tabulated in Table
+3.5. Even though the ANFIS and FSDEPID controllers reduce the peak value
+of body acceleration as shown in Figure 3.26 with trapezoidal kind of road
+disturbances, the T1FLC and T2FLC produce good PSD of body acceleration
+in the low frequency region as shown in Figure 3.30. The sprung mass
+displacement is reduced as shown in Figure 3.27 with ANFIS and FSDEPID
+controllers. Among the designed controllers, the ANFIS and FSDEPID
+controllers produce more suspension deflection as shown in Figure 3.28
+where as T1FLC and T2FLC produce less tyre deflection as shown in Figure
+3.29. From Table 3.5, it is clear that the RMS value of body acceleration is
+reduced well with the ANFIS controller and the % of reduction is 43.32,
+26.83, 42.52 and 3.06 compared to T1FLC, T2FLC, ANN and FSDEPID
+controllers respectively.
+From all the simulation results it is clear that the designed ANFIS
+controller is robust and producing the optimum results with different kind of
+road disturbances. ANFIS controller performs better than the FSDEPID
+controller which works better than other controllers in reducing the body
+1
+acceleration and in enhancing the travel comfort. 0
+1
+
+111
+3.7 CONCLUSION
+This chapter discussed the design of T1FLC, T2FLC, ANN and
+ANFIS controllers for QC active suspension system. The data required for the
+training of ANN and ANFIS controllers have been taken from the system with
+FSDEPID controller which improves the travelling comfort to a great extend.
+First T1FLC and T2FLC are designed with same rule base and their
+performances are compared with as that of the FSDEPID controller. From the
+MATLAB simulation results, it is found that the FSDEPID controller
+enhances the travel comfort compared with both of them and then the data
+driven approaches like ANN and ANFIS controllers are designed and their
+performance are compared. Both the controllers are working well and among
+them ANFIS controller performs well in attaining the goal. The intelligent
+controllers are proved to be robust enough, having adaptability with
+generalization ability for quarter car active suspension system. It is necessary
+to test the capability of the controller with increased dynamics.
+1
+1
+1

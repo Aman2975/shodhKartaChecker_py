@@ -1,0 +1,594 @@
+Effective Learning and Classification using Random Forest Algorithm
+CHAPTER 3
+HHeeuurriissttiiccss BBaasseedd IImmpprroovveemmeennttss
+aanndd DDiissjjooiinntt PPaarrttiittiioonniinngg AApppprrooaacchh
+A Random Forest classifier based on the concept of ensemble consists of multiple
+classifiers. Hence, the time required to learn for such a classifier is more as compared
+to the one which uses a single classifier. To address this issue, we researched some
+heuristic based methods to improve the learning of ensemble based Random Forest
+classifiers. As part of this research work, we performed few experiments by making
+use of disjoint partitions of datasets to generate base decision trees, controlling depth
+of individual decision trees, and reducing the size of attribute set for selection of split
+at each node. Out of the two experiments that we carried out, we found that the
+empirical results of one experiment were encouraging and that of the other
+experiment were discouraging.
+For both the experiments, we used the datasets from UCI Machine Learning
+repository [3]. Each dataset is divided into training set (2/3rd) and test set (1/3rd). We
+recorded the accuracy with varying number of trees from 50 to 300 in steps of 50,
+compared the results with original Random Forest classifier from Weka tool [82].
+In this chapter, we present these experiments and their results and show how our
+research work contributes to the improvement of learning time of ensemble based
+Random Forest classifier.
+37
+
+Effective Learning and Classification using Random Forest Algorithm
+3.1 Heuristic Based Improvements
+3.1.1 Experiment 1
+Controlling the depth of base decision trees by avoiding repetitive selection of attributes
+In original Random Forest, for base decision trees, at each node, (cid:1865) attributes out of
+total m attributes are selected. The best split among these attributes is decided by using
+the Gini index as attribute evaluation measure. This process gets repeated at every node
+and hence the number of attributes has no control over the depth of the decision tree. The
+depth of a decision tree is governed by the parameter nodesize . A node is treated as a
+leaf node if it has nodesize instances, and a default value for nodesize is considered as
+5. Brieman stated that this type of tree creation reduces biasing. We have experimented to
+control this depth of individual base tree through attribute selection process. Once an
+attribute is selected at a node, it is discarded from the entire set of attributes. Hence, there
+is no repetitive selection of attributes. This process stops the tree creation when every
+attribute is selected once. This leads to the base trees of reduced depth. Experimental
+Protocol 1 given below explains the experimental process in algorithmic form.
+Algorithm 3.1 Experimental protocol 1
+A {a , a , , a } is set of m attributes
+1 2 m
+1. for each tree creation
+2. repeat
+3. Let k = (cid:1865)
+4. Randomly select k attributes from set A
+5. a best split out of k attributes
+k
+6. Split the node on a
+k
+7. Remove a from attribute set A
+k
+8. until end of tree creation
+9. end for
+10. end Algorithm
+38
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 3.1: Comparison of % Accuracy values for Random Forest and Experiment 1
+%Accuracy %Accuracy %Accuracy %Accuracy %Accuracy %Accuracy
+Dataset (50 trees) (100 trees) (150 trees) (200 trees) (250 trees) (300 trees)
+RF Exp1 RF Exp1 RF Exp1 RF Exp1 RF Exp1 RF Exp1
+Car 94.09 73.26 94.09 71.52 92.53 70.65 94.44 72.39 93.92 70.65 91.31 68.05
+Hypothyroid 99.2 93.79 99.52 93.95 99.28 93.15 99.44 93.87 99.44 94.51 99.2 94.51
+Kr vs Kp 98.59 90.23 99.24 93.7 99.06 94.17 99.43 90.89 98.77 93.89 98.49 94.92
+Letter 95.76 55.17 95.87 55.14 95.79 56.28 96 53.81 96.02 53.6 95.99 54.89
+Musk 2 98.81 97.81 99.72 98.49 98.63 98.04 99.04 98.45 99.27 98.22 99.4 98.22
+Onehr 96.68 96.8 97.15 97.15 97.51 97.51 96.56 96.56 95.97 95.97 97.15 97.15
+Segment 97.4 93.89 97.01 78.7 97.4 92.33 97.53 93.11 98.05 92.85 98.18 93.37
+Soybean 92.51 85.9 92.07 88.1 93.83 88.54 94.27 94.71 92.07 87.22 92.07 89.42
+Spambase 95.17 93.28 95.1 92.49 96.6 94.19 95.69 92.04 96.08 93.41 96.34 94.06
+Vehicle 72.69 67.73 69.85 64.18 75.88 69.85 78.36 71.27 72.69 70.56 72.69 67.37
+Audiology 70.66 56 77.33 65.33 77.33 62.66 74.66 72 74.66 57.33 68 48
+Breast 73.68 71.57 73.68 77.89 71.57 66.31 72.63 67.36 74.73 67.36 75.78 77.89
+cancer
+Ionosphere 90.59 92.3 94.87 94.87 92.3 91.45 96.58 96.58 93.16 94.01 94.87 94.87
+Sonar 76.81 78.26 79.71 76.81 85.5 84.05 85.5 84.05 78.26 81.15 81.15 84.05
+Vote 95.86 93.1 93.79 92.41 96.55 95.86 95.86 95.86 96.55 94.48 97.24 94.48
+The accuracy of the original Random Forest and that of Experiment 1 are recorded in
+Table 3.1. The values recorded in the Table 3.1 above show that Experiment 1 gives low
+accuracy as compared to the original Random Forest classifier for almost all datasets
+under experimentation.
+39
+
+Effective Learning and Classification using Random Forest Algorithm
+3.1.2 Experiment 2
+Heuristic approach to select subset of attributes at each node to generate base decision
+trees
+As per Brieman, Random Forest classifiers give good accuracy if the base decision
+trees are less correlated. Also, Brieman proved empirically in his paper [18] that
+increasing the number of attributes (for deciding best split) at each node does not increase
+strength. The strength remains almost constant after a value of 4, but it increases
+correlation. Hence, in our experiment, we tried to select less correlated features by taking
+smaller subsets of attributes. A heuristic for this is to have different subsets of attributes
+for selection at each node. To achieve a balance between strength and correlation, at each
+node creation, we randomly took subset of attributes as (2/3*m) where m is total number
+of attributes. Then we selected (cid:1865) attributes from this subset, as done in original
+Random Forest. In this way, we selected attributes at each node from different subsets,
+with probability that (cid:1865) attributes at each node will be different, though they are not
+disjoint. This leads to more diverse tree creation in Random Forest which can improve
+accuracy.
+Experimental Protocol 2 given below explains the experimental process in algorithmic
+form. Table 3.2 shows the results of this experiment for a few datasets. These results
+show that for majority of the datasets, the % accuracy values are comparable with the
+accuracy of original Random Forest. Figure 3.1a and 3.1b presents comparative graphs of
+Random Forest and Experiment 2 for some of the datasets under this experimentation.
+The graphs depict that for Letter, Soybean, and Spambase datasets, the accuracy values of
+Experiment 2 are slightly higher than that of original Random Forest classifier. For
+Onehr, Breast cancer and Audiology datasets, the accuracy values are almost same with
+that of original Random Forest classifier. Figure 3.2 presents bar graph showing
+comparative accuracy of Random Forest classifier with Experiment 2 for all the dataset
+under experimentation. The graph presents this comparison at 150 trees in the original
+Random Forest and in Experiment 2. Out of 21 datasets under experimentation, the
+results of Experiment 2 are either same or greater for 15 datasets.
+40
+
+Effective Learning and Classification using Random Forest Algorithm
+Algorithm 3.2 Experimental protocol 2
+M Total number of attributes of dataset D
+A {a , a , , a }is set of attributes for dataset D
+1 2 m
+N total number of trees in Random Forest
+1. p = 2/3*m
+2. for i= 1 to n
+3. generate base decision tree T with following steps
+i
+4. for each node in base tree T
+i
+5. A1 = (a , a , , a ), attributes randomly selected from attribute set A
+1 2 p
+6. k = (cid:1865)
+7. Randomly select k attributes from A
+i
+8. Decide best split on these attributes
+9. Generate decision tree
+10. end for
+11. end for
+12. end Algorithm
+41
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 3.2: Comparison of % Accuracy values for Random Forest and Experiment 2
+Dataset %Accuracy %Accuracy %Accuracy %Accuracy %Accuracy %Accuracy
+(50 trees) (100 trees) (150 trees) (200 trees) (250 trees) (300 trees)
+RF Exp2 RF Exp2 RF Exp2 RF Exp2 RF Exp2 RF Exp2
+Anneal 99.66 98.99 100 99.66 98.99 98.99 99.66 99.66 99.33 99.33 100 100
+Car 94.27 81.77 94.27 83.5 92.53 84.37 94.09 83.68 93.22 83.33 94.27 87.15
+Credit g 74.77 74.77 75.67 72.67 75.07 76.87 77.17 78.07 76.27 76.27 75.97 75.075
+Hypothyroid 99.28 98.17 99.12 98.56 98.96 95.06 99.52 98.01 99.52 97.13 99.36 97.05
+Kr vs kp 98.49 98.02 99.34 98.68 98.96 98.77 97.57 98.4 99.24 98.96 98.77 98.3
+letter 95.82 95.91 95.69 95.93 95.99 96.36 96.2 96.39 95.69 96.12 96.27 96.42
+Musk 2 99.27 97.99 99.49 98.63 99.09 99.54 99.31 98.99 99.13 99.09 99.13 98.9
+Onehr 96.56 96.56 96.92 96.92 97.04 97.04 96.92 96.92 97.51 97.51 97.04 97.04
+Segment 97.79 97.66 98.31 98.57 98.31 98.18 98.31 98.44 98.05 97.92 97.4 97.27
+Sick 97.77 96.89 97.69 96.34 98.24 97.29 98.72 97.61 98.01 96.49 98.17 96.73
+Soybean 91.62 92.07 90.3 90.3 92.95 94.71 93.39 94.27 90.3 89.86 91.18 92.07
+Spambase 94.97 94.52 95.49 95.23 95.1 95.43 95.89 96.47 95.04 95.23 94.84 94.84
+Vehicle 73.04 73.04 74.11 75.53 76.95 74.11 71.98 74.11 75.17 75.88 74.82 74.46
+Vowel 96.36 94.54 96.96 96.66 97.27 96.96 93.33 94.24 98.48 98.78 96.66 96.36
+waveform 85.11 84.87 85.47 85.71 85.83 86.07 85.89 86.01 84.45 84.69 85.29 85.47
+Audiology 73.33 77.33 76 76 66.66 69.33 66.66 68 73.33 74.66 57 59
+Breast Cancer 66 68 67.36 70.52 75.78 75.78 66.31 67.36 72.63 71.57 62.1 63.15
+Ionosphere 91.45 92.3 94.01 94.01 92.3 91.45 94.01 94.87 93.16 94.01 94.01 94.01
+Musk 1 87.34 86.07 93.03 93.67 95.56 96.83 92.4 94.3 96.2 96.2 94.3 92.4
+Sonar 84.05 82.6 88.4 86.95 84.05 86.95 88.4 88.4 82.6 78.26 85.5 85.5
+Vote 96.55 96.55 93.79 94.48 96.55 96.55 95.17 95.17 94.48 93.79 96.55 96.55
+42
+
+Effective Learning and Classification using Random Forest Algorithm
+96.6
+96.4
+96.2
+96
+95.8
+95.6
+95.4
+95.2
+50 100 150 200 250 300
+Figure 3.1a: Comparative accuracy of Random Forest classifier and Experiment 2
+43
+ycaruccA%
+Letter dataset
+RF EXP2
+Number of trees
+96
+94
+92
+90
+88
+86
+50 100 150 200 250 300
+ycaruccA
+%
+Soybean dataset
+RF EXP2
+Number of trees
+97.6
+97.4
+97.2
+97
+96.8
+96.6
+96.4
+96.2
+96
+50 100 150 200 250 300
+ycaruccA
+%
+Onehr dataset
+RF EXP2
+Number of trees
+
+Effective Learning and Classification using Random Forest Algorithm
+80
+70
+60
+50
+40
+30
+20
+10
+0
+50 100 150 200 250 300
+Figure 3.1b: Comparative accuracy of Random Forest classifier and Experiment 2
+44
+ycaruccA
+%
+Breast Cancer dataset
+RF EXP2
+Number of trees
+97
+96.5
+96
+95.5
+95
+94.5
+94
+93.5
+50 100 150 200 250 300
+ycaruccA
+%
+Spambase dataset
+RF EXP2
+Number of trees
+90
+80
+70
+60
+50
+40
+30
+20
+10
+0
+50 100 150 200 250 300
+ycaruccA
+%
+Audiology dataset
+RF EXP2
+Number of trees
+
+Effective Learning and Classification using Random Forest Algorithm
+120
+100
+80
+60
+40
+20
+0
+Figure 3.2: Comparison of % Accuracy at 150 trees for RF and Experiment 2 for all datasets
+3.1.3 Comments on Heuristic Based Improvements
+The aim of Experiment 1 was to limit the depth of each tree by avoiding repetitive
+selection of attributes in generating base decision trees. The empirical results show that
+this experiment does not give good results. The reason may be that reducing the depth
+increases bias and does not yield sufficient learning of the decision tree. Another reason
+is that at the deeper levels of tree creation, limited attributes are available. The attributes
+available at those nodes may not be generating pure partitions and hence reducing the
+overall classification capability of the decision tree.
+Experiment 2 gives good results for those datasets where number of attributes is
+moderate (i.e. in the range 10-50). With datasets having large number of attributes, the
+results are not good because selecting 2/3*m gives a subset of large size, which reduces
+strength and increases correlation. The future work in this direction is to test subsets of
+(1/2*m) or (1/3*m) for large datasets. The results of this experiment do not get affected
+by the number of classes. The bar-graphs in Figure 3.2 show that for 71% of total
+readings, our results are either the same or better than that of the original Random Forest.
+In conclusion, the results of Experiment 1 are discouraging and no further work in that
+direction is recommended. The results of Experiment 2 are encouraging and with further
+work in this direction, we have evolved a new approach for Random Forest classifiers
+which is explained in the next section.
+45
+seert
+051
+ta
+ycaruccA
+%
+RF Exp2
+Datasets
+
+Effective Learning and Classification using Random Forest Algorithm
+3.2 Disjoint Partitioning approach
+To improve the learning time of a Random Forest classifier and yield increased
+accuracy as compared to the original Random Forest, we decided to research and propose
+a new approach, called Disjoint Partitioning approach, for generation of trees in a
+Random Forest. In our approach, we focused on generating trees which will learn from
+less number of training samples, while taking care that the overall accuracy of the
+Random Forest classifier is not affected. Note that the overall accuracy of a Random
+Forest classifier can be increased by generating more diverse trees. To achieve both these
+objectives, we decided to induce the base decision trees on totally disjoint sets of data
+samples. For this, we generated disjoint partitions of original dataset, i.e. for each tree we
+selected a fixed number of samples from original dataset without replacement. The size
+of each partition was kept the same and was decided by the number of trees in the forest.
+With this, we tried to achieve maximum diversity with respect to the training samples.
+Though each tree got less number of samples here, the sample set for learning any two
+trees was entirely different, and hence, the trees were less correlated. Another
+improvement that we did related to diversity was to select less correlated attributes for
+generating base decision trees. As per Brieman, Random Forest classifiers give good
+accuracy, if the base decision trees are less correlated. Also, Brieman proved empirically
+in his paper [18] that increasing the number of attributes at each node (for deciding best
+split) does not increase the strength. The strength remains almost constant after a value of
+4, but it increases correlation. Hence, we tried to select less correlated attributes by taking
+the subsets of attributes. A heuristic for this is to have different subsets of attributes for
+best split selection at each node. To achieve a balance between strength and correlation,
+at each node creation, we randomly took subsets of total m attributes as (2/3*m) and
+(1/3*m). We then selected (cid:1865) attributes from this subset as it is done in the original
+Random Forest. In this way, we selected attributes at each node from different subsets
+with a good possibility that (cid:1865) attributes at each node will be different, though not
+disjoint. In this manner, our approach leads to more diverse tree creation in Random
+Forest with efficient learning. Figure 3.3 shows the system architecture of our Disjoint
+46
+
+Effective Learning and Classification using Random Forest Algorithm
+Partitioning approach. Algorithm 3 given below explains this process of Disjoint
+Partitioning approach.
+Less
+Attribute
+correlated
+set
+Disjoint partitions
+attributes
+P
+1
+Generation
+Random
+Training P 2 of
+Forest
+dataset Decision classifier
+P 3 trees
+P
+n
+Figure 3.3: System architecture for Disjoint Partitioning approach
+We compared the original Random Forest and that generated by the Disjoint
+Partitioning approach for learning time and accuracy. All the datasets used for this
+comparison were taken from UCI machine learning repository [3]. We found that our
+approach works well on datasets which are imbalanced in nature (especially datasets from
+medical diagnosis field). To further verify our observation, we generated two synthetic
+datasets of imbalanced nature by using Agrawal generator from weka tool [74]. Table 3.3
+gives the details of datasets for which the results are presented. For every dataset, we
+varied the number of trees in Random Forest from 2 to 10. We did so because for datasets
+of moderate size, generating more number of disjoint partitions from dataset will affect
+learning negatively. Also, learning of Random Forest will be efficient, if it contains less
+number of trees. For each case, we also recorded the time taken to build Random Forest.
+To ensure that the accuracy achieved with the Disjoint Partitioning approach is
+comparable to that of the original Random Forest, the original Random Forest
+classification algorithm is run by varying the number of trees from 2 to 100. For the
+original Random Forest, the maximum accuracy value obtained, number of trees for
+47
+
+Effective Learning and Classification using Random Forest Algorithm
+Algorithm 3.3 Disjoint Partitioning approach
+Input:
+N: Size of training dataset D
+A: Attribute space (A , A , , A )
+1 2 m
+m: Total number of attributes of training data set
+n: Total number of trees to be generated in Random Forest
+t: Size of each partition
+nodesize: size of leaf node
+// tree creation stops when nodesize records are remaining in the node
+Output:
+A Random Forest R
+10. t = N/n
+11. q = 2/3*m or 1/3*m
+12. for i = 1 to n do
+13. Randomly sample t instances from D without replacement to generate partition P
+i
+14. Discard these t instances from D
+15. end for
+16. for i = 1 to n do
+17. generate base decision tree T using following steps
+i
+18. for each node in T
+i
+19. select subset of attributes Anew = (A , A , , A ) randomly without replacement
+i 1 2 q
+from attribute space A
+20. k = (cid:1865)
+21. Select k attributes from Anew randomly without replacement
+i
+22. decide best split on these k attributes
+23. end for
+24. end for //loop ends at stopping criterion i.e. nodesize
+25. end Algorithm
+getting maximum accuracy, and time taken for the same is recorded. Readings were taken
+for the Disjoint Partitioning approach with attribute subset as (1/3*m) - called DP (1/3)
+and with attribute subset as (2/3*m) called DP (2/3), where m is total number of
+attributes.
+These experiments were carried out using Weka tool with 10 fold cross-validation.
+Readings for the time taken to learn the forest are in seconds. With weka tool, we were
+able to record time up to millisecond level. Hence, the time values below milliseconds
+were recorded as 0.
+48
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 3.3 gives the details of datasets used for this experiment. Table 3.4 gives the
+readings for maximum % Accuracy and Learning Time for these datasets. It also contains
+the number of trees for which the maximum accuracy was achieved. The experimental
+results show that with the Disjoint Partitioning approach, Random Forest learns in less
+time and has at least the same or increased accuracy as that of the original Random
+Forest.
+Table 3.3: Details of datasets for Disjoint Partitioning approach
+Number of Number of Number Percentage
+Dataset Instances Attributes of Classes of Imbalance
+Breast Cancer 286 9 2 29%
+Haberman 306 3 2 26%
+*POP data 90 8 3 2% , 26%
+Onehr 2536 72 2 3%
+Synthetic1 500 9 2 1.6 %
+Synthetic2 5000 9 2 1.7%
+Table 3.4: Comparison of maximum % Accuracy, Number of trees to achieve maximum
+accuracy, and Learning time of Random Forest with DP (1/3) and DP (2/3) approaches
+Dataset % Accuracy Number of Trees Learning Time (in seconds)
+RF DP(1/3) DP(2/3) RF DP(1/3) DP(2/3) RF DP(1/3) DP(2/3)
+Breast Cancer 70.97 72.02 69.23 61 2 12 1.03 0 0.016
+Haberman 66.99 71.24 71.24 2 3 3 0 0 0
+POP data 66.33 67.77 68.88 2 4 11 0.02 0 0.015
+Onehr 97.14 97.23 97.2 4 17 7 0.56 0.062 0.078
+Synthetic1 98.4 98.4 98.8 2 2 2 0.02 0 0.015
+Synthetic2 98.7 98.34 98.48 30 5 5 0.84 0.031 0.032
+In table, 0 indicates time recorded is less than milli-seconds
+DP(1/3) Disjoint Partitioning approach with (1/3*m) attribute subset
+DP(2/3) Disjoint Partitioning approach with (2/3*m) attribute subset
+49
+
+Effective Learning and Classification using Random Forest Algorithm
+74
+72
+70
+68
+66
+64
+62
+1 2 3 4 5 6 7 8 9 10
+Figure 3.4: Comparison of % Accuracy of Random Forest, DP (1/3) and DP (2/3)
+50
+ycaruccA
+%
+Breast Cancer dataset
+Number of trees
+RF DP(1/3) DP(2/3)
+97.3
+97.2
+97.1
+97
+96.9
+96.8
+96.7
+96.6
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+ycaruccA
+%
+Onehr dataset
+Number of trees
+RF DP(1/3) DP(2/3)
+72
+70
+68
+66
+64
+62
+60
+58
+1 2 3 4 5 6 7 8 9 10
+ycaruccA%
+Haberman dataset
+Number of trees
+RF DP(1/3) DP(2/3)
+
+Effective Learning and Classification using Random Forest Algorithm
+0.035
+0.03
+0.025
+0.02
+0.015
+0.01
+0.005
+0
+2 3 4 5 6 7 8 9 10
+Figure 3.5: Comparison of Learning time of Random Forest, DP (1/3) and DP (2/3)
+51
+)sdnoces
+ni(
+emit
+gninraeL
+Breast cancer dataset
+Number of trees
+RF DP(1/3) DP(2/3)
+2.5
+2
+1.5
+1
+0.5
+0
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+)sdnoces
+ni(
+emit
+gninraeL
+Onher dataset
+Number of trees
+RF DP(1/3) DP(2/3)
+0.06
+0.05
+0.04
+0.03
+0.02
+0.01
+0
+1 2 3 4 5 6 7 8 9 10
+)sdnoces
+ni(
+emit
+gninraeL
+Haberman dataset
+Number of trees
+RF time (seconds) DP time(1/3) DP time(2/3)
+
+Figure 3.4 pr
+LLearning time
+unnder our exp
+%% Accuracy a
+100
+80
+60
+40
+20
+0
+Figur
+F
+ycaruccA
+%
+100
+80
+60
+40
+20
+0
+ycaruccA
+%
+Effective Learning and Claassification ussing Random Forest Algorithm
+resents the ggraphs for %% Accuracyy and Figuree 3.5 presentts the graphhs for
+e values for Random Foorest, DP (1//3) and DP ((2/3) for somme of the dattasets
+perimentatioon. Figure 3.6 and Figuree 3.7 presennt the comparrative analyssis of
+and Learningg time for alll the three appproaches foor all datasetts respectiveely.
+Maximum %AAccyracy for all approaches
+RF
+DP(1/3)
+DP(2/3)
+Datasets
+re 3.6: Compparison of maxximum % Accuracy of Ranndom Forest, DP (1/3)
+and DP (2//3)
+Maximum %AAccyracy for alll approaches
+RF
+DP(1/3)
+DP(2/3)
+Datasets
+Figure 3.7: CComparison off Learning timme of Randomm Forest, DP (1/3)
+and DP (2//3)
+52
+
+Effective Learning and Classification using Random Forest Algorithm
+3.3 Summary on Heuristic Based Improvements and Disjoint Partitioning Approach
+The heuristic based approaches presented in this part of our research work were carried
+out with a goal to achieve effective learning for Random Forest classifiers. With all the
+presented experiments, we tried to achieve learning of base decision trees with either less
+number of instances or less number of attributes. This helped in reducing the learning
+time of individual trees, and in turn, the entire forest. The encouraging results of our
+heuristic based experiments motivated us to undertake further research in this direction,
+and helped us propose the Disjoint Partitioning approach for Random Forest classifiers.
+We showed that this approach gives encouraging results for datasets that are imbalanced
+in nature and have binary classification. It reduces learning time, while achieving
+comparable accuracy as that of the original Random Forest classifier. With this approach,
+the improvement achieved in learning time is in the range of 20 milliseconds to 1030
+milliseconds for the datasets under experimentation.
+53

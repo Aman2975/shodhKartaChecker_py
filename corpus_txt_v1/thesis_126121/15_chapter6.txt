@@ -1,0 +1,1082 @@
+Chapter 6
+Strength measurement of CAPStrengthm v1.0
+As mentioned in the previous Chapter 4, proposed and developed system,
+ CAPStrengthm v1.0 measures strength of TBC depending upon recognition rate and
+segmentation rate of the system which is based on parameters extorted from the
+Feature extractor. In this chapter, we report on experiments of character recognition
+algorithms with reference to accuracy and the time required for recognizing the
+characters using known five different fonts, unknown fonts and handwritten data. The
+chapter presents performance evaluation of CAPStrengthm v1.0 with functionality
+integration of CAPTCHA strength measurement module (CSMM) and Feature
+extractor on dataset of 2800 TBC images gathered from various CAPTCHA provider
+websites, Indian and non-Indian well known website users. The performance of
+CAPStrengthm v1.0 is evaluated with existing tools reported in literature.
+6.1 Recognition rate of CAPStrengthm v1.0
+The recognition rate of CAPStrengthm v1.0 is defined as the number of characters
+correctly recognized by the system in a desired order and is calculated as mentioned in
+equation 6.1.
+( )
+(6.1)
+The CAPTCHA Recognizer is responsible to defeat the anti-character recognition
+techniques such as multiple fonts, combination of lower case, upper case and digits
+and in turn to recognize the segmented characters received from CAPTCHA
+Segmenter. Thus, it is one of the key components in the process of calculation of
+recognition rate of CAPStrengthm v1.0.
+6.1.1 CAPTCHA Recognizer
+There exist several different techniques for recognizing characters. The exhaustive
+literature of character recognition implies online and offline character recognition
+methods [53]. The offline methods use Clustering, Feature extraction, and Pattern
+matching [44] [23] [59]. An algorithm that implements classification, especially in a
+concrete implementation is known as a classifier. The main driving force behind
+117
+
+Artificial Neural Network (ANN) research is the desire to create a machine that works
+similar to the manner our own brain works. The artificial neural networks have the
+ability to learn from examples, which makes them very flexible and powerful
+[54][39][11] [40]. The following sub-sections implements character recognition
+algorithms to evaluate their performance so as to find the best algorithm for
+CAPTCHA Recognizer.
+6.1.2 Feature extraction algorithm [22]
+In Feature extraction algorithm, programmers must manually determine the properties
+they feel important. Some examples of properties are height, number of holes,
+maximum number of white-black transitions, nature of vertical stroke, aspect ratio,
+standard deviation, etc. [22]. Zoning involves the division of the character into smaller
+fragment of areas (zones) [39]. The black pixels in each zone are counted and
+accumulating or averaging the profiles in each zone extracts features. The features
+extracted here are mean value, 8 values for horizontal zone mean, 8 values for vertical
+zone mean, 8 horizontal zone pixel counts and 8 vertical zone pixel counts. After the
+input character is binarized and preprocessed, the features of the input character are
+found. In statistics and probability theory, standard deviation shows how much
+variation or dispersion exists from the average (mean or expected value). Recognition
+is done using standard deviation. A low standard deviation indicates that the data
+points tend to be very close to the mean, whereas high standard deviation indicates that
+the data points are spread out over a large range of values [24].
+For recognition, we have used the standard deviation along x-axis and y-axis to
+compare primary features that represent the character properties. This value helps us to
+know the visual appearance of the character. The functional diagram of Feature
+extraction algorithm is as shown in Figure 6.1 and steps are as follows:
+1) Calculate the mean p1 of input character.
+2) Calculate the mean p2 of current stored character in database to be compared.
+3) Calculate variance as given by equation 6.2.
+( ) ( ) ( ) (6.2)
+4) Calculate variance of current character in database with input character for all 8
+horizontal zone means and 8 vertical zone means.
+5) Calculate variance of current character in database with input character for 8x8
+zones pixel counts.
+6) Sum the variance obtained from step 2, 3 and 4.
+118
+
+7) Repeat the above steps 2 to 5 for all stored characters in database.
+8) The character with the minimum variance with input character is the
+recognized character.
+The parameters of one character class are estimated from the samples of its own
+character types. Thus, the classifier used in this algorithm is parametric statistical
+classifier.
+Features
+1. Character Mean
+2. 8 Hori. Zone Means
+Classifier
+Feature Output
+Extractor Character
+3. 8 Vert. Zone Means
+P re processor
+4. 8 Hori. Zone Pix Counts F
+w
+i
+i
+n
+th
+d
+e
+V
+a
+a
+c
+r
+h
+ia
+C
+ti
+h
+o
+a
+n
+r in
+M in Vari.
+DB
+5. 8 Vert. Zone Pix Counts
+Character
+Database
+Figure 6.1: Functional diagram of Feature extraction algorithm
+6.1.3 Graph matching algorithm [8]
+A Graph matching algorithm uses structural features of character. It is recognition
+method which considers relation of position and structural features. The features
+extracted are mean value, end points and branch points. The algorithm first finds
+primary features such as end points and branch points. If the primary features match,
+the method compares the secondary features viz. distance between the branch points
+and end points by determining position information of end points and branch points.
+The end points and branch points are determined using four neighbor connectivity
+algorithm. The end point has one and only one neighboring pixel whereas branch point
+has two or more than two neighboring pixels. The parameters of one character class
+are estimated from the samples of its own character types. Thus, the classifier used in
+this algorithm is parametric statistical classifier. The functional diagram of Graph
+119
+
+matching algorithm is as shown in figure 6.2 and the steps for Graph matching
+algorithm are as mentioned below:
+1) Calculate number of branch points and end points of input character.
+2) Calculate the mean p1 of input character.
+3) Calculate the mean p2 of current stored character to be compared having
+similar number of branch and end points.
+4) Calculate variance as given by equation 6.2.
+( ) ( ) ( ) (6.2)
+5) Calculate variance of all end points and variance of all branch points of input
+character with characters in database having similar number of branch points
+and end points as that of input character.
+6) The character with the minimum variance with input character is outputted as
+the recognized character.
+The response time and memory size required is less due to less number of features as
+compared to Feature extraction algorithm and hence the number of comparisons
+required is less.
+Features
+Input Character
+1. Character Mean
+Classifier
+2. End Points
+Output Character
+Feature Extractor
+F ind Variation
+P re processor 3. Branch Points with each Char M in Vari.
+in DB
+Character
+Database
+Figure 6.2: Functional diagram of Graph matching algorithm
+120
+
+6.1.4 Character recognition based on Digitized pattern with simplified neural
+network based approach (CRDPN)
+The recognition algorithms explained in sections 6.1.1 and 6.1.2 compares input
+character with every character pattern in database which results in increase in number
+of computations to be performed as well as increase in memory size. Therefore, we
+have implemented a method based on digitized patterns with simplified neural network
+based approach. The Artificial Neural Network (ANN) has relatively great space to
+enhance this recognition effect, which can accomplish higher recognition ratio with
+more number of trained patterns [54] [39].
+The algorithm compares the score of input character pattern with that of the stored
+characters and finds the matching probability. The character with maximum matching
+probability is selected as output. The functional diagram of algorithm is as shown in
+Figure 6.3. The algorithm basically has three phases namely Input phase, Learning
+Q(1)
+W1
+S
+E
+Input W2 L Output
+E
+Q(2)
+C
+M T
+O
+R
+I K
+Wn
+Q(n)
+Figure 6.3: Functional diagram of CRDPN algorithm
+phase and Output phase. The Input phase compute two matrices I and M which are as
+follows:
+I Matrix: The matrix represents the input character image which contains zeros for
+white pixels and ones for black pixels.
+M matrix: The M matrix is derived from I matrix just by replacing zeros by -1.
+In Learning phase, the input provided is M matrix of particular pattern of
+character. The instruction to identify this pattern as character is issued to network.
+The weight matrix represents W matrix of input character. For various possible
+121
+
+patterns of character, M matrix of each pattern is added to the weight matrix i.e.
+which is stored as an object file. Thus, gets updated every time new pattern of
+character is taught to network as represented by equation 6.3.
+(i,j) = (i,j) + M (i,j) (6.3)
+Where i and j represent size of matrix.
+The Output phase calculates Recognition Coefficient which tells the likelihood of what
+the character actually is. The character with maximum Recognition Coefficient is
+selected as the output character. To compute Recognition Coefficient, following steps
+are carried out:
+1) Calculate Candidate Score ( ) as a product of corresponding elements of the
+weight matrix of the learnt pattern and an input pattern I as its
+candidate. It is formulated by taking bit by bit product of I and W matrices and
+adding the results represented as mentioned in equation 6.4.
+( ) ( ) ( ) (6.4)
+2) Calculate Ideal-Weight Model Score ( ) by summing the positive elements of
+the W matrix of learnt pattern of k character as mentioned in equation 6.5.
+( ) ( ) (i , j) if ( i, j ) > 0 (6.5)
+3) For an input character pattern I, calculate the Recognition Coefficient for
+each learnt pattern k using equation 6.6
+( )
+( ) (6.6)
+( )
+4) The input pattern is identified as character for which has the maximum
+value.
+Recognition Coefficient is a measure of how well the recognition system identifies an
+input pattern as a matching candidate for one of its many learnt patterns. The
+Recognition Coefficient approaches to unity as the network learns more and more
+number of patterns which in turn results into increased accuracy. The weight matrix is
+stored as an object file which assists in reduction of memory size for storage of weight
+matrix. The time required to read and write from object file is in microseconds.
+122
+
+6.2 Experimental results and observations
+We performed multiple experiments using different fonts for the control parameters
+accuracy, size of database and the time required to recognize the characters. We chose
+to report results for those parameter values that were well suited to show tradeoffs for
+the selected performance measures. The dataset of known five fonts namely Times,
+Tahoma, Lucida, Arial black and Copper black; each font having 62 characters A to Z,
+a to z and 0 to 9, unknown fonts and handwritten characters is maintained to evaluate
+the performance of algorithms. Table 6.1, 6.2 and 6.3 lists the results of Feature
+extraction algorithm, Graph matching algorithm and CRDPN algorithm respectively
+for Times font. The GUI of implemented algorithms is as shown in Figure 6.4, 6.5 and
+6.6 respectively.
+Table 6.1: Results of Feature extraction algorithm
+Input Features EO AO
+Char Charact Variation Variation Difference Difference Minimum
+acter er Mean between between between between Total
+(I/P) horizontal vertical No. of No. of Variation
+(DB) zone zone pixels in pixels in
+means means horizontal vertical
+Zone Zone
+0 (92,99) (4,10,3,51, (2,1,3,20, (22,16,5,15, (29,15,0,3,3, 11812 0 0
+(95,100) 9,12,6,6) 10,6,0,2) 0,12,22,65) 7,5,35)
+5 (100,97) (15,36,15, (13,31,35, (38,15,16,14 (22,24,90,16 33209 5 S
+(99,103) 32,13,6,4, 66,26,8,6 ,37,5,3,34) ,45,30,21,18
+33) 0,16) )
+9 (98,93) (22,15,17, (3,5,5,4,5, (53,6,30,26, (19,5,23,21, 15975 9 9
+(99,96) 10,1,4,6,2) 16,18,9) 9,1,21,53) 0,5,4,70)
+A (97,121) (8,21,24,1 (3,3,4,3,0, (29,21,19,37 (49,5,1,1,6,2 16833 A A
+(99,108) 0,20,46,27 6,5,2) ,27,7,13,20) 7,5,67)
+,8)
+P (89,74) (0,0,0,0,0, (0,0,0,0,0, (0,0,0,0,0,0, (0,0,0,0,0,0, 0 P P
+(89,74) 0,0,0) 0,0,0) 0,0) 0,0)
+Z (99,105) (0,0,0,0,0, (0,0,0,0,0, (0,0,0,0,0,0, (0,0,0,0,0,0, 0 Z Z
+(99,105) 0,0,0) 0,0,0) 0,0) 0,0)
+a (107,105 (0,0,0,0,0, (0,0,0,0,0, (0,0,0,0,0,0, (0,0,0,0,0,0, 0 a a
+) 0,0,0) 0,0,0) 0,0) 0,0)
+(107,105
+)
+123
+
+q (117,82) (13,27,39, (3,3,16,6, (1,44,36,67, (5,7,18,1,42, 65417 q g
+(110,101 70,37,35,1 9,17,50,9 34,31,41,26) 13,30,162)
+) 8,18) 8)
+DB: stored database EO: Expected output AO: Actual output
+124
+
+Figure 6.4: GUI representation of Feature extraction algorithm
+Table 6.2: Results of Graph matching algorithm
+Input Features EO AO
+Character No. of No. of Variation Variation Variation Minimum
+End Branch between between between Total
+Points points Means Branch End points Variation
+points
+0 0 2 10 10 0 204 0 0
+5 2 1 9 14 2 855 5 5
+9 0 3 6 6,2,2 0 80 9 9
+A 0 3 1 1,0,1 0 3 A A
+P 0 2 2 0,3 0 13 P P
+Z 1 0 1 0 2 5 Z Z
+a 1 4 10 6,6,5,15 18 746 a a
+q 1 4 8 9,4,4,4 8 257 q q
+EO: Expected output AO: Actual output
+125
+
+126
+
+Figure 6.5: GUI representation of Graph matching algorithm
+Table 6.3: Results of CRDPN algorithm
+Input Character Max. Recognition Ratio EO AO
+0 22.66 0 0
+5 23.5 5 5
+9 31.5 9 9
+A 15.5 A A
+P 17.5 P P
+Z 35.66 Z z
+a 21.0 a a
+q 24.5 q q
+EO: Expected output AO: Actual output
+127
+
+Figure 6.6: GUI representation of CRDPN algorithm
+The comparison of character recognition algorithms in terms of accuracy is a shown in
+Figure 6.7. The experimental results of Feature extraction algorithm restrict accuracy
+with multiple fonts. The accuracy is improved with number of features and no. of
+zones leading to rise in memory size and processing time. The moderate value selected
+for number of zones is 8 i.e. the input character which is mapped to 200X200 pixel
+size is divided into 8X8 matrix. The accuracy decreases with increase in number of
+fonts.
+128
+
+Accuracy
+Feature extraction
+100 93
+90 85 82 83 Graph matching
+) % 80 75 70 CRDPN
+(
+y
+70
+c a 60
+r u 50 45
+c
+c
+A 40
+25
+30
+20
+6
+10
+0
+Known font Unknown font Handwritten
+Type of fonts
+Figure 6.7: Comparison of accuracy of charcter recognition algorithms for different types of Font
+As shown in Figure 6.8 and 6.9, the accuracy of CRDPN algorithm increases with
+training of more number of patterns for single character and with increasing size of
+dimensions of weight matrix. The increase in size of dimensions increases size of
+database. The tradeoff between the two gives the best performance for size of weight
+matrix as 20x20.
+Accuracy of CRDPN algorithm increses with number of trained patterns
+100
+90
+)
+80
+% 70
+(
+y
+c 60
+a
+r
+u 50 known fonts
+c
+c
+A
+40 Unknown fonts
+30 Handwritten
+20
+10
+0
+0 5 10 15 20
+Number of trained patterns
+Figure 6.8: Analysis of accuracy of the CRDPN algorithm for the number of patterns trained
+129
+
+Accuracy of CRDPN algorithm increases with size of weight matrix
+100
+90
+80
+)
+%
+70
+(
+y
+c 60
+a
+r
+u
+c 50
+c
+A
+40
+30
+20
+10
+0
+10 X 10 20 x 20 30 x 30
+Size of weight matrix
+Figure 6.9: Analysis of accuracy of the CRDPN algorithm for the increasing weight matrix dimension
+The database size is minimum in case of CRDPN algorithm as shown in Figure 6.10.
+Size of single font DB File eize
+12000
+10000
+)
+B
+K 8000
+(
+e
+z
+iS
+6000
+e
+liF
+B 4000
+D
+2000
+0
+Zonal feature matching Graph matching algorithm CRDPN algorithm
+algorithm
+Name of algorithms
+Figure 6.10: Comparison of algorithms in terms of size of database
+The results have shown that CRDPN algorithm following simplified neural network
+approach; is the most suitable for recognizing the characters in terms of the quality
+measures. There are different quality measures available for analyzing the performance
+of character recognition algorithms. However, we have considered the parameters
+130
+
+most suitable for CAPStrengthm v1.0. Table 6.4 lists the comparison of three
+algorithms based on the analysis
+Table 6.4: Comparison of the character recognition algorithms
+Feature extraction Graph matching CRDPN
+Size of Database (no of fonts) x (no of (no of fonts) x (no of no of characers
+Proportional to characters) x (no of characters) x (no of
+features) features)
+Accuracy Known: 85% Known: 82% Known: 93%
+Unknown: 75% Unknown: 25% Unknown: 83%
+Handwritten:45% Handwritten:6% Handwritten:70%
+Recognition 180-240ms 170-190ms 20-80ms
+Time(RT)
+As shown in Table 6.4, the following observations are made:
+1. The size of database is least in case of CRDPN algorithm since it is
+proportional to number of characters in a dataset. This is due to the fact the
+algorithm uses a single weight matrix for multiple patterns of each character.
+The size of the database file is maximum for feature extraction algorithm as the
+number of features stored are more in number. Also, the database size of graph
+matching algorithm varies according to the coorosponding number of end
+points and number of branch points for paarticular font.
+2. The CRDPN algorithm has used object files to store weight matrix. This has
+resulted approximately three times reduction in memory size as well as access
+time as compared to text files for storage. The time required for reading and
+writing to object file is in microseconds which in turn reduce the time to
+recognize the character in CRDPN algorithm. The feature extraction and graph
+matching algorithm has greater response time as compared to CRDPN
+approach due to higher number of computations.
+3. The accuracy of CRDPN algorithm increases with number of trained patterns
+which improves accuracy in case of handwritten characters as compared to
+other two algorithms. The results prove that CRDPN algorithm is the most
+appropriate for CAPTCHA Recognizer of CAPStrengthm v1.0 to defeat the
+variations in anti-character recognition techniques.
+131
+
+On adopting CRDPN algorithm, the CAPTCHA recognizer is tested on thinned and
+non-thinned images and the results obtained are as shown in Table 6.5.
+Table 6.5: Performance of CAPTCHA Recognizer
+Sr.No. Type of TBCs TTNI No. of images recognized Accuracy (%) Avg. RT(s)
+1 1.1 733 717 97.81 0.03966
+2 1.2 612 600 98.039 0.03767
+3 1.3 558 547 98.02 0.03898
+4 1.4 778 768 98.71 0.03654
+5 2.1 535 519 97.03 0.04123
+6 2.2 664* 598 90.00 0.06309
+7 2.3 56 47 83.92 0.05597
+TTNI: total no. of thinned images *: non-thinned images
+The characters of Disconnected TBCs - Type 1 have fewer variations in patterns of a
+single character which contribute to less training time and hence less recognition time.
+The average recognition time for CAPTCHA Recognizer is 36 to 65ms. In case of
+Connected TBCs - Type 2.2, there are significant variations in patterns of a single
+character which consequences to unrecognizable patterns as effect of thinning. This is
+the reason; we have used the segmented images for type 2.2. Of course, here we have
+assumed that we have perfect knowledge of the probabilities with which thinned
+images fail to recognize and the non-thinned images fail to recognize. The accuracy
+for Connected TBCs- Type 2.3 is least due to extreme warping of characters. The
+accuracy varies from 83% to 98% as per the variations in type of TBCs.
+132
+
+6.3 Extraction of strength measurement parameters
+The integration of CCP, CAPTCHA Segmenter and CAPTCHA Recognizer
+accomplish the task of Feature extractor: the one that extracts strength measurement
+parameters of TBC image fed to CAPStrengthm v1.0. We limit the presentation here to
+a brief overview and we mention only those aspects that are relevant in subsequent
+discussion. The CCP converts original TBC image into binary and processes it as per
+the key assigned to website and applies processed, binary image to CAPTCHA
+Segmenter. The CAPTCHA Segmenter identifies the correct location of each character
+and determines length of TBC image. The segmented images of CAPTCHA
+Segmenter after thinning are fed as input images to CAPTCHA Recognizer. The
+CAPTCHA Recognizer recognizes the characters embedded in original TBC image.
+The task of Feature extractor that is extraction of parameters from TBC image is also
+known as breaking of TBC as well as attacking TBCs. Once the TBC is broken in the
+sense the system gets success in correctly guessing the characters embedded in TBC
+image, the response time is calculated.
+In order to verify and validate the correctness of the Feature extractor for its
+functional and non-functional requirements, a database of 2800 images acquired from
+CAPTCHA provider websites such as Botdetect, CAPTCHAs.net, ReCAPTCHA,
+PHPCAPTCHA, Cryptograph, etc. including different Indian websites such as IRCTC,
+Aadhar card, UPSC admit card, IBPS, etc. as well as well-known websites such as
+Yahoo, Google, E-bay, etc. The pre requisite for the testing is a set of object files
+created from the training module of CAPTCHA Recognizer for each website. The
+accuracy at this level is defined as ratio of number of TBC samples broken to total
+number of TBC samples for particular websites as mentioned in equation 6.7.
+(6.7)
+= (6.8)
+Input: RGB image varies from 60x20 pixels of size ~1.5Kb up to 300x200 of size ~
+44Kb.
+Output: Length of TBC (LI), characters embedded in TBC (Ch) and time required to
+recognize the characters from input TBC image (RT)
+133
+
+6.4 CAPTCHA strength measurement module (CSMM)
+The CSMM is the distinguishing component of CAPStrengthm v1.0 from other
+existing CAPTCHA breaking tools reported in literature [7] [76] [77] [78]. The
+CSMM module determines segmentation rate and recognition rate by presenting same
+image to user. User enters parameters such as length and characters in an image. The
+CSMM initially performs the readability testing and then compares the characters
+found by Feature Extractor with characters entered by Human being and indicates
+strength.
+To start with, the readability testing of images is carried out on persons of various age
+groups. These initial results indicated that the pattern of age groups can be classified in
+three categories, i.e., 10 to 40, 40 to 60 and > 60 based on their character recognition.
+The images to be tested are presented to 10 human beings of each category. Two
+options are given to the users to check whether image is readable or not readable. If
+image is readable, then user is asked to enter the characters in right order. If 9 users out
+of 10 users enter same characters in right order, then only the CAPStrengthm v1.0
+calculates strength of loaded image. If user enters confused characters, he is asked to
+enter number of character options equal to where n = number of confused
+characters along with number of characters that are confused. For e.g. if image
+contains character such as d, then it can be interpreted as either c and l or d. Under
+such scenario, CAPStrengthm v1.0 measures strength of loaded TBC image provided
+that 9 users out of 10 has entered same options. Such step ensures that system checks
+strength of human friendly TBC image thus maintains balance between human
+friendliness and robustness of TBC.
+The integration of Feature extractor with CSMM module forms the complete proposed
+system CAPStrengthm v 1.0. Once the TBC image is fed to system, depending on type
+of TBC and unique key assigned to each website, the flow of algorithms for
+CAPTCHA Classifier and Processor and Segmenter is selected to measure strength of
+TBC. The strength of TBC is inversely proportional to breaking of TBC to be more
+specific character recognition rate which in turn depends on segmentation rate. The
+segmentation rate is defined as ratio of number of characters segmented by
+CAPStrengthm v1.0 to total of number of characters in TBC image. The recognition
+rate is determined by comparing the character recognized by system with characters
+entered by human in a desired order for the given TBC image. The segmentation rate,
+and recognition rate is calculated as mentioned in equation 6.9 and 6.10.
+134
+
+* 100 (6.9)
+( )
+(6.10)
+The strength is gained in accordnace with % of recognition rate as shown in Table 6.6.
+The TBC is considered as a Weak TBC if value of RR is between 75% to 100% where
+as it is considered as a Moderate TBC if value of RR is between 50% to 75%. The
+TBC is a Strong TBC if value of RR is below 50%.
+Table 6.6: Determination of Strength
+Sr.no. Strength of TBC Value of RR
+1 Weak 75% to 100%
+2 Moderate 50 to 74%
+3 Strong <50%
+6.5 Performance analysis of CAPStrengthm v1.0
+We discuss here the performance measures as a function of number of TBC images
+analyzed for the strength measurement. The input image to CAPStrengthm v1.0 is in
+JPEG, GIFF and PNG format from CAPTCHA providers, Indian web site users and
+well known users. Thus the input database has more than 2800 TBC images from
+Indian websites such as IRCTC, Aadhar card, UPSC admit card, Income-tax,
+MSRCTC, IBPS, etc. as well as well-known websites such as Yahoo, Google, E-bay,
+etc. along with CAPTCHA provider websites such as Botdetect, ReCAPTCHA,
+PHPCAPTCHA, Cryptograph, etc. The input image is an RGB image which varies
+from 60x20 pixels of size ~1.5Kb up to 300x200 of size ~ 44Kb. The experiment test
+set up is repeated for 10 times for reliability and average values are considered for
+analysis. The results of CAPStrengthm v1.0 are as shown in Table 6.7 and 6.8. The
+GUI representation of CAPStrengthm v1.0 is as shown in Figure 6.11.
+135
+
+Figure 6.11a: GUI representation of CAPStrengthm v1.0
+Figure 6.11b: GUI representation of CAPStrengthm v1.0
+136
+
+Table 6.7: Results of CAPStrengthm v1.0 (sample images)
+Sr. No. Image # PT (s) ST(s) RT(s) RsT(s) SR (%) RR Class
+1 1 0.090 0.002 0.039 0.131 100 100 Weak
+2 2 0.0173 0.0032 0.0413 0.0618 100 100 Weak
+3 3 0.0111 0.0024 0.0400 0.0535 100 100 Weak
+4 4 0.047 0.002 0.036 0.085 100 100 Weak
+5 5 0.007 0.004 0.054 0.065 100 80% Weak
+6 6 0.086 0.002 0.049 0.137 100 100 Weak
+7 7 0.039 0.002 0.040 0.081 100 100 Weak
+8 8 0.007 0.002 0.034 0.043 100 100 Weak
+9 9 0.004 0.003 0.065 0.072 100 100 Weak
+10 10 0.004 0.003 0.045 0.052 100 100 Weak
+11a 11a 0.016 0.002 0.077 0.095 100 100 Weak
+11b 11b 0.010 0.031 0.043 0.084 100 100 Weak
+12 12 0.008 0.004 0.042 0.054 100 100 Weak
+13 13 0.007 0.003 0.052 0.062 100 83% Weak
+14 14 0.005 0.002 0.054 0.061 100 100 Weak
+15 15 0.091 0.006 0.051 0.148 100 80% Weak
+16 16 0.092 0.006 0.055 0.153 100 100 Weak
+17 17 0.098 0.019 0.060 0.177 100 100 Weak
+18 18 0.008 0.012 0.064 0.054 85 85 Weak
+19 19 0.008 0.010 0.059 0.067 66 66 Moderate
+20 20 0.008 0.010 0.052 0.060 66 66 Moderate
+21 21 0.039 0.015 0.042 0.096 60 60 Moderate
+22 22 0.042 0.017 0.032 0.091 75 66 Weak
+23 23 0.042 0.018 0.022 0.082 20 20 Strong
+24 24 0.041 0.021 0.051 0.113 66 66 Weak
+25 25 0.009 0.010 0.045 0.061 62 62 Moderate
+26 26 0.010 0.010 0.050 0.068 75 62 Moderate
+27 27 0.097 0.016 0.065 0.110 66 66 Moderate
+28 28 0.045 0.011 0.039 0.062 62 62 Moderate
+29 29 0.008 0.010 0.042 0.060 62 62 Moderate
+30 30 0.033 0.014 0.042 0.098 66 60 Moderate
+31 31 0.044 0.020 0.024 0.100 25 16 Strong
+32 32 0.042 0.017 0.021 0.093 25 16 Strong
+137
+
+Table 6.8: Result of CAPStrengthm v1.0 (100 TBC images/ type)
+Sr.No. Types of TBCs Unreadable (%) Number of TBCs as
+Weak Moderate Strong
+Type 1.1 11 89 0 0
+Type 1.2 2 85 13 0
+1
+Type 1.3 0 95 05 0
+Type 1.4 17 83 0 0
+Type 2.1 4 86 10 0
+Type 2.2* 10 30 10 0
+2
+Type 2.2** 9 5 32 4
+Type 2.3 23 0 15 62
+Note * all characters in TBC image are tilted in one direction.
+** Each character in TBC image is tilted in either direction.
+100
+Number of TBC
+90
+images
+80
+70
+60
+50
+Weak
+40
+Moderate
+30
+20 Strong
+10
+0
+1.1 1.2 1.3 1.4 2.1 2.2 2.3
+Type of TBCs
+Figure 6.12: Graphical representation of Table 6.8
+As shown in Table 6.7 and 6.8, the results indicate that all sub types of Disconnected
+TBCs Type 1 along with Connected TBCs Type 2.1 and Type 2.2 with characters
+rotated in one direction are weak. The Connected TBCs Type 2.2 with variable length,
+width and thickness along with rotation of each characters in either direction are
+moderate. The Connected TBCs Type 2.3 with hollow characters in open loop form
+are strong. The results show that variation in anti-segmentation techniques along with
+recent techniques of representation of characters such as Yahoo, Gmail leads to strong
+TBC but at the same time fails in maintaining readability of TBC. The results obtained
+enables us to classify TBCs in accordance with their strength is as mentioned in Table
+6.9.
+138
+
+Table 6.9: Strength of various types of TBCs
+Sr. Strength Type of TBCs
+No. of TBC
+1 Weak Disconnected type of TBC ( Normal, Chess, Hollow and unaligned)
+Connected type of TBC with fixed and variable length, width and
+Thickness.
+2 Moderate Connected type of TBC with variable length, width and thickness and
+rotation of each character in either direction.
+3 Strong Connected type of TBC with variable length, thickness and width, tilted
+and Hollow characters
+The performance of CAPStrengthm v1.0 for TBC images of CAPTCHA provider
+websites, Indian website and well- known website users is as shown in Figure 6.13.
+6.14 and 6.15 respectively.
+100
+Number of TBC
+90
+images
+80
+70
+60
+50
+40
+30 Weak
+20
+Moderate
+10
+0 Strong
+CAPTCHA provider websites
+Figure 6.13: Performance bar charts indicating strength classes of various types of CAPTCHA
+provider websites (100 TBC images/ website)
+139
+
+120
+100
+80
+Number of TBC
+60
+images
+Weak
+40
+Moderate
+20
+Strong
+0
+Indian website users
+Figure 6.14: Performance bar charts indicating strength classes of Indian website users (100 TBC
+images/ website)
+90
+80
+70
+60
+Number of TBC 50
+Weak
+images 40
+Moderate
+30
+Strong
+20
+10
+0
+E-BAY Google Yahoo YouTube Baidu Microsoft
+well-known website users
+Figure 6.15: Performance bar charts indicating strength classes of well-known website users (100 TBC
+images/ website)
+Any system will require the standard scale to measure its performance. A quality
+indicator is an agreed-upon process or outcome measure that is used to determine the
+level of quality achieved. It is a measurable variable (or characteristic) that can be used
+to determine the degree of adherence to the standard or achievement of quality goals.
+Accurate measuring is always important and sometimes essential, to baking success.
+Thus it s important that one should invest in accurate measuring parameters of system.
+An aggregated measure of software quality can be computed through a qualitative or a
+140
+
+quantitative scoring scheme or a mix of both and then a weighting system reflecting
+the priorities. The measures precision and recall are popular metrics used to evaluate
+the quality of a classification system. Some of the important measurers considered here
+are listed below and calculated as shown in Table 6.10.
+Specificity (SPC) or True Negative Rate = 1-FPR
+( ) ( )
+( ) ( )
+Table 6.10: Quality analysis of CAPStrengthm v1.0
+Parameters Weak TBCs Moderate TBCs Strong TBCs
+TP 468 32 62
+TN 113 530 543
+FP 5 53 4
+FN 38 9 15
+Sensitivity or TPR or Recall 0.8055 0.7804 0.8051
+FPR 0.1351 0.0909 0.0073
+ACC 0.9310 0.9006 0.9773
+SPC 0.8649 0.9091 0.9927
+PPV or Precision 0.9894 0.3764 0.9393
+NPV 0.7483 0.9833 0.9731
+FDR 0.0105 0.6235 0.0606
+F-measure 0.8379 0.507 0.8667
+As shown in Table 6.10, CAPStrengthm v1.0 measures strength of TBCs with
+accuracy more than 90% along with sensitivity more than 78%.
+141
+
+6.6 Comparison of CAPStrengthm v1.0 system with reported techniques
+As reported in literature [9], DeCAPTCHA is a CAPTCHA breaking tool that is able
+to break many popular CAPTCHAs including eBay, Wikipedia and Digg with five
+stages approach. The five stages of DeCAPTCHA include preprocessing,
+segmentation, post-segmentation, recognition and post-processing. The Color filling
+segmentation algorithm is deployed in segmentation stage. The TesserCap 1.0 [76] has
+Tesseract as its OCR engine which retrieves text from preprocessed TBCs and has
+support for character set selection. In TesserCAp 1.0, the preprocessed image is
+obtained from the noise removal algorithm which is an iterative method which follows
+on the image mask concept. The numbers of iterations are controlled by user which
+represents human intervention in solving TBC image. The CAPStrengthm v1.0 follows
+two way approach namely extraction of parameters and measuring strength depending
+on the extracted parameters. The CAPStrengthm v1.0 measures strength of more than
+50 websites with the concept of CAPTCHA Classifier and Processor which selects the
+flow of algorithms to extract strength measurement parameters. The CAPStrengthm
+v1.0 is compared with existing tools, as shown in Table 6.11 with respect to success
+rate as mentioned in equation 6.11.
+(6.11)
+Where SR = Segmentation Rate
+n = average number of characters in TBC image
+A commonly accepted goal for CAPTCHA design is that automated attacks should not
+achieve success rate higher than 0.01 percent but the human success rate should be at
+least 90 percent [1]. Thus there is a tradeoff between TBC robustness and usability.
+142
+
+Table 6.11: Success rate comparison of CAPStrengthm v1.0 with existing Tools
+Success rate
+Sr.No Website name TessarCap DeCAPTCHA CAPStrengthm v1.0
+1.0
+1) Botdetect 10-20% 25-51% 47-52%
+2) RECAPTCHA 0% 0% 56-76%
+3) Cryptographp 10-20% 10-24% 67-83%
+4) Captchacreator 10-20% < 50% 75-87%
+5) Snaphost 60+% < 50% 77-88%
+6) Ebay 20-30% 25-49% 46-51%
+7) Webspamprotect 40+% < 50% 75%
+8) Google 0% 0% 32%-40%
+9) Megaupload 0% <50% 51-56%
+10) Baidu 18-30% 1-10% 46-51%
+11) CNN 20-30% 10-24% 70-83%
+Table 6.12: Comparison with existing tools
+Parameters TesserCAP 1.0 DeCAPTCHA CAPStrengthm v1.0
+Objective To break the TBCs To break the TBCs To measure strength of TBCs
+Type of TBCs Disconnected Type Disconnected Type Disconnected & Connected type
+Cost Free - Free
+Human Yes - Yes
+Intervention
+Response time Seconds Seconds milliseconds
+As shown in Table 6.11 and 6.12, the TesserCap 1.0 and Decaptcha have success rate
+greater than 50% for Snapshot and Megaupload TBCs due to their ability to remove
+noise in form of dots. Both fail in breaking segmentation resistant TBCs of Google and
+ReCAPTCHA whereas CAPStrengthm v1.0 has success rate varying from 32% to
+76% for the same. The CAPstrengthm v1.0 is faster and has 20 to 50% greater success
+rate as compared to other two tools for the above considered websites.
+143
+
+6.7 CAPStrengthm v1.0 measuring the strength of ReCAPTCHA TBCs
+We illustrate in detail the way CAPStrengthm v1.0 measures the strength of
+ReCAPTCHA as shown in Figure 6.16. The observations of ReCAPTCHA TBCs are
+as mentioned below:
+I. The TBCs have two words, one of them is of Disconnected type and another is
+Connected type.
+II. The size of image is fixed.
+III. The connected word is wavy with variation in length, width and thickness.
+IV. The characters are combination of uppercase, lowercase and digits
+CAPTCHA Segmenter
+CAPTCHA Classifier & Processor Segmentatio
+Strength
+n of
+disconnected
+measurem
+TBC Identificatio word ent Strength
+image n of parameters of TBC
+Separat
+connected length
+ion of CSMM
+and CAPTCHA
+words
+disconnecte Recognizer
+d words
+Segmentatio
+n of
+connected
+word
+Figure 6.16: Process of measuring strength of ReCAPTCHA TBCs
+The observations helped us to exploit the vulnerabilities that exist in ReCAPTCHA
+TBC. The process of measuring strength of ReCAPTCHA TBC is explained below:
+1. Separation of two words.
+1) Initially convert the image into binary using static threshold method. Find the
+start point (the first black pixel in an image)
+2) Find end point (the last black pixel in an image)
+3) Calculate projection values between start and end points by summing number
+of black pixels of each column.
+4) Find the required set of maximum number of continuous columns for which
+projection value is zero as compared to other set. It is essential to find required
+set since the image may contain more than one set having continuous columns
+for which projection value is zero.
+144
+
+5) Find separation point as midpoint of required set given by
+Separation Point = ColumnNumber(MiddleColumnOf(required Set))
+2. Identification of Connected and Disconnected words
+1) Find Set A as columns having zero projection values for word 1.
+2) Find Set B as columns having zero projection values for word 2.
+3) Compare the length of set of both words.
+If ( LenghtOf(Set A) >LengthOf( Set B )) then
+word 1 is Disconnected TBC.
+word 2 is Connected TBC.
+Else
+word 1 is Connected TBC.
+word 2 is Disconnected TBC.
+3. Segmentation of Connected TBC
+1) Check whether the characters are tilted and if there exists a tilt then apply
+rotation as mentioned in subsection 4.4.3.
+2) Select HPDA algorithm of CAPTCHA Segmenter to determine length of
+Connected TBC
+4. Segmentation of Disconnected TBC
+1) Select segmentation algorithm based on eight neighbor connectivity of
+CAPTCHA Segmenter to determine length of Disconnected TBC
+5. Recognize the characters with CAPTCHA Recognizer.
+6. Measure the strength once the length and characters embedded in TBCs are obtained
+from Human being.
+The GUI representation of CAPStrengthm v1.0 is shown in Figure 6.17. The
+CAPStrengthm v1.0 displays the intermediate results so as to realize the design flaws.
+145
+
+Figure 6.17: GUI representation of CAPStrengthm v1.0 for ReCAPTCHA TBCs
+6.8 Summary:
+The chapter has demonstrated the character recognition algorithms and evaluated their
+performance. The techniques are developed to fulfill the objectives set at the
+beginning. The Feature extraction algorithm has accuracy 85%, 75% and 45% whereas
+Graph matching algorithm has 75%, 25% and 6% for known fonts, unknown fonts and
+handwritten characters respectively. The results of CRDPN algorithm has shown that it
+is the best algorithm with accuracy as 97%, 80% and 73% for known fonts, unknown
+fonts and handwritten characters respectively provided the algorithm is trained with
+character set of at least 5 different fonts. The accuracy improves with number of
+trained patterns.
+The Recognition rate is determined by combining the response of feature extractor
+with CAPTCHA Strength measurement module. The CAPTCHA Strength
+measurement module is the crucial step in the CAPStrengthm v1.0 to measure strength
+of readable TBC, causing CAPStrengthm v1.0 distinguishable from other approaches
+and techniques reported in literature in terms of objectives. The CAPstrenthm v1.0
+measures the strength of TBCs as weak, moderate and strong with accurcay more than
+90% and sensitivity more than 78%. The results of CAPStrengthm v1.0 shows that out
+of 50 websites consider in our research work, 90% websites are still deploying weak
+TBCs. The TBCs of CAPTCHA providers except ReCAPTCHA, Botdetect are still
+weak. The TBCs (of well known websites and the pioneers of TBCs like Yahoo,
+ReCAPTCHA, Google, etc.) designed till mid of 2012 are weak where as TBCs
+designed during 2012-2013 of Yahoo schemes are strong. Most of the Indian websites
+146
+
+are deploying weak TBCs. The chapter has illustrated the process of measuring
+strength of TBC of CAPSrengthm v1.0, with an example of ReCAPTCHA TBC. The
+Graphical User Interface(GUI) of CAPSrengthm v1.0 is user friendly and helps the
+designer to extract the design flaws and thus in turn helps to build more robust TBCs.
+147
+
+Chapter 7
+Conclusion
+This chapter summarizes the important conclusions of all the experiments carried out
+in this research work. Important features of proposed and developed system,
+ CAPStrengthm v1.0 are discussed. The future work is also mentioned.
+7.1 Concluding summary
+This chapter concludes the work carried out in this thesis. The research avenues
+explored and work carried out there to are portrayed in chapter 1 to 6. As evident from
+literature survey, in Chapter 2, we arrive at the conclusion that there is a need for a
+cost effective and generalized system to measure the strength of TBCs of the present
+age. The strength of a system is measured by the number of times the attacker, who
+does not have direct access to it, needs to defend it. The various defending techniques
+reported in the literature are discussed along with its success rate. To make our
+research successful, we have made the study of various attacks on TBCs since the year
+2000, which resulted into the process to check the robustness and effectiveness of
+TBCs. The type of attack differs from one version to another version and hence its
+success rate. Today there exist online TBC breaking tools such as CAPTCHA Sniper,
+Tesser Cap 1.0 and CAPTCHA Infinity, restricted to Disconnected TBCs and also the
+success rate of the same is gradually reducing with the advent of new attacking
+techniques and has a negligible effect in case of segmented resistant TBCs. We applied
+security engineering approach to identify critical vulnerabilities in each of the
+schemes. The parameters to attack a particular system are the backbone of the
+generation process of a system, wherein the behavior of a system and its vulnerabilities
+are considered. The vulnerabilities are traced with the observations which shows most
+of the websites have deployed TBCs with anti-preprocessing, anti-segmentation and
+anti-character recognition techniques, which are gradually improving their scale of
+robustness.
+The CAPStrengthm v1. 0 measures the strength of Text based CAPTCHA, following a
+two way systematic approach namely Feature extractor and CAPTCHA strength
+measurement module. In order to extract strength measurement parameters such as
+noise, length and characters of TBCs, Feature extractor comprising of CAPTCHA
+148
+
+Classifier and Processor, CAPTCHA Segmenter and CAPTCHA Recognizer is
+introduced. The CAPTCHA strength measurement module determines strength of
+TBC by comparing the parameters entered by Human being with the parameters
+derived from Feature extractor. The CAPStrengthm v1.0 accepts the original TBC
+image and processes it through Feature extractor comprising of CAPTCHA Classifier
+and Processor (CCP), CAPTCHA Segmenter and CAPTCHA Recognizer. Due to
+variations in defending techniques employed in TBCs of different websites, the
+classification of TBCs based on anti-segmentation techniques and further classification
+based on anti-preprocessing techniques are carried out. The classification of TBCs
+assisted CAPStrengthm v1.0 to be a generalized system, rather than specific to
+measure the strength of a particular type of TBC. The CCP implements the
+Preprocessing attack to defeat variations in anti-preprocessing techniques. To process
+the Disconnected types of TBCs and Connected types of TBCs, the corresponding
+processing algorithms are implemented so as to get clean image in recognizable form.
+For Discconnected Type Normal TBCs, the CCP accepts the original TBC image with
+noise in the form of clutters, dots, arcs, mesh of straight, slanting, wavy lines and
+color, a single character having multiple colors and removes the same with the help of
+various proposed noise removal algorithms. The results of Preprocessing attack has
+shown that the variations in anti-preprocessing techniques are defeated by the
+proposed algorithms with a success rate of over 85%, except for Type 2.3 in which
+connected hollow characters are represented in open form. The output of CCP has
+resulted in 60% to 92% reduction in size of the original image.
+The CAPTCHA Segmenter plays an important role in CAPStrengthm v1.0. The
+CAPStrengthm v1.0 executes one of the segmentation algorithms of CAPTCHA
+Segmenter resulting in achieving length of TBC. Choice and design of specific
+segmentation algorithms thus become vital to maximize performance. From the
+comparison of segmentation algorithms, like Projection based segmentation, Snake
+segmentation algorithm and algorithm based on eight neighbor connectivity, it is
+concluded that the algorithm based on eight neighbor connectivity gives the best result
+with respect to segmentation rate as close to 100% for Disconnected types of TBCs.
+The said algorithm has segmentation time as 2 to 3ms due to use of stack operation
+and satisfies the requirements of CAPStrengthm v1.0. Thus the length of the
+Disconnected type of TBCs is determined by an algorithm based on eight neighbor
+connectivity whereas for Connected type of TBCs, two algorithms namely, Particular
+style of touching algorithm (PSTA) and Histogram pattern detection algorithm
+149
+
+(HPDA algorithm) are designed and developed. The CAPStrengthm v1. 0 applies
+PSTA algorithm to evaluate strength of segmentation resistant TBCs with
+segmentation rate of 82% with the assumption that the thickness and width of
+characters are equal. The HPDA algorithm achieves a segmentation rate of 83% with
+variation in length, width and thickness of characters with the constraints that two
+connected characters should not form connection loops. The HPDA algorithm
+eliminates the drawbacks of PSTA algorithm and therefore is suitable to evaluate
+strength of TBCs with characters having variations in length, width and thickness. The
+experimental result of various thinning algorithms proved that existing Zhang-Suen
+thinning algorithm as fast and simple [76]. The experimental results shows that
+modified Zhang-Suen thinning algorithm, termed as Reduced process thinning
+algorithm, is faster and simpler for thinning of segmented TBC images. The thinning is
+implemented as an intermediate process to prepare the character for recognition.
+The recognition rate is the decisive parameter to evaluate the strength of TBCs. The
+strength of TBC is inversely proportional to recognition rate. The character recognition
+by Digitized pattern based on the simplified neural network approach (CRDPN) is
+delivered with accuracy varying from 83% to 98%. The storage of the weight matrix as
+a object file has reduced three time memory requirements as compared to storage as
+a text file.
+The response of Feature extractor is fed to CAPTCHA strength measurement module
+so as to design and develop CAPStrengthm v1.0 system. The CAPStrengthm v 1.0 is
+tested with extensive experiments on more than 2800 images obtained from
+CAPTCHA provider websites including CAPTCHAcreator, Cryptograph,
+Webspamprotect, Snapshot, etc. and Indian website users such as IRCTC, Aadhar
+card, Union Public Service Commission (UPSC) admit card, Income-tax, Maharashtra
+State Road Transport Corporation (MSRCTC), Institute Banking Personnel selection
+(IBPS), etc. as well as well-known websites such as Yahoo, Google, E-bay, etc. The
+CAPstrenthm vl.0 measures the strength of TBCs as weak, moderate and strong with
+accuracy more than 90% and sensitivity more than 78%. The results of CAPStrengthm
+v1.0 has shown that out of 50 websites analyzed, 90% websites are still deploying
+weak TBCs. The TBCs of CAPTCHA provider websites, except ReCAPTCHA,
+Botdetect, are still weak. The TBCs (of well known websites and the pioneers of TBCs
+like Yahoo, ReCAPTCHA, Google, etc.) designed till mid of 2012 are weak, where as
+TBCs designed during 2012-2013 of Yahoo schemes are strong. Most of the Indian
+websites are deploying weak TBCs. The success rate of CAPStrengthm v1.0 varies
+150
+
+from 40% to 76% for current improved segmentation resistant TBCs which is 20% to
+50% more than that of reported techniques in literaure. It has the ability to measure
+strength of current improved segmenatation resistant TBCs of websites such as
+Google, ReCAPTCHA, Yahoo, etc. within milliseconds, which current techniques
+lack. The CAPStrengthm v1.0 has proved to be a generalized and faster system, with
+an ability to measure the strength of current segmentation resistant TBCs. The GUI
+design of CAPStrengthm v1.0 is human friendly and assists the designer to build more
+robust TBCs, maintaining the balance between usability and robustness. Thus the
+CAPStrengthm v1.0 system is presented with following unique features:
+Ability to categorize the TBCs: The system categorizes the TBCs depending on
+classifier elements, the key elements to make a system as a generalized system, rather
+than specific system to measure strength of particular website TBC.
+Ability to assess security at each layer: The current versions of TBCs deployed by
+CAPTCHA provider websites and users have security at three different layers namely
+preprocessing layer, segmentation layer and character recognition layer. The security
+at corresponding layer is assessed by the proposed system and helps the designer to
+extract the design flaws and thus helps to build more robust TBCs.
+Ability to measure strength of segmentation and non-segmentation resistant
+TBCs: The CAPStrengthm v1.0 measures strength of TBCs as weak, moderate and
+strong of various websites having different types including current versions of
+segmentation and non-segmentation resistant TBCs. The accurcay is more than 90%
+and sensitivity more than 78%.
+Faster Response: One of the intentions of robustness of TBC is that the Bot should
+not be able to assess the secured data before human response. The current tools have
+response time in seconds whereas the CAPStrengthm v1.0 has response time in
+milliseconds.
+7.2 Future Directions
+The research work is focused on generalized system, which gauges the strength of
+TBCs deployed by websites of CAPTCHA providers and users. TBCs declared as
+good TBCs mentioned in previous literature [31] are assessed by the proposed system
+and categorized as weak TBCs. Comparison of enhanced algorithms with existing
+algorithms is done with their implementations.
+We have recommended strength measurement parameters and series of classifier
+elements but we don t claim that they are sufficient. The proposed and developed
+151
+
+system, CAPStengthm v1.0 has analyzed the TBCs of 50 websites, taking into
+consideration different variations in defending techniques. The researchers are
+encouraged to enhance it further so as to design a system to measure strength of TBCs
+of other upcoming websites. The system has assessed the strength of TBCs deployed
+with variations in anti-preprocessing techniques, such as noise in form of clutters,
+mesh of colored wavy lines, dots, and the use of color. We recommend the designer to
+generate TBCs with variations in anti-preprocessing techniques, resulting in making
+the segmentation harder, provided the readability of TBCs is maintained.
+The CAPStrengthm v1.0 has assessed the strength of current improved versions of
+segmentation resistant TBCs with the proposed CAPTCHA Segmenter having set of
+segmentation algorithms for Disconnected and Connected TBCs. The CAPStrengthm
+v1.0 system can be enhanced to assess the strength of upgraded future versions of
+segmentation resistant TBCs by adding the appropriate segmentation algorithm in a set
+of CAPTCHA Segmenter.
+The CAPStrengthm v1.0 has categorized TBCs with hollow characters in open loop
+form as a strong TBC. The TBCs with hollow characters are processed with boundary
+filling algorithm from seed point. The determination of seed point depends on width of
+contour of hollow characters taking into consideration the fact that the width of hollow
+characters is constant. The proposed system recommends TBC designer to generate
+TBCs with hollow characters that should have variable width character contour so as
+to increase its robustness.
+In year 2006, the Audio based CAPTCHAs were introduced for physically disable
+people. In this type, user has to listen the distorted audio offered by CAPTCHA system
+and then has to enter the text of audio in the space provided. Few researchers are
+trying to break Audio based CAPTCHA [81]. The CAPStrengthm v1.0 can be
+extended to measure strength of Audio based CAPTCHA along with TBCs.
+152

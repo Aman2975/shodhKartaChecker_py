@@ -1,0 +1,869 @@
+118
+CHAPTER 7
+DYNAMIC ECONOMIC DISPATCH
+7.1 INTRODUCTION
+The proposed NTA method to solve dynamic economic dispatch
+(DED) (non-convex problems) has been presented in this chapter. Dynamic
+economic dispatch (DED) is one of the major operational decisions in electric
+power systems. DED problem is an optimization problem to determine the
+optimal combination of power outputs for all generating units over a certain
+period of time in order to minimize the total fuel cost satisfying dynamic
+operational constraints and load demand at each interval. The proposed
+algorithm to solve the DED problem considering valve-point effect and ramp
+rate limits have been presented in this chapter. To illustrate the effectiveness
+of the proposed approach, four test systems consisting of five, six, ten and
+fifteen generating units have been considered for simulation.
+7.1.1 Problem Formulation
+The classic DED problem minimizes the following incremental cost
+function associated to dispatchable units:
+Minimize (7.1)
+T N
+F F (P )
+it it
+t 1 I 1
+where F is the total generating cost over the whole dispatch period, T is the
+number of intervals in the scheduled horizon, N is the number of generating
+units, and Fit (Pit) is the fuel cost in terms of its real power output
+
+119
+Pit >at time t. Taking into account of the valve point effects, the fuel cost
+function of the ith thermal generating unit is expressed as the sum of a
+quadratic and a sinusoidal function in the following form
+F (P ) a P2 b P c e sin( f (Pmin P )) (7.2)
+it it i it i it i i i i it
+where ai, bi, ci are cost coefficients, ei, fi are constants from the valve point
+effect and Pi is the power output of the ith unit in megawatts. The
+minimization of the generation cost is subjected to the following equality and
+inequality constraints:
+ Real power balance constraint
+N
+ P P P 0 (7.3)
+it Dt Lt
+i 1
+where t =1, 2 T, P is the total power demand at time t and P is the
+Dt Lt
+transmission power loss at time t in megawatts. P is calculated using the B-
+Lt
+Matrix loss coefficients. The general form of the loss formula using B-
+coefficients is
+T N
+P P B P (7.4)
+Lt it ij jt
+t 1 i 1
+ Real power generation limit
+Pmin P Pmax (7.5)
+it it it
+where P min is the minimum limit and P max is the maximum limit of real
+it it
+power of the ith unit in megawatts.
+ Generating unit ramp rate limits
+P P UR i = 1,2,3 ,.N (7.6)
+it i(t 1) i
+P P DR i = 1,2,3, ,N
+i(t 1) it i
+
+120
+where UR and DR are the ramp-up and ramp-down limits of ith unit in
+i i
+megawatts. Thus the constraint of
+Max(Pmin,P DR ) P (Pmax,P DR ) (7.7)
+i i(t 1) i it i i(t 1) i
+due to the ramp rate constraints is modified such that
+Pmin max(Pmin,P DR ) and
+it i i(t 1) i
+Pmax min(Pmax,P DR ) (7.8)
+it i i(t 1) i
+ Constraint satisfaction technique
+To satisfy the equality constraint of Equation (3), a loading of any one
+unit is selected as the depending loading P . The power level of kth generator
+kt
+is given by
+N
+P P P P (7.9)
+kt Dt Lt it
+i 1
+i k
+The transmission loss P is a function of all the generators including that of
+Lt
+the dependent generator, and is given by
+(N 1)(N 1) (N 1)
+P P B P 2P ( B P ) B P2 (7.10)
+Lt it ij jt Nt Ni it NN Nt
+i 1 j 1 i 1
+Expanding and rearranging, Equation (7.10) becomes
+(N 1) (N 1)(N 1) (N 1)
+B P2 ( B P 1)P P P B P P 0 (7.11)
+NN Nt Ni it Nt Dt it ij jt it
+i 1 i 1 j 1 i 1
+The loading of the dependent generator can be determined by solving
+(7.11) using standard algebraic methods.
+7.2 SIMULATION RESULTS
+The proposed method to solve DED problem has been implemented in
+MATLAB environment and it was run on a computer with Intel Core2 Duo
+
+121
+processor of 2.0 GHz, 3GB RAM memory with Windows XP platform.
+The following IEEE standard test systems were simulated and the best
+solution obtained from the proposed method was reported through tables
+7.1 to 7.5 and the simulation output from the proposed method were
+compared with various algorithms were reported in tables 7.6 to 7.9.(The data
+for IEEE standard test systems used in chapter 7 are given in Appendix 3)
+ IEEE 5-Machine System
+ IEEE 6-Machine System
+ IEEE 10-Machine System
+ IEEE 15-Machine System
+7.2.1 Simulation results for IEEE 5 machine test system for DED problem
+by the proposed method
+Table 7.1 Best results for IEEE 5unit system for DED by the proposed
+method
+P P P P P P P Fuel cost
+D 1 2 3 4 5 L
+Hour x
+(MW) (MW) (MW) (MW) (MW) (MW) (MW) ($/h)
+1 410 0.097 11.064 22.128 33.192 44.256 299.921 0.562 1435.029
+2 435 0.286 13.678 27.356 41.034 54.712 299.080 0.859 1642.711
+3 475 1.130 34.069 68.138 102.207 136.276 139.641 5.331 1710.213
+4 530 1.033 31.001 62.002 93.003 124.004 224.405 4.414 1853.129
+5 558 1.108 33.357 66.713 100.070 133.427 229.544 5.110 1899.734
+6 608 1.261 38.511 77.022 115.534 154.045 229.700 6.812 2049.864
+7 626 1.556 49.771 99.543 149.314 199.085 139.664 11.378 2064.886
+8 654 1.626 52.699 105.398 158.096 210.795 139.768 12.755 2104.670
+9 690 1.489 47.061 94.122 141.184 188.245 229.560 10.172 2272.564
+10 704 1.526 48.547 97.094 145.640 194.187 229.357 10.825 2272.602
+11 720 1.567 50.225 100.450 150.675 200.900 229.337 11.586 2282.517
+12 740 1.617 52.317 104.634 156.951 209.268 229.402 12.571 2301.201
+
+122
+Table 7.1 (Continued)
+P P P P P P P Fuel cost
+D 1 2 3 4 5 L
+Hour x
+(MW) (MW) (MW) (MW) (MW) (MW) (MW) ($/h)
+13 704 1.526 48.547 97.094 145.640 194.187 229.357 10.825 2272.602
+14 690 1.489 47.061 94.122 141.184 188.245 229.560 10.172 2272.564
+15 654 1.626 52.699 105.398 158.096 210.795 139.768 12.755 2104.670
+16 580 1.177 35.623 71.247 106.870 142.493 229.596 5.829 1962.452
+17 558 1.108 33.357 66.713 100.070 133.427 229.544 5.110 1899.734
+18 608 1.261 38.511 77.022 115.534 154.045 229.700 6.812 2049.864
+19 654 1.626 52.699 105.398 158.096 210.795 139.768 12.755 2104.670
+20 704 1.526 48.547 97.094 145.640 194.187 229.357 10.825 2272.602
+21 680 1.689 55.417 110.834 166.252 221.669 139.933 14.105 2253.921
+22 605 1.252 38.195 76.390 114.585 152.780 229.750 6.701 2034.797
+23 527 1.033 31.001 62.002 93.003 124.004 221.405 4.414 1866.153
+24 463 1.091 32.813 65.626 98.438 131.251 139.817 4.945 1671.320
+Figure 7.1 show the fuel cost graph for DED problems of IEEE 5
+machine test system given in table 7.1
+2500
+) 2000
+h
+/$
+(1500
+t
+s
+o
+c
+le
+1000
+u F 500
+0
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+Hour
+Figure 7.1 Fuel cost graph for DED problem of IEEE 5 machine test
+system results of the proposed method
+
+123
+7.2.2 Simulation results for IEEE 6 machine test system for DED
+problem by the proposed method
+Table 7.2 Best results of IEEE 6 unit system for DED by the proposed
+method
+Fuel
+P P P P P P P P
+Hour D x 1 2 3 4 5 6 L cost
+(MW) (MW) (MW) (MW) (MW) (MW) MW) (MW)
+( ($/h)
+1 955 0.634 389.369 101.798 162.876 101.798 101.798 101.798 4.437 11460.59
+2 942 0.618 386.314 99.996 159.994 99.996 99.996 99.996 4.292 11299.01
+3 935 0.609 384.847 98.994 158.390 98.994 98.994 98.994 4.213 11212.22
+4 930 0.603 383.511 98.330 157.329 98.330 98.330 98.330 4.160 11150.32
+5 935 0.609 384.847 98.994 158.390 98.994 98.994 98.994 4.213 11212.22
+6 963 0.644 391.083 102.937 164.699 102.937 102.937 102.937 4.530 11560.29
+7 989 0.676 396.604 106.649 170.638 106.649 106.649 106.649 4.838 11885.71
+8 1023 0.715 404.896 111.311 178.098 111.311 111.311 111.311 5.238 12314.46
+9 1126 0.857 416.799 129.572 207.316 129.572 129.572 120.000 6.831 13627.09
+10 1150 0.885 423.481 133.411 213.458 133.411 133.411 120.000 7.172 13936.30
+11 1201 0.943 437.516 141.612 226.580 141.612 141.612 120.000 7.932 14600.76
+12 1235 0.980 447.169 147.020 235.232 147.020 147.020 120.000 8.461 15049.31
+13 1190 0.931 434.285 139.888 223.821 139.888 139.888 120.000 7.770 14456.60
+14 1251 1.006 446.608 150.902 241.443 150.000 150.902 120.000 8.855 15261.87
+15 1263 1.020 451.207 153.020 244.832 150.000 153.020 120.000 9.079 15421.29
+16 1250 0.996 451.456 149.401 239.041 149.401 149.401 120.000 8.700 15248.62
+17 1221 0.965 443.111 144.811 231.698 144.811 144.811 120.000 8.242 14864.07
+18 1202 0.944 437.866 141.757 226.811 141.757 141.757 120.000 7.948 14613.89
+19 1159 0.895 426.212 134.801 215.682 134.801 134.801 120.000 7.297 14052.83
+20 1092 0.816 407.538 124.093 198.548 124.093 124.093 120.000 6.365 13192.83
+21 1023 0.715 404.896 111.311 178.098 111.311 111.311 111.311 5.238 12314.46
+22 984 0.670 395.486 105.945 169.512 105.945 105.945 105.945 4.778 11822.97
+23 975 0.659 393.553 104.664 167.462 104.664 104.664 104.664 4.671 11710.22
+24 960 0.640 390.604 102.480 163.968 102.480 102.480 102.480 4.492 11522.88
+
+124
+Figure 7.2 show the fuel cost graph for the DED problems for IEEE 6
+machine test system as given in table 7.2.
+18000
+16000
+)
+r
+14000
+h12000
+/
+$
+(10000
+t
+s
+o 8000
+c
+le 6000
+u
+F 4000
+2000
+0
+1 2 3 4 5 6 7 8 9 101112131415161718192021222324
+Hour
+Figure 7.2 Fuel cost graph for DED problem of IEEE 6 machine test
+system results of the proposed method
+7.2.3 Simulation results for IEEE 10 machine test system for DED
+problem by the proposed method
+Table 7.3 Best results for IEEE 10 unit test system for DED problem by
+the proposed method
+PD P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 Fuel cost
+Hour x
+(MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) ($/h)
+1 1036 0.075 456.897 145.884 78.886 64.838 78.886 61.596 21.613 50.789 21.613 55.000 29776.926
+2 1110 0.369 225.774 203.197 109.877 90.31 109.877 85.794 129.326 70.743 30.103 55.000 32083.160
+3 1258 0.498 261.901 235.711 127.458 104.76 127.458 99.522 129.208 82.062 34.92 55.000 35277.195
+4 1406 0.752 227.011 312.863 169.178 139.050 169.178 132.098 46.350 108.923 46.350 55.000 38303.909
+5 1480 0.750 303.438 312.188 168.813 138.750 168.813 131.813 46.250 108.688 46.250 55.000 39910.401
+6 1628 0.764 352.154 316.939 171.382 140.862 171.382 133.819 129.167 110.342 46.954 55.000 42961.881
+7 1702 0.811 370.308 333.277 180.217 148.123 180.217 140.717 128.737 116.03 49.374 55.000 44634.174
+8 1776 0.995 303.705 402.978 217.907 179.102 217.907 160.000 59.700 120.000 59.700 55.000 46225.048
+9 1924 0.991 456.256 401.366 217.035 178.385 217.035 160.000 59.462 120.000 59.462 55.000 49439.282
+10 2072 1.050 470.000 425.587 230.132 189.15 230.132 160.000 128.947 120.000 63.05 55.000 53193.866
+11 2146 1.367 379.940 460.000 309.205 254.141 243.000 160.000 84.714 120.000 80.000 55.000 55070.996
+12 2220 1.13 470.000 460.000 295.759 243.089 243.000 160.000 93.152 120.000 80.000 55.000 56455.268
+13 2072 1.372 303.079 460.000 310.570 255.263 243.000 160.000 85.088 120.000 80.000 55.000 53468.091
+
+125
+Table 7.1 (Continued)
+PD P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 Fuel cost
+Hour x
+(MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) (MW) ($/h)
+14 1924 0.991 456.256 401.366 217.035 178.385 217.035 160.000 59.462 120.000 59.462 55.000 49439.282
+15 1776 0.995 303.705 402.978 217.907 179.102 217.907 160.000 59.700 120.000 59.700 55.000 46225.048
+16 1554 0.739 342.768 308.491 166.814 137.107 166.814 130.252 93.651 107.401 45.702 55.000 41518.734
+17 1480 0.750 303.438 312.188 168.813 138.750 168.813 131.813 46.250 108.688 46.250 55.000 39910.401
+18 1628 0.764 352.154 316.939 171.382 140.862 171.382 133.819 129.167 110.342 46.954 55.000 42961.881
+19 1776 0.995 303.705 402.978 217.907 179.102 217.907 160.000 59.700 120.000 59.700 55.000 46225.048
+20 2072 1.050 470.000 425.587 230.132 189.15 230.132 160.000 128.947 120.000 63.05 55.000 53193.866
+21 1924 0.991 456.256 401.366 217.035 178.385 217.035 160.000 59.462 120.000 59.462 55.000 49439.282
+22 1628 0.764 352.154 316.939 171.382 140.862 171.382 133.819 129.167 110.342 46.954 55.000 42961.881
+23 1332 0.754 150.580 313.540 169.544 139.351 169.544 132.383 46.450 109.158 46.450 55.000 36702.062
+24 1184 0.436 243.914 219.523 118.705 97.566 118.705 92.687 128.951 76.427 32.522 55.000 33483.357
+Figure 7.3 show the fuel cost graph of DED problem for IEEE 10
+machine test system as given in table 7.3
+60 000
+50000
+)
+h
+/$ 40000
+(
+t
+s30000
+o
+c
+le
+u
+20 000
+F
+10 000
+0
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+Hour
+Figure 7.3 Fuel cost graph for DED problem of IEEE 10 machine test
+system results of the proposed method
+
+126
+dohtem
+desoporp
+eht
+yb
+melborp
+DED
+rof
+metsys
+tset
+enihcam
+51
+EEEI
+rof
+stluser
+noitalumiS
+4.2.7
+dohtem
+desoporp
+eht
+yb
+DED
+rof
+metsys
+tinu
+51
+EEEI
+rof
+stluser
+tseB
+4.7
+elbaT
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+51
+41
+31
+21
+11
+01
+9
+8
+7
+6
+5
+4
+3
+2
+1
+x
+ruoH
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+)WM(
+842.33
+842.33
+314.55
+033.44
+033.44
+314.55
+314.55
+199.231
+032.992
+032.992
+874.233
+033.44
+033.44
+874.233
+421.354
+117.0
+1
+123.33
+123.33
+435.55
+724.44
+724.44
+435.55
+435.55
+282.331
+588.992
+588.992
+502.333
+724.44
+724.44
+502.333
+872.354
+317.0
+2
+931.33
+931.33
+232.55
+581.44
+581.44
+232.55
+232.55
+655.231
+152.892
+152.892
+093.133
+581.44
+581.44
+093.133
+088.844
+807.0
+3
+842.33
+842.33
+314.55
+033.44
+033.44
+314.55
+314.55
+199.231
+032.992
+032.992
+874.233
+033.44
+033.44
+874.233
+421.354
+117.0
+4
+883.43
+883.43
+413.75
+158.54
+158.54
+413.75
+413.75
+455.731
+694.903
+694.903
+588.343
+158.54
+158.54
+588.343
+638.454
+247.0
+5
+367.43
+367.43
+839.75
+053.64
+053.64
+839.75
+839.75
+050.931
+368.213
+368.213
+626.743
+053.64
+053.64
+626.743
+670.354
+257.0
+6
+041.53
+041.53
+665.85
+358.64
+358.64
+665.85
+665.85
+955.041
+752.613
+752.613
+793.153
+358.64
+358.64
+793.153
+361.844
+267.0
+7
+941.73
+941.73
+519.16
+235.94
+235.94
+519.16
+519.16
+695.841
+043.433
+043.433
+984.173
+235.94
+235.94
+984.173
+471.454
+418.0
+8
+296.04
+296.04
+028.76
+652.45
+652.45
+028.76
+028.76
+867.261
+822.663
+822.663
+029.604
+652.45
+652.45
+029.604
+717.454
+109.0
+9
+075.24
+075.24
+159.07
+067.65
+067.65
+159.07
+159.07
+182.071
+331.383
+331.383
+407.524
+067.65
+067.65
+407.524
+590.454
+549.0
+01
+916.34
+916.34
+996.27
+951.85
+951.85
+996.27
+996.27
+874.471
+575.293
+575.293
+491.634
+951.85
+951.85
+491.634
+480.454
+969.0
+11
+366.34
+366.34
+277.27
+812.85
+812.85
+277.27
+277.27
+456.471
+179.293
+179.293
+536.634
+812.85
+812.85
+536.634
+477.354
+079.0
+21
+575.34
+575.34
+626.27
+001.85
+001.85
+626.27
+626.27
+103.471
+871.293
+871.293
+457.534
+001.85
+001.85
+457.534
+393.354
+869.0
+31
+705.44
+705.44
+871.47
+243.95
+243.95
+871.47
+871.47
+720.871
+165.004
+165.004
+860.544
+243.95
+243.95
+860.544
+885.454
+989.0
+41
+707.74
+707.74
+215.97
+016.36
+016.36
+215.97
+215.97
+928.091
+563.924
+563.924
+000.074
+016.36
+016.36
+000.554
+899.454
+950.1
+51
+841.74
+841.74
+085.87
+468.26
+468.26
+085.87
+085.87
+395.881
+333.424
+333.424
+000.074
+468.26
+468.26
+000.554
+556.354
+740.1
+61
+799.54
+799.54
+266.67
+033.16
+033.16
+266.67
+266.67
+989.381
+579.314
+579.314
+379.954
+033.16
+033.16
+000.554
+963.354
+220.1
+71
+710.44
+710.44
+263.37
+096.85
+096.85
+263.37
+263.37
+960.671
+551.693
+551.693
+371.044
+096.85
+096.85
+371.044
+532.354
+879.0
+81
+411.14
+411.14
+325.86
+818.45
+818.45
+325.86
+325.86
+554.461
+420.073
+420.073
+831.114
+818.45
+818.45
+831.114
+755.354
+119.0
+91
+618.93
+618.93
+063.66
+880.35
+880.35
+063.66
+063.66
+462.951
+443.853
+443.853
+061.893
+880.35
+880.35
+061.893
+567.454
+088.0
+02
+259.63
+259.63
+785.16
+072.94
+072.94
+785.16
+785.16
+908.741
+075.233
+075.233
+225.963
+072.94
+072.94
+225.963
+345.354
+908.0
+12
+886.43
+886.43
+318.75
+052.64
+052.64
+318.75
+318.75
+057.831
+881.213
+881.213
+578.643
+052.64
+052.64
+578.643
+040.354
+057.0
+22
+686.33
+686.33
+341.65
+519.44
+519.44
+341.65
+341.65
+447.431
+371.303
+371.303
+958.633
+519.44
+519.44
+958.633
+069.454
+327.0
+32
+675.33
+675.33
+069.55
+867.44
+867.44
+069.55
+069.55
+403.431
+481.203
+481.203
+067.533
+867.44
+867.44
+067.533
+277.354
+027.0
+42
+
+127
+Table 7.5 Power demand, total generation, power loss and fuel cost for
+DED problem of 15 unit test system by the proposed method
+Total
+P P Fuel cost
+Hour D generation L
+(MW) (MW) ($/h)
+(MW)
+1 2236 2259.588 23.588 28981.53
+2 2240 2263.694 23.694 29024.72
+3 2226 2249.430 23.430 28875.30
+4 2236 2259.588 23.588 28981.53
+5 2298 2323.275 25.275 29651.60
+6 2316 2341.841 25.841 29847.36
+7 2331 2357.418 26.418 30012.19
+8 2443 2472.600 29.600 31224.80
+9 2630 2665.650 35.650 33261.38
+10 2728 2767.085 39.085 34332.97
+11 2783 2824.072 41.072 34935.34
+12 2785 2826.157 41.157 34957.44
+13 2780 2820.988 40.988 34902.87
+14 2830 2872.792 42.792 35450.44
+15 2970 3017.946 47.946 36991.42
+16 2950 2997.408 47.408 36773.00
+17 2902 2947.580 45.580 36243.06
+18 2803 2844.839 41.839 35155.09
+19 2651 2687.407 36.407 33491.35
+20 2584 2618.101 34.101 32759.44
+21 2432 2461.280 29.280 31105.59
+22 2312 2337.727 25.727 29804.05
+23 2261 2285.229 24.229 29251.10
+24 2254 2278.068 24.068 29175.90
+
+128
+Tables 7.6 to 7.9 shows the comparison of total fuel cost values for
+DED problems of proposed method compared with various other optimization
+methods for IEEE 5, 6, 10 and 15 machine test systems respectively.
+Table 7.6 Fuel cost comparison table for DED problem of IEEE 5
+machine test system with PSO and MSL algorithms
+S.No Algorithms Total Fuel Cost($/h)
+1 PSO [Chakrabarti et al , 2005] 50124.00
+2 MSL [Hemamalini & Sishaj P Simon, 2010] 49216.81
+3 Proposed method 48654.47
+Table 7.7 Fuel cost comparison table for DED problem of IEEE 6
+machine test system with BM and LIM method
+Total Power
+S.No Algorithms Total Fuel Cost($/h)
+Loss(MW)
+1 BM [Chandram et al , 2009] 225.6953 313405.403
+2 LIM [Chandram et al , 2009] - 313405.648
+3 Proposed method 149.752 313790.810
+Table 7.8 Fuel cost comparison table for DED problem of IEEE 10
+machine test system with IDE, EP-SQP, DGPSO and PSO-
+SQP methods
+S.No Algorithms Total Fuel Cost($/h)
+1 IDE [ Balamurugan & Subramanian, 2007] 1026269
+2 EP-SQP [Attaviriyanupap et al, 2002] 1031746
+3 DGPSO [Victoire & Jayakumar, 2005] 1028835
+4 PSO-SQP [Victoire & Jayakumar, 2005] 1027334
+5 Proposed Method 1058861
+
+129
+Table 7.9 Fuel cost comparison table for DED problem of IEEE 15
+machine test system with BM method
+Total Power
+S.No Algorithms Total Fuel Cost($/h)
+Loss(MW)
+1 BM [Chandram et al , 2009] 669.042 760287.232
+2 Proposed method 798.763 775189.470
+7.3 CONCLUSION
+The proposed method to solve DED problems have been presented in
+this chapter. The best schedule for DED problems of the proposed method
+were tabulated from tables 7.1 to 7.4. The simulation results of the DED
+problems of the proposed method were summarized as follows.
+ For the DED problem of IEEE 5 machine test system, the total fuel
+cost obtained from the proposed method is 48654.47 ($/h), for
+6 machine system, the total fuel cost is 313790.810 ($/h), for the 10
+machine system the total cost is 1058861 ($/h) and for the 15 machine
+system the total fuel cost from the proposed method is 775189.47($/h).
+ For the IEEE 5 machine system, the proposed method provide the best
+schedule and minimized total fuel cost 1649.53 ($/h) than PSO and an
+amount of 908 ($/h) less when compared to MSL algorithms for the DED
+problems.
+ For the DED problems of IEEE 6, 10 and 15 machine systems, the
+proposed method yields higher fuel costs than all other methods as given
+in the comparison tables 7.7 to 7.9.
+ In future, the proposed method will be fine tuned to achieve better
+solutions for DED problems.

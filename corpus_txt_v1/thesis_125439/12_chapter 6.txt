@@ -1,0 +1,230 @@
+Chapter 6
+PROPOSED MODEL AND TESTING
+6.1 INTRODUCTION
+In this chapter we have described the proposed solution for the intelligent selection and
+activation of garbage collector with appropriate parameters for finding the optimal
+performance for each benchmark of SPECjvm2008. The parameter settings which we
+have obtained after testing and analysis of data are used to decide the heap size and the
+GC for the benchmark. These setting would give optimal and best performance for that
+particular benchmark. The proposed solution achieves improvement of 2% in throughput
+and also reduced the execution time of the application by 7% as compared to the default
+collector. The solution can be for the real time application because of the improved
+performance by reducing the frequency of collection. Time spent in garbage collection is
+also reduced by 39%. Numbers of pauses in an application due to garbage collection are
+also reduced. Memory reclamation after garbage collection is also increased.
+6.2 PROPOSED MODEL FOR ACTIVATION AND AUTOMATIC SELECTION
+OF GARBAGE COLLECTOR
+Considering different parameters, we found a specific GC for the execution of each
+benchmark. The tradeoffs among parameters are noted for implementation at which GC
+gives optimal performance for benchmark. The benchmarks are categorized into different
+groups and which give optimal performances with Serial GC are put in one group.
+Similarly the benchmarks which perform better with Parallel GC are put in the second
+group and so on. In order to reduce the complexity between benchmarks and GC s we
+made four groups depending on the need of the collector of each benchmark. After
+categorizing the different benchmarks into four groups; we also measured the different
+sizes of heap at which the GC shall give the optimal performance. These findings were
+based on the tradeoff between different parameters to get the best optimal performance
+139
+
+Chapter 6: Proposed Model and Testing 140
+for each one. The model is shown in figure 6.1. Intelligent selection and activation of the
+GC in the proposed model is explained in the following phases:
+Phase I. Selection of Group
+The benchmarks of SPECjvm2008 are divided into four groups based on optimal
+performance of different GC s. Group one (G1) has four benchmarks. These are startup,
+crypto, mpegaudio, and scimark.small. Group two (G2) has only one benchmark i.e.
+compiler. Compress, scimark.large, sunflow, xml are categorized into group three (G3).
+The fourth group (G4) has two benchmarks, i.e., derby and serial.
+Phase II. Selection of garbage collector
+After the input of an application, the process of selection of a specific GC for it begins.
+The GC which is selected gives optimal performance for all the parameters. The process
+of selecting the suitable GC is obtained after the analysis of the empirical testing at real
+JVM. After the analysis it is found that ParallelOld GC is best suited for all the
+benchmarks of G1, serial GC is suited for all the benchmarks of G2, concmarksweep GC
+is selected for all the benchmarks of G3 and parallel GC is selected for all the
+benchmarks of G4.
+Phase III. Setting the size
+Then the next step is setting the size of the heap for execution of each GC for a particular
+benchmark. The optimal size of the heap has been found after the empirical analysis.
+Each GC performs best at a suitable size of the heap. The optimal size of the heap for
+executing startup benchmark is 220 mb and for crypto benchmark 240 mb is the fixed
+size for optimal performance.
+The heap size obtained after analysis for compiler and compress is 280 MB. Optimal size
+of the heap for Scimark.small is 320 MB. The initial and final heap size for Mpegaudio
+should be fixed at 360 MB. It is found that scimark.large, serial, and sunflow benchmarks
+need larger heap size of 380 MB for obtaining the optimal performance. The initial and
+final heap size of derby and xml benchmark should be fixed at 400 mb. These results are
+tabulated in table 6.2.
+
+Chapter 6: Proposed Model and Testing 141
+Phase IV. Invocation of GC
+The selection is based on the results we have obtained by performing the tests on all the
+benchmarks. Last step in the proposed model of intelligent selection and activation of the
+GC is invocation of GC for the specific benchmark. We have set the initial and final
+values of heap size for each benchmark. The real JVM is activated with those suitable
+parameters.
+Figure 6.1 Intelligent Selection of Garbage Collector
+
+Chapter 6: Proposed Model and Testing 142
+6.3 ALGORITHM FOR AUTOMATIC SELECTION OF GARBAGE
+COLLECTOR
+G1, G2, G3, G4 are different sets of benchmarks
+G1= startup, crypto, mpegaudio, scimark.small
+G2= compiler
+G3= compress, scimark.large, sunflow, xml
+G4= derby, serial
+Step 1. Input x=benchmark and select group.
+Step 2. If (x==G1) then:
+If (x==startup) then:
+Use ParallelOld GC with Xms= -Xmx =220m and goto Step 3
+End if
+Else if (x==crypto) then:
+Use ParallelOld GC with Xms=-Xmx =240m and goto Step 3
+End if
+Else if (x==mpegaudio) then:
+Use ParallelOld GC with Xms=-Xmx =360m and goto Step 3
+End if
+Else if (x==scimark.small) then:
+Use ParallelOld GC with Xms= -Xmx =320m and goto Step 3
+End if
+End if
+Else if (x==G2) then:
+If (x==compiler) then:
+Use Serial GC with Xms= -Xmx =280m and goto Step 3
+End if
+End if
+Else if (x==G3) then:
+If (x==compress) then:
+Use ConcMarkSweep GC with Xms= -Xmx =280m and goto Step 3
+
+Chapter 6: Proposed Model and Testing 143
+End if
+Else if (x==scimark.large) then:
+Use ConcMarkSweep GC with Xms= -Xmx =380m and goto Step 3
+End if
+Else if (x==sunflow) then:
+Use ConcMarkSweep GC with Xms= -Xmx =380m and goto Step 3
+End if
+If (x==xml) then
+Use ConcMarkSweep GC with Xms= -Xmx =400m and goto Step 3
+End if
+End if
+Else if (x==G4) then:
+If (x==derby) then
+Use Parallel GC with Xms= -Xmx =400m and goto Step 3
+End if
+Else if (x==serial) then:
+Use Parallel GC with Xms= -Xmx =380m and goto Step 3
+End if
+End if
+Step 3. Invoke GC
+Step 4. Stop
+6.4 COMPARISON BETWEEN DEFAULT APPROACH AND PROPOSED
+MODEL OF GARBAGE COLLECTION (SelectGC)
+When comparing default approach of garbage collection with SelectGC was compared,
+we found that SelectGC performs better for majority of metrics. Table 6.1 gives the
+comparative performance of all benchmarks of SPECjvm2008 with default garbage
+collector for various metrics. The performance of all benchmarks of SPECjvm2008 with
+
+Chapter 6: Proposed Model and Testing 144
+specific garbage collector and heap size for various metrics is given in table 6.2. These
+results are averaged across all benchmarks for all heap sizes.
+The number of minor pauses with default approach was 462 and was reduced to
+262 when SelectGC approach was adopted. The minor collections were reduced by
+43.29%. The average time of minor collection with default approach was 0.031097
+seconds and average time of minor collection with SelectGC was 0.035278. The
+collection time is increased by 13.46% when compared with SelectGC.
+The number of major pauses with default approach was 57 and is reduced to 6 when
+garbage collectors were executed with SelectGC and, therefore, major collections are
+reduced by 89.47%. The average time of major collection with default approach was
+0.132538 seconds and the average time of major collection with SelectGC was 0.073403
+seconds. The collection time is reduced by 44.61% when compared to default approach.
+The memory reclaimed by minor collection in default approach was 57.12% and the
+memory reclaimed by minor collection using SelectGC was 63.87%. It is increased by
+11.81%. The memory reclaimed by major collection in default approach was 65.61% and
+the memory reclaimed by major collection by using SelectGC is 32.98%. Memory
+reclamation by major collection using SelectGC is decreased by 49.73%.
+Garbage collection time for minor collection with default approach was calculated
+as 15.7335 seconds and the garbage collection for minor collection with SelectGC was
+found 16.4513 seconds, an increase by 4.56%. Garbage collection time for major
+collection with default approach was calculated as 14.4269 seconds. The garbage
+collection for major collection with SelectGC was found 1.9457 seconds. The garbage
+collection time for major collection using SelectGC is reduced by 86.51%.
+The throughput by using default approach was found 96.40%, while with SelectGC it was
+calculated as 97.85. The increase in throughput was 1.50% with SelectGC. The
+application execution time with default approach was 1005.007 seconds. The application
+execution time was reduced to 936.0364 seconds when SelectGC was used. The decrease
+in application execution time with SelectGC is 6.87%. Therefore, it is observed that
+
+Chapter 6: Proposed Model and Testing 145
+SelectGC is better in all the cases. The throughput is improved and pauses are reduced
+which is very important issue while executing real time applications.
+Table 6.1. Average of all benchmarks of SPECjvm2008 with default garbage collector for various metrics.
+Table 6.2. Average of all benchmarks of SPECjvm2008 with specific garbage collector and fixed
+heap size for various metrics.
+
+Table 6.3 Number of minor collections
+Benchmark startup Crypto Mpegaudio scimark.small compiler Compress scimark.large Sunflow xml derby Serial
+Default 6.60 433.55 97.25 492.10 751.17 33.37 36.23 1175.45 1233.21 309.10 524.00
+SelectGC 5.00 262.00 35.00 154.00 676.00 20.00 34.00 365.00 566.00 405.00 366.00
+Figure 6.2 Number of minor collections
+146
+
+Table 6.4 Average pause time of minor collection
+Benchmark startup Crypto Mpegaudio scimark.small compiler compress scimark.large sunflow xml derby serial
+Default 0.0155 0.0059 0.0028 0.0027 0.1825 0.0063 0.0565 0.0086 0.0341 0.0219 0.0052
+SelectGC 0.0091 0.0054 0.0018 0.0021 0.2073 0.0077 0.0821 0.0124 0.0479 0.0096 0.0028
+Figure 6.2
+Figure 6.3 Average pause time of minor collection
+147
+
+Table 6.5 Number of major collections
+Benchmark startup Crypto mpegaudio scimark.small compiler Compress scimark.large Sunflow xml derby Serial
+Default 2.2 53.95 2.1 7.95 221.6667 12.5263 22.2307 4.85 85.52632 155.1 65.2666
+SelectGC 2 2 2 2 49 2 2 2 2 2 2
+Figure 6.4 Number of major collections
+148
+
+Table 6.6 Average pause time of major collection
+Benchmark startup Crypto Mpegaudio scimark.small compiler Compress scimark.large sunflow xml derby Serial
+Default 0.0415 0.0397 0.0401 0.0409 0.4433 0.0374 0.1002 0.0440 0.3009 0.3145 0.0550
+SelectGC 0.0337 0.0352 0.0341 0.0405 0.4216 0.0410 0.0391 0.0419 0.0462 0.0353 0.0384
+Figure 6.5 Average pause time of major collection
+149
+
+Table 6.7 Memory reclaimed by minor collection
+Benchmark startup Crypto Mpegaudio scimark.small compiler Compress scimark.large sunflow xml derby Serial
+Default 81.547 59.390 89.621 84.403 33.415 58.212 14.359 75.401 54.525 33.905 43.584
+SelectGC 87.997 49.944 96.598 93.474 35.284 68.913 29.791 81.842 65.575 35.427 57.744
+Figure 6.6 Memory reclaimed by minor collection
+150
+
+Table 6.8 Memory reclaimed by major collection
+Benchmark startup Crypto mpegaudio scimark.small compiler Compress scimark.large Sunflow xml derby serial
+Default 67.615 74.239 62.2291 66.5397 72.8782 59.4016 66.6011 70.2968 81.5066 39.6302 60.805
+SelectGC 1.0201 2.7243 1.6192 1.6882 83.7526 64.1890 65.74101 69.3672 69.6841 1.2591 1.842
+Figure 6.7 Memory reclaimed by major collection
+151
+
+Table 6.9 Application execution time
+Benchmark Startup Crypto Mpegaudio scimark.small compiler compress scimark.large sunflow xml derby Serial
+Default 480.456 1328.06 527.391 2074.647 896.579 498.278 2510.263 492.01 1058.2 666.24 522.91
+SelectGC 295.498 1262.24 492.086 2025.618 872.254 472.968 2409.398 465.32 921.03 594.61 485.35
+Figure 6.8 Application execution time
+152
+
+Table 6.10 Throughput
+Benchmark Startup Crypto Mpegaudio scimark.small compiler Compress scimark.large Sunflow xml derby serial
+Default 99.966 99.7149 99.9462 99.9329 77.7068 99.9015 99.8336 98.4895 95.690 90.26 98.9451
+8 1 42
+SelectGC 99.961 99.8829 99.9734 99.9801 81.6032 99.9487 99.8787 99.0136 97.067 99.33 99.7766
+6 3 88
+Figure 6.9 Throughput
+153
+
+Table 6.11 Total garbage collection time
+Benchmark startup Crypto mpegaudio scimark.small compiler Compress scimark.large Sunflow xml derby Serial
+Default 0.1531 3.7283 0.2796 1.3749 199.863 0.4914 4.1613 7.2763 44.8821 64.0933 5.4602
+SelectGC 0.1132 1.4769 0.1306 0.4012 160.466 0.2422 2.9211 4.5894 27.0108 3.9315 1.0839
+Figure 6.10 Total garbage collection time
+154

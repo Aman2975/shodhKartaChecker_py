@@ -1,0 +1,424 @@
+84
+CHAPTER 5
+ENHANCED PASSIVE DUPLICATE ADDRESS
+DETECTION (EPDAD)
+5.1 INTRODUCTION
+In the previous chapters we discussed two pre-service DAD
+schemes for autoconfiguration. The nodes in these schemes used temporary
+addresses to perform DAD and confirmed the uniqueness of tentative
+addresses. The newly entering nodes were not allowed to route packets, but
+could communicate with the existing nodes to carry out DAD. Once the
+pre-service DAD ensured the uniqueness of tentative address, the node
+configured it as the permanent address. Later the node entered into service
+and communicated with the other nodes. Since the schemes already discussed
+employed only pre-service DAD, they could not determine duplication during
+routing and network merging (Figure 5.1). Hence, these schemes have to
+extend their functionality for in-service DAD. But when these schemes are
+allowed to intervene routing to ensure in-service DAD, they may generate
+high control overhead and may often suspend the routing processes.
+Figure 5.1 Node arrivals in network merging
+
+85
+The in-service DAD schemes analyses the duplication of permanent
+node addresses that participate in routing processes. The in-service DAD
+using routing integrated autoconfiguration schemes is often proved to perform
+well compared with the routing independent schemes. The existing Passive
+Duplicate Address Detection (PDAD) scheme (Weinger 2005) uses live
+extraction and processing of routing information from routing tables which
+causes augmented route processing delay, forwarding delay, and packet
+timeouts. Even though these schemes avoid flooding and address pool
+synchronization, the use of routing integrated control packets induces high
+complexity during integration. Also these schemes consume more storage
+space for routing table information and use a linear search algorithm for
+duplicate address detection. Most of these existing schemes are either
+applicable for merely proactive or reactive routing protocols. This chapter
+discusses a routing integrated autoconfiguration scheme that deals with
+existing challenges of PDAD schemes.
+A routing integrated and proficient approach for address
+autoconfiguration called the Enhanced Passive Duplicate Address Detection
+(EPDAD) scheme is proposed in this chapter. The EPDAD employs a light
+weight and hastier technique for in-service DAD and it also uses a Bloom
+filter for compact storage of stateful information and easy retrieval during
+DAD. A Bloom filter is a straightforward space proficient data structure for
+representing a set, in order to resolve membership queries. A Bloom filter
+representation dramatically reduces the space of storage, at the cost of
+introducing false positives. In networks, the Bloom filters speed up or
+simplify packet analyzing, and routing (Broder & Mitzenmacher 2002). A
+Bloom filter for a set S of n elements uses an array of m bits for a concise
+representation. To check whether an element x belongs to the given set, the
+bits corresponding to the Bloom filter are verified. Bloom filter is applicable
+
+86
+where a list or set is used for storing information with minimum space
+(Natalia et al 2013).
+5.2 PROPOSED WORK
+The basic idea of EPDAD exploits the routing protocol events that
+either: (i) initiate an event in case of duplicate address, but not in the case of
+unique address and (ii) initiate an event in case of duplicate addresses, but
+rarely in the case of unique address. The two types of events are analyzed to
+conclude the permanent address duplication and initiate steps for conflict
+resolution. The stateful information about the scheme is compactly stored in
+Bloom filters. These stateful information contains the information on
+allocated addresses extracted from node repositories and routing packets.
+Thus the Bloom filters use a hastier DAD technique that reduces route
+processing delay and packet retransmissions caused by packet timeouts. The
+EPDAD scheme also ensures uniqueness of addresses during network
+merging by deep analyses of routing packets. Moreover EPDAD is integrated
+with both proactive and reactive routing protocols such as OLSR and AODV.
+5.3 ARCHITECTURE
+The architecture of EPDAD scheme integrated with AODV and
+OLSR protocols is implemented in the network layer. The architecture of
+EPDAD scheme is shown in Figure 5.2. The functional modules of the
+scheme include Routing Protocol Parser, Passive Duplicate Address Detection
+(PDAD), Bloom Filter Insertion and Extraction, Duplicate Address
+Resolution, IPv6 Address Compression and Address Assignment. The
+Passive Duplicate Address Detection module has two integrated modules:
+Sequence Number (SN) and Routing Information Extractors.
+
+87
+5.4 SYSTEM DESIGN
+The design elements and operations of EPDAD scheme are
+described in detail in the subsequent sections.
+Figure 5.2 Architecture of EPDAD scheme
+5.4.1 Routing Protocol Parser
+The Routing Protocol Parser works at the network layer of TCP/IP
+stack. It is integrated with AODV and OLSR routing protocol modules to
+extract the routing events and updates. The routing events and node
+repositories (shown in Figure 5.3) of AODV and OLSR are analyzed based on
+their operations. The extracted information is sent to Bloom Filter Insertion
+and Extraction module for compact storage and DAD.
+
+88
+5.4.2 Bloom Filter Insertion and Extraction
+The stateful information extracted from Routing Protocol Parser is
+stored in Bloom filters. The Bloom filter is composed of an L bit vector
+bitmap (Mun & Lim 2015) which represents the set of available addresses.
+(a) (b)
+TC Topology Control
+MID Multiple Interface Declaration
+HNA Host to Network Association
+RREQ Route Request
+RREP Route Reply
+RERR Route Error
+Figure 5.3 Node repository and routing packets in (a) OLSR (b) AODV
+protocols
+The Bloom filter inserts the extracted addresses that are compressed
+by IPv6 Address Compression module. Then the address is inserted into the
+Bloom filter using eight independent HASH function such as h , h ... h and
+1 2 8
+the corresponding output bits of the L bit vector (L value can be varied to
+ensure scalability) are set to 1. The existence of the address is verified in the
+Bloom filter by Duplicate Address Resolution module. To verify if an address
+already exists, the corresponding bits in the vector are checked. During the
+search, if any one of the bit is set to 0, then the address is considered unique.
+
+89
+Otherwise, the search confirms the address being duplicated. The detected
+duplicate is reconfirmed using PDAD.
+5.4.3 Duplicate Address Resolution
+The Bloom filter is queried for DAD by checking whether an IP
+address is already in use. The query on the same eight HASH functions
+calculated over the input and the corresponding bits in the bitmap is used to
+confirm the duplicates. The hashing functions h , h ,.... h are verified in the
+1 2 8
+filter. The match of all the hash function confirms the existence of an address.
+If any of the match fails, the address is confirmed as not existing, and the
+proceeding searches are declined. This method of duplication detection
+reduces the search time and enhances the speed of routing processes. If an
+address is proved to exist, the Duplicate Address Resolution initiates further
+detection and resolution by initiating an event for provoking PDAD.
+5.4.4 Passive Duplicate Address Detection (PDAD)
+The Bloom filter significantly reduces space and time during DAD
+and routing, but the potential effects of false positives urge a reconfirmation
+of duplicates detected. The PDAD is prompt to reconfirm the duplicates and
+initiate resolution. This module includes SN and Routing Information
+Extractors which use few detection methods to confirm duplicates. The
+detection methods used in extractors are given below.
+5.4.4.1 Sequence Number (SN) Extractor
+The SN Extractor initiates detection methods based upon the
+sequence number embedded in the packets. The detection methods in the
+extractor are listed below:
+
+90
+Sequence Number (SN): Each routing packet sent by the node contains an
+SN that increment in each hop and SN method uses this SN to detect duplicate
+address in the network. In Figure 5.4 (a) the scenario has two nodes, P and T
+with the same address 2001:db8::101. Consider node T receiving a routing
+protocol packet with an originator address (OA) equal to its own address
+(2001:db8::101) and a slightly lower SN than its own SN. So it cannot decide
+whether the packet is recently sent by itself or by another node with the same
+address. But if node P receives a packet with OA 2001:db8::101 and an SN 2,
+that is higher than its SN 1, then the packet is confirmed to be sent by another
+node with the same address. Therefore, node P detects a conflict of its address
+by comparing the sequence numbers.
+Sequence Number Difference (SND): The method uses SND for conflict
+detection based on difference in sequence numbers and is illustrated in the
+scenario given in Figure 5.4 (b). The scenario has nodes, P and T sharing the
+same address, but having significantly different sequence numbers. The SND
+is higher than the maximum possible increment within the time when packets
+are received. Hence, these packets are not definitely sent by the same node
+and the intermediate nodes detect node s OA being duplicate.
+Sequence Numbers Equal (SNE): The nodes may receive packets from
+different sources with the same addresses and sequence numbers. So the SNE
+method checks the link state information of these nodes to detect the
+duplicates. The method is illustrated in the scenario given in Figure 5.4 (c).
+The scenario shows nodes, P and T with the same addresses and sequence
+numbers. If an intermediate node receives multiple packets with same OA and
+sequence numbers, then they are confirmed as packets received from different
+nodes of different link states. Therefore the link state information is analyzed
+by intermediate nodes to detect duplication of OA.
+
+91
+Figure 5.4 Methods in SN Extractor (a) Conflict detection using SN (b) Conflict detection using SND (c) Conflict
+detection using SNE
+
+92
+Sequence Numbers Always Increment (SNI): SNs in packets are
+incremented on each packet. But if the node receives HELLO packets from
+same address and with lower SN, the duplicates are detected by verifying the
+two-hop neighborhood information.
+5.4.4.2 Routing Information Extractor
+The Routing Information Extractor extracts the information from
+routing packets for duplication detection. The duplication detection methods
+in AODV and OLSR protocols are different based upon the their operations
+and are discussed below.
+(cid:120) Source Address (SA): This method is applicable for both
+AODV and OLSR. It uses IP header information of routing
+packets to detect duplicates. Conflict in neighbor node
+addresses is detected when packet SA is equal to the
+destination address.
+(cid:120) Duplicate Cache (DC): The method is applicable for both
+OLSR and AODV and makes use of IP header information in
+routing packets to detect duplicates. Conflict is detected when
+two nodes have same SN, OA and SA.
+(cid:120) RREQ-Never-Sent (RnS): The RnS method is specially used
+for AODV protocol. If a node receives a RREQ from a similar
+address, which is never sent from its own address, then the
+node confirms the duplication of its address.
+(cid:120) RREP-Without-RREQ (RwR): The RwR method is used
+only in AODV protocols. If a node receives RREP without
+RREQ, then the node confirms duplication of its address.
+
+93
+(cid:120) 2RREPs-on-RREQ (2RoR): The 2RREPs-on-RREQ (2RoR)
+method used in AODV detects a conflict, if a node receives
+more than one RREP for the same RREQ packet.
+The PDAD employs SN and Routing Information Extractors for
+confirming duplicate addresses. The SA, DC, SN, SND, SNE, and SNI
+methods are used in OLSR and SA, DC, RwR, RnS, 2RoR, SN, SND, SNE,
+and SNI methods are used in AODV for confirming the duplicates. Figure 5.5
+shows the various detection methods intended for confirming duplicate
+addresses in PDAD.
+Figure 5.5 Duplication detection methods in PDAD
+The duplicate addresses are resolved by sending Address Conflict
+Notification (ACN) message. The ACN message is sent to the recently joined
+node with duplicate address. The Address Assignment initiates the resolution
+of duplicate by assigning new addresses.
+
+94
+5.4.5 Address Assignment
+The duplicate confirmed by PDAD, provokes the Address
+Assignment module to generate conflict-free address to the node. A random
+number generator is employed to generate random addresses to reduce the
+possible address duplications. The random addresses generation is based upon
+the key of the node, duplicated address and the attempt for regeneration. The
+probability of duplication as expressed in well-known birthday paradox
+(Weniger 2004) is proved to be significantly low. The PDAD intimates the
+recently joined node to reconfigure its address using an ACN message and
+Address Assignment assigns the address generated using an Allocation
+message. The node receiving the Allocation message acknowledges the
+receipt with an Address Receipt and reconfigures its interface with the new
+address. Subsequently, an event is initiated in the Bloom filter to insert the
+new address and update the stateful information.
+5.4.6 IPv6 Address Compression
+The IPv6 Address Compression compresses the IPv6 addresses
+generated and assigned by the Address Assignment and initiates an event in
+Bloom filter Insertion and Extraction. The IPv6 addresses of 128 bits are
+compressed to 24 bits by employing a simple compression technique
+(Weniger 2005). Each three bits of the compressed bits are introduced
+independently to eight HASH functions. The HASH resultant returns
+respective addresses of bits which are set to 1 in the bitmap for address
+insertion.
+The architectural modules of EPDAD scheme such as Routing
+Protocol Parser, Bloom filter insertion and Extraction, Duplicate Address
+Resolution, PDAD, Address Assignment and IPv6 Address Compression are
+
+95
+interdependent, and provoke events based on scenarios. Figure 5.6 shows the
+address insertion and extraction in EPDAD scheme.
+Figure 5.6 Address insertion and extraction in the EPDAD scheme
+5.5 PERFORMANCE EVALUATION
+The performance of EPDAD and the existing PDAD schemes
+(Weniger 2005) were studied and evaluated using NS-2. The OLSR and
+AODV protocols in the scheme were extended to support duplication during
+routing, address change in between routing, extraction of live routing traffic,
+etc. The message formats used for the simulation were structured as directed
+in the Generalized MANET Packet/Message Format (Clausen et al 2009).
+
+96
+5.5.1 Simulation Environment
+The simulation parameters used for the implementations are given
+in Table 5.1. The simulations were carried out for a duration of 50 seconds
+and the results were taken by averaging over 20 runs with different seeds. The
+time interval between the messages was set to 0.15 seconds and the
+evaluations were done by varying the node population in the networks.
+Table 5.1 Simulation Parameters
+Simulation area 1250 m x 1250 m
+Number of nodes 50-250(variable)
+Mobility Model Random way point
+MAC Model 802.11
+Transmission Range 250 m
+Node mobility 10 m/s
+Protocols EPDAD-AODV, PDAD-AODV
+EPDAD-OLSR, PDAD-OLSR
+The messages such as Allocation, ACN, and Address Receipt were
+analyzed to study the performance of the scheme during simulations.
+5.5.2 Performance Metrics
+The simulation focused on the following four performance metrics
+for the analysis:
+(cid:120) Protocol Overhead: The overhead is the total number of
+control and maintenance packets used by the schemes. This
+
+97
+metric shows the total bandwidth consumed by the schemes
+for delivering communication packets and performing DAD.
+(cid:120) Packet Delivery Time: It is defined as the average time taken
+by the packets to reach the destination addresses from the
+source addresses.
+(cid:120) Duplicate Detection Time: The duplicate detection time is the
+time taken by the scheme for detecting a duplicate IP address
+and initiating resolution.
+(cid:120) Packet Loss: The total number of control and maintenance
+packets lost during the working of the scheme is defined as
+packet loss.
+5.5.3 Simulation Result and Analysis
+Extensive simulations were carried out to verify and validate the
+effectiveness of proposed work. The simulations were carried out to analyze
+EPDAD and PDAD schemes based on the four metrics discussed in
+Section 5.4.2. The scheme performance based on varying node population is
+discussed below.
+Protocol Overhead: The control packets incurred by EPDAD and PDAD
+schemes were compared and plotted as shown in Figure 5.7. A linear search
+of the 128 bit addresses in routing tables causes delay in route processes of
+PDAD schemes. This results in more packet timeouts and drops as well as in
+extra overhead. The use of Bloom filter enhances the speed of DAD that
+facilitates quick packet processing and routing. Hence the packet drops due to
+timeouts are prevented and overall packet exchanges are reduced. The results
+showed that the packet exchanges in EPDAD-AODV scheme were 7.55%
+lower than those of PDAD-AODV scheme. Similarly Figure 5.8 shows that
+
+98
+EPDAD-OLSR outperforms PDAD-OLSR with a 2.34% less overhead. These
+reductions in overhead packets show the decrease in packet losses and
+retransmissions in EPDAD schemes. The results also depict EPDAD-OLSR
+causing more protocol overhead than EPDAD-AODV in networks.
+Figure 5.7 Protocol overhead of EPDAD and PDAD in AODV as a
+function of node population
+Figure 5.8 Protocol overhead of EPDAD and PDAD in OLSR as a
+function of node population
+
+99
+Packet Delivery Time: In passive DAD schemes, the routing packets are
+monitored in each node for DAD and then forwarded for routing. So the
+packets are detained at each node for a certain interval of time for processing
+and forwarding. In PDAD scheme, the linear search of the IP address and
+DAD from extracted information in routing tables cause more delay compared
+with EPDAD. In EPDAD, the Bloom filter based DAD reduces the packet
+processing time by enhancing the search speed in each node. Hence the
+overall packet delivery time from source to destination is comparatively very
+low in EPDAD schemes. Figure 5.9 shows that the packet delivery time in
+EPDAD-AODV protocol is 31.23% low compared with PDAD-AODV
+protocol. Similarly, Figure 5.10 shows that EPDAD-OLSR reduces the packet
+delivery time to 15.89% compared with PDAD-OLSR. The performance of
+EPDAD scheme in AODV is comparatively better than OLSR, due to the
+easiness of extracting live search results and insertions in Bloom filter. In
+OLSR, the predefined set of results already inserted in Bloom filter are
+analyzed for DAD. Hence the scheme performance is only exaggerated by
+replacing a linear search with Bloom filter search.
+Figure 5.9 Packet delivery time of EPDAD and PDAD in AODV as a
+function of node population
+
+100
+Figure 5.10 Packet delivery time of EPDAD and PDAD in OLSR as a
+function of node population
+Duplication Detection Time: The in-service DAD schemes are relatively
+slow to detect duplicate addresses compared with pre-service DAD scheme
+because of its routing integrated detection methodology (discussed in
+Section 5.1). The linear search and the routing integrated DAD in PDAD
+schemes cause extra delay in DAD. The EPDAD scheme uses the Bloom
+filters for the initial duplicate detection and invokes more detection
+algorithms for confirming duplicates. So the efficient use of Bloom filters for
+duplicate detection eases the DAD in EPDAD and hence a thorough analysis
+of each routing packet for duplicate detections as in PDAD scheme is avoided
+in EPDAD scheme. Figure 5.11 and Figure 5.12 present the duplicate
+detection time of EPDAD-AODV and EPDAD-OLSR schemes, over PDAD-
+AODV and PDAD-OLSR schemes. The results showed that the duplicate
+detection time of EPDAD-AODV was 58.23% lower compared with PDAD-
+AODV and EPDAD-OLSR was 44.89% lower than PDAD-OLSR schemes.
+The comparative study of EPDAD-AODV and EPDAD-OLSR schemes also
+showed that EPDAD-AODV had better performance compared with EPDAD-
+OLSR.
+
+101
+Figure 5.11 Duplication detection time of EPDAD and PDAD in AODV
+as a function of node population
+Figure 5.12 Duplication detection time of EPDAD and PDAD in OLSR
+as a function of node population
+
+102
+Packet Loss: The routing packets in nodes are analyzed for duplicate
+detection in in-service DAD schemes. The packet processing time is an
+important factor influencing the packet delivery time. Hence the scheduled
+packet deliveries with minimum time avoid packet timeouts. In EPDAD
+schemes with compact insertion and easy extraction of stateful information to
+and from Bloom filters eases the DAD and minimize the time consumed for
+forwarding the packets. So the packet losses and retransmissions are mostly
+avoided in EPDAD schemes. But in PDAD scheme, the linear search of
+address and in-depth analysis on each routing packets for duplicate detection
+causes more packet delivery time ensuing packet timeouts and losses. Hence
+the packet losses are significantly more in PDAD scheme compared with
+EPDAD scheme. Figure 5.13 presents the packet losses in EPDAD-AODV
+and PDAD-AODV protocols. The results showed that packet loss was 63.1%
+more while employing PDAD-AODV scheme for duplicate detection.
+Similarly, Figure 5.14 shows 21.1% more packet loss in PDAD-OLSR
+compared with EPDAD-OLSR scheme.
+Figure 5.13 Packet loss of EPDAD and PDAD schemes in AODV as a
+function of node population
+
+103
+Figure 5.14 Packet loss of EPDAD and PDAD schemes in OLSR as a
+function of node population
+5.6 SUMMARY
+The routing integrated or in-service DAD scheme called EPDAD
+scheme uses very less control packets, and thereby reducing protocol
+overhead during the working of the autoconfiguration scheme. The passive
+nature of address duplicate detection in EPDAD scheme is proved to perform
+well for in-service DAD. The duplicate address of nodes participating in
+routing after network merging, is also well handled by the scheme. The
+EPDAD extracts the address information from routing packets and node
+repositories and store it in the Bloom filter for conflict resolution. The stateful
+information stored in the Bloom filter facilitates efficient DAD and
+compressed address storage. The duplicate detection using Bloom filters
+greatly reduces the packet processing delay, and thereby routing packets
+quickly. Although Bloom filters allow false positives causing further
+proceeding to PDAD for duplicate confirmation, the space savings, fast route
+processing and duplicate detection prevail over this drawback. The enhanced
+filter based technique minimizes the duplicate detection time, packet
+
+104
+processing time and packet losses; in this manner it improves the overall
+routing efficiency.
+The EPDAD and PDAD schemes were implemented and studied
+using simulations. The results showed that the packet exchanges in EPDAD-
+AODV and EPDAD-OLSR schemes were 7.55% and 2.34% less compared
+with PDAD schemes. Hence the EPDAD scheme expiates less packet losses
+compared with PDAD schemes. The results showed that the packet delivery
+time of EPDAD-AODV protocol was 31.23% low and similarly EPDAD 
+OLSR was 15.89% lower compared to PDAD schemes. The results shows
+that the duplicate detection time of EPDAD-AODV was 58.23% lower and
+EPDAD-OLSR was 44.89% lower compared with PDAD-AODV and PDAD-
+OLSR schemes respectively. The comparative study of EPDAD-AODV and
+EPDAD-OLSR schemes showed that EPDAD-AODV performed well in in-
+service DAD. The analysis proved that the Bloom filter based DAD and the
+conflict confirmation using PDAD; together attained a better in-service DAD
+in EPDAD scheme compared with the existing PDAD scheme.

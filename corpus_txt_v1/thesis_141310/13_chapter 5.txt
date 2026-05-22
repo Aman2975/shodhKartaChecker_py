@@ -1,0 +1,920 @@
+94
+CHAPTER 5
+INTRUSION DETECTION
+5.1 INTRUSION DETECTION ARCHITECTURE OVERVIEW
+The design for reconfigurable intrusion detection shown in Figure
+5.1 that accurately characterizes network behavior and provides an up-to-date
+read of the network surroundings, Extraction of packet headers alone cannot
+offer a correct description of the network behavior. Counting on the applying
+utilizing this data (e.g., rule mining, classification), totally different
+properties, like affiliation length, the amount of SYN/FIN/RST flags sent, etc.
+Ought to be monitored. As delineate within the following sections, this design
+will be simply designed to assemble differing kinds of data. By utilizing the
+reconfigurable capabilities of FPGAs, these changes will be effectively
+performed. Experimental results prove that this FEM design may be a viable
+various to expensive per-flow strategies. Additionally, the FEM
+implementation needs a continuing quantity of memory and achieves a
+secured performance level, necessary characteristics of networking hardware
+style.
+They next developed a unique design for intrusion detection that
+uses PCA as outlier detection (Aggarwal & Yu 2001) methodology. Principal
+component analysis involves a mathematical procedure that transforms
+variety of probably correlate variables into a lesser number of unrelated
+variables known as principal parts. The primary principal element accounts
+for the maximum amount of the variability within the information as
+
+95
+attainable, and every succeeding element accounts for the maximum amount
+of the remaining variability as attainable. It's principally used as a tool in the
+alpha information analysis and for creating prognosticative models. PCA
+involves the calculation of the chemist price decomposition of an information
+variance matrix or singular price decomposition of an information matrix;
+sometimes once mean centering the information for every attribute. The
+results of a PCA square measure sometimes mentioned in terms of element
+scores. PCA is that the simplest of reality eigenvector-based variable analysis.
+Often, its operation will be thought of as revealing the interior structure of |the
+information in a very manner that best explains the variance within the data. If
+a variable information set is visualized as a group of coordinates in a very
+high-dimensional data house, PCA provides the user with a lower-
+dimensional image, a "outline" of this object once viewed from its most
+educational viewpoint. PCA is closely associated with issue analysis; so,
+some applied mathematics packages deliberately commingle the two
+techniques (Anderson et al 1995). True correlation analysis makes different
+assumptions concerning the underlying structure and solves eigenvectors of a
+rather different matrix.
+PCA is appealing since it effectively reduces the spatial property of
+the information and, therefore, reduces the procedure price of analyzing new
+information. PCA methodology has been with success utilized in signal
+process, specifically the Karhunen Loave Transformation. In distinction to a
+Fourier series wherever the coefficients square measure real numbers and
+therefore the growth basis consists of curved functions, the coefficients within
+the Karhunen-Loeve theorem is random variables and therefore the growth
+basis depends on the method. In fact, the orthogonal basis operates utilized in
+square measure determined by the variance function of the process and image
+process for compression and restoration. Having the ability to capture such an
+
+96
+outsized fraction of the variation by solely employing a little variety of
+options is actually a fascinating property of the hardware implementation,
+Figure 5.1 FPGA architecture with feature extraction and PCA
+It should be noted that, techniques square measure significantly
+totally different from package intrusion detection mechanisms like SNORT.
+The second is an open supply intrusion detection and interference tool which
+mixes the advantages of signature and anomaly detection ways (Lazarevic et
+al 2003). On the opposite hand, this planned design can facilitate solely in
+anomaly detection. Hence, so as to possess sound and extremely economical
+intrusion detection, a mixture of the SNORT and reconfigurable PCA design
+would be more practical. However, this module won't fully replace SNORT
+system. within the case of the information discovery in knowledge bases
+trophy data, like police work criminal activities in E-commerce, finding the
+rare instances or the outliers, may be a lot of attention-grabbing than finding
+the common patterns, wherever every association record has forty one
+options, the PCA will effectively account for up to five hundred of the
+variation or relative significance of the information with solely five principal
+elements. Massive fraction of the variation by solely employing a little variety
+of options is actually a fascinating property of the hardware implementation.
+
+97
+Within the initial part, the network header knowledge square measure
+extracted from the packets fed into the system. The FEM, within the next part
+uses these headers to extract the temporal and connections primarily based
+characteristics of the network. This data or, in alternative words, the network
+options square measure then processed by the anomaly detection part, that
+here is finished by victimization PCA. Formulation of PCA and its application
+in anomaly detection square measure bestowed by Haoyu & John (2005).
+5.2 FEATURE EXTRACTION MODULE (FEM)
+Independent of the method within which anomaly detection is
+performed, the primary step in any NIDS is flow observance and has
+extraction. Feature extraction mines additional data than standard techniques
+that solely monitor a tiny low quantity of options from network packets.
+During this section, we tend to introduce our FEM, which characterizes
+network behavior among associate interval of your time or mere interval of
+connections. Network behavior delineated by the FEM sufficiently reflects
+this state of the network (Nguyen et al 2005). Thus, a period of time profile of
+the network is usually accessible for process with intrusion detection
+schemes, like data processing, outlier analysis, applied mathematics ways etc.
+The architecture s data-storage part models the thought of sketch,
+that square measure employed in the data-stream modeling for summarizing
+massive quantities of data requiring a tiny low constant amount of memory.
+The sketches square measure a probabilistic outline technique for analyzing
+massive network streams while not keeping a per-flow state that build vector
+projections onto alternative sketches to infer further data. Sketches have some
+fascinating properties that have tried terribly helpful in knowledge stream
+computation: they're house economical, give demonstrable probabilistic
+reconstruction accuracy guarantees and square measure linear (i.e., sketches
+may be combined in associate arithmetic sense). With sketch-based
+
+98
+modification detection, we tend to first build compact summaries of the traffic
+knowledge victimization sketches. They have designed a variant of the sketch
+system, k-ary sketch that uses a relentless, touch of memory, and has constant
+per-record update and reconstruction value.
+To realize quick execution and effective adaptation, tend to
+implement this design on associate FPGA. The regular structure of sketches
+maps well onto associate FPGA. This tends to exploit the inherent
+correspondence within the sketch to extend outturn and procure vital link
+speeds.
+It's attainable to model abnormal behavior related to two general
+sorts of intrusions: 1) Time based 2) Association based. Time-based attacks
+cause a rise in network activity in an exceedingly amount of your time, said as
+a bursty attack. SYN floods square measure associate example, wherever
+association tables square measure flooded in an exceedingly amount of your
+time, disabling the victim machine to service new association requests.
+Connection-based attacks don't have a recognizable temporal facet. They re
+generally said as pulsing zombie attacks. Port scans could unharness
+association requests within the span of seconds or days. Therefore, intrusion
+detection ways specializing in massive volumes of network activity square
+measure ineffective. In this design will capture each association and time-
+based statistics.
+5.2.1 Feature Extraction Functions
+There are two main functions supported by the FEM:
+ UPDATE (k, v) to change the value in the sketch
+ ESTIMATE (k) to correctly retrieve a value from the sketch
+
+99
+Both functions take a key k, which is input to H hash functions in
+the feature sketch. The key k, in this case, is any combination of the 5-tuple
+fields present in TCP/IP packet headers: {source IP, destination IP, source
+port, destination port, protocol}.
+5.2.2 Architecture
+Figure 5.2 highlights in this design, consisting of a Comprehensive
+Feature Controller (FC), Hash Functions (HF), Feature Sketch (FS), and Data
+Aggregate (DA). The FEM design provides quick, scalable, and correct
+platform from that necessary network characteristic is monitored and half-
+track in time period. FEM is designed to watch a over plus of network
+characteristics by exploitation the linguistics of the TCP/IP protocol. Also,
+FEM needs a little memory footprint whereas maintaining a high level of
+accuracy, creating it a gorgeous different to valuable per-flow strategies.
+5.2.2.1 Feature Controller
+The feature controller (FC) coordinates the inputs to the hash
+functions exploitation the flag of a packet header. The reconfigurable aspects
+of FPGAs create reprogramming doable to watch a range of network
+statistics. Alternative doable statistics embrace the quantity of live
+connections, the flow size of active connections, quantity of service-related
+traffic, or association based mostly statistics like the quantity of connections
+for specific services on a bunch.
+5.2.2.2 Hash Function
+The term "hash" comes by manner of analogy with its non-
+technical which means, to "chop and mix". Indeed, typical hash functions, just
+like the mod operation, "chop" the input domain into several sub-domains that
+
+100
+get "mixed" into the output vary to enhance the uniformity of the key
+distribution. A hash operate is any well outlined procedure or mathematical
+relation that converts an outsized, presumably variable-sized quantity of
+information into a little information, sometimes one number that will function
+associate degree index into associate degree array. The values came back by a
+hash operate area unit known as hash values, hash codes, hash sums, or just
+hashes.
+Hash functions area unit principally accustomed speed up table
+search or information comparison tasks like finding things during a
+information, detection duplicated or similar records during a giant file, finding
+similar stretches in polymer sequences, and so on. A hash operate might map
+two or additional keys to identical hash worth.
+The price of computing a hash operate should be sufficiently small
+to create a hashing-based answer additional advantageous over alternative
+approaches. As an example, binary search will find associate degree item
+during a sorted table of n things with log2n key comparisons. A hash
+procedure should be settled which means that for a given input worth it
+should generate identical hash worth.
+The accumulated accuracy is achieved by addressing every row
+within the FS with a distinct Hash Function (HF).This way, the distribution of
+knowledge varies for every row. The Jenkins hash functions area unit a set of
+non-cryptographic hash functions for multi-byte keys designed by Bob
+Jenkins. They ll be used conjointly as checksums to notice accidental
+information corruption or notice identical records during a information. It s
+enforced in numerous UNIX system kernels as a element to the informatics
+tables association following module.
+
+101
+Figure 5.2 Feature extraction module with one FS
+Hash functions area unit primarily employed in hash tables, to
+quickly find an information record given its search key (the headwords).
+Specifically, the hash perform is employed to map the search key to the hash.
+The index offers the place wherever the corresponding record ought to be
+hold on. Hash tables, in turn, area unit wont to implement associative arrays
+and dynamic sets. With Associate in Nursing FPGA, all hash functions area
+unit computed in parallel. Also, by pipelining the Jenkins Hash, FEM will
+settle for a packet on each clock cycle, therefore increasing turnout.
+5.3 PRINCIPAL COMPONENT ANALYSIS
+Once the options square measure extracted, the ensuing values
+square measure fed into associate outlier detection theme so as to capture the
+attacks. Most information sets contain one or many uncommon observations
+that don't appear to belong to the pattern of variability made by alternative
+observations. Once associate observation is completely different from the
+bulk of the information or is sufficiently unlikely beneath the assumed
+likelihood model of the info, it's thought-about associate outlier. If the
+traditional distribution is assumed, associate observation whose standardized
+
+102
+worth is massive in an definite quantity (say, larger than three or four) is
+commonly known as associate outlier of the information set. With several
+options, things become difficult, however. In high dimensions, there are often
+outliers that don't seem as far observations once considering every dimension
+severally and thus won't be detected from the unvariate criterion. So all
+options have to be compelled to be thought-about along employing a variable
+approach Nguyen et al (2006).
+In this design of outlier detection relies on PCA. PCA is
+appropriate for extremely dimensional issues. It reduces the quantity of
+dimensions needed to classify new information. At its core, PCA produces a
+collection of principal parts that square measure orthonormal eigenvalue
+/eigenvector pairs. In alternative words, it comes a replacement set of axes
+that best suit the information. In this design implementation, these sets of axes
+represent the traditional affiliation information. Outlier detection happens by
+mapping live network information onto these normal axes and conniving
+the space from the axes. If the space is bigger than an explicit threshold, then
+the affiliation is classed as associate attack. This section introduces PCA and
+begins with the notion of conniving distance in an exceedingly high
+dimensional house. Figure 5.1 outlines the steps concerned in PCA.
+5.3.1 PCA Methodology
+Anomaly detection systems usually need a lot of information than
+what's obtainable at the packet level. Mistreatment preprocessing and have
+extraction ways, the info obtainable for anomaly detection is high
+dimensional in nature. The process price of process large amounts of
+information in real time is large. Therefore, applying PCA as a knowledge
+reduction tool whereas holding the necessary properties of the info is
+beneficial. PCA works to clarify the variance-covariance structure of a group
+of variables through a replacement set of orthonormal projection values that
+
+103
+square measure linear combo of the first variables. Principal components are
+particular linear combinations of random variables X ,X , ..X . These
+1 2 p
+variables have three important properties.
+1) X ,X , ..X are uncorrelated.
+1 2 p
+2) X ,X , ..X are sorted in descending order.
+1 2 p
+3) X p is the total variance that is equal to the sum of the
+total = i=o
+individual variances.
+This satisfies that PCA produces a group of freelance variables.
+Thus, the entire variance of a sample is that the total of all the variances
+accounted for by the principal elements. The correlation between any 2
+variables i and j is calculated by
+ = cov (X,X)/ , (5.1)
+i j i j
+The re-programmability of FPGAs is a crucial advantage in this
+framework as a result of this design tracks differing kinds of network
+characteristics and modifies itself per the chosen options. Similarity is
+employed at four levels: at subtracting the mean vector, component by
+component multiplication, summation of partial part scores, and therefore the
+summation in hard the partial part score. The summation tasks have the
+foremost impact on output since those tasks take a variable quantity of
+pipeline stages. The look will be enforced in a very parameterizable ASIC
+which is able to give higher performance; but, there's no want for this
+additional performance improvement. Moreover, it'd be extraordinarily
+expensive to develop a hard and fast design that tracks identical variety of
+network characteristics. Victimization RocketIO multigigabit transceivers
+(MGT) on the market on new Virtex FPGA chips, it's attainable to stream
+packets straight into the FPGA while not suffering any retardation.
+
+104
+The Rocket I/O transceivers are employed in conjunction with
+gigabit local area network ports. The Rocket I/O module provides low-level
+services for interactions with physical network standards like Gigabit local
+area network. A Rocket I/O module effectively provides a raw computer
+memory unit stream interface to the network. Users should insert and extract
+information in lockstep with the Rocket I/O so as to forestall information
+from being corrupted or lost. The interfacing of a Rocket I/O module is
+helpful to construct wrappers around the hardware to gift a lot of easy
+interface to different circuits that require moving with the network. Transmit
+and receive engines were created to produce a lot of usable interface to the
+network.
+At the feature extraction/PCA boundary, there's no would like for
+associate asynchronous interface as a result of the feature extraction modules
+run in parallel and, hence, FEM and PCA modules is directly tied to every
+different. Therefore, all of them complete at constant time and therefore the
+results are sent to the PCA in parallel as a feature vector. However, if the hash
+functions for various feature extraction modules don't seem to be identical,
+then associate asynchronous interface is needed.
+5.4 APPLYING PCA TO OUTLIER DETECTION
+This section outlines how the PCA is applied as an outlier detection
+methodology. By applying PCA, there are two main issues: a way to interpret
+the set of principal parts, and the way to calculate the notion of distance. First,
+every eigen value of a principal element corresponds to the relative quantity
+of variation it encompasses. The larger the eigen value is, the additional vital
+its corresponding projected eigenvector ought to be. Therefore, the principal
+parts are sorted from most to least vital.
+
+105
+Second, eigenvector of the principal components represents axes
+which best suit a data sample. If the data sample is the training set of normal
+network connections, then those axes are considered normal. Using a
+threshold value (t), any network connection with a distance greater than the
+threshold is considered an outlier. In our work, an outlier is implied to be an
+attack.
+Consider the sample principal components y ,y , .y of an
+1 2 p
+observation X where
+y e'(x x), i 1,2,....p (5.2)
+i i
+The sum of squares of the partial principal component scores is
+equal to the principal component score
+p y2 y2 y2 y2
+ i 1 2 ... p (5.3)
+
+i 1 i 1 2 p
+The above equation represents the distance from the observation X
+from the mean of the normal sample data set.
+5.5 PCA FRAMEWORK
+All anomaly detections require offline training or learning part,
+whether or not those strategies are outlier detection, statistical models
+(Anderson et al 1995), or association rule mining. Many times, the
+mechanisms applied in the online and offline phases are tightly coupled. PCA,
+however, clearly separates the offline and online detection phases. This
+property is an advantage for hardware implementation. Another major
+advantage of the PCA is its reduction of features. This reduction linearly
+translates into an area reduction in hardware and the performance
+improvement. As a result, it runs a system at gigabit links.
+
+106
+In the offline phase, labeled training data are taken as input and a
+mean vector of the whole sample is computed. Ideally, these data sets are a
+snapshot of activity in a real network environment. Second, a correlation
+matrix is computed from the training data. A correlation matrix normalizes all
+of the data by calculating the standard deviation. Next, eigen analysis is
+performed on the correlation matrix to extract independent orthonormal eigen
+value/eigenvector pairs. These pairs make up the set of principal components
+used in online analysis. Finally, the sets of principal components are sorted by
+eigen value in descending order.
+To increase the detection rate, the system tends to use a changed
+version of PCA. Major C is employed to notice extreme deviations with
+massive values on the initial options. These observations follow the
+correlation structure of the sample knowledge. However, some attacks might
+not follow identical correlation model. Minor C is employed to notice those
+attacks. As a result, two thresholds are required to notice attacks. If the
+principal elements are sorted in descending order, then alphabetic character
+could be a set of the very best values and could be a set of the tiniest
+elements. The Major C threshold is denoted atomic number 69 whereas the
+Minor C threshold is cited as atomic number 69. Associate degree observation
+X is associate degree attack if
+q y2 p y2
+ i t or i t (5.4)
+ M m
+i 1 i i p r 1 i
+The online portion takes (q) major principal components and (r)
+minor principal components and maps online data into the eigen space of
+those principal components. There are two parallel pipelines one for
+calculating the major component variability score (Major C) and one for the
+minor (Minor C). The simulations show that adding the Minor C pipeline
+increases the detection ability and decreases the false alarm rate of using PCA
+
+107
+for anomaly detection. For hardware design, the most computationally
+expensive portion of PCA is performing eigenvector calculations and sorting.
+The process of calculating eigenvectors is sequential and difficult to
+parallelize. For this segment, the most important bottleneck is computing the
+PC score. Fortunately, this task can be parallelized.
+5.6 BV-TCAM ARCHITECTURE
+This design combines and optimizes the TCAM and Bit Vector
+algorithms for packet header classification in NIDS. Network intrusion
+detection systems require header classification to report all matches, not just
+one. In usual applications, TCAM is associated with priority encoder than
+only reports the ID of the matched entry with the highest priority. In this
+application, an un-encoded TCAM are used. That is, the number of output bits
+equals the number of TCAM entries and each bit indicates the matching status
+of the corresponding TCAM entry.
+So the idea is that the header fields are partitioned in a way that
+some of them are classified using TCAM while others are classified using Bit
+Vector algorithms. This design excludes source and destination port fields
+from TCAM while keeping IP address and protocol fields in TCAM. The
+system orders the rules in the same sequence and hence they can intersect all
+the output bit vectors to get the set of matches. This method optimizes the size
+of the TCAM, as it does not expand the number of TCAM entries (Liu 2005).
+TCAM could be programmed using the three fields of an IP packet
+directly. Extra logic is needed to decompress or map the TCAM output bit
+vector to a full size bit vector. In order to realize the sorting the header rule
+sets to group together that share the identical address and protocol fields, and
+then label each rule with a global identifier in order. Each output bit of
+TCAM is used to set or reset a group of D type registers. During this manner,
+
+108
+a full size, bit vector is created during which every bit corresponds to a header
+rule.
+Table 5.1 Example header rule set
+ID Source IP Destination Protocol Source Destination
+port port
+IP
+1 Any 192.168.0.0 tcp 254 243
+2 Any 192.168.0.0 tcp 202 170
+3 Any 192.168.50.2 tcp 136 116
+4 192.168.0.0 any udp 68 185
+5 Any any tcp 167 152
+6 Any any tcp 189 144
+Table 5.1 shows a small set of example header rules. The
+corresponding circuit that performs TCAM related partial classification is
+shown in Figure 5.3. Though the system is fastest, it does not incremental
+updates. Because of the fact that the header rule database update is much
+more infrequent than the actual lookup, the field-reprogrammable capability
+of the FPGA is utilized. Whenever a new update is needed, a new bit file can
+be generated then reconfigured into the FPGA. In this method uses the first
+method for simplicity and fast prototype.
+Figure 5.3 TCAM for compressed header rules
+
+109
+The Bit Vector theme targets for hardware implementation. It
+decomposes the multiple header fields matching issues into many instances of
+the one field matching downside. The concept is to look for rules that match
+every field of the packet header and represent the result as a collection of bit
+vectors. Every rule is pictured mutually bit in equally vector. If a header field
+matches constant field of a rule, the corresponding vector is ready to one
+otherwise it remains zero. After all bit vectors square measure non heritable,
+the foundations that match the header are often obtained by crossed the bit
+vectors. This theme is straightforward therein it solely uses operation and
+logic AND operations.
+If a binary search is employed for every field, this theme has
+Associate in Nursing O (log N) searches time wherever N is that the range of
+rules within the rule set however it wants O (N2). Within the original BV rule,
+within the case wherever the quantity of rules is massive, the bit vector is
+wider than the memory information bus inflicting somewhat vector retrieval
+to need many ordered memory accesses. Thus designers enhance the BV plan
+Associate in treatment projected an improved rule known as aggregative bit
+vector.
+Every bit vector is divided into k blocks. The natural block size is
+that the largest range of bits that one operation will fetch. Associate in
+treatment mixture bit vector summarizes the bit vector that is hold on beside
+the traditional bit vector. If there's any one in a very block, the corresponding
+bit within the mixture bit vector is ready 1, Otherwise it remains zero.
+Preprocessing is required to reorder the foundations so the 1s square measure
+denser within the bit vector; thus the combination bit vector is a lot of helpful
+to scale back the quantity of operation.
+
+110
+5.6.1 Ternary Content Addressable Memory
+Content Addressable Memories (CAMs) are semiconductor
+memories. They differ from regular static and dynamic random access
+memories (RAMs) by providing additional searching functionality. In a
+RAM, information is stored and retrieved in a location determined by an
+address provided to the memory. A CAM builds on this functionality by
+introducing searching capabilities. Every location in the memory can be
+compared to search pattern and the CAM will respond with either a match
+ match or mismatch signal. In essence, this function can be thought of as
+the inverse of RAM: In a RAM the user provides the address, and an
+operation (read or write) is performed on the data. In a CAM the user
+provides the data and an operation is performed that returns the address. This
+functionality could be achieved in RAM by successively searching every
+location in memory until a match is found. However, this is extremely
+inefficient. CAMs perform the search in parallel on every location at once,
+thus dramatically reducing the searching time.
+Ternary Content available memories (TCAMs) were developed
+with the flexibility to store an extra Don t Care state, thereby facultative
+them to retain one clock cycle lookups for discretional prefix lengths. This
+high degree of similarity comes at the value of storage density, time interval,
+and power consumption. Since the input secret is compared against each
+memory word every little bit of storage needs match logic to drive a match
+word line that signals a match for the given key. The additional logic and
+electrical phenomenon loading attributable to the huge similarity lengthens
+time interval and increase power consumption. A typical TCAM needs extra
+six transistors to store the mask bit and 4 transistors for the match logic,
+leading to a complete of sixteen transistors and a cell 2.7 times larger than a
+customary SRAM cell. Additionally to being less dense than SRAM, current
+
+111
+generation TCAMs win one hundred million lookups per second, leading to
+time interval over 3 times longer than SRAM.
+5.6.2 TCAM Overview
+In a DRAM cell, the Bit Line (BL) is connected to the capacitor
+when the Word Line (WL) is high thus enabling read and writes functionality.
+In a dynamic TCAM, there are two DRAM storage cell (M3 and M6), and the
+read write functionality remains the same. The additional four transistors (M1,
+M2, M4 and M5) make up the comparison logic used for the match operation.
+Figure 5.4 a) DRAM cell and b) TCAM cell
+
+112
+The Match Line (ML) is precharged to V . The storage nodes are
+dd
+loaded with complementary data. The Search Lines (SL) is charged to the
+value which is being searched. The comparison logic essentially performs an
+XNOR operation. In the case of SL data matching the stored data, the ML
+does not discharge. If the bits mismatch, then the ML is discharged through
+two of the four search transistors. When l bits are placed in parallel with a
+common ML, if any one bit mismatches, the ML will discharge. Only if all
+stored (l) bits and complements match l-pair search lines will the ML remain
+charged.
+The ternary nature of the TCAM cell is obvious when 0 is hold on
+each capacitors. This turns off each the lower transistors within the
+comparison logic. Despite the values on the SLs, the cubic centimeter is
+unable to discharge. This effectively represents a don t care condition being
+hold on, thus the name ternary : 1 , 0 , and don t care . Table 5.2 shows
+the various states that may be hold on within the TCAM cell. The SLs will
+each be set to 0 . This can resemble finding out a don t care condition that
+invariably matches since the cubic centimeter cannot discharge through either
+discharge path within the comparison logic.
+Table 5.2 TCAM storage and search states
+Value BL1/SL1 BL2/SL2
+Zero(0) 0 1
+One (1) 1 0
+Don t Care (X) 0 0
+Not Used 1 1
+Figure 5.5 shows a simplified schematic of TCAM search
+architecture. In the event of multiple matches, a Priority Encoder (PE) allows
+
+113
+the ML with the highest priority to be encoded as a matching address. The PE
+is composed of a Multiple-Match Resolve (MMR) and an address encoder
+(MAE). The MMR allows only the ML with the highest priority to pass the
+MAE, and outputs multiple match detection signal if there is more than one
+match represent. The MAE is Read-Only Memory (ROM) that encodes the
+address of the output from the MMR. These additional components are not
+found in RAMs; hence special attention must be paid to testing both these
+components and the comparison logic.
+Figure 5.5 Simplified TCAM search architecture
+5.6.3 TCAM Architecture
+A typical TCAM Integrated Circuit (IC) consists of three major
+types of circuits:
+1. TCAM arrays to store ternary data
+2. Peripheral components to facilitate read, write, and search
+functionality
+3. Design For Test (DFT) components that enable testing of the various
+other components
+Figure 5.6 shows a simplified block diagram of a TCAM
+illustrating the first two types of circuits. The TCAM array consists of TCAM
+
+114
+cells that make up TCAM words. Peripheral to the array is its associated
+address decoders, buffers, sense amplifiers, line drivers, etc. Also, the
+peripheral circuitry includes the MMR and MAE. The DFT components
+include row/column redundancy, on-chip testing circuits, scan chains, and any
+other circuits specifically included for testing purposes.
+Figure 5.6 TCAM architecture overview
+In memory semiconductors, it is common practice to segment the
+entire memory into blocks and banks. This allows power to be saved by disabling
+portions of the memory that are not in use. Also, signal drivers can be made
+smaller since they only have to drive local busses, and not global busses.
+5.6.4 TCAM Array
+Figure 5.7 shows a more detailed diagram of the TCAM array.
+Each memory block in a TCAM chip is implemented as an array of TCAM
+cell, where each TCAM cell is capable of storing a ternary state. Typically, a
+horizontal row forms a word of a TCAM based table. Within a word, a bit is
+located by its column number. All the TCAM cell in a row share a common
+
+115
+WL and a common ML. Similarly, the TCAM cell in the same column share a
+common set of BLs and a common set of SLs.
+5.6.5 TCAM Word
+A TCAM word consists of l TCAM cell all connected to a common
+WL and ML. During a write operation, an l- bit word is stored in the TCAM
+cells at the address specified by the user. The read operation returns an l - bit
+word stored at the given address. The search operation compares an l -bit
+search word against the bb-bits stored in the TCAM word, and if the two
+match, the address of the TCAM word is returned.
+Figure 5.7 TCAM array organization
+During a search operation, the ML is pre-charged and the l- bit
+search word is applied to the TCAM cells on the SLs. Any mismatching cells
+cause the ML to discharge, indicating a mismatch. This is illustrated in
+Figure 5.8. The x ( don t care ) condition shut off the search path for that
+cells, thus preventing an ML discharge regardless of the applied data. If the
+ML remains charged the stored word and search word match.
+
+116
+Figure 5.8 TCAM word during search operation
+5.7 IMPLEMENTATION
+To build the binary path prefix lookup tree, each port range is first
+changed into a series of prefixes. All prefixes are then embedded in a binary
+decision tree. The branch decision at every level is decided by the bit patterns
+in the prefix. Each valid prefix node has a bit vector created. The bit vector
+indicates all the rules with its port definition matching to this prefix. The
+lookup procedure becomes a longest prefix matching problem for the packet
+port. Depends on the receiving port value from a packet header classification,
+the search is conducted by transverse the tree using the bits of the address,
+starting with the most significant bit. The search terminates when the bits are
+exhausted or a leaf of the tree is reached. The bit vector stored at the matched
+longest prefix node is retrieved. After we get all three bit vectors from the
+TCAM and the two longest prefix lookup trees, the set of matches can be
+determined by simply intersecting these bit vectors.
+A decision tree uses cheap memories to store the data structure
+instead of expensive TCAM entries. The size of the decision tree is not as
+sensitive to the number of prefixes as the TCAM, because the size of the
+TCAM increases linearly with the number of prefixes. In decision tree,
+additional prefixes may not change the size of the data structure at all if the
+prefixes can be mapped with existing tree nodes. Another important feature of
+
+117
+the decision tree is that the worst-case search time, it does not depend on the
+number of prefixes in set, but only depends on the depth of the tree.
+Optimizations are possible to search for the longest prefix match. In
+order to speed up the lookup manner, multi-bit trie schemes were progressed
+which perform a search using multiple bits of the lookup bit string at a time.
+Controlled prefix Expansion and Leaf Pushing are two important techniques
+for fast multi-bit trie lookup. Tree Bitmap avoids prefix expansion and leaf
+pushing while using a clever indexing scheme to dramatically reduce the
+memory penalty associated with a native implementation. For each node in a
+multi-bit trie, Tree Bitmap algorithm uses an extended path Bitmap to
+represent the subset of the potential children that are actually present, and an
+internal prefix Bitmap to represent the prefixes associated with the liable
+node. Children of a node are stored in successive memory locations. By
+counting the number of 1 s in the bitmaps, the scheme allows the use of a
+single pointer to reference the children node.
+Figure 5.9 BV-TCAM circuit block diagram
+Source IP, Destination IP, Protocol combinations are successfully
+compressed to have only 33 distinct values. That means in the most compact
+way, we just need a 33 X 72-bits TCAM. This size of TCAM can be
+
+118
+implemented using an embedded core on the FPGA without consuming too
+many resources.
+The brute force implementation of TCAM using logic gates
+includes a set of registers and logic to perform parallel bit-wise XOR and
+NAND operations. In this design, the system uses Xilinx Core Generator to
+generate the TCAM component. The TCAM has single-clock latency on its
+read operation which is desirable for high speed processing.
+In the FPGA designs of XCV2000E, there are 655,360 bits of
+Block RAM available. The multi-bit tries with stride 4 and 8 both satisfy the
+constraints. But the bitmap's length increases exponentially as the stride
+becomes larger; this in turn lowers the speed to calculate the addresses of bit
+vector or next trie node. In terms of the memory efficiency, a smaller stride is
+more favorable.
+5.8 PARALLEL PATTERN MATCHING ARCHITECTURE
+AND ALGORITHM
+5.8.1 Pattern Matching Algorithms
+The number of algorithms has been proposed for pattern matching
+in NIDs. The performance of each algorithm may vary according to the case
+in which it is applied. The multi-pattern approach of Boyer-Moore is fast for a
+few rules, but does not perform well when used for a large set. On the
+contrary, Wu-Manber behaves perform well when used with large rule-sets.
+On the contrary, Wu-Manber behaves well on large sets, but its performance
+starts to degrade when short patterns appear in rules. E2xB is based on the
+idea that in most cases, a mismatch and tries to filter out patterns that do not
+match. However, E2xB introduces additional preprocessing cost per packet,
+which is amortized only after a certain number of rules. In the following
+subsections a more detailed description of each algorithm is provided.
+
+119
+Pattern matching problem is a matching of all occurrences of
+pattern P=P1P2 Pmin text T=t1t2 tn, n > m. Parallel pattern matching is a
+problem of a faster pattern matching using many processors on a parallel
+machine with some well defined structure; we use PRAM machine in this
+algorithms.
+Parallel pattern matching algorithms have been discussed since 70s,
+but there still some unanswered questions remain. One of them is an optimal
+approximate parallel pattern matching algorithm Aho & Corasick (1975),
+where allow some edit operations, such as substitutions, insertions, and
+deletions. Optimal algorithm is a parallel algorithm, where processor-time
+product is equal to the time of the sequential algorithm. It has developed two
+different parallel pattern matching algorithms. The first methodology for
+parallel pattern matching using different metrics that preserve the length of
+approximate pattern is based on the suffix automata. Suffix automaton is a
+finite automaton accepting any suffix of a given pattern. The text is split into
+ n/(m-1) parts, which ensures each occurrence of the pattern exactly in two
+consecutive parts of the text, find all prefixes of the pattern which end at the
+last position of one part and all suffixes of the pattern which begin at the first
+position of the consecutive part. It stores the lengths of the prefixes and
+suffixes as they are accepted in linear time. Then compared the length of
+prefix u for each position v = m - u in one part of the text with the length of
+suffix v = m - u at position v in the consecutive part of the text. In the
+approximate pattern matching we need to ensure that the number of errors in
+the prefix and the number of errors in the suffix is not greater then allowed
+number of errors k.
+Since the accepting of the prefixes and suffixes takes O(m) time
+and the verification phase also takes O(m) time, the algorithm takes O(m)
+parallel time using O(n / m) processors. Even though this algorithm is
+
+120
+optimal, it is not sub-linear as some elder parallel pattern matching algorithms
+are, and it cannot handle the case when the approximate pattern does not
+preserve its length. The second algorithm uses well known bit-parallel
+simulation technique. This technique simulates the run of the nondeterministic
+finite automaton such that each of m states corresponds to one bit in a bit-
+vector. It uses the recursive formula and rewrote it such that the new formula
+can be simply computed using another well know parallel prefix computation
+algorithm, which is one of the most basic algorithms in parallel computing
+(Knuth et al 1974 ).
+It splits the text into n / m parts, and they assign a bit-vector of
+length 2m - 1 to each symbol of the text. It uses m bits for simulation of active
+states of the pattern matching automaton and the rest are for computation
+reasons.
+The first computation propagates non-active states (bits) into the
+very consecutive part, which is the only part under a direct dependency. The
+second parallel prefix computation computes active states as they are already
+influenced by the previous part and therefore now each bit-vector is freely
+computed in parallel independently on the bit-vectors on the other parts of the
+text. These parallel prefix computations need to be computed for each of k
+levels (allowed errors) because it parallelizes the simulation technique.
+Each parallel prefix computation is optimally computed by
+O(m / log m) processors in O(log m) parallel time. There are O(n / m) parallel
+prefix computations at a time, one at each part of the text, and therefore we
+need O(n / log m) processors to run parallel pattern matching algorithm in
+O(k log m) time. This algorithm is very fast, however, its processor time
+product is equal to the time O(k, n) of the bit-parallel pattern matching. Since
+there exist O(n) time pattern matching algorithms, In this algorithms is not
+
+121
+optimal and the optimal sub linear parallel pattern matching algorithm
+remains an open question.
+As a result of work developed a very fast algorithm for
+determination of the non-deterministic finite pattern matching automata. This
+algorithm is also based on bit-parallel simulation technique and it simulates
+the determination process. Since it uses bit-vector of m bits simulating m
+states of the automaton, the determination algorithm is up to m times faster than
+usual subset construction determination algorithm. Moreover, it has developed
+direct simulation of -transitions in nondeterministic finite automaton.
+5.8.2 Reverse Comparing and Byte Shift Matching Algorithm
+In traditional pattern matching algorithms, patterns are considered
+static and payload dynamic, which means the procedure, compares the
+payload with the pattern. In order to improve the efficiency further, this
+algorithm reverses the roles of the two sides, hence the payload is stationary
+while the pattern moves to match, which reduces the time complexity from
+O(payload length) to O(pattern length). Since payload length is usually much
+longer than that of the pattern, the improvement is apparent. Two preparation
+stages have to be carried out before the matching really starts. Firstly, the
+payload flows into the matching module and is stored in byte-width array
+sequentially, which is flattening the packets. This procedure brings no delay.
+Secondly, the pattern is put into the matching module byte by byte and
+compared with the payload content. In this design, byte vector
+X =x0...xi...xn 1 stores the payload while P = P0...Pj ...Pm 1 stores the
+pattern.
+In a pattern, byte with ASCII value 0xFF means the end. Also two
+n-bit vectors T and R are used, where T stores the matching result of each
+byte in the payload with the current input pattern character pj and R stores the
+
+122
+cumulative result of all the input p0...pj . For each pattern character
+pj , Tj [i] = 1 when pj = xi, otherwise Tj [i] = 0. If the value of Rj is known,
+Rj+1 can be computed by knowing whether input pattern characters p0...pj
+appear in string X. Rj can be defined as follows:
+R (i) = 1 where p = x
+0 0 i
+ 1 if R (i) 1and p x
+R (i 1) j j 1 i
+i 1 0 otherwise
+| R| = 1 means the pattern p p matches x . x
+j 0 j k k+j
+Rj = 1 means the pattern p0...pj matches xk...xk+j , which means
+the matched pattern is found so far. Otherwise, the pattern matching fails. In
+this occasion, the rest of pattern characters don t need to repeat the previous
+operation. If the input pattern character comes to a 0xFF, the pattern matching
+is ended and the match result is the reduction-O Red value of Rj 1.
+5.9 PARALLEL PATTERN MATCHING
+In this section, the hardware architecture to implement reverse
+comparing and shift matching algorithm is designed. The pattern matching
+system is divided into multiple parallel pattern units, each of which is
+responsible for a particular type of application data flow. So grouped pattern
+matching modules reduce the actual rules to be compared for each packet
+Baker & Prasanna (2004).
+5.9.1 Pattern Matching Unit
+The pattern matching unit which implements reverses comparing
+and shift matching algorithm is the basic part of the parallel system. Each unit
+consists of a computing component and a storage block. The computing
+component is used to execute the matching procedure, and it is able to
+compare a whole packet with a pattern character in one cycle. The memory
+
+123
+block where the rules are stored includes a few register caches and a SRAM.
+One register group whose width is 8-bit and depth is W caches the pattern
+while another register group with the capacity of n-byte stores the payload. In
+addition, there are three n-bit registers, of which T stores the temporary
+matching results of an input pattern character, R stores the matching results of
+all the inputted pattern characters so far and S is a left-shift register of R.
+Figure 5.10 Pattern matching process
+In order to clarify the process, an example of the pattern matching
+operation is shown. As demonstrated in Figure 5.10, the content of the
+register X represents the packet payload l4acl44edslt and the n-bit register
+S0 is initialized to 1.Once a pattern character pj is fetched, it is compared with
+every byte of the payload to generate a n-bit result vector Tj . Then Tj is
+ANDed with Sj 1 which is obtained in the previous cycle to produce current
+Rj . Rj shifts left by one bit to get Sj . Rj is bit-wise ORed with itself. If the
+value is 0, it means the pattern failed to match. Otherwise the procedure
+should continue. Cycle by cycle similar operation is done by a pattern
+character with the value 0xFF is read. The final matching result is the value
+
+124
+that Rj is bitwise ORed with itself. The computation is represented in the
+following stages.
+S (i) 1 for alli
+0
+T (i) (p x )?1:0 ifp ! 0 FF,fork 0,alli
+k j i j x (5.5)
+R (i) S (i)*T (i) ifR ! 0,fork 0,alli
+k k 1 k k 1
+S(i) R (i) 1 for k 0,alli
+k
+From the discussion above, it can be seen that the critical operation
+to end the process is to generate intermediate results and the factor
+influencing the next matching. Whenever Rj is zero, it s end.
+5.9.2 Grouped Pattern Matching Architecture
+Snort rules are protocol-oriented. For example, rules for HTTP are
+not related to those for FTP. Therefore, HTTP packets don t need FTP match.
+The pattern grouping schema makes use of this principle to eliminate
+unnecessary matching with rules belong to other pattern groups.
+Network traffic is classified on port at first, which is protocol
+grouping. Those with the same port are divided into one group. In one group,
+further grouping is applicable for improving parallelism, which is load-
+balance grouping. Each pattern group owns a private pattern matching unit
+and hence the packets of different types can be filtered in parallel.
+
+125
+Figure 5.11 Parallel matching architecture
+As shown in Figure 5.11, the architecture includes a packet
+grouping module, multiple pattern matching units and an output module. A
+DDR DRAM is used to buffer the packets. The packet grouping module
+performs the packet classifying based on the header information. Then the
+pattern matching unit searches the patterns in the payload. After the matching
+process, the matching unit decides to pass or drop the packet. Output module
+is an aggregator which holds those passed packets to the system.
+Matching unit will reduce along with the number of SNORT rules
+increasing, but the speed over 4 GBPS satisfies the network requirement.
+However, the utilization of the hardware resource keeps constant, because the
+FPGA matching logic is unrelated to the rules which are stored in off-chip
+SRAM. Moreover, the utilization of the hardware resource is lower, which
+demonstrates it is feasible to construct grouping pattern matching architecture.
+
+126
+5.10 RESULTS
+5.10.1 Results for Network Intrusion Detection
+Figure 5.12 Simulation result for FEM
+Figure 5.13 Simulation result for PCA
+
+127
+Figure 5.14 Simulation result for NID architecture
+5.10.2 Synthesis Report for Network Intrusion Detection Architecture
+Device utilization summary:
+Selected Device: 2s15cs144-6
+Number of Slices : 173 out of 192 90.1%
+Number of Slice Flip Flops : 315 out of 384 82%
+Number of 4 input LUTs : 275 out of 384 71.6%
+Number of bonded IOBs : 32 out of 90 35.5%
+Number of GCLKs : 2 out of 4 50%
+The proposed architecture was designed using the VHDL Hardware
+Description Language and synthesized with Xilinx ISE Navigator 6.3i
+targeted for a 2s15cs144-6 device. The FPGA device 2s15cs144-6 is chosen
+according to its architecture, which is optimal for high density and high
+performance logic design
+
+128
+Timing Summary:
+Speed Grade: -6
+Minimum period: 21.467ns (Maximum Frequency: 46.583MHz)
+Minimum input arrival time before clock: 24.259ns
+Maximum output required time after clock: 18.454ns
+Maximum combinational path delay: No path found
+Figure 5.15 RTL schematic for NID
+5.10.3 Results for BV-TCAM Architecture
+The BV-TCAM architecture for network intrusion detection has
+been modeled by VHDL. The simulation waveforms are shown below.
+Simulations have been done in MODELSIM. The code has been synthesized
+using XILINX tool. Synthesis report is also given here for BV-TCAM
+architecture.
+
+129
+Figure 5.16 Simulation result for BV-TCAM
+5.10.4 Synthesis Report for BV-TCAM
+Timing Summary:
+Speed Grade: -6
+Minimum period: 9.565ns (Maximum Frequency: 104.548MHz)
+Minimum input arrival time before clock: 15.295ns
+Maximum output required time after clock: 7.908ns
+Maximum combinational path delay: No path found
+Figure 5.17 RTL schematic of BV-TCAM
+
+130
+Figure 5.18 Technology schematic of BV-TCAM
+5.10.5 Results of Parallel Pattern Matching Algorithm
+The Parallel Pattern Matching architecture for network intrusion
+detection has been modeled by Verilog HDL. The simulation waveforms are
+shown below. Simulations have been done in MODELSIM. The code has
+been synthesized using XILINX tool Synthesis report is also given here for
+Parallel Pattern Matching Architecture.
+Figure 5.19 Simulation results of a Parallel pattern matching algorithm
+
+131
+5.10.6 Synthesis Report for Parallel pattern matching algorithm
+Device utilization summary:
+Selected Device: 3s200vq100-5
+Number of Slices: 75 out of 1920 3%
+Number of Slice Flip Flops: 111 out of 3840 2%
+Number of 4 input LUTs: 123 out of 3840 3%
+Number of bonded IOBs: 38 out of 63 60%
+Number of GCLKs: 1 out of 8 12%
+Timing Summary:
+Speed Grade: -5
+Minimum period: 5.476ns (Maximum Frequency: 182.627MHz)
+Minimum input arrival time before clock : 7.025ns
+Maximum output required time after clock : 6.306ns
+Maximum combinational path delay : No path found
+Figure 5.20 RTL Schematic for Parallel pattern matching algorithm
+
+132
+Figure 5.21 Internal gates
+5.11 SUMMARY
+In this chapter, The various Intrusion Detection approach has been
+proposed, the first BV-TCAM architecture, implementation used to
+efficiently classify header rules for NIDs in an FPGA. The architecture is
+optimized for both throughput and storage. It is fit for straightforward FPGA
+implementation with fairly low system complexity.
+Designed a hardware implementation of Principal Component
+Analysis (PCA) module used in a Network Intrusion Detection System. PCA
+is particularly helpful in anomaly detection since it can reduce the data
+dimensionality into a smaller set of independent variables. Our FPGA
+implementation used hardware parallelism and extensive pipelining, and can
+detect over 99.9% of the network attacks with low false alarm rates. It can
+lead to further improvement in both area and speed.
+The another proposed design of a parallel pattern matching
+algorithm for NIDS and evaluated its performance under various network
+traffic characteristics using a different set of packet traces. This comparison
+
+133
+against existing algorithms shows that an improvement of up to 28% can be
+achieved. The improvement is due to its quick decisions on which patterns
+may match and to its compact memory footprint which concludes good cache
+behavior.

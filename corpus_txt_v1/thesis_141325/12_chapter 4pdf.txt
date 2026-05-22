@@ -1,0 +1,336 @@
+84
+CHAPTER 4
+SYSTOLIC TREE BASED WEIGHTED ASSOCIATION
+RULE MINING FOR MEMORY UTILIZATION
+IN WEBLOG
+This scheme aims to improve the memory utilization in the weblogs
+by having unwanted links unknowingly clicked by the user using systolic tree
+based weighted association rule mining algorithm.
+Systolic tree structure is a reconfigurable architecture used for
+frequent pattern mining operations. The web usage pattern is extracted using
+the rule mining method. The web access log is used as the main input data for
+the system. The weighted rule mining model uses the automatic weight
+estimation mechanism. To mine frequent patterns in the systolic tree, a
+collaborating hardware/software platform is required. The software sends a
+candidate pattern to the systolic tree. After some clock cycles, the systolic tree
+sends the support count of the candidate pattern back to the software. The
+software compares the support count with the support threshold and decides
+whether the candidate pattern is frequent or not. After all candidate patterns
+are checked with the support threshold in software, the pattern mining is done.
+The approach to get the support count of a candidate pattern is called
+candidate item set matching.
+
+85
+4.1 PATTERN MINING USING SYSTOLIC TREES
+To mine frequent patterns in the systolic tree, a collaborating
+hardware/software platform is required. The software sends a candidate
+pattern to the systolic tree. After some clock cycles, the systolic tree sends the
+support count of the candidate pattern back to the software. The software
+compares the support count with the support threshold and decides whether
+the candidate pattern is frequent or not. After all candidate patterns are
+checked with the support threshold in software, the pattern mining is done.
+The approach to get the support count of a candidate pattern is called
+candidate item set matching.
+4.1.1 Candidate Item Set Matching
+The main principle of matching is that any path containing the
+queried candidate item set will be reported to the control PE. Note that such a
+path may contain more items than the queried item set. Before introducing
+item set matching, we examine some useful properties of the systolic tree
+which will facilitate frequent pattern mining. As mentioned in previous
+sections, each frequent item is assigned a sequence number. The items in each
+transaction enter the systolic tree in an increasing order in both the WRITE
+mode algorithm and the SCAN mode algorithm as shown in Figure 4.1.
+The first step to get the support count of a candidate item set is to
+locate those PEs which contain the last item. Those PEs, called reporting PEs,
+are responsible for reporting the stored count. In the second step, the support
+counts stored in reporting PEs are reported to the software. Since each PE has
+independent hardware components and stored data, a flag IsLeaf is set in the
+reporting PE. In the second step, each PE checks its own IsLeaf flag. If it is
+set, the PE will report its count. The matching algorithm should run after the
+
+86
+systolic tree is built. A signal which indicates the SCAN mode is first
+broadcast from the control PE to all PEs. Similar to the creation of the systolic
+tree, such a control signal enters the control PE before the first item of each
+candidate item set enters the systolic tree. The signal initializes the data in
+each PE.
+The design principle of the SCAN mode algorithm is similar to that
+of the WRITE mode algorithm. The items arriving later in the candidate item
+set follow the path of the previous items. However, the goal of the WRITE
+mode algorithm is to find the path which shares the same prefix with the new
+transaction. In contrast, the goal of the SCAN mode algorithm is to locate all
+the paths which contain the dictated item set. In the SCAN mode algorithm,
+the PEs where the last item resides are the reporting PEs. Since there may be
+multiple reporting PEs, some items in the candidate item set must be
+duplicated when forwarded in PEs. As discussed in previous sections, each
+PE has two output interfaces. One is connected to its right sibling; the other is
+connected to its leftmost child. In each clock cycle, the new incoming item is
+only forwarded to the paths which contain the candidate item set. Thus, we
+assume there are two doors which are corresponding to the two interfaces in
+each PE. The bottom door is connected to the leftmost child. The right door is
+connected to the sibling. The door is locked when the incoming item should
+not be sent to the sibling or children. The design of the SCAN algorithm is
+based on the following propositions:
+
+87
+Input: Input item i
+t
+Open the bottom door:IsLeaf 0
+If PE is emptythen //Step(1)
+Stop forwarding
+else if (i is in PE) and (bottom door is open)then //Step(2)
+t
+Isleaf 1;forward i to the sibling
+t
+else if i < the item in PE then //step(3)
+t
+IsLeaf 0, close the bottom door; forward i to the
+t
+sibling;
+else if i the item in PE then //step(4)
+t >
+IsLeaf 0, forward i to the sibling;
+t
+forward i to the child if the bottom door is open
+t
+end if
+Figure 4.1 Algorithm SCAN Mode Algorithm in Each PE
+The SCAN mode algorithm is shown in Figure 4.1. In step three
+even though item is smaller than the stored item item , item should be sent to
+t c t
+the siblings of PE . This is because the items in the siblings may be smaller
+c
+than item or equal to item. If the input item item is larger than the stored
+c t t
+item itemc, the stored items in the siblings or children of PE may be equal to
+c
+item. Thus, item should be forwarded to all open doors as shown in step four.
+t t
+a matching happens if item is equal to item and the bottom door is open as
+t c
+shown in step two.
+The item still needs to be sent to the siblings of PE in case some
+t c
+descendant of the siblings has a stored item matching item. In sum, item
+t t
+
+88
+should be sent to the sibling of PE regardless of its relationship with item .
+c c
+That is, the right door of PEc should always be open in the SCAN mode
+algorithm. The IsLeaf flag is set if PE matches the last item in the queried
+candidate item set. The PE with IsLeaf set is responsible for reporting the
+number of the candidate item set to the parent. Since the item in the candidate
+item set is sent sequentially, the flag IsLeaf is cleared if another item in the
+candidate item set which is larger than the stored item passes through the PE.
+Whenever a PE receives the control signal which indicates a new item set
+matching, the bottom door is opened and the IsLeaf flag is cleared.
+Control
+1 2
+B.2 A.5
+5
+4
+6
+3 C.2 B.3
+C.2
+11
+9
+C:2
+D.1 12
+14
+8
+10
+D:1
+Figure 4.2 Equivalent systolic tree-based hardware architecture for
+acceleration
+4.1.2 Candidate Item Set Count Computation
+According to Property 1 of the systolic tree, there is only one path
+tracing back from any PE to the control PE since each PE has a unique parent.
+Once all items in a candidate item set are sent to the systolic tree, a control
+signal signifying the COUNT mode is broadcast to the whole systolic tree.
+
+89
+The first child s input interface is always connected to its parent while others
+accept input from the sibling in WRITE and SCAN mode. After a candidate
+frequent item set is delivered into the systolic tree, the PEs report the support
+count of the candidate item set to its unique parent. The PE which is not
+directly connected to its parent sends its count to the left sibling. The parent
+PE collects the support counts reported by the children PEs and sends them to
+its own parent direction. The COUNT mode algorithm in each PE is given in
+Figure 4.3, where the support counts are transferred to each PE s parent in a
+pipelined fashion. The Sent flag is set when the local number has been
+reported to the parent. Only the PEs with the IsLeaf flag set can report its
+local N value, while other PEs delivers the count values sent by the child
+Myself
+and sibling to their parents. The control PE adds up all count values and sends
+it as an output signal as in Figure 4.2.
+Input: N , N
+Right Bottom
+Sent 0; N N +N
+Child Right Bottom
+If(Sent = 0) and (IsLeaf -1)then
+Sent 1
+forward (N +N ) to its parent direction
+myself Child
+else
+forward N to its parent direction
+Child
+end if
+Figure 4.3 COUNT Mode Algorithm in Each PE
+4.2 TREE SCALING BY DATABASE PROJECTION
+It is unreasonable to assume that a tree-based representation can fit
+in the available hardware resources for any arbitrary database. In the case that
+memory or logic is not large enough to hold the whole tree; the database must
+
+90
+be divided into multiple smaller databases with fewer frequent items. Without
+the technique of database projection, the brute-force candidate item set
+matching will take an intolerable amount of time when the number of frequent
+items is large.
+4.2.1 Database Projection Model
+To use the systolic tree to mine frequent item sets, the original
+database is projected into sub databases. Each of the projected databases has
+no more than N = min(K, W) frequent items and is guaranteed to fit into the
+FPGAs. Let s illustrate the database projection with an example. Suppose the
+FPGA logic can at most hold a systolic tree with two frequent items. The
+database in Figure 4.3 has four frequent items and should be projected into
+sub databases each of which has at most two frequent items.
+The frequent items are usually sorted in frequency-decreasing
+order, which introduces a dense tree structure. For illustrative purpose, we
+arrange the frequent items in an alphabetic order, i.e., A; B, C,D Starting at
+frequent item A, the set of transactions that contain A are collected as an
+A-projected database. Since there are three frequent items B;C;D in the
+A-projected database, it should be further projected into two subdatabases.
+One is an AB projected database. The transactions in the AB-projected
+database are obtained by removing from those transactions containing B in
+the A-projected database. The other is an A projected database which is
+composed of those transactions in the A-projected database after removing B.
+Since the transactions in both of them only contain C and D, the
+projection process terminates. The projected databases will be put onto an
+FPGA. Notice the difference between the A-projected database and the A -
+projected database. The former database contains all the transactions starting
+
+91
+with A while the latter contains only those transactions starting with A but not
+including item B.
+4.2.2 Frequent Item Set Generation with Database Projection
+For each frequent item set , the frequent item sets generated from
+the projected database of ( -proj, or Proj ) are combined with . This
+
+process is denoted as frequent_pattern_set Proj . The optimization of
+the single prefix-path FP-tree is the same as the approach proposed in [1].
+However, the database projection needs not be performed for the single prefix
+path P since it has been generated into frequent_pattern_set (Proj ). The
+frequent item set generated from the projected database of the tree containing
+a single prefix path should be combined with each pattern in that single prefix
+path separately denoted as freq_pattern_set(R). This is because the top
+branching node of Q is replaced by a null root. Each frequent pattern 
+generated in tree Q is combined with the frequent patterns in Proj .
+freq_pattern_set(Q) is combined with freq_pattern_set (P) where the
+occurrence frequency of each combined frequent item set is the minimum
+support among those items. Those lines marked with double stars deal with
+frequent item set generation from the projected database.
+4.3 SYSTOLIC TREE BASED WEIGHTED RULE MINING
+The system is designed to perform weighted rule mining for web
+logs. Automatic weight estimation scheme is used in the system. Each web
+page is assigned a weight value with reference to the request count and
+sequence. A systolic tree is an arrangement of pipelined processing elements
+(PEs) in a multidimensional tree pattern. The transaction items are updated
+into the systolic tree with candidate item matching and count update
+operations. The systolic tree based algorithm is enhanced with weighted rule
+
+92
+mining concepts. In the weighted rule mining model candidate and item sets
+are updated with weight values. Sparse patterns are used in the system.
+The system is designed to find frequent patterns on web usage logs.
+The systolic tree based model is used in the system. Rule mining and
+weighted rule mining operations are performed in the system. The system is
+divided into five major modules. They are Web log analysis, Weight
+estimation process, Systolic tree construction, Rule mining process and
+weighted rule mining. The web log analysis module is designed to perform
+data cleaning and session conversion operations. The weight estimation
+module is designed to assign weights for the pages. The web page and user
+access information are updated into systolic trees. The rule mining is applied
+to find frequent patterns from the systolic trees. The weighted rule mining is
+carried out with page weight values.
+4.3.1 Web Log Analysis
+The web page request details are maintained in the web logs. Page
+URL, IP address, requested time and session ID are updated for each page
+request. Each page request is updated as a separate entry with unique session
+ID for the user. Noisy data values are removed in cleaning process. The data
+populate process transfers log data into the database. The page request entries
+are grouped with reference to the session ID. The session conversion arranges
+all page request into a single transaction. The session information are used in
+the rule mining process.
+4.3.2 Weight Estimation Process
+The weight estimation module is designed to assign weights for
+the web pages. The access log is used in the weight estimation process.
+
+93
+Access sequence based weight estimation model is used in the system. The
+weight values are used in the weighted rule mining process.
+4.3.3 Systolic Tree Construction
+The systolic tree maintains the candidate sets and its frequency
+values. The memory is mapped for similar sub tree values. The web page
+request sequence is updated in the systolic tree. The frequency values are
+updated for each page request.
+4.3.4 Rule Mining Process
+The rule mining process is carried out to find frequent patterns. The
+page request sequence patterns are extracted from the systolic tree. The
+support value is used in the mining process. The rule mining process uses the
+frequency values.
+4.3.5 Weighted Rule Mining
+The page weights are used in the weighted rule mining process. The
+page request frequencies and weight values are updated in the systolic tree.
+The frequent patterns are extracted with the weight values. The weighted
+support is estimated and used for the pages.
+4.4 ACCESS LOG BASED WEIGHT
+The access log based weight is estimated using the web page
+access information for a web site. The access log maintains the session id, IP
+address, page URL and requested time details. Single entry is maintained for
+each page hit. The web server assigns the session at the time of user entry into
+a web site. The unique session id is used to identify the pages that are
+accessed by the same user under the same session period. The access log
+
+94
+details are converted into session list. The session list is prepared by grouping
+all the pages that accessed in the same session. The session list maintains
+single entry for each session. The pages that are visited in a session are
+arranged with their requested sequence. The session sequence table is used to
+estimate the access log based weights for the web pages. The following
+algorithm describes the access log based weight estimation process.
+begin
+for i = 1 to pc
+alw = 0.0;
+i
+tw = 0.0;
+i
+for j = 1 to 10
+w = spc + tpc;
+j ij j
+tw = tw + w;
+i i j
+next
+alw = tw / 10;
+i i
+next
+end
+The access log based page weight is estimated with the page
+sequence count and total page count information. In the above algorithm alw
+is access log weight, spc is session page count, tpc is total page count for each
+request sequence tw refers the sum of intermediate weights. The access log
+weight is assigned for each page in the web site.
+Thus the association rule mining techniques are used to extract
+frequent patterns. Systolic tree is used to arrange candidate sets with
+frequency values. Due to the limited size of the systolic tree, a transactional
+database must be projected into smaller ones each of which can be mined in
+hardware efficiently. A high performance projection algorithm which fully
+utilizes the advantage of FP-growth is proposed and implemented. It reduces
+
+95
+the mining time by partitioning the tree into dense and sparse parts and
+sending the dense tree to the hardware. Automatic weight estimation scheme
+is used in the system.
+Thus the Systolic tree based rule mining scheme is enhanced for
+weighted rule mining process for improving the memory utilization to find the
+frequent webpage for the next user in an efficient way.

@@ -1,0 +1,476 @@
+150
+CHAPTER 5
+SELF-ELIMINATING FAULT TOLERANT SERVICE
+DISCOVERY TECHNIQUE IN MANET
+5.1 PREAMBLE
+In Mobile Ad hoc Networks (MANETs), in the course of service
+discovery mechanism, if any service provider node or intermediate node tends
+to fail, all the associated service requests cannot be served. In this chapter, we
+propose a self eliminating fault tolerant service discovery technique in
+MANET. The technique discovers a set of effective nodes considering
+strength factor of nodes which is determined in terms of node existence time,
+QoS factor and movement degree of a node. When a node strength factor goes
+below a minimum threshold value, self eliminating fault tolerant service
+discovery algorithm is triggered. We prove the proficiency of our technique
+through simulation results. Our technique provides fault tolerance and
+improves network performance.
+5.1.1 Motivation Behind the Problem
+In our previous approach (Pariselvam & Parvathi 2012) , we have
+proposed a swarm intelligence based service discovery mechanism. In this
+mechanism routing is done by complex interaction of forward and backward
+network exploration agents (ants).The backward ants uses the useful
+information gathered by forward ants on their way from source to destination.
+This raw information is utilized by the backward ants as trip times and further
+
+151
+used for updating the routing table of the nodes. The probability is added to
+nodes in order to find next hop to the destination. The data packets for the
+next hop are selected with the highest probability. Node routing updates are
+not performed by forward ants. But the method fails to address the failures of
+nodes along the routing path. If any service provider node or intermediate
+node tends to fail, all the associated service requests cannot be served. In
+order to solve the above problems, in this paper, we use a self-eliminating
+mechanism. This mechanism finds effective nodes for establishing reliable
+path between source and destination, on the basis of the strength of the nodes.
+The strength of the nodes can be estimated in terms of QoS ratio and Mobility
+ratio.
+5.2 OVERVIEW
+In this section, we propose a self eliminating fault tolerant service
+discovery technique in MANET. Each node periodically computes node
+existence time, QoS factor and movement degree of a node. At each I
+trigg
+interval, node measures strength factor by collaborating node existence time,
+QoS factor and movement degree of a node. This cumulative value is then
+compared with a predefined threshold value called minTh . When a node
+STR
+strength factor goes below minTh self eliminating fault tolerant service
+STR,
+discovery algorithm is triggered. Instantaneously, node transmits notification
+message to both upstream and downstream nodes. The upstream and
+downstream node details are gathered in node set. While receiving
+notification message, upstream node forwards it to the parent node of the tree.
+The parent node searches service details at server table and gathers all
+possible matching entries through ant agents. The matching entries are sorted
+in terms of hop count, available power and work load. Finally, Service
+provider with most relevant QoS request of service requester is selected and
+
+152
+services are processed. On receiving notification message, downstream nodes
+isolate the corresponding node from further data transmission.
+5.2.1 Estimation of Metrics
+(i) Node Existence Time Estimation
+The existence time of a node can be calculated by considering
+residual energy and depletion rate. Depletion rate can be obtained by knowing
+past history of a node (earlier data transmissions). Existence time (ET) of a
+node at time t is given as, (Ankit Verma & Vatsa 2012)
+E
+ET (cid:32) R (5.1)
+R
+D
+Where, E is the residual energy of a node and R represents the depletion
+R D
+rate.
+(ii) QoS factor
+In our technique, QoS factor of a link (F ) is computed in terms
+QoS
+of link expiration time and depletion rate. We consider link expiration time
+(LET) and depletion rate to determine reliable and stable links (Ankit Verma
+& Vatsa 2012).
+LET
+F = (5.2)
+QoS
+R
+D
+Energy consumption rate is defined as depletion rate (R ), which is
+D
+estimated at periodic intervals by node n. This is computed exponentially by
+i
+averaging prior and subsequent values.
+R (cid:32)(cid:75)pR (cid:14)(1(cid:16)(cid:75))sR (5.3)
+D(i) D D
+
+153
+In Equation (5.3), pR denotes prior depletion rate and sR
+D D
+represents subsequent value. (cid:75) is the drain rate factor and takes value in the
+middle of 0 and 1.
+(iii) Movement Degree of a Node
+Movement degree (M ) of a node can be measured as, (Larry C
+D
+Llewellyn et al 2011).
+T
+M (cid:32) m (5.4)
+D T (cid:14)T
+u m
+Where, T and T are the total moving and unmoving time of a node
+m u
+respectively.
+5.2.2 Construction of Context Tree
+As per the requirements of a specific mobile host mentioned in the
+context definition, for a set of mobile hosts which are parts of the context
+defined, a cost effective routing tree is constructed and maintained
+dynamically (Pariselvam & Parvathi 2012)
+5.2.3 Protocol Fundamentals
+In Swarm Intelligence Based Service Discovery Architecture
+(SISDA), the service requestor (SR) specifies the operating context. The
+details of the hosts in the context are not necessary to be known earlier.
+Hence, the computation of the context can operate in a purely distributed
+fashion. In which the requests are responded by sending the reply in the same
+path in which it came. It is also on-demand process in which, when a SR send
+a request then only a shortest path tree is built. Along with this message, the
+
+154
+context specification and the information necessary for its computation are
+embedded.
+The Components of a request
+Request, req
+Req_SR_id service requestor id
+Req_seq_num application sequence number of req
+Req_forwarder sender of this copy of req
+Req_SR_dist distance from the SR to Req_forwarder
+Req_servreq_dist distance from the SR to the requesting host
+Req_cost_bound cost function bound
+Req_cost_fn cost function
+Req_data application level data associated with this request
+5.2.4 Protocol State Information
+servreq_id host s unique identifier
+App_seq_num application sequence number
+SR_Dist distance from SR
+Parent host s parent in the tree
+SR_Parent_dist parent s distance (or cost) from SR
+Cost_bound cost function bound
+Cost_fn cost function
+CP set of connected neighbors
+CP a subset of CP containing the connected neighbors
+s
+
+155
+The list of all connected neighbors of a service requester is
+included in set P. From the service requester, each neighbor has a link to it
+and the weight of that link is stored in P. It is referred to as W for some p (cid:559)
+p
+P. If a service requester receives a request from any nodes in p then it would
+give it a cost dist < bound. Thus it does not use as its shortest path and it also
+p
+remembers p s cost in P. In finding a new shortest path quickly and to replace
+an invalid path, this information is much useful.
+5.3 CONTEXT BUILDING
+The protocol does not maintain global state in the request, instead
+all the information which is necessary arrives in it for manipulating a context.
+From the application, the context specification and request are bundled in a
+request and forwarded to all its neighbors. The context is defined by both
+request bound (Req_bound) and request cost (Req_cost). When the request
+arrives at the service provider, the cost to service provider and the above
+aspects are included.
+Before sending the request to a node, the sending node calculates
+the destination nodes cost in such a way that it is within context s bound. The
+messages are passed to the neighbor that comes within that bound. Other than
+request that offer a lower cost path, consecutive copies of the same request are
+discarded.
+The following algorithm is used by a service provider to build the
+context tree, when a request is received.
+Proposed Algorithm-1
+1. If a request req is received then
+1.1 if req. app_seq_num = app_seq_num + 1 then
+
+156
+1.1.1 Cost _fn= Req_cost_fn, cost_bound = Req_cost_bound
+1.1.2 Remove
+1.1.3 SR_dist = Req_servreq_dist,
+Parent = Req_forwarder,
+SR_ Parent_dist = Req_SR_dist
+1.1.4 for each p
+1.1.4.1 I f Cost_fn (dist,wp) < cost_bound then
+Send the request to CP
+Req_servreq_dist = Cost_fn (dist, wp)
+Req_forwarder = servreq_id
+Update CP
+s
+1.1.4.2 End if
+1.1.5 End for
+1.1.6 Process the data message of the request
+1.1.7 app_seq_num = app_req_seq_num
+1.2 Else if Req_servreq_dist < dist t hen
+1.2.1 SR_dist := Req_servreq_dist,
+Parent = Req_forwarder,
+SR_Parent_dist := Req_SR_dist)
+1.2.2 Repeat from 1.1.4 to 1.1.5
+1.3 end if
+2. Req_forwarder:= Req_SR_dist
+
+157
+In SISDA, when a shorter cost path is found, the cost of the new
+path, the new parent, and the new parent s cost are all stored in SR. The
+request is broadcasted to non-parent neighbors also. The distance of these
+non-parent neighbors will maintain them inside the context.
+Let np be the non-parent neighbor. SR provides the cost function to
+its own distance and weight of the link is sent to np. If the cost of np is than
+the bound, then SR broadcast the request to np. A node should send a request
+with a lower cost even its application has already processed from previous
+parent since shorter path may permit additional downstream. After receiving
+any request, SR adds the information about the parent to the set P.
+When SR receives a request which is not viewed before, the
+application automatically processes it without even considering whether it has
+arrived in currently stored shortest path or not. It is not necessary for the SR
+to wait for additional copies of a request to arrive only from its parents since
+it is possible that path through parent may not exists. This further causes the
+cost updating and effects passing to the children. The host of the SR sends the
+data portion of the request to the application for processing.
+5.4 FAULT TOLERANT SERVICE DISCOVERY TECHNIQUE
+Our self-eliminating fault tolerant service discovery technique
+enables the routing protocol to discover efficient nodes between source and
+destination. The selected efficient nodes are reliable and fault tolerant in
+nature. Thus, transmitting data by means of effective nodes provide reliability
+and fault tolerance. The proposed technique is executed at each node to
+facilitate self eliminating conduct.
+The strength of nodes (Str n) is used to discover effective nodes in
+i
+the network. The strength of nodes in turn measured considering three
+
+158
+attributes namely node existence time (ET), QoS factor (F ) and Movement
+QoS
+Degree of a Node (M ). The strength of a node (Str n) is computed as,
+D i
+Str n (cid:32)(cid:68)ET (cid:14)(cid:69)F (cid:14)(cid:70)M (5.5)
+i QoS D
+where, (cid:302), (cid:533) and (cid:70) are normalizing factors
+5.4.1 Node Set Construction
+After the deployment of nodes in the network, each node
+broadcasts HELLO message in the network. Every node constructs a node set
+(NS) using received HELLO messages. The constructed NS is a table that
+contains upstream and downstream nodes detail. Since, MANET suffers from
+frequent topology changes; the NS table is updated periodically. The format
+of NS table is given in Table 5.1.
+Table 5.1 Format of NS table
+Node ID Upstream Hop Count Downstream Hop Count
+Nodes Nodes
+5.4.2 Self-Eliminating Fault Tolerant Service Discovery Algorithm
+At every I interval, each node estimates node existence time
+trigg
+(ET), QoS factor (F ) and Movement Degree of a Node (M ) as per the
+QoS D
+equations given in section-3.2. Node computes the cumulative value called
+strength of a node (Str n) and compares with a predefined threshold value
+i
+minTh When the computed Str n of node n goes below minTh , then
+STR. i i STR
+self-eliminating fault tolerant algorithm is triggered.
+
+159
+The node first checks whether it could process any services. If so, it
+forwards node expiry notification (N-expiry-Noti) message to all upstream
+and downstream nodes in NS table. The N-expiry-Noti message includes
+service requester (SR) ID, unique ID of service, service cost and application
+sequence number. Table 5.2 shows the format of N-expiry-Noti message.
+Broadcasting of N-expiry-Noti message is picturized in Figure 5.1.
+Table 5.2 Format of N-expiry-Noti message
+Service Service ID Service Cost Application
+Requester ID Sequence
+Number
+Figure 5.1 Broad casting N-expiry-Noti message
+
+160
+As we described in our previous paper (Pariselvam & Parvathi
+2012), each node from the level H , contains the service table SerVTable and
+n k
+Servertable , k=1, 2 n. Upstream node that receives N-expiry-Noti message
+k
+forwards it to the parent node of a tree. The parent node first examines service
+table (Ser_Table) for the matching description. If the parent discovered any
+match, then the matching entries of Ser Table and Server Table will be added
+to the matching table. The details of Ser Table and Server Table are given at
+length in our previous paper (Pariselvam & Parvathi 2012). Finally, service
+descriptions are forwarded and updated through service discovery request
+(SDREQ) and service discovery reply (SDREP) respectively. From that, all
+the matching entries are sorted in the ascending order of the fields namely hop
+count, available power and work load. Service provider with most relevant
+QoS request of service requester is selected and services are processed. The
+down stream nodes that receive N-expiry-Noti message will isolate the sender
+node from further data transmission. Our self-eliminating fault tolerant
+service discovery algorithm is described in algorithm-2.
+Proposed self-eliminating fault tolerant service discovery algorithm
+Algorithm-2
+1. Let N be the set of mobile nodes, where i = {1, 2 n}
+i
+2. N measures ET, F and M using equation (1), (2) and (4)
+i QoS D
+respectively
+3. N computes node strength using equation (5)
+i
+4. At interval I , N performs comparison with threshold value
+trigg i
+minTh
+STR.
+4.1 If (Str N < minTh ) Then
+i STR
+
+161
+4.1.1 N invokes self-eliminating fault tolerant service
+i
+discovery technique
+5. If (N processes any services) Then
+i
+5.1 Forwards N-expiry-Noti message to upstream and
+downstream nodes
+6. Upstream nodes forwards N-expiry-Noti message to parent
+node in the tree
+7. The parent node examines service table for the matching
+description
+8. Parent node forwards and updates service descriptions through
+SDREQ and SDREP
+9. Parent node sorts the matching descriptions in the order of hop
+count, available power and work load
+10. Parent node selects the best match using QoS requirements of
+service requester
+11. Downstream nodes isolate the specific node from further data
+transmission
+5.4.3 Merits of Self-Eliminating Fault Tolerant Service Discovery
+Algorithm
+(cid:120) As our algorithm is implemented and executed at node level,
+failure recovery time is reduced and it eliminates path failures.
+(cid:120) The effective nodes are maintained considering node existence
+time, QoS factor and movement degree of a node. Thus, it
+
+162
+provides reliable and stable paths between source and
+destination.
+(cid:120) Services processed by faulty nodes are processed efficiently
+by effective nodes without any delay.
+(cid:120) Node s self eliminating property reduces delay and control
+overhead simultaneously
+5.5 SIMULATION RESULTS
+5.5.1 Simulation Model and Parameters
+We use the network simulator ns-2 ( http:///www.isi.edu/nsnam/ns)
+to simulate our proposed architecture. In our simulation, the channel capacity
+of mobile hosts is set to the same value: 2 Mbps. We use the distributed
+coordination function (DCF) of IEEE 802.11 for wireless LANs as the MAC
+layer protocol.
+In our simulation, 40 mobile nodes move in a 1000 meter x 1000
+meter region for 100 seconds simulation time. Among the total 40 nodes, we
+treat 20 nodes as clients and 20 nodes as service providers. We assume each
+node moves independently with the same average speed. All nodes have the
+same transmission range of 250 meters. In our simulation, the speed is 10 m/s.
+We have taken the Service Location Protocol (SLP) for service discovery. A
+SLP service agent is attached to the servers for providing the services and
+SLP user agent is attached to the clients for requesting the service. We have
+used the network abstraction model for the routing process. In our simulation,
+multiple clients send service requests to the server. The number of clients is
+varied as 2,4,6,8 and 10. Our simulation settings and parameters are
+summarized in Table 5.3.
+
+163
+Table 5.3 Simulation Parameters SEFSD
+No. of Clients 20
+No. of Servers 20
+Base stations 4
+Area Size 1000 X 1000
+Mac 802.11
+Radio Range 250m
+Simulation Time 100 sec
+Service Discovery Protocol SLP
+Server Application SLPsa
+Client Application SLPua
+Speed 10m/s
+Clients 2,4,6,8 and 10
+5.5.2 Performance Metrics
+We compare our Self-Eliminating Fault-tolerant Service Discovery
+(SEFSD) Technique with a Location Aware Discovery Service (LADS)
+(Kniess et al 2011) technique. We evaluate mainly the performance according
+to the following metrics.
+Average Delay: It is measured as the average delay occurred for each client
+while getting the requested service.
+Drop: It refers to the average number of packets dropped during the
+transmission.
+Packet Delivery Ratio: It is the ratio between the number of packets received
+and the number of packets sent.
+
+164
+5.5.3 Simulation Results
+In this experiment, we consider the both real-time and non real-
+time traffic for requested services. We vary the faulty client from 1 to 5 and
+measure the drop, delivery ratio and delay for each request.
+Faulty Clients Vs Delay
+6
+5
+4
+3
+2
+1
+0
+1 2 3 4 5
+Faulty Clients
+yaleD LADS
+SEFSD
+Figure 5.2 Faulty Clients Vs Delay (Faulty clients 1 to 5)
+(cid:120) SEFSD shows a phenomenal decrease of 22 % in packet delay
+than LADS.
+(cid:120) SEFSD mitigates maximum number of malicious nodes
+efficiently and thus in an average decreases the packet delay to
+a maximum extent of 20 %.
+
+165
+Faulty Clients Vs Delivery Ratio
+1.2
+1
+0.8
+0.6
+0.4
+0.2
+0
+1 2 3 4 5
+Faulty Clients
+oitaR
+yrevileD
+LADS
+SEFSD
+Figure 5.3 Faulty Clients Vs Delivery ratio (Faulty clients 1 to 5)
+(cid:120) SEFSD shows a phenomenal increase of 22 % in packet
+delivery ratio than LADS.
+(cid:120) SEFSD mitigates maximum number of malicious nodes
+efficiently and thus in an average improves the packet delivery
+ratio to a maximum extent of 20 %.
+Faulty Clients Vs Packet Drop
+800
+700
+600
+500
+400
+300
+200
+100
+0
+1 2 3 4 5
+Faulty Clients
+porD
+tekcaP
+LADS
+SEFSD
+Figure 5.4 Faulty Clients Vs Packet drop (Faulty clients 1 to 5)
+
+166
+(cid:120) SEFSD shows a phenomenal decrease of 13 % in packet drop
+than LADS.
+(cid:120) SEFSD mitigates maximum number of malicious nodes
+efficiently and thus in an average decreases the amount of the
+packet drop to a maximum extent of 10 %.
+It is also obvious from the Figure 5.2 to 5.4, that the the delay and
+packet drop is significantly less and packet delivery ratio is high for SEFSD
+technique when compared with the LADS technique.
+5.6 SUMMARY
+In this Chapter, we have proposed a self eliminating fault tolerant
+service discovery technique in MANET. The technique discovers a set of
+effective nodes considering strength factor of nodes. Strength factor is
+determined in terms of node existence time, QoS factor and movement degree
+of a node. This technique is implemented and executed at each node to
+facilitate self eliminating fault tolerant property. When a node strength factor
+goes below minimum threshold value, self eliminating fault tolerant service
+discovery algorithm is triggered. . Instantaneously, node transmits notification
+message to both upstream and downstream nodes. While receiving
+notification message, upstream node forwards it to the parent node of the tree.
+The parent node searches service details at server table and gathers all
+possible matching entries through ant agents. Finally, Service provider with
+most relevant QoS request of service requester is selected and services are
+processed. We have proved the proficiency of our technique through
+simulation results. Our technique provides fault tolerance and improves
+network performance.

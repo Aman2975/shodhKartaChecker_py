@@ -1,0 +1,474 @@
+19
+CHAPTER 3
+LOCAL OBJECT APPEARANCE AND SPATIAL
+COLOUR LAYOUT
+Researches show better results in combining more than one feature
+in parallel than applying a single feature.This chapter gives two proposed
+schemes based on colour, shape and texture features which are combined in
+parallel. In this work, a spatial and spectral layout of the images is provided
+with CPAM (Harvey andGervais 1981, Ning et al 2011, Qui 2000) and a
+descriptor for characterizing local object appearanceand edge is provided by
+using HOG (NavneetandTriggs 2005).
+To incorporate human colour vision (Kaiser and Boynton 1996),
+the interpretation through synthesis approach has received considerable
+attention over the past few years (EzzatandPoggio1996, Edwards et al 1998).
+Ning et al (2011) andKin etal (2003) used CPAM to characterise the visual
+appearance of small image patterns. Using CPAM, the visual appearance of a
+small image block is modelled by three components: the stimulus strength (S),
+the spatial pattern (P) and the coloured pattern (C).
+Navneet and Triggs,researchers for the French National Institute for
+Research in Computer Science and Control, first described HOG descriptors
+(Navneetand Triggs2005). In this work, they focused their algorithm on the
+problem of pedestrian detection in static images, although since then they
+expanded their tests to include human detection in film and video as well as to
+
+20
+a variety of common animals and vehicles in static imagery. In Deniz et al
+(2011), the authors were successful in applying the HOG for face recognition.
+This can be applied for the images of varied image databases since
+this descriptor characterizes local object appearance and edge of the images
+well. The first step of calculation is the computation of the gradient values. In
+order to account for changes in illumination and contrast, the gradient
+strengths must be locally normalized, which requires grouping the cells
+together into larger and spatially connected blocks. The HOG descriptor is
+then the vector of normalised cell histogram components from all block
+regions. These blocks typically overlap, meaning that each cell contributes
+more than once to the final descriptor.
+3.1 THE PROPOSED LOCAL OBJECT APPEARANCE AND
+SPATIAL COLOUR LAYOUT (LOA & SCL)
+This work combines HOG and CPAM. In this,colour and texture
+features are considered. By using HOG, local object appearance and edge
+within an image can be described by the distribution of intensity gradients or
+edge directions, and by using CPAM, the human colour vision is imparted to
+the system.
+Figure 3.1 CBIR architecture using spatial colour layout and local
+object appearance
+
+21
+Figure 3.1 shows the CBIR architecture of the proposed system.
+The image is divided into various blocks. HOG is applied separately for each
+block in the image. Likewise, CPAMis also applied to the image. The HOG
+features are combined to form the spatial information, and the CPAM features
+are combined to form the spectral information. This information is combined
+to form the feature for each image. The database images are trained in the
+same way, and the feature vectors are stored in a separate file. While the
+query image is given, the extracted feature vector is matched with the feature
+vector database which is being stored. The most similar images are retrieved
+from the database.
+3.1.1 Descriptor Extraction Using HOG
+The variation of the spatial position to scaling and rotation can be
+achieved by extracting descriptors in the scale space of the image following
+rotation normalization. The steps involved are (1) Scale-space extrema
+detection, (2) Orientation assignment and (3) Descriptor extraction.Figure 3.2
+shows a patch with their corresponding gradient directions.
+Figure 3.2Patch in HOG with their corresponding gradient directions
+The testing on the gradients is computed using Gaussian smoothing
+with several discrete derivative masks. Several smoothing scales were tested.
+Simple 1-dimensional [-1, 0, 1] masks work best. While the larger masks are
+
+22
+used, it decreases the performance, and if the smoothing is done in images,
+the performance decreases significantly.
+The strengths of gradient vectors can be varied for various local
+variations and contrast change. So the local contrast normalization is very
+essential to get a proper descriptor block. The feature vector length obtained
+for each block is 9.
+3.1.2 Descriptor Extraction Using CPAM
+RGB image is converted into YCbCr space. CPAM code is found
+out for this YCbCr image. The three visual pathways, pattern, colour and
+strength for a small block of image are modelled in CPAM as S, P and C. For
+a small image area, the stimulus strength S is approximated by the local mean
+of the Y component.
+The pixels in Y arenormalised by S form the spatial pattern.
+Because Cb and Cr have lower bandwidth, they are sub-sampled by a factor
+of 2 in both dimensions. The sub-sampled pixels of Cb and Cr are normalised
+by S, to form the colour (C) component of the appearance model. The feature
+vector length of an image is 512.By separating achromatic and chromatic
+signals, the work can be done on two low-dimensional vectors rather than one
+very high dimensional vector.
+3.1.3 Feature Level Fusion of HOG and CPAM
+The HOG and CPAM descriptors of the given image are found out
+separately. The feature vector of the image is the parallel combination of
+HOG and CPAM descriptors. By doing this, the spatial and spectral
+orientation of the image and the local object appearance can be found out.
+
+23
+In the next work, shape information is added to LOA & SCL by
+using Sobel and Canny operators.
+3.2 THE PROPOSED EDGE-ORIENTED LOCAL OBJECT
+APPEARANCE AND SPATIAL COLOUR LAYOUT (E-LOA
+& SCL)
+In this work, a spatial and spectral layout of the images with CPAM
+and a descriptor for characterizing local object appearance and edge using
+HOG is provided along with the edge-oriented feature which is extracted by
+applying the Sobel and Canny operators. Figure 3.3 gives the CBIR
+architecture using edge-oriented local object appearance and spatial colour
+layout.HOG is applied to the images in each windows, along with CPAM.
+This combined feature gives the local object appearance and spatial colour
+layout. The edge information is also incorporated into this system using Sobel
+and Canny opearators. The same work is done with database images and the
+similarity calculation is done between the query image and the database
+images.
+Figure 3.3 CBIR architecture using edge-oriented local object
+appearance and spatial colour layout
+
+24
+To get rid of the errors in images due to occlusion, facade and
+lighting changes, the HOG descriptors are extracted from the images at
+regular intervals. The fusion of HOG at different scales allows capturing
+important structure for image retrieval. CPAM helps to fully exploit the
+human vision system. The edge extraction as a shape feature gives a reliable
+platform to accurate retrieval.
+Image retrieval using local object appearance and spatial colour
+layout is done by the combined approach of CPAM and HOG as in the
+previous work (Section 3.1). The edge-oriented features are extracted by
+getting the multiplied image ofthe output by applyingSobel and Canny
+operators. Although many variations of colour space exist, the YCbCr space
+has been chosen as the colour space for this work.
+3.2.1 Edge-Oriented Feature Extraction
+Edges (Kass et al 1988) play a vital role in the extraction of visual
+information of images that exhibit human perception. Sobel and Canny
+operators are the widely used methods for edge detection. The proposed work
+uses both the operators for better performance.
+The Sobel operator (HongyanandShuxue 2011) computes the
+partial derivatives of a local pixel to form the gradient. Although Sobel s edge
+detector generally works well, it must repeatedly go over the whole image
+many times for getting a clarified output.The Canny operator (Yoshiki et al
+2011, Ramamurthy andChandran 2011) is applied to the Sobel edge output.
+The multiplied outcome of Sobel and Canny operators gives good edge
+information than individual output. The boundary length is calculated and it is
+taken as the feature vector.
+
+25
+Figure 3.4 Output for edge detection algorithm (a) Input Image (b)
+Output ofCanny algorithm (c) Output ofSobel mask on
+Canny output
+Figure 3.4 shows the output of edge detection algorithm for an
+image. Figure 3.4 (a) is the input image, Figure 3.4 (b) gives the edges of
+input image using the Canny algorithm and Figure 3.4 (c) shows the output of
+edge detection phase, which is the multiplied outcome of Sobel operator
+output with Canny operator output. The shape information drawn from this
+plays a vital role in the proposed work.
+3.3 EXPERIMENTAL RESULTS AND ANALYSIS
+For the works reported in this chapter, retrieval tests are conducted
+on three different databases like Corel (DB1) database,Coloured Brodatz
+texture (DB2) database and Indian Face database (DB4). The VisTex database
+(DB3) is not used for experimental analysis in this chapter because it is more
+texture-prominent and the work in this chapter is not making much difference
+in result than the existing work.
+Precision and recall are the two commonly used performance
+analysis variables which are defined in Equations (1.2) and (1.3). Also, the
+analysis is made based on average precision Equation (1.5), average recall
+Equation (1.4) and average retrieval rate (ARR) Equation (1.6).The
+
+26
+experiments in this research work are done in Core i3 processor with FSB
+speed 2.13 GHz using MatlabR2013a.
+3.3.1 Experiment 1
+In Experiment 1, 1000 images from the Corel database (DB1)are
+used. DB1 database hasa large amount of images with various contents
+ranging from animals, outdoor sports to natural images. These images are pre-
+classified into different categories of size 100 by domain professionals. Some
+researchers think that this database meets all the requirements to evaluate an
+image retrieval system because of its large size and heterogeneous content. In
+this experiment, 1000 images are collected which are of 10 different
+categories.
+The ten different categories provided in the database are bears,
+dogs, buses, dinosaurs, elephants, roses, horses, mountains, buildings and
+ladies. Each category has 100 images and these have either 187 126 or
+126 187 sizes.Figure 3.5 shows sample images from DB1 database. Each
+image is analysed by making all others as the training image.
+Figure 3.5 Sample images from Corel (DB1) database
+
+27
+The results of the proposed works are compared with those of
+HOG. Figure 3.6 shows the average retrieval ratefor DB1 database according
+to top number ofimages retrieved. Figures 3.7(a) and 3.7 (b) show average
+precision and average recall for DB1 database. The average precision is
+calculated for top 10 retrieved images among 1000 images in 10 categories of
+images.
+WhileFigure 3.8 (a) shows precision for various categories of
+images,Figure 3.8 (b)givesaverage precision fortop number of images
+retrieved. Figure 3.9 gives precision vs recall curve of the existing and
+proposed works in DB1 database. In this research work, precision is
+calculated for top 10 retrievals of various categories images andaverage
+precision is calculated for top k retrievals (k=10, 20, 30, 40, 50, 60, 70, 80, 90
+and 100), where the average of top k retrievals of all categories of images are
+calculated.In these figures, the retrieval results of the proposed works give
+better result compared with that of HOG.
+42
+39
+36
+33
+30
+27
+24
+21
+18
+15
+12
+9
+6
+3
+0
+10 20 30 40 50 60 70 80 90 100
+Figure 3.6 Average retrieval ratefor top number of imagesretrievedin
+DB1 database
+)%(
+etaR
+laveirteR
+egarevA
+ARR for Top number of Images Retrieved
+HOG
+LOA&SCL
+E-LOA &SCL
+Top No. of Images Retrieved
+
+28
+Figure 3.7 (a) Average precision for DB1 database(b) Average recall
+forDB1database
+Figure 3.8 (a) Precision for various categories of images in DB1
+database(b) Average precisionfor top number of images
+retrieved in DB1 database
+
+29
+Figure 3.9 Precision vs recall curve of the existing and proposed works
+in DB1 database
+Table 3.1 Comparison of average precision(in %) for top number of
+images retrieved in DB1 database
+Top number of images retrieved (k)
+Methods
+10 20 30 40 50 60 70 80 90 100
+gnitsixE
+krow HOG 62.46 56.04 51.36 48.07 45.29 42.88 40.64 37.79 36.06 34.53
+desoporP
+skrow
+LOA &
+65.12 57.73 52.91 49.7 46.87 44.34 42.1 40.15 38.38 36.83
+SCL
+E-LOA &
+67.5 60.11 55.3 51.87 49.02 45.43 43.18 41.23 39.44 37.73
+SCL
+Table 3.2 Results in terms of precision(in %) for various categories of
+images in DB1 database
+Categories of images
+Methods
+Bears Dogs Buses Dinosaurs Elephants Roses Horses Mountains Buildings Ladies
+gnitsixE
+krow
+HOG 41.9 33 82 97 53.7 49.7 69 52.6 73.7 64
+desoporP skrow
+LOA &
+42.8 33.1 82.8 97.3 54.2 51.5 96.3 53.4 74.8 65 SCL
+E-LOA
+46.3 36.1 84.1 97.5 55 53 96.4 54.6 76.8 65.7
+& SCL
+
+30
+Tables 3.1 and 3.2 show comparison of average precision for top
+number of images retrieved and precision for various categories of images in
+DB1 database respectively. In all the cases, the results of the proposed works
+show improvement than those of the existing work. The addition of edge
+information gives better result than that of LOA & SCL. From the Figures 3.6
+to 3.8 and Tables 3.1 and 3.2, the following points are observed.
+1. The E-LOA & SCL gives better averageprecision (67.5%)
+compared to HOG (62.46%) and LOA & SCL (65.12%).
+2. The E-LOA & SCL shows significant result improvement in
+average precision for all categories of database images as
+compared with the other methods.
+3. The E-LOA & SCL gives better average recall (37.73%)
+compared to HOG (34.53%) and LOA & SCL (36.83%).
+From these observations, it is clear that the proposed works show a
+significant improvement in terms of average precision, average recall and
+average retrieval ratecompared with the existing work.
+3.3.2 Experiment 2
+In Experiment 2, DB2 database is used, which consists of 110
+different textures from Coloured Brodatz texture database. The size of each
+texture is 640X 640. Each 640X640 image is divided into twenty five 128 X
+128 non-overlapping sub images, thus creating a database of 2750 (110 X 25)
+images. Figure 3.10 shows sample images from DB2 database. Figures 3.11
+(a) and 3.11 (b) show the analysis of the results in terms of average precision
+and average recallfor DB2 database respectively. The average precisionis
+calculated for the top 5 retrieval images. Also, Figure 3.12gives the
+averageprecisionfor topnumber(=5, 10, 15, 20 and 25) of images retrieved.
+
+31
+The performance analysis shows significant improvement in the proposed
+schemes over the existing works.
+Figure 3.10 Sample images fromColoured Brodatz texture (DB2)
+database
+Figure 3.11 (a) Average precisionforDB2database (b)Average
+recallforDB2 database
+65
+60
+55
+50
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0
+5 10 15 20 25
+Figure 3.12 Average precisionfor top number of images retrieved in
+DB2 database
+)%(
+noisicerp
+egarevA
+Average Precision for Top Number of Images
+Retrieved
+HOG
+LOA & SCL
+E-LOA & SCL
+Top No. of Images Retrieved
+
+32
+Table 3.3 Comparison in terms of average precision(in %)for top
+number of images retrievedin DB2 database
+Top number of images retrieved
+Method
+5 10 15 22 25
+Existing work HOG 60.6 50.4 43.74 38.95 35.18
+Proposed LOA & SCL 61.87 51.76 44.95 40.07 36.2
+works
+E-LOA & SCL 64.17 53.89 47.02 42.09 37.09
+Table 3.3 shows average precision for top number of images
+retrieved in DB2 database. In all the cases, the results of the proposed works
+show improvement than those of the existing work. The E-LOA & SCL gives
+better result than that of LOA & SCL. From Figures 3.11 (a), 3.11 (b) and
+3.12 and from Table 3.3, the following points are observed:
+1. The E-LOA & SCLgives better average precision (64.17%)
+compared to HOG (60.6%) and LOA & SCL (61.87%).
+2. The E-LOA & SCLgives better average recall (37.09%)
+compared to HOG (35.18%) and LOA & SCL (36.2%).
+3. Likewise for DB1, the E-LOA & SCL shows considerable
+improvement over the existing work in DB2 database.
+3.3.3 Experiment 3
+In Experiment 3, Indian Face database (DB4) is used. Indian Face
+database, which is published by IIT Kanpur in India, is widely used for
+research purposes. In this database, images of 50 persons with 10 sample
+images with different orientations and views are available. There are 25
+female subjects and 25 male subjects available in Indian Face database. The
+resolutions of this database images are changed into 128 x 128 for
+computational purpose and one normal face of each subject is used for
+
+33
+training. This experiment uses 240 expressions variant and 357 pose variant
+faces up to 180 for testing. Figure 3.13 gives sample images of one person
+with different face orientations fromIndian Face database.
+Figure 3.13 Sample images of one person with different face orientations
+fromIndian Face (DB4)database
+Although remarkably robust, many face image retrieval
+techniques are not perfectly invariant to pose and viewpoint changes. The
+pose variation is one of the key challenges in the case of face recognition
+especially in single sample per class. The Indian Facedatabase consistsof
+samples of poses up to 180(cid:2868)rotation angle.
+Figure 3.14 (a) Average precision for DB4 database (b) Average recall
+for DB4 database
+
+34
+Table 3.4 Average precision(in %)for top number of images retrieved
+in DB4 database
+Top number of images retrieved
+Method
+2 4 6 8 10
+gnitsixE
+krow
+HOG 82.87 73.48 65.09 58.2 49.2
+desoporP
+skrow
+LOA & SCL 82.93 73.76 65.4 58.7 49.5
+E-LOA & SCL 82.93 74.04 65.51 58.84 49.9
+Figures 3.14 (a) and 3.14 (b) illustrate the comparison between the
+proposed works and the existing work in terms of average precision and
+average recall. Table 3.4 shows average precision for top number of images
+retrieved in DB4 database. In all the cases the results of the proposed works
+show improvement than those of the existing work. From these, the following
+points are observed.
+1. The average precision of E-LOA & SCL is 82.93% and that of
+HOG is 82.87% and that of LOA & SCLis 82.93%.
+2. The E-LOA & SCL (49.9%)gives better average recall
+compared to HOG (49.2%) and LOA & SCL (49.5%).
+3.3.4 Performance Analysis
+Table 3.5 presents the feature vector length for each image using
+various methods. Table 3.6 gives the computation time for feature extraction
+and query retrievalin DB1, DB2 and DB4 databases.
+
+35
+Table 3.5 Feature vector length for eachimage using various methods
+Method Feature vector length
+HOG 3249
+CPAM 512
+LOA & SCL 3761
+E-LOA & SCL 3766
+Table 3.6 Computation time for feature extraction and query retrieval
+in DB1, DB2 and DB4 databases
+Computation time (in seconds)
+Method Feature extraction Query retrieval
+DB1 DB2 DB4 DB1 DB2 DB4
+HOG 224.88 1193.5 93.84 102.1 1102.2 12.33
+LOA & SCL 1713.23 1287.45 598.71 186.36 1162.56 31.91
+E-LOA & SCL 1895.42 1308.08 910.01 263.8 1372.79 39.26
+In this research work, computation time for feature extraction of
+DB1 is for 1000 images, DB2 is for 2750 images and DB4 is for 500 images.
+Likewise for query retrieval, computation timeof DB1 is for retrieving top
+100 among 1000 images, DB2 for retrieving top 25 among 2750, DB3 for
+retrieving top 16 among 2752 and DB4 is for retrieving top 10 among 500
+images.
+Table 3.7 Comparison of F-score and NMRR for DB1, DB2 and DB4
+databases
+F-Score (in %) NMRR
+Method
+DB1 DB2 DB4 DB1 DB2 DB4
+HOG 53.76 52.95 72.89 0.344 0.3556 0.2784
+LOA & SCL 56.45 54.93 73.06 0.3222 0.3411 0.2764
+E-LOA & SCL 58.29 55.95 73.24 0.311 0.339 0.2604
+
+36
+Table 3.7 shows the comparison of F-score and NMRR for DB1,
+DB2 and DB4 databases. They give considerable improvement in proposed
+works than the previous work. From the above tables and figures in this
+chapter, the following observations can be made:
+1. The feature vector length of LOA & SCL and E-LOA & SCL
+is greater than that of the existing work. Hence computation
+times for feature extraction and query retrieval are more.
+2. Even though the feature vector length and computation time
+increases, the proposed work shows significant improvement
+in the following ways.
+a) The average precisionfor E-LOA & SCL increased from
+HOG by +5.04% and LOA & SCL by +2.38%, average
+recallfor E-LOA & SCL increased from HOG by +2.2%
+and LOA & SCL by +0.9% and F-scorefor E-LOA
+&SCL increased from HOG by +4.53% and LOA & SCL
+by +1.84% in DB1 database. Also, for all the categories
+of images, E-LOA & SCL shows better precision than
+the other works.
+b) The average precision for E-LOA & SCL increased from
+HOG by +3.57% and LOA & SCL by +2.3%, average
+recallfor E-LOA & SCL increased from HOG by +1.91%
+and LOA & SCL by +0.89% and F-score for E-LOA &
+SCL increased from HOG by +3% and LOA & SCL by
++1.02% in DB2 database.
+c) In DB4 database, the average precisionfor E-LOA &
+SCL increased from HOG by +0.06%, average recallfor
+E-LOA & SCL increased from HOG by +0.7%and LOA
+& SCL by +0.4%and F-score for E-LOA & SCL
+increased from HOG by +0.35% and LOA & SCL by
++0.18%.
+
+37
+3.4 SUMMARY
+In this chapter, two feature level fusion frameworks which combine
+the features in parallel are proposed for CBIR. The modelling of image
+content based on CPAM and HOG fits the need for retrieval based on the joint
+similarity between individual entities and their mutual relationships. The
+edge-oriented feature also plays a vital role in the mentioned work.
+Integrative feature combination will give better result with reduced
+computational complexity since it gets the texture information from colour
+channels, instead of combining colour and texture features in parallel. The
+next chapter gives two feature extraction frameworks which are based on
+local texture descriptors.

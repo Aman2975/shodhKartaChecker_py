@@ -1,0 +1,516 @@
+Chapter 3
+ISAR Image Focusing using
+Time-Frequency Transforms
+Inverse synthetic aperture radar (ISAR) imaging is an effective way to acquire
+high-resolutionimagesoftargetsofinterestatlongrangeanditisanirreplace-
+able tool in the task of non-cooperative target recognition (NCTR). ISAR has
+been investigated for target identification by the combat identification com-
+munity for the past decade [1]. One of the main challenges in ISAR imaging
+is the unknown nature of the target s motion. The commonly used technique
+for ISAR imaging is a Fourier-based image formation, which assumes time
+invariance of the Doppler frequency to resolve the image in the cross-range.
+However, in real-world ISAR imaging scenarios, when a target exhibits com-
+plex motion such as rotation, acceleration, or maneuvering, standard Fourier-
+based methods can cause range-Doppler image blurring and leave the image
+unrecognizable. Also, for long imaging times (i.e., long coherent integration
+time or for fast maneuvering targets), simple Fourier processing without mo-
+tion compensation will lead to severe image blurring in cross-range. Unless
+a good motion compensation algorithm is implemented, severe blurring can
+result in the ISAR image formed by the Fourier transform [3,10,14,22]. Joint
+Time-Frequencyrepresentationscanbeusedforfocusingdistortedimages[10].
+Certain transforms provide good resolution but are slow to calculate. Others
+are quick to calculate but give poor resolution. Some transforms provide a
+good balance of resolution and speed, but have interference cross terms [23].
+The oldest and the most widely used time-frequency representation is the
+short-time Fourier transform. In order to improve its concentration, various
+quadraticrepresentationshavebeenintroduced. Themostprominentmember
+of this class of representations is the Wigner-Ville distribution, which suffers
+
+23
+from cross-term interferences. Considerable efforts have been deployed to de-
+sign time-frequency distributions which reduce the cross-terms while preserv-
+ing many desirable properties of Wigner-Ville distribution [57]. One example
+of such time-frequency distribution is the smoothed pseudo Wigner-Ville dis-
+tribution. ThesmoothedpseudoWigner-Villedistributionhasaseparableker-
+nel, with a time smoothing window and frequency smoothing window. These
+twowindowsarechosentosuppressspuriouspeaksinbothfrequencyandtime
+domains. The suppression of cross terms is improved by using shorter win-
+dows. This, however, results in an undesirable loss of resolution and smearing
+of the image. Kodera et. al proposed reassignment method for improved dis-
+tribution concentration. It is based on the reassignment of distribution values
+in the time-frequency plane [26]. The reassigned smoothed pseudo Wigner-
+Ville time-frequency distribution allows us to solve the problem of spectral
+broadening and cross terms to have readable and localized distribution in the
+time-frequency plane [27]. In the recent years, time-frequency methods like
+S-method, Adaptive S-method and Hermite S-method have been proposed for
+focusing distorted radar images [14,30,32].
+In our study, we compared the ability of Fourier transform (FT), short-
+time Fourier transform (STFT), smoothed pseudo Wigner-Ville distribution
+(SPWVD), reassigned smoothed pseudo Wigner-Ville (RSPWVD), S-method
+(SM), Adaptive S-method (ASM), and Hermite S-method (HSM), in focusing
+distorted ISAR images of rotating targets. The performance of the considered
+transforms is compared with respect to quality metrics like Image Contrast,
+Image Sharpness, Blur Metric, and the time taken by each transform in fo-
+cusing distorted ISAR images.
+This chapter is basically organized into four sections. In section 3.1, a
+brief mathematical definitions of the time-frequency methods, that are being
+evaluated, are given. In section 3.2, the comparison of the various time-
+frequency methods for focussing distorted radar images, is presented using
+simulation data. In section 3.3 and 3.4, experimental results and quantitative
+analysis of the time-frequency methods in focussing distorted radar images of
+rotating targets, are presented, respectively.
+
+3.1 Time-Frequency methods for ISAR Imaging 24
+3.1 Time-Frequency methods for ISAR Imag-
+ing
+In this section, a brief background information of the time-frequency methods
+that are being evaluated are given.
+3.1.1 Short-Time Fourier Transform
+One of the shortcomings of the Fourier Transform (FT) is that it does not
+give any information on the time at which a frequency component occurs. FT
+gives good results when it is used for analyzing stationary signals but fails
+to give desired results if non-stationary signals are analyzed using FT. Time-
+frequency methods are suitable for the analysis of non-stationary signals. One
+of the central objects in the theory of time-frequency analysis is short-time
+Fourier transform (STFT). STFT is a signal processing method used for an-
+alyzing non-stationary signals, whose frequency spectrum varies with time.
+The STFT contains simultaneous information both on time and frequency.
+However, it does not carry instantaneous information both on time and fre-
+quency due to the uncertainty principle. In essence, STFT extracts several
+frames of the signal to be analyzed with a window that moves with time. If
+the time window is sufficiently narrow, each frame extracted can be viewed
+as stationary so that FT can be used. With the window moving along the
+time axis, the relation between the variance of frequency and time can be
+identified.
+The STFT is define as
+
+(cid:90)
+STFT( , ) = x(t)W(t )exp( j2 t)dt (3.1)
+
+Where x(t) is the signal to be analyzed and W(t), windowing function cen-
+tered at t = . One of the drawbacks of the STFT is that it has a fixed
+resolution. The width of the windowing function relates to how the signal is
+represented. The window width determines whether there is good frequency
+resolution (frequency components close together can be separated) or good
+time resolution (the time at which frequencies change). A wide window gives
+better frequency resolution but poor time resolution. A narrower window
+gives good time resolution but poor frequency resolution.
+
+3.1 Time-Frequency methods for ISAR Imaging 25
+3.1.2 Smoothed pseudo Wigner-Ville distribution
+The WVD for a signal x(t) at time t is defined as [57]
+
+(cid:90)
+1 1
+WVD (t, ) = x (t )x(t+ )e j2 d (3.2)
+x
+2 2
+
+where is the time lag variable, is the frequency instant. Although WVD
+has many advantages, it suffers from cross-term interference in the case multi-
+component signals. In order to reduce the interference of cross-terms, smooth-
+ing kernels are used in the time and frequency domains. One of the conse-
+quences of this is that the smoothed pseudo Wigner-Ville distribution (SP-
+WVD) suppresses, to some extent, the cross-terms for multi-component sig-
+nals. The SPWVD is defined as [27]
+
+(cid:90) (cid:90)
+1 1
+SPWVD (t, ;g,h) = h( ) g(t )x (t )x(t+ )e j2 d (3.3)
+x
+2 2
+
+where g is the time smoothing window and h is the frequency smoothing
+window. Compared with WVD, the SPWVD greatly suppresses the influ-
+ence of the cross-terms of multi-component signal but at the expense of time-
+frequency concentration.
+3.1.3 Reassigned smoothed pseudo Wigner-Ville distri-
+bution
+The method of reassignment is a technique for sharpening a time-frequency
+representation by mapping the data to time-frequency coordinates that are
+nearer to true region of support of the analyzed signal. This technique is also
+known as remapping, time-frequency reassignment and modified moving win-
+dow method. Pioneering work on the method of reassignment was published
+by Kodera, Gendrin, and de Villedary under the name of Modified Moving
+Window Method [81]. The RSPWVD is defined as [27]
+
+(cid:90) (cid:90)
+RSPWVD (t(cid:48), (cid:48);g,h) = SPWVD (t, ;g,h) (t(cid:48) tn(x;t, )) ( (cid:48) n(x;t, ))dtd 
+x x
+
+(3.4)
+where SPWVD (t, ;g,h) smoothed pseudo Wigner-Ville distribution, t and
+x
+t(cid:48) are time instants, and (cid:48) are frequency instants, g is the smoothing win-
+dow, h is the frequency smoothing window, tn is the assigned time instant at
+
+3.1 Time-Frequency methods for ISAR Imaging 26
+which the center of gravity of energy contribution is located, and n is the as-
+signed frequency instant at which the center of gravity of energy contributions
+is located. tn and n are defined as
+SPWVD (t, ; ,h)
+tn = t x g (3.5)
+2 [SPWVD (t, ;g,h)]
+x
+where is the operator of multiplication and (t) = t g(t).
+g g
+SPWVD (t, ;g,D )
+ n = x h (3.6)
+2 [SPWVD (t, ;g,h)]
+x
+where D is the derivative operator which is defined as D = d[h(t)]
+h h dt
+3.1.4 S-method
+Recently S-method-based approach has been proposed for real-time motion
+compensation, image formation and image enhancement of moving targets
+in ISAR and SAR. Like the WVD, the S-method can produce concentrated
+representations of linear frequency changes and has the added advantage of
+being cross-term free or with significantly reduced cross-terms. In contrast
+to other reduced interference distributions, which are usually derived under
+the condition that the marginal properties are preserved (what inherently
+leads to auto-term degradation with respect to the WVD [28], the S-method
+is derived with the goal of preserving the same auto-terms as in the WVD),
+while avoiding cross-terms [29]. In other words, the S-method automatically
+compensates for quadratic and all even higher-order terms in phase induced
+by the target s complex motion, leading to well-focused images. The radar
+image can be obtained by using the 2D FT as:
+M 1N 1
+(cid:88) (cid:88)
+Q(m(cid:48),n(cid:48)) = w(m)q(m,n)exp( j[2 mm(cid:48)/M +2 nn(cid:48)/N]).
+m=0 n=0
+where w(m) is a window function used to reduce spectral leakage effects in
+the FT domain.
+The S-method (SM) can be defined for radar images as:
+(cid:88)
+SM (m(cid:48),n(cid:48)) = (k)Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48)), (3.7)
+1
+k
+where (k) is a window in the frequency domain. For fixed n(cid:48) this form is the
+1D SM for fixed range cell. In similar manner, the radar image based on the
+
+3.1 Time-Frequency methods for ISAR Imaging 27
+1D SM for fixed cross-range cell is:
+(cid:88)
+SM (m(cid:48),n(cid:48)) = (l)Q(m(cid:48),n(cid:48) +l)Q (m(cid:48),n(cid:48) l). (3.8)
+2
+l
+Also, the 2D SM is:
+(cid:88)(cid:88)
+SM (m(cid:48),n(cid:48)) = (k,l)Q(m(cid:48) +k,n(cid:48) +l)Q (m(cid:48) k,n(cid:48) l). (3.9)
+3
+k l
+Commonly, the frequency window function is rectangular, and for 1D SM
+given with (3.7) exhibits:
+(cid:40)
+1 |k| K
+ (k) = (3.10)
+0 elsewhere.
+Then, the corresponding SM form can be calculated as:
+(cid:110) (cid:111)
+SM (m(cid:48),n(cid:48)) = |Q(m(cid:48),n(cid:48))|2 +2Re
+(cid:80)K
+Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48)) .
+1 k=1
+(3.11)
+For K = 0 we obtain the standard radar image (defocused but without spu-
+rious terms), while for large K the radar image approaches the WVD-based
+image (focused but with interfering cross-terms). Fortunately, for relatively
+small K the radar image could be significantly improved without introducing
+the interference.
+3.1.5 Adaptive S-method
+The adaptive 1D SM for radar images can be defined as:
+(cid:110) (cid:111)
+SM (m(cid:48),n(cid:48)) = |Q(m(cid:48),n(cid:48))|2 +2Re
+(cid:80)K
+Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48)) .
+1 k=1
+(3.12)
+The main problem here is the determination of K(m(cid:48),n(cid:48)). K(m(cid:48),n(cid:48))
+can simply be obtained as a maximal value of k for which the term
+Re{Q(m(cid:48) +k,n(cid:48))Q (m(cid:48) k,n(cid:48))} used for the SM calculation is greater than a
+specific threshold R(m(cid:48),n(cid:48)), and where all Re{Q(m(cid:48) +k(cid:48),n(cid:48))Q (m(cid:48) k(cid:48),n(cid:48))}
+for|k(cid:48)| < |k| are greater than the threshold. This can be written as:
+k
+(cid:94)
+K(m(cid:48),n(cid:48)) = argmax (Re{Q(m(cid:48) +k(cid:48),n(cid:48))Q (m(cid:48) k(cid:48),n(cid:48))} R(m(cid:48),n(cid:48))),
+k
+k(cid:48)=1
+(3.13)
+k
+(cid:86)
+where represents logical operation and applied to logical expressions from
+k(cid:48)=1
+argument for various k(cid:48) = 1,...,k.
+
+3.1 Time-Frequency methods for ISAR Imaging 28
+The threshold value can be determined in various ways. The global thresh-
+old is proposed in [30] as:
+R = max|Q(m(cid:48),n(cid:48))|2, (3.14)
+m(cid:48),n(cid:48)
+where can be adopted as a small value, for example [0.1%,5%]. This
+thresholding approach can be applied locally for regions of the radar image.
+In addition, well-described techniques from the digital image processing can
+be used in this application [42].
+3.1.6 Hermite S-method
+InordertoimproveperformancesoftheFouriertransformandthestandardS-
+method in focusing distorted radar images, the two-dimensional multi-window
+S-method is studied [32]. It can be considered as an extension of the method
+introduced in [14]. The multi-window S-method is based on the usage of two-
+dimensionalHermitefunctions[33 36]. Thesefunctionsexhibitsomedesirable
+properties such as good time-frequency localization. A signal expansion into
+series of Hermite functions provides the insight to its Fourier transform, since
+theyaretheEigenfunctionsoftheFouriertransform[33 36]. Therefore, when
+two-dimensional Hermite functions are combined with the advantages of the
+S-method, it provides an enhanced resolution in radar imaging. Since multi-
+window S-method uses only a few low order functions, the algorithm complex-
+ity will be slightly increased in comparison with the standard S-method [32].
+Unlike some common time-frequency techniques, that split the ISAR image
+into a time-series of ISAR images, the multi-window S-method uses the whole
+set of data, in the same way as the standard S-method does [32]. It will start
+with an already obtained radar image, based on the multi-window Fourier
+transform, and will improve its concentration by additional matrix calcula-
+tions. The definition of the Hermite S-method in range direction is given
+as:
+L L
+(cid:88) (cid:88)
+HSM (p,q) = P(i,j)HXK(p+i,q)HXK (p i,q) (3.15)
+R
+i= Lj= L
+where
+K 1K 1M 1N 1
+(cid:88) (cid:88) (cid:88) (cid:88)
+HXK(p,q) = d (m,n)x(m,n)e j(2 mp/M+2 nq/N) (3.16)
+kl kl
+k=0 l=0 m=0 n=0
+where d are the weighting coefficients, while K is the number of functions
+kl
+used along the range and cross-range directions. The k-th order Hermite
+
+3.2 Simulation Results 29
+function is defined as:
+( 1)ket2/2 dk(e t2)
+ k (t) = (cid:112) 2kk! . dtk (3.17)
+3.2 Simulation Results
+In this section, we compare the ability of the considered time-frequency meth-
+ods in focusing distorted ISAR images using simulated data.
+3.2.1 MIG-25 data analysis
+The model considered is a MIG-25 aircraft with 120 point-scatterers dis-
+tributed along the edge of the 2-dimensional shape of the aircraft [10,14].
+The stepped frequency X-band radar operating at a center frequency of 9
+GHz with bandwidth of 512 MHz was used for simulation. With a total of
+64 stepped frequencies, it has a range resolution of 0.293 m. The coherent
+integration time (CIT) is 1.64 seconds and the pulse repetition frequency
+(PRF) is 20 kHz. A total of 64 range cells and 512 cross-range cells are used
+for the imaging. The aircraft is at a range of 3500 m and is rotating at 10
+degrees/second, thus giving a cross-range resolution of about 0.058 m [22].
+TheISARimageofMIG-25obtainedbyFTisshowninFigure3.1a. Aswe
+cansee, thegeneralshapeoftheaircraftcanbemadeout, butitisnotpossible
+to locate the range/cross-range cell of individual point-scatterers as they are
+smeared in the cross-range dimension. Figure 3.1b shows the image obtained
+using STFT. It is observed that the image obtained using STFT is clearer
+thantheimageobtainedusingFouriertransform. Figure3.1cshowstheimage
+obtained using SPWV distribution. The SPWV has reduced the cross-terms
+tosomeextent, butcross-rangeresolutionoftheimageisaffected. Figure3.1d
+shows the image obtained using RSPWV distribution. It is evident that the
+image obtained using RSPWV distribution shows substantial improvement in
+the degree of smearing in the cross-range when compared to other presented
+distributions. The ISAR image obtained by the SM and ASM are shown in
+Figures 3.1e and 3.1f, respectively. The SM and ASM are able to remove most
+of the blurring caused by the quadratic and higher-order phase effects. The
+quality of the images obtained from SM and ASM can be further improved
+by HSM. Figure 3.1g shows the image obtained using HSM for K = 3 (three
+window functions are used in both range and cross-range directions).
+
+3.2 Simulation Results 30
+Figure 3.1: ISAR image of MIG 25 obtained using a) FT, b) STFT, c) SP-
+WVD, d) RSPWVD, e)SM, f) ASM, and g) HSM.
+
+3.3 Experimental Results 31
+3.2.2 Boeing 727 data analysis
+The second model is a Boeing 727 aircraft [3]. The simulation uses a stepped
+frequency X-band radar operating at a center frequency of 9 GHz. With a
+total of 64 stepped frequencies, the waveform has a bandwidth of 150 MHz
+andarangeresolutionof1m. ThePRFis20kHzandtheCITis0.82seconds.
+A total of 64 range cells and 256 cross-range cells are used in the imaging.
+ISAR image of the Boeing 727 obtained using the FT based method is
+shown in Figure 3.2a. It can be seen that image is blurred, making it difficult
+to extract the target. Figures 3.2b, 3.2c, 3.2d shows the images obtained
+using STFT, SPWV, and RSPWV respectively. It is evident that RSPWV
+gives more focussed image than STFT and SPWV. Figures 3.2e and 3.2f show
+SM and ASM representation of the target. The SM and ASM were able to
+remove most of the blurring caused by the quadratic and higher-order phase
+effects. Compared to Figure 3.2a, both images show a significant decrease
+in the amount of smearing in the cross-range. Figure 3.2g shows the image
+obtained using HSM. It can be seen that HSM further refocuses the nose and
+tail point scatterers, thus giving a focused image of the target.
+3.3 Experimental Results
+In this section, the effectiveness of the considered time-frequency representa-
+tions in focusing distorted ISAR images is compared by applying it to exper-
+imental radar data.
+3.3.1 Delta-Wing
+An ISAR experiment is set up to examine the distortion of ISAR images
+due to a time-varying rotational motion. A 2-dimensional delta-wing shaped
+target, the target motion simulator (TMS), is built for the ISAR distortion
+experiments [3]. The target has a length of 5 m on each of its three sides.
+Six trihedral reflectors are mounted on the TMS as scattering centers of the
+target; all the scatterers are located on the x y plane. They are designed to
+always face towards the radar as the TMS rotates. The TMS target is set up
+so that it rotates perpendicular to the radar line of sight.
+Radar data from the rotating delta-wing was collected using an X-band
+radar operating at a center frequency of 10.1 GHz with 300 MHz bandwidth
+and a range resolution of 0.5 m. The PRF is 2 kHz. Each HRR profile is
+
+3.3 Experimental Results 32
+Figure 3.2: ISAR image of Boeing 727 obtained using a) FT, b) STFT, c)
+SPWVD, d) RSPWVD, e)SM, f) ASM, and g) HSM.
+
+3.3 Experimental Results 33
+Figure 3.3: ISAR image of Delta-Wing obtained using a) FT, b) STFT, c)
+SPWVD, d) RSPWVD, e) SM, f) ASM, and g) HSM.
+
+3.4 Quantitative Analysis 34
+generated in 0.5 ms and each profile has 41 range bins. The total data set
+contains 60,000 HRR profiles. The delta-wing is at a range of 2 km and is
+rotating at 2 degrees/second. Figure 3.3 shows the ISAR images of Delta-
+Wing from 2048 pulses, which corresponds to a CIT of 1.024 seconds. Figure
+3.3a shows the FT based representation of the target. It is evident that the
+image is severely blurred. Since significant phase errors due to non-uniform
+motion exist in the data, the FT based images are blurred in the cross-range
+dimension. Figures 3.3b, 3.3c, 3.3d show the images obtained using STFT,
+SPWV, and RSPWV, respectively. In the images formed by RSPWV, the
+cross-range smearing is significantly reduced, resulting in an improvement in
+the image quality. Also, RSPWV gives more focused image compared to
+other presented distributions. Figure 3.3e shows the SM representation of the
+target. In SM based image, the cross-range smearing is significantly reduced,
+resulting in a substantial improvement in the image quality. The ISAR image
+ofthetargetobtainedbyusingtheASMandHSMareshowninfigure3.3fand
+3.3g, respectively. The ISAR images are more focused and the six reflectors
+are clearly visible.
+3.4 Quantitative Analysis
+Image Contrast (C), Blur Metric (BM) and Image Sharpness (IS) are used
+in order to compare the quality of the re-focused images. Image contrast is
+typically given by an expression such as [41]
+(cid:113)
+(cid:80)N
+|s |4
+n=1 n
+C = (3.18)
+(cid:80)N
+|s |2
+n=1 n
+Where |s |2 is the image intensity of the nth pixel. Image sharpness is defined
+n
+as the intensity normalized sum of the absolute value of pixel photocurrent
+convolved with a spatial high-pass filter [43].
+1 (cid:88)(cid:88)
+IS = |I K|
+i,j
+E
+i j
+
+0 1 0
+
+ 1 4 1
+
+K = 
+ 0 1 0 
+
+(3.19)
+
+3.4 Quantitative Analysis 35
+(cid:80) (cid:80)
+where I is the intensity at the (i,j)th position and E = I is
+i,j i j i,j
+the total intensity of the image. Frederique Crete et.al in [44] proposed a
+new No-Reference Perpetual Blur Metric to quantify the blur effect. The first
+step in calculating BM consists of computation of intensity variations between
+neighboring pixels of the input image. Applying a low-pass filter on the same
+image, the variations between the neighboring pixels are computed. Then
+the comparison between the intensity variations gives the estimate of the blur
+effect [44]. The quality metric values of C, IS and BM, for images presented
+in Figures 3.1, 3.2 and 3.3 are given in Tables 3.1, 3.2 and 3.3 respectively.
+High values of C and IS indicate the highest quality. The high value of BM
+indicates that the image is more blurred and low value of BM indicates that
+image is sharp. ISAR images obtained using Reassigned Smoothed Pseudo
+Wigner-VilledistributionarefoundtohavehighestImageContrastandlowest
+Blur Metric values. ISAR images obtained using SM, ASM and HSM have
+relativelyhighCandlowBMvalueswhencomparedtoFT,STFTandSPWV.
+It is evident that ISAR images obtained using SM, ASM and HSM are sharper
+and more focused compared to images obtained using FT, STFT and SPWV.
+But overall, images obtained using RSPWV have highest C and lowest BM
+values. Hence from the quality metric values in Tables 3.1, 3.2 and 3.3, we
+can quantitatively conclude that images obtained using RSPWV distribution
+are more focused compared to the other presented distributions.
+Time-Frequency method Image contrast Image sharpness Blur metric
+FT 0.129 4.572 0.743
+STFT 0.241 4.902 0.625
+SM 0.273 4.999 0.373
+ASM 0.270 4.924 0.381
+HSM 0.223 6.935 0.120
+SPWVD 0.218 5.102 0.458
+RSPWVD 0.373 5.275 0.080
+Table 3.1: Quantitative analysis: MIG data.
+Table 3.4 shows measured execution time for the evaluated program codes.
+The program codes were executed in Matlab 7 using a Intel Xeon 2.40 GHz
+processor with 24 Gbyte of RAM. From Table 3.4, it is evident that in the
+case of MIG-25 simulated data, SM is around 2.3 times slower than standard
+Fourier transform and 1.6 times slower that STFT. But SM is 16 times faster
+than SPWV and around 54 times faster than RSPWV. It is observed that in
+
+3.5 Conclusion 36
+Time-Frequency method Image contrast Image sharpness Blur metric
+FT 0.163 5.505 0.397
+STFT 0.312 5.277 0.252
+SM 0.346 5.412 0.166
+ASM 0.380 5.319 0.179
+HSM 0.413 6.205 0.083
+SPWVD 0.236 5.187 0.266
+RSPWVD 0.455 5.3346 0.062
+Table 3.2: Quantitative analysis: Boeing data.
+Time-Frequency method Image contrast Image sharpness Blur metric
+FT 0.262 6.543 0.222
+STFT 0.496 6.117 0.070
+SM 0.586 7.286 0.038
+ASM 0.568 7.308 0.037
+HSM 0.399 7.429 0.030
+SPWVD 0.506 6.710 0.084
+RSPWVD 0.652 7.159 0.015
+Table 3.3: Quantitative analysis: Delta- Wing data.
+the case of experimental data, SM is around 24 times faster than RSPWV.
+Results in the Table 3.4 show that RSPWV is computationally expensive, but
+it gives better focussed image than the remaining time-frequency methods
+considered in this study.
+3.5 Conclusion
+It is clearly observed that the images obtained using short-time Fourier
+transform are more clear than the images obtained using smoothed pseudo
+Wigner Ville distribution. In cases where resolution is not the main concern,
+STFT is a good focusing method for use. The reassigned smoothed pseudo
+Wigner-Ville distribution can be used to refocus distorted ISAR images.
+The advantage of reassigned smoothed Wigner-Ville distribution is that it
+drastically reduces the blur in cross-range direction and gives more focused
+images than all the standard Fourier transform, short-time Fourier transform,
+smoothed pseudo Wigner-Ville distribution, S-method, adaptive S-method
+and Hermite S-method. The only drawback of the reassigned smoothed
+
+3.5 Conclusion 37
+Time-Frequency method MIG Boeing Delta Wing
+FT 0.760 0.138 0.147
+STFT 1.051 0.241 4.206
+SM 1.747 0.314 6.836
+ASM 2.726 0.458 10.355
+HSM 3.890 1.828 12.406
+SPWVD 27.750 7.164 50.310
+RSPWVD 93.793 23.569 165.453
+Table 3.4: Performance of TF methods(in seconds).
+pseudo Wigner-Ville distribution is that it is computationally expensive.
+On the other hand, S-method performs better than the Fourier transform,
+short-time Fourier transform and smoothed pseudo Wigner-Ville distribution
+by significantly improving the images of fast maneuvering targets. Also,
+it is computationally very efficient. These advantages are the result of the
+S-method s ability to automatically compensate for quadratic and all even
+higher-order terms in phase. Thus, targets with constant acceleration will
+undergo full motion compensation and their point-scatterers will be localized.
+Adaptive S-method and Hermite S-method gives slightly better results
+than standard S-method at the cost of increased computational complexity.
+S-method based distributions are suitable for real-time target identification
+in ISAR systems.

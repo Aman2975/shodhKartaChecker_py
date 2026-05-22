@@ -1,0 +1,632 @@
+82
+CHAPTER 4
+FPGA BASED SSN REDUCTION TECHNIQUE FOR
+MULTIPLE INPUT DC to DC CONVERTER
+4.1 INTRODUCTION
+Simultaneous Switching Noise (SSN) is generally defined as a
+noise voltage induced upon a device due to the switching behavior of other
+aggressor I/O pins on the device. SSN is further classified into two types of
+noise such as voltage noise and timing noise. Here, the voltage noise is
+evaluated as the worst-case change in voltage of the signal due to the SSN.
+The switching noise developed in a multi input DC-DC buck boost converter
+is reduced by a suitable PWM technique called SDM since SSN is based on
+power supply noise, the power delivery system is considered. The three inputs
+are shared interms of a TSA and this DC-DC converter is a buck and boost
+bidirectional converter that is isolated with a high frequency transformer. The
+main benefits of the DC-DC converter are high efficiency, less component
+count, less in size, inexpensive, less filter size and high performance when
+compared to the usability of various independent converters for renewable
+energy source.
+The primary sources of the current surges are the I/O drivers and
+the internal logic circuitry. These types of gates are switch close in time to the
+clock edges. The rapid current surges result in the voltage fluctuations in the
+power supply network because of the self-inductance inherent to the power
+supply rails. It is called as SSN. A major threat involved in the SI is that, the
+
+83
+SSN and it occurs due to the large amount of instantaneous power/ground
+current from simultaneously switching gates. The most significantly observed
+around the output pads of the chip such as large I/O buffers, clock
+synchronized I/O and large inductance in package. The main cause of this
+SSN is the presence of inductance and this parasitic inductance effect is
+reduced by the means of a suitable PWM method. The SSN problem is
+completely reduced or avoided by including SSO as a design parameter in the
+design of high speed system.
+Kim et al (2009) developed Space Dither SDM (SDSDM) and
+Time Dither SDM (TDSDM) to reduce the harmonics. The SDSDM was
+applied to reduce the harmonics by spreading concept and standard deviation
+of the sampling process was calculated. The experimental set up was
+considered for a 50V single input DC buck converter with a power of 100W
+and frequency 25kHz. Hirota et al (2011) illustrated a DC to DC boost
+converter design by using delta sigma modulator and dither technique to
+switch on duty reference signal in two stages. By doing this approach, the
+maximum noise amplitude was minimized. Hariharan et al (2009) described a
+DC to DC converter by delta sigma modulator by considering the order,
+oversampling ratio and input voltage. Spurious performance and efficiency
+were described and by increasing the oversampling ratio thereby, the noise
+was reduced. The simulation result shows the buck converter with second
+order system having input voltage greater than 0.5V,Over Sampling
+Ratio(OSR)=64 produces the duty cycle greater than 75% and input voltage
+0.3V,OSR less than 32 produces the duty cycle 65%. Shujiang et al (2011)
+developed a DC to DC buck converter for a 0.35 m CMOS process by using
+SDM to improve the efficiency and to reduce the noise by taking dead time
+controller ,gate width controller and DCM controller and the efficiency was
+achieved to 93% with 30dB harmonic spike reduction.
+
+84
+Dunlap & Terri (2004) described the noise present in the power
+supply and SMPS by using SDM and the rms noise power is 75.85mW.
+A multibit approach was applied at quantizer level to reduce the noise spikes
+and the results show the rms noise power for 2 bit controller is 3.75mW and
+for a 4 bit controller is 0.24 mW. Performance comparison was done for a
+normal PWM with 1bit, 2 bit and 4 bit SD controller by using the concept of
+fixed period, and variable frequency controller. This method was best suited
+for multibit scheme at quantizer level conversion. Onwuchekwa & Kwasinski
+(2012) developed a multiple input DC to DC converter in which the effective
+duty ratio was the integer function of common duty ratio. Additionally, a
+proportional integral (PI) controller was used to regulate this Multiple Input
+Converter (MIC). It multiplexes the output of various sources into a common
+dc buses and frequency division is used. Experimental results show the
+switching operation for open loop and closed loop and stability was achieved
+in only one circuit. This method was extended for digital implementation also.
+Solankee et al (2012) illustrated a multiple techniques to reduce EMI in DC to
+DC converter by using spread spectrum, normal sine PWM, bifurcation and
+chaotic PWM techniques and the performance comparison was done and
+simulation was carried out by using MATLAB and the results on power
+spectrum are also described. The power spectra for chaotic spreading and
+Random Pulse Width Modulation (RPWM) techniques are -25 dB/Hz and -
+23.8-24.4 dB/Hz respectively and it was concluded that among the various
+other methods addressed in this paper these two methods give the best result
+to reduce the EMI.
+Milanovic et al (2005) described a DC to DC buck converter and
+implemented in FPGA. This enables the high speed dynamic response and
+better programming flexibility without adding more passive components. The
+transition from linear to nonlinear was easily achieved at the switching
+frequency 100kHz.The PWM controller and the ADC are implemented in
+
+85
+FPGA and the algorithm is flexible and written in VHSIC Hardware
+Description Language (VHDL). Wang et al (2011) presented a multiple input
+converter with sharing single secondary windings for single primary windings
+corresponding to multiple inputs. Due to its construction, the circuit is simple
+and easy to manufacture. Li et al (2010) developed some set of rules for MIC
+by decomposing the converters into basic cells and two families are
+generated. One family of MIC all inputs can power and load simultaneously
+or individually. In the second family one source is allowed to transfer energy
+to load at a time. Based on the connection rules, a synthesis of MIC had been
+presented.
+Kwasinski (2009) illustrated multiple input converters to expand
+single input converter into multiple input converter. Four rules are formed to
+identify MIC topology, and six topologies are designed and their behavior
+was verified with the simulations. Matsuo et al (2004) developed static and
+dynamic characteristics for the MIC s and the purpose was to realize zero
+emission power generation system. A two input buck boost DC to DC
+converter is taken as prototype model to control the operation and three
+modes are defined. Mode I is tested under light load condition, in mode II the
+output voltage is regulated by optimum power point and in mode III the
+output power is zero. In all the modes, the input source was considered as
+solar cell. Dobbs & Patrick (2003) developed a multiple input DC to DC
+converter by using a fixed frequency switching technique for a common load
+and low part count. It describes the converter operation for both CCM and
+DCM and it does not address about the isolation, duty cycle limits and power
+sharing issues. Wai & Jheng (2013) presented another literature for SIMO
+converter in which the outputs are at multiple voltage levels which can be
+used to drive different applications and produces high power conversion
+efficiency. A prototype SIMO converter with coupled inductor was designed
+with one power switch and maximum efficiency exceeds 95% and conversion
+
+86
+efficiency 91% is achieved. But this system is not suited for dc-ac multilevel
+inverters.
+Garcia et al (2013) developed a Continuous Time (CT) sigma delta
+modulator for extended range at ADC level and a third order modulator
+was designed. Low power multichannel applications had been considered for
+this analysis and the modulation was carried over ADC during the conversion
+process. A comparison was performed with respect to different test algorithms
+and shows the importance of non idealities in terms of number of functions.
+Behjati & Davoudi (2013) described the dynamic characteristics of multi
+input multi output (MIMO) converter topology for both CCM and DCM
+mode. Power budgeting was established between the input sources. It uses
+one inductor thereby the circuit complexity and the cost got reduced and it is
+capable of performing Buck and Boost mode operation. Three inputs and two
+outputs are considered for this DC to DC converter.
+Lota et al (2013) illustrated a sigma delta modulator by considering
+quantizer levels and coefficients of noise system function for multibit
+applications. This does not use any converters but employs SDM at
+quantization levels and also the stability of the modulators is analyzed.
+Simulation was done by using MATLAB and a comparison was performed
+for three levels and five level quantizer for different order. Li et al (2012)
+developed a digital controller for a buck converter at high switching
+frequency by means of predictive control technique. It calculates current and
+voltage variation and the simulations are carried out by using MATLAB. The
+output power for vertex II FPGA was calculated 450-682mW and the
+performance is analyzed by closed loop.
+Yu & Kwasinski (2013) presented a time sharing multiple inputs
+converter in which the switching noise was reduced by active clamping
+method. A soft switching technique was employed to isolate the TS-MIC and
+
+87
+various components stress was calculated. The efficiency of active clamping
+with Bidirectional Blocking Switches (BSS) type III is higher than the with BSS
+type IV and snubber BSS type III. The switching loss is also reduced for active
+clamping with BSS type III. Wu & Wu (2013) designed a low complexity
+discrete time delta sigma modulator and the chips SNR 74.32dB and
+distortion ratio 81dB were achieved. It consumes 94mW power from 1volt
+supply. It results wide bandwidth and high dynamic range. Thus this
+modulator was designed at analog to digital conversion stage and the active
+area is also calculated.
+4.2 SIGMA DELTA MODULATION (SDM)
+A delta modulation needs two integrators for modulation and
+demodulation process. Since the integration is a linear operation, another
+integrator has a capability to move before the modulator. During this process,
+the overall input/output characteristic does not alter. Furthermore, the two
+integrators are combined into a single integrator with the linear operation
+property. The SDM describes from putting the integrator in front of the delta
+modulator. Generally, the sigma-delta modulator is referred as an
+interpolative coder. The quantization noise characteristic of a coder is
+frequency dependent in contrast to delta modulation. Furthermore, this noise
+shaping property is suitable for signal processing applications such as digital
+audio and communication. The most commonly used SDM is analog to digital
+conversion. Two different types of SDM are an analog loop filter and a digital
+loop filter.
+Here, the combination of a quantizing ADC and DAC is needed for
+analog loop filter. It is mainly used to close the noise-shaping loop and a
+decimation filter. The digital loop filter only needs a digital quantizer without
+any analog-digital domain boundary. A cascade of a first order SDM acts as
+an alternative approach of the single loop SDM with a multi-bit quantizer.
+
+88
+This type of structure is generally referred as a Multi-Stage Noise
+Shaping (MASH) structure. In general, DAC performs a conversion process
+by a circuit. During this conversion process, the binary internal representation
+of the samples is translated into a voltage output value. Here, the voltage is
+kept constant between interpolation times to produce a zero order hold
+interpolated signal.
+An analog filtering process is performed to reduce the artifacts of
+the interpolation. The ADC depends on the basic principle of trading time
+resolution for amplitude resolution. It converts an analog signal into a high
+speed but low-resolution digital signal. This signal is digitally filtered to
+extract the information of the analog signal with high resolution. The digital
+filters are inexpensive to implement that is integrated with continuing scaling
+of the transistor size. The SDM is well suited for IC implementation
+specifically for SoC designs. It is integrated with the modulator robustness to
+the imperfection of analog implementation. The block diagram of the SDM is
+shown in Figure 4.1
+Figure 4.1 Block diagram of sigma delta modulation
+The S-domain model of first order sigma delta modulator illustrates
+the principle of noise shaping that is shown in Figure 4.1. In this model, at
+first noise is assigned as zero i.e. N(S) =0. The Signal Transfer Function
+(STF) is estimated by using the following formula:
+
+89
+1
+Y(S) 1
+= S = (4.1)
+1
+X(S) 1+ 1+S
+S
+It actually describes a low-pass filter. The signal remains
+unchanged and its frequency content does not increase the cutoff frequency of
+the filter. Furthermore, the input signals X (S) = 0, the NTF is evaluated by
+using the below equation:
+Y(S) 1 S
+= = (4.2)
+1
+N(S) 1+ 1+S
+S
+The Equation (4.2) describes the high pass filter. It mainly indicates
+that the noise is switched onto a higher frequency band. To simplify this
+process, the noise shaping is performed by using the SDM. It is performed by
+pushing the quantization noise power from the signal band to the higher
+frequencies.
+Binary
+sequence
+x x 
+Sigma Delta
+Filter
+Signal Modulator
+Index Estimate
+Encoder Decoder
+Figure 4.2 Block diagram of a sigma delta quantization system
+A block diagram of a sigma delta quantization system with constant
+input is shown in Figure 4.2. It explains the correspondence between the
+terminology which is used in the circuit design literature and the quantization
+theoretic literature. The outputs of this encoder are in the form of a binary
+sequence of length m according to the quantization interval. The input x of
+the encoder belongs to the set of binary sequences in the index set. The index
+set is located in the quantization theoretic setting. The x is estimated by using
+the filter corresponding to the decoder, where x denotes the estimate of input
+
+90
+signal x. Figure 4.2 illustrates the terminology used to characterize a
+quantization system. It may be applicable for all data converters. A data
+converter system estimates finite precision, offset and gain mismatch with the
+true estimate x. Finally, the quantization framework describes the sigma delta
+data conversion system without using the coarse quantizer in the modulator.
+Integrator
+Analog + + u(Kt) 1-Bit Digital
+Delay 1-Bit ADC
+Input x(Kt) Output y(kT)
+-
++
+q(kT)
+1-Bit DAC
+Figure 4.3 First order sigma-delta modulator
+A block diagram of a basic first order sigma-delta modulator is
+shown in Figure 4.3. The first order sigma-delta modulator consists of an
+integrator and a 1-bit ADC in the forward path and a 1-bit DAC. The 1-bit
+DAC is obtained in the feedback path of a single-feedback loop system. Here,
+the integrator is typically a switched capacitor integrator and the 1-bit ADC is
+a normal comparator. This normal comparator converts an analog signal to
+high or low signal. The number of switched capacitor integrators in the
+forward path determines the order of the modulator. The 1-bit ADC consists
+of a comparator and a D-Flip Flop (DFF) in the first order sigma-delta
+modulator. A two-stage comparator is used to simplify the circuit. It depends
+on the two-stage pump circuit. But the comparator does not compensate a
+close-loop feedback. This closed loop feedback provides good stability issue
+that is not a concern without the requirement for an internal compensation
+capacitor.
+
+91
+A simple Nyquist rate or oversampled data converters or feedback
+systems are compared with the Sigma delta data converters. It contains all the
+advantage of a closed loop control. Because of this it contains more
+possibility to describe two different transfer functions. One of the transfer
+functions is the STF and another is the NTF. The input voltage of the analog
+signal is given to ADC at the bottom of the circuit to produce digital output.
+This digital output is given to delay in producing integrated signal. This signal
+is given to 1 bit quantizer to produce sum signal in digital form. The number
+of section is our choice with respect to the order of the system. From Hirota et
+al (2011)
+y(n) x(n 1) {e(n) e(n 1)}
+(4.3)
+where x(n)is the input signal, e(n) is the quantization error signal and y(n)is
+the output signal. In the ADC, the difference between the actual analog value
+and the quantized digital value is known as quantization error or quantization
+distortion. This error is occurred due to the process of rounding or truncation.
+This type of quantization error is modulated as an additional random signal
+that is named as quantization noise. This quantization noise is occurred
+because of their stochastic behavior.
++1 if x n V
+y n = ref (4.4)
+ 1 if x n < V
+ref
+Figure 4.4 Discrete model of SDM
+
+92
+One of the major fundamental problems in signal processing is to
+obtain a permanent record of the signal. A description of the phenomenon is
+gathered by a naive sampling operation. This description is gathered by
+evaluating the quantity of interest at regular time intervals. It is very intuitive
+process and reflects the very natural act of current value of the lookup table. It
+is mechanically conceivable to speed up to obtain larger number of time
+measurements per unit. This measuring machine is rapid without considering
+an infinite amount of samples in a finite time interval. Figure 4.4 shows the
+simplified discrete time model of SDM. It also gives the connection diagram
+of input and output in z domain along with the noise function N (z). The
+transfer function of noise function is derived below.
+By taking Z transform of Equation (4.3)
+Y(z) X(z)Z 1 E(Z)(1 Z 1) (4.5)
+By using this model we can define two transfer functions. One is
+with respect to signal and another one is with respect to noise. That is
+From Kim et al (2009) transfer function of signal,
+Y(z)
+H (z) Z 1 (4.6)
+sig
+X(z)
+Transfer function of noise,
+Y(z)
+H (z) 1 Z 1 (4.7)
+noise
+E(z)
+In order to find out the frequency response of the system, put
+Z exp(jwT s ), where T s =1/f s is the sampling period.
+Substitute Z exp(jwT )in Equation (4.6), we get
+s
+
+93
+{H
+sig
+(z)}
+at Z exp(jwT s )
+=
+exp( jwT s )
+By Euler s rule, the above equation can be written as
+{H (z)}
+at z=e
+j Ts = cos Ts-jsin Ts
+sig
+The magnitude response is given by
+H 1 (4.8)
+sig(z)
+Similarly Equation (4.7) can be simplified as
+{H
+noise
+(z)}}
+=
+1 z 1 1 e jwT
+s
+The above equation can be rearranged as
+{H (z)} j Ts = ej Ts/2 e-j Ts/2 - e-j Ts/2 e-j Ts/2
+noise at z=e
+= e-j Ts/2[ej Ts/2- e-j Ts/2]
+By Euler s rule
+= e-j Ts/2 2 Sin T /2
+s
+Or
+= e-j Ts/2 2Sin 2 f/2f
+s
+= e-j Ts/2 2 Sin f/f
+s
+The magnitude response is given by
+ f
+H = 2 Sin (4.9)
+noise(z) f
+s
+
+94
+4.3 TIME SHARING ALGORITHM (TSA)
+The digital processing of the signal facilitates the sharing of a
+single processor among a number of signals by time sharing. It reduces the
+processing cost, size, weight and maintenance per signal. This DSP saves both
+filtered and unfiltered data for further reference. The implementation system
+of the DSP allows an easy adjustment of the processor characteristics during
+processing. By adjusting the processor characteristics, it can be easily and
+periodically done by changing the coefficient of the algorithm that represents the
+characteristics of the processor. The major advantage of the DSP is that it does
+not have any possibility with the analog techniques. In general, the time sharing
+system uses a partitioning algorithm. A hardware or software partitioning
+algorithm mainly determines the types and the numbers of required hardware
+units and it is implemented in a processor core. The hardware units are
+determined at the initial resource allocations that are reduced one by one
+while the assembly code meets a given timing constraint. Finally, it outputs an
+optimized assembly code and a processor configuration. The main
+disadvantage involved in the partitioning algorithm are described below
+ It improves the administration overhead.
+ It is more difficult to create a consistent snapshot of an
+application running on different volumes.
+To avoid the above drawback, the proposed technique introduces an
+N number of switching frequency from CSF with a higher switching
+frequency. This can be achieved by TSA using JK flip-flop in toggle mode
+and logic gates. The number of flip flops required to generate the switching
+pulses is based on,
+N 2n (4.10)
+where n is the number of flip flop and N is the number of switching
+frequencies. In order to simplify the circuit three inputs have been taken. Here
+
+95
+we consider 2 flip-flops so that totally we can generate up to 4 switching
+pulses. Out of 4 switching pulses three pulses are taken into consideration for
+our work and the 4th output is reserved for extending the inputs in future.
+ j N 4, i M 3 (4.11)
+where N is the total number of j switching pulses generated by time sharing
+concept and M is the total number of i inputs of the converter. The Figure 4.5
+shows two JK flip-flops are used with two stages in toggle mode to generate 4
+pulses. In the first stage, the single frequency is divided into two time slots
+and in the second stage again this two time slots are divided into four time
+slots like that we can generate any number of pulses by adding the stages as
+per Equation (4.10) Among the possible outputs N , only required number
+(M) which is equal to the number of inputs taken and the share factor is
+given by Onwuchekwa & Kwasinski (2012)
+M
+ (4.12)
+N
+3
+which is always less than or equal to 1. For our case 1.
+4
+Figure 4.5 Switching technique by time sharing algorithm
+
+96
+The effective duty cycle is the multiple of share factor of CSF and
+the fundamental frequency is given by,
+f
+f CSF (4.13)
+N
+D D (4.14)
+eff CSF
+4.4 CORRELATION BETWEEN SAMPLING PERIOD AND
+SWITCHING FREQUENCY
+In the SDM, the feedback serves as the means to reduce the
+quantization error. The integrator stage contains a Low Pass Filter (LPF) and
+a quantizer i.e. comparator. The most basic low-pass filter contains the
+following two components such as capacitor and inductor.
+Capacitor: It is installed between the signal line and ground (GND) line. If
+the frequency becomes high, the impedance of the capacitor becomes lower.
+This type of noise is forced to transmit through the bypass capacitors to GND.
+Inductor: It is installed with the signal line in a series manner. In the
+inductor, if the frequency is increased than the impedance of the inductor is
+also increased to prevent the noise from flowing into the signal line.
+This quantizer is further classified into two types such as one-bit
+case or multi-bit case. In the multi-bit case, the quantizer contains a
+comparator array. The audible undesired artifact is introduced by the SDM
+during the conversation process. The variation of switching period is tested by
+analyzing the behavior of harmonics in SDM. As per the Nyquist theorem, if
+the sampling frequency is larger than the input maximum frequency, then the
+frequency ratio of SDM with Sinusoidal Pulse Width Modulation (SPWM)
+will be calculated if f is equal to the carrier frequency of SPWM.
+s
+
+97
+To analyze the change in output switching period, the switching
+number per switching cycle is calculated by,
+ 2 
+n integer (4.15)
+s 1 x 
+
+where x is the input at the starting point of switching cycle. If the input is zero
+then the sampling number n will be 2. If the input is larger than the sampling
+s
+number will also be higher and the value will be increasing with increase in
+input value (x).
+4.5 MULTIPLE INPUT BUCK BOOST CONVERTER WITH
+SDM
+A Multiple-Input (MI) converter is a circuit that is accommodated
+with an input of several energy sources. It provides at least one output. It can
+be used in different technology such as residential, aerospace, automotive,
+portable electronics, and any other application. The alternative energy
+contains better utilization rate by diversifying the energy source with high
+reliability. It mainly represents an analysis of a general MIC topology that
+facilitates several applications. The basic concept of the MIC is involved in a
+transformer. It contains separate winding for each input. The converter
+accommodates multiple-outputs by utilizing various secondary windings but
+this proposed work provides single output. This mainly enables any input to
+provide energy to any output that provides electrical isolation to all inputs and
+outputs. Despite these advantages, the transformer core must be suitably large
+to accommodate all of these windings. The main advantage in the MI is
+partially mitigated the information. The steady state and dynamic
+characteristics were investigated to display the maximum power point
+tracking and power factor of the MIC.
+
+98
+Figure 4.6 illustrates SDM scheme for three inputs DC to DC
+converter by using TSA. Due to the multiple switching the converter may
+experience excess harmonics and switching noise and this will reduce the
+efficiency of the converter. To eliminate this issue, an SDM discussed earlier
+is introduced which reduces the issue related to harmonics and switching
+noises. This switching scheme further utilizes the TSA in which a single
+PWM cycle is divided into equal periods according to the number of inputs.
+The split signal is given to the gate control of switching devices. To operate
+on a voltage control mode, the output of converter is taken as the feedback
+through an ADC to the Proportional Integral Derivative (PID) controller
+which provides necessary control signal to maintain a set point voltage and
+tracked voltage. This operation is continued until the set point voltage is
+achieved. Here a first order SDM section is taken into consideration. The
+SDM uses an integrator and quantizer in the feedback path and makes the
+converter circuit in a closed loop manner. The output of quantizer is +1 or -1
+and the difference between input and quantizer output results the quantization
+noise.
+Figure 4.6 Multiple input converter with SDM
+
+99
+The output is fedback to the input of ADC where it is converted
+into digital form by comparing this with the reference voltage. This digital
+output is given to the input of PID controller where the digital implementation
+of PID controller is performed to produce the output.
+We know that the analog PID controller equation is given by
+ t 
+u(t) K e(t) 1 e(t)dt T d e(t) (4.16)
+ T D dt 
+ I 0 
+where K, T, T are adjustable parameters of PID controller and e (t) is the
+I D
+error signal. Equation (4.16) can be rearranged as in digital representation of
+PID controller
+u(k) u(k 1) K {e(k)
+p
+ e(k 1)} K T e(k)
+I S (4.17)
+K e(k) 2e(k 1) 
+ D 
+T S e(k 2) 
+where k is the sample number, T is the sampling period, K is the gain of the
+s P
+proportional control, K is the gain of the integral control, K is the gain of the
+I D
+derivative control and u (k) is the output of controller. Equation (4.17) gives
+the output of digital PID controller and this output is given to the input of
+SDM.
+4.6 RESULTS AND DISCUSSION
+Figure 4.7 illustrates the relationship between the input and output
+voltages of Buck Boost converter for equal input voltages. Here the three
+inputs V , V and V are set to 5V and the corresponding output voltage V is
+1 2 3 out
+15 V. That is, this converter acts as a Boost converter for the designed output
+15 V.
+
+100
+(a) Simulation result
+(b) Experimental result
+Figure 4.7 Input and output voltage of converter as boost mode for
+same inputs
+
+101
+(a) Simulation result
+(b) Experimental result
+Figure 4.8 Input and output voltage of converter as boost mode for
+different inputs
+
+102
+Figure 4.8 depicts the input and output voltages of Buck Boost
+converter for unequal inputs. Here the three inputs are V =0V, V =5V and
+1 2
+V = 10 V. The output voltage is 15 V. Thereby this works as the boost mode.
+3
+(a) Simulation result
+(b) Experimental result
+Figure 4.9 Input and output voltage of converter as boost mode for
+same two inputs
+
+103
+Figure 4.9 shows the simulation and experimental result of the
+input and the output voltages. It is clearly explained that the three inputs
+V =V =0V and V is10V and the output voltage is 15 V. Here the converter
+1 2 3
+acts as the boost mode.
+(a) Simulation result
+(b) Experimental result
+Figure 4.10 Input and output voltage of converter as buck boost mode
+
+104
+Figure 4.10 shows the input and the output voltages of Buck Boost
+converter for unequal inputs. Here the value of V V and V are assigned as
+1, 2 3
+V =5V, V =0V and V is 20 V and the converter Output is 15 V. The
+1 2 3
+converter acts as both buck and boost mode.
+(a) Simulation result
+(b) Experimental result
+Figure 4.11 FFT of SDM PWM control
+
+105
+The simulation result and the experimental result of spectrum of
+SDM are plotted in Figure 4.11. The frequency response of FFT of Sigma
+Delta Modulated PWM control is shown in Figure 4.11 (a) and (b) for
+theoretical and practical response respectively. It is clear from the plot that the
+spectrum is spread over the entire frequency range instead of concentrating
+near the switching frequency. Thus the SDM reduces the switching noise by
+the factor of 0.02 dB/decade. From Figure 11(a) it is observed that for a
+simulation output the noise is reduced to 0dB/decade near 1kHz but from
+Figure 4.11 (b), this noise is reduced to 0.02 dB/decade for a experimental
+output and the design is limited to the maximum of 400kHz. Since our
+inductor is designed upto this resonant frequency and hence the switching
+noise is decreased at this maximum frequency.
+Figure 4.12 Switching pulses of proposed system
+The switching pulses of our proposed system are illustrated in
+Figure 4.12. It is obvious from the graph that the system requires to initiate
+
+106
+the switching pulses is 375 s.That is, the system which is ready to produce
+the switching pulses takes 375 s from the initial set up.
+Figure 4.13 Output of SDM
+Figure 4.13 depicts the output of SDM in a separate form. It is clear
+from the graph that the pulses are not equal as the operation of sigma delta
+modulator. It was observed that the pulse width was not equal and it follows
+as per the random variation of SDM technique in a closed system.
+Figure 4.14 Experimental set up
+
+107
+Figure 4.14 shows the experimental set up of our proposed system.
+This consists of three inputs driven by three MOSFET switches, buck boost
+DC to DC converter. The required SDM waveform is generated by Xilinx
+FPGA processor and is driven the power converter to control the output to
+reduce the SSN.
+Figure 4.15 Split frequecny
+Figure 4.15 illustrates the frequency splitting action of PID
+controller.Here the single pulse between 200 and 600 s is splitted into three
+pulses as shown at the bottom of Figure 4.15. This cycle is periodic and is
+repeated for every pulse.
+
+108
+4.7 CONCLUSION
+In this chapter, the reduction of switching noise for a multiple input
+DC to DC Buck Boost converter with a control strategy of SDM is proposed.
+The FPGA generates SDM control PWM and the harmonics spikes is reduced
+near the switching frequency in a tremendous manner. This proposed research
+examines the converters by using simulation in buck boost mode. It is
+validated via experimental result for a three input configuration. A Sigma
+Delta Modulator is implemented by using an FPGA processor and the noise is
+evaluated for a prototype model corresponding to various input voltage
+combinations. The FFT analyses are also performed and the simulation and
+experimental results show that maximum of 0.02dB/decade noise reduction is
+achieved. This work uses several inputs and high clock frequency for futher
+enhanement to reduce the switching noise.

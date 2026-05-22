@@ -1,0 +1,946 @@
+108
+CHAPTER 6
+BAT ALGORITHM OPTIMIZED ADAPTIVE NEURO-FUZZY
+INFERENCE SYSTEM BASED SPEED CONTROLLER FOR
+BRUSHLESS DC MOTOR
+6.1 INTRODUCTION
+In this chapter, speed control of Brushless DC motor using bat algorithm
+optimized online Adaptive Neuro-Fuzzy Inference system (ANFIS) is presented.
+Learning parameters of the online ANFIS controller, i.e., learning rate ((cid:536)), forgetting
+factor ((cid:540)) and steepest descent momentum constant ((cid:302)) are optimized for different
+speed-torque operating conditions of Brushless DC motor using genetic algorithm,
+particle swarm optimization, and bat algorithm. In addition, tuning of the gains of the
+Proportional Integral Derivative (PID), fuzzy PID, and adaptive fuzzy logic controller
+is optimized using genetic algorithm, particle swarm optimization, and bat algorithm.
+Time domain specification of the speed response such as rise time, peak overshoot,
+undershoot, recovery time, settling time and steady state error and performance
+indices such as root mean squared error, integral of absolute error, integral of time
+multiplied absolute error and integral of squared error are evaluated and compared for
+the above considered controllers. In order to validate the effectiveness of the bat
+algorithm optimized online ANFIS controller, simulation is performed under constant
+load condition, varying load condition and varying set speed condition of the
+Brushless DC motor. The real time experimental verification of the bat optimized
+online ANFIS controller is verified using an advanced DSP processor.
+6.2 BAT ALGORITHM OPTIMIZED ONLINE ANFIS BASED SPEED
+CONTROLLER FOR BRUSHLESS DC MOTOR
+The block diagram of the bat algorithm optimized online ANFIS based
+speed controller for Brushless DC motor is shown in Figure 6.1.
+
+109
+Figure 6.1 Bat algorithm optimized online ANFIS based speed controller
+for Brushless DC motor
+In this system, rotor position of the Brushless DC motor is sensed by rotor
+position encoder. The speed (N ) of the motor is obtained by differentiating the rotor
+a
+position of the motor, and then the actual speed of the motor is compared with the
+reference speed (N) to produce speed error (e). The rate of change of speed error ((cid:507)e)
+r
+is obtained by differentiating the speed error. The ANFIS controller receives the six
+inputs that are e, (cid:507)e, (cid:536), (cid:540), (cid:302) and learning error (e ) and produce a control signal (U ) to
+s a
+the switching logic and Pulse Width Modulated (PWM) Inverter. The learning error is
+obtained by comparing the outputs of the PID control training data with the output of
+the ANFIS controller. The lookup table for PID control training data consists of input-
+output data of the PID controller. The inputs to the block are e and (cid:507)e and output is
+the PID supervised data (U ). The lookup table for bat optimized values of (cid:536), (cid:540) and (cid:302)
+c
+consists of input-output data of the learning parameter as obtained from bat algorithm
+optimization for different operating conditions of the motor. The inputs for the blocks
+are reference speed and load torque (T ) and output is the learning parameter ((cid:536), (cid:540) and
+L
+(cid:302)). The switching logic circuit provides necessary PWM signals for the inverter gate
+with respect to rotor position of the motor and the control signals obtained from
+
+110
+proposed controller. The PWM inverter controls the speed of the motor by controlling
+the DC bus voltage of the inverter.
+6.2.1 PID control training data
+PID control training data is depicted in Figure 6.2. It consists of a 2D
+lookup table. The 2D lookup table has two inputs that are speed error (e) and rate of
+change of error ((cid:507)e) and single output (U). Totally 6561 data is stored in the lookup
+table and it is shown in Figure 6.3.
+Figure 6.2 The structure of PID control training data
+Figure 6.3 2D lookup table for the PD control action
+
+111
+The lookup table arrangement is established based on the principles of
+proportional derivative controller. The yield of the lookup table is processed via
+proportional integral controller and it provides the supervised input for the online
+ANFIS controller.
+6.2.2 Online Adaptive Neuro-Fuzzy Inference System
+Adaptive Neuro-Fuzzy Inference System (ANFIS) combines the structures
+of the neural network and fuzzy inference system. Normally, ANFIS structure is
+formed using two methods namely offline method and online method. Each method
+consists of two learning, one is structure learning and another one is parameter
+learning. In offline method, structure and parameter learning are done in a sequential
+manner. In the beginning phase of the offline mode, initial membership function and
+fuzzy rules is produced based on partition algorithm. In the second phase of the offline
+mode, parameter of the ANFIS network, i.e., linear and nonlinear parameters are
+updated using gradient descent and recursive least square algorithms. But offline
+mode has some disadvantages, it requires large amount of input and output data for
+the training and also sequential process of the offline mode takes more time to train
+the ANFIS network. In order to overcome the shortcomings of the offline mode of
+ANFIS, online mode of the ANFIS network is developed. In online mode, structure
+and parameter learning are treated concurrently. In this work, scatter partition type
+structure learning is employed in the ANFIS network.
+The scatter partition type ANFIS consists of five layers as shown in Figure
+6.4. The scatter partition reduces the number rules to reasonable quantities. Layer 1 is
+known as the input layer. In this layer input fuzzification takes place. Each input is
+assigned a membership value to each fuzzy subset that comprises that input s universe
+of discourse. Mathematically, this function can be expressed by equation (6.1),
+(6.1)
+((cid:2869)) ((cid:2869))
+o(cid:2919)(cid:2920) (cid:3404) (cid:586)(cid:2920)(cid:4672)I(cid:2919) (cid:4673)
+
+112
+Where, o 1 is the layer 1 node s output, which matches to the jth linguistic
+ij
+term of the ith input variable I1. A generalized gaussian function membership function
+i
+is used for input variables and expressed in equation (6.2) as,
+Figure 6.4 Architecture of scatter partition type ANFIS network
+(6.2)
+(cid:2869)
+(cid:586)(cid:2920)(x(cid:2919)) = (cid:3182)(cid:3167)(cid:3127)(cid:3161)(cid:3167)(cid:3168)
+(cid:3160)(cid:3167)(cid:3168)
+(cid:2869)(cid:2878)(cid:4708) (cid:3159)(cid:3167)(cid:3168) (cid:4708)
+Where, i=1 q and j=1 y. Number of input variables are equal to q and y
+is equal to number of fuzzy subsets for each input variable. While the triplet of
+parameters a , b and c is referred to as premise parameters or non-linear parameters
+ij ij ij
+and they adapt the conditions and the position of the membership function role. Those
+parameters are corrected during the training mode of procedure by the error back-
+propagation algorithm. Those premise parameters or nonlinear parameters are updated
+at each iteration i.e. after each input-output pair is received during training and to
+minimize the instantaneous error function as given in equation (6.3) as,
+(6.3)
+(cid:2869)
+(cid:2870)
+Where, U(cid:1831)((n(cid:1866)) )is= th(cid:2870)e( (cid:1847)d(cid:3030)es(i(cid:1866)re(cid:4667)d(cid:3398) o(cid:1847)ut(cid:3028)p(u(cid:1866)t )o)r supervised output and U (n) is the
+c a
+output of the online ANFIS controller at each step time (n). For each input-output
+
+113
+training data pair, the ANFIS operates in the forward pass in order to calculate the
+current output U (n). Subsequently, going from the output layer, and moving
+a
+backwards, the error back-propagation executes to calculate the derivatives for
+(cid:2986)(cid:2889)((cid:2924))
+each node at every layer of the network. At the end of every iteration, the non-linear
+(cid:2986)(cid:2933)
+parameter a , b and c of the input membership function is updated by the equation
+ij ij ij
+(6.4) as,
+((cid:2869)) ((cid:2869)) (cid:3105)(cid:3006)((cid:3041))
+((cid:3117))
+(cid:1853)(cid:3036)(cid:3037) ((cid:1866) + 1) = (cid:2009)(cid:3)((cid:1853)(cid:3036)(cid:3037) ((cid:1866))) + (cid:2015)(cid:4678)(cid:3398) (cid:3105)(cid:3028)(cid:3284)(cid:3285) (cid:4679)
+((cid:2869)) ((cid:2869)) (cid:3105)(cid:3006)((cid:3041))
+((cid:3117))
+(cid:1854)(cid:3036)(cid:3037) ((cid:1866) + 1) = (cid:2009)(cid:3)((cid:1854)(cid:3036)(cid:3037) ((cid:1866))) + (cid:2015)(cid:4678)(cid:3398) (cid:3105)(cid:3029)(cid:3284)(cid:3285) (cid:4679)
+(6.4)
+((cid:2869)) ((cid:2869)) (cid:3105)(cid:3006)((cid:3041))
+((cid:3117))
+(cid:1855)(cid:3036)(cid:3037) ((cid:1866) + 1) = (cid:2009)(cid:3)((cid:1855)(cid:3036)(cid:3037) ((cid:1866))) + (cid:2015)(cid:4678)(cid:3398) (cid:3105)(cid:3030)(cid:3284)(cid:3285) (cid:4679)
+Where, (cid:536) is the learning rate of the network parameters and (cid:302) is the steepest
+descent momentum constant.
+Layer 2 is known as fuzzy AND operation layer. Each node in this layer
+performs a fuzzy-AND operation. Here, T-norm operator of the algebraic product was
+chosen. This will result to each node s output. It is the product of all of its inputs and
+expressed in equation (6.5). Every input node is connected to that rule node.
+(6.5)
+((cid:2870)) (cid:3044) ((cid:2869))
+Where, k (cid:1867)=(cid:3038)1 =y2.(cid:1875) T(cid:3038)he= o(cid:962)utp(cid:3036)(cid:2880)u(cid:2869)t (cid:1867)of(cid:3036)(cid:3037) each node in this layer represents the firing
+strength or the activation value of the corresponding fuzzy rule.
+Layer 3 is known as normalization layer. The output of the kth node is the
+firing strength of each rule divided by the total sum of the activation values of all the
+fuzzy rules. This will result in the standardization of the activation value for each
+fuzzy rule and it is presented in equation (6.6) as,
+
+114
+(6.6)
+((cid:3118))
+((cid:2871)) (cid:2925)(cid:3169)
+o(cid:2921) = w(cid:3364)(cid:3364)(cid:3364)(cid:2921)(cid:3364) = (cid:3183)(cid:3118) ((cid:3118))
+Layer 4 is known as a l(cid:963)in(cid:3171)e(cid:3128)a(cid:3117)r(cid:2925) (cid:3171)parameter layer. Each node k in this layer is
+accompanied by a set of adjustable parameters d , d d , d and implements the
+1k 2k yk 0
+linear function as expressed in equation (6.7),
+((cid:2872)) ((cid:2869)) ((cid:2869)) ((cid:2869))
+o(cid:2921) = w(cid:3364) (cid:3364)(cid:3364)(cid:2921)(cid:3364) f(cid:2921) = w(cid:3364)(cid:3364)(cid:3364) (cid:2921)(cid:3364)(cid:4672)d(cid:2869)(cid:2921) I(cid:2869) + d(cid:2870)(cid:2921)I(cid:2870) (cid:3397) (cid:1710) + d(cid:2935)(cid:2921)I (cid:2935) + d(6(cid:2868).(cid:4673)7)
+The weight is the normalized activation value of the kth rule, calculated
+with the aid of equation (6.6). Adjustable parameters are called consequent parameters
+(cid:1875)(cid:3364)(cid:3364)(cid:3364)(cid:3038)(cid:3364)
+or linear parameters of the ANFIS system and are set by a recursive least square
+algorithm. Online supervised ANFIS controller, inputs and output parameters are
+considered to be e, (cid:507)e and U . The output is expressed in equation (6.8) as,
+a
+(6.8)
+Where, e(cid:1858)(m(cid:3435)(cid:1857)) ((cid:1865)an)d(cid:481) (cid:959)(cid:507)(cid:1857)e(((cid:1865)m)) (cid:3439)a(cid:3)(cid:1856)re( (cid:1865)co)n=tro(cid:3)l(cid:1847)le(cid:3028)r( (cid:1865)in)put vectors, f is the known
+function of the inputs and d(m) is the unknown parameter to be estimated. In order to
+identify the unknown parameter d(m), we need input-output training data on the target
+system and it is obtained from the PID control algorithm and expressed in a set of t 
+linear equation given in (6.9) as,
+(6.9)
+By the ap(cid:1858)p(cid:3047)l(cid:3435)i(cid:1857)ca(t(cid:1865)io)n(cid:481) (cid:959)of(cid:1857) r(e(cid:1865)cu)r(cid:3439)s(cid:3)i(cid:1856)ve( (cid:1865)le)as=t s(cid:3)q(cid:1847)u(cid:3030)a(r(cid:1865)e a)lgorithm, the consequence or
+linear parameter of the online ANFIS controller is updated in the layer 4. It is given in
+the equation (6.10) as,
+(cid:3269)
+(cid:2869) (cid:3017)(cid:3289)(cid:3033)(cid:3033) (cid:3017)(cid:3289)
+(cid:3021)
+(cid:1856)(cid:3037)(cid:3038)(cid:3289)(cid:3126)(cid:3117) = (cid:1856) (cid:3037)(cid:3038)(cid:3289) +(cid:3)(cid:3090) (cid:4672)(cid:1842)(cid:3041) (cid:3398) (cid:3090)(cid:2878)(cid:3033) (cid:3269) (cid:3017) (cid:3289)(cid:3033)(cid:4673)(cid:1858)(cid:3435) (cid:1847) (cid:3398) (cid:1858) (cid:1856)(cid:3037)(cid:3038)(cid:3289) (cid:3439) (cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:3)((cid:3)6(cid:1856). (cid:2868) 1 (cid:3289) 0 (cid:3126) ) (cid:3117) = (cid:1856)(cid:2868)(cid:3289)
+
+115
+Where, and (cid:540) is the forgetting factor of the online ANFIS
+(cid:3021) (cid:2879)(cid:2869)
+controller. (cid:1842)(cid:3041) =(cid:3)(cid:3435)(cid:1858)(cid:3047) (cid:2019)(cid:3)(cid:1858)(cid:3047)(cid:3439)
+Layer 5 is known as output layer. This layer consists of one and only node
+that produces the network s output as the algebraic sum of the node s inputs. It is
+presented in equation (6.11) as,
+(6.11)
+(cid:3183)(cid:3118)
+(cid:3118) (cid:3118)
+(cid:2873) (cid:2935) ((cid:2872)) (cid:2935) (cid:963)(cid:3169)(cid:3128)(cid:3117)(cid:2933)(cid:3169)(cid:2916)(cid:3169)
+U(cid:2911) = o = (cid:963)(cid:2921)(cid:2880)(cid:2869)o(cid:2921) = (cid:963)(cid:2921)(cid:2880)(cid:2869)w(cid:3364)(cid:3364)(cid:3364)(cid:2921)(cid:3364)f(cid:2921) =
+(cid:3183)(cid:3118)
+(cid:963)(cid:3169)(cid:3128)(cid:3117)(cid:2933)(cid:3169)
+6.2.3 Learning parameter update law for the online ANFIS controller
+In this section, learning parameter ((cid:75), (cid:302) and (cid:540)) update law for the online
+ANFIS controller under different operating conditions of the Brushless DC motor has
+been described.
+Figure 6.5 Lookup table for the learning parameter ((cid:75), (cid:302) and (cid:540))
+Figure 6.5 shows the lookup table for the learning parameter. It consists of
+three lookup tables. Each lookup table has two inputs, i.e., set speed and load torque
+of the Brushless DC motor and it provides the learning parameter to the online ANFIS
+controller based on operating conditions of the Brushless DC motor.
+
+116
+Figure 6.6 Flowchart for the learning parameter updates law
+Figure 6.6 shows the flowchart for the learning parameters update law for
+the online ANFIS controller. Initially read the values of the set speed and load torque
+of the motor. Flowchart consists of two loops i.e., loop1 is used to update the learning
+parameter if set speed is between 1000 to 1500 rpm else if set speed is between 0 to
+1000 rpm then loop2 is used. If set speed is between 1000 to 1500 rpm, then check the
+load torque of the motor. If torque is between 0 to 0.5 Nm then update the learning
+parameter of the online ANFIS controller for set speed of 1500 rpm and torque of 0
+Nm conditions, else if torque is between 0.5 Nm to 1.2 Nm then update the learning
+parameter of the online ANFIS controller for the set speed of 1500 rpm and torque of
+
+117
+1.1 Nm condition, else if torque is between 1.2 Nm to 2 Nm then update the learning
+parameter of the online ANFIS controller for set speed of 1500 rpm and torque of 2.2
+Nm condition, else go to read the value of the set speed and load torque of the motor,
+the same process is followed for the loop2.
+6.3 TUNING OF LEARNING PARAMETER OF THE ONLINE ANFIS
+CONTROLLER USING BAT ALGORITHM
+In this section, optimization of parameter ((cid:75), (cid:302) and (cid:540)) of the online ANFIS
+controller with different operating conditions of Brushless DC motor by bat algorithm
+is explained. And also, the learning parameter is optimized using GA and PSO
+algorithm. The bat algorithm uses the echolocation behavior of bats. These bats emit
+a very loud sound pulse (echolocation) and takes heed of the echo that bounces back
+from the surrounding objects. Their signal bandwidth varies depending on the species.
+Each sound pulse includes frequency, loudness, and pulse emission rate. Most bats use
+signals with tuning frequencies while the rest use fixed-frequency signals. The
+frequency range used by these creatures is between 25 KHz to 150 KHz. Bat
+algorithm is based on following aspects; all bats use echolocation and distinguish the
+difference between victim and obstruction. Bats are flying with a random velocity, in
+a random location, with a variable frequency, loudness and the pulse emission rate
+(Sambariya & Prasad 2014) and (Ali 2014). The flowchart for the bat algorithm is
+shown in the Figure 6.7. Bat algorithm for optimization of learning parameter of
+online ANFIS controller as follows:
+Step 1:
+Formulation of objective function J (S) for optimization with S = (S ... S ),
+1 1 d
+where d is the number of tuning parameters. The value of d=3, S (cid:32)(cid:536), S = (cid:302) and S (cid:32)(cid:540).
+1 2 3
+To assure stability and attain superior damping to sudden load disturbance and set
+speed variations, the parameters of the controllers may be chosen to minimize the
+following objective function described by the equation (6.12) as,
+
+118
+Figure 6.7 Flowchart for the bat algorithm
+
+119
+Figure 6.7 (Continued)
+
+120
+(cid:1836)(cid:2869)((cid:1845)) = min(cid:3)((cid:3)(cid:1834)(cid:2869) +(cid:3)(cid:1834)(cid:2870))
+(cid:3118)
+(cid:3288)
+(cid:963)(cid:3284)(cid:3128)(cid:3117)(cid:4672)(cid:3104)(cid:3293)(cid:3280)(cid:3281)(cid:2879)(cid:3104)(cid:3276)(cid:3278)(cid:3295)(cid:3284)(cid:4673)
+(cid:1834)(cid:2869) = (cid:3496) (cid:3040)
+(6.12)
+(cid:2033)(cid:3040)(cid:3028)(cid:3051) (cid:3398)(cid:3)(cid:2033)(cid:3045)(cid:3032)(cid:3033) (cid:1861)(cid:1858)(cid:3)(cid:2033)(cid:3040)(cid:3028)(cid:3051) >(cid:3)(cid:2033)(cid:3045)(cid:3032)(cid:3033)(cid:3)
+(cid:1834)(cid:2870) = (cid:4676) (cid:3)
+0 (cid:1867)(cid:1872)(cid:1860)(cid:1857)(cid:1870)(cid:1875)(cid:1861)(cid:1871)(cid:1857)
+Where, H is the root mean squared error, H is the overshoot of the speed
+1 2
+of the motor, (cid:550) is the reference speed in rpm, (cid:550) actual speed of the motor in rpm
+ref acti
+at each sample. m is the number samples, in this work, 20000 samples has been
+taken for investigation. (cid:550) is the maximum speed of the motor in rpm. The range of
+max
+tuning parameter of the ANFIS controller is given in equation (6.13) to (6.15) as,
+(6.13)
+(cid:882) (cid:3409) (cid:2015) (cid:3409) 2(cid:3) (6.14)
+(cid:882) (cid:3409) (cid:2009) (cid:3409) 2(cid:3) (6.15)
+Sep 2:
+(cid:882) (cid:3409) (cid:2019) (cid:3409) 5(cid:3)
+Initialize the bat population S and initial velocity L for (i = 1, 2 n),
+i i
+where n is the number of bat populations.
+Step 3:
+Define pulse frequency f at S. Initialize pulse rates P, maximum number
+i i i
+of iterations and the loudness R
+i
+Step 4:
+Loop: Start;
+t=0;
+While (t <Maximum number of iterations)
+
+121
+t=t+1; iteration count.
+Generate new solutions by adjusting frequency and updating velocities and
+locations/solutions by the equation (6.16) to (6.18),
+(6.16)
+f(cid:2919) = f(cid:2923)(cid:2919)(cid:2924) + (f(cid:2923)(cid:2911)(cid:2934) (cid:3398) f(cid:2923)(cid:2919)(cid:2924))(cid:2011) (6.17)
+(cid:2930) (cid:2930)(cid:2879)(cid:2869) (cid:2930)(cid:2879)(cid:2869)
+L(cid:2919) = L(cid:2919) + (cid:3435)S (cid:2919) (cid:3398) S(cid:2912) (cid:3439)f(cid:2919) (6.18)
+(cid:2930) (cid:2930)(cid:2879)(cid:2869) (cid:2930)
+Where, (cid:534)
+S
+(cid:2919)is
+=
+a
+S
+ra(cid:2919)ndo
++
+m
+L
+v(cid:2919)ector drawn from a uniform distribution and (cid:304) is a
+random number. While R =<Ri > is the average loudness of all the bats at this time
+t t
+step (t). Frequency range f =0 and f =100. S is a global best for every iteration or
+min max b
+generation.
+If (random number (0 to 1) > P)
+i
+Select a solution among the best solutions and generate a local solution
+around the selected best solution using the equation (6.19),
+(6.19)
+(cid:2930) (cid:2930)
+End if S(cid:2919) = S(cid:2912) + (cid:3)(cid:578)R
+Generate a new solution by flying randomly
+If (random number (0 to 1) < R & J(S) < J(S ))
+i i b
+Accept the new solutions,
+Increase P and reduce R using equation (6.20) and (6.21).
+i i
+(6.20)
+(cid:2930)(cid:2878)(cid:2869) (cid:2930) (cid:2930)(cid:2878)(cid:2869) (cid:2868) ((cid:2879)(cid:3097)(cid:3047))
+Where, (cid:533)R a(cid:2919)nd (cid:86)= a(cid:3)r(cid:2010)e Rco(cid:2919),nsPt(cid:2919)ants.= FoPr(cid:2919) a(cid:3435)n(cid:883)y (cid:3398)0 <(cid:1857) (cid:533)< 1 a(cid:3439)nd (cid:305) > 0, we have
+
+122
+(6.21)
+(cid:2930) (cid:2930) (cid:2868)
+For simpl
+R
+ic(cid:2919)it
+(cid:1372)
+y, (cid:533)
+0
+(cid:32)
+,(cid:3)
+(cid:305)
+(cid:3)(cid:3) P
+c(cid:2919)an
+=
+be
+P
+(cid:2919)u
+,
+s
+a
+ed
+s(cid:3) (cid:150)
+an
+(cid:1372)
+d f
+(cid:3)
+o
+(cid:955)
+r this work, (cid:533) =(cid:305) = 0.9 is considered.
+End if
+Rank the bats and find the current best (S )
+b
+End while
+Loop end
+Step 5:
+Display the optimum solutions.
+Figure 6.8 Tuning of learning parameters of the online ANFIS Controller
+using GA, PSO and bat algorithm
+This work focuses on optimal tuning of learning parameter of the online
+ANFIS speed controller using GA, PSO, and bat algorithm. The intention of this
+optimization is to minimize the target function, in order to amend the time domain
+specification and performance indices such as overshoot, undershoot, recovery time,
+
+123
+settling time, steady state error, root mean squared error (RMSE), integral of absolute
+error (IAE), integral of time multiplied absolute error (ITAE) and integral of squared
+error (ISE) under different operating conditions. Block diagram of the tuning
+parameters of the online ANFIS controller using GA, PSO and bat algorithm is shown
+in Figure 6.8. The Parameters used for the GA, PSO and bat algorithm are presented
+in Table 6.1.
+Table 6.1 Parameter of the GA, PSO and bat algorithm
+Parameter of the GA, PSO and Bat algorithm
+Particle swarm
+Genetic algorithm Bat optimization
+optimization
+Population Population Population
+10 10 10
+size size size
+Generations 10 Generations 10 Generations 10
+Initial Initial
+weight 0.1 loudness 0.9
+Crossover (W ) factor (R )
+min 0
+0.5
+rate Final
+Initial Pulse
+weight 0.9 0.9
+rate (P )
+0
+(W )
+max
+Cognitive Minimum
+coefficient 1.2 frequency 0
+(cp1) (f )
+min
+Mutation
+0.2 Social
+rate Maximum
+coefficient
+1.2 frequency 100
+(cp2)
+(f )
+max
+Maximum Maximum Maximum
+Stopping Stopping Stopping
+number of number of number of
+criteria criteria criteria
+generation generation generation
+Trial 50 Trial 50 Trial 50
+The objective function is minimization function as given in the equation
+(6.12), Different operating conditions are considered for Brushless DC motor as given
+in Table 6.2. For each operating conditions leaning parameter is optimized. The
+convergence curves for the considered operating conditions are depicted in Figure 6.9.
+
+124
+Table 6.2 Operating conditions considered for Brushless DC motor
+Operating conditions Speed (rpm) Load torque(Nm)
+Condition 1 1500 0
+Condition 2 1500 1.1
+Condition 3 1500 2.2
+Condition 4 1000 0
+Condition 5 1000 1.1
+Condition 6 1000 2.2
+Figure 6.9 Convergence curve for all operating conditions with objective
+function J1
+
+125
+From the convergence graphs shown in Figure 6.9, it is evident that the bat
+algorithm minimizes the fitness value to global optimum at second iteration for all
+operating conditions. But, GA and PSO minimize the fitness value to global optimum
+at second iteration for few operating conditions and it take more than two iterations
+for some operating conditions.
+Average computation time and optimal value of (cid:75), (cid:302) and (cid:540) of the online
+ANFIS controller for the different operating conditions of the Brushless DC motor
+using GA, PSO and bat algorithm are presented in Table 6.3. From these results, bat
+algorithm has minimum fitness value than GA and PSO for all operating conditions.
+Moreover, average computation time also favours only for the bat algorithm.
+The Minimal value of fitness function and average computation time are
+not only the decisive parameter for judging the bat algorithm to be better than GA and
+PSO. In order to evaluate the superiority of the bat algorithm, time domain
+specification (rise time, overshoot, undershoot, settling time and steady state error)
+and performance indices (RMSE, IAE, ITAE, and ISE) are measured and analyzed for
+different operating conditions of the Brushless DC motor and also compared with GA
+and PSO.
+Table 6.4 shows the performance parameter of the Brushless DC motor for
+the all operating conditions with GA, PSO and bat algorithm. From these results, bat
+algorithm has small value of total indices thus reflecting superiority for the different
+operating conditions of the Brushless DC motor than GA and PSO. Considering all
+vital parameters such fitness value, average computation time and total indices, it is
+evident that bat algorithm is performing better than GA and PSO.
+
+Table 6.3 Optimal value of (cid:75), (cid:302) and (cid:540) for all operating conditions with GA, PSO and bat algorithms
+Objective function (J1)
+Operating
+Algorithm (cid:75) (cid:302) (cid:540) J J M std T (sec)
+condition B W avg
+GA 0.7180 0.4935 4.9186 0.343749 0.033555 0.356582 0.453749 909.86
+1 PSO 0.1000 0.1000 4.9664 0.343742 0.032491 0.360828 0.437431 827.21
+BAT 0.2155 0.1890 4.8313 0.343742 0.009347 0.347352 0.374290 821.87
+GA 0.1080 0.4918 1.3356 0.351 53 0.038672 0.36932 0.471565 1097.10
+2 PSO 0.9070 0.9978 2.5770 0.351528 0.017288 0.360435 0.401557 1093.60
+BAT 0.3789 0.6406 3.7557 0.351522 0.006355 0.354153 0.371536 858.24
+GA 0.6711 0.5665 3.0160 0.3598 92 0.010661 0.363108 0.395251 1042.90
+3 PSO 0.2302 0.1000 3.9218 0.359870 0.018724 0.370482 0.408859 1016.10
+BAT 0.2880 0.3085 1.9047 0.359858 0.006467 0.362586 0.379859 1001.00
+GA 0.1000 1.0000 1.0000 0.2818 31 0.038685 0.300440 0.398183 1207.30
+4 PSO 0.1000 0.8588 3.8047 0.281529 0.014834 0.287774 0.328178 962.99
+BAT 0.8446 0.2579 4.2153 0.281529 0.010183 0.285887 0.312878 950.49
+GA 0.1042 0.8356 1.3377 0.2871 51 0.033094 0.305606 0.387151 1395.70
+5 PSO 0.1392 0.8236 1.3893 0.287134 0.012948 0.292358 0.328715 1179.90
+BAT 0.3487 0.5075 4.7703 0.287134 0.009244 0.290771 0.317134 865.96
+GA 0.3914 0.4517 1.0000 0.2933 75 0.031712 0.306473 0.393375 1057.20
+6 PSO 0.6259 0.1301 2.5550 0.293113 0.005757 0.295431 0.311592 970.46
+BAT 0.4560 0.4988 2.6980 0.293109 0.011016 0.297662 0.329633 836.68
+126
+
+Table 6.4 Performance analysis for all operating conditions with GA, PSO and bat algorithms
+Performance analysis for operating condition 1
+Time domain specification Performance indices
+Algorithm
+Rise time Overshoot Undershoot Settling time Steady state error RMSE IAE ITAE ISE
+GA 0.02998 0.17007 0.00000 0.03838 2.13300 0.17188 0.01773 0.00025 0.01156
+PSO 0.02998 2.04564 0.00000 0.04187 2.97448 0.24309 0.01713 0.00021 0.01130
+BAT 0.02067 0.08333 0.00001 0.03869 0.80506 0.24219 0.01713 0.00021 0.01129
+Performance analysis for operating condition 2
+GA 0.03572 0.00000 0.00004 0.05841 0.88224 0.17683 0.01975 0.00031 0.01221
+PSO 0.03183 0.03129 0.00004 0.04213 0.23262 0.24858 0.01784 0.00023 0.01179
+BAT 0.03183 0.02321 0.00004 0.04375 0.20289 0.24821 0.01791 0.00023 0.01179
+Performance analysis for operating condition 3
+GA 0.04208 0.00000 0.00012 0.08158 0.71528 0.18059 0.02174 0.00041 0.01270
+PSO 0.07265 0.00000 0.00012 0.11542 3.38149 0.19322 0.02815 0.00083 0.01437
+BAT 0.03284 0.03123 0.00012 0.04221 0.21879 0.17782 0.01890 0.00025 0.01235
+Performance analysis for operating condition 4
+GA 0.01761 5.09696 0.00000 0.02899 10.67048 0.19926 0.01210 0.00015 0.00771
+PSO 0.01761 4.07423 0.00000 0.02818 10.63514 0.19922 0.01206 0.00015 0.00771
+BAT 0.01742 3.84528 0.00001 0.02814 10.69096 0.20077 0.01201 0.00015 0.00729
+Performance analysis for operating condition 5
+GA 0.01850 3.52518 0.00007 0.02864 9.74510 0.20316 0.01240 0.00015 0.00801
+PSO 0.01850 3.52518 0.00007 0.02864 9.68983 0.20315 0.01240 0.00015 0.00801
+BAT 0.01850 3.52518 0.00007 0.02864 9.63420 0.20315 0.01239 0.00015 0.00801
+Performance analysis for operating condition 6
+GA 0.01908 3.28878 0.00021 0.02907 7.39810 0.20562 0.01253 0.00014 0.00820
+PSO 0.01908 3.28878 0.00021 0.02907 7.12802 0.20561 0.01252 0.00014 0.00820
+BAT 0.019049 3.09098 0.00020 0.02903 6.35121 0.2052 0.01208 0.00014 0.00821
+127
+
+128
+6.4 TUNING OF GAIN PARAMETERS OF THE PID, FUZZY PID AND
+ADAPTIVE FUZZY LOGIC CONTROLLER USING GA, PSO AND
+BAT ALGORITHM
+In this section, optimization of the gains of the PID (K , K, K and T ),
+p i d d
+fuzzy PID (K , K , G , G, and G ), and adaptive fuzzy logic controller (K , K , K ,
+e ce p i d e ce u
+and K ) using GA, PSO and bat algorithm is presented. Figure 6.10 shows the
+b
+structure of the PID, fuzzy PID and adaptive fuzzy logic controller.
+Figure 6.10 Structure of the controller: a) PID controller, b) Fuzzy PID
+controller, and c) Adaptive fuzzy logic controller.
+Same objective function in the equation (6.12) is used for optimization of
+gains of the above controller using GA, PSO and bat algorithm. Convergence curves
+of the optimization are shown in Figure 6.11. From these curves (Figure 6.11), it is
+clear that, bat algorithm converges the fitness value to the global optima within second
+iteration but GA and PSO takes more than two iterations to converge. The optimal
+values of the gain of the PID, fuzzy PID, and adaptive fuzzy logic controller and
+average computation time are presented in the Table 6.5. From these analyses, bat
+algorithm has best fitness value and average computation time than GA and PSO.
+
+129
+Figure 6.11Convergence curve for the PID controller, fuzzy PID
+controller, and adaptive fuzzy logic controller with objective
+function J1
+Minimum fitness function value and average computation time are not only
+the vital parameter to judge the superiority of bat algorithm over GA and PSO. Time
+domain specification and performance indices are also evaluated and tested for the
+motor with set speed of 1500 rpm and load torque of 1 Nm condition. Table 6.6 shows
+the performance analysis parameters for the PID, fuzzy PID, and adaptive fuzzy logic
+controller with GA, PSO, and bat algorithm. From these analysis results presented in
+Table 6.6, it is proved that, bat algorithm has good quality of fitness value, average
+computation time and total indices than GA and PSO.
+
+Table 6.5 Optimal value of gains for PID, fuzzy PID and adaptive fuzzy logic controller using GA, PSO and bat
+algorithm
+PID controller
+Algorithm K K K T J J M std T (sec)
+p i d d B W avg
+GA 0.494888 0.966719 0.357278 0.357357 0.318887 0.418897 0.349075 0.038649 119.200000
+PSO 1.000000 1.000000 1.221969 2.000000 0.317825 0.417835 0.337435 0.033275 119.033600
+BAT 0.935863 0.491688 1.065582 1.609595 0.317517 0.417952 0.330145 0.030870 117.016000
+Fuzzy PID controller
+Algorithm K K G G G J J M std T (sec)
+e ce p i d B W avg
+GA 0.100391 0.100391 1.999541 1.999541 1.999541 0.359880 0.399988 0.367544 0.013744 762.174000
+PSO 0.294738 1.000000 1.333162 1.396398 1.059168 0.359855 0.399857 0.368215 0.013914 767.288000
+BAT 0.524221 0.258287 0.526137 0.407012 0.272571 0.359855 0.398577 0.365731 0.013383 746.597000
+Adaptive fuzzy logic controller
+Algorithm K K K K J J M std T (sec)
+e ce u b B W avg
+GA 0.883970 0.180258 0.550855 0.500000 0.359865 0.509865 0.400280 0.056791 176.386000
+PSO 1.000000 0.391188 0.746619 0.100000 0.359858 0.528760 0.384311 0.056528 183.793000
+BAT 0.933682 0.655566 0.336133 0.432323 0.359850 0.459860 0.372471 0.031227 183.780000
+130
+
+Table 6.6 Performance analysis of PID, fuzzy PID, and adaptive fuzzy logic controller with GA, PSO and bat algorithm
+Time domain specification Performance indices
+Total
+Algorithm
+Rise Settling Steady
+Indices
+Overshoot Undershoot RMSE IAE ITAE ISE
+Time time state error
+PID controller
+GA 0.06149 0.000000 0.000118 0.26245 16.351200 0.22120 0.03360 0.00130 0.01870 16.9500
+PSO 0.06149 0.961959 0.000118 0.08105 12.783300 0.22030 0.03130 0.00089 0.01860 14.1590
+BAT 0.06149 0.000000 0.000118 0.08100 2.887600 0.22020 0.03060 0.00076 0.01860 3.30037
+Fuzzy PID controller
+GA 0.03284 0.707466 0.000118 0.04203 1.353500 0.17780 0.01900 0.00027 0.01230 2.34532
+PSO 0.03284 1.015746 0.000118 0.04203 1.241700 0.17780 0.01900 0.00027 0.01230 2.54180
+BAT 0.03284 0.193296 0.000118 0.04202 1.339000 0.17780 0.01900 0.00027 0.01230 1.81664
+Adaptive fuzzy logic controller
+GA 0.03284 1.227126 0.000118 0.04203 9.191700 0.17791 0.01983 0.00040 0.01235 10.7043
+PSO 0.03284 1.054959 0.000118 0.04206 7.301300 0.17790 0.01960 0.00037 0.01240 8.64153
+BAT 0.03284 0.562003 0.000118 0.042002 6.667600 0.177900 0.019600 0.000364 0.012400 7.514828
+131
+
+132
+6.5 SIMULATION RESULTS AND DISCUSSION
+In this section, simulink model and simulation results are presented to
+validate the effectiveness of the bat algorithm optimized online ANFIS controller
+(BAT-ANFIS). Speed response characteristics for constant load condition, varying
+load conditions and varying set speed conditions of Brushless DC motor are obtained
+for the bat algorithm optimized online ANFIS controller and compared with BAT-PID
+controller (BAT-PID), BAT-fuzzy PID controller (BAT-FPID), BAT-Adaptive fuzzy
+logic controller (BAT-AFLC), GA-Online ANFIS (GA-ANFIS), and PSO-Online
+ANFIS (PSO-ANFIS) acting separately. The specifications of the Brushless DC motor
+drive system are: Rated power-1.1 HP, rated current-4.52 Amps, rated voltage- 310 V
+DC, rated speed-2000 rpm and rated Torque- 2.2 Nm.
+6.5.1 Simulink model of bat algorithm optimized online ANFIS based speed
+controller for Brushless DC Motor
+The overall simulink model of bat algorithm optimized ANFIS based speed
+controller for Brushless DC motor is shown in Figure 6.12. The simulink model
+consist of three phase voltage source PWM inverter, three phase Brushless DC motor,
+online ANFIS controller, switching logic, PWM generator and motor measurement
+blocks.
+The simulink model of switching logic and PWM generator model consists
+of a triangular wave generator, three AND gates, comparator and three NOT gates.
+Another simulink model is invoked consisting of an online ANFIS controller and two
+lookup tables. One lookup table used to provide the PID controller training data.
+Another lookup table is used to provide the learning parameter such as learning rate
+(cid:11)(cid:536)), forgetting factor ((cid:540)) and steepest descent momentum constant ((cid:302)) to the ANFIS
+controller. Another simulink model is created for measuring rotor speed, rotor
+position, electromagnetic torque, back EMF and stator current.
+
+133
+Figure 6.12 Simulink model of bat algorithm optimized online ANFIS
+based speed controller for Brushless DC motor
+Figure 6.13 Simulink model of bat algorithm optimized online ANFIS
+controller with lookup table
+
+134
+The Figure 6.13 shows the simulink model of the bat algorithm optimized
+online ANFIS controller. This model consists of an online ANFIS controller and two
+lookup tables. One lookup table used to provide the PID controller output for
+supervised learning. Another lookup table used to provide the learning parameters
+such as learning rate ((cid:536)), forgetting factor ((cid:540)) and steepest descent momentum
+constant ((cid:302)) to the online ANFIS controller. The working of proposed controller has
+been explained in section 6.2. Another simulink model is invoked for measuring rotor
+speed, rotor position, and electromagnetic torque.
+6.5.2 Simulation result for constant load condition
+In this section, speed response characteristics of Brushless DC motor under
+no load and full load conditions are explained. Figure 6.14 shows the speed response
+for no load condition with set speed of 1500 rpm. The performance parameter of the
+speed response is shown in Table 6.7.
+Figure 6.14 Speed response for no load condition at 1500 rpm
+
+135
+The BAT-ANFIS has better time domain specification and performance
+indices than the other considered controllers. The vital parameters such as overshoot
+and steady state error are in favour of the BAT- ANFIS controller only.
+Table 6.7 Result of performance parameters for the no load condition
+Time domain specification Performance indices
+Steady
+Controller Settling
+Overshoot state RMSE IAE ITAE ISE
+time
+error
+BAT-PID 1.022778 0.067886 10.831 0.294961 0.025653 0.000521 0.016184
+BAT-
+1.457941 0.038680 11.397 0.243169 0.017465 0.000247 0.011302
+FPID
+BAT-
+1.721486 0.038575 16.188 0.243269 0.017678 0.000267 0.011306
+AFLC
+GA-
+0.165518 0.038379 2.074 0.243067 0.017042 0.000209 0.011298
+ANFIS
+PSO-
+2.045638 0.041872 2.974 0.243088 0.017132 0.000215 0.011299
+ANFIS
+BAT-
+0.083329 0.03688 0.805 0.245192 0.017024 0.000201 0.011185
+ANFIS
+Figure 6.15 shows the speed response characteristics for full load condition
+with set speed of 1500 rpm. The performance parameter of the speed response is
+shown in Table 6.8. From the results, it is clear that the BAT-ANFIS controller has
+better time domain specification response and performance indices. All considered
+parameters such as overshoot, settling time, steady state error, RMSE, ITAE are
+favouring only for BAT-ANFIS controller. The transient state region, speed response
+is under damped for BAT-PID controller, BAT-FPID controller and BAT-AFLC
+controllers. There are no transients and oscillations found in the speed response curve
+for the BAT-ANFIS controller and the BAT-ANFIS controller clearly outperforms the
+other considered controllers.
+
+136
+Figure 6.15 Speed response for full load condition at 1500 rpm
+Table 6.8 Result of performance parameters for full load condition
+Time domain specification Performance indices
+Steady
+Controller Settling
+Overshoot state RMSE IAE ITAE ISE
+time
+error
+BAT-PID 0.00000 0.0833 4.37532 0.31279 0.02876 0.00066 0.01799
+BAT-
+0.20366 0.0428 1.15298 0.25206 0.01834 0.00024 0.01210
+FPID
+BAT-
+0.57277 0.0426 6.36660 0.25209 0.01854 0.00026 0.01210
+AFLC
+GA-
+0.00000 0.0818 0.80587 0.25743 0.02105 0.00038 0.01254
+ANFIS
+PSO-
+0.00954 0.0439 0.30539 0.25208 0.01838 0.00024 0.01210
+ANFIS
+BAT-
+0.00000 0.0422 0.21879 0.17782 0.01801 0.00024 0.01205
+ANFIS
+6.5.3 Simulation result for varying load condition
+In order to validate the effectiveness of the BAT-ANFIS controller, the
+motor is subjected to sudden load changes also and the response is observed. The
+speed response characteristics for varying load conditions are analyzed for two cases.
+
+137
+Case A, speed is set at 1500 rpm and load is varied from no load to full load at 0.1 sec.
+Case B, speed is set at 1500 rpm and load is varied from full load to no load at 0.1 sec.
+Figure 6.16 Speed response characteristics for Case A condition
+Table 6.9 Result of performance parameters for the Case A condition
+Time domain specification Performance indices
+Steady
+Controller Recovery
+Overshoot state RMSE IAE ITAE ISE
+time
+error
+BAT-PID 0.00000 0.15000 4.95388 0.29493 0.02556 0.00051 0.01618
+BAT-
+0.10000 0.13000 0.83038 0.24311 0.01730 0.00023 0.01130
+FPID
+BAT-
+0.45000 0.13000 6.30484 0.24317 0.01752 0.00025 0.01130
+AFLC
+GA-
+0.00000 0.10500 0.61877 0.24307 0.01702 0.00021 0.01130
+ANFIS
+PSO-
+1.00000 0.10500 2.72706 0.24309 0.01711 0.00021 0.01130
+ANFIS
+BAT-
+0.00000 0.10300 0.37454 0.24190 0.01702 0.00021 0.01129
+ANFIS
+Figure 6.16 shows the speed response for case A condition and
+performance parameters are shown in Table 6.9. The performance indices are less for
+
+138
+the proposed controller than other considered controllers. Moreover, the important
+parameter such as recovery time, overshoot, and steady state error are also in support
+of the BAT-ANFIS controller.
+Figure 6.17 Speed response characteristics for Case B condition
+Table 6.10 Result of performance parameters for the Case B condition
+Time domain specification Performance indices
+Steady
+Controller Recovery
+Overshoot state RMSE IAE ITAE ISE
+time
+error
+BAT-PID 0.73333 0.15000 11.30718 0.31282 0.02885 0.00067 0.01799
+BAT-
+0.86667 0.13000 11.86537 0.25212 0.01851 0.00026 0.01210
+FPID
+BAT-
+1.33333 0.13000 16.08494 0.25218 0.01869 0.00028 0.01210
+AFLC
+GA-
+0.05333 0.10800 2.25229 0.25743 0.02106 0.00038 0.01254
+ANFIS
+PSO-
+0.10000 0.10900 1.91382 0.25206 0.01836 0.00024 0.01210
+ANFIS
+BAT-
+0.10033 0.10100 1.72878 0.25201 0.01803 0.00024 0.01210
+ANFIS
+
+139
+Figure 6.17 shows the speed response for case B conditions. The
+performance parameters of the speed response are shown in Table 6.10. From these
+outcomes, it is ascertained that the BAT-ANFIS controller is able to perform better
+under sudden change in load conditions also. The uncertainty problem due load
+variations is completely tackled and tracked by the BAT-ANFIS controller and this
+makes it ideal controller for Brushless DC motor foe use in industrial environment.
+6.5.4 Simulation result for varying set speed condition
+In order to judge the superiority of the bat- online ANFIS controller, the
+motor is subjected to varying set speed conditions also. Two important cases are
+considered. In Case C, speed is varied from 1500 rpm to 1000 rpm at 0.1 sec. In Case
+D, speed is varied from 1000 rpm to 1500 rpm at 0.1 sec. Figure 6.18 shows the speed
+response characteristics for case C. The corresponding performance parameters are
+shown in Table 6.11.
+Figure 6.18 Speed response characteristics for Case C condition
+
+140
+It is clear that, the time domain specification result and considered
+performance indices values are in support of the proposed bat algorithm optimized
+online ANFIS controller.
+Table 6.11 Result of performance parameters for the Case C condition
+Time domain specification Performance indices
+Controller Recovery Steady state
+RMSE IAE ITAE ISE
+time error
+BAT-PID 0.35000 29.87367 0.32914 0.03097 0.00114 0.01804
+BAT-
+0.35000 55.83189 0.26688 0.02088 0.00064 0.01238
+FPID
+BAT-
+0.35000 51.19851 0.26662 0.02100 0.00065 0.01238
+AFLC
+GA-
+0.25000 9.68253 0.26360 0.01987 0.00052 0.01228
+ANFIS
+PSO-
+0.25000 8.89290 0.27155 0.02124 0.00055 0.01306
+ANFIS
+BAT-
+0.12623 4.73784 0.26289 0.01980 0.00048 0.01234
+ANFIS
+Figure 6.19 Speed response characteristics for Case D condition
+
+141
+Figure 6.19 shows the speed response characteristics for the case D
+conditions. And the corresponding time domain and performance indices are shown in
+the Table 6.12. Important parameters such as overshoot, recovery time, steady state
+error, RMSE, IAE, ITAE, and ISE are favouring the BAT-ANFIS controller for the
+varying set speed conditions also like the other results discussed above. The system
+response is also well damped for the BAT-ANFIS controller under different operating
+conditions considered.
+Table 6.12 Result of performance parameters for the Case D condition
+Time domain specification Performance indices
+Steady
+Controller Recovery
+Overshoot state RMSE IAE ITAE ISE
+time
+error
+BAT-PID 0.85773 0.35000 9.09684 0.24664 0.02091 0.00061 0.01117
+BAT-
+1.25390 0.19974 7.42763 0.20903 0.01516 0.00039 0.00813
+FPID
+BAT-
+1.45414 0.35000 16.11490 0.20815 0.01526 0.00040 0.00809
+AFLC
+GA-
+1.45252 0.12132 0.95643 0.20736 0.01325 0.00027 0.00803
+ANFIS
+PSO-
+1.38579 0.15201 2.15685 0.22102 0.01532 0.00053 0.00850
+ANFIS
+BAT-
+0.94196 0.12504 0.75820 0.20763 0.01325 0.00027 0.00804
+ANFIS
+6.6 EXPERIMENTAL SET UP AND VERIFICATION
+In order to validate the performance of the bat algorithm optimized online
+ANFIS controller under extreme working conditions like varying load and set speed
+conditions, simulation results alone could not be taken for consideration. Verification
+of the performance through experimental set up supplements the justification in favour
+of the bat algorithm optimized online ANFIS controller.
+6.6.1 Experimental setup
+The block diagram of the Digital Signal Processor (DSP) based computer
+control system for a Brushless DC motor drive using the voltage-controlled technique
+
+142
+is shown in Figure 6.20. Real time hardware setup is provided in the Figure 6.21. The
+setup consists of Micro-2407 trainer, personal computer, rectifier, Inverter module,
+Brushless DC motor, torque sensor and hall sensor signal conditioner.
+Figure 6.20 DSP based Bat algorithm optimized online ANFIS controlled
+Brushless DC motor
+The Micro-2407 a 16-bit fixed point DSP trainer based on
+TMS320LF2407A DSP Processor is used as a controller unit. This trainer has digital
+control along with basic DSP functions like filtering, PWM generation and calculation
+of spectral characteristics of input analog signals. The TMS320LF2407A contains a
+C2xx DSP core along with useful peripherals such as ADC, DAC, timer, and PWM
+generation integrated onto a single piece of silicon. The Micro-2407 trainer can be
+operated in two modes. In mode 1(serial mode) the trainer is configured to
+communicate with PC through serial port. In mode 2 (stand alone mode), the trainer
+
+143
+can be interacted with the IBM PC keyboard and 16 2 LCD display (Metin 2009)
+and (Rubaai et al 2008).
+Figure 6.21 Snapshot of real time hardware setup
+The personal computer is used for displaying the actual speed of the motor
+and giving reference set speed to the DSP processor. The input AC voltage is rectified
+by the diode bridge rectifier circuit. The rectified DC voltage is fed to the power
+circuit through a filter capacitor. The power circuit consists of three leg IGBT
+switches. The PWM signal from the driver IC is fed to the gate of the switch. The
+output of the power circuit is given to the Brushless DC motor. The PWM signals to
+the IGBT switches are generated by the DSP controller unit. The PWM signal from
+the controller is fed to the IGBT PWM inverter module through the connector
+provided on the front panel. In this implementation, controller is used for PWM
+generation and switching logic generation for the IGBT module. Hall sensor and
+speed sensor units are used for sensing the position and speed of the rotor of the
+
+144
+Brushless DC motor. It is fed to the DSP processor via A/D converter. The DSP
+controller program for the developed control process was written in C language.
+Controlling and compiling process was performed by a compiler program.
+6.6.2 Experimental verification of controller performance
+Experimental results are provided to demonstrate the control performance
+of the bat algorithm optimized online ANFIS controller for the Brushless DC motor.
+Two test conditions are provided in the experimentation, which are the sudden load
+variation case and the set speed variation case.
+Figure 6.22 Speed response for the sudden load increase from 0 Nm to 2
+Nm
+Figure 6.22 and 6.23 depicts the speed response characteristics of the
+Brushless DC motor for sudden increases in load from 0 Nm to 2 Nm and from 2 Nm
+to 0 Nm. During load variation, speed of the motor decrease lightly for load increasing
+conditions and speed increases lightly for load decreasing conditions and then track
+the set speed quickly.
+
+145
+Figure 6.23 Speed response for the sudden load decrease from 2 Nm to 0
+Nm
+Figure 6.24 Speed response for change in set speed from 1500 rpm to 1000
+rpm
+Figure 6.24 and 6.25 depicts the speed response characteristics for set
+speed variations from 1500 rpm to 1000 rpm and from 1000 rpm to 1500 rpm. During
+set speed variations, speed response of the Brushless DC motor is able to track the set
+speed command for both increasing and decreasing conditions of the reference speed.
+
+146
+From the experimental studies, it is proved clear that the bat algorithm optimized
+online ANFIS controller has excellent tracking performance.
+Figure 6.25 Speed response for change in set speed from 1000 rpm to 1500
+rpm
+6.7 SUMMARY
+A bat algorithm optimized online Adaptive Neuro-Fuzzy Inference System
+based speed controller for Brushless DC motor has been presented. Also, performance
+of the developed controller is compared with GA and PSO optimized online ANFIS,
+PID, fuzzy PID, and adaptive fuzzy logic controllers. The bat algorithm optimized
+online ANFIS controller has superior performance than other considered controllers in
+terms of minimum fitness value, less average computation time, improved time
+domain specifications and improved performance indices under all operating
+conditions. The real time implementation of the bat algorithm optimized online
+ANFIS controller has been verified experimentally using DSP processor. From the
+results of the simulation and experimental set up, it is made clear that, the Bat
+optimized online ANFIS controller is able to eliminate the uncertainty problem
+occurring due to load variations and set speed variations. Since the controller exhibits
+unmatched performance, it is ideal for application in process industries.

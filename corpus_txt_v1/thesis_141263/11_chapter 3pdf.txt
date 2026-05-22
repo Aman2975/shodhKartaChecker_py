@@ -1,0 +1,680 @@
+56
+CHAPTER 3
+INTELLIGENT MEDICAL IMAGE
+DIAGNOSIS FRAMEWORK
+3.1 INTRODUCTION
+The increasing use of image analysis in the past 25 years has
+greatly contributed to improve the diagnosis of diseases as well as to enhance
+the health of patients. However, the huge number of images has grown at a
+fast pace, and specialists have been unable to keep up with diagnosing. The
+resultant bottleneck is precisely what computer aided diagnosis systems are
+built, to overcome. In this research, an efficient intelligent medical image
+diagnosis framework is presented, based on OPs and representative
+association rules, to enhance the suggestions for the diagnosis of medical
+images (mammograms). It combines visual features that are automatically
+extracted from images, and high-level knowledge obtained from specialists,
+to search for patterns. The proposed IMIDx framework analyzes medical
+images and automatically generates suggestions for diagnosis, employing
+mining representative association rules. The suggestions of diagnosis are used
+to accelerate the image analysis performed by specialists, as well as to
+provide them an alternative to work for radiologists and physicians. The
+proposed framework encompasses six phases: (i) Image pre-processing, (ii)
+Image segmentation, (iii) Visual feature extraction, (iv) Feature selection and
+discretization, (v) Representative association rule mining, and (vi) Medical
+image classification.
+
+57
+3.2 THE PROPOSED IMIDx FRAMEWORK
+3.2.1 Research Design
+The proposed study was conducted from May 2009 to April 2014
+in two phases. The first phase of this study, focused on general breast cancer
+image diagnosis, treatment experiences, and reactions of the medical image
+diagnosis participants from various medical colleges and hospitals in
+Chennai, Tamil Nadu, India. In this research, a new IMIDx prototype was
+developed to support the diagnosis of medical images. In the second phase of
+this study, the experts reaction on the general idea of the IMIDx prototype is
+obtained. Based on the experts reactions, the introductory IMIDx prototype
+contents and approach were revised with the new technologies.
+3.2.2 The IMIDx Framework
+In this research, an efficient IMIDx framework, based on the OPM
+and representative association rules to enhance the diagnosis of medical
+image, is presented. The proposed IMIDx framework combines visual
+features that are extracted from the region of interests in medical images with
+high-level knowledge given by specialists about the training images to search
+for patterns. The proposed method is divided into a) the training phase and b)
+the test phase. Each training image is associated with a set of keywords or
+classes. Figure 3.1 shows the pipeline, and Algorithm 3.1 summarizes the
+steps of the proposed method.
+Definition 3.1: Keywords are representative words given by a
+specialist to use in the diagnosis of a medical image.
+
+58
+Algorithm-3.1 The Proposed IMIDx Algorithm
+Input: Training images, a test image.
+Output: Set of diagnosis keywords.
+1. Extract area of interest in the training images
+2. Extract region of interests in the training AOI images
+3. Extract visual feature of the training ROIs images
+4. Execute feature selection and discretization algorithm
+5. Generate transaction representation of the image
+6. Execute representative association rule mining algorithm
+7. Extract area of interest in the test image
+8. Extract region of interests in the test AOI image
+9. Extract visual feature of the test ROIs image
+10. Execute AMIDE algorithm
+11. Return the diagnosis keywords
+Figure 3.1 The pipeline of the proposed IMIDx framework
+
+59
+Figure 3.1 shows the input and output of each step of Algorithm
+3.1. In step 1, the training images are submitted to the image pre-processing
+method. The proposed RACMLSF method extracts the AOI in the training
+images based on the level set method and SRG algorithm. In step 2, the
+extracted training AOI images are submitted to the image segmentation
+process. The proposed OrPMEDe and EACMLSF algorithms identify the
+region of interests, based on the OPM and LSM. In step 3, the identified
+training ROIs images are submitted to the visual feature extraction method.
+The proposed VS3TFe fusion design method extracts a total of 1037 texture
+features, based on the OPs and Co-occurrence probabilities. In step 4, the
+feature vectors and class label of the training images are submitted to the
+proposed NANO algorithm, so as to remove irrelevant and inconsistent
+features from the feature vectors and give a discretization of the remaining
+features. In step 5, the keywords of the training images and the processed
+feature vectors are used to build the transaction representation of the images.
+The transaction representations of all the images in the training sets are
+submitted to the RARM method. The proposed BDFP-Tree and BDFP-
+Growth algorithms mine the representative association rules only on the
+bounded portions of the primary memory (step 6). An example of the
+representative association rule mined is
+2[0.9 17.9] Circum Benign (0.8, 0.99)
+This rule indicates that images having the 2nd feature value
+(a measure of OrPTFe feature vector) in the closed interval [0.9 17.9] tend
+to be images of Circum Benign. The values 0.8 and 0.99, respectively, indicate
+the support and confidence values of the rule.
+In step 7, the test image is submitted to the image pre-
+processing method. The proposed RACMLSF method identifies the area of
+
+60
+interest in the test image based on the LSM, and the SRG algorithms. The
+extracted test AOI image is submitted to the image segmentation method. The
+proposed OrPMEDe and EACMLSF algorithms identify the ROIs based on
+OPM and LSM (step 8). In step 10, a total of 1037 visual subband statistical
+and spectral texture features are extracted from the test ROIs image, based on
+the VS3TFe fusion design method (step 9) and submitted to the AMIDE
+algorithm, which uses the representative association rules generated by the
+BDFP-Tree and BDFP-Growth algorithms in step 6, and suggests
+combinations of keywords to compose the diagnosis of a test image. A brief
+introduction to image pre-processing, image segmentation, visual feature
+extraction, feature selection and discretization, intelligent rule mining and
+medical image classification, are further detailed below.
+3.2.2.1 Image pre-processing
+The fundamental step of intelligent medical image analysis is
+image pre-processing, which identifies the area of interest in the medical
+images. Mammography is currently the most effective imaging modality used
+by radiologists and physicians for the screening of breast cancer. Identifying
+an accurate, robust and efficient area of interest (breast profile region)
+segmentation technique still remains a challenging problem in digital
+mammography. The identification of the breast contour and the pectoral
+muscle is essential in the proposed IMIDx research. Primarily, it allows the
+search for abnormalities to be limited to the region of the breast tissue without
+undue influence from the background of the mammogram. The presence of
+the pectoral muscle in mammograms biases detection procedures,
+recommends the removal of the pectoral muscle during mammogram pre-
+processing. In this research, a novel area of interest identification method,
+called RACMLSF is presented. The proposed method contains two phases,
+namely, breast contour identification and pectoral muscle removal. In the first
+
+61
+phase, the proposed RACMLSF method identifies the breast contour (breast
+profile orientation) based on the LSM. Second, the RACMLSF method
+segments the pectoral muscle with the breast profile orientation image, using
+the SRG technique. The proposed RACMLSF method has been tested with
+mammogram images of differing densities from reputed databases, and it
+supports the identification of ROIs in the mammogram image. The
+classification accuracy of the proposed RACMLSF method tested using the
+Na ve Bayes (John & Langley 1995) and C4.5 (Quinlan 1993) classification
+algorithms, and IDEA (Ribeiro et al 2009) method. The classification
+accuracy of the proposed RACMLSF method tested and shows the higher
+values of sensibility (up to 86.27%), accuracy (up to 85.27%), and specificity
+(up to 52.08%), and it also presents the smallest error rates: false positive (up
+to 47.92%) and false negative (up to 13.73%) for the Client dataset. The
+proposed RACMLSF method brings more confidence, and improves the
+accuracy and speed of the overall diagnostic process. The detailed
+explanation and illustrations of results are presented in the chapter 4.
+3.2.2.2 Image segmentation
+The next important step in intelligent medical image analysis is
+segmentation, which partitions an image into individual regions of interest. In
+this research, image segmentation is achieved in two phases, namely, edge
+detection and edge refinement. In the edge detection phase, the proposed
+OrPMEDe algorithm identifies the accurate region edges, based on the OPs.
+The OrPMEDe algorithm performs two different tasks in a single step,
+namely, orthogonal feature components extraction and edge detection. In the
+orthogonal feature components extraction stage, a class of OPs obtained
+from point-spread operators for different sizes of image windows is proposed.
+A simple computational procedure for constructing a complete set of
+difference operators from these point-spread operators is employed in the
+
+62
+edge detection method. Based on the polynomials operators the edge
+detection method extracts a set of orthogonal feature components, as DC
+energy feature coefficiency, AC edge feature coefficients and AC texture
+feature coefficients, from the medical image. The extracted orthogonal feature
+components are utilized to identify the region edges in the medical image. In
+the edge detection stage, the proposed OrPMEDe algorithm conducts two
+different statistical tests, namely, the Nair test (Bishop & Nair 1939) and the
+F-test (Fisher & Yates 1963) to separate the responses toward edge and noise
+in the orthogonal feature components, due to the polynomials operators.
+Finally, the image edges are detected by maximizing the Signal-to-Noise
+Ratio (SNR). The extracted region edges are submitted to the edge refinement
+phase for further identification of an accurate region of objects in the image.
+The proposed OrPMEDe algorithm has been tested with mammogram images
+and compared with the existing edge detectors such as Marr s LoG (Marr &
+Hildreth 1980) and Canny (Canny 1986) techniques. The implementations of
+Marr s LoG and Canny are available in the Matlab software (Marr & Hildreth
+1980; Canny 1986). The classification accuracy of the proposed OrPMEDe
+algorithm tested using the Na ve Bayes (John & Langley 1995) and C4.5
+(Quinlan 1993) classification algorithms, and IDEA (Ribeiro et al 2009)
+method. The classification accuracy of the proposed OrPMEDe algorithm
+tested and shows the higher values of sensibility (up to 92.57%), accuracy
+(up to 91.69%), and specificity (up to 62.5%), and it also presents the smallest
+error rates: false positive (up to 37.5%) and false negative (up to 7.43%) for
+the Client dataset. The proposed OrPMEDe algorithm brings more
+confidence, and improves the accuracy and speed of the overall diagnostic
+process. The detailed explanation and experimental set up presented in the
+Chapter 4.
+In the edge refinement phase, the proposed EACMLSF algorithm
+identifies an accurate region of interests in the medical image, based on the
+
+63
+OPM and the LSM. The extracted region edges in the edge detection phase
+are further refined, using a variational level set formulation method. The
+proposed EACMLSF is a variational level set formulation algorithm in which
+the regularity of the LSF is intrinsically maintained during the level set
+evolution. The level set evolution is derived as the gradient flow that
+minimizes the energy functional with a distance regularization term, and an
+external energy (edge field) that drives the motion of the zero level set toward
+the desired locations. The distance regularization term is defined with a
+potential function, such that the derived level set evolution has a unique
+Forward-and-Backward (FAB) diffusion effect, which can maintain the
+desired shape of the LSF, particularly a signed distance profile near the zero
+level set. This method yields a new type of level set evolution, called edge
+based active contour model with level set formulation. The distance
+regularization effect eliminates the need for re-initialization, and thereby
+avoids its induced numerical errors. The edge refinement method also allows
+the use of more general and efficient initialization of the LSF. In its numerical
+implementation, relatively large time steps can be used in the finite difference
+scheme to reduce the number of iterations, while ensuring sufficient
+numerical accuracy. Based on this procedure, the proposed EACMLSF
+algorithm identifies the accurate ROIs in the image. The identified ROIs
+images are submitted to the visual feature extraction method. The proposed
+EACMLSF algorithm has been tested with mammogram images and
+compared with the existing SBGFRLS (Zhang et al 2010) and DRLSE (Li et
+al 2010), two classical contour methods. The implementations of SBGFRLS
+and DRLSE are available in the Matlab software (Zhang et al 2010; Li et al
+2010). The classification accuracy of the proposed EACMLSF algorithm
+tested using the Na ve Bayes (John & Langley 1995) and C4.5 (Quinlan
+1993) classification algorithms, and IDEA (Ribeiro et al 2009) method. The
+classification accuracy of the proposed EACMLSF algorithm tested and
+shows the higher values of sensibility (up to 93.77%), accuracy (up to
+
+64
+93.03%), and specificity (up to 68.09%) and it also presents the smallest error
+rates: false positive (up to 31.91%) and false negative (up to 6.23%) for the
+Client dataset. The results testify that the OrPMEDe and EACMLSF
+algorithms are well suited to favor the identification of ROIs in the medical
+image. The region of interest identification framework has more confidence
+and improves the accuracy and speed of the overall diagnostic process. The
+detailed explanation and experimental set up presented in the Chapter 4.
+3.2.2.3 Visual feature extraction
+The next important step in intelligent medical image analysis is
+visual feature extraction, which extracts the texture features in the region of
+interests image. In this research, a new fusion design framework, called
+VS3TFe is presented. The VS3TFe fusion design framework contains four
+feature extraction methods: (i) OrPTFe, (ii) S3OrPTFe, (iii) BDOrPTFe, and
+(iv) G2LCPTFe. The proposed VS3TFe fusion design method extracts 1037
+dimensional texture features from the ROIs image.
+The proposed OrPTFe is an efficient texture feature extraction
+algorithm, that is based on the OPM. A set of orthogonal feature components
+such as DC energy coefficiency, AC edge coefficients and AC texture
+coefficients are extracted from the ROIs image, based on the polynomials 
+operators. The algorithm OrPTFe considers only AC texture coefficients and
+excludes the DC energy coefficiency and the AC edge coefficients. The
+extracted AC texture coefficients are then taken as an average of (3 3) sub
+block of the region of interest image. Based on this procedure, the OrPTFe
+algorithm extracts one AC texture coefficient as a texture feature per (3 3)
+mask, and organizes these into feature vectors. This method produces a
+feature vector of 113 elements per (16 16) image and organizes them into
+feature vectors. The resultant 113 texture features are represented as an image
+for the diagnosis of the medical image.
+
+65
+The proposed S3OrPTFe is an efficient subband statistical and
+spectral texture feature extraction algorithm, that is based on the OPM. The
+OPs coefficients based multiresolution representation, is an effective method
+to extract statistical and spectral features from the region of interests image.
+The high coefficients of the OPs feature components are obtained from
+ij
+the region of interests images, and reordered to provide image subbands in a
+multiresolution decomposition like structure. Based on the above procedure
+the algorithm S3OrPTFe computes the statistical and spectral properties, such
+as mean , variance 2 , standard deviation and spectral energy
+k k k
+ E from the S ,S ,S , ,S subband coefficients per (4 4) mask and
+k 0 1 2 6
+organizes them into feature vectors. This method produces a feature vector of
+448 elements per (32 32) image and organizes them into feature vectors. The
+resultant 448 texture features are represented as an image for the
+classification of the medical image.
+The proposed BDOrPTFe is an efficient texture feature extraction
+method, based on the classical Tchebichef (Mukundan et al 2001),
+Krawtchouk (Yap et al 2003), and Hahn polynomials (Zhou et al 2005; Yap et
+al 2003; Zhu et al 2010). The BDOrPTFe method includes three feature
+extraction models, such as the Tchebichef Krawtchouk Orthogonal
+Polynomials based Texture Feature (TKOrPTFe), Tchebichef Hahn
+Orthogonal Polynomials based Texture Feature (THOrPTFe), and
+Krawtchouk Hahn Orthogonal Polynomials based Texture Feature
+(KHOrPTFe). A set of bivariate discrete orthogonal feature components such
+as DC energy coefficiency, AC edge coefficients and AC texture coefficients
+are extracted from the ROIs image, based on the bivariate discrete orthogonal
+polynomials of size n n . The proposed BDOrPTFe method considers only
+the AC texture coefficients, and excludes the DC energy coefficiency and AC
+
+66
+edge coefficients per n n sub block of ROIs image. Based on this
+procedure, the proposed BDOrPTFe method extracted four AC texture
+coefficients as texture features per (3 3) mask. For each matrix, the 3 features
+(TKOrPTFe, THOrPTFe, and KHOrPTFe) of 112 elements are calculated.
+This method produces a feature vector of 336 elements per (16 16) matrix
+and organizes them into feature vectors. The resultant 336 texture features are
+represented as an image for the diagnosis of the medical image.
+The G2LCPTFe is an efficient gradient texture feature extraction
+method, that is based on the GLCMs, as reported by Haralick et al 1973 and
+Felipe et al 2003. To perform feature extraction, a co-occurrence matrix of the
+image under analysis is generated. The co-occurrence matrix M d, is a
+square matrix, whose elements correspond to the relative frequency of
+occurrences of two gray-level pixels i and j values, separated by a certain
+pixel distance d in the orientation. First, the gray-levels of the images are
+reduced to 16. Co-occurrence matrices are calculated for the directions of
+( =0 , 45 , 90 , and 135 ), and for the distances ( =1, 2, 3, 4, and 5). Then
+the proposed G2LCPTFe method generates one gradient vector from the co-
+occurrence matrix, whose indices represent the values of i j (i and j are
+also indices of the co-occurrence matrix), and whose content is the sum of the
+amount of occurrences of the elements with the same values of i j in the
+co-occurrence matrix. Twenty matrices of (16 16) integer elements are
+produced per image. For each matrix, the 7 features (Step, Contrast, Energy,
+Entropy, Homogeneity, 3rd Order Moment, and Inverse contrast) are
+calculated. This method produces a feature vector of 140 elements per
+(16 16) image and organizes them into feature vectors. The resultant 140
+texture features are represented as an image for the classification of the
+medical image.
+
+67
+The proposed VS3TFe fusion design method has been tested with
+mammogram image, and compared with the existing FC24 (Clausi & Deng
+G24
+2005), and GLCPs (Haralick et al 1973), two classical texture feature
+extraction methods. The implementations of FC24, and GLCPs based texture
+G24
+feature methods are available from the Matlab software (Clausi & Deng 2005,
+and Haralick et al 1973). The classification accuracy of the proposed VS3TFe
+fusion method tested and shows the higher values of sensitivity (up to 97.3%),
+accuracy (up to 95.74%), specificity (up to 90%) and it also presents the
+smallest error rates: false positive (up to 10%) and false negative (up to 2.7%)
+for the mini-MIAS dataset. The results testify that the proposed VS3TFe
+fusion design method is well suited in favor of the extraction of texture
+features in the ROIs image. The proposed method brings more confidence,
+and improves the accuracy and speed of the overall diagnosis process. The
+detailed explanation and experimental setup presented in the Chapter 5.
+3.2.2.4 Feature Selection and Discretization
+The extracted 1037 dimensional texture features from each ROIs
+image is submitted to the feature selection and discretization algorithm. In
+this research, a novel supervised algorithm, called NANO is presented.
+NANO is a filter based supervised feature selection and discretization
+algorithm. The proposed algorithm solves two problems, namely, feature
+discretization and selection in a single step. An important reduction of
+irrelevant items to be mined is achieved with the proposed NANO algorithm
+to select the relevant features based on the average global inconsistency and
+average global cut point measures, speeding up the whole framework. Since
+the number of inconsistencies of the features is a factor that contributes more,
+to disturbing the learning algorithm, discarding the most inconsistent
+attributes, contributes to improve the accuracy and speed up the mining and
+learning algorithms. For consistency, the performance criteria are the
+
+68
+classification rates of the classification problems and, the number of selected
+features is compared when the testing results are similar among the three
+feature selection algorithms. The proposed NANO algorithm has been tested,
+using mammogram image features and compared with the existing feature
+selection techniques, namely, PreSAGe (Ribeiro et al 2008), StARMiner
+(Ribeiro et al 2009), and ReliefF (Robnic-Sikonja & Kononenko 2003).
+PreSAGe and StARMiner are implemented in the companion software of
+Ribeiro et al 2008 and Ribeiro et al 2009. The implementation of ReliefF is
+available in the Weka machine learning software (Robnic-Sikonja &
+Kononenko 2003). PreSAGe, StARMiner and ReliefF are included in the
+benchmarks because these three methods are specifically designed for the task
+of filter based feature selection, which serve as good benchmarking
+candidates. The classification accuracy of the proposed NANO algorithm
+tested and shows the higher values of sensitivity (up to 97.93%), accuracy (up
+to 96.79%), specificity (up to 81.82%) and it also presents the smallest error
+rates: false positive (up to 18.18%) and false negative (up to 2.07%) for the
+BI-RADS dataset (D Orsi 1998). The results testify that the proposed NANO
+algorithm is well suited to favor the data discretization and feature selection
+in the visual features. The proposed algorithm brings more confidence, and
+improves the accuracy and speed of the overall diagnosis process. The
+detailed explanation and the inferences are presented in the Chapter 5.
+3.2.2.5 Intelligent image rule mining and classification
+The consistent visual features from the feature selection and
+discretization algorithm are submitted to the I2RMC framework. The
+proposed I2RMC framework contains three phases: (i) Data pre-processing,
+(ii) Representative association rule mining, and (iii) Medical image
+classification. In the data pre-processing phase, the I2RMC framework
+presents a new method, called the DDE. The proposed DDE method extracts
+
+69
+dense data over voluminous transactional datasets, based on the density
+parameter.
+In the representative association rule mining phase, the I2RMC
+framework introduces two new algorithms, called the BDFP-Tree and the
+BDFP-Growth. The proposed BDFP-Tree is an efficient tree data structure
+algorithm, that constructs the BDFP-Tree with the help of a specialized
+memory management system that caters to the needs of the RARM. First, the
+proposed algorithm involves the construction of a density frequent pattern
+tree only in the allocated portion of the primary memory. Second, if at any
+point the structure grows out of the allocated memory quota, it is forced to be
+partially saved on the secondary memory. The proposed BDFP-Tree
+algorithm is validated with a real (medical image) transaction data set in the
+task of tree construction, and compared with the existing three tree
+constructing techniques FP-Tree (Han et al 2000), Apriori-TFP-Tree (Coenen
+et al 2004) and DFP-Tree (Chu et al 2010). The proposed BDFP-Growth is an
+efficient closed dense frequent pattern mining algorithm, based on BDFP-
+Tree and specialized memory management technique. The proposed BDFP-
+Growth algorithm mines the closed dense frequent patterns, using only a
+bounded portion of the primary memory, while optimizing the disc I/O in a
+spatially and temporally conscious way. This gives the opportunity to assign
+other parts of the main memory to other tasks, to run concurrently with the
+main mining task. The algorithms BDFP-Tree and BDFP-Growth are capable
+of mining representative association rules from the huge transactional
+database, irrespective of its size and without relying on the underlying VMM.
+The BDFP-Growth algorithm is validated with real (medical image)
+transaction data sets in the task of mining representative association rules and
+compared with the existing FP-Growth (Han et al 2000), Apriori-TFP-Growth
+(Coenen et al 2004) and BFP-Growth (Adnan & Alhajj 2011) algorithms. The
+proposed RARM module has been tested using consistent image transactions
+
+70
+from reputed databases and computed mining efficiency. The results testify
+that the proposed RARM method is well suited in favor of mining
+representative association rules in the bounded portions of the primary
+memory. The proposed method brings more confidence, and improves the
+accuracy and speed of the overall diagnosis process. The detailed explanation
+and illustrations of results are listed in the Chapter 6.
+In the medical image classification phase, the proposed I2RMC
+framework introduces a new algorithm, called AMIDE. The proposed
+supervised classification algorithm diagnosis a new image based on the test
+feature vectors and representative association rules. The AIMIDE algorithm
+gives the diagnosis reports to the experts about the test image. The AMIDE
+algorithm has an important property that makes it unique; it assigns multiple
+keywords per image to suggest a diagnosis with high values of accuracy. The
+diagnoses reports are composed of a set of keywords. The proposed IMIDx
+method shows the result of higher values of sensitivity (up to 99.75%),
+accuracy (up to 99.39%), specificity (up to 84.62%) and it also presents the
+smallest error rates: false positive (up to 15.38%) and false negative (up to
+0.25%) for the Client dataset. The overall experimental setup for the proposed
+IMIDx framework and results are presented in the Chapter 6.
+3.3 EXPERIMENTAL RESULTS
+In this section, we present the performance measure, used in this
+thesis, and a description of the datasets used for experiments by the proposed
+IMIDx method. The proposed IMIDx framework has been implemented in
+the Matlab and Java platforms, and all the experiments have been conducted
+in the Central Processing Unit (CPU), which has a relatively current
+configuration with Intel Core i5 (4th generation) 4200U 2.6-GHz processor,
+1TB 5400 RPM SATA hard drive, and 4 GB of DDR3 RAM running 64-bit
+Windows-8.1 professional platform.
+
+71
+3.3.1 The Performance Measures
+We have performed several experiments to validate the
+proposed IMIDx method. The first set of experiments aim at evaluating the
+RACMLSF method, and the OrPMEDe and EACMLSF algorithms in favour
+of accurate identification of region of interests in the medical image. First, we
+measure the classification accuracy of the RACMLSF method in the task of
+the extraction of the AOI in the image. We use measures of accuracy,
+sensitivity, specificity, false positive rate, and false negative rate in
+suggesting the diagnosis of medical images. The measures are described in
+(3.1) (3.5).
+TP TN
+Accuracy (3.1)
+TP TN FP FN
+TP
+Sensitivity (3.2)
+TP FN
+TN
+Specificity (3.3)
+TN FP
+FP
+False Positive Rate (3.4)
+FP TN
+FN
+False Nagative Rate= (3.5)
+FN TP
+where TP, TN, FP and FN are respectively the number of true positive
+cases (abnormal cases correctly classified), the number of true negative cases
+(normal cases correctly classified), the number of false positive cases (normal
+cases classified as abnormal by the method), and the number of false negative
+cases (abnormal cases classified as normal by the method). Accuracy
+
+72
+measures the ability of the proposed method to correctly classify the cases.
+Accuracy is the proportion of the correctly diagnosed cases to the total
+number of cases. Sensitivity measures the ability of the method to identify
+abnormal (positive) cases. Sensitivity is the measure of how reliable a system
+is at making positive identifications; in other words, correctly identifying that
+which is inspected as being specifically that which is sought. A highly
+sensitive system will recognize what it is looking for, most of the time, and
+rarely produces a false negative. Specificity measures the ability of the
+method to identify normal (negative) cases. Specificity is a measure of how
+well a system can make a negative identification, or indicate when something
+inspected is not what is being sought, but something else.
+Second, we apply the maximizing Signal-to-Noise Ratio (SNR)
+performance measures to the OrPMEDe algorithm for the task of accurate
+detection of the region edges in the medical image. Based on the image
+intensity distributions, measurements of SNR for the images were obtained.
+The SNR measurement is computed as
+
+SNR GM (3.6)
+
+AIR
+where is the mean of the Gray Matter (GM) and is the standard
+GM AIR
+deviation of the air.
+Finally, we measure the efficiency of the EACMLSF algorithm in
+the task of identification of the region objects in the mammogram image. To
+study the efficiency of the edge based region of interests identification task
+performed by the EACMLSF algorithm in addition to the visual inspection,
+we evaluate the boundary region detection method numerically, using the
+Hausdorff distance and the probability of error .
+e
+
+73
+ P O P B O P B P O B (3.7)
+e
+where P O is the priori probability of the objects and P B is a background
+in the images. P B O is the probability of error in classifying objects as
+background and vice versa (Somkantha et al 2011).
+The second set of experiments aim at evaluating the VS3TFe fusion
+design method in the task of visual feature extraction. To measure the
+accuracy of the extracted texture feature by the VS3TFe fusion design
+method, the proposed method uses the measures of accuracy, sensitivity,
+specificity, false positive rate, and false negative rate in suggesting the
+diagnosis of medical images.
+The third set of experiments aim at evaluating the NANO algorithm
+in the task of feature selection and discretization of continuous features. To
+measure the effectiveness of the feature selection task performed by the
+NANO algorithm, the proposed method employed an approach based on the
+well-known P&R graphs (Baeza-Yates & Ribeiro-Neto 1999). The measures
+of precision and recall are defined as
+TRS
+Precision (3.8)
+TS
+TRS
+Recall (3.9)
+TR
+where TR is the number of relevant images in the data set; TRSis the number
+of relevant images in the query result; and TS is the number of images in the
+query result. Considering the size of the data set, K nearest neighbour
+ K NN queries are applied to the image data set. A K NN query is a
+
+74
+similarity search performed by comparing the feature vectors, using a
+distance function to quantify how close (or similar) each pair of vectors is. An
+example of the K nearest neighbour query is given the mammogram of
+Jane Doe (query center), find the five images most similar to it. As a rule of
+thumb, for analyzing P&R graphs, the closer the curve is to the top of the
+graph, the better the retrieval technique. In the first experiment, we have
+asked K NN queries, varying from one up to the data set size, taking the
+query centers randomly. For each executed query, the values of precision and
+recall are calculated. The average of the precision values is obtained for each
+interval, and 10% of the recall values are taken to plot the graph. We
+employed the Euclidean distance as the similarity measure between two
+feature vectors.
+The fourth set of experiments aim at evaluating the BDFP-Tree and
+BDFP-Growth algorithms for the task of mining the representative
+association rule over voluminous transaction data sets. To measure the
+effectiveness of the RARM task performed by the BDFP-Tree and BDFP-
+Growth algorithms, the proposed method employed an approach, based on the
+well-known support and memory usage graphs.
+The final set of experiments aim at evaluating our whole approach,
+by applying the pipeline of the proposed IMIDx method to analyse medical
+images. We also measured the accuracy of the diagnoses reports generated by
+the proposed method, comparing them with the diagnoses given by
+specialists, and the results of tissue biopsy among the Na ve Bayes (John &
+Langley 1995), and C4.5 (Quinlan 1993) classification algorithms, and IDEA
+(Ribeiro et al 2009) method. To further evaluate the classification
+performance of the proposed IMIDx framework, we use the measures of
+
+75
+accuracy, sensitivity, specificity, false positive rate, and false negative rate in
+suggesting the diagnosis of the medical images.
+3.3.2 Datasets Discretion
+A total of 322 images from mini-MIAS, 472 images from BI-
+RADS, and 4959 images from Client images were used to test the accuracy of
+the proposed IMIDx method.
+3.3.2.1 The mini-MIAS dataset
+The dataset mini-MIAS (Suckling et al 1994) used in our
+experiments is taken from the Mammographic Image Analysis Society
+(MIAS). It consists of 322 images, and belongs to three big categories:
+normal, benign and malignant. There are 208 normal images, 63 benign and
+51 malignant, which are considered abnormal. In addition, the abnormal cases
+are further divided into six categories: micro calcification, circumscribed
+masses, speculated masses, ill-defined masses, architectural distortion and
+asymmetry. All the images also include the locations of any abnormalities
+that may be present. The existing data in the collection consists of the location
+of the abnormality (like the center of a circle surrounding the tumor), its
+radius, breast position (right or left), type of breast tissues (fatty, fatty-
+glandular and dense) and tumor type if exists (benign or malign). All the
+mammograms present the medio-lateral oblique view. A total of 140 images
+of 63 benign, 51 malignant and 26 normal images are considered to train and
+test the proposed IMIDx framework.
+The dataset is divided into two sets: the training set, composed of
+93 images (67% of mini-MIAS dataset) and the test set, composed of 47
+images (33% of mini-MIAS dataset).
+
+76
+3.3.2.2 The BI-RADS Dataset
+The dataset BI-RADS (D Orsi 1998) consists of 446 abnormal
+images and 26 normal images taken from mammograms collected from the
+breast imaging-reporting and data system of the Department of Radiology,
+University of the Vienna, available at http://www.birads.at. Each image in BI-
+RADS has a diagnosis composed of three main parts.
+ Morphology: Mass (Circumscribed, Indistinct, Speculated),
+Architectural Distortion, Asymmetrical Density, Calcifications
+(Amorph, Pleomorph, Linear, Benign).
+ BI-RADS: Six levels (0-5), and
+ Histology: Benign Lesions (Breast tissue, Cyst, Calcifications,
+Ductal hyperplasia, Fibrosis, Fibroadenoma, Fatty tissue,
+Haematoma, Harmartomo, Lymphangioma, Lymphatic node,
+Mastitis, Mastopathia, Papilloma, Sclerosing adenosis and
+Scar); High-risk Lesions (Atypical ductal hyperplasia, Lobular
+carcinoma in situ, Phyllodestumor and Radial scar); and
+Malignant Lesions (Ductal carcinoma in situ, Invasive ductal
+cancer, Invasive lobular cancer, Invasive tub. Cancer and Muc.
+cancer).
+The BI-RADS categorization was developed by the American
+College of Radiology, to standardize the mammogram reports and
+procedures. The BI-RADS categorization is summarized in Table 3.1.
+
+77
+Table 3.1 BI-RADS assessment categorization
+Category Description
+0 Need Additional Imaging Evaluation.
+1 Negative.
+2 Benign Finding.
+Probably Benign Finding. (Less than 2% Malignant) Short
+3
+Interval Follow-Up Suggested.
+Suspicious Abnormality. (2-95% Malignant) Biopsy Should Be
+4
+Considered.
+Highly Suggestive of Malignancy. (Greater than 2% Malignant)
+5
+Appropriate Action Should be Taken
+The dataset is divided into two sets: the training set is composed of
+316 images (67% of BI-RADS dataset), and the test set is composed of 156
+images (33% of BI-RADS dataset).
+3.3.2.3 The Client dataset
+This study includes screening mammograms interpreted by three
+experienced radiologists at Medical Colleges and Hospitals, Chennai,
+Tamilnadu, India, between May 9, 2009 and April 31, 2014. Each of the three
+radiologists, two with 25 and 20 years of clinical experience, and the other
+with fellowship training in breast imaging and 6 years of clinical experience,
+accumulated 2 months of clinical experience with the IMIDx system used in
+this study before enrolling patients. This study was performed under an
+institutional review board approved protocol.
+During the 60-month study period, a total of 15,916 asymptomatic
+women undergoing screening mammography and IMIDx evaluation were
+enrolled in the protocol. Standard screening guidelines were used, and high-
+
+78
+risk patients between the ages of 35 and 40 years were encouraged to undergo
+screening. Patients with a history of breast carcinoma were accepted into the
+study, as long as they had been disease-free for 5 years.
+A total of 4959 mammogram images of 4835 (97.5%) bilateral and
+124 (2.5%) unilateral mammograms were obtained, with a standard two-view
+evaluation of each breast performed by a mammography-certified radiology
+technologist. All were imaged using Instrumentarium Performa or Diamond
+conventional film-screen systems. The mammograms were subsequently
+digitized and analyzed by the IMIDx framework. A total of 4959 images of
+1289 (26%) benign, 3570 (72%) malignant and 100 (2%) normal images were
+considered to train and test the proposed IMIDx framework. The dataset was
+divided into two sets: the training set composed of 3323 images (67% of
+Client dataset), and the test set composed of 1636 images (33% of Client
+dataset).
+For the training, the proposed IMIDx framework took 3732 (the
+3631 abnormal and the 101 normal) cases from the 93 (the 76 abnormal and
+the 17 normal) mini-MIAS, 316 (the 299 abnormal and the 17 normal) BI-
+RADS, and 3323 (the 3256 abnormal and the 67 normal) Client datasets.
+During the test phase, the experts evaluated the IMIDx prototype with 47 (the
+38 abnormal and the 9 normal) cases from the mini-MIAS, 156 (the 147
+abnormal and the 9 normal) cases from the BI-RADS, and 1636 (the 1603
+abnormal and the 33 normal) cases from the Client datasets. All the images
+are used in the IMIDx research of sizes (16 16) to (256 256) with the grey
+values in the range of 0-255.
+
+79
+3.3.2.4 The Synthetic dataset
+The dataset Synthetic Data (SynD) used in the proposed
+experiments have been generated from the International Business Machines
+(IBM) Quest synthetic data generator (Agrawal et al 1996). The maximal
+transaction length data is 100, and the maximal size of the potentially
+frequent itemset is 100K. The dataset SynD has relatively dense database with
+the transaction length of 100, and the number of different items is 100K.
+SynD has ten million transactions occupying 4.53 GB sparse database over
+100K items.
+3.4 CONCLUSION
+In this chapter, a new IMIDx diagnostic framework for facilitating
+the classification of medical images has been presented. The proposed IMIDx
+framework is feasible to be implemented with the available software, and can
+be valuable when medical images contain exposure or outcome information
+for breast cancer research. The proposed IMIDx framework is well-suited to
+perform the task of suggesting diagnosis for medical images. This enhances
+and brings more confidence to the diagnosing process.

@@ -1,0 +1,575 @@
+60
+CHAPTER 4
+PARTICLE SWARM OPTIMIZATION - BASED
+CONTROLLER DESIGN
+4.1 INTRODUCTION
+Over the past decades, many techniques have been developed for the
+LFC problem. Some of the techniques have been proposed for the design of
+state feedback controllers based on linear optimal control theory (Aldeen &
+Trih 1994); robust controller (Bevrani & Hiyama 2008); adaptive controller
+(Zribi et al 2005) and state adaptive controllers (Kazemi & Menhaj 2003)
+which involve large computational burden and time. Also, many of the
+proposed techniques are based on the tuning of proportional and integral (PI)
+or proportional, integral and derivative (PID) controllers only. In conventional
+tuning methods, such as Ziegler-Nichols and Cohen-Coon, the controllers are
+tuned based on trial-error approaches. The obtained gain values of these
+controllers may not be suitable in some operating conditions due to the
+complexity of the power systems such as nonlinear load characteristics and
+variable operating points. Hence an efficient way to obtain the optimal gain
+values of the secondary controller will be required.
+From the literature survey it was found that the optimal gain values
+have been obtained by minimizing the integral of the squared error criterion
+(ISE) suggested by Janardan et al (2009). In such methods, sequential
+
+61
+optimization is used where one parameter is optimized at a time using ISE
+criterion keeping the other parameters fixed and then repeating this operation
+for every other parameter in turn to complete the iterations of optimization
+procedure. By this way several iterations are made to determine the solution
+which provides the overall minimum value of ISE criterion. This solution is
+considered as the optimum solution for that particular parameter. When the
+number of parameters to be optimized increased, this conventional technique
+for optimization is not the desirable one. In LFC problem, there should be a
+sudden feedback to restore the frequency to its reference value, hence the fast
+response of the controller should be considered as the main factor. While
+considering all these factors, efficient algorithms such as Genetic Algorithm
+(GA), Particle Swarm Optimization (PSO), Bacteria Foraging Optimization
+(BFO) and Artificial Bee Colony (ABC) algorithm were suggested by Abdel-
+Magid & Dawoud 1996; Sharifi et al 2008; Janardan et al 2009 and Haluk
+Gozde et al (2012) to tune the parameters of PI and PID controllers.
+From the survey report it was found that PSO algorithm provides
+improved performance irrespective of size and nonlinearity of the problem. It
+is faster in run time (Oh et al 2011; Yazm n et al 2013) and can easily converge
+to the optimal solution in many problems where most analytical methods fail
+to converge. By considering those findings, PSO algorithm is proposed in this
+work to find the optimum gain values of the PID controller. In this chapter, PID
+controller is included as a secondary controller in single source multi area
+interconnected power system, and the optimal gain values are obtained using
+ZN, GA and PSO. The performance of those optimal gain controllers are
+compared under load disturbance condition.
+
+62
+4.2 PERFORMANCE INDEX
+The objective of this proposal is to improve the transient response of
+the proposed system under varying load conditions. The transient response can
+be improved by means of minimum undershoot, minimum overshoot and fast
+settling time of area frequency and tie-line power variations. This is achieved
+through the optimum gain values of PID controllers, which are obtained by the
+application of PSO algorithm. For any optimization problem, the best solution
+to be obtained is based on the value of performance index. In this proposal, the
+performance index can be defined by the Integral of Time weighted Absolute
+Error (ITAE) of the frequency deviations of both area and tie-line power
+variations. The performance index is termed as objective function (J). Hence,
+the objective function J is set to be
+
+ ( , , ) = (| |+| |+ | |) (4.1)
+ 0 1 2 1,2
+In this work, the solutions (K , K & K ) which provides the
+Pi Ii Di
+minimum value of ITAE with less overshoot and fast settling time will be
+considered as the optimum solution.
+4.3 GENETIC ALGORITHM
+Genetic Algorithms were initially developed by Bremermann (1958)
+but popularized by Holland (1962) who applied GA to formally study
+adaptation in nature for the purpose of applying the mechanisms in computer
+science leading to the development of schema theorem (Holland 1975). The
+first advancement on the schema theory was by Goldberg (1989) who made the
+popular supposition known as the Building Block Hypothesis that crossover is
+the major source of Genetic Algorithm performance. An implementation of
+
+63
+genetic algorithm begins with a population of chromosomes (Goldberg 1989;
+Davis 1991). The major steps involved are the generation of population of
+solutions, the application of genetic operators, finding the objective function
+value and fitness function. There are four genetic operators such as selection,
+reproduction, crossover and mutation. In nature, the individual can have better
+survival traits that will survive for a longer period of time. This, in turn,
+provides it a better chance to produce offspring with its genetic material.
+Therefore, after a long period of time, the entire population will consist of lots
+of genes from the superior individuals and fewer from the inferior individuals.
+In a sense, the fittest survived and the unfit died out. This force of nature is
+called natural selection. Changes occur during reproduction. The chromosomes
+from the parents exchange randomly by a process called crossover. Therefore,
+the offspring exhibit some traits of the father and some traits of the mother. A
+rare process called mutation also changes some traits.
+4.3.1 Real Coded GA
+An important characteristic of genetic algorithm is the coding of
+variables that describes the problem. The most common coding method is to
+transform the variables into a binary string form or in vector form. The real
+coded genetic algorithm (RCGA) emphasizing on the coding of the variables
+with floating point representation was introduced and proved to have
+significant improvements on the computation speed and precision (Gen
+&Cheng 2000; Goldberg 1991). The use of floating-point numbers in the GA
+representation has a number of advantages over binary encoding. The
+efficiency of the GA gets increased as there is no need to encode / decode
+the solution variables into the binary type.
+
+64
+4.3.2 Variable Representation
+In GA terminology, each chromosome is considered as the solution
+vector to the optimization problem. Chromosomes are made of discrete units
+called genes. The chromosomes consisting of PID parameters in both areas are
+represented as their genes. The population size for the chromosome is chosen
+as 50. The solution vectors are represented by K , K , K , K , K and K
+P1 I1 D1 P2 I2 D2
+with the following constraints:
+ ; ; 
+
+The limits of solution vectors are:
+K = -10 to 10; K = -5 to 5; K = -5 to 5
+Pi Ii Di
+4.3.3 Evaluation of Fitness Function
+Evaluation of the individuals in the population is accomplished by
+calculating the objective function of the problem using the parameter set. The
+result of the objective function is used to calculate the fitness value of the
+individual. Fitter chromosomes have higher probabilities of being selected for
+the next generation. For maximization problem, the fitness function is a
+reciprocal of the performance criterion as mentioned in Equation (4.1). Hence,
+the objective function (J) as given by Equation (4.1) is transformed into a fitness
+function to be maximized as follows
+1
+ = (4.2)
+
+1+ 
+For designing the controller, Integral of time weighted Absolute
+Error (J), as shown in Equation (4.1), is treated as the cost function (F ).
+cost
+
+65
+4.3.4 Genetic Operators
+The genetic operators involved are selection, crossover and mutation.
+Selection is a method of choosing an individual from the population based on
+the fitness function value which will survive and move on to the next
+generation. In this work, tournament selection is applied for selection. In this
+method, a group of individuals are randomly selected from the population. The
+individuals in this group are then compared with each other, and the individual
+with the least objective function (J) among the group will become the selected
+individual (Mitchell 1999). The cross over operator manipulates a pair of
+individuals (called parents) to produce two new individuals (called offspring
+or children) by exchanging corresponding segments from the parents coding
+(Donde et al 2001).
+The choice of cross over and mutation probability is known to
+critically affect the behavior and performance of GA. The crossover rate
+controls the capability of GA in exploiting a located hill to reach the local
+optima. The higher the crossover rate, the quicker exploitation proceeds. The
+mutation rate controls the speed of GA in exploring a new area (Goldberg
+1989). Typical values of cross over probability are in the range 0.5 to 1.0, while
+typical values of mutation probability are in the range 0.001 to 0.1(Wen Yang-
+Lin et al 2003). In this work, by trial and error method the cross over and
+mutation probability are selected within the range mentioned. A simple
+arithmetic crossover operator with a probability (P ) of 0.6 provides better
+c
+performance and used in this work. The mutation operator creates new
+individuals by modifying one or more of the gene values of an existing
+individual. By this way, the variability of the population is increased. A non-
+
+66
+uniform mutation with a probability (P ) of 0.06 provides better performance
+m
+and used in this work. The values of GA parameters used in this work are:
+No of variables = 6; No of generation (N) = 50; Population size (P) = 50; Cross
+over probability (P ) = 0.6; Mutation probability(P ) = 0.06.
+c m
+4.3.5 Implementation of GA
+GA has been run with its parameters to meet the convergence
+condition. The algorithm is implemented based on random selection of the
+variables within their searching range mentioned in 4.3.2 for the given objective
+function (J). After the implementation of GA operators, the objective function
+(J) is evaluated for each generation and the convergence condition is verified.
+If maximum number of generations is reached and also there are no changes in
+the performance index value, then the algorithm is terminated. The
+convergence curve of GA is shown in Figure 4.1.
+Figure 4.1 Convergence of GA
+
+67
+From figure 4.1 it is observed that, the objective function ( ITAE)
+has been minimized to the value of 0.186 by GA PID controller. This value has
+reached at 23rd generation after that there is no changes in the objective function
+value. The same procedure is repeated up to 50 generations and found that there
+is no changes in the objective function value. The corresponding PID controller
+parameters has been selected as optimal parameter values of GA PID controller.
+In GA, the individual is selected based on random selection from
+the entire population. In order to find the best solution, 20 individual runs with
+50 iterations in each run are performed and the obtained solutions are presented
+in Table 4.1.
+Table 4.1 Best solutions based on GA
+Sl. No. K K K K K K ITAE
+P1 P2 I1 I2 D1 D2
+1 5.234 5.451 1.123 1.287 0.956 1.003 0.965
+2 5.103 5.112 1.235 2.104 1.156 1.319 0.285
+3 4.623 4.234 1.453 1.478 1.725 0.673 1.004
+4 5.189 4.564 1.623 1.287 1.178 0.887 0.186
+5 4.342 5.125 1.834 1.565 0.783 0.945 0.875
+6 4.872 5.614 2.352 2.037 1.195 1.732 0.967
+7 5.718 3.233 1.387 1.654 0.854 0.967 0.455
+8 5.007 5.116 1.529 1.905 1.162 1.525 1.012
+9 5.189 4.564 1.623 1.287 1.178 0.887 0.186
+10 5.103 5.112 1.235 2.104 1.156 1.319 0.285
+11 5.062 4.501 1.715 1.182 1.103 0.915 0.245
+12 5.062 4.501 1.715 1.182 1.103 0.915 0.245
+13 5.215 4.692 1.923 1.514 1.285 0.927 0.378
+14 4.534 5.002 1.654 1.007 0.865 1.256 0.742
+15 4.679 4.927 1.758 1.121 0.943 1.103 0.897
+16 5.324 4.003 2.102 1.652 1.008 0.951 0.723
+17 4.817 4.725 1.926 1.837 1.253 1.032 0.982
+18 5.545 3.782 2.743 1.786 0.996 0.875 0.543
+19 4.672 3.521 1.543 1.624 1.114 1.025 0.623
+20. 4.815 5.125 1.326 1.215 1.815 1.176 1.451
+
+68
+From Table 4.1 it is found that, among 20 individual runs the
+parameters of controller are different for each individual run. For each set of
+value the objective function (ITAE) is evaluated. The objective is to minimize
+the objective function (ITAE) value. From the entries in table 4.1, it is
+evidenced that 4th and 9th entries have the same least value of objective function
+(J) with the same parameter values and is treated as the best optimum solution.
+4.4 PARTICLE SWARM OPTIMIZATION ALGORITHM
+Particle Swarm Optimization (PSO) is a population - based stochastic
+optimization algorithm developed by Eberhart and Kennedy in 1995. It is
+inspired by the social behaviour of bird flocking or fish schooling. In this
+algorithm, each bird is introduced as a particle and all the particles form a group
+or swarm. In PSO, the term particles refers to population members (solutions)
+which are mass-less and volume-less and are subject to velocities and
+accelerations towards a better mode of behavior (Yamille et al 2008). Each
+particle is represented by two vectors X and V which indicate the location and
+i i
+velocity of the particle respectively. The position of each particle at a particular
+time is considered as a solution to the problem at that time. Then, to find the
+best position (the best solution) at each time, the particles fly around the search
+area and changes their speed and position. In a physical d-dimensional search
+space, the position and the velocity of individual ith particle are represented by
+the following vectors (Eberhart & Kennedy 1995).
+X = [x1,x2, .. .,xd ]
+i i i i
+V = [v1,v2, . ..,vd] (4.3)
+i i i i
+The best location of a particle is the position which provides the
+lowest objective value (J) to that particle.
+
+69
+Let pbest = [pbest1, pbest2, ------ pbestd] is the best position yielding
+i i i i
+the best fitness value for the ith particle; and gbest = [gbest1, gbest2, ------
+i i i
+gbestd] is the global best position in the whole swarm population.
+i
+4.4.1 Updating Position and Velocity
+The PSO algorithm update the velocity and position of the particles
+by the using the following equations (Liang et al 2006):
+d(k+1) d(k) d(k) d(k)
+V = W(V )+c (rand1)(pbest X )+
+i i 1 i i
+d(k) d(k)
+c (rand2)(gbest X ) (4.4)
+2 i i
+d(k+1) d(k) d(k+1)
+X = X + V (4.5)
+i i i
+where c and c are the acceleration constants which determine the relative
+1 2
+influence of cognitive and social component to update the position and the
+velocity of the particle. Ozcan &Mohan (1999) found that by an increase in the
+value of the acceleration constant, the frequency of the oscillations around the
+optimal point increases. It was suggested that the sum of acceleration constants
+should not be greater than 4. Based on this, it is proposed to be c =c =2. The
+1 2
+two random numbers are rand1 and rand2, whose values are selected within
+the range of [0, 1]. Vd(k) and Xd(k) are the velocity and the position of ith particle
+i i
+in dth dimension at kth iteration respectively. The gbestd(k) is the global best of
+i
+ith particle in dth dimension at kth iteration and pbestd(k) is the personal best of
+i
+ith particle in dth dimension at kth iteration.
+
+70
+4.4.2 Inertia Weight
+One of the main factors in PSO algorithm is the inertia weight W,
+which controls the exploration and exploitation of the search space. The inertia
+weight can be either implemented as a fixed value or can be dynamically
+changing. The dynamically changed values are applied by Eberhart & Shi 2000;
+Abido 2001 and Abido 2002. In this work, the inertia weightW is set according
+to the following equation (Bouallegue et al 2012).
+ = (
+
+ ) (4.6)
+
+where W and W are the initial and the final weights respectively. This
+max min
+parameter controls the exploration of the search space, therefore an initially
+higher value (typically 0.9) allows the particles to move freely in order to find
+the global optimum neighborhood fast. Once the optimal region is found, the
+value of the inertia weight can be decreased (usually to 0.4) in order to narrow
+the search, shifting from an exploratory mode to an exploitative mode. This
+linearly decreased inertia weight has produced good results (Shi & Eberhart
+1998). Iter is the current iteration number and Iter is the maximum iteration
+max
+number. The velocity of the particle is restricted to a certain dynamic range
+(V , V ). V is the maximum allowable velocity of the particles. If the
+max min max
+velocity of the particle exceeds V , then it is reduced to V . It is important
+max max
+to note that if the value of this parameter is too high, then the particles may be
+moved beyond a good solution. If it is too small, then the particle movement is
+restricted and it may not reach the optimal solution (Yamille et al 2008).
+The PSO parameters ranges are mentioned by Yamille del Valle et al
+2008. By trial and error method, the PSO parameters are selected within the
+specified range and used in this work. The parameter values are:
+
+71
+No of particles = 6; Particle size (P ) = 50; c = c = 2;
+s 1 2
+W = 0.9; W = 0.4; Iter = 50; V = 0.2; V = -0.2
+max min max max min
+4.4.3 Implementation of PSO
+In PSO algorithm, the particle size of P (individuals) for PID
+S
+controller parameters are generated randomly within the limit as mentioned in
+4.3.2. The position and velocity of individuals is assigned as per Equation 4.3.
+The objective function (J) is evaluated for each iteration, and the convergence
+condition is verified. After iteration, the position, velocity and weight factor of
+the particles are updated based on Equations (4.4), (4.5) and (4.6) respectively.
+After updating the position and the velocity of each particle the performance
+index is evaluated and the convergence condition is verified. The algorithm is
+also terminated when there is no significant improvement in the value of the
+performance index as shown in Figure 4.2.
+Figure 4.2 Convergence of PSO
+PSO algorithm is a population - based stochastic optimization
+algorithm. In order to find the best solution, 20 individual runs are performed
+by this algorithm and the results are presented in Table 4.2.
+
+72
+Table 4.2 Best solutions based on PSO
+Sl. No. K K K K K K ITAE
+P1 P2 I1 I2 D1 D2
+1 4.452 4.457 1.623 1.527 0.956 1.005 0.0951
+2 4.832 5.183 1.127 1.145 1.272 1.187 0.2513
+3 4.458 4.615 1.163 1.205 1.165 1.374 0.1131
+4 4.832 5.183 1.127 1.145 1.272 1.187 0.2513
+5 4.825 5.341 1.055 1.358 0.795 0.978 0.2848
+6 4.512 4.716 1.492 1.746 1.034 0.951 0.2615
+7 4.340 4.025 1.134 1.665 0.988 0.975 0.0701
+8 3.832 4.167 1.825 1.093 1.632 1.007 0.1921
+9 3.705 4.283 1.785 1.894 1.054 0.961 0.1445
+10 4.452 4.457 1.623 1.527 0.956 1.005 0.0951
+11 3.954 4.335 1.773 1.258 1.023 0.898 0.0841
+12 3.954 4.335 1.773 1.258 1.023 0.898 0.0841
+13 4.102 4.568 1.823 1.617 1.075 0.991 0.0904
+14 4.375 4.527 1.567 1.528 1.134 1.084 0.1145
+15 4.525 4.602 1.773 1.307 0.837 1.152 0.0847
+16 4.402 4.514 1.914 1.631 1.054 0.982 0.1092
+17 4.225 4.422 2.141 1.796 0.985 0.971 0.0945
+18 4.072 4.114 1.653 2.006 1.183 0.985 0.1108
+19 4.014 4.126 1.726 2.024 1.763 1.025 0.1797
+20 4.372 4.565 1.528 1.564 1.006 1.022 0.1028
+From Table 4.2 it is identified that the 7th entry is treated as the best
+optimum solution with the least value of objective function (J).
+
+73
+4.5 ROBUSTNESS ANALYSIS
+The simulation model of the single source multi area power system
+as mentioned in Chapter 3has been developed using Matlab/Simulink 7.1. Let
+the participation factor of generator unit in ith area be . The system parameter
+i
+values are given in Appendix. The nominal loading of interconnected area is
+considered as 1250 MW. The power generation scheduling and generator
+participation factors are given in Table 4.3.
+Table 4.3 Power generation schedule of control area
+Nominal Load (MW) Thermal Unit (MW) Hydro Unit (MW)
+1250 900 350
+Participation Factor 0.6746 0.3254
+The power generated by thermal unit in area 1 is increased by,
+ P = P = P ( ) = 0.1 (0.6746) = 0.0674 pu.MW.
+g11ss g21ss D1 1
+Similarly, the power generated by Hydro unit in area 2 is
+increased by,
+ P = P = P ( ) = 0.1 (0.3254) = 0.0354 pu.MW.
+g12ss g22ss D2 2
+In this work, the conventional secondary PID controller parameters
+are tuned by the well-known Ziegler-Nichols method as mentioned in
+Chapter 3. The optimal gain values of PID controller parameters were selected
+by GA and PSO, which are presented in Table 4.4.
+
+74
+Table 4.4 PID Controller parameter values
+Controller K K K K K K ITAE
+P1 P2 I1 I2 D1 D2
+ZN 3.798 3.012 1.726 1.286 0.550 0.585 1.189
+GA 5.189 4.564 1.623 1.287 1.178 0.887 0.153
+PSO 4.340 4.025 1.134 1.665 0.988 0.975 0.070
+The performance of Conventional, GA and PSO PID controllers has
+been tested on a single source multi area hydrothermal power system. The main
+objective of this work is that the PSO algorithm yields improved dynamic
+performance for the complex system when there are system parameters and
+load change frequently occur. For analysis purpose, different test cases are
+considered in the system at different load conditions. Table 4.5 shows the test
+cases which are considered on two-area interconnected hydrothermal power
+system.
+Table 4.5 Test cases on hydrothermal power system
+Parameters
+Test Case (20% change Area 1Area 2 Load conditions
+pu MW)
+Case T1 T =0.0848 Thermal Hydro 10% load increased in area 1
+12
+Case T2 B =0.654 Thermal Hydro 25% load increased in area 1
+i
+Case T3 R =2.88 Thermal Hydro 10% load increased in area 2
+i
+Case T4 Thermal Hydro 25% load increased in area 2
+Case T5 Thermal Hydro 10% load increased in both areas
+Case T6 Thermal Hydro 25% load increased in both areas
+The performance index is calculated using various controllers in the
+above mentioned test cases and is furnished in Table 4.6.
+
+75
+Table 4.6 ITAE Value at various load conditions
+ITAE VALUE
+TEST CASES
+CONV PID GA PID PSO PID
+T1 0.7453 0.1287 0.0823
+T2 0.9836 0.1973 0.1192
+T3 0.8276 0.1523 0.0712
+T4 0.8832 0.2156 0.0945
+T5 0.8155 0.1567 0.0782
+T6 0.9176 0.2512. 0.1256
+4.5.1 System Load and Parameter Changes
+Due to various factors, power system parameters are changed
+constantly and this may degrade the performance of the system. To overcome
+such difficulties, optimum gain controllers are proposed to improve the
+robustness of system against environmental and dynamical changes. For
+showing the adaptive property of the proposed PSO PID controller, the system
+parameters has been changed by 20% when the above mentioned load
+disturbances were applied. The transient response of changes in area
+frequencies and tie-line power flow under test case T1 are shown in
+Figures4.3, 4.4 and 4.5.
+
+76
+.
+Figure 4.3 Changes in F1- Test case T1
+Figure 4.4 Changes in F2- Test case T1
+
+77
+Figure 4.5 Changes in P - Test case T1
+tie
+The transient response of changes in area frequencies and tie-line
+power flow under test case T3 are shown in Figures 4.6, 4.7 and 4.8.
+.
+Figure 4.6 Changes in F1 - Test case T3
+
+78
+Figure 4.7 Changes in F2 - Test case T3
+Figure 4.8 Changes in P - Test case T3
+tie
+The transient response of changes in area frequencies and tie-line
+power flow under test case T5 are shown in Figures 4.9, 4.10 and 4.11.
+
+79
+Figure 4.9 Changes in F1 - Test case T5
+Figure 4.10 Changes in F2 - Test case T5
+
+80
+Figure 4.11 Changes in P - Test case T5
+tie
+From the transient response of the system it can be found that when
+10% load disturbance occurs in control area 1, the load frequencies deviate
+from the reference value within the range of ( -1 to 0.15 Hz) and tie-line power
+flow varies between (-0.2 to 0.6 p.u). When 10% load disturbance occurs in
+control area 2, the load frequencies deviate from the reference value within the
+range of (-2 to 0.15 Hz) and tie-line power flow varies between
+(-0.6 to 0.8 p.u). Similarly, when 10% load disturbance occurs in both areas the
+load frequencies deviate from the reference value within the range of (-1.2 to
+0.15 Hz) and tie-line power flow varies between (-0.4 to 1.2 p.u) and large
+amount of tie-line power flow takes place to meet the demand. In all the test
+conditions, the proposed PSO PID controller provides better dynamic
+performance as compared to conventional and GA PID controller.
+4.5.2 Comparison of Performance Measures
+The performance measures, such as settling time and overshoot of
+area frequencies and tie-line power flow variations offered by the proposed
+
+81
+PSO PID controller have been compared with the performance of the
+conventional and GA PID controllers. The comparison chart for settling time
+of frequency variations and tie-line power flow variations under test case T1 is
+shown in Figure 4.12.
+CONV PID GA PID PSO PID
+50 45.2 45.6
+45
+38.2
+c e40
+S
+n35 30.6
+i
+e m 30 25.4 25.4
+i T25
+20.3
+g n 20 15.6
+18.3
+i
+l t15
+t
+e
+S10
+5
+0
+Changes in F1 Changes in F2 Changes in Ptie
+Figure 4.12 Comparison chart of settling Time (Test case T1)
+The comparison chart for overshoot of frequency variations and tie-
+line power flow variations under test case T1 is shown in Figure 4.13.
+CONV PID GA PID PSO PID
+1.2
+0.18
+1 0.15
+u 0.125
+.p
+n0.8
+i
+t 0.006
+o
+o0.6 0.005
+h
+s 0.004
+r e 0.4 0.003
+v
+O 0.002 0.002
+0.2
+0
+Changes in F1 Changes in F2 Changes in Ptie
+Figure 4.13 Comparison chart of overshoot (Test case T1)
+
+82
+From the comparison study it is evident that the proposed PSO PID
+controller provides less overshoot and fast settling time as compared to the
+conventional and GA PID controllers. Because of this, the oscillations are
+greatly reduced and the system reached the zero steady state within a short
+period. Hence the optimum gain controller improves the dynamic performance
+of the system under disturbance condition.
+4.6 CONCLUSION
+In this chapter, PSO Algorithm was proposed to tune the parameters
+of the PID Controller in a single source multi area hydrothermal power system.
+The conventional PID controller parameters are tuned by ZN method. The
+optimal gain values of PID Controller are obtained by applying Genetic
+Algorithm while considering the ITAE as performance index. The optimal gain
+values are also obtained by the proposed PSO algorithm by considering the
+same performance index value. The simulation model of the system has been
+developed in Matlab/Simulink 7.1. The PID controller parameter values
+obtained by various methods are adopted in the Simulink model of the system.
+The performances measures such as the settling time, maximum overshoot and
+undershoot are being observed from the simulation results of response curve.
+To show the robust performance of the proposed PSO PID controller, the
+system parameters are changed by 20% from their normal value and load
+disturbances are applied in different test conditions.
+The simulation results show that the proposed method is robust when
+changes in the parameters of the system occur. To demonstrate the
+effectiveness of the proposed controller, a comparative study has been made
+between Conventional, GA and PSO PID controllers. From the comparative
+study, it is concluded that the proposed PSO PID controller yields improved
+dynamic performance over the conventional and GA PID controllers.
+Therefore, the proposed PSOPID controller is recommended to provide good
+
+83
+quality and reliable supply of power. Many real world optimization problems
+can be modelled with multiple and even conflicting objectives. The multi
+objective optimization algorithm can provide a more efficient behavior and a
+higher flexibility than a single objective optimization. In the next chapter, a
+multi objective design of load frequency controller using Global Ranking
+Genetic Algorithm (GRGA) will be discussed.

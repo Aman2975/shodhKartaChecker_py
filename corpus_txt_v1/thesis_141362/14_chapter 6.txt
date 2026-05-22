@@ -1,0 +1,293 @@
+.
+95
+6 sdf
+CHAPTER 6
+DESIGN OF REVERSIBLE BINARY TO BINARY CODED
+DECIMAL CONVERTER FOR BINARY CODED DECIMAL
+MULTIPLICATION
+6.1 INTRODUCTION
+In computer systems, the most common numbering system that
+is followed is binary numbers. However there are computers that use decimal
+numbering system rather than binary number system. Such systems have
+found its importance in commercial, financial and internet based applications.
+Although binary arithmetic is used in wide variety of applications there is
+always an assumption that decimal arithmetic is better for the financial
+applications. Recognizing the significance of decimal arithmetic, the
+specifications of decimal floating point arithmetic is added in the draft
+revision of IEEE P754 (http: //754 r.Ucbtest.org/drafts/754r.pdf). Moreover
+floating point numbers are represented with desired precision in decimal
+format rather than binary representations (Hayes 1998). In spite of its high
+level of accuracy the decimal arithmetic is 100 to 1000 times slower than
+binary arithmetic (Cowlishaw 2010). These strengths and weakness have
+urged the hardware designers to add decimal and binary arithmetic unit in a
+single CPU. However the conversion between binary and decimal value
+needs an extensive converter specifically inbuilt within the CPU. These
+
+.
+96
+binary to decimal and vice versa converters produce enormous switching and
+thus dissipate huge unwanted dynamic power. In this context, reversible
+logics emerged as one of the promising technology which reduces energy
+dissipation due to no loss of information bits.
+According to Landauer (1961), the conventional combinational
+logic circuits dissipate energy at the rate of KTln2 joules for each bit of
+information lost, where K is the Boltzmann s constant (1.38 10-23 J/K) and
+T is the absolute temperature at which the computations are performed. This
+dissipation has got greater impact on the life and speed of CMOS devices. As
+reversible logic gate is a k-input and k-output device (denoted k*k) where the
+number of inputs and outputs are equal. Each reversible gate can generate
+unique output pattern for each input vector and vice versa i.e., there is
+correlation between each of its input and output assignment.
+The parameters that are used in the measurement of performance
+and complexity of reversible logic circuits are as follows (Haghparast & Navi
+2008a):
+ Number of reversible gates
+ Hardware Complexity
+ Constant inputs and
+ Garbage outputs
+In this chapter an improved design of reversible binary to BCD
+converter suitable for low power binary/decimal CPU is proposed. A 7 bit
+binary to 8 bit BCD converter is considered and it is designed based on the
+methodology discussed.
+
+.
+97
+6.2 BACKGROUND OF REVERSIBLE LOGIC GATES USED
+IN THE PROPOSED DESIGN
+The logic representation and operation of the reversible gates
+used in proposed arithmetic units are briefed as follows.
+a) FG
+A Feynman gate (Feynman 1986) is a 2*2 reversible gate also
+called Controlled NOT. The proposed design uses FG discussed in section
+4.3.5 of chapter 4 for copying input or to invert it.
+b)BVF Gate
+A BVF gate (Bhagyalakshmi & Venkatesha 2010) is a
+reversible 4*4 gate which perform two XOR operations and copies or inverts
+two bits at a time. The proposed design uses the BVF gate discussed in
+section 4.3.5 of chapter 4.
+c) HNG
+HNG (Haghparast & Navi 2008a) is used to implement the
+function of a reversible full adder unit .This gate produces two garbage
+outputs and requires one constant input. The proposed design uses the HNG
+discussed in section 2.2 of chapter 2.
+d) MPS Gate
+The proposed MPS gate is a reversible 5*5 gate which is used
+for converting binary output to equivalent decimal. For binary outputs greater
+than 1001 (9), MPS gate adds correction constant 0110(6) to produce decimal
+
+.
+98
+equivalent. The proposed design uses the MPS gate discussed section 3.4 of
+chapter 3. The novelty of this gate is that it does not use any constant input
+and produces zero garbage outputs.
+e) BCDH Gate
+The proposed BCDH gate shown in Figure 6.1is a 4*4
+reversible logic gate used to obtain the higher significant binary coded
+decimal digit from the higher significant binary bits. For example when the
+input to BCDH gate is 0100 (Higher significant binary bits) then the output
+obtained from this gate is 0110. The logic function representation of the gate
+is shown below:
+P = m (6,7,10,11,12,13,14,15)
+Q = m (3,4,5,9,12,13,14,15)
+R = m (2,4,5,7,8,11,14,15)
+S = m (1,2,5,6,9,11,13,15)
+(a)
+
+.
+99
+(b)
+(c)
+Figure 6.1 BCDH gate (a) Logic diagram (b) Reversible implementation
+(c) Quantum representation
+
+.
+100
+f) BCDL Gate
+BCDL is a 4*4 reversible gate used to derive the lower
+significant BCD digits from the higher significant binary bits and is depicted
+in Figure 6.2. For a 0100 (Lower significant binary bits) input BCDL gate
+produces 0100 as the output. The logic function representation of the gate is
+as shown below:
+P = m (3,5,7,11,12,13,14,15)
+Q = m (1,4,7,9,10,13,14,15)
+R = m (1,2,5,8,10,11,14,15)
+S = m (6,8,9,10,11,12,13,15)
+(a)
+(b)
+
+.
+101
+(c)
+Figure 6.2 BCDL gate (a) Logic diagram (b) Reversible implementation
+(c) Quantum representation
+The multiplication of two BCD digits will result in the following
+combinations of b6, b5 and b4 bits viz., 000, 001, 010, 011, 100 and
+101(Bhattacharya et al 2010) which is depicted in Figure 6.3.. Thus the logic
+of the reversible BCDH and BCDL gates are designed based on the possible
+outputs.
+A= A3 A2 A1 A0 A= 1 0 0 1
+B = B3 B2 B1 B0 B = 0 1 1 1
+_____________________________ ______________
+P30 P20 P10 P00 1 0 0 1
+P31 P21 P11 P01 10 0 1
+P32 P22 P12 P02 100 1
+P33 P23 P13 P03 0000
+_______________________________ _______________
+b6 b5 b4 b3 b2 b1 b0 0 1 1 1 1 1 1
+________________________________ _______________
+Figure 6.3 Illustration of multiplication of BCD digits
+
+.
+102
+6.3 PROPOSED BINARY TO BCD CONVERTER
+The proposed reversible binary to BCD converter architecture is
+an alteration of the architecture in (Bhattacharya et al 2010) to make it
+appropriate for reversible logic execution. The proposed reversible binary to
+BCD converter consists of pair of reversible adders, a FG, BVF gate, pair of
+MPS gate, HNG, BCDH gate and BCDL gate and is shown in Figure 6.4. For
+the case of binary input P (P P P P P P P ) to be converted to equivalent
+6 5 4 3 2 1 0
+BCD, the architecture divides the input into two parts. The Lower Significant
+Bits (LSBs) P P P P are sent through the MPS gate for decimal overflow
+3 2 1 0
+detection and to equivalent decimal conversion. For values greater than
+1001(9) MPS gate adds a correction factor 0110.The Most Significant Bits
+(MSBs) P P P are copied using BVF gate and FG. Bits P and P are
+6 5 4 4 5
+duplicated by the BVF gate and P by FG. The outputs of BVF and FG are
+6
+sent to BCDL and BCDH gates. The output bits of BCDL gate are sent to
+MPS gate for BCD overflow detection and correction. The output of MPS
+gate and decimal equivalent of LSBs (P P P P ) are sent to 4 bit reversible
+3 2 1 0
+adder to generate the LSBs of decimal output. The carry outputs of MPS
+gates are added using HNG, and the output of HNG and the BCDH gate
+outputs are sent to second reversible adder to produce the MSBs of decimal
+output.
+Figure 6.5 gives an illustration for the binary to BCD conversion
+based on the above methodology for binary input 1010001.
+
+.
+103
+Figure 6.4 Architecture of reversible 7 bit binary to 8 bit BCD converter
+
+.
+104
+Figure 6.5 Illustration of the proposed methodology
+6.4 EXPERIMENTAL RESULTS
+The blocks used in the proposed binary to BCD converter viz.,
+FG, BVF, MPS, BCDH, BCDL and HNG are designed using structural
+VHDL code and a library is created. Reversible adder is designed using the
+modules in library. The proposed architecture is designed using reversible
+adder and the gates from the library. The structural VHDL code of the
+
+.
+105
+proposed design is synthesized using XILINX. Rajmohan et al (2010) design
+is used for comparison. The design used for comparison is also designed
+using structural VHDL. The performance of the proposed design is evaluated
+in terms of Gate count, Constant inputs, Garbage outputs and delay. For
+better performance of the reversible design the number of constant inputs and
+garbage output should be reduced, since more number of constant inputs and
+garbage bits increases cost. From the reports shown in Table 6.1 it is seen
+that the proposed design exhibit significantly better performance in terms of
+Gate count, Constant inputs, Garbage outputs and delay. Note that the Gate
+count and constant inputs of the proposed design reduces by 34 gates and 40
+inputs with the respective percentages to be 69.4% and 65.6% respectively
+compared to Rajmohan et al (2010) design. This is due to splitting of input
+bits with higher weight into bits with smaller weights which needs more
+number of reversible BCD adders at the initial stage in Rajmohan et al (2010)
+design. Also note that the garbage outputs of the proposed design decreases
+by 44 with the respective percentage to be 68.8% compared to Rajmohan et
+al (2010) design, thanks to the reversible gates used in the initial stages of the
+proposed design which produces no garbage output. Also note that, the HNG
+and 4 bit adders used in the final stage of the proposed converter produces
+garbage output of 2 and 1 respectively which is significantly low compared
+to reversible BCD adder used in Rajmohan et al (2010) design which
+produces garbage output of 10 each. A plot of constant inputs and garbage
+outputs of proposed binary to BCD converter and Rajmohan et al (2010)
+design is shown in Figure 6.6 and Figure 6.7respectively.
+For evaluating delay, the procedure that is used is as follows.
+The number of gates in the longest logical path is considered as delay
+assuming all gates have equal delay. Based on the above methodology the
+delay of the proposed binary to BCD converter is found to be 11, which is 2
+
+106
+Table 6.1 Performance comparison of proposed reversible binary to
+BCD converter and Rajmohan et al (2010) design
+Design No. of Gates No. of No. of Delay
+Constant Garbage
+Inputs Outputs
+Rajmohan et 49 61 64 13
+al (2010)
+Proposed 15 21 20 11
+70
+60
+50
+40
+30
+20
+10
+0
+Figure 6.6 Constant inputs of proposed binary to BCD converter and
+previous approach
+tupnI
+tnatsnoC
+.
+Raj mohan et al(2010)
+Proposed
+Reversible Designs
+
+107
+70
+60
+50
+40
+30
+20
+10
+0
+Figure 6.7 Garbage outputs of proposed binary to BCD converter and
+previous approach
+Table 6.2 Analysis of proposed reversible 7 bit binary to 8 bit BCD
+converter
+Gate No. of Reversible No. of Constant No. of Garbage
+Gates Inputs Outputs
+HNG 9 14 20
+MPS 2 2 0
+BVF 1 2 0
+FG 1 1 0
+BCDH 1 1 0
+BCDL 1 1 0
+Total 15 21 20
+gate delays lower compared to Rajmohan et al design (2010). In addition
+Table 6.2 reveals that the gate count, constant inputs and garbage outputs
+associated with various gates used in the proposed reversible 7 bit binary to 8
+tuptuO
+egabraG
+.
+Raj mohan et al(2010)
+Proposed
+Reversible Designs
+
+.
+108
+bit BCD converter. It is seen from Table 6.2 that the reversible adder
+designed using HNGs and implemented in the proposed design contributes
+significantly in terms of gate count, no. of constant inputs and garbage
+outputs with the corresponding percentages to be 60% for gate count, 66%
+for no. of constant inputs and 100% for garbage outputs.
+6.5 CONCLUSION
+In this chapter, an improved design of reversible binary to BCD
+converter to be used in decimal multiplication has been proposed. In the
+proposed binary to BCD converter efficient reversible gates and reversible
+adder are used to generate decimal equivalent of binary input. Since the
+reversible gates used in the proposed design have tiny count, this tends to
+reduce the overall area of the converter design. In addition the reduced
+constant inputs and garbage outputs of the reversible gates used in the
+proposed design lead to considerable cost reduction in the final design.
+Implementation results revealed that the gate count, constant inputs and
+garbage outputs show atleast 69.3%, 65.6% and 68.8% reductions compared
+to previous approach. Thus it can be assured that the proposed design is
+suitable for portable decimal processors and in building more complex
+computational structures.

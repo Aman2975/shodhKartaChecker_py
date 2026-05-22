@@ -1,0 +1,589 @@
+105
+CHAPTER 6
+LIGHT WEIGHT CRYPTOGRAPHIC ADDRESS
+GENERATION (LW-CGA)
+6.1 INTRODUCTION
+The performance issues of pre-service and in-service DAD schemes
+were discussed in the previous chapters. Like performance issues, security
+issues also affect the efficiency of autoconfiguration schemes. The security
+issues hinder autoconfiguration disrupting the service deliveries in the
+network. The address generation, neighbor or router discoveries, duplicate
+detection, prefix advertisements, etc. during autoconfiguration are often
+interrupted by security and privacy attacks. This chapter focuses on ensuring
+secured address generation in autoconfiguration schemes. A light weight
+cryptographic address generation for IPv6 interfaces of nodes in MANETs is
+presented in this chapter.
+The active network interface of the IPv6 node configures a default
+IPv6 address called the link-local address which is fully functional within the
+local segment and is not routed by the routers. The nodes use this address to
+communicate with the other nodes in its network. The 128 bit link-local
+address consists of two 64 bit portions: a special link-local prefix (FE80:: /64)
+and an MAC address derived EUI-64. For the EUI-64 generation, the 48 bit
+MAC is first divided into two 24 bit halves and is then filled with a 16 bit
+FFFE in the center of the bits. The 7th bit of the IID signifies whether the
+address is global or local. The 8th bit is called the group bit; and it signifies
+whether the address is unicast or multicast. The EUI-64 generation in SLAAC
+(Pohl 2007) is shown in Figure 6.1.
+
+106
+Figure 6.1 EUI-64 generation in SLAAC
+
+107
+When a node generates a tentative link-local address, it is checked
+for duplication in the subnet by the NDP assisted process called DAD. Each
+interface has multiple valid IPv6 addresses such as link-local, assigned
+unicast, solicited-node multicast, and all-nodes multicast addresses, etc. The
+interfaces are configured with the all-nodes and solicited-node multicast
+group addresses to perform DAD. During DAD process, the Neighbor
+Solicitation (NS) messages are sent to the solicited-node multicast address. A
+Neighbor Advertisement (NA) message allows two nodes to discover the use
+of the same address in the network. When a duplicate address is detected, the
+nodes with a permanent address send an NA message to the requestor s
+solicited node multicast address stating the collision. The node then performs
+regeneration of addresses and DAD. And then if the node faces three failed
+attempts, a warning is written to the system log and the interface disables
+autoconfiguration. If no duplication is detected, the address is considered
+unique and is assigned as the permanent address.
+The link-local address is used as an initial default address to
+retrieve the global and other network-prefix addresses. In a network, when a
+node receives RA message (unsolicited or as a reply to RS), it creates an IPv6
+address appropriate for the advertised network prefix. These addresses were
+created by attaching the advertised prefix to the already derived EUI-64. The
+main drawback of SLAAC is the one-to-one mapping of MAC and link-local
+addresses. So when a node continues using the identity of a link-local address
+and retrieves other addresses, it will be permanently bound to the node. Hence
+the mobility pattern of the node can be easily tracked. This creates privacy
+issues and poses as a potential source of information leakage.
+
+108
+The SLAAC is prone to different types of attacks listed below:
+(cid:120) Impersonation: The lack of link layer control and spoofed
+MAC address allow any node to claim to be the existing
+member node in a network. These attacks can impersonate
+both routers and hosts in the same way. The address spoofing
+of routers results in higher damage, as it can imply man-in-
+the-middle attacks.
+(cid:120) Denial of Service (DoS): Spoofing of DAD replies can
+introduce DoS attacks as the neighbor nodes think that the
+network has undergone merging or partitioning. The attackers
+never allow member nodes to participate in the network.
+(cid:120) Redirection: This attack is similar to the impersonation attack.
+It misdirects the target nodes, or other nodes attempting to
+connect to the destination nodes. Attackers may also announce
+the change in router address, or network prefixes to interrupt
+the node communications.
+The above discussed three categories of attacks are launched by
+altering the ICMPv6 messages. The ICMPv6 messages exchanged during
+autoconfiguration are given in Table 6.1. The various subclasses of attacks
+launched in the networks during autoconfiguration are given in Table 6.2. The
+survey (Nikander et al 2004) states that most of the attacks are launched in ad
+hoc networks and are still not addressed.
+The security attacks in autoconfiguration can be overcome if the
+MAC address is not changeable. But today there are many solutions available
+
+109
+to alter the MAC addresses of the devices. Moreover, MANETs are dynamic,
+with frequent change in topology; therefore setting a static policy to uphold a
+secure state is unrealistic. The ND does not deal with any such issues and is
+not suitable for MANETs (Sarma 2015). SeND (Arrko et al 2005) deals with
+a few of these issues, but creates many technical issues during implementation
+and the same are discussed in next section.
+Table 6.1 ICMPv6 message exchanges during autocofiguration
+Message field
+Message Functionality Source Destination
+options
+Router Request message
+Source link-
+solicitation for router Nodes All routers
+layer address
+(RS) information
+Response to RS,
+Source link-
+Advertise
+layer address,
+autoconfiguration
+MTU,
+Router parameters:
+Sender of
+Advertisement Default router, on- Routers Prefixes,
+RS/All nodes
+(RA) link prefixes, Routes,
+reachable prefixes,
+Advertisement
+other operation
+interval
+parameters
+Neighbor Request for link-
+Source link-
+Solicitation layer address of a Nodes Target node
+layer address
+(NS) target node
+Neighbor Response to NS,
+Sender of Target link-
+Advertisement Advertise address Nodes
+NS/All nodes layer address
+(NA) changes
+
+110
+Table 6.2 Subclasses of attacks launched during autoconfiguration
+Affected Infrastructure Ad hoc
+Form of attacks Attack
+Messages Networks Networks
+Solution
+NS/NA spoofing Redirection NA/NS Solution known
+known
+Neighbor
+Solution
+unreachability DoS NA/NS Solution known
+known
+detection failure
+Solution
+DAD DoS DoS NA/NS Solution known
+known
+Solution
+Malicious router Redirection RA/RS Solution known
+unknown
+Solution Solution
+Default router kill Redirection RA
+unknown unknown
+Solution Solution
+Poisoned router Redirection RA/RS
+unknown unknown
+Solution
+Spoofed redirect Redirection NA/NS Solution known
+unknown
+Bogus on-link Solution
+DoS RA Solution known
+prefix unknown
+Bogus address Solution
+DoS RA Solution known
+config unknown
+Solution
+Parameter spoofing DoS RA Solution known
+unknown
+Solution
+Replay attack Redirection All Solution known
+known
+Solution
+Remote ND DoS DoS NS Solution known
+known
+
+111
+6.2 EXISTING APPROACH
+The SeND uses an asymmetric cryptography to enforce
+authentication and integrity without changing the zero configuration standard
+of the ND protocol. SeND encodes its ICMPv6 messages by using a few new
+option types that are not used in the regular ND messages. Table 6.3 lists the
+new ICMPv6 option types used in SeND. RSA keys and CGA are used to
+ensure authenticity in SeND. The CGA, as like regular IPv6 address has two
+64 bit portions. The first 64 bits represent the network prefix and the second
+represents the IID, which is derived using SeND specific CGA generation
+process. The augmented option fields of CGA in SeND include Public Key,
+128 bit modifier, 64 bit subnet prefix of the address and 8 bit collision count.
+The format of SeND augmented IPv6 packets with the different fields of CGA
+options is given in Figure 6.2.
+Table 6.3 ICMPv6 option types in SeND
+Option
+Description
+Type
+1 Source link-layer address
+2 Target link-layer address
+11 Cryptographically generated address (CGA)
+12 RSA signature
+13 Timestamp
+14 Nounce
+15 Trust anchor
+16 Certificate
+
+112
+Figure 6.2 SeND augmented IPv6 packet format
+Figure 6.3 presents the operations in SeND for CGA generation.
+The generation of CGAs in SeND initially involves determining the CGA
+options such as public key of the owner address, selecting the appropriate
+security-level (Sec) ranging from 0 to 7 and generation of a random 128 bit
+modifier. The SeND proceeds for CGA generation with two hashes such as
+Hash1 and Hash2 using the parameters in CGA option. The Hash2 is the most
+significant (left-most) 112 bits of the SHA-1 hash function run on
+concatenated fields of the modifier (128 bits), subnet prefix (set to 0),collision
+count (set to 0), and the public key (variable length). The Hash1 is the most
+significant (left-most) 64 bits of the SHA-1 hash function run on concatenated
+fields of final modifier (128 bits), subnet prefix (64 bits), collision count
+(8 bits), and the public key (variable length). The Sec used in CGA generation
+is represented in the first 3 bits (0-2) of Hash2 and also the 7th and 8th bits are
+modified to fulfill IPv6 addressing standards.
+The Sec in Hash2 is incremented to improve the security by
+increasing the randomness of address generation. The incremented Sec adds
+16 bits to the effective length of the Hash2 resultant. During CGA generation,
+the Hash2 hashing with incremented modifier is continued, until 16*Sec most
+
+113
+significant (left-most) bits equal to zero. This final modifier computed in
+Hash2 is used as the input in Hash1 along with the other CGA parameters.
+Since these parameters of CGA option are encoded into the address bits, the
+addresses are more secure.
+Figure 6.3 CGA generation in SeND
+During the verification process, the CGA options in the ICMPv6
+packets are first extracted to calculate the Hash1 and Hash2 values. At first
+the bit sequence (excluding 7th and 8th bit) of the calculated Hash1 is
+compared with the IID. The SeND compares the 16*Sec left-most bits of
+Hash2 to zero. If any of the comparisons fails, the packet processing is
+stopped and the packet is discarded. Following the verification, the digital
+signatures are also verified.
+
+114
+The packet size and the computational intensity of the operation in
+SeND are major concern for MANETs. A SeND context is an internal data
+structure that stores information about the interface, options, prefixes, and keys.
+So for every packet that fails or passes the verification process adds a context to
+the stored information, and hence adds unnecessary computation. Moreover, the
+computational cost of a CGA generation with a non-zero Sec value creates more
+burdens on nodes. Additionally, due to the frequent exchange of packets during
+topological changes, the reconfiguration of nodes consumes high resources.
+Hence SeND cannot be implemented in these scenarios.
+6.3 MOTIVATION
+The SeND protocol designed to overcome the security threats
+during autoconfiguration has proved to face implementation issues ((AlSa deh
+& Meinel 2012). The scheme is highly computational intensive and consumes
+high resources. Even though there are many modifications suggested to
+overcome the existing issues (Bos et al 2009, Cheneau et al 2010, Jiang 2012,
+Shah & Parvez 2015), these are not yet implemented and standardized. The
+Source Address Validation (SAVI) scheme is a link-layer authentication
+protocol scheme which ensures the authenticity of the packets exchanged
+during autoconfiguration. But it fails to assure protection against the ND
+vulnerabilities (Supriyanto et al 2013). Hence, these schemes are not designed
+to adapt to the characteristics of MANETs.
+6.4 PROPOSED WORK
+In this chapter an unpredictable random number based address
+generation for secured autoconfiguration is proposed. The internal system
+states based address generation called Light Weight Cryptographic Address
+Generation (LW-CGA) is a novel light weight autoconfiguration scheme with
+limited resource consumption. LW-CGA is designed to ensure high security
+and adaptability in MANETs. The internal system states based address
+
+115
+generation is an inspirational proposal of Hardware Volatile Entropy
+Gathering and Expansion (HAVEGE) (Seznec & Sendrier 2003). The
+heuristic LW-CGA algorithm relies on entropy collected from unpredictable
+system states for the pseudo-random number generation that is used as the IID
+during autoconfiguration.
+6.4.1 System States for Random Number Generation
+The system states are hardware mechanisms that improve
+performance of caches, branch predictors and external devices. These system
+states are not architectural, but volatile and cannot be directly monitored by
+the user and hence are used as a source for highly random pseudo-random
+numbers. Since the system state includes thousands of internal volatile
+hardware states, it is impossible for the user to reproduce the generated bit
+sequences. Any attempt to indirectly gather the bit sequence triggers the
+internal state of the system and therefore, reproducing the bit sequences is
+virtually impossible. The algorithm implements a hardware clock cycle
+counter to gather the entropy from the system states of the nodes. The volatile
+states of the nodes are influenced by the following components:
+i. DATA Translation Look-aside Buffer (TLB): The TLB buffer
+is a table consisting of information of the pages in the memory
+that is accessed by the processor. Each entry of a page in the
+TLB possesses about 129 states which invoke system states.
+ii. Layer 1 Data Cache (L1 cache): The L1 cache, also known as
+the primary cache memory, possesses information of the latest
+data used by a processor. In the LW-CGA, the cache lines of
+the L1 data cache are assumed to be in one of seven possible
+states. This data is mapped in the SCROLL table between any
+one of the available 32 byte block .The L1 cache is selected as
+one of the 7512 possible states. The processor might
+
+116
+additionally possess L2 and L3 caches which are not
+considered in this implementation.
+iii. Layer 1 Instruction Cache (L1 instruction cache): The L1
+instruction cache consists of 256 sets in which each set
+possesses 7 possible states. The LW-CGA is made of a loop
+body that performs self-modifying paces over the L1
+instruction cache.
+6.4.2 Random Number Generation Algorithm
+The random number generation for IID in LW-CGA algorithm is
+described in this section. Figure 6.4 shows the pseudocode of LW-CGA and
+the detailed algorithmic steps are described below:
+Step 1: The function CLKREAD() is defined to read and return the
+hardware clock counter value of the node.
+Step 2: Two concurrent SCROLLs are performed in parallel in a table of
+4 B. The table is twice the size of L1 data cache. If the SCROLL is
+random, then the probability of a hit in the cache is very close to
+1/2 on each data reading from the table.
+Step 3: Two data dependent tests are introduced on iterations of SCROLL
+to make its behavior depend on branch prediction information. For
+both branches, the probability of the branch being taken is 1/2 if the
+content of the table is random.
+Step 4: The SCROLL is iterated to the number of unrolled steps (y) for
+data reads from instruction cache. This maximizes the number of
+instruction blocks (and associated branch prediction information)
+extracted from the instruction cache on each operating system
+interrupts.
+
+117
+Step 5: The two distinct data read (Steps 3 and 4) acquired during
+SCROLL performs Exclusive OR (XOR) in memory table. If
+memory table is directly read for random number generation, then
+an observer can follow up the SCROLL for a while and try to guess
+the partial content of the table. Exclusive OR is used to hide the
+content of the SCROLL table from any possible observer.
+Step 6: The 64 bit Least Significant Bits (LSB) extracted from random bits
+of the output of the algorithm are used as IID for CGA generation.
+initialize int ENTROPY[ ]
+initialize int N;
+initialize int SCROLL[2*CACHESIZE]; //initialized during entropy
+ginaitthiaelriizneg r egister int pt, PT, PT2; //initialized during entropy
+gathering
+initialize register int i;
+while (INTERRUPTCOUNT < MAX) do
+for(a=1; a<x; a++) //x is initialized based on instruction cache and branch
+predictor size
+if (N==0) N++; else N --;
+ENTROPY[X] = (ENTROPY[X] << 5) ^ (ENTROPY[X] >> 27) ^ CLKREAD() ^
+(ENTROPY [(X+1) & (BUFFERSIZE -1)] >> 31 );
+X = (X+1) & (BUFFERSIZE -1);
+end if
+end while
+For(n=1; n<y; n++) //y is initialized based on the processor
+architecture
+if (pt & 8*CACHESIZE) ;
+if (pt & 16*CACHESIZE) ;
+PT = pt & (2*CACHESIZE-1); pt = SCROLL [PT];
+PT2 = SCROLL [(PT2 & CACHESIZE-1) ^ ((PT ^ CACHESIZE) & CACHESIZE)];
+RESULT[i] = PT2 ^ pt;
+Threshold = ((T << 7) CLKREAD ()) ^ (T >> 25);
+pt = pt ^ T;
+SCROLL [PT] = pt;
+i++;
+extract 64-bt LSB
+initialize and generate CGA
+End
+Figure 6.4 Pseudocode of LW-CGA algorithm
+
+118
+6.4.3 Regeneration Options of LW-CGA
+The LW-CGA includes several options to regenerate the CGA,
+resulting in different IPv6 addresses. These regenerations are explicitly
+prompted by a function call regenerate( ) in the daemon. The various options
+provided by the LW-CGA regeneration are listed below:
+i. Regeneration on updated RA and NA: The RA and NA
+message contains new prefix advertisements or updates to
+indicate prefix-change. So whenever an advertisement with
+new prefix is received, the daemon calls for regeneration.
+ii. Regeneration on interface status change: This option enables a
+new IID generation when a node enables a network interface.
+So when an interface is in enabled state, it will be configured
+with a new address even if the network prefix remains the
+same. By default, as in existing schemes, each node with
+multiple interfaces will be configured with different IIDs.
+iii. Regeneration on user choice: The CGA generation can be
+explicitly invoked by the user based on his/her choice. This
+feature is added for the testing purpose and the entropy
+calculation on each generation.
+iv. Regeneration at regular intervals: The regeneration at regular
+interval is an option included for maintenance and security
+purposes. This option has been included to add the
+renumbering features.
+
+119
+6.5 EXPERIMENTAL EVALUATION
+The LW-CGA and SeND autoconfiguration schemes were
+implemented in real networks for experimental evaluations. The flow chart of
+LW-CGA and SeND implementation is shown in Figure 6.5.
+6.5.1 Experimental Set-up
+The Linux kernel version 2.6.34 was installed in nodes to
+implement and test LW-CGA and SeND schemes. There were possibilities of
+the scheduler interrupting the experimental analysis, which would also be
+accounted for in the measured outcome. Thus, only single mode Linux kernel
+was used for experimentation. The kernel was modified to support IPv6
+privacy extension implementations. The modified kernel provided several
+system controls which could be read or written by user-space programs,
+controlling the operation of IPv6 privacy extensions. SEND-CGA (SeND)
+project developed and maintained by Huawei Technologies Corp. and Beijing
+University of Post and Telecommunications (BUPT) was compared with LW-
+CGA. The LW-CGA and SeND are implemented and invoked with daemon
+calls. The kernel system controls were adjusted to characterize MANETs. No
+changes pertaining to IPv6, ICMPv6, and NDv6 parameters were made to
+preserve the other network layer features.
+The LW-CGA and SeND used the RSA based key (1024 bits) for
+authentication. Pair of key was generated in every address generation. But
+during regeneration of addresses (discussed in section 6.4.3), the keys were
+not regenerated but verified for authenticity. In SeND scheme, the Hash1 was
+only recomputed during CGA regeneration. The Sec value of SeND was
+limited to 1, as Sec value more than 1 had been proved to be impractical
+(AlSa deh & Meinel 2012).
+
+120
+Figure 6.5 Flow chart of LW-CGA and SeND implementations
+Various statistical tests (NIST 2010) were applied to the bit
+sequence generated by LW-CGA and SeND to compare and evaluate the
+randomness. The randomness of bit sequences was characterized and
+described in terms of probability. These statistical tests were formulated to
+test a specific null hypothesis (H ). The null hypothesis was the sequence
+0
+
+121
+being tested is random. Associated with this null hypothesis is the alternative
+hypothesis (H ), for which the sequence is not random. For each test, the
+a
+decision declares the acceptance or rejection of null hypothesis, i.e., whether
+the sequence generated is truly random or not. In each test, a relevant
+randomness statistic was chosen to determine the acceptance or rejection of
+the null hypothesis. A mathematical method was used to determine the
+theoretical reference distribution of this statistic under null hypothesis. A
+critical value was selected from this reference distribution (typically, this
+value is "far out" in the tails of the distribution say, out at the 99 % point).
+During the tests, the statistic value computed on the bit sequence was
+compared to the critical value. If the test statistic value was higher than the
+critical value, the null hypothesis was rejected. Otherwise, the null hypothesis
+was accepted.
+For these tests, the probability of randomness determined as
+P-value was compared with the derived significant level ((cid:302)). If P-value (cid:149)(cid:3)(cid:302),
+then the bit sequence was considered random and if it was not so, then it was
+considered non-random. Typically, (cid:302) was chosen in the range 0.001 and 0.01.
+Fifteen tests of NIST Statistical Test Suite have significant purpose
+to confirm the randomness of the bit sequence. The Block and Frequency
+Monobit tests determine whether the number of ones and zeros in a sequence
+are approximately the same as expected for a truly random sequence. The
+Binary Matrix Rank Test checks for linear dependence among fixed length
+substrings of the original sequence. The Longest Run Test determine whether
+the length of the longest run of ones within the tested sequence is consistent
+with the length of the longest run of ones as expected in a random sequence.
+The Run Test determines whether the oscillation between ones and zeros of
+various lengths is as expected for a random sequence. Spectral Discrete
+Fourier Test (DFT) detects repetitive patterns in the tested sequence to
+
+122
+indicate a deviation from the assumption of randomness. Non-Overlapping
+Template Matching Test checks whether too many occurrences of a given
+non-periodic pattern occur in tested sequence. Overlapping Template
+Matching Test determines the number of occurrences of pre-specified target
+strings. It uses the same m bit window as in Non-Overlapping Template
+Matching Test, to search for a specific m bit pattern (B). The difference is that
+when the pattern is found, the window slides only one bit before resuming the
+search.
+The Maurer s Universal Test detects whether the sequence is
+significantly compressed without loss. The Linear Complexity Test
+determines whether the sequence is complex enough to be considered
+random. The Serial Test determines whether the number of occurrences of the
+2m m bit overlapping patterns is approximately the same as expected for a
+random sequence. Approximate Entropy Test compares the frequency of
+overlapping blocks of two consecutive lengths (m and m+1) against the
+expected result for a random sequence. The Cumulative Sum (cusum) Test
+determines whether the cumulative sum of the partial sequences in the
+sequence is too large or too small relative to the expected behavior of
+cumulative sum for random sequences. The Random Excursion Test
+determines whether the number of visits to a particular state within a cycle
+deviates from that expected for a random sequence. The Random Excursion
+Variant Test detects deviations from the expected number of visits to various
+states in random scroll.
+6.5.2 Performance Metrics
+The following performance metrics were used for performance
+evaluation of LW-CGA and SeND.
+
+123
+(cid:120) IID generation time: It is the total time taken for generation of
+public key, their verification and computation of CGA
+followed by IID configuration.
+(cid:120) IID regeneration time: It is the time taken for the IID
+regeneration without key generation. The CGA regeneration
+of SeND requires only Hash1 calculation, whereas only a
+random number generation is required for LW-CGA.
+(cid:120) Entropy: It is the measure of randomness in a closed system.
+The entropy of a random variable X with probabilities
+p , , p is defined as
+1 n
+(6.1)
+6.5.3 Experimental Results and Analyis
+The CGA generation time of SeND and LW-CGA was measured
+with an internal counter clock. Averages of 50 samples of experimental
+results were analyzed to validate the analysis. The results listed in Table 6.4
+show that LW-CGA consumes less time than SeND. The key generation time
+is similar for both the schemes, but the verification time and the CGA
+generation time is high in SeND.
+Table 6.4 IID generation time of SeND and LW-CGA
+SeND (Sec =0 ) SeND (Sec =1) LW-CGA
+Time Taken
+(in Seconds) (in Seconds) (in Seconds)
+Key generation time 0.01629 0.02394 0.01656
+Key verification time 0.00045 0.00132 0.00042
+CGA generation time 0.62437 1.89843 0.21276
+IID generation time 0.64111 1.92369 0.22898
+
+124
+The CGA generation time for Sec=1 is greater than Sec=0 in SeND.
+The difference in time is due to the varying complexity in deriving Hash2
+values. Hash1 and Hash2 computations of CGA generation time add to the
+IID generation time. At Sec=0 the key generation time, verification time and
+Hash1 computation time together contribute to the IID generation time. The
+Hash1 and Hash2 computation involves the use of public key as a parameter;
+hence these computations are sequential and are interdependent. The
+LW-CGA uses a key exchange scheme for verification and validation of keys
+generated. The CGA generation scheme in LW-CGA is not dependent on the
+keys and involves the random bit generation using entropy gathered from
+system states. LW-CGA scheme uses less computational intensity for CGA
+generation and hence the time taken for the IID generation is less compared
+with SeND.
+Table 6.5 IID regeneration time of SeND (at Sec=0 and Sec=1) and
+LW-CGA
+SeND (Sec =0 ) SeND (Sec =1) LW-CGA
+Time Taken
+(in Seconds) (in Seconds) (in Seconds)
+IID regeneration time 0.65489 2.4591 0.27832
+The IID regeneration time shown in Table 6.5 confirms that SeND
+at Sec=0 and Sec=1, does not involve key exchanges and verifications, but
+computation of Hash1 alone. The LW-CGA also certifies the authenticity of
+the keys and regenerates the random number. The results lead to the
+conclusion that the time taken for the CGA generation in LW-CGA is
+comparatively very less compared with SeND. Moreover, SeND scheme is
+highly computational intensive and fails in resource constrained
+environments. The SHA-1 in SeND and random number generator in
+LW-CGA were tested using the NIST statistical test suite. The security of the
+
+125
+schemes was evaluated based on the entropy of the generated bits. The
+recommended fifteen statistical tests were conducted to evaluate the
+performance of security algorithms. Here all P-values(cid:3) (cid:149) 0.001, were
+considered random with a confidence of 99.9%. The analysis given in
+Table 6.6 shows that random number generator of LW-CGA is empirically
+strong.
+Table 6.6 NIST statistical test suite results of SeND and LW-CGA
+P-value of P-value of
+NIST Statistical Tests
+SeND LW-CGA
+Frequency 0.604458 0.859684
+Block Frequency (m = 128) 0.091517 0.483376
+cusum-Forward 0.451231 0.696011
+cusum-Reverse 0.550134 0.574764
+Runs 0.309757 0.360215
+Long Runs of Ones 0.657812 0.908779
+Binary Matrix Rank 0.577829 0.682148
+Spectral DFT 0.163062 0.220375
+Non-Overlapping Template Matching
+0.496601 0.635352
+(m = 9, B = 000000001)
+Overlapping Templates Matching (m = 9) 0.339426 0.879858
+Maurer's Universal 0.411079 0.800156
+Approximate Entropy (m = 10) 0.982885 0.998663
+Random Excursions (x = +1) 0.000000 0.277462
+Random Excursions Variant (x = -1) 0.000000 0.600720
+Linear Complexity (m = 500) 0.309412 0.637938
+Serial (m = 16 ) 0.760793 0.716996
+
+126
+6.6 SUMMARY
+The address generation time and computational intensity of CGA
+make SeND implementation impractical for secured autoconfiguration in
+MANETs. Moreover, the improved security level of SeND varying from 0 to
+7 worsens the computational intensity and battery consumption in wireless
+devices. The proposed light weight cryptographic scheme called LW-CGA
+ensures secured address generation with minimal and faster computations.
+The random number generations in the scheme use an entropy gathering
+algorithm from the internal system states and are independent of the keys. The
+bit sequences generated by the algorithm are impossible for guessing and
+cannot be monitored by the system users. So the addresses generated are
+highly random and assure security. The scheme performances are evaluated
+with real time implementation. The experimental results showed significantly
+reduced address generation time while using LW-CGA. Although the
+proposed address generation method is a light weight scheme with fewer
+computations, the NIST statistical tests demonstrate the high security features
+in LW-CGA. Hence LW-CGA is more suitable for secured autoconfiguration
+of constrained devices like PDA, Tablet PC etc.

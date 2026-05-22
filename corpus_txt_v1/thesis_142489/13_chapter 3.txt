@@ -1,0 +1,551 @@
+CHAPTER THREE
+DESIGN OF CELLULAR
+MANUFACTURING SYSTEMS
+
+3.1 INTRODUCTION
+Product mix refers to a set of part types to be produced and product demand is the
+quantity of each part type to be manufactured. In the real world product mix and demand
+fluctuate. When the product mix and or demand in each Machines-Parts combination are
+different, it is called as dynamic production requirement. This research develops and uses
+simulated annealing algorithm for a CMS model in a dynamic production with a multiple
+objectives for objective function of minimizing production costs. Finally, the
+computation results are compared with implementation of proposed model in the reputed
+gear manufacturing industry. The proposed model is developed with the following
+assumptions.
+Assumptions
+1. Actual distances between adjacent machines are not considered.
+2. Machine breakdown are not considered
+3. Backorders nil
+4. Parts movement between different cells in batches
+Constraints
+The following constraints must be imposed in the model
+25
+
+1. There must be sufficient machine capacity to produce the specified product mix, at
+the specified demand level.
+2. Cell size must be specified by management as per constraints of available space and
+budget. Upper and lower bounds can be used instead of specific number.
+Objectives of Design of CMS
+Following objectives can be achieved by design of CMS
+1. Minimization of number of intercell moves
+2. Minimization of number of cells
+3. Minimization of total manufacturing costs (by reduction in setup times, work-in-
+process and throughput times)
+4. Minimization of duplication of machines
+5. Minimization of cell load variation
+6. Minimization of scrap and rework
+7. Maximization of processing of parts within a single cell
+8. Maximization of utilization of machines
+9. Maximization of utilization of cells
+10. Improvement of product quality
+26
+
+NOTATIONS
+Indices
+c = index for manufacturing cells (c = 1, 2, , C)
+m = index for machine types (m = 1,2, , M)
+p = index for part types (p = 1,2, , P)
+Input Parameters
+C Om = Cost of machine m 
+y = Intercell movement cost per batch
+p = Intracell movement cost per batch
+Vp = Volume of part p 
+PTmp - Processing time of part p on machine m 
+Tm = Total time available on machine type m 
+am = Processing cost of part p on machine m7 hour
+8m = Relocation cost of machine type m 
+Cp= Cost of each part p 
+LB = Minimum number of cells in CMS design
+UB = Maximum number of cells in CMS design
+Decision Variables
+Nmc = Number of machines of type m used in the ceil c 
+Ncp = The number of cells that part p has to visit to meet its processing requirement
+either partially or completely
+27
+
+NMpc = Number of machines in cell c on which part p s processing requirements are
+scheduled to be performed either partially or completely.
+K+mc = Number of machines of type m added in cell c 
+K'mc - Number of machines of type m removed from cell c 
+AU=Intracell machine load unbalance
+IU = Intercell machine load unbalance
+INPUT PARAMETERS
+The input parameter values must be supplied in the planning horizon.
+1. Product mix: A set of part types to be produced in the CMS in each Machines-
+Parts combination. The product mix varies for various Machines-Parts
+combination as new parts are introduced and old parts are discontinued. The
+product mix in each Machines-Parts combination is known with certainty.
+2. Product demand: The quantity of each part type in the product mix to be
+produced in each Machines-Parts combination. The product demand of each
+part type is expected to vary across the planning horizon.
+3. Operation sequence: An ordered list of operations that the part type must be
+performed.
+4. Operating time: Time required by a machine to perform an operation on a part
+type.
+5. Machine capability: The ability of a machine to perform operations.
+6. Machine capacity: The amount of the time a machine is available for
+28
+
+production in each Machines-Parts combination.
+7. Available machines: The available machines are the set of machines that will
+be used to form manufacturing cells. The number of machines available must
+be specified at the beginning of CMS design.
+8. Number of cells: The number of groups of machines which needs to be pre 
+specified.
+9. Lower/ bounds: The minimum/maximum number of machines in each cell.
+10. Batch size: The quantity of part types to be transferred. It is constant for
+every part type.
+COST PARAMETERS
+The following system cost parameters are used to establish the CMS design with
+respect to the objective of minimization of total cost: machine cost, operating cost,
+intercell material handling cost, and machine relocation cost
+1. Machine cost: The cost of total number of machines of each type used in the
+CMS.
+2. Operating cost: The cost of operating machines for producing parts. This cost
+depends on the cost of operating each machine type per hour and the number
+of hours required for each machine type.
+3. Intercell material handling cost: The cost of transferring parts between cells
+when the parts can not be produced completely in a single cell. The intercell
+material handling cost is incurred when batches of parts have to be transferred
+29
+
+between cells. This occurs when parts need to be processed in multiple cells,
+because all the machine types required to process the parts are either not
+available in the cell to which the parts are allocated or because the cell does
+not have sufficient capacity. Intercell moves decrease the efficiency in the
+cellular manufacturing system by increasing material handling requirements
+and flow time, and complicating production control.
+4. Machine relocation cost: The cost of relocating machines from one cell to
+another in different Machines-Parts combinations. In dynamic and stochastic
+production environments, the best cellular manufacturing design for one
+Machines-Parts combination may not be an efficient design for subsequent
+Machines-Parts combinations. By rearranging the manufacturing cells, the
+CMS can continue operating efficiently as the product mix and demand
+change. However, there are some drawbacks with the rearrangement of
+manufacturing cells. Moving machines from cell to cell requires effort and
+could lead to the disturbance in the normal production.
+These four costs are interrelated and could be conflicting. For example, the
+intercell material handling cost should be considered with the machine investment cost
+since both objectives are conflicting. The intercell material handling cost can be
+minimized by duplicating the machines, and the machine investment cost can be
+minimized at the expense of increased intercell material handling cost. Similar
+arguments can be used for the combination of other costs as well. Therefore, the
+30
+
+decisions associated with these costs need to be made simultaneously in an integrated
+manner.
+3.2 DESIGN OF CMS
+A cell configuration is generated based upon the selected routes. The cell
+configuration is improved through simulated annealing. Tradeoffs between machine costs
+and intercell material handling costs are made in order to reduce the total cost. Finally,
+relocations of machines between cells are determined. The five steps of the heuristic are
+as follows:
+1. Work-Load Fraction (WLF) Method For Initial Cell Formation
+2. Generation of Initial Feasible Solution
+3. Improvement in Cell Configuration
+4. Elimination of Excessive Machines to Reduce Cost
+5. Relocation of Machines
+3.3 WORK-LOAD FRACTION (WLF) METHOD FOR INITIAL CELL
+FORMATION
+WLF method is used for initial cell formation suggested by Ballakur and
+Steudel [95]. There are three solution strategies based on the procedure used to form
+part families and manufacturing cells. They can be used as a framework to classify
+existing CMS design methods. The three solution strategies are as follows:
+31
+
+1. Part families are formed first, and then machines are grouped into cells according
+to the part families. This is called the part family grouping method.
+2. Form machines cells based on similarity in part routings and then allocate parts to
+cells. This is called as a machine grouping method.
+3. Form part families and machine cells simultaneously (Machine part
+grouping).This is called simultaneous machine - part grouping method.
+All above methods have the same final objectives i.e. to group parts in to families
+and machines in to cells, but the ways in which they achieve these objectives are
+different. In this study simultaneous machine part-grouping method is used. Here, the
+attempt is made to group parts into part families and machines into machine cell
+simultaneously.
+3.3.1 Definitions
+1. Within-Cell Utilization (WCU): -
+WCU of a machine Mj is the utilization of machine Mj when it is assigned in the
+cell Cj with key-machine. It is the addition of total processing time of parts on machine
+Mj that have already been assigned to the cell Cj.
+2. Cell Admission Factor (CAF): -
+The workload fraction of any machine that has been assigned to a cell is equal to
+or greater than a specified fraction, called cell admission factor (CAF). For example, if
+CAF is specified to be 0.5, then any work load from parts that have already been assigned
+32
+
+to Cell Cj\ has 50% or more of its total work load from parts that have been assigned to
+cell Cj.
+3. Work Load Fraction (WLF):
+WLF of a machine Mj in a cell Cj is defined as the ratio of within-cell work
+load on machine Mi as given in equation (3.1) due to those parts which have been
+already assigned to the cell Cj to the total workload of the machine.
+Within cell utilisation of machine M,
+WLF = A (3.1)
+Total utilisation M.
+4. Cell Size Upper Limit (CSUL):
+It is the maximum number of machines that can be assigned to a cell. This value
+is usually set equal to the total number of machines that are involved in the data set.
+3.3.2 Procedure for Initial Cell Formation by using WLF Method
+Certain operations of parts can be processed on different machines. This allows
+parts to have multiple routes. A decision is to be made to select a route for a part. Costs
+involved in the routing selection are machine and operating costs. Machines-Parts matrix
+is prepared as per route selected for processing of parts. Utilization of each machine is
+calculated as per parts processed on each machine.
+33
+
+Step -1
+Select a key machine, which has the highest utilization for machine. If two or
+more machines have the highest utilization, then the one, which has the lowest
+machine number, is chosen. Alternate rule such as highest number of parts processed
+per machine can also considered for choosing the key machine.
+Step -2
+The key machine is then admitted to the cell. This machine is then added to a
+first-come-first served queue.
+Step -3
+Individual operations of parts on machines other than the key machine ( non-key 
+machine) are next evaluated. The work load fraction (WLF) for each non-key
+machine is found by examining the parts that have already been assigned to the cell
+and the list of such machines is sorted in decreasing order of WLF.
+Machines are admitted or rejected based on the following criteria.
+ If a machine has not been either admitted to or rejected from this cell and if
+it s WLF is greater than or equal to the cell admission factor, and then it is
+admitted to the cell. That is, the condition for admitting a machine Mi is,
+WLF (M,)> CAF
+ Otherwise, it is rejected (a rejection prevents the machine from being
+admitted to the same cell).
+34
+
+Step -4
+All non-key machines which have just been admitted and which are single 
+machine are added to a first-come-first-served (FCFS) queue (This queue serves to
+expanding the cell from key machine).
+Step -5
+The expansion of the cell is done by repeating step 3 and 4 with each machine in
+the first-come-first-served queue serving as the key machine. This cell building
+process terminates when there are no more machines in the FCFS (first come first
+served) queue.
+Step -6
+This step is the final stage for assigning machines to a cell. Three decisions are
+made at this stage:
+1. Determining how many machines of the admitted machine should be assigned
+based on their within-eell utilization.
+2. Determining which of the admitted machine should be assigned to the cell based on
+the specified cell size restriction (CSUL), and
+3. Deciding whether a part should be reassigned to its previously assigned cell. The
+assignment of parts to individual cell is done by using equation (3.2).
+P.-X'XPjiX,) A (3.2)
+Where,
+Pt = Frequency of operations in the i* cell
+35
+
+X, = Number of operations in a cell
+Pj (X,) = Probability of the jth job
+Nj = Number of operations in a job.
+Assign components to that cell where it has scored highest point as per equation stated
+above [96].
+The WCU of each of the remaining machines that have been admitted to the cell
+is calculated. The machine list is then sorted in decreasing order of WCU. Starting
+from the highest WCU machine, the individual machine assignment is done as stated
+earlier for the first key machine. The process stops either if CSUL is reached or the
+entire admitted machine have been evaluated.
+For each part that has been assigned to the cell, the number of operations that can
+be done within the cell is calculated. If this number is smaller than that of its
+previously assigned cell (if any), then it is reassigned to that cell.
+Step -7
+If in Step-1, a key machine is found then steps 2-7 is repeated for the new cell. If
+a cell contains only one machine type (that of the key machine), then it is discarded,
+the machine that initiated this cell is prevented from being a key machine. The
+machines which were assigned to a cell are removed from the cell and are considered
+for assignment to new cells. Similarly, all the parts, which were assigned to the
+discarded cell, are either reassigned to their previous cells or are made eligible for
+assignment to later cells.
+36
+
+3.3.3 A Methodology for Choosing CAF and CSUL
+In the above procedure, the choice of the Cell Admission Factor and the Cell Size
+Upper limit affects the assignments of parts and machines. The way in which these input
+parameters affect the final solution with respect to a criterion such as intercell moves,
+cannot be predicted as it depends to some degree on the input data. However, a good
+strategy for choosing these values is the following,
+1. Set CSUL to be equal to the total number of machines in the data set.
+2. Do not consider operation times and set CAF equal to 0.0. That is, assume that the
+capacity of the machines is equal to the total number of parts processed by it.
+3. Specify CAF values ranging from 0.0 to 1.0 in steps of 0.10 plots a graph showing
+the values of different criteria that were calculated by the heuristic for these CAF
+values and select the solution based on these criteria.
+3.4 GENERATION OF INITIAL FEASIBLE SOLUTION
+3.4.1 Mathematical Formulation
+Using the given notations and constraints, the Combined Objective Function (COF)
+is written in an equation form. The mathematical formulation for the design of CMS is as
+follows.
+37
+
+Combined Objective Function
+= Initial cost of all machines
++ Intercell movement cost
++ Intracell movement cost
++ Operating cost
++ Cost of underutilization of machines
++ Machines relocation cost
++ Cost of parts blocked (WIP) in the CMS
+Minimization:
+C M C P C P
+EIXxco.+e Zw..-1) * x/ 
+c=l m=1 c=\ p=1 c=\ p=l
+M P V v PT M P V v PT
+>xaJ
+t
+m=1 p=l * m m=1 p=l
+CM
+K'J+(AU c ) A (3.3)
++1 2X (Al - + ) x 2X x
+c=l m=1 / =>
+38
+
+Subject to:
+A (3.4)
+M M M
+K (3.5)
+M M M
+IX + EzL-SiC *
+K (3.6)
+vb
+m-1
+Nn,oKl K~mc =
+inte8er
+The COF in the equation (3.3) is nonlinear integer equation. It minimizes the total
+sum of the initial machine investment cost, the intercell material movement cost, intracell
+material movement cost, the operating cost, underutilization cost of machines, machine
+relocation cost and cost of parts blocked due to under utilization over the planning
+horizon. The first term represents the cost of all machines required in the CMS. The
+machine investment cost is obtained by summing the product of the number of machines
+of each type and their respective costs. The second term is the intercell material handling
+cost. Total intercell material handling cost is obtained by summing the product of the
+number of intercell transfers for batch of each part type and the cost of transferring a
+batch of each part type. The third term is the intracell material handling cost. Total
+intracell material handling cost is obtained by summing the product of the number of
+intracell transfers for batch of each part type and the cost of transferring a batch of each
+part type within the cell. The fourth term is the operating cost. It is the sum of the
+products of the number of hours of each machine and their respective costs. The fifth
+39
+
+term is the cost of underutilization of machines. It is the sum of products of the number of
+underutilized hours of the each machine and their respective operating costs. The sixth
+term is machine relocation cost. It is the sum of the products of the number of machines
+relocated and their respective costs. The last term is cost of parts blocked (Work-in-
+Process) due to underutilization of cell. It is the sum of products of number of parts
+blocked due to under utilization of cell and their respective costs.
+Equation (3.4) ensures that machine capacities are not exceeded and can satisfy
+the demand. The equation (3.5) and (3.6) specify the lower and upper bounds of cells.
+3.4.2 Minimization of Intercell and Intracell Moves
+CMS has a greater impact on increasing manufacturing productivity than any
+other manufacturing concept. The basic idea in cellular manufacturing is to group parts
+that have similar processing needs into part families and machines that meet these needs
+into machine cells.
+The inter cell moves can significantly reduce manufacturing productivity in CMS.
+A machine-part matrix usually represents a typical problem in CMS A non-zero number 
+entry in row i and column j indicates that part j has an operation scheduled on
+machine i\ a Zero indicates that it does not. A measure that has been used to evaluate
+the intercell moves is the number of elements of a machine-part matrix obtained after the
+formation of machine-part clusters. It should be noted that a part which contributes to
+intercell moves in one which needs to be processed, either partially or completely, in cells
+other than the one in which it is assigned. This reinforces the fact that intercell moves can
+also be evaluated in a different manner, in that if a part is required to visit n cells (n>l)
+40
+
+to either partially or completely to process its requirements, then it contributes to (n-1)
+intercell moves in the total intercell moves equation.
+As the sequence of operations is considered in construction of a machine-part
+matrix in this research, the contribution made by intercell moves will be evaluated as (n-
+1). It should be emphasized that the actual intercell moves take into consideration the
+sequence of operations. It has to be recognized, however, that intracell moves are as
+important and unproductive as intercell moves are in cellular manufacturing. The weight
+assigned to intracell moves may not be as high as the weight assigned to intercell moves.
+Yet it has to be included in the total moves equation, and the total moves should be
+determined as a weighted sum of both total intercell moves and total intracell moves. The
+Underlying philosophy here is that if a part is required to visit m machines (m>l)
+dedicated to a cell as a portion of its processing requirements of in its entirety, then it
+contributes to (m-1) intracell moves in the total intracell moves equation. The proposed
+model is based primarily on machine workload, the factor that was neglected by most
+researchers in the past [97]. The total moves determined as a weighted sum of both total
+intercell moves and total intracell moves is used as a suitable parameter/measure in the
+model. This can be represented in equation (3.7) as follows,
+Total Moves = Total intercell moves + Total Intracell moves
+Total Moves = (AT -1) + (*_ -1) A (3.7)
+p=1 c=1 p=\
+In general, as the number of cells formed increases, the contribution made by
+intracell moves decreases. For a problem of any size, for practical purposes, it is
+41
+15042
+
+appropriate to assume that the lower limit on the number of cells formed (LB) is two. On
+the other hand, the upper limit (UB) on the number of cells formed can be a priori
+determined by the management. This decision is primarily based on factors such as
+workforce, space and budgetary limitations. The workload on each machine contributed
+by the parts assigned to a cell is an important factor in this research. The utilization of
+each machine within a cell can be determined as a ratio between this workload and its
+capacity. The model therefore, focuses on determining an optimal / near optimal machine
+cell - part family configuration that gives not only the minimum total flow but also that
+meets the criterion established on the minimum utilization of machines.
+This heuristic forms part families and machine cells simultaneously. Machines are
+assigned to cells based on workload and cell size restrictions. Parts are assigned to cells
+such that a majority of its operations can be performed within the cells. The procedure,
+therefore, indirectly attempts to minimize the total number of intercell moves of parts
+given machine work load and cell size restrictions. The assignment of the number of
+individual machines is done based on within-cell utilization of the machine. The heuristic
+also identifies if additional machines are needed due to overloads.
+Cost of initial feasible solution is calculated by using equation (3.3).
+3.5 IMPROVEMENT IN CELL CONFIGURATION
+Simulated annealing is employed in this phase to improve the initial cell
+configuration generated in the previous phase to minimize cost of CMS.
+42
+
+3.5.1 Simulated Annealing
+Heuristic algorithms are often used as alternatives to optimization techniques.
+First, most mathematical models are computationally not capable for realistically-sized
+problems. Second, objective functions of some mathematical models cannot be
+formulated as linear problems; therefore, solving such problems can be extremely
+difficult. Heuristic methods such as Genetic Algorithms, Simulated Annealing, and Tabu
+Search methods can overcome the above shortcomings of optimization techniques. They
+provide reasonably good solutions within acceptable amounts of time. A major concern
+about using heuristics, however, is that they do not guarantee optimality.
+Simulated annealing (SA) is a generalization of a Monte Carlo method for
+examining the equation of state and frozen states of n-body systems [98]. The concept is
+based on the manner in which liquids freeze or metals recrystalize in the process of
+annealing. In an annealing process a melt, initially at high temperature and disordered, is
+slowly cooled so that the system at any time is approximately in thermodynamic
+equilibrium. As cooling proceeds, the system becomes more ordered and approaches a
+ frozen ground state at T = 0. Hence the process can be thought of as an adiabatic
+approach to the lowest energy state. If the initial temperature of the system is too low or
+cooling is done insufficiently slowly the system may become quenched forming defects
+or freezing out in metastable states (i e trapped in a local minimum energy state).
+SA method differs from local search methods since it allows the acceptance of an
+inferior solution in the general neighborhood of a current solution with some positive
+probability. A problem starts at an initial solution, and a series of moves (changes in the
+values of decision variables) are made according to a user-defined annealing schedule. It
+43
+
+terminates when either the optimal solution is attained or the problem becomes frozen at
+a local optimum which cannot improve. To avoid freezing at a local optimum, the
+algorithm moves slowly (with respect to the objective value) through the solution space.
+This controlled improvement of the objective value is accomplished by accepting non 
+improving moves with a certain probability which decreases as the algorithm progresses.
+In order to use the SA algorithm one needs an objective function, a generation
+mechanism, a solution space and a cooling schedule.
+STAGES IN THE SIMULATED ANNEALING
+SA application requires following three stages:
+1. Initial Feasible Solution Generation
+2. Generation of Neighborhood Solution
+3. Improvement by SA Technique
+1 Initial Feasible Solution Generation:-
+Initial feasible solution calculated by using equation (3.3) is given to the SA for
+further improvement.
+2. Generation of Neighborhood Solution:-
+One of the major tasks in developing an SA- based approach is to define a
+suitable neighborhood solution i e, to define a suitable generation function that
+guarantees every feasible solution in the search space can be reached. The initial solution
+generated above is considered for improvement at this stage without violating the cell
+44
+
+size constraint. Neighborhood solution is generated from the initial solution by selecting
+any two cells randomly using following rules.
+1 Moving a machine from one cell to another cell.
+2. Interchanging two machines located in two different cells.
+3. Taking a machine from a cell and generating a new cell.
+3. Improvement by SA Technique: -
+The permutation problem has a large solution space (n factorial). It is well known
+that the SA approach yields near optional solutions to combinatorial intractable problem.
+The SA algorithm however, is generic and has to be modified in the context of the
+specific problem understudy. The SA approach is based on the ideas from statistical
+mechanics and motivated by an analogy to the behavior of physical systems in the
+presence of heat bath. The non physicist, however, can view simply as an enhanced
+version of familiar techniques of local optimization or iterative improvements, in which
+an initial solution is repeatedly improved by, making small local perturbation until no
+further improvements. SA algorithm can be adapted readily as local search methods, to
+new problems and because of its ability to avoid poor local optima; it offers hopes of
+obtaining significantly better quality solutions [99,100].
+45
+
+KEY PARAMETERS FOR SIMULATED ANNEALING
+Values of parameters used in the simulated annealing must be specified before its
+application. SA parameter values set based on previous studies and trial and error basis.
+Following are various parameters required in the application of SA.
+1. Initial temperature (t0)
+The initial temperature is set between the maximum difference in cost between
+neighbourhood solutions and the minimum difference in the cost between neighbourhood
+solutions. The neighbourhood solutions are obtained from the initial cell configuration.
+2. The basic iterations (M)
+The inner loop stop criterion used is determined by the number of iterations for
+which the temperature T is kept same. The number of iterations (M) at each new
+temperature varies from temperature. The value of M increases arithmetically at each
+new temperature. The value of M is 5 and increases by 5 at each new temperature
+3. Temperature reduction factor (a)
+The temperature reduction factor (a) is used to enable the algorithm to find the
+global optimum consistently. The cooling schedule is T = (axT), where a is a parameter
+that can be adjusted by the user. The optimal setting of (a) is highly problem-dependent.
+Different problems require different values. The common practice to find a near-optimal
+(a)is to start with a relatively smaller value, such as 0.85, and than gradually increase it to
+46
+v
+
+a large value close to 1.0, such as 0.99. This trial-and-error process can be very tedious.
+A better alternative is to design a robust SA algorithm which is not sensitive to the
+parameter setting. In other words, the performance of the SA algorithm changes little
+when a different value of a is used. There is no need to tune (a) as long as it is within a
+reasonable range, i.e,, 0.85 to 0.99, which is the range used by many SA users and
+researcher to obtain the global optimum in all cases [101].
+4. Stopping Criteria (tf)
+Outer loop stop criterion is determined by two factors. One is the maximum
+number of iterations set by the user. The other is the lowest temperature. That is, the SA
+algorithm stops when its temperature is below this value. The stopping criteria is set to
+0.005 and SA stops when the temperature is lower than 0.005.
+3.5.2 Algorithm and Flow Chart
+1. Combined objective function (COF0) is generated using initial feasible solution.
+2. An initial solution, COF0 is a starting solution (point) that will be used in the
+search process.
+3. Get an initial temperature (to) > 0.
+4. While not yet satisfy the stopping criteria
+4.1 Perform the following loop M times
+4.1.1 Generate Neighborhood solution by shifting machine 1, , M
+from cell 1, , C to cell 2, , C, and calculate new COF
+4.1.2 Calculate, 8 = COF - COF0
+47
+
+4.1.3 If 8 < 0 then Set COFo = COF, Shift m/c to new cell.
+4.1.4 If 5 > 0 then Set COFo = COF, with probability exp (-5 /1).
+4.2 Set T = (a x T), where a is a temperature reduction factor ranges from
+0.85 to 0.99.
+5. Return COFo.
+SA parameter values are set on previous studies and trial and error basis.
+Following are various parameters required in the application of SA.
+The flow chart for algorithm of simulated annealing is given in the figure 3.1. The
+primary reason that simulated annealing has been used for design of CMS is that it
+obtains solutions within a reasonable amount of time. In contrast, getting global optimal
+solutions is sometimes prohibitive in terms of time and memory required. According to
+the literature, the quality of solutions obtained is also promising. Among three heuristic
+search methods investigated, simulated annealing is the simplest to implement, but still
+provides good solutions
+48
+
+3.6 ELIMINATION OF EXCESSIVE MACHINES TO REDUCE COST
+A cell configuration obtained through the first three steps is based upon the
+perception that no intercell moves are allowed. It is expected that all processing should be
+done in the same cell but, it is more economical to have intercell move instead of having
+extra machines. If the cost of saving in eliminating a machine is greater than the
+increasing intercell material cost, eliminate a machine from the cell, which has the
+minimum workload. If all machines have been considered, terminate the procedure.
+3.7 RELOCATION OF MACHINES
+The relocation cost and intercell material cost are employed in order to whether or
+not relocate machines. A machine is relocated when the relocation cost of the machine is
+lower than the intercell material handling cost incurred due to not having the machine in
+the right place.
+The first four steps are performed in each Machines-Parts combination. The last
+phase is required at relocation of machines. Program is developed for design of CMS
+developed in section (3.2) by using Simulated Annealing algorithm in the C language.
+To solve the problem use of a Pentium IV, 3.0 GHz computer was made. Validation of a
+developed model was done by taking case studies of reputed engineering companies.
+Case studies and results are described in chapter 4.
+50
+v

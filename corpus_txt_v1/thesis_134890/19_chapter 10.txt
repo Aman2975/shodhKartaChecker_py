@@ -1,0 +1,1089 @@
+CHAPTER 10
+APPLICATIONS OF FUZZY LOGIC APPROACHES FOR
+TRANSFORMER CURRENT DIFFERENTIAL PROTECTION
+10.1. Introduction
+The existing differential relaying principle for power transformers have certain
+limitations. i.e. the differential relaying principle in the case of a power transformer
+does not provide a very clear distinction between internal faults and other operating
+conditions of the power transformers (such as Inrush magnetizing currents, Stationary
+over- excitation of the transformer core and External faults combined with current
+transformers saturation) which are identified as some of the major causes for relay
+mal-operation. Especially needless trip of the differential relay happens due to
+magnetizing inrush current. To avoid this, the second harmonic component is
+commonly used for blocking differential relay in power transformers. However with
+the increase in the complexity of power systems, the second harmonic component is
+also generated during other operating conditions of power transformers. Hence it is
+high time to design an accurate approach for very clear discrimination among
+different operating conditions of a power transformer [68]. So, ANN based
+approaches were developed in the previous chapter. The protective scheme using
+ANN based approaches gave many optimization chances. But there were a number of
+internal coefficients, functions and threshold that needs to be adjusted with the
+objective to tune the relay for protection. But, fuzzy logic technique is more suitable
+to set the internal parameters of relay [69,70]. Hence it is selected in this research. In
+this chapter different new approaches based on fuzzy logic are presented. This work
+combines the use of the wavelet transforms and fuzzy logic. Wavelets break up the
+time domain into long time intervals at low frequency and short time intervals at high
+frequencies, and hence allows for an efficient description of the signal [71-73].
+It is presented in three stages for discrimination among different operating
+conditions in power transformers which may be implemented in digital relaying for
+transformer differential protection.
+
+10.2. Problem Formulation and Objectives
+First stage
+In this stage, the objective is to simulate a fuzzy logic based digital differential
+relay which should operate for different mal-operations of a transformer. The different
+mal-operations to be considered are determined on the basis of twelve criteria. Then
+these twelve criteria are integrated to take multi-decisions for the relay operation and
+protection of transformer. The modes of operation of a power transformer considered
+for providing this protection scheme is:
+(i) Inrush conditions (ii) Stationary over -excitation of a transformer core (iii)
+External faults combined with saturation of current transformers (iv) External faults
+without saturation of current transformers (v) Internal faults and (vi) Normal
+operation. It is assumed that the protected transformer leaves the normal operation
+mode when its relay activates. The instantaneous over -current principle is employed
+to pickup the relay. This proposed scheme of protection should have improvement in
+sensitivity and selectivity comparing with traditional protection methods. The fuzzy
+output results are simulated for different fault conditions by using MATLAB 6.0
+version and presented.
+Second stage
+Discrimination between inrush current and internal fault of the power
+transformer is achieved by combining wavelet transform with fuzzy logic. A
+SIMULINK model of power transformer, for inrush condition and internal fault
+conditions are developed. The simulated current signals are decomposed using the
+wavelet transform and the detailed coefficients are extracted which is then normalized
+and fed into the fuzzy system for discrimination between magnetizing inrush current
+and internal fault current.
+Third stage
+In this stage, discrimination of various operating conditions of the power
+transformer is achieved by combining wavelet transform with Adaptive Neuro Fuzzy
+Inference system (ANFIS). The wavelet transform is applied for the analysis of the
+power transformer transients, because of the ability to extract information from the
+transient signal simultaneously in both time and frequency domain. ANFIS is used
+because this technique provides a method for the fuzzy modeling procedure to learn
+information about a data set, in order to compute the membership function parameters
+that best allow the associated fuzzy inference system to track the given input/output
+146
+
+data. This learning method works similarly to that of neural networks. Power
+transformer modeling is done by using SIMULINK model,, for normal, phase to
+ground fault in primary and secondary ,phase to phase fault in primary and secondary,
+three phase fault in primary and secondary, magnetic inrush conditions. These
+simulated current signals are decomposed using the wavelet transform and the
+detailed coefficients are extracted which is then fed into the ANFIS for discrimination
+among the various operating conditions.
+Fourth stage
+In this stage, instead of simulink model, ATP (Alternate Transient
+Program) model is used for power transformer modeling and the approach and
+operating conditions are considered as in third stage. ATP model is used because it
+improves the simulation accuracy.
+10.3. First stage: Simulation of Fuzzy Logic Based Protection Scheme Using
+Multi-Criteria Decision Making
+The detailed flowchart of the proposed fuzzy logic based protection scheme is
+given in figure 10.1.
+Signal setting comparisons
+Measurement of relaying
+Criteria quantities computation
+Multi criteria aggregation
+Information of measurement
+and decisio n- making
+Tripping I nitialization
+Figure 10.1. Flowchart of the fuzzy logic based protection scheme
+147
+
+10.3.1. Protection Criteria for Power Transformer Protection
+Usually protected transformer leaves normal operation when relay activates. The relay
+activates if,
+| i | > H , or
+ R(n) o
+| i | > H , or
+ Y(n) o
+| i | > H
+ B(n) o
+i = Differential current in phase ( Ph = R,Y,B)
+ Ph
+n = Discrete time index (The activation instant taken as n = 0)
+H = appropriate threshold value.
+0
+Based on the protection criteria, the following faults can be ruled out:
+(1) Magnetizing inrush
+(2) Over excitation of transformer core
+(3) External short circuit mixed with saturation of current transformers
+(4) The external short circuit or high load
+The following protection criteria can be considered to rule out the above mentioned
+faults:
+Criterion 1: Instantaneous over-current principle is used. The differential current is
+higher than highest expected inrush current.
+ = I
+1(n) i (n)
+ = kth criterion signal
+k
+I = ith harmonic differential current
+ I
+Criterion 2: Direct wave-shape identification is used. The wave-shape of the
+differential currents in all three phases do not show certain fragments where the
+levels of both the current and its derivative are close to zero.
+ =Min{Max[iAph(n k m)]}
+2(n)
+k = 0 N-1
+m = 0 [N/6]
+Ph = R, Y, B
+n = Number of samples per cycle.
+[ ] = Rounding operator.
+Criterion 3: Second harmonic current is below10 to 15% of its fundamental.
+ =I /I
+3(n) 2(n) 1(n)
+148
+
+Criterion 4: Over-current principle is used. Differential current is higher than over-
+excitation current.
+ =I
+4(n) 1(n)
+Criterion 5: The integral of the terminal voltage V, is below the saturation level.
+[N/2] 1
+ = V(n k)
+5(n)
+k=0
+Criterion 6: The fifth harmonic current is below 30% of its fundamental.
+ =I 5(n)/I
+6(n) 1(n)
+Criterion 7: Large value of the through current did not exist during the cycle before
+the large value of the differential current was detected.
+ =max{I }
+7(n) R1(k)
+Where,
+k = [(P - N) +1] P.
+I = Amplitude of fundamental frequency component of the through
+R1
+current.
+P = r-1 if s is not activated
+P = s-1 if s is activated
+r = sample at which the relay activates
+s = sample at which the differential current overruns the auxiliary
+threshold
+Criteria 8: Second harmonic is below 20 % of fundamental component.
+ =I /I
+8(n) 2(n) 1(n)
+Criteria 9: The differential current is greater than the greatest current during external
+short circuit under CTs saturation.
+ = /I
+9(n) 1(n)
+Criteria 10: Biased differential characteristic. The differential current is much greater
+than through current.
+I I
+A1(n) A1( [N/4])
+ =
+10(n)
+I I )
+R1(n) R1( [N/4]
+149
+
+Criteria 11: Asymmetry checking. The relationship between differential and through
+current is different for all three phases.
+ = + + 
+11(n) 10R(n) Y(n) 10Y(n) B(n) 10B(n) R(n)
+Criteria 12: Differential current is greater than the maximum expected heavy
+external fault current.
+ =I
+12(n) 1(n)
+In the above said criteria, the Criteria 1 to Criteria 3 are responsible to rule out
+magnetizing inrush fault. Criteria 4 to Criteria 6 are responsible for stationary over
+excitation of a transformer core fault. Criteria 7 to Criteria 9 are responsible to rule
+out external short circuit mixed with saturation of CTs. Criteria 10 to Criteria 12 are
+responsible to rule out external short circuit or high load current without CTs
+saturation.
+10.3.2. Development of Fuzzy Inference System
+First the fuzzy settings for each criterion are obtained to apply fuzzy rule to
+the criteria. From the above fuzzy settings it is clear that when the fuzzy output ( )
+becomes 1 the criteria is ruled out. That means certainly there is an existence of fault.
+For =0 certainly there is no fault. If is between 0 and 1 then uncertainty lies for
+the occurrence of fault. So two membership functions for each criterion are taken,
+namely tripping (tr) and blocking (bl).
+When the criterion signal is purely tripping, then the output is also tripping.
+When the criterion signal is blocking, then the output is also blocking. That means the
+system remains under normal operation. But for the overlapping area the output will
+be in- between tripping and blocking. That value can be compared with preset
+threshold value and if it exceeds the relay can be tripped. To get the fuzzy inference,
+two membership functions are selected for input and two membership functions for
+output. (Figure 10.2).
+Trip Block
+
+0 0.5 1
+
+INPUT
+OUTPUT
+Figure 10.2. Membership functions for input and output
+150
+
+By giving various combinations of the criteria the degree of fault is obtained.
+If all the criteria are in blocking region then the output also should be blocking. If any
+one of the criteria is in tripping region then the output should be in tripping. If the
+criteria are in overlapping region then the output will give the degree of fault. The
+degree can be compared with a preset threshold value and if it exceeds then the relay
+should trip.
+10.3.3. Results and discussion
+The simulated waveforms of different operating conditions based upon the
+multi-function criteria are shown in Fig.10.3 (a) , (b) , (c) and (d).
+Figure 10.3.(a) Fuzzy output for magnetizing inrush fault .
+Figure 10.3. (b) Fuzzy output for Over-excitation of transformer core fault
+151
+
+Figure 10.3. (c) Fuzzy output for External fault with CT saturation.
+Figure 10.3. (d) Fuzzy output for External fault without CT saturation
+In this above simulation, for each type of operating condition, three criteria are
+given and the degree of the fault is found out. Further to make the system fully
+automatic the simulation can be done as per the block diagram given in figure 10.4.
+152
+
+C1
+C2
+Inrush
+C3
+C4
+Over
+C5
+Excitation
+C6
+Greater
+Minimum
+than or Trip
+Equal to
+C7
+CT
+C8
+Saturation
+C9
+Threshold
+C10 CT Ratio
+C11 Mismatch
+C12
+Figure 10.4. Overall block diagram for simulation using fuzzy logic
+10.4. Second stage: Design and development of combined Fuzzy logic and
+Wavelet transforms based protection scheme using SIMULINK model
+This research work presents a novel technique to accurately monitor and
+discriminate between magnetizing inrush current and internal fault condition of the
+power transformer, detects the fault and issues a trip signal by combining wavelet
+transform with fuzzy logic .In this method, the wavelet transform is applied to
+decompose the current signals of power transformer system into a series of wavelet
+coefficients, each of which covers a specified frequency band .Thus the time and
+frequency domain features of the transient signals are extracted .Then fuzzy system is
+designed to classify internal fault from magnetizing inrush condition of the power
+transformer.
+10.4.1. Simulation of magnetizing inrush current and internal fault current
+The SIMULINK model is used to generate the inrush and internal fault current
+signals for different power transformers. For instance the simulated waveforms of the
+above operating conditions for a 25MVA, 110/33KV power transformer are explained
+below.
+153
+
+Magnetizing Inrush Current
+When the transformer is energized the transient inrush of magnetizing current
+flowing into the transformer, may be as great as 10 times the full load current and it
+decays relatively slowly. This is bound to operate differential protection of the
+transformer falsely. The magnitude of this current is a function of remnant flux in the
+transformer core and the instant on the voltage cycle when it is switched on. This
+condition has been simulated in MATLAB, by energizing transformer at the instant of
+zero crossing of input voltage, while its secondary is kept open, and the simulated
+output primary current signal has been obtained is shown in figure 10.5.
+Figure 10.5. Simulated current waveforms for inrush current
+Internal fault condition
+This condition has been created by creating phase to ground fault to the
+secondary side of the power transformer and the fault current obtained is shown in
+figure 10.6.
+Figure 10.6. Simulated current waveforms for internal fault
+154
+
+10.4.2. Processing of simulated signals using wavelet transform
+In the developed scheme for power transformer protection the wavelet
+transform is applied to decompose the discrete values obtained from power
+transformer modeling conditions into a series of wavelet coefficients. The wavelet
+decomposition used here is daubechies level 1 .
+Figure 10.7.Graphical representation of extracted wavelet coefficients
+(approximate and detail) of primary current
+Figure 10.8. Graphical representation of extracted wavelet coefficients
+(approximate and detail) of secondary current
+155
+
+The detailed coefficient of level 1 signal (D1) is extracted( given in figure 10.7
+and 10.8) for further analysis for discrimination between inrush and internal fault
+current.
+10.4.3. Development of Fuzzy Inference System
+The processed coefficients of the current signals obtained through simulation
+and wavelet transform decomposition are normalized and fed to the fuzzy system as
+inputs. The output of the fuzzy system is to give trip signal when there is an internal
+fault. For the scheme two inputs are considered namely primary current and the
+secondary current. The inputs are the normalized maximum values of D1 of the
+primary and secondary current signals, which are obtained through wavelet
+decomposition. The membership function (MF) selected for both the input and output
+variables are triangular membership functions. Triangular membership function is the
+simplest membership function, and hence it is selected. In this scheme two input
+variables are considered and one output variable is considered. The input variable 1 is
+named as primary current .It has two linguistic variables namely inrush and internal
+fault. The input variable 2 is named as secondary current .It has one linguistic
+variable namely internal fault. The inrush current is zero because the secondary of the
+transformer is open and hence only one linguistic variable namely internal fault is
+considered for the secondary input. The output variable is named as trip condition. It
+has two linguistic variables namely trip and block, which gives the trip signal when
+the fault occurs. After selecting the input and the output variables, the membership
+function and the linguistic variable, the next task is to determine the horizontal ranges
+for MF. In this work they are assigned with human knowledge from the normalized
+D1 (wavelet transforms detailed coefficients) values. After the implication of the
+input and output variables the rules are framed. If-then rules are framed to give output
+trip under fault condition.
+The rules are framed as:
+If primary current is magnetizing inrush then there is no trip (block).
+If primary current is fault and secondary current is fault then there is trip.
+If primary current is fault then there is trip.
+If secondary current is fault then there is trip.
+156
+
+The defuzzification method used here is centroid method. The range of the input and
+output variables are assigned as 0 to 1.
+10.4.4. Results and Analysis
+Figure 10.9. Rule view for the developed FIS
+Figure 10.10. Surface view for the developed FIS
+The rule viewer and surface viewer are obtained for the FIS developed are
+shown in figure 10.9 and 10.10 respectively. The proposed algorithm is tested for
+different power transformers with different ratings. The algorithm provides precise
+operation in discriminating the internal faults and magnetizing inrush current in the
+power transformer.
+157
+
+Table 10.1.Normalized values of primary and secondary current values
+for different power transformers
+Normalized values of
+Primary and secondary
+Ratings of Power current
+S.No Condition
+Transformers
+Primary Secondary
+Inrush 0.3611 0
+1. 25MVA,110/33KV
+Internal fault 1.0000 1.0000
+Inrush 0.3658 0
+2. 16MVA,110/33KV
+Internal fault 1.0000 1.0000
+Inrush 0.2599 0
+3. 5MVA,110/33KV
+Internal fault 1.0000 1.0000
+Inrush 0.4216 0
+4. 3MVA,110/33KV
+Internal fault 1.0000 1.0000
+Inrush 0.3282 0
+5. 2MVA,110/33KV
+Internal fault 1.0000 1.0000
+The different transformer ratings for the operating conditions considered and
+the normalized values of wavelet detailed coefficients (D1) are also tabulated in Table
+10.1. From the tabulated values of D1, it is inferred that in the primary current,
+magnetization value is followed by the internal fault. In the secondary current since
+the magnetic inrush value becomes zero, the fault values are only present. Therefore,
+the MF ranges for the input variable are set accordingly in the fuzzy inference system.
+The output is set such as to produce the trip signal under internal fault condition. In all
+cases, for internal fault condition the output is a trip and for inrush condition output is
+no trip (block). For instance, the simulated output results of 25MVA, 110/33KV
+Transformer is given in table 10.2.
+158
+
+Table 10.2. Simulated output results of 25MVA, 110/33KV Transformer using
+combined Fuzzy logic and wavelet transforms based protection scheme
+Input Output
+S.No
+Primary Secondary Trip condition
+1. 0.2 0 No trip
+2. 0.3611 0 No trip
+3. 1 0 Trip
+4. 1 1 Trip
+5. 0 1 Trip
+10.5. Third stage: Design and development of combined ANFIS and
+Wavelet transforms based protection scheme using SIMULINK model
+This stage presents a novel technique to accurately monitor and discriminate
+among eight different (normal, magnetic-inrush, phase to ground fault in primary and
+secondary , phase to phase fault in primary and secondary, three phase fault in
+primary and secondary) operating conditions of the power transformer. The proposed
+scheme detects the fault and issues a trip signal by combining wavelet transforms with
+ANFIS. .In this proposed method, the wavelet transforms is first applied to
+decompose the current signals of power transformer system into a series of wavelet
+coefficients, each of which covers a specified frequency band. Thus the time and
+frequency domain features of the transient signals are extracted .Then ANFIS is
+designed to classify various operating conditions of the power transformer.
+10.5.1. Simulation of various operating conditions
+A suitable transformer model is required to characterize the different
+operating conditions of power transformer and hence various operating conditions are
+simulated using SIMULINK modeling. The ratings of power transformers selected for
+simulation are obtained from TNEB [74]. They are 25 MVA 110/33KV, 16 MVA
+110/33 KV, 5 MVA 110/33 KV, 3MVA 110/33 KV, 2 MVA 110/33 KV, 25 MVA
+110/11KV, 16 MVA 110/11KV, 5 MVA 110/11 KV, 3MVA 110/11 KV, and 2 MVA
+110/11 KV. These transformers are simulated for the above-mentioned various
+operating conditions of power transformer using SIMULINK model. For instance, in
+159
+
+this section detailed simulation results of a three phase power transformer rated as
+25MVA, 110/11KV which is very commonly employed in TNEB is illustrated.
+Normal operating condition (N)
+A 25MVA, 110/11KV power transformer was simulated under normal
+operating condition and the waveform obtained under normal condition is shown in
+figure 10.11.
+Primary three phase current Secondary three phase current
+Figure 10.11.Simulated three phase current waveforms for Normal operating condition
+Magnetizing Inrush Current (MI)
+When the transformer is energized the transient inrush of magnetizing current
+flowing into the transformer, may be as great as 10 times the full load current and it
+decays relatively slowly. This is bound to operate differential protection of the
+transformer falsely. The magnitude of this current is a function of remnant flux in the
+transformer core and the instant on the voltage cycle when it is switched on. This
+condition has been simulated in MATLAB, by energizing transformer at the instant of
+zero crossing of input voltage, while its secondary is kept open, and the simulated
+output primary current is shown in figure 10.12.
+160
+
+Figure 10.12.Simulated primary three phase current waveforms for inrush
+current
+Phase to ground fault in primary (PGP)
+Primary three phase currents Secondary three phase current
+Figure 10.13. Simulated three phase current waveforms for phase to ground
+fault in the primary side of the power transformer
+This condition has been created by creating phase to ground fault to the
+primary side of the power transformer and the fault current obtained is shown in
+figure 10.13.
+161
+
+Phase to ground fault in secondary (PGS)
+This condition has been created by creating phase to ground fault to the
+secondary side of the power transformer and the fault current and the simulated
+output primary current and secondary current signal has been obtained is shown in
+figure 10.14.
+Primary side current waveforms Secondary side current waveforms
+Figure 10.14. Simulated three phase current waveforms for phase to ground
+fault in the secondary side of the power transformer
+Phase to phase fault in primary (PPP)
+This condition has been created by creating phase to phase fault in the primary
+side of the power transformer with fault in phase a and c. The primary and secondary
+current signals obtained are shown in figure 10.15.
+Primary side current waveforms Secondary side current waveforms
+Figure 10.15. Simulated three phase current waveforms for phase to phase fault
+in the primary side of the power transformer
+162
+
+Phase to phase fault in secondary (PPS)
+This condition has been created by creating phase to phase fault in the secondary
+side of the power transformer with fault in phase a and c. The primary and secondary
+current signals obtained are shown in figure 10.16.
+Primary side current waveforms Secondary side current waveforms
+Figure 10.16. Simulated three phase current waveforms for phase to phase fault
+in the secondary side of the power transformer
+Three phase fault in primary (THP)
+This condition has been created by creating three phase fault in the primary side of the
+power transformer. The primary and secondary current signals obtained are shown in
+figure 10.17.
+Primary side current waveforms Secondary side current waveforms
+Figure 10.17. Simulated three phase current waveforms for three phase fault in
+the primary side of the power transformer
+163
+
+Three phase fault in secondary (THS)
+This condition has been created by creating three phase fault in the secondary side of
+the power transformer. The primary and secondary current signals obtained are shown
+in figure 10.18.
+Primary side current waveforms Secondary side current waveforms
+Figure10.18. Simulated three phase current waveforms for three phase fault in
+the secondary side of the power transformer.
+10.5.2. Processing of simulated signals using wavelet transform
+In the developed scheme for power transformer protection the wavelet transforms
+is applied to decompose the discrete values obtained from power transformer
+modeling for various operating conditions into a series of wavelet coefficients. The
+wavelet family used for decomposition is Daubechies. The detailed signal is extracted
+for further analysis for discrimination of various operating conditions. Differential
+current signals are obtained from the primary and secondary three phase current
+signals obtained from the SIMULINK modeling. A program is developed in
+MATLAB 7.0 version for converting the differential current signals into discrete
+form. Then for that discrete form, wavelet transforms is applied for decomposition.
+Then the detailed coefficients of Db1 with resolution level 1 are fed into the ANFIS
+as inputs and the output values are tabulated. In the same manner, detailed
+coefficients of Db1 with resolution level 2 are also individually fed into the ANFIS as
+inputs and the output values are tabulated. Similarly detailed coefficients of Db2 to
+Db10 with resolution level 1 to 10 are also given as inputs to ANFIS individually, and
+the results are analyzed. Thus detailed coefficients of Db1 to Db10 Daubechies
+wavelet families are obtained from resolution level 1 to 10 and results are analyzed to
+determine the suitable optimum case.
+164
+
+10.5.3. Design and development of ANFIS
+The processed wavelet coefficients of the differential current signals obtained
+through simulation and wavelet transform decomposition are fed to the ANFIS as
+inputs. The output of the ANFIS is to discriminate various operating conditions
+considered and to indicate them. The input data for the training of the ANFIS are the
+processed detailed wavelet coefficients of three phase differential currents. The
+membership function selected initially for analysis is triangular membership function.
+Triangular membership function is the simplest membership function, and hence it is
+selected. Three numbers of membership functions are considered for analysis. The
+complexity of the structure of ANFIS increases above this number and hence this is
+considered. In this work eight operating conditions are considered. The output is
+selected from 1/8 to 8/8 discrete values. For example, if the condition is normal then
+the output is 1/8(ie.0.125).Similarly for all other conditions values are set. This forms
+the training data. The rules are automatically framed in the ANFIS tool box. The
+hybrid learning is considered for training the ANFIS.
+10.5.4. Results and analysis
+To select the best choice of the wavelet decomposition the average error is
+calculated for the DB1 to DB10 from level 1 to level 4. After level 4 the number of
+data is smaller than number of modifiable parameters gets displayed, and hence the
+analysis is carried out from level 1 to level 4. The results are converged in three
+epochs itself. The training data is set using Db1 to Db10 individually from 1 to 10
+resolution level .For each case average error is calculated and tabulated (Appendix I)
+for all the operating conditions considered. Among all the cases developed, DB1 level
+1 of decomposition has less average error. Hence this is selected as the best choice to
+proceed further of the scheme.
+Table 10.3 represents the average error for the DB1 level 1 of decomposition
+which is considered as the best choice for the discrimination of various operating
+conditions of the power transformers.
+165
+
+Table 10.3 .Average error values for different operating conditions using
+DB1 level 1 of wavelet decomposition
+OUTPUT FILTER DB1
+S.No OPERATING CONDITION
+PARAMETERS LEVEL 1
+1 DATA Normal 6.0644e-007
+2 DATA1 Inrush 2.7896e-006
+3 DATA2 Phase-Ground fault in Primary side 2.5066e-007
+Phase-Ground fault in
+4 DATA3 1.3249e-006
+Secondary side
+5 DATA4 Phase-Phase fault in Primary side 2.0741e-005
+6 DATA5 Phase-Phase fault in Secondary side 2.6318e-005
+7 DATA6 Three phase fault in Primary side 1.9041e-005
+8 DATA7 Three phase fault in Secondary side 3.677e-006
+10.6. Fourth Stage: Design and development of the protection scheme based
+on combined ANFIS and Wavelet transforms approach using ATP MODEL
+10.6.1. Simulation of various operating conditions using ATP MODEL
+A suitable transformer model is required to characterize the different operating
+conditions of power transformer and hence various operating conditions are simulated
+using ATP modeling. Since ATP has extensive modeling capabilities and
+computational of transients it is considered as one of the most widely used universal
+program systems for digital simulation of transient phenomena in Electrical Power
+System. Hence ATP modeling is used in the proposed scheme. The same ratings of
+power transformers selected for simulation in SIMULINK model are selected for this
+case also. These transformers are simulated for the above-mentioned various
+operating conditions of power transformer using ATP model. For instance, in this
+section detailed simulation results of a three phase power transformer rated as
+25MVA, 110/11KV which is very commonly employed in TNEB is illustrated.
+In ATP, BCTRAN model provides a better simulated result for different
+operating conditions of power transformer which resembles the actual transformer
+operating conditions and fault conditions. Hence it is applied for the proposed
+scheme.
+166
+
+Normal operating condition
+A 25MVA, 110/11KV power transformer was simulated under normal
+operating condition and the waveforms obtained under normal condition are shown in
+figure 10.19.
+Res
+1
+U
+2 3 5 5 6 Res
+Res
+2500
+[A]
+1875
+1250
+625
+0
+-625
+-1250
+-1875
+-2500
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file normal.pl4; x-var t) c:5A -6A c:5B -6B c:5C -6C
+X Axis- time in seconds , Y Axis-Current in Ampere
+250.0
+[A]
+187.5
+125.0
+62.5
+0.0
+-62.5
+-125.0
+-187.5
+-250.0
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file normal.pl4; x-var t) c:2A -3A c:2B -3B c:2C -3C
+X axis- time in seconds , Y Axis-Current in Ampere
+Figure 10.19. ATP model and simulated three phase current waveforms on
+primary side and secondary side of the transformer for normal operating
+condition.
+167
+
+Magnetizing Inrush Current
+When the transformer is energized the transient inrush of magnetizing current
+flowing into the transformer, may be as great as 10 times the full load current and it
+decays relatively in a slow manner. This may lead to the maloperation of the
+differential protection of the transformer. The magnitude of this current is a function
+of remnant flux in the transformer core and the instant on the voltage cycle when it is
+switched on. This condition has been simulated in ATP, by energizing transformer at
+the instant of zero crossing of input voltage, while its secondary is kept open. The
+simulated output primary current signal is shown in figure 10.20.
+1 2
+U
+3 4 4 5
+400
+[A]
+250
+100
+-50
+-200
+-350
+-500
+0.00 0.05 0.10 0.15 0.20 0.25 [s] 0.30
+(file maginrush.pl4; x-var t) c:3A -4A c:3B -4B c:3C -4C
+X axis- time in seconds , Y Axis-Current in Ampere
+Figure 10.20. ATP model and simulated primary three phase current waveforms
+for inrush current
+168
+
+Phase to ground fault in primary side of the transformer
+This condition has been simulated by creating phase to ground fault to the
+primary side of the power transformer. The simulated output primary and secondary
+three phase current signals obtained are shown in figure 10.21.
+R
+Res
+1
+U Res
+2 5 6
+R2
+Res
+6000
+[A]
+4000
+2000
+0
+-2000
+-4000
+-6000
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file priphgnd1.pl4; x-var t) c:2A -X0005A c:2B -X0005B c:2C -X0005C
+X-Axis- time in seconds , Y Axis-Current in Ampere
+0.12
+[mA]
+0.08
+0.04
+0.00
+-0.04
+-0.08
+-0.12
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file priphgnd1.pl4; x-var t) c:5A -6A c:5B -6B c:5C -6C
+X-Axis- time in seconds , Y Axis-Current in milli Ampere
+Figure 10.21. ATP model and simulated three phase current waveforms for
+phase to ground fault in the primary side of the power transformer
+169
+
+Phase to ground fault in secondary side of the transformer
+This condition has been simulated by creating phase to ground fault to the
+secondary side of the power transformer. The simulated output primary and secondary
+three phase current signals obtained are shown in figure 10.22.
+Res
+1
+U Res
+2 3 5 5 6
+Res
+R
+XX0037
+1400
+[A ]
+880
+360
+-160
+-680
+-1200
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file secphgnd1.pl4; x-v ar t) c:2A -3A c:2B -3B c:2C -3C
+X Axis- time in seconds , Y Axis-Current in Ampere
+2500
+[A ]
+1875
+1250
+625
+0
+-625
+-1250
+-1875
+-2500
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file secphgnd1.pl4; x-v ar t) c:5A -6A c:5B -6B c:5C -6C
+X Axis- time in seconds , Y Axis-Current in Ampere
+Figure 10.22. ATP model and simulated three phase current waveforms for
+phase to ground fault in the secondary side of the power transformer.
+170
+
+Phase to phase fault in primary side of the transformer
+This condition has been simulated by creating phase to phase fault in the
+primary side of the power transformer with fault in phase a and c. The simulated
+output primary and secondary three phase current signals obtained are shown in
+figure 10.23.
+R
+Res
+1
+U 2 X0005 5 5 6 Res
+Re
+s
+7000
+[A]
+5250
+3500
+1750
+0
+-1750
+-3500
+-5250
+-7000
+(f2ile5 0p0r
+0
+i2
+.
+p
+0
+h
+0
+ase1.pl4; x-v
+0
+a
+.
+r
+0
+t
+2
+) c:2A -X00
+0
+0
+.
+5
+0
+A
+4
+c:2B -X0
+0
+0
+.0
+05
+6
+B c:2C
+0
+-X
+.
+0
+0
+0
+8
+05C
+[s] 0.10
+[A]
+1875
+1250
+625
+0
+-625
+-1250
+-1875
+-2500
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file pri2phase1.pl4; x-var t) c:5A -6A c:5B -6B c:5C -6C
+Figure 10.23.ATP model and simulated three phase current waveforms for phase
+to phase fault in the primary side of the power transformer
+171
+
+Phase to phase fault in secondary side of the transformer
+This condition has been simulated by creating phase to phase fault in the
+secondary side of the power transformer with fault in phase a and c. The simulated
+output primary and secondary three phase current waveforms obtained are shown in
+figure 10.24.
+R
+Res
+1
+U Res
+2 X0062 5 5 6
+Res
+Aa0d11
+1500
+[A ]
+1000
+500
+0
+-500
+-1000
+-1500
+-2000
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file sec2phase1.pl4; x-v ar t) c:2A -X0062A c:2B -X0062B c:2C -X0062C
+X Axis - time in seconds , Y Axis-Current in Ampere
+15
+[kA ]
+10
+5
+0
+-5
+-10
+-15
+-20
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file sec2phase1.pl4; x-var t) c:5A -6A c:5B -6B c:5C -6C
+X Axis- time in seconds , Y Axis-Current in Kilo Ampere
+Figure 10.24. ATP model and simulated three phase current waveforms for
+phase to phase fault in the secondary side of the power transformer
+172
+
+Three phase fault in primary side of the transformer
+This condition has been simulated by creating three phase fault in the primary
+side of the power transformer. The simulated output primary and secondary three
+phase current waveforms obtained are shown in figure 10.25.
+R1
+1
+U R2
+2 3 6
+R3
+Res
+Res
+Res
+9.0
+[kA ]
+5.2
+1.4
+-2.4
+-6.2
+-10.0
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file threepri1.pl4; x-v ar t) c:2A -3A c:2B -3B c:2C -3C
+X Axis- time in seconds, Y Axis-Current in kilo Ampere
+2500
+[A ]
+2000
+1500
+1000
+500
+0
+-500
+-1000
+-1500
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file threepri1.pl4; x-v ar t) c:X0017A-6A c:X0017B-6B c:X0017C -6C
+X Axis- time in seconds , Y Axis-Current in Ampere
+Figure10.25.ATP model and simulated three phase current waveforms for three
+phase fault in the primary side of the power transformer
+173
+
+Three phase fault in secondary side of the transformer
+This condition has been simulated by creating three phase fault in the
+secondary side of the power transformer. The simulated output primary current and
+secondary three phase current waveforms obtained are shown in figure 10.26.
+R1
+1
+U R2
+2 3 6
+R3
+Aa0d11
+Res
+Res
+Res
+900
+[A ]
+600
+300
+0
+-300
+-600
+-900
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file threesec1.pl4; x-v ar t) c:2A -3A c:2B -3B c:2C -3C
+X Axis- time in seconds , Y Axis-Current in Ampere
+9000
+[A ]
+6000
+3000
+0
+-3000
+-6000
+-9000
+0.00 0.02 0.04 0.06 0.08 [s] 0.10
+(file threesec1.pl4; x-v ar t) c:X0017A-6A c:X0017B-6B c:X0017C-6C
+X Axis- time in seconds , Y Axis-Current in Ampere
+Figure10.26. ATP model and simulated three phase current waveforms for
+three phase fault in the secondary side of the power transformer
+174
+
+10.6.2. Processing of simulated signals using wavelet transforms and ANFIS
+details
+The processing of simulated signals using wavelet transforms is done as in stage
+1, except that the differential current signals are obtained from the primary and
+secondary three phase current signals obtained from the ATP modeling instead of
+SIMULINK modeling. The same ANFIS architecture developed in section 10.5.(
+third stage) is used for this stage also.
+10.6.3. Results and Analysis
+The simulation of the current signals of the power transformer is done in ATP.
+The simulated current signals are transferred from the ATP environment to MATLAB
+environment. A MATLAB program is developed to get the discrete values of
+differential current signals. These signals are decomposed using wavelet transforms
+with Daubechies filter from Db1 to Db10 with resolution of 1 to 10 individually. The
+detailed wavelet coefficients of the different cases are individually fed into the
+developed ANFIS as inputs. The results are converged in three epochs itself. The
+training data is set using Db1 to Db10 individually from 1 to 10 resolution level .For
+each case average error is calculated and tabulated for all the operating conditions
+considered. The average errors for different Dauebchies filter with different levels of
+resolution are also tabulated. It is inferred from the results that triangular membership
+function is accepted for only certain cases which is indicated in table 10.4.
+From the results it is clear that DB2, level 5 and DB6, level 5 cases have least
+average error for the training data considered. Since both these cases have equally
+good results, to get a precise choice of the DB filter type, other type of membership
+functions are used for further analysis. Hence again using the DB2,level 5 and
+DB6,level 5 filters with the different types of membership functions like gbell
+,gauss,guass2,the ANFIS developed is trained and the average error for each case is
+tabulated in table 10.5. From table 10.5 it is clear that DB 2, level 5 with guassmf has
+the least mean average error and hence it is selected as the best choice for the
+proposed scheme. The simulation time taken for Db2 with resolution level 5 for
+gaussmf is 18.77 seconds.
+175
+
+TABLE 10.4. Indication of detailed analysis showing ANFIS Training Results with
+different Db filters and different resolution levels using three numbers of triangular
+membership functions.
+filter Resolution level
+Type 1 2 3 4 5 6 7 8 9 10
+Db1 X X X X X
+Db2 X X X X
+Db3 X X X X X
+Db4 X X X X X
+Db5 X X X X X
+Db6 X X X X X
+Db7 X X X X X
+Db8 X X X X X
+Db9 X X X X X
+Db10 X X X X X
+- Indication of the successful completion of ANFIS training with three numbers of
+triangular membership functions (MF)
+X - Indication of the unsuccessful completion of ANFIS training with three numbers
+of triangular membership functions (MF)
+- Selected optimum case for further analysis
+176
+
+TABLE 10.5.Mean average error values obtained for different ANFIS structures
+Case 1: Results obtained for ANFIS developed using DB2 filter, with resolution level 5.
+ANFIS
+Error values obtained for different operating conditions of a power transformer
+training with
+different
+N MI PGP PGS PPP PPS THP THS
+types of MF.
+Triangular 3.0384 e-009 1.66707 e-006 4.47255e-008 3.2615e-008 5.0315e-008 1.80594e-006 4.483e-008 3.06769e-006
+Gbell 1.27481e-007 3.23726 e-006 2.4742e-007 2.76789e-007 5.07529e-007 9.95011e-006 3.6607e-006 9.26984e-006
+Gauss 1.99392 e-007 2.71965 e-006 5.95523e-008 5.7283e-007 5.77048e-007 5.84066e-006 2.89267e-006 8.49716e-006
+Gauss2 3.27614 e-009 3.00835 e-006 5.3007e-007 1.01304e-006 2.69197e-007 9.1056e-006 1.08619e-007 8.57248e-006
+Case 2: Results obtained for ANFIS developed using DB6 filter, with resolution level 5
+ANFIS
+Error values obtained for different operating conditions of a power transformer.
+training
+with
+different
+N MI PGP PGS PPP PPS THP THS
+types of
+MF.
+Triangular 2.0179e-008 7.0329e-007 1.1679e-008 9.0317e-007 3.7275e-006 1.2226e-007 2.6572e-006 4.0878e-007
+Gbell 6.7617e-007 2.2384e-006 1.7533e-006 7.1188e-006 9.8469e-006 8.2723e-006 2.3576e-006 9.4443e-006
+Gauss 1.9923e-007 3.0967e-006 4.0823e-007 4.6791e-006 9.2094e-006 7.3372e-006 3.9884e-006 6.0899e-006
+Guass2 7.5334e-008 3.7361e-006 3.7881e-007 6.3231e-007 9.0344e-007 5.4810e-007 7.2832e-006 2.2282e-006
+N - Normal, MI - Magnetic Inrush,
+PGP - Phase to ground fault in primary, PGS - Phase to ground fault in secondary,
+PPP - Phase to phase fault in primary, PPS - Phase to phase fault in secondary,
+THP - Three phase fault in primary, THS - Three phase fault in secondary
+177
+
+Graphical plots given in figure 10.27 and 10.28 depict the average error values for
+different operating conditions of DB2 filter with resolution level 5 case and DB6 filter
+with resolution level 5 case respectively when the ANFIS training was done using
+different types of membership functions. From figures 10.27 and 10.28, it is inferred that
+when the ANFIS is trained with gaussmf the error is minimum for both the cases.
+Hence, for both the cases, average error Vs operating conditions of the power transformer
+is plotted in figure 10.29. From this it is clear that DB2 , level 5 case has least average
+error and hence it is selected as the best choice.
+Similarly the simulated waveforms obtained for various operating conditions for
+different power transformer ratings using ATP model are also tested with the proposed
+scheme and the simulation results demonstrate the success of the proposed algorithm, as
+it clearly discriminates the various operating conditions of a power transformer very
+accurately.
+178
+
+x 10
+-5
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0
+1 2 3 4 5 6 7 8
+Operating conditions of the power transformer
+179
+rorre
+egarevA
+Data 1
+Data 2
+Data 3
+Data 4
+Figure 10.27. Graphical plot of average error for DB2 filter with resolution level 5 case
+- 5
+x 10
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0
+1 2 3 4 5 6 7 8
+Operating conditions of power transformer
+Data1: Gbell mf plot ,Data2: Gauss mf plot, Data3: Gauss2mf plot,Data4:Triangular mf plot
+Figure 10.28.Graphical plot of average error for DB6 filter with resolution level 5 case
+rorre
+egarevA
+Data 1
+Data 2
+Data 3
+Data 4
+
+-5
+x 10
+1
+Data 1
+0.9 Data 2
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0
+1 2 3 4 5 6 7 8
+Operating conditions considered of the power transformer
+Data1:DB2, with resolution level 5, Data2:DB6, with resolution level 5
+Figure 10.29. Graphical plot of average error for DB2 with resolution level 5 and
+DB6 with resolution level 5 for Gaussian type of membership function
+10.7. Conclusion
+This chapter presents new approaches based on fuzzy logic to discriminate
+different operating conditions of a power transformer. In this proposed scheme the
+combination of the powerful tools namely ANFIS and wavelet transforms are used. From
+the simulation results it is inferred that the proposed scheme gives more accurate (in
+terms of least sum square error) and also faster results (in terms of number of iterations
+required to reach a pre-specified error criterion and simulation time).The combined
+ANFIS and wavelet transforms based differential relaying for power transformers shows
+promising security, dependability and speed of operation. Thus the algorithm efficiently
+distinguishes different operating conditions in a power transformer and may be
+implemented in digital relaying for transformer differential protection.
+180
+rorre
+egarevA

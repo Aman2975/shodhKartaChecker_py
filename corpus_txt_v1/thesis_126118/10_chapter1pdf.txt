@@ -1,0 +1,795 @@
+__________________________________________________
+CHAPTER 1. Introduction
+_____________________________________________________________________
+1.1 Introduction to OFDM
+Data has been sent via non-electronic (e.g. optical, acoustic, mechanical)
+means in the initial days of communication. Analog signal data has been sent
+electronically since the advent of the telephone. However, the initial two
+electromagnetic transmission applications in modern time were telegraphy (1809) and
+teletypewriters (1906), which were both digital signals. The fundamental theoretical
+work in data transmission and information theory by Harry Nyquist, Ralph Hartley,
+Claude Shannon and others during the early 20th century, was done with these
+applications in mind.
+Transmitting analog signals digitally allows for greater signal processing
+capability. The ability to process a communication signal means that errors caused by
+random processes can be detected and corrected. Digital signals can also be sampled
+instead of continuously monitored. The multiplexing of multiple digital signals is
+much simpler to the multiplexing of analog signals.
+Digital communications is the physical transfer of data (a digital bit stream)
+over a point-to-point or point-to-multipoint communication channel. Examples of
+such channels are copper wires, optical fibers, wireless communication channels, and
+storage media. The data are represented as an electromagnetic signal, such as an
+electrical voltage, radiowave, microwave, or infrared signal. While analog
+transmission is the transfer of a continuously varying signal, digital communication is
+the transfer of discrete messages. The messages are either represented by a sequence
+of pulses by means of a line code (baseband transmission), or by a limited set of
+continuously varying wave forms (passband transmission), using a digital modulation
+method.
+1
+
+The enormous progress made in the field of telecommunications stems from
+three main properties of digital signal processing:
+ The flexibility and power of discrete-time processing techniques, which
+allow for the low-cost deployment of sophisticated hardware and, more importantly,
+adaptive equalization and filtering modules.
+ The ease of integration between low-level digital processing and high-level
+techniques in information-theory which correct transmission errors.
+ The regenerability of a digital signal: In the process of amplification of
+analog signals after transmission, the noise floor is amplified as well, thereby limiting
+the processing gain. Digital signals, on the other hand, can be exactly regenerated
+under reasonable SNR conditions.
+Digital band-pass modulation techniques can be broadly classified into two
+categories viz. single-carrier modulation and multi-carrier modulation. In single-
+carrier modulation, data is transmitted by using a single carrier whereas in multi-
+carrier modulation, data is transmitted by simultaneously modulating multiple
+carriers. A particular type of multi-carrier modulation known as Orthogonal
+Frequency Division Multiplexing (OFDM) has gained popularity in broadband
+wireless communication systems because it provides relatively easy solutions to some
+difficult challenges that are encountered when using single-carrier modulation
+schemes on wireless channels such as multi-path distortion and frequency-selective
+fading.
+OFDM is a multi-carrier modulation technique where data symbols modulate a
+parallel collection of regularly spaced sub-carriers. The sub-carriers have the
+minimum frequency separation required to maintain orthogonality of their
+corresponding time-domain waveforms, yet the spectra of the signals corresponding
+to different sub-carriers overlap in frequency domain. The spectral overlap results in a
+waveform that uses the available bandwidth with very high bandwidth efficiency.
+2
+
+1.2 Requirement of high data rate and OFDM
+High data rate is desired in many modern-day applications. However, as the
+symbol duration reduces with the increase of data rate, the systems using single-
+carrier modulation suffer from severe inter-symbol interference (ISI) caused by the
+dispersive fading of wireless channels, resulting in the need of more complex
+equalization. OFDM modulation divides the entire frequency selective fading channel
+into many narrow band flat fading sub-channels in which high-bit-rate data are
+transmitted in parallel and do not undergo ISI due to the long symbol duration. Due to
+compatibility to high data rates, OFDM scheme has been chosen for many standards,
+including Digital Audio and Video Broadcasting (DAB and DVB), Terrestrial TV in
+Europe, wireless local area network (WLAN) standards such as IEEE 802.11a in US
+and the European Telecommunications Standards Institute (ETSI) HiperLAN/2
+standards. Moreover, it is also an important technique for high data-rate transmission
+over mobile wireless channels [53].
+1.3 Main Idea behind OFDM
+OFDM is a method of Digital Modulation in which a signal is split into several
+narrowband channels at different frequencies. The OFDM technology was first
+conceived in the 1960s and 1970s during the research into minimizing interference
+among the channels near each other in frequency.
+The main idea behind the OFDM is that since low-rate modulations are less
+sensitive to multipath, the better way is to send a number of low rate streams in
+parallel than sending one high rate stream. This is done in OFDM. The OFDM divides
+the frequency spectrum into sub-bands small enough so that the channel effects are
+constant (flat) over a given sub-band. Then a classical IQ modulation (BPSK, QPSK,
+M-QAM, etc) is sent over the sub-band. If designed correctly, all the fast changing
+effects of the channel that occur in single-carrier system disappear and the sub-
+channels are thus treated as flat fading at the receiving end.
+3
+
+OFDM can be thought of as a hybrid of Multi Carrier Modulation (MCM) and
+Frequency Shift Keying (FSK) modulation. Multi Carrier Modulation (MCM) is the
+principle of transmitting data by dividing the stream into several parallel bit streams
+and modulating each of these data streams onto individual carriers or subcarriers.
+Frequency Shift Keying (FSK) modulation is a technique whereby data is transmitted
+on one carrier from a set of orthogonal carriers in each symbol duration.
+OFDM is a multiplexing technique that became more popular in the recent
+years due to the development of Digital Signal Processors (DSPs) that can handle its
+digital processing requirements easily. The OFDM system is being implemented in
+Broadband Wireless Access Systems as a way to overcome wireless transmission
+problems and to improve bandwidth utilization.
+1.3.1 Concept of OFDM
+OFDM technique distributes the data over a large number of carriers that are
+spaced apart at precise frequencies. This spacing provides the "orthogonality" in this
+technique which prevents the demodulators from seeing frequencies other than their
+own. The benefits of OFDM are high spectral efficiency, resiliency to RF
+interference, and lower multi-path distortion. This is useful because in a typical
+terrestrial broadcasting scenario, there are multipath-channels (i.e. the transmitted
+signal arrives at the receiver using various paths of different length). Since multiple
+versions of the signal interfere with each other, it becomes very hard to extract the
+original information
+4
+
+Figure 1.1 Concept of OFDM
+An OFDM system takes a data stream and splits it into N parallel data streams,
+each at a rate 1/N of the original rate. Each stream is then mapped to a tone at a
+unique frequency and combined together using the inverse fast Fourier transform
+(IFFT) to yield the time-domain waveform to be transmitted, as shown in figure 1.1.
+The idea here is to use parallel data transmission and frequency division
+multiplexing (FDM) with overlapping orthogonal subcarriers to avoid the high speed
+equalization. It can also combat impulsive noise, multipath distortion and fully utilize
+the available bandwidth. OFDM can be efficiently realized using discrete Fourier
+transform (DFT) techniques at the transmitter and the receiver. This reduces the
+amount of hardware both at the transmitter and the receiver. The inverse discrete
+Fourier transform (IDFT) at the transmitter performs multiplexing and modulation
+simultaneously, while DFT at the receiver performs demultiplexing and demodulation
+simultaneously. Both DFT and IDFT are implemented using fast Fourier transform
+(FFT) algorithms. Advances in very large scale integration (VLSI) and digital signal
+processing (DSP) technologies have reduced the implementation cost of OFDM
+systems drastically.
+5
+
+1.3.2 Orthogonality
+The orthogonality of the sub-carriers means that each sub-carrier has an integer
+number of cycles in symbol duration. Due to integer number of cycles, the spectrum
+of each sub-carrier has a null at the centre frequency of each of the other sub-carriers
+that results in no interference between the carriers, allowing them to be spaced as
+close as possible. The problem of overhead of carrier spacing required in Frequency
+Division multiplexing (FDM) is removed in OFDM.
+The word orthogonal indicates that there is a precise mathematical relationship
+between the frequencies of the carriers in the system. If the dot product of two
+deterministic signals is equal to zero, these signals are said to be orthogonal to each
+other. In a normal frequency-division multiplex system, many carriers are spaced
+apart in such a way that the signals can be received using conventional filters and
+demodulators. In such systems, guard bands are introduced between different carriers
+in the frequency domain, which results in the lowering of spectrum efficiency. OFDM
+system uses the spectrum much more efficiently by spacing the channels much closer
+together. The efficient use of the spacing is achieved by making all the carriers
+orthogonal to one another, preventing interference between the closely spaced
+carriers.
+An OFDM signal is the sum of a number of orthogonal sub-carriers,
+with baseband data on each sub-carrier being independently modulated commonly by
+using some type of QAM or PSK. The composite baseband signal is typically used to
+modulate a main RF carrier [54].
+OFDM achieves orthogonality in the frequency domain by allocating each of
+the separate information signals onto different subcarriers. OFDM signals are made
+up from a sum of sinusoids, with each corresponding to a subcarrier. The baseband
+frequency of each subcarrier is chosen to be an integer multiple of the inverse of the
+symbol duration, resulting in all subcarriers having an integer number of cycles per
+symbol. As a consequence, the subcarriers are orthogonal to each other.
+6
+
+In an OFDM signal, the sidebands of the individual carriers overlap and
+the signals can still be received without adjacent carrier interference because these
+carriers are mathematically orthogonal. Two signals are orthogonal if their dot
+product is zero. That is to say that if the integral of product of two signals over some
+interval is zero, then they are orthogonal in that interval.
+Suppose we have a set of signals , where is the pth element
+p
+in the set. The signals are orthogonal if
+(cid:2167) (cid:2188)(cid:2197)(cid:2200) (cid:2198) (cid:3404) (cid:2199)
+(cid:1516) (cid:2184) (cid:2232) (cid:4666)(cid:2202)(cid:4667)(cid:2232)(cid:1499)(cid:4666)(cid:2202)(cid:4667)(cid:2186)(cid:2202) (cid:3404) (cid:3420) (cid:3424) (cid:2778).(cid:2778)
+(cid:2183) (cid:2198) (cid:2199) (cid:2777) (cid:2188)(cid:2197)(cid:2200) (cid:2198) (cid:3405) (cid:2199)
+Where the * indicates the complex conjugate and interval
+[a, b] is a symbol period. A fairly simple mathematical proof exists, that the series sin
+(mx) for m=1, 2 is orthogonal over the interval to .
+Another way to view the orthogonality property of OFDM signals is to look at
+its spectrum. In frequency domain, each OFDM subcarrier has a (cid:1871)(cid:1861)(cid:1866)(cid:1855) frequency
+response, as shown in figure 1.2. This is a result of the symbol duration corresponding
+to the inverse of the sub-carrier frequency spacing. The waveform in the time domain
+results in a (cid:1871)(cid:1861)(cid:1866)(cid:1855) frequency response in the frequency domain. The (cid:1871)(cid:1861)(cid:1866)(cid:1855) shape has a
+narrow main lobe, with many side-lobes that decay slowly. Each carrier has a peak at
+the center frequency and nulls evenly spaced with a frequency gap equal to the sub-
+carrier frequency spacing.
+The orthogonal nature of the transmission is a result of the peak of each
+subcarrier corresponding to the nulls of all other subcarriers. When this signal is
+detected using a Discrete Fourier Transform (DFT), the spectrum is not continuous as
+shown in figure 1.2, but has discrete samples. The sampled spectra are shown as o s
+in the figure. If the DFT is time synchronized, the frequency samples of the DFT
+correspond to just the peaks of the subcarriers, thus the overlapping frequency region
+between subcarriers does not affect the received signal. The measured peaks
+correspond to the nulls for all other subcarriers, resulting in orthogonality between the
+subcarriers.
+7
+
+Figure 1.2 Frequency response of the subcarriers in a 5 tone OFDM signal. (a) the spectrum of
+each carrier, and the discrete frequency samples seen by an OFDM receiver. (b) the overall
+combined response of the 5 subcarriers (thick black line).
+1.3.3 OFDM Compared to FDM
+In FDM, multiple signals are sent out at the same time, but on different
+frequencies. Most people are familiar with FDM from radio and television: normally,
+each station broadcasts on a particular frequency band (range of frequencies) or
+channel. In OFDM, a single transmitter transmits on many different orthogonal
+frequencies (i.e. frequencies that are independent with respect to the relative phase
+relationship between the frequencies). Also, because the frequencies are so closely
+spaced, each one only has room for a narrowband signal. Due to this close spacing,
+band width is saved as compared to FDM as shown in figure 1.3.
+Figure 1.3 Bandwidth utilization for FDM and OFDM
+8
+
+1.4 Mathematical Representation of OFDM
+Let (cid:4668) (cid:1871) (cid:4669)(cid:3038)(cid:2880)(cid:3015)(cid:2879)(cid:2869) be the complex symbols to be transmitted by OFDM scheme.
+(cid:3038) (cid:3038)(cid:2880)(cid:2868)
+The OFDM modulated signal can be expressed as
+s(t) = (cid:2170)(cid:2879)(cid:2778)(cid:2201) (cid:2187)(cid:2192)(cid:2779)(cid:2250)(cid:2188)(cid:2193)(cid:2202) = (cid:2170)(cid:2879)(cid:2778)(cid:2201) (cid:2256) (cid:4666)(cid:2202)(cid:4667) for (cid:2777) (cid:3409) (cid:2202) (cid:3409) (cid:2176) , 1.2
+(cid:2193)(cid:2880)(cid:2777) (cid:2193) (cid:2193)(cid:2880)(cid:2777) (cid:2193) (cid:2193) (cid:2201)
+where (cid:1858) (cid:3404) (cid:1858) (cid:3397) (cid:1863). (cid:1858) and
+(cid:3038) (cid:2868)
+(cid:2030) (cid:4666)(cid:1872)(cid:4667) (cid:3404) (cid:1857)(cid:3037)(cid:2870)(cid:3095)(cid:3033)(cid:3286)(cid:3047) (cid:1861)(cid:1858) 0 (cid:3409) (cid:1872) (cid:3409) (cid:1846)
+(cid:3038) (cid:3046)
+= 0 otherwise
+for k = 0, 1, 2, ..., N 1.
+T and (cid:1858) represent the symbol duration and sub-channel frequency spacing of
+s
+OFDM respectively.
+In order for receiver to demodulate OFDM signal, the symbol duration must be
+long enough such that T (cid:1499) (cid:1858) = 1, which is also called orthogonality condition .
+s
+Now, the relationship between OFDM and discrete Fourier transform (DFT)
+can be shown as follows:
+If OFDM signal (cid:1871)(cid:4666)(cid:1872)(cid:4667) is sampled at an interval of (cid:1846) (cid:3404)
+(cid:3021)(cid:3294)
+, then
+(cid:3046)(cid:3028)
+(cid:3015)
+(cid:2175) (cid:2196) (cid:3404) (cid:2201)(cid:4666)(cid:2196) (cid:2201) (cid:4667) (cid:3404) (cid:2196) (cid:2193)(cid:2880) (cid:2879) (cid:2777) (cid:2778)(cid:2201) (cid:2193) (cid:2187)(cid:2192)(cid:2779)(cid:2250)(cid:2188)(cid:2193)
+(cid:2196)
+(cid:2170)
+(cid:2176)(cid:2201)
+Without loss of generality, setting (cid:1858) (cid:3404) 0, then (cid:1858) (cid:1846) (cid:3404) (cid:1863) and above equation
+(cid:2868) (cid:3038) (cid:3046)
+becomes
+(cid:2779)(cid:2250)(cid:2193)(cid:2196)
+(cid:2175) (cid:2196) (cid:3404) (cid:2170) (cid:2193)(cid:2880) (cid:2879) (cid:2777) (cid:2778)(cid:2201) (cid:2193) (cid:2187)(cid:2192) (cid:2170) (cid:3404) (cid:2165)(cid:2160)(cid:2162)(cid:2176) (cid:4668)(cid:2201) (cid:2193) (cid:4669) (cid:2778).(cid:2780)
+Therefore OFDM transmitter can be implemented using IDFT. For the same
+reason, the receiver can be implemented using DFT.
+9
+
+The FFT algorithm provides an efficient way to implement the DFT and the
+IDFT. It reduces the number of complex multiplications from (cid:1840)(cid:2870) to (cid:3015) log (cid:1840) for an
+(cid:2870)
+(cid:2870)
+(cid:1840)-point DFT or IDFT. Hence, with the help of FFT algorithm, the implementation of
+OFDM is very simple [54].
+1.4.1 Bandwidth Efficiency of OFDM
+For an OFDM signal consisting of N sub-channels, the signal bandwidth is
+about (cid:4666)(cid:1840)(cid:3397)1(cid:4667) (cid:1858).
+For majority practical OFDM systems, N is much larger than 1 and the guard
+interval (cid:1846) is much smaller than the OFDM symbol duration (cid:1846) . Under these
+(cid:3034) (cid:3046)
+assumptions, bandwidth efficiency (cid:2015) (cid:3406) 1 symbol/sec/Hz. If each symbol carries (cid:1863)
+bits of information, the bandwidth efficiency will be (cid:1863) bits/sec/Hz [54].
+1.5 OFDM System Model
+A typical OFDM transmission system is shown in figure 1.4. Here a serial
+input bit stream is applied to a serial to parallel converter that separates the data into
+N different sub-channels. Then, each parallel line data is mapped onto QPSK/QAM
+constellation. After this constellation-mapping of the data, an N-point IFFT is applied
+to map the data points onto orthogonal sub-carriers. Zero padding is usually employed
+prior to IFFT for making the input data size compatible to standard IFFT sizes, which
+usually is 2(cid:3041), where n is an integer. The zero padding also achieves the effect of over-
+sampling, reducing the distortions in the received signal caused due to non-ideal
+responses of receiving-side filters. A cyclic prefix is added to the signal after the IFFT
+operation to avoid inter-block interference (IBI). The cyclic prefix is a process of
+insertion of copy of the last few samples of the OFDM block at the beginning of the
+block. This time domain signal then undergoes a parallel to serial conversion. At this
+stage, baseband OFDM signal is available. Finally, RF up-conversion to the desired
+carrier frequency is done, and then the output bandpass OFDM signal is transmitted.
+10
+
+Figure 1.4 OFDM System Model
+To recover the information in the OFDM receiver, the reverse operations to the
+operations listed on transmitter side are performed in the reverse order. In the
+receiver, RF down-conversion is done to recover the baseband OFDM signal. The
+cyclic prefix, which was added at the transmitter side, is removed and an N point FFT
+operation in performed on the resulting signal to recover the data in frequency
+domain. A frequency domain equalizer consisting of N single tap complex equalizers
+is applied to the frequency domain data and its output is fed into a channel decoder,
+which finally decodes the transmitted bit stream [53].
+1.6 Advantages of OFDM
+ The greatest benefit of using OFDM is that the modulation of closely spaced
+orthogonal sub-carriers partitions the available bandwidth into a collection of
+narrow sub-bands. Motivated by the water-pouring capacity of a frequency-
+selective channel, adaptive transmission techniques can be used in OFDM to
+increase the overall bandwidth efficiency. One such technique is adaptive bit
+loading, where the modulation alphabet size on each sub-carrier is adjusted
+according to channel conditions. A larger signal constellation is used on sub-
+11
+
+carriers where the received signal-to-noise ratio is large, and vice versa. Also,
+OFDM waveforms are less sensitive to timing errors but highly sensitive to
+frequency offsets and phase noise in RF and sampling clock oscillators used in
+the transceiver. These characteristics are opposite to those of single-carrier
+modulation, which is more sensitive to timing errors and less sensitive to
+frequency offsets. This is a result of the long symbol duration and the closely-
+spaced orthogonal sub-carriers in OFDM.
+ OFDM is advantageous in case of channels that exhibit time delay spread.
+Frequency selective channels are characterized by their delay spread. In
+OFDM, a frequency selective channel is, in effect, equivalent to a parallel
+collection of frequency flat sub-channels. Simple techniques of equalization
+for flat fading channels can then be applied in a straight forward fashion.
+ The primary advantage of the OFDM systems over the single carrier schemes
+is its ability to cope with severe channel conditions like attenuation of high
+frequencies in a long copper wire, narrowband interference and frequency
+selective fading due to multipath fading without complex equalization filters.
+ A cyclic prefix is added at the transmitter side in the OFDM, which combats
+the effects of non-ideal responses of receiving side filters at the symbol edges,
+preventing the loss of information at the symbol edges.
+ FFT techniques to implement the modulation and demodulation functions
+reduce the hardware cost and complexity, resulting in an increase in
+computational efficiency of OFDM system.
+ OFDM has high spectrum efficiency and ease of filtering out noise. (If a
+particular range of frequencies suffers from interference, the carriers within
+that range can be disabled.)
+ An extremely important benefit of using multiple sub-carriers is that, because
+each sub-carrier operates at a relatively low bit rate, the duration of each
+symbol is relatively long. If one sends, say, a million bits per second over a
+12
+
+single baseband channel, then the duration of each bit must be under a
+microsecond. This imposes severe constraints on synchronization and removal
+of multipath interference. If the same million bits per second are spread among
+N sub carriers, the duration of each bit can be longer by a factor of N, and the
+constraints of timing and multipath sensitivity are relaxed to a great extent.
+ Using adequate channel coding and interleaving, the symbols lost due to the
+frequency selectivity of the channel can be properly recovered.
+1.7 Limitations of OFDM
+In spite of the several advantages of OFDM as stated in the earlier section,
+OFDM suffers much from time-variations in the channel, or presence of a carrier
+frequency offset. This is due to the fact that the OFDM sub carriers are spaced closely
+in frequency. Imperfect frequency synchronization causes a loss in sub carrier
+orthogonality, which severely degrades performance of OFDM. The addition of cyclic
+prefix causes overhead in the OFDM system.
+At the instances of time when the symbols for the sub-carriers are added up
+coherently, high peaks occur in an OFDM signal, resulting in high Peak-to-Average
+Power Ratio (PAPR). This high PAPR is a fundamental drawback in OFDM when
+compared to single-carrier modulation.
+1.8 Peak to Average Power Ratio (PAPR)
+In this section, cause of problem of the high peak to average power ratio in
+OFDM systems and some of the drawbacks of high PAPR are discussed. If we start
+from the beginning with the generation of the OFDM signal, then the input data
+stream which is encoded into QAM constellations forms a symbol vector X(cid:2923) , whose
+elements are independent random variables. An N point IFFT simply transforms these
+data points from one domain into another domain by a linear combination. The central
+limit theorem of probability theory states that a linear combination of a large number
+of independent random signals is approximated by Gaussian. In a typical OFDM
+system, the value of N is large so the OFDM symbol can be approximated by a
+13
+
+Gaussian distributed signal. This implies that some samples have a high probability of
+large peaks.
+Practical power amplifiers are linear only over a finite range of input
+amplitudes. In order to prevent saturation and clipping of OFDM signal peaks, these
+power amplifiers must be operated with sufficient back-off. The required back-off
+increases with the increase in PAPR and hence with the increase in number of sub-
+carriers. This increased back-off reduces the efficiency of the power amplifier.
+Generally, there are two solutions to the high PAPR problem in OFDM signals. The
+first is to reduce the PAPR of the transmitted signals through various techniques
+proposed in the literature such as clipping and filtering, Selective mapping etc. The
+second is to use linearization techniques to increase the range of linearity of the power
+amplifier. With the advancement in signal processing technology, the first solution is
+preferred over the second.
+Thus, transmitting a signal having high peaks requires the power amplifier in
+the transmitter the capability to handle a large signal span. Such amplifiers consume
+high power and also have high cost. If the average power of the signal is lowered,
+then this will also lower the peaks that a power amplifier needs to handle. However,
+reducing the average power of the signal will reduce the SNR at the receiver thus
+degrading performance.
+If the average power of the amplifier input signal is not lowered, but large
+peaks are not allowed to pass through the amplifier means, clipping of high signal
+peaks is done. This clipping introduces nonlinearities into the transmitted OFDM
+symbol. These nonlinearities cause an increase in bit error rate and also lead to
+increased levels of out of band spectrum energy due to higher order harmonics [53].
+1.8.1 Mathematical definition of PAPR
+As seen in the last section, the basic cause of a high PAPR in the OFDM signal
+is the Gaussian signal distribution which arises due to the large number of sub-
+channels and their linear combination due to the IFFT operation. Now let s look at the
+14
+
+mathematical definition of PAPR. Mathematically, the PAPR for a given OFDM
+block can be written as,
+(cid:1813)(cid:1801)(cid:1824) |(cid:2206)(cid:4670)(cid:2196)(cid:4671)|(cid:2779)
+(cid:2172)(cid:2157)(cid:2172)(cid:2174)(cid:4666)(cid:2206)(cid:4670)(cid:2196)(cid:4671)(cid:4667) (cid:3404) (cid:2777)(cid:3000)(cid:1814)(cid:3000)(cid:1788)(cid:2879)(cid:2778) (cid:2778).(cid:2781)
+(cid:1779)(cid:4668)(cid:2206)(cid:2779)(cid:4670)(cid:2196)(cid:4671)(cid:4669)
+where max |(cid:1876)(cid:4670)(cid:1866)(cid:4671)|(cid:2870) denotes the maximum instantaneous power and
+(cid:2868)(cid:3000)(cid:2924)(cid:3000)(cid:2898)(cid:2879)(cid:2869)
+E(cid:4668)(cid:1850)(cid:2870)(cid:4670)(cid:1866)(cid:4671)(cid:4669) denotes the average power of the signal. The peak level before and after the
+addition of the cyclic prefix will be same because the cyclic prefix is just a copy of a
+part of the original signal block. The peak power of the symbol will be the same and
+the average power of the symbol will not change either. This PAPR definition is also
+denoted as block or symbol PAPR. Also the sample PAPR can be expressed as,
+|(cid:1876)(cid:4670)(cid:1866) (cid:4671)|(cid:2870)
+(cid:3038)
+(cid:1842)(cid:1827)(cid:1842)(cid:1844)(cid:4666)(cid:1876)(cid:4670)(cid:1866) (cid:4671)(cid:4667) (cid:3404) 1.5
+(cid:3038) E(cid:4668)(cid:1876)(cid:2870)(cid:4670)(cid:1866)(cid:4671)(cid:4669)
+where |(cid:1876)(cid:4670)(cid:1866) (cid:4671)|(cid:2870) represents the instantaneous power of the sample k and
+(cid:3038)
+E(cid:4668)(cid:1876)(cid:2870)(cid:4670)(cid:1866)(cid:4671)(cid:4669) denotes average power of the OFDM block.
+In a practical system, oversampled signals are considered and the PAPR of
+x[n / L] can be easily computed. (L represents the over-sampling factor). The peak
+power is defined as,
+(cid:3015)(cid:2879)(cid:2869) (cid:2870)
+(cid:1866) (cid:2870) 1 (cid:3037)(cid:3095)(cid:3038)(cid:3041)
+max(cid:3628)(cid:1876)(cid:3040)(cid:4674) (cid:4675) (cid:3628) (cid:3404) (cid:4720)(cid:3534)X(cid:2923)(cid:1857) (cid:3015)(cid:3013) (cid:4720)
+(cid:1838) (cid:1840) (cid:2921)
+(cid:3038)(cid:2880)(cid:2868)
+(cid:3015)(cid:2879)(cid:2869) (cid:2870)
+1
+(cid:3409) (cid:3429)(cid:3533)(cid:1865)(cid:1853)(cid:1876)|(cid:1850)(cid:3040)|(cid:3433) 1.6
+(cid:1840) (cid:3038)
+(cid:3038)(cid:2880)(cid:2868)
+If the Parseval s relationship is used, the average power can be computed as
+(cid:3015)(cid:2879)(cid:2869)
+1
+(cid:2161) (cid:4668)|(cid:1876)(cid:3040)(cid:4670)(cid:1866)/(cid:1838)(cid:4671)(cid:2870)|(cid:4669) (cid:3404) (cid:3533)(cid:1831)(cid:4668)|(cid:1850)(cid:3040)|(cid:2870)(cid:4669) 1.7
+(cid:1840) (cid:3038)
+(cid:3038)(cid:2880)(cid:2868)
+15
+
+Using above results, the PAPR can be computed easily. Assuming the same
+signal constellation on all tones reveals that PAPR can be upper bounded by
+(cid:1865)(cid:1853)(cid:1876)|(cid:1850) |(cid:2870)
+(cid:1842)(cid:1827)(cid:1842)(cid:1844)(cid:4668)(cid:1876)(cid:3040)(cid:4670)(cid:1866) (cid:1838)(cid:4671)(cid:4669) (cid:3409) (cid:1840) (cid:3038) 1.8
+(cid:1831)(cid:4670)|(cid:1850) |(cid:2870)(cid:4671)
+(cid:3038)
+where equality is achieved for example at n = 0 when all QAM sub-symbols
+have the same phase, i.e.
+(cid:1853)(cid:1870)(cid:1859)(cid:4668)(cid:1850)(cid:3040)(cid:4669) (cid:3404) (cid:1853)(cid:1870)(cid:1859)(cid:4668)(cid:1850)(cid:3040)(cid:4669),(cid:1863) (cid:3404) 1, ..,(cid:1840)(cid:3398)1 1.9
+(cid:2868) (cid:3038)
+In the OFDM system with M-Phase-Shift- Keying (MPSK) modulation, signal
+constellation has the same amplitude level, and thus the power of each subcarrier is
+constant. Therefore, the PAPR of an MPSK-OFDM signal can be expressed as
+(cid:1842)(cid:1827)(cid:1842)(cid:1844)(cid:4670)(cid:1876)(cid:4666)(cid:1866)(cid:4667)(cid:4671) (cid:3409) (cid:1840) 1.10
+However, for the OFDM system with M-ary Quadrature Amplitude
+Modulation (M-QAM), signal constellation has varying power levels over different
+constellation points. When all the subcarriers have the same phase, the maximum
+PAPR occurs. Therefore, the upper bound of PAPR in M-QAM-OFDM systems is
+3(cid:1840) 3(cid:1840) (cid:4666) (cid:1839)(cid:3398)1(cid:4667)(cid:2870)
+(cid:3409) (cid:1842)(cid:1827)(cid:1842)(cid:1844) (cid:4670)(cid:1876)(cid:4666)(cid:1866)(cid:4667)(cid:4671) (cid:3409) 1.11
+(cid:1839)(cid:3398)1 (cid:3040)(cid:3028)(cid:3051) (cid:1839)(cid:3398)1
+When the number of the subcarriers is relatively small, the CCDF expression
+of the PAPR of OFDM signals can be written as
+(cid:1842)(cid:1870)(cid:1867)(cid:1854)(cid:4668)(cid:1842)(cid:1827)(cid:1842)(cid:1844) (cid:3408) (cid:2011)(cid:4669) (cid:3404) 1(cid:3398)(cid:4666)1(cid:3398)(cid:1857)(cid:2879)(cid:3082)(cid:4667)(cid:3015) 1.12
+For large N, an empirical approximation expression of the CCDF of the PAPR
+in OFDM systems has been given as
+(cid:1842)(cid:1870)(cid:1867)(cid:1854)(cid:4668)(cid:1842)(cid:1827)(cid:1842)(cid:1844) (cid:3408) (cid:2011)(cid:4669) (cid:3404) 1(cid:3398)(cid:4666)1(cid:3398)(cid:1857)(cid:2879)(cid:3082)(cid:4667)(cid:2870).(cid:2876)(cid:3015) 1.13
+It should be noted that the above equation lacks theoretical justification and
+also yields some discrepancies with the simulation results for large N [51].
+16
+
+1.9 Motivation of PAPR Reduction
+High PAPR causes problems when the signal is applied to a transmitter which
+contains non-linear blocks such as high power amplifier (HPA) in the transmitter
+chain. The PAPR depends on the number of subcarriers N. The non-linear effects on
+the transmitted OFDM signal are spectral spreading due to inter-modulation
+distortion, and changes in the signal constellation. In other words, the nonlinear
+distortion causes both in-band and out-of-band interference to signals. The inband
+interference increases the bit error rate (BER), while the out-of-band interference
+causes adjacent channel interference because of spectral spreading. Hence, it is
+desirable to prevent the occurrence of such nonlinear distortion by reducing the PAPR
+of the transmitted signal with some processing on the OFDM signal itself [50].
+To reduce the signal distortion and keep a low BER, the linearity of the
+amplifier is required over a large dynamic range. However, such linear amplifier has
+poor efficiency and is expensive too. Power efficiency is essential in wireless
+communication systems as it decides the signal coverage area, power consumption of
+the battery used in mobile terminals and size of the mobile terminals etc. Hence a
+power efficient operation of the non-linear HPA with low back-off values and
+providing possible solutions to the interference problems is desirable. The solution is
+to prevent the interferences by reducing the PAPR of the transmitted OFDM signal
+with some signal processing of that signal itself.
+Also, the digital to analog converter (DAC) having high dynamic range is
+required to accommodate the large peaks of the OFDM signal in case of high PAPR.
+A high precision DAC withstands high PAPR with a reasonable amount of
+quantization noise, but it is expensive for a given sampling rate of the system. A low-
+precision DAC is cheaper, but its quantization noise is significantly high, thus
+reducing the signal-to-noise ratio (SNR) when the dynamic range of DAC is increased
+to support high PAPR. From the above discussion, it is clear that the solution is to
+reduce the PAPR of the OFDM signal before it is fed to nonlinear HPA and DAC.
+17
+
+When a HPA has a high dynamic range, it exhibits poor power efficiency. It
+has been shown that PAPR reduction can significantly save the power, in which the
+net power saving is directly proportional to the desired average output power and it is
+highly dependent upon the clipping probability level. An expression stated in [51] for
+an ideal linear model for HPA, where linear amplification is achieved up to the
+saturation point, is
+0.5
+(cid:2015) (cid:3404) 1.14
+(cid:1842)(cid:1827)(cid:1842)(cid:1844)
+Where (cid:2015) is the HPA efficiency and it is defined as (cid:2015) (cid:3404)
+(cid:3017)(cid:3290)(cid:3296)(cid:3295)(cid:3276)(cid:3297)
+where (cid:1842) is
+(cid:3017)(cid:3253)(cid:3252)
+(cid:3042)(cid:3048)(cid:3047)(cid:3276)(cid:3297)
+the average output power and (cid:1842) is the constant amount of power regardless of the
+(cid:3005)(cid:3004)
+input power.
+To illustrate the power inefficiency, a nice illustrative example is also quoted
+in [51]. An example of OFDM signals with 256 subcarriers is considered. In order to
+guarantee that probability of the clipped OFDM frames is less than 0.01%, it is
+needed to apply an input backoff (IBO) equivalent to the PAPR at the 10-4 probability
+level, i.e. PAPR = 14.02 dB (Approx. 25.235), and thus the efficiency of HPA
+(cid:2868).(cid:2873)
+becomes (cid:2015) (cid:3404) (cid:3406) 1.98 %. Therefore, such low efficiency (around 2%) is a strong
+(cid:2870)(cid:2873).(cid:2870)(cid:2871)(cid:2873)
+motivation to reduce the PAPR in OFDM systems.
+1.10 Summary of methods suggested for PAPR reduction in OFDM
+Several techniques have been proposed in the literature to reduce the PAPR of
+OFDM signal. These techniques can mainly be categorized in to signal distortion
+techniques and signal scrambling (non-distortion) techniques. The signal distortion
+techniques have the advantage of achieving desirable amount of PAPR reduction, low
+computational complexity and no spectral overhead. Limitations of the signal
+distortion techniques are that they introduce both in-band and out-of-band
+interference. This type of techniques reduces high peaks directly by distorting the
+signal prior to amplification. Clipping the OFDM signal is a simple method to limit
+PAPR. However, clipping causes large out-of-band (OOB) and in-band interference,
+18
+
+which results in the system performance degradation. More practical methods in
+signal distortion category are peak windowing, peak cancellation, Peak power
+suppression, weighted multicarrier transmission, companding etc.
+Signal scrambling techniques basically try to reduce the PAPR without
+introducing any distortion in the OFDM signal. Coding techniques can be used for
+signal scrambling. Golay complementary sequences, Shapiro-Rudin sequences and
+many other standard sequences can be used efficiently to reduce the PAPR. The
+advantages of these techniques are no distortion and hence no associated
+disadvantages such as degradation in BER and increase in in-band and out-of-band
+distortions. However, the computational overhead associated with exhaustive search
+of the best code (offering the least PAPR) increases exponentially with the number of
+sub-carriers. More practical techniques under the signal scrambling class are selective
+level mapping (SLM) and partial transmit sequence (PTS). Signal scrambling
+techniques with side information reduce the effective throughput since side
+information introduces redundancy. Some improved versions of SLM and PTS,
+requiring no side information, also exist in the literature, with the associated price of
+increased computational complexity [50, 51].
+Some of the basic requirements of practical PAPR reduction techniques are the
+compatibility with the existing modulation schemes, high spectral efficiency and low
+computational complexity.
+1.10.1 Amplitude clipping and filtering
+It is the simplest technique for PAPR reduction. It limits the peak envelope of
+the input signal to a predetermined value. The distortion introduced due to clipping
+acts as another source of noise. The noise caused by amplitude clipping occurs both
+in-band and out of-band. In-band distortion cannot be reduced by filtering and results
+in BER degradation, while out-of-band radiation causes adjacent channel interference.
+Filtering of the clipped signal reduces out-of-band radiation but also causes some
+peak re-growth so that the signal after clipping and filtering exceeds the clipping level
+at some points. To reduce the peak re-growth, a repeated clipping-and-filtering
+19
+
+operation can be used. Generally, repeated clipping-and-filtering requires much
+iteration to reach a desired amplitude level [1] [2].
+1.10.2 Companding
+In signal companding scheme, the time-domain OFDM signal undergoes a
+transformation that attenuates high peaks and boosts low amplitudes at the transmitter.
+Obviously this process will reduce the PAPR. At the receiver, the inverse
+transformation is applied to reconstruct the uncompanded signal. Companding is an
+attractive technique to achieve PAPR reduction due to its low implementation
+complexity regardless of the number of sub-carriers in the OFDM system. Moreover,
+companding does not require side information [8] [9].
+1.10.3 Selected Mapping (SLM)
+In the SLM technique, the transmitter generates a set of sufficiently different
+candidate data blocks, all representing the same information as the original data block,
+and selects the most desirable signal (having least PAPR) for transmission.
+Information about the selected phase sequence should be transmitted to the receiver as
+side information. At the receiver, the reverse operation is performed to recover the
+original data block. The amount of PAPR reduction for SLM depends on the number
+of phase sequences U and the design of the phase sequences [15] [17].
+1.10.4 Partial transmit sequence (PTS)
+In the PTS technique, an input data block of N symbols is partitioned into
+disjoint sub blocks. The sub-carriers in each sub block are weighted by a phase factor
+for that sub block. The phase factors are selected such that the PAPR of the combined
+signal is minimized. In the basic PTS technique, input data block is partitioned into
+several disjoint sub blocks and the sub blocks are combined to minimize the PAPR in
+the time domain [28] [29].
+20
+
+1.10.5 Tone reservation (TR)
+TR technique is based on the principle of adding a data-block-dependent time
+domain signal to the original OFDM signal to reduce its peaks. This time domain
+signal can be easily computed and added at the transmitter and removed at the
+receiver. For the TR technique, the transmitter does not send data on a small subset of
+sub-carriers that are reserved for PAPR reduction.
+In the case of discrete multi-tone wireline systems, there are some sub-carriers
+with very low Signal to Noise Ratio (SNR) unfit for sending any information. These
+sub-carriers are available for PAPR reduction. In wireless systems, there is no fast
+reliable channel state feedback to know whether some sub-carriers should not be used
+for data transmission. Hence, a set of sub-carriers must be reserved for PAPR
+reduction regardless of received SNRs, resulting in a bandwidth sacrifice compared to
+wire line systems [39] [40].
+1.10.6 Tone injection (TI) technique
+The basic idea here is to increase the constellation size so that each of the
+points in the basic constellation can be mapped into several equivalent points in the
+expanded constellation. Since each symbol in a data block can be mapped into one of
+several equivalent constellation points, these extra degrees of freedom can be
+exploited for PAPR reduction. This method is called tone injection because
+substituting a point in the basic constellation for a new point in the larger constellation
+is equivalent to injecting a tone of the appropriate frequency and phase in the OFDM
+signal. Since the injected signal occupies the same frequency band as the information
+carrying signal and results in a power increase in transmitted signal due to injected
+signal, the TI technique may be more problematic than the TR technique [51].
+1.10.7 Active constellation extension (ACE)
+In this technique, some of the outer signal constellation points in the data block
+are dynamically extended toward the outside of the original constellation such that the
+PAPR of the data block is reduced [51].
+21
+
+The main principle of ACE scheme can be easily explained in the case of an
+OFDM signal with QPSK modulation in each sub-carrier as follows:
+ In each sub-carrier, there are four constellation points that lie in each
+quadrant in the complex plane equidistant from the real and imaginary axes.
+ Assuming white Gaussian noise, the maximum likelihood decision regions
+are the four quadrants bounded by the axes; thus, according to the quadrant in which
+the symbol is observed, a received data symbol is decided.
+ Any point farther from the decision boundaries than the nominal constellation
+point (in the proper quadrant) will offer increased decision margin, which offers a
+lower BER.
+ Hence, modification of constellation points can be allowed within the
+quarter-plane outside of the nominal constellation point with no degradation in
+performance.
+ The ACE idea can be applied to other constellations as well, such as QAM
+and MPSK constellations, because data points that lie on the outer boundaries of the
+constellations have scope for increased margin without degrading the error probability
+for other data symbols.
+ The ACE scheme decreases the BER slightly while substantially reducing the
+peak magnitude of an OFDM signal.
+ There is no loss in data rate and no side information is required.
+ However, ACE technique increases the transmit signal power of OFDM signal and
+hence the usefulness of this scheme is restricted for a modulation with a large constellation
+size.
+1.11 Thesis motivation and objectives
+As an attractive technology for wireless communications, OFDM, which is one
+of multi-carrier modulation (MCM) techniques, offers a considerably high spectral
+22
+
+efficiency, multipath delay spread tolerance, immunity to the frequency selective
+fading channels and power efficiency. As a result, OFDM has been chosen for high
+data rate communications and has been widely deployed in many wireless
+communication standards such as Digital Video Broadcasting (DVB) and mobile
+worldwide interoperability for microwave access (mobile WiMAX).
+However, still some challenging issues remain unresolved in the design of the
+OFDM systems. One of the major problems is high Peak-to-Average Power Ratio
+(PAPR) of transmitted OFDM signals. The OFDM receiver s detection efficiency is
+very sensitive to the nonlinear devices used in the system. The non-linear devices
+such as Digital-to-Analog Converter (DAC) and High Power Amplifier (HPA), which
+affects the system performance due to introduction of in-band and out-of-band
+interferences, increase in cost and complexity of DACs and reduction in power
+efficiency. The non-linear effects on the transmitted OFDM symbols are spectral
+spreading, inter-modulation distortion and change in the signal constellation. In other
+words, the nonlinear distortion causes both in-band and out-of-band interference to
+signals. The in-band interference increases the Bit Error Rate (BER) of the received
+signal, while the out-of-band interference causes adjacent channel interference
+through spectral spreading. Hence, a detailed comparative study and analysis of
+PAPR reduction techniques is essential so as to eliminate / reduce the harmful effects
+of high PAPR [50].
+As seen from previous sections, several techniques have been proposed in the
+literature for PAPR reduction in OFDM. Out of these, some major types of techniques
+can be experimented upon by variation of certain parameters in order to draw certain
+useful interpretations from the results of such experimentation.
+1.11.1 The global objectives
+ To study and implement signal distortion based PAPR reduction techniques
+such as clipping-filtering, companding etc and obtain useful results.
+ To understand and implement the phase sequence based signal non-distortion
+techniques such as SLM, PTS and some of their variants for experimentation
+23
+
+so as to draw useful conclusions. To suggest modifications in existing
+techniques.
+ To study and implement Artificial Bee Colony (ABC) algorithm in PTS and
+suggest modification in existing technique.
+ To study and implement non-distortion based tone reservation technique and
+its variants.
+ To suggest new technique/s for PAPR reduction in OFDM.
+1.11.2 The detailed objectives:
+1.11.2.1 In context with signal distortion approaches
+ To study and implement clipping and filtering (CF) technique for PAPR
+reduction in OFDM.
+ To study the effect of various parameters such as clipping level, IFFT size
+etc. on PAPR reduction and BER performance of CF technique.
+ To plot PAPR and BER performance graphs for companding and adaptive
+square root companding.
+ To implement spectral masking for the efficient reduction of out-of-band
+energy.
+1.11.2.2 In context with phase sequence based non-distortion approaches
+ To implement SLM technique and perform useful experimentation on this
+simulation model.
+ To implement PTS technique and obtain PAPR reduction results.
+ To compare the technique with SLM for variations in parameters.
+24
+
+ To implement improved SLM technique using Walsh-Hadamard sequence,
+Shapiro-Rudin sequence and Chaotic sequence for variations in number of
+phase sequences.
+1.11.2.3 In context with ABC-PTS technique
+ To simulate PTS, ABC-PTS techniques and study their behavior.
+ To develop a graphical user interface (GUI) to support enough
+experimentation for conventional OFDM, PTS and ABC-PTS for readily
+observing the effects of variations of any of the parameters on PAPR and
+BER performance of these schemes.
+ To suggest modifications in any of the above techniques and show its
+results.
+1.11.2.4 In context with tone reservation approach
+ To implement and obtain simulation results for basic tone reservation (TR)
+technique and also its variants namely optimal mini-max TR and active-set
+TR.
+1.11.2.5 In context with suggestion of new technique
+ To suggest new technique/s for PAPR reduction in OFDM and implement
+it to conclude about all pros and cons of the proposed technique.
+1.12 Organization of thesis
+Chapter 1 - Introduction introduces OFDM by providing significant features
+of OFDM over single carrier systems and also the reasons behind popularity of
+OFDM for broadband wireless systems. The chapter then elaborates concept of
+orthogonality in time and frequency domain, advantages and limitations of OFDM.
+The chapter progresses with mathematical analysis of OFDM, PAPR and basic
+architecture of OFDM transmitter & receiver systems. Further, it summarizes the
+25
+
+methods suggested by researchers for PAPR reduction in OFDM systems. At the end,
+the motivation and global & detailed objectives are laid down to convey the scope of
+the research work. It concludes with organizational aspects of the thesis report.
+Chapter 2 - Review of literature survey contains the theoretical propositions,
+algorithms, implementation details etc. from various articles in the international and
+national journals, well-known conferences, standard textbooks, and society letters.
+The various technical papers from IEEE / the IET transactions such as Wireless
+Communications, Broadcasting, Signal Processing, Consumer Electronics etc. ,
+International journals such as EURASIP Journal of Applied Signal Processing,
+International Journal of Applied Science and Engineering (IJASE), World Applied
+Sciences Journal (WASJ), International Journal of Computer Applications (IJCA)
+etc., International conference proceedings such as Multimedia and Signal Processing
+(ICMSP), Communication and Information Technology (ISCIT), Communications
+(ICC), Information and Communication Systems (ICICS), Vehicular Technology
+Conference (VTC), Multimedia and Signal Processing (MSP) etc. and standard texts
+are referred and summary of the same is presented in this chapter. At the end, the need
+for the present investigation has been spelt out.
+Chapter 3 - Signal distortion based PAPR reduction techniques begins
+with basics of clipping and peak windowing techniques followed by elaboration of
+need and technique of filtering to overcome out-of-band spectral energy arising due to
+clipping. The chapter then proceeds with implementation of clipping and filtering
+technique followed by its simulation results and interpretation. Further part of the
+chapter deals with companding technique. Further part of the chapter starts with
+theory of companding followed by elaboration of conventional companding technique
+and review of existing research work in companding. Further, in the chapter are given
+simulation results of conventional companding and adaptive square-root companding.
+If the OOB power is attenuated in step by step fashion instead of abrupt reduction, as
+discussed in spectral masking technique, then PAPR can be reduced without the
+associated disadvantage of peak re-growth. Then, a new companding technique with
+26
+
+adaptive clipping is proposed for PAPR reduction in OFDM. The chapter concludes
+with simulation results and conclusions of this proposed technique.
+Chapter 4 - Non-distortion Based Approach: SLM and PTS Techniques
+deals with the two basic and widely used non-distortion techniques namely selective
+mapping (SLM) and partial transmit sequence (PTS). The chapter begins with the
+elaboration of the basic theme behind SLM and PTS followed by theory and
+schematic of conventional SLM technique. The chapter further elaborates improved
+SLM technique using Walsh-Hadamard, Shapiro-Rudin and Chaotic sequence sets.
+Then simulation results of conventional SLM, improved SLM and SLM vs. PTS are
+presented. Further, the chapter explains theory and algorithm of basic PTS technique.
+The simulation results for basic PTS for variable parameters are presented. New phase
+sequences for SLM technique are proposed and simulated. The chapter concludes
+with relevant discussions and conclusions.
+Chapter 5 - Non-distortion Based Approach: ABC-PTS and Tone
+Reservation Techniques begins with theory of artificial bee colony - PTS (ABC-
+PTS) algorithm. The actual algorithm is then explained. The comparative set of
+simulation results obtained for basic OFDM, basic PTS and ABC-PTS with the help
+of graphical user interface (GUI) developed during research work is then presented
+followed by its interpretations. Further in this chapter, a modified technique of ABC-
+PTS is proposed, which offers further reduction in PAPR. This technique is called
+ Reed-Solomon coded companded ABC-PTS technique . The simulation results of the
+modified proposed technique are then presented. The second part of the chapter deals
+with tone reservation (TR) technique. It starts with the basics of TR followed by
+mathematical representation of TR. Algorithms of the three variants of TR, namely
+Basic TR, Mini-max TR, and Active-Set TR, are then discussed. The chapter
+concludes with simulation results of TR and conclusions.
+Chapter 6 - New Proposed Techniques for PAPR Reduction in OFDM
+deals with the three new techniques proposed by us for PAPR reduction in OFDM. In
+the thought and discussion process, few ideas struck the mind and further blossomed
+into techniques , on the basis of which three new techniques are proposed in this
+27
+
+chapter, namely Differential Technique, Differential Technique using Adaptive
+Secondary Threshold, and Selective Divide-by-2 Technique. The chapter contains the
+main idea, detailed algorithm, flow-chart, simulation results of each of the three
+techniques. The chapter concludes with the comments on the suitable situations where
+these techniques can be applied.
+Chapter 7 - Contributions and future scope showcases the contributions
+made to the field of peak-to-average power ratio reduction techniques in OFDM
+during the research work and the openings available in the domain.
+***
+28

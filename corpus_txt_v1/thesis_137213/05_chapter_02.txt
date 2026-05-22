@@ -1,0 +1,1652 @@
+CHAPTER2
+Spherical Minimax Location Problems
+1.1 Problem Formulation.
+Without loss of generality assume t~t the sphere has a unit radius, since the arc length
+:is directly proportional to the radius of the sphere. Let ( <f>i, ei) denote the location on the surface
+of a unit sphere of the i-th demand point where <f>i and ei represent its latitude and longitude,
+respectively, and S denote the set of all demand points. The geodesic distance, o:i, between a
+facility location (<f>, 8) and the i-th demand point is given by (see, e.g., [45] and [54]).
+coso:i = sin<f>sin<f>i + cos<f>cos<f>icos( e - Bi) (1)
+Thus the problem on the surface cfthe sphere can be stated as
+min max {a;} (2)
+<ct>. e) i
+Patel [4 5] has shown that minimizing the maximum ofthe spherical arc distances between
+the facility point and the demand points on ~ sphere is equivalent to minimizing the maximum of
+the corresponding Euclidean distances. We use this concept to obtain the optimum solution of the
+spherical and hemispherical minimax location problems.
+Given the latitude and longitude of a demand point one can use the following coordinate
+transformations to obtain the corresponding cartesian coordinates of the point:
+x = cos<f>cos8, y = cos<f>sinB, z = sin<f>, (T)
+where 0 < 6 < TI for east longitude and -1t < 8 < 0 for west longitude, and 0 < <f> < 1!/2 for north
+latitude and -n/2 < <f> < 0 for south latitude.
+After obtaining the optimum solution of the problem one can apply the inverse of the
+transformation (T) to get the latitude and longitude ofthe facility point. It follows immediately
+from the above discussion that the inverse of the transformation T is given by:
+18 oo
+(i) The latitude <f>o = arctan J.x2 z in magnitude . The latitude is north or
+1t + y2
+If =
+south acc?rding as z > 0 or< 0. z 0 then the point is situated on the equator.
+' . . 180 .
+o. r
+Assume X* Let eo::-- arctan
+1t X
+If X > 0 and y > 0 the~ longitude is eo east.
+If X > 0 and y < 0 then longitude is eo west.
+6
+
+eo
+Ifx < 0 andy ~ 0 then longitude is 9 0 + east.
+eo
+If X < 0 and y < 0 then longitude is 9 0 + west.
+., Ifx = 0 andy> 0 then longitude is 9 0 east, ifx = 0 andy< 0 then longitude is 9 0 west.
+Prior to establishing the main results we are going to introduce some preliminary concepts
+on spherical trigonometry.
+1.2 Basic Spherical Trigonometry
+Basic definitions and results from [54] are restated here for convenience. Formal
+defmitions ofthe concepts especially connected with the theoretical foundations of the method
+are also given.
+Definition 1.2.1. Every plane section of a sphere is a circle. The largest circle which can be
+drawn on the surface of a sphere is a circle passing through the centre of the sphere. Such a circle
+is called a great circle. All other circles on the surface of the sphere are called small circles.
+The above definition leads to the following proposition:
+Proposition 1.2.1. Through any two points on the surface of a sphere, which are not
+diametrically opposite, one and only one great circle can be drawn.
+Definition 1.2.2. The poles of a great circle are the extremities of a diameter of the sphere that
+is perpendicular to the plane of the great circle. This diameter is also knQwn as the axis of the
+great circle.
+Note that the two poles for great circles are equidistant from its plane and the centre of
+the sphere. The poles and axes of small circles are similarly defined. However, since the plane
+of a small circle does not contain the centre ofthe sphere, its two poles are at a different distance
+from the plane of the small circle, one is nearer and the other is more distant. For convenienc~,
+we refer to them as the nearer and distant poles of a small eircle.
+Definition 1.2.3. Let A and B be two points, not diametrically opposite, on the surface of a
+sphere. Then, there is a unique great circle th~t passes through the two points. Moreover, A and
+B divide the great circle into two arcs. The length of the shorter arc is the distance between A and
+B or the length ofa rc joining A and B.
+Since the sphere has a unit radius, the length of arc AB is simply the angle (measured in,
+e.g., radians) between two rays emanating from the centre of the sphere, 0, one passing through
+A and the other through B.
+Definition 1.2.4. The surface area of a sphere that is bounded by arc segments of three great
+7
+
+circles is called a spherical triangle.
+If the spherical triangle has zero area, i.e., the three arcs intersect at a single point, then
+it is a degenerate spherical triangle, a case not considered in this research. Assume as in Article
+22 in [54] that each side of a spherical triangle is less-than 1t. This assumption yields the
+following proposition:
+Proposition 1.2.2. The sum of any two side,.s of a spherical triangle is greater than the third.
+1.3 Preliminary Concepts.
+The following notation will be used throughout the remainder ofthis chapter.
+A =
+ABC the spherical angle subtended from a point B (on the surface of a sphere) by the '
+(shorter) arc AC.
+b.ABC = the plane triangle with vertices at points A, B, and C. Denote the angles of b.ABC as
+<A, <B, <C or, <BAC, <ABC, <ACB.
+As in [54], the spherical angle ABC is measured as the angle between two lines tangential
+at point B to the two great circles, one passing through A & B and the other through B & C.
+The following definitions are necessary for the development of the algorithm.
+Definition 1.3.1. Given three distinct points, A, B, and C, on the surface of a sphere, II(A, B,
+C) denotes the unique plane passing through the three points and bisecting the sphere.
+Definition 1.3.2. f3(A, B, C) denotes the circle traced by the plane II(A, B, C) cutting through
+the sphere.
+Generally, f3(A, B, C) is expected to be a small circle. However, it is possible that f3(A,
+B, C) is a great circle.
+Definition 1.3.3. Let A and B be two distinct points on the surface of a sphere that are not
+diametrically opposite. Denote the mid point of the (shorter) arc AB as the point P. Then,
+f2(A,B) represents the small circle that goes through points A and B and has its nearer pole
+located at point P.
+Definition 1.3.4. The length of the great circle arc fi:om any point on the circumference of a small ,
+circle to its nearer pole is called the spherical radius of the small circle.
+Definition 1.3.5. Nr2(A, B) and NT3(A, B, C) denote the surface area of a sphere that contains
+the nearer pole of and is bounded by f2(A, B) and f3(A, B, C), respectively.
+Definition 1.3.6. RI'2(A, B) and RI'3(A, B, C) denote the surface area of a sphere that contains
+the distant pole of and is bounded by f2(A, B) and f3(A, B, C), resp-ectively.
+8
+
+Global Minimax Location Problem
+2.1 Lemmas Related to the Algorithm
+Before establishing the validity of the algorithm, presented in section 2.2, of the problem
+mentioned in section 1.1, we prove several lemmas.
+Lemma 2.1.1. Let P be the nearer pole ofr3(A, B, C), where ~ABC is an acute triangle. Let
+*
+Q( P) be any point on Nr3(A, B, C) and within the spherical triangle ABC. Then, the spherical
+radius ofr3(A, B, C) is greater than minimum {QA, QB, QC}, where QA, QB, QC denote the
+geode~ic distances between Q and A, Q and B, and Q and C, respectively.
+Proof. In Figure 1, 0 denotes the centre ofthe circle r3(A, B, C). Then A B,, and C are the
+1,
+1
+points on the circumference of the circle that are diametrically opposite of A, B, and C,
+respectively. Since ~ABC is acute, points Band C cannot lie on the same side of the line joining
+->'
+A and A The same is true for points C and A and the line joining Band 8 and points A and
+1 1,
+c c
+B and the line joining and Let D be any point of the circumference of r3(A, B, C), then
+I'
+obviously
+minimum { <AOD, <BOD, <COD } < .2:_.
+2
+Extend the arc from P passing through Q to meet the circumference ofr3(A, B, C) at point D.
+Without any loss of generality, assume
+<AOD < - 1t , i.e., Q P 1\ A < 1 - t and <AOD ~ <BOD.
+2 2
+G
+c,
+Figure - 1.
+9
+
+If Q lies on arc PA, then the proof is complete. When Q does not lie on arc PA, let M be the
+midpoint of the shotter arc segment between points A and Bon the circumference ofT3(A, B,
+C) (see Figure 2). Construct two great circle arcs, one joining points P and M and the other
+joining points A and Q. Extend arc AQ to meet arc PM at point T. By construction, the lengths
+of arcs BM and AM are the same. Since Pis the nearer pole ofr3(A, B, C), arcs PA and PB are
+of the same length also. Thus, the spherical triangles AMP and BMP are congruent and
+AMP =~.From Article 42 in [54], we have
+' 2
+cos(PA) = cos(PM)cos(AM) (3)
+cos(TA) = cos(TM)cos(AM) (4)
+Now using the result PM> TM, we get from (3) and (4),
+PA>TA ~ QA
+Since PA is the spherical radius ofr3(A, B, C), the proof is complete. D
+Lemma 2.1.2. Let P beth~ distant pole ofr3(A, B, C) where ~ABC is an acute triangle. Let
+1
+Q 1 be a point on R.r3(A, B, C) and Q 1 *- P 1 lfQ 1 is sufficiently close to P 1 then
+maximum {AQ BQ CQ > AP
+1, 1, 1} 1
+Proof. Let P be the nearer pole ofr3(A, B, C). Let Q be the diametrically opposite pointto Q
+1 
+Obviously, Q is on Nr3(A, B, C) and P *- Q. Since Q is sufficiently close to P and Pis in the
+1 1
+spherical triangle ABC, Q must be in the spherical triangle as well. Assume that
+QA = minimum {Q A, QB, QC}.
+p
+B
+Figure- 2.
+iO
+
+Then from Lemma 2.1.1 it follows that QA < PA. Construct two great circle arcs, one joining A
+to P and the other joining A to Q Since P and Q are diametrically opposite of P and Q
+1 1 1 1 ,
+respectively, we have
+AP +API= 1t = AQ + AQI
+Now AQ < AP = AP 1 < AQ 1 This proves lemma 2.1.2. 0
+Lemma 2.1.3. Let A, B, and C be three points on a unit sphere with <C > ~. Let P and P be
+1
+2
+respectively the nearer and distant poles ofr3(A, B, C). Then there exist points, Q say, close to
+P such that arc CQ <arc AQ <arc AP
+1, 1 .
+Proof. To establish lemma 2.1.3 we make use of the following properties of a spherical triangle
+(see Atticles 35 and 37 in [54]).
+(a) The angles at the base of an isosceles spherical triangle are equal.
+(b) If one angle of a spherical triangle is greater than another, the side opposite the greater angle
+is greater than the side opposi~e the smaller angle.
+In figure 3, M denotes the mid point ofthe great circle arc AB. Since P is the distant pole
+1
+ofr3(A, B, C), we have
+arc AP =arc BP = arc CP (5)
+1 1 1
+He11ce spherical triangles AMP and BMP are congruenf(scc Article 34 in [54]) and
+1 1
+1\ l1 t
+BMP = (6)
+1
+Again <C > ~ implies that C lies on the arc of the small circle AB. Without loss of generality,
+2
+assume Band C to lie on the san'!_e side ofthe great circle arc PMP Take a point Q on the great
+1 
+circle arc P,M. Construcltwo great cirdl.! arcs, on~..: joining Q to 13 and the other joining Q to C.
+Figure- 3
+11
+
+Since arc BP =arc CP it follows from property (a) that
+1 1
+1\ 1\
+CBPI = BPCI (7)
+Since Q lies on arc MP (see figure 3), we obtain
+1
+f', 1\
+CBQ<CBP (8)
+1
+1\ 1\
+and BCQ>BCP (9)
+1
+, It follows from property (b) and results (7) through (9),
+arc BQ > arc CQ (10)
+Using (7), we get from the spherical triangles BMQ and BMP" (see Article 42 in [54])
+cos(BQ) = cos(BM)cos(MQ) (11)
+and (12)
+Since arc MQ <arc MP we obtain from (11) and (12)
+1,
+arc BQ <arc BP (13)
+1
+Again since spherical triangles AMQ and BMQ are congruent (see Article 34 in [54]), we get
+arc AQ =arc BQ (14)
+Combining (14), (13), (10), and (5) we get the required result. 0
+It is to be noted that if <C > 1t then from Lemma 2.1.3 it follows that the distant pole of
+2
+f3(A, B, C) cannot be a solution of the spherical minimax location problem. Moreover, Lemma
+2:.,
+2 of [50] implies that for <C > the nearer pole ofi'3(A, B, C) cannot yield the optimum
+' 2
+solution of the hemispherical minimax location problem.
+If one of the stated conditions in Theorem 2.1.1 below is true then we obtain the optimum 
+solution of the hemispherical minimax location problem. The proof of Theorem 2. 1. 1 follows from
+lemmas 4 and 2 of [50].
+Theorem 2.1.1. (i) If ~ABC is an acute triangle and NI'3(A, B, C) contains all demand points
+then the nearer pole off3(A, B, C) is the unique facility point.
+(ii) IfNf2(A, B) contains all demand points, then nearer pole off2(A, B) is the
+required facility. 0
+We now state and prove a theorem regarding optimal solution of the global minimax problem.
+' 
+Theorem 2.1.2. If there exists a triplet (A, B, C) of demand points such that
+(i) ~ABC is acute,
+(ii) The centre ofthe sphere and all demand points lie on the same side ofii(A, B, C), and
+12
+
+(iii) (A, B, C) generates the plane closest to the centre ofthe sphere, then the distant pole of
+r3(A, B, C) is the required facility point.
+Proof. Lemma 2.1.3 implies that the triplet of points forming an obtuse triangle cannot yield an
+optimal solution. Furthermore, it f9llows from lemma 2.1.2 that the distant pole of the small circle
+defined by a triplet satisfying (i) and (ii) is a local minimum and (iii) implies optimality. 0
+It follows from lemma 2.1.3 that for a global minimax problem we have to consider only
+acute triangles, and there are at most n(n-1)(n-2)/6 acute triangles. Consequently, from Theorem
+2.1.2 after a finite number of arithmetic operations we obtain the solution of the spherical minimax .
+location problem. Our algorithm for global optimization is based on theorems 2.1.1 and 2.1.2. We
+are now going to present our algorithm.
+2.2 Algorithm
+A few remarks are in order before discussing the algorithm:
+Denote the set of demand points by S = {f \ : i = 1, 2, ... , n} . For convenience, from now on we
+will refer to the existing demand points as points. Throughout the algorithm the set {A, B, C} is
+the most recent triplet of points defining II(A , B, C). The parameter d denotes the niost recent
+1
+Euclidean distance between IT( A, B, C) and the centre of the sphere ( d being simply the distance
+1
+between the centres of the circle and the sphere) when LlABC is an acute triangle, and d refers
+to the corresponding quantity in the previous iteration. Take the initial value of d equal to .the
+radius of the unit sphere. Let (X, Y) denote the initial pair of demand points. The set S 1 will
+contain the triplet of demand points corresponding to the local minimum. Initially S 1 = 0. If a
+local minimum obtained at a particular iteration is better than the one calculated with the current
+contents of S 1, then we update S 1. The set S2 contains the pair of demand points (X, Y). During
+the course of a search as soon as a triplet of points forming a non-acute triangle is encountered,
+we update S2 with the ends' of the largest side of the triangle provided the Euclidean distance
+between the new pair of points is greater than that between the points st~red in S2.
+If i, j, and k are three positive integers such that i < j < k, and n(>2) is an integer. Then
+to update the triplet (i, j, k) we mean one of the following:
+(i) lfk < n then
+i ~ i, j - j, k - k + I
+(ii) lfk = n andj < n- 1 then
+13
+
+i - i, j - j + 1, k - j + 1
+(iii) If k = n, j = n -1 and i < n -2 then
+i-i+l,j-i+l,k-j+l
+Global Minimax Algorithm
+Initial Step. i - I, j - 2, k - 3, ~ - I, S I - 0, A - A;, B - Ai, C - Ak, X - A, Y - B,
+S2 = {X, Y }, p =Euclidean distance between X andY. Go to Step 1.
+Step l. Find d 1 If ~ABC is acute and d 1 s d then go to Step 2. Othezwise, go to Step 4.
+Step 2. If all points of S- {A, B, G-} lie on Nr3(A, B, C) then the nearer pole ofr3(A, B, C) is
+the required facility point of a hemispherical location problem; stop.
+Else go to Step 3.
+Step 3. If all points ofS- {A, B, C} lie on Rr3(A, B, C) then the distant pole ofr3(A, B, C) is
+a local minimum; d- d update SJ. Go to Step 5.
+1,
+Step 4. If ~ABC is not an acute triangle then find d 2, the length of the largest side of ~ABC. If
+d > p then p- d and update S2. Go to Step 5.
+2 2
+Step 5. If i = n - 2, j = n - 1, and k = n then go to Step 6.
+Else update the triplet (i, j, k). A - A;, B - Ai, C - Ak and repeat Step 1.
+Step 6. If d = 2, the diameter of the sphere, then if there exists a great circle passing through a
+2
+pair {X, Y) of S2 and containing a point of S - {X, Y} such that all other points of S lie on one
+side of this great circle then the poles of the great circle are the required facility points; stop.
+If~< 2, and Nr2(X, Y) contains all points then the nearer pole ofr2(X, Y) is the facility
+point ofthe hemispherical location problem; stop.
+Else, the distant pole of the triplet in S 1 is a facility point.
+Remarks
+1. If we consider all possible triplets of points taken from the set S of n points and we
+verify whether the remaining n-3 points not considered in a particular triplet lie on the same side
+of the plane passing through this triplet then the algorithm is O{n4
+).
+2. It is to be noted that the plane ofr2(A, B) divides the sphere into two disjoint surfaces.
+For any point C E Rr2(A, B), <ACB is acute. On the other hand if D E Nr2(A, B) then <ADB
+is obtuse. Hence for two given points A and B, the triplet (A, B, C) yields an optimum solution
+14
+
+provided C E RI'2(A, B), ~ABC is acute and all points ofthe setS- {A, B, C} lie on one side
+ofii(A, B, C). Now Rr2(A, B) may contain at mostn- 2 points. Consequently, there are no more
+than n- 2 planes through A, Band one of the points ofRI'2(A, B) at a time. Among these planes
+only two. planes contain points of RI'2(A, B) on one side. These two planes have the
+characteristic property that they have the maximum and minimum inclinations with the plane of
+r2(A, B). Now O(n) arithmetic operations will be needed to determine these maximum and
+minimum inclinations, and O(n) additional arithmetic operations are required to know whether
+the remaining points lie on one side of the plane and if so whether the distance, d of the plane
+,
+1
+from the centre ofthe sphere is less than d, the previous distance. Therefo.te-for a given pair (A,
+B), O(n) arithmetic operations will be needed to get an optimum provided such a solution exists.
+Since A ~d B are any two poin~s of S, for different A and B we can construct n(n-1 )/2 different
+r2(A, B) each requiring O(n) arithmetic operations for testing optimality. Taking the above facts
+into account, the algorithm turns out to be O(n3 complex ..
+)
+3. The algorithm presented here determines all global minimax facility points and also
+finds the hemispherical minimax location point. It also determines whether all points lie on a
+hemisphere or not.
+2.3 Numerical Results
+In this section we are going to obtain the solutions of two minimax location problems.
+These problems are taken from Patel's paper [4 5]. Problem 1 finds the solution of the global
+minimax problem and problem 2 obtains the solution of the hemispherical minimax problem.
+Problem 1. The Cmtesian coordinates of 14 points are given in Table 1.
+The coordinates ofthe optimal point are
+(0.967, -0.230, -0.1 08)
+The Euclidean distance between the facility point and the farthest demand point is 1.6745
+and the corresponding geodesic distance is 1.985. The number of local optima encountered
+during the execution of the algorithm is 5. The distant pole of the small circle, defined by the 5-th
+and 13-th and 14-th points, is the required minimax point.
+It is to be noted that Patel [45] predicted the coordinates ofthe optimal facility as (0.223,
+0.077, 0.972), and the Euclidean distance between the farthest demand point and the optimal
+facility as 1. 701. But this result is not correct. Such inaccuracies are usual, because generating
+15
+120843
+~;:Jtmth Bengal Universi t;V
+Library . 3 JUL
+19~b
+:n.aja Rammohanptm
+
+all local solutions may, at times, be very difficult to implement in practice.
+Table 1: Coordinates of 14 points on a unit sphere
+Points X y z
+0.5105 0.2209 0.8310
+2 0.8949 -0.1433 0.4226
+3 0.7235 0.6794 -0.1219
+4 0.6895 -0.6895 0.2215
+5 -0.1822 0.9832 0.0000
+6 0.0854 -0.8869 0.,4540
+7 0.3422 -0.9250 -0.1650
+8 0.0441 0.8422 -0.5373
+9 0.4330 -0.7500 -0.5000
+10 0.2500 -0.4330 0.8660
+11 0.1830 0.6830 0.7071
+12 0.0872 0.0000 0.9962
+13 -0.6209 -0.7399 -0.2588
+14 -0.2113 0.4532 -. 0.8660
+Problem 2. Table 2 below shows the latitudes and longitudes as also the corresponding cartesian
+coordinates ofthese 15 points sit!lated in the northern hemisphere.
+The solution of this problem is the nearer pole ofr2(A, B), where A and B denote the
+points Paris and Manila, respectively. The cartesian coordinates ofthe facility point are (0.1191,
+0.6435, 0.7561) and the corresponding latitude and longitude are 49.l2 N and 79.51 E,
+respectively
+To solve Problems I and 2 we have developed the PASCAL Code (Borland's Turbo
+Pascal Version 6) of the above problems and used a DX2 66 MHz PC AT to implement the
+programs. The CPU times to get the optimal solutions for both the problems is 0.06 sec. Sarkar
+and Chaudhuri [50] solved Problem 2 using the same Computer and Compiler and the CPU time
+16
+
+involved--was 0.16 sec. Patel [ 45] solved both the problems in about 5 sees. of CPU time. Patel
+[4 5] derived the result in a Convex 220 main frame computer.
+Table 2. Latitudes and Longitudes, and corresponding cartesian coordinates of 15 points.
+CitytPoint 8 X y z
+London, England 51.5N 0.4E 0.6225 0.0043 0.7826
+Paris, France 48.9N 2.3E 0.6568 0.0264 0.7536
+- 
+Zurich, Switzerland 47.5N 8.5E 0.6694 0.1000 0.7361
+Rome, Italy 41.9N 12.5E 0.7267 0.1611 0.6678
+Copenhagan, Denmark 55.7N 12.6E 0.5500 0.1229 0.8261
+Berlin, Germany 52.5N 13.4E 0.5922 0.1411 0.7934
+'
+Stockholm, Sweden 59.3N 18.9E 0.4830 0.1654 0.8600
+Athens, Greece 38.0N 23.7E 0.7216 0.3167 0.6157
+Ankara, Turkey 39.9N 32.8E 0.6449 0.4156 0.6415
+Telaviv, Israel 32.1N 34.8E 0.6956 0.4835 0.5314
+Moscow, Russia 55.7N 37.7E 0.4459 0.3446 0.8261
+Teheran. Iran 35.4N 51.4E 0.5058 0.6370 0.5793
+Bombay, India 18.9N 72.8E 0.2798 0.9038 0.3239
+~
+Manila, Philipines 14.6N 12l.OE -0.4984 0.8295 0.2521
+Tokyo, Japan 35.6N 139.7E -0.6201 0.5260 0.5820
+Computational Results
+We have considered 5 sets containing 10, 20, 50, 80 and I 00 data points distributed at
+random over a unit sphere. Each of the above set was randomly generated a hundred times. Table
+3 shows the results of computation.
+Table: 3.
+No. ofpoints Maximum No. oflocal.minimum Average CPU time in sees.
+0
+10 5 0.02
+-
+20 8 0.22
+50 8 4.11
+80 7 17.58
+100 8 34.95
+17
+
+2.4 Conclusion
+We have shown in this paper that solving the global minimax location problem with the
+geodesic norm when the points are spread over a sphere is to find the plane, closest to the centre
+of the sphere, containing three points forming an acute triangle. The process of optimization
+consists in finding a sequence of planes, containing acute triangles, of gradually diminishing
+distances from the centre of the sphere, provided such acute triangles exist.
+At a particular iteration, if a triplet of points (A, B, C) forming an. acute triangle is such
+that Nl'2(A, B, C) contains all points then the nearer pole ofr3(A, B, C) is the required unique
+optimum location point; but ifNr2(A, B) contains all points then the corresponding location
+point is the nearer pole of r2(A, B). On the contrary, ifthere exists neither Nr3(A, B, C) nor
+Nr2(A, B) having properties mentioned above then the distant pole ofr3(A, B, C) is a required
+facility point provided Il(A, B, C) is closest to the centre of the sphere and ilABC is acute.
+In developing our algorithm we have made use of the distance between the centre of the
+sphere and the centre of the circle r3(A, B, C). The equation of the plane, containing three points
+A, B, and C, is
+ax+ by+ cz + p = 0, where a2 + b2 + c2 = 1,
+(a, b, c, p) being determined by the coordinates of A, B, and C. Ifll(A, B, C) is closest to the
+centre ofthe sphere, then for a spherical minimax location problem, (a, b, c) is the facility point
+provided p >0; for p < 0, (-a, -b, -c) is the facility point; when p = 0 either pole of the great circle
+containing A, B, C will represent the facility point.
+For a hemispherical minimax location problem the coordinates of the facility point are
+(a, b, c) when p < 0 and (-a, -b, -c) when p > 0.
+If the nearer pole of r2(A, B) is the facility point of a hemispherical minimax location
+problem then the coordinates of the facility point are (aA., bA., cA.) wh~re (a, b, c) are the
+coordinates of the midpoint of the line segment AB and
+I
+A. = -;:::::::;:==~:::::;
+Ja2+b2+c2
+2.5 Pascal Program of the Global Minimax Algorithm
+ln this section we develop the Pascal program corresponding to the global
+minimaxlocation algorithm given in section 2.2.
+18
+
+program spherical_location(input,output,infile);
+{This program obtains exact solution, in finite number of steps, of the global minimax
+location problem by using selective enumeration technique. In case of a global minimax
+problem, it obtains all optimum solution when solution is not unique. This program also
+determines the unique optimum solution of the he~spherical minimax problem.}.
+uses crt,dos;
+type list=array[ 1. . 10 0] of reai;
+var
+infile:text;
+x,y,z:list; {these three vectors denote the coordinates of the demand points}
+i,j,k,i 1, i2,i3j 1j 2j3,n,n 1, n2,k1 ,k2,p 1, p2:integer;
+a,b,c,d 1, d2,e1 ,e2,e3,u, v, v1 ,dd:real;
+flag,aflag, count: boolean;
+hh,mm, ss,hs: word;
+{p1, p2 represent indices ofthe ends of the largest side of a non acute triangle. In a course ~f
+a search as soon as a larger side is encountered, one has to update the values of p 1 and p2. dd
+is the length of the corresponding side. i 1, i2, i3, denote the indices of vertices of an acute
+triangle. We update these values when we get a better solution.
+u = the square of the diameter of the circle containing three points}
+procedure plane(p,q,r:integer);
+{this procedure determines the equation to the plane through three demand points}
+begin {constants a, b ~d c are the direction ratios of the normal to the plane}
+a:=(y[ q]-y[p ])*(z[r] -z[p ])-(y[r] -y[p ])*(z[ q]-z[p ]);
+b:=(z[ q]-z[p])*(x[r ]-x[p ])-(z[r]-z[p] )*(x[q]-x[p ]);
+c:=(x[ q]-x[p ])*(y[r] -y[p ])-(x[r] -x[p ])*(y[q]-y[p ]);
+d1 :=a*x[p]+b*y[p]+c*z[p]
+end; {end of the procedure plane}
+procedure distance(var dist:real;r,s:integer);
+{this procedure finds the square of the Euclidean distance between two points}
+begin
+. , dist:=sqr(x[r ]-x[s])+sqr(y[r ]-y[s])+sqr(z[r]-z[s])
+end; {end of the procedure distance}
+19
+
+procedure interchange(var ell,e22:real; var ii,jj:integer);
+var kk:integer;
+{this procedure obtains the maximum of two numbers and the indices corresponding to these
+numbers}
+begin
+if e 11 <e22 theri
+begin
+v:=e 11 ;kk:=ii;e 11 :=e22;e22:=v;ii:=jjjj :=kk
+end
+end; {end of the procedure interchange}
+procedure acute(sl,s2,s3:real); {this procedure tests whether three points form an acute
+triangle} begin
+j I :=ij2 :=jj3 :=k;aflag:=true;
+{ when the value of the boolean variable aflag = false then we have to update the triplet (i, j,
+k)}
+interchange(s 1,s2,j I,j3);
+interchange(s 1, s3 ,j 2j3);
+if s 1> =s2+s3 then {this condition states that the triangle is not acute, consequently aflag =
+false}
+begin
+aflag:=false;
+if s 1> dd then
+{ this condition implies.that the largest side of the non-acute triangle is greater than the
+previous value of the corresponding quantity, so one has to update the values of p 1, p2 and
+dd}
+begin
+pi :=ji;p2:=j2;dd:=si;.
+end
+end {end of s 1> =s2+s3}
+else {this condition states the triangle having vertices i, j, k is an acute triangle}
+begin
+20
+
+vl:=(s1)/(1-sqr(s2+s3-s1)/(4*s2*s3))~ {vi= square ofthe diameter ofthe small
+circle}
+ifvl <=u then aflag:=false
+{this condition implies that the radius of the circle through points i, j, and k is not
+greater than the corresponding previous quantity and one need updating the values of i, j, k}
+end {v 1> u implies better solution and aflag=true}
+end; {end of the procedure acute}
+procedure test;
+{tests whether the points are on the same or opposite sides of the origin with respect to the
+plane through points i, j, k}
+var l:integer; '.
+begin
+{k1>0 implies that there exists at least one point such that the centre of the sphere and this
+point lie on the opposite sides ofthe plane defined by the triplet (i, j, k)}
+k 1 :=O~k2:=0J:= 1~ flag:=true~plane(ij,k)~
+{k 2>0 implies that there exists at least one point such that the centre of the sphere and this
+point lie on the same side of the plane defined by the triplet (i, j, k)}
+while flag and (l<=n) do
+begin
+if (l<>i) and (l<>j) and (l<>k) then
+begin
+d2:=a*(x[l]-x[i])+b*(y[l]-y[i])+c*(z[l]-z[i])~
+ifd1 *d2>0 then kl:=k1+1 else k2:=k2+1
+end~ {end of test that points lie on the same side of the plane }
+*
+{d 1 d2>0 implies centre of the sphere and the point I lie on the opposite sides of the
+plane defined by the triplet (i, j, k)}
+if(k1>0) cwd (la>O) then flag:=false;
+1:=1+ 1; {f lag=false implies points do not lie on the same side of the plane defined by the
+triplet (i, j, k)}
+end; {end of while}
+if flag=true then {f lag=true implies that the points lie on the same side of the plane
+defined by the triplet (i, j, k)}
+21
+
+begin
+u:=v1;i1:=i;i2:=j;i3:=k {k1=0 and fla~rue determines local optimum solution}
+end {k2=0 or kl=n-3 implies optiinal solution ofthe hemispherical problem defined by
+three points}
+end; {end of procedure test}
+procedure optpoint; {this procedure determines Cartesian coordinates of the optimum
+point}
+ begin
+plane(i 1, i2,i3 );
+d2:=1/sqrt(a*a+b*b+c*c);
+ifdl>O then
+begin 
+ a:=-a;b:=-b;c:=-c
+end;
+a:=a*d2;b:=b*d2;c:=c*d2.
+end; {end of the proce~ure optpoint}
+procedure two_ point; {this procedure finds the coordinates of the facility point of the
+hemispherical location problem when it is determined by two demand points}
+begin
+a:=(x[p 1] +x[p2])/2;b:=(y[p 1] +y[p2])/2;c:=(z[p 1] +~[p2])/2;
+flag:=true;i:= 1;
+writeln('pl, p2 ',p1,' ',p2);
+while (i<=n) and flag do
+begin
+if (i<>p 1) and (i<>p2) then
+if (x[i]-a)*a+(y[i]-b )*b+(z[i]-c )*c<O then flag:=false;
+i:=i+ 1
+end
+end; {end of the procedure two _point}
+procedure latitude; {this procedure finds latitude of the facility point}
+begin
+if c<O then i:=-1; {i =-1 implies south latitude}
+22
+
+v:=d1 *arctan(abs(c/sqrt(a*a+b*b)));
+end; {end of the procedure latitude}
+procedure longitude; {this procedure finds the longitude of the facility point}
+begin
+ifa<>O then v1:=dl *arctan(abs(b/a));
+if(a>O) and (b<O) thenj:=-1; {j=:-1 implies longitude is west}
+if (a<O) and (b<O) then
+begin
+j:=-1;vl:=90+vl
+end;
+if(a<O) and (b>O) then v1:=90+v1;
+end; {end of the procedure longitude}
+begin {main action block}
+clrscr;
+assign(infile, 'file l.hem'); {file 1. hem contains coordinates of the demand points}
+reset(infile) ;
+writeln('supply the number, n, of demand points'); .
+readln(n);
+for i:=1 to n do
+readln(infile,x[i],y[i],z[i]);
+gettime(hh,mm,ss,hs);
+writeln(hh,':',mm,':',ss,'.',hs); {dd denotes the largest side ofa non-acute triangle and pl, p2
+represent the indices of the end point of this side}
+u:=O;i 1 :=O;i2 :=O;i3 :=O;i:= 1; n 1 :=n-2;n2:=n-1 ;count:=true;dd:=O; {u gives the information
+about the radius of the circle through the vertices, i, j and k of the acute angled triangle}_
+while (i<= n 1) and count do
+{boolean variable count is used to determine whether there is an acute angled triangle, having
+vertices i, j, k, which yields the solution of the hemispherical minimax location problem}
+begin
+j:=i+ 1;
+while G<=n2) and count cio
+begin
+23
+
+distance( e 1, ij);
+k:=j+l;
+while (k<=n) and count do
+begin
+distance( e2j,k);
+distance(e J,k,i);
+acute( e 1, e2,e3);
+if aflag=true then test; {the value of the boolean variable aflag = true implies that
+an acute triangle may have better solution}
+k:=k+l;
+{the condition kl=n-3 implies optimum solution of.a hemispherical minimax location problem} . i
+ifkl=n-3 then count:=false
+end; {end of k loop}
+j:=j+ 1
+end; {end of loop j}
+i:=i+l; .
+end; {end of i while}
+if count=false then {count =false implies a triplet of the point (i, j, k) determines the
+optimum soli1tion of a hemispherical minimax location problem}
+begin
+..
+writelnCa hemispherical minimax problem');
+optpoint;
+a:=-a;b:=-b;c:=-c;
+writeln('Cartesian coordinates of the facility points are:');
+writeln(a,',',b,',',c)
+end
+else {c ount=true implies either solution of a hemispherical minimax problem obtained by
+two points or global problem}
+begin
+two yoint;
+if flag=true then
+{flag = true implies solution a hemispherical problem generated by two demand points}
+24
+
+begin
+writeln('two point hemispherical problem');
+dd:==l/sqrt(a*a+b*b+c*c);
+a:=a*dd;b:=b*dd;c:=c*dd;
+writeln('Cartesian coordinates of the facility points are:');
+writdn('(',a:4:2,', ',b:4:2,', ',c:4:2,')')
+end
+else {f lag=false yields solution of a global problem}
+begin
+writeln('a global minimax problem');
+optpoint; {this procedure finds the coordinates of the optimum point}
+writeln('Cartesian coordinates of the facility points are:');
+writeln(a:4:2,',',b:4:2,',',c:4:2)
+end
+end;
+dl :=45/arctan(l);
+latitude;
+longitude;
+if i=-1 then {this condition implies that the latitude is south}
+writeln('latitude is ',v:4:2,'S')
+else {this condition implies that the latitude is north}
+writeln('latitude is ',v:4:2, 'N');
+ifj =-1 then {this condition implies that the longitude is west}
+i,
+writeln('longitude is ', vl :4:2,'W')
+else {this conditio~ implies that the longitude is east}
+writeln('longitude is ', vl :4:2, 'E');
+I
+gettime(hh,mm,ss,hs) ;
+writein(hh,':',mm,':',ss,'.',hs)~
+close(infile)
+end. {end of action block}
+25
+
+Solution of a Single Facility Location Problem on a Hemisphere
+using the Geodesic Norm
+. 3.1 Lemmas and Theorems Related to the Algorithm
+In this section we will present some basic tools which will be used to develop the
+algorithm, in section 3 .2, of the problem given in section 1.1. The following theorems will be
+needed to develop our theory, the proofs of which are given in [54].
+Theorem 3.1.1. Any two sides of a spherical triangle are together greater than the third side.
+Theorem 3.1.2.Jfo ne side ofa spherical triangle is greater than another, the angle opposite the
+greater side is greater than the angle opposite the smaller side.
+Identical and symmetrical equality of triangles (I SET) [54]:
+Two spherical triangles on the same sphere m;e either con)?ruent or symmetrical!~ equal, and
+have all their corresponding elements equal, when two sides and the included angle ofo ne are
+equal to the corresponding quantities oft he other.
+Lemma 3.1.1.lf CE ~r2(A, B), then
+/\ /\ /\
+ACBzABC+BAC (1)
+and conversely ( 1) implies C E I:r2(A, B).
+The equality sign occurs when C E r2(A, B).
+Proof. The result ofthe firstpart is given in [50]. Let us prove the converse,.i.e., if(l) holds, then
+we are to prove C E :Er2(A, B). Assume that 0 is the nearer pole of r2(A, B) (see Fig.l ). If
+possible, let C c I:r2(A, B). Construct great circle arc joining C to B.
+0
+---------
+B
+A
+c
+FIG I
+26
+
+C rr ~f2(A, B)= OC > OB = OA.
+Consider the spherical triangles OCB and QAC. From Theorem 3.1.2 we have
+A A A A
+OBC > OCB and OAC > OCA
+Adding the above inequalities we get,
+A A A
+ABC+BAC>ACB
+which contradicts (I), completing the proof of the converse. D
+A A A
+Lemma 3.1.2. For a given r3(A, B, C) if ACB >ABC+ BAC
+then ~f2(A, B) contains C and the SR oj~f2(A, B)< SR oj~f3(A, B, C).
+Lemma 3.1.3. Let 0 be the nearer pole of f3(A, B, C). Further, if
+A A A A .A A A A A
+A<B+C, B<C+AandC<A+B
+then there exists no ~f3(P, Q, R) containing A, B, C and having SR of r3(P, Q, R) < SR of
+r3(A, B, C).
+0
+Proofs of lemmas 3.1.2 and 3.1.3 are given in [50].
+Lemma 3.1.4. Let L be the mid po1nt of AB. If C and B lie on the same side of the plane of the
+great circle y through Land orthogonal to AB then AC > BC. Conversely, AC > BC implies B
+and C lie on the same side of the plane through y.
+Proof. Join A and C to intersect y at D and also join B to C, and B to D (see Fig.2). ISET
+property implies AD= BD.
+8
+A
+L
+FIG 2
+27
+
+It follows from Theorem 3.1.1,
+BD+CD>BC
+= AC > BC.
+To prove the converse, let ~ assume that A and C lie on the same side. of y. It follows from the
+result mentioned above
+BC>AC,
+a contradiction. D
+Lemma 3.1.5. Let D be a point on AC produced. Assume that AC andAD are both less than 1t;
+B is a point not on the great circle AC, and B E Ef3(A, C, D). Suppose that the triplets A, B,
+C and A, B, D satisfy the conditions ofL emma 3.1.3, then
+SR off3(A, B, C) < SR off3(A, B, D).
+Proof. Let us draw great circles y and y through the mid points of AC and AD, respectively,
+1 2
+and perpendicular to AD. If y and y intersect at P, then PC = PD = 1t/2. Consequently, the.
+1 2
+nearer pole, 0, off3(A, B, C) and A lie on the same side ofy It follows from Lemma 3.1.4,
+2 
+OD > OC, i.e., D f3(A, B, C). Now applying Lemma 3.1.3 we get the result ofLemma 3.1.5.
+( 
+D
+Lemma 3.1.6. Let A and B be two given points; P and P are situated on the same side oft he
+1 2
+plane ofthe great circle AB. Assume that the spherical angles of the triangles ABP and ABP
+1 2
+satisfy the conditions of/emma 3.1.3. Then B > 8 implies that
+1 2
+SR of f3(A, B, P 1) > SR of f3(A, B, P 2)
+and P
+2
+is contained in ~f3(A, B, P 1).
+Proof. Let L be the mid point of AB (see Fig.3), and 0, 0' be the nearer poles off3(A, B, P
+1)
+P,
+B A
+L
+Fig. 3
+28
+
+and r3(A, B, P 2) respectively. Clearly 0, 0' lie on the great circle through Land orthogonal to
+AB. If we apply the two sides, the included angle, and another angle formula (see article 48, [54])
+to the spherical triangle ALO, we have
+1\
+cosALcosLAO = sinALcotAO
+(2)
+1\
+since LAO= 8 (see article 122, [54])
+1
+Similarly, from spherical triangle ABP we get
+2,
+AB) 
+tan-
+(
+2
+tan AO' = (3)
+cos8
+2
+e,
+> 82, and equations (2) and (3) imply that
+AO>AO'. (4)
+From (4) we get
+SR ofr3(A, B, P > SR of r3(A, B, P
+1) 2)
+;
+Now OA > 0' A, OL < rc/2, and OL orthogonal to AB imply OL > OL'. Therefore, 0 and P:! lie
+on the same side ofMO' where M is the mid point of AP Hence from Lemma 3.1.4 one can
+2 
+conclude that OP < AO. This proves the last part ofthe Lemma 3.1.6. D
+2
+Theorem 3.1.3. Assume that 0 is the nearer pole ofr3(A, B, C) and angles of the spherical
+'
+triangle ABC satisfy the conditions ofL emma 3.1.3. Let P be a point on the sphere and P not in
+~r3(A, B, C) such that P and C lie on the same side oft he plane of the great circle AO and let
+AP be greater than BP and CP, and AP < rc.
+1\ 1\ 1\
+If ABP<APB + BAP then
+C E ~r3(A, B, P) and SR of r3(A, B, P) > SR of r3(A, B, C)
+Else
+C E ~r2(A, P) and SR of r2(A, P) > SR of r3(A, B, C)
+Proof. Let Land M be the mid points of AB and AC respectively. We have to consider the
+following two cases:
+1\ 1\ 1\
+Case I ABP <APB + BAP
+o 
+Let be the nearer pole ofr3(A, B, P) (see Fig. 4).
+29
+
+1\ 1\ 1\ 1\ 1\
+FromTheorem3.1.2,BP<AP= BAP<ABP = BAP<ABP +APB
+Again Pis outside L:f3(A, B, C) implies OB = OA < OP. From these
+relations and Theorem 3.1.2 we get
+1\ 1\ 1\ 1\
+OPB<OBP and OPA<OAP
+From the above inequalities we obtain
+1\ 1\ 1\ 1\ 1\
+APB<OBP+OAP<ABP+BAP
+Consequently, angles of the spherical triangle ABP satisfy the conditions of Lemma 3 .1.3. From 
+Lemma 3.1.5, we get
+SR off3(A, P, B)> SR off3(A, Q, B)= SR off3(A,B, C),
+where Q is on AP such that OQ = OA. Hence 0' lies on the extended portion of LO.
+Consequently, C and 0' lie on the same side ofthe great circle through M orthogonal to AC.
+Lemma 3 .1.4, therefore, implies that
+AO' >CO', i.e., C E ~f3(A, P, B).
+1\ 1\ 1\
+Case II ABP ~ APB + BAP.
+It follows from Lemma 3.1.1 that BE ~f2(A, P). Consequently the nearer pole 0' of
+f2(A, P). is the mid point of AP (J ee Fig.S). Since 0' B < 0' A, from Lemma 3 .1.4 we conclude
+that 0' and B lie on the same side of OL. Let E denote the point of intersection of AP and LO
+produced. Since 0' and B lie on the same side of LO, AO' > AE.Again E and A being on
+opposite sides of OM, 0' and C lie on the same side of OM. From Lemma 3.1.4 we have
+CO' < AO', i.e., C E ~f2(A, P).
+B
+A
+A
+c
+p
+,,
+Fig. 4. '
+Fig. 5
+30
+
+Hence from Lemma 3.1.3 we obtain
+SR ofr3(A, B, C)< SR ofr2(A, P).
+3.2 Algorithm
+We now proceed to describe the solution procedure ofthe problem. The set of demand
+points S is pa1iitioned into two disjoint sets S and S where S = and S = S initially. With
+1 2 1 0 2
+each iteration S absorbs at least one point which S gives up. This continues until at last S
+1 2 2
+becomes void.
+Algorithm Hemispherical Minimax Location Problem
+e
+Step 1. Take any two points ofS . Denote these points by A, B.
+Let S = S n ~r2(A, B) arid S = S- S and go to Step 2.
+1 2 1
+Step 2. If S 2 = 0, stop; the nearer pole of r2(A, B) is the required facility point
+Else choose some point C E S 2, say, at a maximum distance (geodesic) from the nearer
+pole of r2(A, B). IfA C < BC then swap A with B, B with C and go to Step3.
+Step 3. Let
+ek =max {8i: piE sl- (A, B, C); pi and c lie on the same side oft he plane of the
+great circle AB}
+1\ 1\ 1\
+If APkB > ABPk + BAPk then B ~ Pk, S = S n ~r2(A, B) and go to Step 2
+1
+Else C ~ Pk. S = S n ~r3(A, B, C), S = S- S and go to Step 4.
+1 2 1
+Step 4. If S 2 = 0, stop. The nearer pole oj~r3(A, B, C) is the required facility point.
+Otherwise choose D E S 2, and label the point among A, B, C that is farthest from D
+as A. Rename the other points B and C. Denote the nearer pole ojr3(A, B, C) by 0.
+If B and D lie on the same side of OA then swap B with C; C ~ D and swap B with.
+C. Repeat Step 3.
+Remarks
+1. From Lemma 3 .1.6 and Theorem 3 .1.3 it follows that at each step of the algorithm,
+the spherical radius of the small circle which bounds the sphere containing the nearer pole,
+strictly increases. The algorithm needs the pole and the spherical radius ofr2(A, B) or r3(A, B,
+C) at each iteration. Since IW2(A, B) and I:r3(A, B, C) are defined uniquely, the same set of
+points cannot occur in any two iterations. Also the number of demand points is finite, and
+therefore the algorithm is finite.
+31
+
+2. Lemma 3 .1.6 and Theorem 3 .1.3 imply that if a demand point P belongs to S at a
+1
+particular iteration then P rt S in subsequent iterations. Consequently in no case the algorithm
+2
+requires more than (n- 2) iterations. ffthere are k points to be considered in a particular iteration
+then the algorithm needs to compare at most k geodesic distances. Each distance can be
+calculated by using "three sides and an angle" formula (see article 41, [54]). Hence in the worst
+case we have to consider O(n2 distances to obtain the exact solution.
+)
+3. If conditions of Lemma 3 hold in a plane triangle then we hav"e the following:
+A < B + C = A < rr./2.
+The condition max(B + C- A) in Lemma 6 implies A being minimum. That is in step 3 we
+search for a minimum acute angle.
+3.3 Numerical Example
+,. .
+Consider the following example given in Table 2, section 2.3. The reason for choosing
+this problem arises from the fact that all demand points are situated in the nmthern hemisphere.
+We have appended a comparative estimate ofrunning time of algorithms [45] and [50] with that
+ofthe present one in Table I. It WO!Jid not be out of place to mention that the computer CPU time
+to run our program depends on the initial choice of the pair of demand points. The time .06
+mentioned in Table 1 is the maximum computer CPU time corresponding to the initial choice
+of Athens and Stockholm.
+Table 1: Comparison of execution times for different algorithms
+Algorithm Execution Time Computer Type
+Patel Less than 5 sec. Convex C220 main frame
+Sarkar-Chaudhuri 0.16 sec. PC AT 486 DX2 66 MHz
+Present Algorithm 0.06 sec. PC AT 486 DX2 66 MHz
+For making a comparative estimate ofthe present algorithm and that ofSarkar-Chaudhuri
+[50] we have developed the PASCAL codes of both with Turbo Pascal (Borland) compiler 6.0.
+3.4 Pascal Code of the Hemispherical Minimax Problem
+h1 this section we are going to develop the Pascal code of the Algorithm given in section
+3.2.
+program dualfeasible(input,output,infile );
+32
+
+{This program uses the concept of dual feasibility to determine optimum solution of the
+minimax location problem when the demand points are situated on a hemisphere}
+uses crt,dos;
+type po.sition=array[l..IOOO] of real;
+var
+infile:text;
+x,y:position;
+{these two vectors contain the latitudes and longitudes of the demand points on a unit sphere}
+i,j,k,n,i 1, i2,i3 ,i4 :integer;
+u, v,w,z,u l,u2,u3, vl, v2,v3, wl ,zl,s,sl,s2,s3,r:real;
+flag: boolean;
+hh,mm,ss,hs:word;
+procedure cosine(var a:real;ij':integer);
+{this procedure obtains the cosine of a side of a spherical triangle when other two sides and
+r
+the opposite angle are known
+begin
+a:=sin(y[i])*sin(y[j])+cos(y~])*cos(y[j])*cos(x[i]-x[j])
+end; {end of the procedure cosine}
+procedure distance(var uu:real;ii,jj:integer); {this procedure finds cot(side/2)}
+begin
+cosine(u u,ii,jj);
+uu:=sqrt((l +uu)/(1-uu));
+end; {end of the procedure distance}
+procedure distancel(var uu:real;ii~jj:integer); {this procedure determines tan(side/2)}
+begin
+cosine(u u,ii,jj);
+uu:=sqrt((l-uu)/(1 +uu));
+end; {end of the procedure distance 1}
+procedure spangle(var vll,v22,v33:real;ull,u22,u33:real); {when three sides of a spherical
+triangle are known this procedure determines the spherical angles}
+begin
+sl :=sin(u22+u33-ull);
+33
+
+s2:=sin(u33+u II-u22);
+s3:=sin(u1I+u22-u33);
+s:=sin(uii+u22+u33);
+vii :=2*arctan(sqrt(s2*s3/(s*si)));
+v22:=2*arctan(sqrt(s3*sl/(s*s2)));
+v33:=2*arctan(sqrt(si *s2/(s*s3))); 
+end; {end of the procedure spangle}
+procedure midpoint;
+{this procedure finds latitude and longitude of the mid point of a side of a spherical triangle}
+begin
+distance(u,i 1, i2);
+v:=cos(y[i 1] )*sin(y[i2])/cos(y[i2])-sin(y[i 1] )*cos(x[i I ]-x[i2]);
+v:=v/abs(sin(x[i1]-x[i2]));
+w:=cos(y[i 1] )*sqrt(l +v*v)*u-sin(y[i 1] )*v;
+z:=(v+sin(y[il])*w)/(sqrt(I+w*w)*cos(y[il]));
+ifw>O then w:=arctan(l/w)
+else w:=4 *arctan(l )-arctan(- 1/w);
+.;
+ifx[i2]>x[il] then w:=x[il]+w
+else w:=x[i1]-w;
+z:=arctan(z);
+end; {end of the procedure mid point}
+procedure angle( var v 1, v2, v3 :real;ii,jj,kk:integer);
+{this procedure uses latitude and longitude to obtain sides of the spherical triangle then with
+the help of the procedure spangle it finds spherical angles}
+begin
+distance I (u 1, jj,kk) ;u 1 :=arctan(u I);
+distance1(u2,kk,ii);u2:=arctan(u2);
+distancel ( u 3,ii,jj)~u3 :=arctan( u3 );
+spangle(vl,v2,v3,u1,u2,u3) ..
+end; {end of procedure angle}
+;
+procedure interchange(var ii,jj:integer);
+begin
+34
+
+j:=u;
+ii:=jj;
+Jf=.J
+end; {end of the procedure interchange}
+procedure centre;
+{this procedure determines the latitude 8;Ild longitude of the nearer pole of the sm~ circle}
+var
+vll,v22,v33:real;
+begin
+midpoint;
+angle(vll,v22,v33,il,i2,i3);
+u 1: =(sin(y[il ])*sqrt(l +u*u)-u*sin(z))/cos(z);
+vii :=(vll +v22-v33)/2;
+vl:=sqrt(l+u*u)*cos(vll)/sin(vll);
+v2:=(cos(z)*vl-sin(z)*sqrt(l-ul *ul))/abs(ul);
+z1 :=(sin(z)*v2+sqrt(1-u1 *u1)/abs(u1))f(sqrt(1 +v2*v2)*cos(z));
+: (
+zl:=arctan(z1);{z1 denotes the latitude ofthe nearer pole}
+ifv2<0 then
+v2 :=4 *arctan( 1) -arctan(- 1 /v2)
+else
+v2:=arctan(I/v2);
+iful<O then wl:=w-v2
+else wl:=w+v2; {wl represents longitude of the nearer pole}
+u:=u*cos(vll);
+u:=U/sqrt(1 +u*u); . i
+end; {end of procedure centre}
+procedure step 1;
+{ this procedure finds if there is any optimum solution of the problem given by two points}
+begin
+midpoint; {gives w, z, i.e., longitude and latitude}
+cosine( u,i 1, i2);
+u:=sqrt((l +u)/2);
+35 .
+
+i3:=0;
+for i:=1 ton do
+begin
+if (i<>i 1) and (i<>i2) then
+begin
+u1 :=sin(z)*sin(y[i])+cos(z)*cos(y[i])*cos(w-x[i]);
+ifu1<u then {u 1 <u implies point i is outside}
+begin
+u:=u1;
+i3:=i
+end
+. i
+end;
+end {end of for} { aflage=true represents optimal solution}
+end; {end of the procedure step 1 }
+procedure step2; {this procedure examines whether the solution of the problem is obtained by
+two or three points}
+begin
+cosine(u,i1,i3);
+cosine(v,i2,i3);
+ifu>v then interchange(i1,i2);
+angle(v1,v2,v3,i1,i2,,i));
+if v2>v 1+ v3 then {v 2>v 1+ v3 represents two point problem}
+begin
+i2:=i3;i3:~
+end
+end; {end of the procedure step2}
+procedure step3; {this procedure finds whether there is a point outside the sph~rical disf}
+begin
+i4:=0;
+ify[i1]>y[i3] then interchange(i1,i3);
+ify[i2]>y[i3] then interchange(i2,i3);
+if x[i 1] >x[i2] then interchange(i 1, i2);
+36
+
+centre;
+for i:=I ton do
+begin
+if(i<>il) and (i<>i2) and (i<>i3) then
+begin
+u3 :=sin(z I )*sin(y[i])+cos(zl )*cos(y[i])*cos(w 1-x[i]);
+'
+ifu3<u then {u 3<u implies that the point is outside the spherical disc} II
+c
+begin
+u:=u3;
+i4:=i
+end
+end;
+end; {end of for}
+ifi4<>0 then {i4=0 implies optimal solution}
+be~
+cosine(ul,il,i4);
+cosine( u2,i2,i4 );
+cosine(u3,i3,i4);
+iful>u2 then interchange(il,i2);
+iful>u3 then interchange(il,i3);
+ifu2>u3 then interchange(i2,i3);
+angle(ul,u2,u3,p,i2,i4);
+angle(vl,v2,v3,il,i3,i4);
+sl:=u3+ul-u2;
+s2:=v3+vl-v2;
+if(sl<O) and (s2<0) then
+{from this condition we get optimum solution of the problem by two demand points}
+begin
+i2:=i4;i3:=0
+end
+else
+37
+
+{if this condition is true then we get the optimum solution of the problem from three demand
+points}
+begin
+if sl <0 then i2:=i4
+else
+'
+if s2<0 then i3 :=i4
+else 
+begin
+if sl>s2 then i2:=i4
+else i3:=i4
+end
+end
+end
+end; {end of step 3}
+begin {main action block}
+clrscr;
+assign(infile, 'file. pkc'); {this file contains latitude and longitude of the demand points}
+reset(infile);
+writeln('supply the value ofn, i.e., no. points');
+readln(n);
+{from the infilethe vectors x[i], y[i] rea:d the latitudes and longitudes ofthe demand points
+expressed in degrees}
+for i:=I to n do
+readln(infile,x[iJ,y[i]); {from the following transformation law one gets the latitudes and
+longitudes in terms of radians}
+r:=arctan(l )/45;
+fori:= 1 to n do
+begin
+x[i] :=x[i] *r; y[i] :=y[i] *r
+end;
+gettitne(hh,mm, ss,hs );
+ 1 (hh hs) 
+wnte n , 1..1 ,mm, 1...1 ,ss,I .I, ,
+38
+
+flag:=true;il :=7;i2:=8;k:=O;i3 :=O;r:=l/r;
+while flag do
+begin
+ifi3=0 then
+begin
+step I;
+ifi3=0 then
+begin
+flag:=false;
+writeln('the lat. and long. are ',z*r,' and ',w*r)
+end
+end;
+if i3 <>0 then
+begin
+step2;
+if i3 <>0 then
+begin
+step3;
+ifi4=0 then
+begin
+flag:=false;
+writeln('the lat. and long. are ',zl *r,' and ',wl *r)
+end
+end
+end;
+k:=k+l;
+end; {end of while}
+writeln('no. of iteration= ',k);
+gettime(hh,mm,ss,hs) ;
+writeln(hh,':',mm,':',ss,'.',hs);
+close(irtfile)
+end.
+39
+
+_,
+Polynomial Time Algorithm for a Hemispherical Minimax
+Location Problem
+4.1 Background
+In this section we are going to develop an efficient algorithm to solve the problem (2),
+ for the hemispherical minimax location problem, mentioned in section 1.1. We assume that all
+demand points lie on a hemisphere. We first mention the strategy of the Sarkar-Chaudhuri
+Algorithm [22]. Let I = { 1, 2, ... ,n}. Then Sarkar-Chaudhuri algorithm may be described as
+follows:
+Initial Step. Choose any point P on the surface ofthe hemisphere which contains all the demand
+points and let Ak, k E I, be the farthest demand point from P. Denote this-fg.rthest point by A. Let
+I - I - {k}. Connect A with P by a great circle arc. Let P be a point on the arc PA such that
+1
+where i E I and arc PP is minimal. Let the demand point satisfying the above be denoted by B
+1
+and I - I - {i }. Go to Step 1.
+Step 1. If all the demand points.Jie on ~r2(A, B) then stop; P*, the nearer pole of r2(A, B) is
+the required facility point. Else P- P and go to Step 2. 
+1,
+z.
+Step Join P and the middle point, D, of ABby the arc of a great circle. Find a point P on arc
+1
+PD such that arc P A =arc P Ak, k E I and ~rc P P is minimum. Denote this point by C.
+1 1 1
+1\ 1\ 1\ 1\ 1\ 1\ 1\ 1\ 1\
+If A < B + C, B < C + A and C < A + B
+-
+then stop; P* = P is the required facility point.
+1
+Else go to Step 3.
+1\ 1\ 1\
+Step 3. If AkAiAj > AiAjAk + AjAkAi where Ai, Ai, Ak E {A, B, C} and i, j, k are all different
+then drop Ai. Denote the point Ai and Ak by A and B respectively. Let P - P I- I- {i} and
+1 ,
+repeat Step 1.
+The optimality criteria of the hemispherical minimax location problem have been given
+in Steps 1 and 2. Let us see the geometrical significance of these two.
+Assume that P* is the midpoint of the arc AB and if all demand points lie on ~r2(A, B)
+then.Step 1 states that P* is the required facility point. For optimality, arc AP* =arc BP*. The ,
+result follows from Lemma 4.1.1.
+40
+
+Lemma 4.1.1. Let P E ~r2(A, B). Then eit11er arc AP or arc BP is greater than or equal to
+arc AP*.
+Proof. Join AP, BP, and AB by great circle arcs (see Figure 1). From Proposition 1.2.2, we have
+from the spherical triangle ABP
+arc AP +arc BP :<:arc AB = 2 arc P*A
+TI1e above inequality implies either arc AP or arc BP is greater than or equal to arc AP*. o
+Step 2 states that if all demand points lie on ~r3(A, B, C) then P*, the nearer pole of
+r3(A, B, C), is the required facility point provided
+1\ 1\ 1\ 1\ 1\ 1\ 1\ 1\ 1\
+A < B + C, B < C + A and C <A + B
+The following lemma explains the significance of the stopping criteria given in Step 2 of
+the Sarkar-Chaudhuri algorithm [22].
+Lemma 4.1.2. In a spherical triangle ABC
+1\ 1\ 1\ 1\ 1\ 1\ 1\ 1\ 1\
+A < B + C, B < C + A and C <A + B
+imply !.l ABC is an acute triangle.
+Proof. Let P be the nearer pole ofr3(A, B, C) and let 0 be the centre ofr3(A, B, C). Assume
+that the great circle arcs AP, BP and CP intersect r3 (A, B, C) at AI' 8 and C respectively.
+1 1
+It follows from Lemma 3 and Corollary 2 (see, [22]) that Band C lie on opposite sides of AAI'C
+and A lie on opposite sides of BBI'and A and B lie on opposite sides ofCC (see Figure 2).
+1
+Therefore, !.l.ABC is an acute triangle. D
+p*
+A
+A
+Figure -1
+A,
+Figure- 2
+41
+
+It is clear form Lemmas 4.1.1 ar1d 4.1.2 that the optimal solution of the hemispherical minimax
+location problem is the nearer pole P* ofF2(A, B) [F3(A,'B, C)] provided :EF2(A, B) [:EF3(A,
+B, C)] contains all demand points. Thus a hemispherical minimax problem reduces to fmding a.
+small circle of a maximum radius on the surface of the sphe~e which contains either two demand
+points at the ends of a diameter or three demand points forming an acute triangle such that all
+demand points lie on.one side of the plane of the small circle and the centre of the sphere on the
+other side.
+Our algorithm is based on the following lemma:
+Lemma 4.1.3. Let A and B be two points on the surface of the sphere :E such that A and Bare
+not the ends of a diameter oft he sphere. Let Q E :E such that Q !I :EF2(A, B). Then <AQB is an
+acute angle.
+Proof. Construct the sphere S(A, B) with I'2(A, B) as a great circle. Clearly all points of :EJ;'2(A,
+B)- F2(A, B) lie within S(A, B) and all points of :E- :EF2(A, B) lie outside S(A, B). Now Q
+being a point outside S(A, B) it is obvious that <AQB is less than a right angle. 0
+Corollary 4.1.1 Let A, B, and C be three points on the surface oft he sphere .:E such that AABC
+is an acute triangle. Further assume that Q E .:E and Q !I .:EF3(A, B, C) where .:EF3(A,B,C) is a
+small circle, Then OQ > ~A == OB, where 0 is the centre of ;r'3(A, B, C).
+Proof. The result ofthe corollary follows immediately from the proof of the Le~a 4.1.3. D
+Using Lemma 4.1.3 and the corollary 4.1.1 we have the following algorithm for the
+hemispherical minimax location problem given in section 4.2.
+4.2 Algorithm Hemispherical Minimax Location
+Let the setS, of demand points, lie on the srnface of the sphere :E. We assume that these
+demand points lie on a hemisphere. Then our algorithm may be described as follows:
+Initial Step Take any two demand points, say A and B, and go to Step 1.
+Step 1 If all demand points lie on :EF2(A, B), stop. The nearer pole, P*, ofF2(A, B) is the
+required facility point.
+Else chose a demand point, C say, not in :EF2(A, B) such that <ACB is a minimum. Go
+to Step 2.
+Step 2 If all demand points lie on :EF3(A, 1.3, C) and ~ABC is an acute triangle then stop. The
+nearer pole P* of r3(A, B, C) is the required facility point.
+42
+
+i i
+Else go to Step 3.
+Step 3 If .6.ABC is an obtuse triangle then drop the point with the obtuse angle, rename the
+remainingpoints A and B, and go to Step 1
+Else find a demand point, D say, in ::E - ::Ef3(A, B, C) such that the distance of D from
+the centre ojf3(A, B, C) is maximum and go to Step 4.
+Step 4 Find the maximum distance of D from A, B and C. Denote the point having maximum
+distance from D by A and rename the other two points as B and C. Find minimum {< ABD,
+<ACD}.
+If this minimum is greater than ~ then B - D and go to Step 1
+2 .
+Else drop. the point with the maximum angle. Denote the other point by B. Let C - D and
+go to Step 2.
+i
+I
+Remarks "I
+1. The optimality conditions, of the present algorithm, are given in Steps 1 and 2. To
+obtain optimality conditions we may proceed as follows: Let
+f(x, y, z) = lx + rn:y + nz-p = 0, where
+12 + m 2 + n 2 = 1 and p > 0,
+be either the plane ::Ef2(A, B) or the plane ::Ef3(A, B, C). If for all demand points (x, y, z),
+f(x, y, z) ~ 0 then the coordinates of the facility point P* are (1, m, n).
+2. The point D(x, y,. z) mentioned in Step3 of the algorithm has the following
+characteristic properties;
+(i) f(x, y, z) < 0
+(ii) f(x, y, z) is a minimum.
+4.3 Numerical Example
+In this section we are going to compare the efficiency of the algorithm, which has been
+presented in section 4.2, with the existing algorithms. We now consider the following problem
+given in Table 2, section2.4, and develop the Turbo PASCAL (Borland) code ofthe algorithm.
+We have used a PC AT 486, DX2 66 MHz to compare the CPU time ofthe present method and
+the existing algorithms. The results ar~ given in "table 1. The Cartesian coordinates of the facility
+i .
+point are (0.1191, 0.6435, 0.7561) and the optimum latitude and longitude ofthe facilitypoint
+are 49.12 Nand 79.51 E respectively. The nearer pole of f2(A, B) is the required facility point
+43
+
+where A and B denote the demand points Paris and Manila respectively.
+Table 1: CPU time for different algorithms
+c
+AI gon" thm CPUT"n ne omputer
+Patel Less than 5 sees. Convex C220 mainframe
+Sarkar-Chaudhuri 0.16sec. PC AT DX2 66 Mhz
+Method of section 2.2 0.06 sec. PC ATDX2 66 Mhz
+Present Algorithm 0.00 sec. PC AT DX2 66 MHz
+We have considered 5 sets containing 1 0, 20, 50, 80, and 10 0 data points distributed at
+random over a unit sphere. Each of the above set was randomly generated twenty five tjmes.
+Table 2 shows the computation time (in seconds) of the present algorithm and that of the
+algorithm given in section 2.2. We have used Turbo PASCAL (Borland) Version 6 to run both 
+the programs in a PC AT 486, DX2 66 MHz computer.
+Table 2:
+No. of CPU time of the CPU time of the Algorithm
+Points present algorithm given in Section 2.2 i
+'!
+10 0.00 0.00
+20 0.00 0.11
+-.
+50 0.00 2.00
+80 0.01 7.24
+100 0.03 15.05
+Table 3:
+No. of CPU time of the
+points present algorithm
+500 0.11
+1000 0.23
+1500 0.36
+--- ------ . --------
+2000 0.48
+2500 0.61
+3000 0.73
+44
+
+We next consider 500 to 3000 data points at an interval of 500. Table 3 above shows the
+corresponding CPU time (in seconds) to run the program in the same computer and using the
+same source code.
+Conclusion.
+The algorithm presented here is significantly faster than all the existing algorithms. From
+the computational point of view the Sarkar-Chaudhuri Algorithm [22] takes much more time than
+the present algorithm, despite the former being O(n2 This is so because the s arker-Chauduri
+).
+Algorithm involves inter alia computation oft rigonometric functions whereas the present method
+uses only Euclidean distances.
+ill each step, the algorithm requires the equation of a plane through three demand points~
+forming an acute triangle, or through two demand points, which are the ends of the diameter of
+.
+.
+a small circle. Then we have to verify whether all other demand points lie on the same side' of
+this plane. If this is true then we obtain the optimum solution ofthe problem which is the nearer
+. pole of the small circle determined by the section of the sphere by this plane. Otherwj.se we have
+to determine a new set of points and the plane through it and we have to continue this process
+until we obtain the optimum solution. It is to be noted that the maximum number of arithmetic
+operations necessary to get the exact optimum solution is O(n 2 ).
+4.4 Pascal Code of the algorithm
+ill this section we implement the Pascal code of the algorithm developed in section 2.2.
+program hemisphere(input,output,infile );
+{ This program finds L~e optimum solution of a hemispherical minimax location problem }
+uses crt,dos;
+type
+list=array[1 .. 3500] ofreal;
+var
+infile:text;
+x,y,z:Hst~ {these three vectors contain the Crutesian coordinates of the demand points 
+situated on a unit sphere}
+ij,i 1, i2,i3,i4,n:integer;
+a,b,c,u,v,d:real;
+45
+
+flag: boolean;
+hh,mm,ss,hs:word;
+procedure distance(var dl:real;j1,j2:integer);
+{This procedure obtains square ofthe distance between two demand points}
+begin
+d 1: =sqr(xu 1] -x02])+sqr(y0 1] -y02])+sqr(z0 1] -z02])
+end; {end of distance}
+procedure ~wap(var d1,d2:real;var j1j2:integer);
+{This procedure interchanges the memory location of two quantities and the corresponding
+indices}
+var
+ul:real;
+k:integer;:
+begin
+u 1 :=d 1; d 1: =d2;d2:=u 1;
+k:=j 1; j 1: =j2;j2:=k
+end; {end of swap}
+procedure radius(var r:real;dl,d2,d3:real);
+{This procedure finds the square of the diameter of the circle containing three demand points}
+var
+ul :real;
+begin
+u1 :=4*d2*d3;
+r:=(d2+d3-d1);
+ r:=u1 *dl/(ul-r*r);
+end; {end of radius}
+procedure update2;
+{This procedure determines which two demand points to be considered for the next iteration}
+var
+u 1, u2,u3 :real;
+begin
+distance(u 1, i2,i3 );
+i 
+46
+
+distance(u2,i3,i 1) ;
+distance(u3,ii;;2);
+if(u1<u2) then swap(u1,u2,i1,i2);{interchange the points i1,i2}
+u 1: =u 1-u2-u3;
+if u 1> =0 then {drop the point i 1 }
+begin
+il :=i2;i2:=i3;i3:=0
+end
+'
+end; {end of update2}
+procedure update3;
+{This procedure obtains three demand points to be considered for the next iteration}
+var
+d l,d2,u1,u2,u3, v2, v3 :real;
+begin
+distance(ul,il,i4);
+distance(u 2~i2,i4 );
+distance(u 3 ,i3 ;i4 );
+if(ul<u2) then swap(ul,u2,il,i2);
+if(u1<u3) then swap(u1,u3,i1,i3);
+distance(v2,i1,i2);
+dist' 1ce( v 3 ,i 1, i3);
+d 1: =u l-u2-v2;
+d2:=u1-u3-v3;
+if(dl>=O) and (d2>=0) then {drop points i2,i3}
+begin
+i2:=i4;i3:=0
+end
+else if (d 1 < 0) and ( d2>=0) then {drop the point i3}
+begin
+i3 :=i2;i2 :=i4
+end
+else if(dl>=O) and (d2<0) then i2:=i4 {drop the point i2}
+47
+
+else
+begin
+radius( d l,u 1,u2,v2);
+radius( d2,ul ,u3, v3);
+if(d1>d2) then i3:=i4 {drop the point i3}
+else i2:=i4 {drop the point i2}
+end;
+i4:=0
+end; {end :of update 3}
+procedure plane;
+{ This proc~dure obtains the direction ratios of the nonnal to the plane containing three .
+' 
+demand poi~ts}
+begin
+a:=(y[i2]-y[i 1])*(z[i3 ]-z[i 1] )-(y[i3]~y[i 1] )*(z[i2]-z[i 1] );
+b:=(z[i2]-z[i 1] )*(x[i3]-x[i 1] )-(z[i3]-z[i 1] )*(x[i2]-x[i 1] );
+c:=(x[i2]-x[i 1] )*(y[i3]-y[i 1] )-(x[i3]-x[i 1] )*(y[i2]-y[i 1] ); .
+d:=a *x[i 1] +b*y[i 1] +c*z[i 1]
+end; {end of plane}
+procedure plane 1;
+{ This procedure obtains the direction ratios of the nonnal to the plane containing two demand .
+points}
+begin
+i
+a:=x[i 1] +x[i2];b:=y[i 1] +y[i2];c:=z[i 1] +z[i2];
+d:=a *x[i 1] +b*y[i 1] +c*z[i 1]
+end; {end pf procedure plai1e 1}
+procedure 6ptimum;
+{ This procedure det.ennines Cartesian coordinates of the required facility point}
+begin
+ifi3=0 then
+begin
+a:=x[i 1] +x[i2];b:=y[i 1] +y[i2];c:=z[i 1] +z[i2];
+u:=sqrt(a*a+b*b+.:c*c);
+48
+
+a:=a/u;b:=b/u;c:=c/u; 
+writeln('Solution is obtained by the demand points',i1,', ',i2)
+end
+else
+begin
+plane;
+;
+u:=sqrt( a *a+b*b+c*c) ;
+ifd>O then
+begill
+a:=a/u;b:=b/u;c:=c/u
+end
+else
+begin
+a:~alu;b:=-b/u;c:=-c/u
+end;
+\
+writeln('Solution is obtained by the demand points ',il,' ',i2,' ',i3);
+end
+I
+end; {end of optimum} I
+. II
+procedure latitude; {This procedure finds the latitude of the facility point}
+begin
+i:=l;
+ifc<O then i:=-1;
+u:=d*arctan(abs(c)/sqrt(a*a+b*b));
+end; {end of latitude} .
+procedure longitude; {This procedure determines the longitude of the facility point}
+begin
+j:=l;
+lf(a<>O) then v:=d*arctrui(abs(b/a));
+if(a>O) and (b<O) thenj:=-1;
+if (a<O) and (b<O) then
+begin
+j :=-1 ;v:=90+v
+49
+. l
+I
+
+end;
+if(a<O) and (b>O) then v:=90+v
+end; {end of longitude}
+procedure twopoint;
+var
+ul,u2:real;
+begin
+v:=O;u:=O;
+planel;
+u2:=sqrt(a*a+b*b+c*c);
+u2:=1/u2;
+for i:=l ton do 
+if.((i<>il) and {i<>i2)) then
+begin
+u 1: =d.;a *x[i]-b*y[i]-c*z[i];
+if(d*ul>O) then
+begin
+v:=abs(ul *u2);
+ifv>u then
+begin
+u:=v;i3:=i
+end
+end;
+end; {end of loop}
+if i3=0 then flag:=false
+else update2;
+end; {end of twop oint}
+procedure threepoint; '
+var
+u l,u2:real;
+begin
+v:=O;u:=O;
+50
+
+plane;
+u2 :=sqrt( a *a+b*b+c*c) ;
+for i:=l ton do
+if((i<>il) and (i<>i2) and (i<>i3)) then
+begin
+ul :=d-a*x[i]-b*y[i]-c*z[i];
+if(d*ul>O) then
+begin
+v:=abs(u l/u2);
+ifv>u then
+begin 
+u:=v;i4:=i
+end
+end;
+end; {end of loop}
+if i4=0 then flag:=false
+else update3;
+end; {end of threep oint}
+begin {main action block}
+clrscr;
+assign(infile,'filel.hem');{filel.hem contains coordinates ofthe data points}
+reset(infile) ;
+writeln('supply the number of demand points');
+readln(n);
+for i:=l ton do
+readln(infile,x[i],y[i],z[i]);
+gettime(hh,uun,ss,hs) ;
+writeln(hh, ':',mm, ':',ss,'.
+',hs)~
+i3 :=O;i4:=0;il :=l;i2:=2;
+flag:=true;
+while flag do
+begin
+51
+
+if (i3=0) then twopoint;
+if ((flag=true) and (i3<>0)) then threepoint;
+end;
+optimum;
+writeln('The Cartesian coordinates of the optimum point are');
+writeln(' (',a:2:4,', ',b:2:4,', ',c:2:4,')');'
+d:=45/arctan(l );
+latitude;
+longitude;
+write('The latitude and longitude of the facility point are');
+if i=-1 then write('(',u:4:2,' S, ')
+else write('(',u:4:2,' N, ');
+ifj=-1 then writeln(v:4:2,' W)')
+else writeln(v:4:2,' E)');
+gettime(hh,mm,ss,hs) ;
+writeln(hh,':',mm,':',ss,'.',hs);
+v:=sqr(x[i 1] -a)+sqr(y[i 1] -b) +sqr(z[i 1] -c);
+u:=sqr(x[i2]-a) +sqr(y[i2]-b) +sqr(z [i2]-c) ;
+ifu>v then v:=u;
+u:=sqr(x[i3 ]-a)+sqr(y[i3 ]-b) +sqr(z[i3 ]-c);
+if u>v then v:=u;
+writeln(v);
+fori:= 1 ton do
+begin
+if((i<>il) and (i<>i2) and (i<>i3)) then
+begin
+u :=sqr(x [i]-a) +sqr(y[i]-b )+sqr(z [i]-c) ;
+ifu>v then writeln('u, i= ',u,' ',i);
+end
+end;
+close(infile)
+end. {end of action block}
+52

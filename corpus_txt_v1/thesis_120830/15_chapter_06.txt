@@ -1,0 +1,785 @@
+CHAPTER 6
+QUALITY ASSESSMENT OF DATA WAREHOUSE CONCEPTUAL
+MODEL
+In this chapter, the thesis elaborates on multidimensional modeling and metrics for DW
+conceptual model. In order to empirically validate the metrics, the experimental design is
+elaborated that include the independent and dependent variables, hypothesis to be tested,
+and the data collected for the study. Then, statistical (logistic regression analysis) and
+machine learning methods (Naive bayesian classifier, Decision Trees) are discussed to be
+adopted as research methodology. Further, analysis results using both statistical and
+machine learning methods for prediction of understandability of conceptual schema are
+presented and the performance of statistical and machine learning methods is compared
+on the basis of ROC curve. Finally, validation of proposed hypothesis is presented
+followed by threats to the validity of the results obtained.
+6.1 INTRODUCTION
+Due to increased complexity of DW [Inm91], continuous attention must be paid for
+evaluation of quality throughout its design and development [Bou02, Ser08]. A lack of
+quality in DW may have disastrous impacts from both technical and organizational point
+of view such as loss of clients and financial losses or discontent among employees [Eng
+96]. Therefore, it becomes important for an organization to guarantee the quality of DW.
+Data Warehouse quality can be influenced by data base management systems quality, data
+quality [Bat09, Nem09, Mun12,Sid12] and data model quality[Vas00b, Len03, Ser04,
+Ser07]. Thus, one of the main issues that influence DW quality depends on the data
+120
+
+models (conceptual, logical and physical). Understandability affects quality of DW
+models, as can be referred from figure 6.1. The thesis focuses on assessing the
+understandability of data warehouse conceptual model. Multidimensional (MD) modeling
+has been widely recognized as the backbone of data modeling (i.e. conceptual modeling)
+for DW.
+Figure 6.1: Relationship between structural properties, cognitive complexity, understanding and
+external quality attributes [Ser07]
+Recently, a set of structural metrics have been defined for assessing quality of DW
+conceptual model [Ser04, Ser07]. The purpose of these metrics is to facilitate designers
+while choosing among alterative schemas that are semantically equivalent. Obtaining a
+valid set of metrics is not only a matter of definition but also two kinds of metrics
+validation are required, theoretical and empirical. Theoretical validation is used to verify
+analytically that the metrics are proper numerical characterizations of the measured
+attribute. Such validation has been conducted on DW metrics [Ser04]. They have found
+the relationship between metrics and understandability of DW conceptual schemas using
+various correlation analysis techniques such as Spearman s, Pearson etc. However,
+advanced statistical and machine learning methods have not been used to predict the
+effect of each metric on understandability. The thesis proposes to use statistical and
+machine learning methods to predict effect of structural metrics on understandability of
+DW multidimensional (MD) conceptual model. The overview of multidimensional
+conceptual modeling of DW is discussed in the next section.
+121
+
+6.2 MULTIDIMENSIONAL (MD) CONCEPTUAL MODELING OF DATA
+WAREHOUSE
+Various, pure conceptual MD models have also been witnessed in the DW literature
+[Abe02, Gol98a, Gol98b, Sap98, Sap99, Try99, Tru01]. These models provide a high
+level of abstraction for the main MD modeling properties at the conceptual level and are
+totally independent from implementation issues. One outstanding feature provided by
+these models is that they provide a set of graphical notations (such as the classical and
+well known EER model) that facilitates their use and reading. Unfortunately, none of
+these has been accepted as standard for the conceptual modeling of DW. Recently,
+another approach [Luj02, Tru01] has been proposed as an object-oriented (OO)
+conceptual MD modeling approach. They used the standard extension mechanisms
+(stereo-types, tagged values and constraints) provided by the Unified Modeling Language
+(UML) [OMG 2005]. In [Luj02], the conceptual model has been represented by means of
+a class diagram in which the information is organized in facts and dimensions, as shown
+in figure 6.2. Some of the characteristics that can be represented in this model [Luj02] are
+the relationships many-to-many between the facts and one specific dimension, the
+degenerated dimensions, the multiple classification and alternative path hierarchies, and
+the non-strict and complete hierarchies [Che03]. Here, facts may be represented by fact
+classes and dimension by dimension classes. In figure 6.2, we are interested in analyzing
+the car sales (Fact Car Sales) of a big showroom. This fact car sales contains the specific
+measures to be analyzed, i.e., quantity and price. On the other hand, the main dimensions
+along with we would like to analyze these measures are the Time, the specific model sold,
+the customer and the sales representative. Finally, Base classes Week, Quarter and Year,
+122
+
+and City and Country represent the classification hierarchies of the Time and Customer
+dimensions respectively.
+Figure 6.2: UML based DW conceptual model depicting car sales
+6.3 METRICS FOR DATA WAREHOUSE CONCEPTUAL MODEL
+Following are the metrics definition [Ser04, Ser07] for measuring the understandability of
+data warehouse conceptual models with fact classes, dimensional classes and associated
+base classes and their attributes, as shown in table 6.1.
+6.4 EXPERIMENTAL DESIGN
+In this section, we present the variables in the study along with hypothesis to be tested
+and finally the data collected for this study.
+123
+
+METRICS DEFINITIONS
+NDC(S) Number of dimension classes of the star S equal to the number of
+aggregation relationships
+NBC(S) Number of Base classes of Star S
+NC(S) Total number of classes of the star S
+NC(S) = NDC(S) + NBC(S) + 1
+RBC(S) Ratio of base classes. Number of base classes per dimension class of the star
+S
+NAFC(S) Number of FA attributes of the fact class of the star S
+NADC(S) Number of D and DA attributes of the dimension classes of the star S
+NABC(S) Number of D and DA attributes of the base classes of the star S
+NA(S) Total number of FA, D and DA attributes of the star S
+NA(S) = NAFC(S) + NADC(S) + NABC(S)
+NH(S) Number of hierarchy relationships of the star S
+DHP(S) Maximum depth of the hierarchy relationships of the star S
+Ratio of attributes of the star S. Number of attributes FA divided by the
+RSA(S)
+number of D and DA attributes
+Table 6.1: Metrics definition [Ser04, Ser07]
+6.4.1 VARIABLES IN THE STUDY
+Independent variables: The independent variables are the variables for which the effects
+should be evaluated for predicting the understandability of DW conceptual schema. In our
+study, independent variable corresponds to the structural complexity, which is measured
+through the metrics being discussed in section 3. Here we have considered 20 real world
+examples of an object oriented data warehouse conceptual schemas using UML and
+calculated the values of the metrics, as shown in table 6.2.
+124
+
+Metrics
+Schemas NDC NBC NC RBC NAFC NADC NABC NA NH DHP RSA
+S01 4 4 9 1 2 18 4 24 3 3 0.09
+S02 3 7 11 2.34 1 13 7 21 3 3 0.05
+S03 4 4 9 1 3 17 4 24 2 3 0.14
+S04 4 0 5 0 2 23 0 25 0 0 0.08
+S05 4 4 9 1 2 20 4 26 2 3 0.08
+S06 3 7 11 2.34 2 13 7 22 3 3 0.1
+S07 4 5 10 1.25 2 12 5 19 2 3 0.11
+S08 3 7 11 2.34 2 15 7 24 2 4 0.09
+S09 5 8 14 1.6 2 22 8 32 3 3 0.06
+S10 5 4 10 0.8 2 13 4 19 2 2 0.11
+S11 5 4 10 0.8 2 21 4 27 2 3 0.08
+S12 5 4 10 0.8 2 22 4 28 2 3 0.07
+S13 3 4 8 1.37 2 15 4 21 2 3 0.10
+S14 3 4 8 1.37 2 16 4 22 2 2 0.1
+S15 4 2 7 0.5 2 14 2 18 1 2 0.12
+S16 3 0 4 0 4 15 0 19 0 0 0.26
+S17 5 7 12 1.4 2 18 7 27 3 4 0.08
+S18 4 2 6 0.5 3 12 2 17 1 2 0.21
+S19 4 6 10 1.5 2 15 6 23 3 2 0.09
+S20 5 3 8 0.6 2 27 3 32 1 3 0.06
+Table 6.2: Collected metrics from 20 conceptual schemas of data warehouses
+Dependent Variable: Understandability is the dependent variable, which we want to
+predict using structural metrics (independent variables). The understandability of the tests
+was measured as the time each subject took to perform the tasks of each experiment test.
+The experimental tasks consisted of understanding the schemas and answering the
+corresponding questions. Here, low value of understanding time for the schema means, it
+125
+
+is understandable, whereas, high value of understanding time for the schema means, it is
+non- understandable.
+6.4.2 HYPOTHESIS FORMULATION
+In this section, research hypothesis are presented.
+Null hypothesis, H : There is no significant effect of individual metric on schema
+0
+understandability.
+Alternate hypothesis, H : There is a significant effect of NDC metric on schema
+1
+understandability.
+Alternate hypothesis, H : There is a significant effect of NBC metric on schema
+2
+understandability.
+Alternate hypothesis, H : There is a significant effect of NC metric on schema
+3
+understandability.
+Alternate hypothesis, H : There is a significant effect of RBC metric on schema
+4
+understandability.
+Alternate hypothesis, H : There is a significant effect of NAFC metric on schema
+5
+understandability.
+Alternate hypothesis, H : There is a significant effect of NADC metric on schema
+6
+understandability.
+Alternate hypothesis, H : There is a significant effect of NABC metric on schema
+7
+understandability.
+126
+
+Alternate hypothesis, H : There is a significant effect of NA metric on schema
+8
+understandability.
+Alternate hypothesis, H : There is a significant effect of NH metric on schema
+9
+understandability.
+Alternate hypothesis, H : There is a significant effect of DHP metric on schema
+10
+understandability.
+Alternate hypothesis, H : There is a significant effect of RSA metric on schema
+11
+understandability.
+Alternate hypothesis, H : There is a significant combined effect of some metrics on
+12
+schema understandability.
+6.4.3 EMPIRICAL DATA COLLECTION
+There were 18 subjects, who were doing M.Tech. course in the Institute, where author is
+employed. These 18 subjects have participated in the experiment. We gave a set of
+questions for each schema to all the subjects. The subjects had to analyze each schema
+and answer related questions of that particular schema. In this experiment we have taken
+fix number of questions in each schema, for instance a set of four questions for schema
+car sales (figure 6.2) are given as follows.
+(a) Which classes do we need to use for knowing the model of the car?
+(b) Which classes do we need to know that which sales representative has helped in the
+maximum sales?
+(c) Which classes do we need to answer the total sales price in a year?
+127
+
+(d) If we want to increase our car sales then in which class do we add our promotion
+advertisement?
+The starting time and finish time in which the subjects answers these questions for each
+schema is noted down in seconds and we get the understanding time i.e. time taken to
+solve the questions. The collected understanding time of 18 subjects for 20 conceptual
+schemas for DW taken from various books of Data warehousing are shown in the table
+6.3 - table 6.4.
+6.5 RESEARCH METHODOLOGY
+In this section, we discuss both statistical (Logistic regression analysis) and machine
+learning methods (Decision Trees, Naive Bayesian Classifier) for predication of schema
+understandability.
+6.5.1 STATISTICAL METHOD
+The logistic regression (LR) analysis is used to predict the dependent variable
+(understandability) from a set of independent variables (structural metrics) in order to
+determine the percentage of variance in the dependent variable explained by the
+independent variable [Bas96, Hos89]. It is used when the outcome variable is binary or
+dichotomous. We have used both univariate and multivariate regression analysis.
+Univariate logistic regression finds the relationship between the dependent variable and
+each independent variable. It finds whether there is any significant association between
+them. Multivariate logistic regression is done to construct a prediction model for the
+understandability of multidimensional conceptual schema. It analyzes which metrics are
+useful when they are used in combination. Logistic regression results in a subset of
+128
+
+metrics that have significant parameters. To find the optimal set of independent variables
+(metrics), there are two stepwise selection methods, which are forward selection and
+backward elimination [Hos89] Forward selection examines the variables that are selected
+one at a time for entry at each step. The backward elimination method includes all the
+independent variables in the model and the variables are deleted one at a time from the
+model until the stopping criteria is fulfilled. We have used the forward stepwise selection
+method. The general multivariate logistic regression formula [Bas96, Hos89, Agg09],
+which is used as follows:
+Prob (X1, X2, , Xn) =
+where g(x) = B + B *X + B * X + + Bn* Xn
+0 1 1 2 2
+ prob is the probability of a schema being understandable
+Xi, (1 i n) are independent variables
+The following statistics are reported for each metric from the above formula:
+(cid:120) Odds Ratio: The odds ratio is calculated using Bi's. The formula for the odds ratio
+(R) = exp (Bi). This is calculated for each independent variable. The odds ratio is
+the probability of the event divided by the probability of a non-event. The event in
+our study is the probability of having a schema understandable and the non- event
+is the probability of not having a understandable schema.
+129
+
+Understanding Time of Subjects (in seconds)
+Schemas Subj1 Subj2 Subj3 Subj4 Subj5 Subj6 Subj7 Subj8 Subj9
+S01 60 70 72 58 64 84 74 73 65
+S02 45 40 56 49 35 41 51 32 29
+S03 52 45 51 47 40 36 54 41 62
+S04 35 40 41 36 32 31 28 25 30
+S05 50 53 51 46 56 65 74 29 35
+S06 48 39 26 28 37 35 40 27 36
+S07 32 31 38 26 28 40 34 50 51
+S08 63 68 75 74 80 59 65 71 78
+S09 81 86 100 89 79 67 71 86 74
+S10 56 68 78 45 61 50 53 51 48
+S11 46 53 52 48 70 68 61 55 42
+S12 45 53 55 61 60 59 57 45 39
+S13 40 35 39 25 29 34 31 41 28
+S14 22 27 36 31 29 34 32 33 24
+S15 32 37 39 41 45 29 24 26 33
+S16 38 40 48 36 22 24 29 35 34
+S17 86 74 96 102 68 67 88 77 84
+S18 50 45 46 38 29 27 36 37 47
+S19 56 58 60 84 74 63 41 45 50
+S20 68 74 77 84 63 59 69 78 81
+Table 6.3: Collected understanding time of 18 subjects for 20 schemas of DW (contd.)
+130
+
+Understanding Time of Subjects (in seconds) (contd.)
+Schemas
+Subj Subj Subj Subj Subj Subj Subj Subj Subj
+10 11 12 13 14 15 16 17 18
+S01 50 54 70 60 71 54 57 67 55
+S02 47 48 44 54 48 38 50 45 51
+S03 32 47 40 50 60 38 42 50 43
+S04 26 28 32 35 40 33 42 38 31
+S05 44 46 34 70 53 50 42 37 54
+S06 22 26 32 38 47 30 35 32 28
+S07 41 40 28 32 37 52 30 38 50
+S08 69 60 55 72 76 63 58 75 56
+S09 89 85 65 78 90 96 87 79 92
+S10 89 58 66 76 60 52 51 49 47
+S11 40 42 46 63 65 71 52 68 45
+S12 41 43 52 59 62 47 40 50 55
+S13 27 29 30 32 35 40 39 26 32
+S14 22 25 30 34 28 26 25 32 35
+S15 38 33 36 38 40 27 28 26 40
+S16 27 29 32 36 41 24 26 34 45
+S17 70 67 79 95 80 77 68 73 83
+S18 45 44 48 36 37 30 44 48 43
+S19 61 59 49 40 62 72 82 67 51
+S20 88 85 83 67 62 66 81 75 72
+Table 6.4: Collected understanding time of 18 subjects for 20 schemas of DW
+(cid:120) Maximum Likelihood Estimation (MLE) and coefficients (Bi's): MLE is the
+likelihood function that measures the probability of observing a set of dependent
+variables. MLE finds the coefficient in such a way that the log of the likelihood
+131
+
+function is as large as possible. The more the value of the coefficient the more is
+the impact of the independent variables on predicted understandability of the
+schema.
+(cid:120) The Statistical Significance: Statistical significance measures the significance
+level of the coefficient. The larger the value of the statistical significance (Sig.) the
+lower the estimated impact of the independent variables (metrics).
+(cid:120) The R2 statistic: It is the proportion of the variance in the dependent variable
+(understandability) that is explained by the variance of independent variables
+(metrics). The higher is the value of R2, the higher is the effect of the independent
+variables and more is the accuracy of the model.
+6.5.2 MACHINE LEARNING METHODS
+The machine learning methods deal with the issues of how to build and design computer
+programs that improve their performance for some specific task based on past
+observations. In this section we discuss, well known machine learning methods (decision
+trees, naive bayesian classifier) for prediction of understandability of conceptual schema.
+(a) DECISION TREES METHOD
+A decision tree (DT) is a predictive machine learning model that decides the target value
+(dependent variable) of a new sample based on various attribute values of the available
+data. The DT includes several algorithms such as Quinlan s ID3, C4.5, C5, J48 and
+CART [Ros93, Koh95, Wit11, Han07]. We discuss the J48 algorithm, which is a
+modified version of an earlier algorithm C4.5developed by Quinlan [Ros93]. The J48
+algorithm builds decision trees from a set of training data using the concept of
+information entropy. The training data is a set S= s s s of already classified samples.
+1, 2, 3,------
+132
+
+Each sample s = x x x is a vector where x x x represent attributes or
+i 1, 2, 3, 1, 2, 3,
+features of the sample. The training data is augmented with a vector C= c c c
+1, 2, 3,---------
+where c c c represent the class to which each sample belongs. At each node of the
+1, 2, 3,---------
+tree, J48 chooses one attribute of the data that most effectively splits its set of samples
+into subsets enriched in one class or the other. Its criterion is the normalized information
+gain that results from choosing an attribute for splitting the data. The attribute with the
+highest information gain is chosen to make the decision. The J48 recursively classifies the
+tree until each leaf is pruned, i.e. the data has been categorized as close to perfect as
+possible [Wit11]. Moreover, among all possible values of information gain, if there is any
+other value for which there is no ambiguity then we terminate that branch and assign it to
+the target value that we have obtained so far. Alternatively, we look for another attribute
+providing highest information gain. Therefore we continue this process until we either get
+a clear decision of what combination of attributes provide us a particular target value, or
+we run out of attributes. In such event when we run out of attributes, or if we cannot get
+an unambiguous result from the available training set, then we assign this branch a target
+value that the majority of items under this branch possess. Now by checking all these
+respective attributes and their values observed in DT, we can predict the target value of
+new instances [Ros93].
+(b) NAIVE BAYESIAN CLASSIFICATION METHOD
+Naive Bayesian Classifier can predict class membership probabilities, such as the
+probability that a given tuple belongs to a particular class [Koh95, Han07]. It assumes that
+the effect of an attribute value on a given class is independent of the value of other
+attributes. This assumption is called conditional independence, which is explained as
+follows:
+133
+
+P(H|X) = P(X|H) P(H) / P(X)
+P(H|X) is the posterior probability or a posterior probability of H conditioned on X. It
+reflects the probability that the conceptual schema X will be understandable given that we
+know the value of metrics of schema X.
+P(H) is the prior probability of H. For instance, this is the probability that any given
+conceptual schema will be understandable, regardless of its metrics values, or any other
+information for that matter.
+Similarly, P(X|H) is the posterior probability of X conditioned on H. That it is the
+probability that the value of metrics NDC and NA of conceptual schema X are 4 and 24
+respectively given that the conceptual schema X is understandable.
+P(X) is the prior probability of conceptual schema X. It is the probability that a particular
+conceptual schema from a set of conceptual schemas having values 4 and 24 of its metrics
+NDC and NA respectively.
+(cid:120) Let D be a training set of tuples and their associated class labels. As usual each
+tuple is represented by n- dimensional attribute vector, X= (x x x ),
+1, 2, .. n
+depicting n measurements made on the tuple from n attributes, respectively, A
+1
+A A A
+2, 3, n.
+(cid:120) Suppose that there are m classes c c c Given a tuple X, the
+1, 2, .. m
+classifier will predict that X belongs to the class having the highest posterior
+probability, conditioned on X. That is, the na ve Bayesian classifier predicts that
+tuple X belongs to the class c, if and only if
+i
+134
+
+P(c|x) > P(c|x) for 1 j m, j i
+i j
+Thus we maximize P(c|x). The class c for which P(c|x) is maximized is called the
+i i i
+maximum posterior hypothesis
+P(c|x) = P(x|c) P(c) / P(x)
+i i i
+(cid:120) As P(x) is constant for all classes, only P(x|c) P(c) need to be maximized. If the
+i i
+class prior probabilities are not known than it is commonly assumed that the
+classes are equally likely, that is P(c ) = P(c ) = P(c ), and we would therefore
+1 2 m
+maximize P(x|c). Otherwise, we maximize P(x|c) P(c).
+i i i
+The structure of naive bayesian classifier represents knowledge in the form of a tree
+which is constructed recursively. The leaf nodes are naive bayes categorizers for
+predicting a single class. We employed 10-fold cross validation on our collected data.
+Naive Bayesian algorithm tries to approximate whether the generalization accuracy of
+naive bayes at each leaf is higher than a single naive bayes classifier at the current node
+[Koh95].
+6.6 ANALYSIS RESULTS
+In this section, statistical as well as machine learning methods have been applied to
+predict the effect of each metric on understandability of conceptual schema. The
+univariate and multivariate logistic regression analysis are applied to predict the
+individual as well combined effect of metrics on predicting understandability of
+conceptual schema. The Decision Trees and Naive Bayesian Classifier methods are also
+applied for predicting understandability. Further, performance of these methods has been
+135
+
+evaluated. Following measures [Wit11] are used to evaluate the performance of each
+predicted understandability model[Bas96, Hos89, Ros93, Koh95, Han07].
+Sensitivity: It measures the correctness of the predicted model. It is defined as the
+percentage of schemas correctly predicted to be understandable.
+Sensitivity = ((Number of schemas correctly predicted as understandable) / (total number
+of actual understandable schemas)) * 100
+Specificity: It also measures the correctness of the predicted model. It is defined as the
+percentage of schemas predicted that will not be understandable.
+Specificity = ((Number of schemas correctly predicted as non- understandable) / (total
+number of actual non understandable schemas)) * 100
+Accuracy: It is defined as the ratio of number of schemas (including understandable and
+non- understandable) that are predicted correctly to the total number of schemas.
+Accuracy = (((Number of schemas correctly predicted as understandable)+ (Number of
+schemas correctly predicted as non- understandable))/ total schemas)*100
+Receiver Operating Characteristic (ROC) analysis: The performance of the outputs of
+the predicted models may be evaluated using ROC analysis. It is an effective method of
+evaluating the performance of the model predicted. The ROC curve is defined as a plot of
+sensitivity on the y-coordinate versus its 1-specificity on the x-coordinate [ElE99]. The
+area under ROC curve (AUC) is a combined measure for accuracy of prediction model.
+The validation method used in our study is k-cross validation (the value of k is taken as
+10) in which the dataset is divided into approximately equal k partitions [Sto74]. One
+136
+
+partition at a time is used for testing the model and the remaining k-1 partitions are used
+for training the model. This is repeated for all the k partitions.
+6.6.1 DESCRIPTIVE STATISTICS
+We have shown the maximum, minimum, standard deviation and average of
+understandability time taken by the subjects to answer the given set of questions for each
+schema of the experiments, as shown in the table 6.5. The tables 6.3-table 6.4 described
+earlier have been used to arrive at table 6.5, and following observation are made from the
+table 6.5:
+(cid:120) For schema (S17), the subject taken highest maximum (102 seconds), highest
+minimum (67 seconds), highest standard deviation (11.70 seconds) and highest average
+(81.05 seconds) understanding time among all schemas.
+(cid:120) For schema (S14), The subject taken lowest maximum (40 seconds), lowest minimum (
+22 seconds), lowest standard deviation (5.34 seconds) and lowest average( 30.61
+seconds) understanding time among all schemas.
+The average of all the average understanding time of each schema is 50.56 seconds. We
+believe that, if average understanding time of the schema is less than or equal to 50.56
+seconds, than schema is understandable otherwise schema is non-understandable. In this
+way, understandability attribute (dependent variable) will be transformed from continuous
+to categorical variable.
+137
+
+Understanding Time (in seconds)
+Standard
+Schema Maximum Minimum Deviation Average Understandability
+S01 84 48 9.90 64.94 Non-understandable
+S02 56 28 8.86 41.44 Understandable
+S03 62 30 9.00 45.27 Understandable
+S04 42 25 5.46 33.11 Understandable
+S05 74 28 14.11 47.94 Understandable
+S06 48 22 7.29 33.77 Understandable
+S07 51 26 8.30 37.05 Understandable
+S08 85 56 7.67 69.16 Non-understandable
+S09 105 65 10.55 82.55 Non-understandable
+S10 89 44 14.21 59.50 Non-understandable
+S11 72 40 10.62 53.33 Non-understandable
+S12 62 39 8.34 50.83 Non-understandable
+S13 42 25 5.92 33.83 Understandable
+S14 40 22 5.34 30.61 Understandable
+S15 48 24 7.01 35.83 Understandable
+S16 49 22 8.44 35.38 Understandable
+S17 102 67 11.70 81.05 Non-understandable
+S18 50 27 7.32 40.50 Understandable
+S19 84 41 11.73 60.05 Non-understandable
+S20 88 59 7.73 75.16 Non-understandable
+Table 6.5: Descriptive Statistics of data collected from the experiment
+6.6.2 UNIVARIATE LR ANALYSIS RESULTS
+In univariate LR analysis, effect of each metrics on the understandability is predicted and
+shown in the table 6.6:
+138
+
+Odd
+Metric B SE Sig ratio R2
+NDC -2.448 1.0628 0.0213 0.0865 0.3903
+-
+NBC 0.4039 0.2539 0.1117 0.6677 0.1434
+-
+NC 0.6981 0.3605 0.0531 0.4975 0.2845
+-
+RBC 0.3225 0.67 0.6349 0.7244 0.0113
+NAFC 1.0138 1.039 0.3260 2.75 0.0603
+-
+NADC 0.2434 0.1375 0.0766 0.784 0.1789
+-
+NABC 0.4039 0.25 0.1117 0.6677 0.1441
+-
+NA 0.4141 0.1911 0.0302 0.6609 0.3366
+-
+NH 0.9847 0.63 0.1181 0.3736 0.1439
+DHP -1.154 0.75 0.1200 0.315 0.174
+40.983 6291425
+RSA 1 25.91 0.1138 82 0.2345
+Table 6.6: Logistic model correlation coefficients (B), odd ratio and R2 statistics
+NDC, NC and NA metrics are found to be significant since their significance level is less
+than 0.054. The impact of the metrics NDC, NC and NA on predicting understandability
+is negative, since value of coefficients (B) are negative. That means, more value of these
+metrics for a conceptual schema may lead to less understandability (i.e. understanding
+time would be more). The NDC metric has the highest R2 value, which shows that it is the
+139
+
+best predictor for understandability of conceptual schema. The NA metric has the second
+highest R2 value. The values of R2 statistic are more important as compared to the value
+of Sig., as they show the strength of correlation.
+6.6.3 MULTIVARIATE LR ANALYSIS RESULTS
+In this section, we summarize the result obtained using LR analysis method. The
+multivariate analysis is used to determine the combined effect of structural metrics on
+understandability of conceptual schema. We used the forward stepwise selection method.
+The result is shown in table 6.7, which shows that two metrics NDC and NC are included
+in the multivariate model.
+Metric B SE Sig Odd ratio R2
+NDC -3.4951 2.0424 .087 .0303
+NC -1.5134 1.1770 .1985 .2202
+Constant 28.2333 18.3118 .1231 182619600724.68 .551
+Table 6.7: LR analysis method statistics
+The sensitivity, specificity, precision etc. for each metrics and model predicted are shown
+in table 6.8. The NDC metric has the highest sensitivity (100%), specificity (66.60%) and
+accuracy (85%) for prediction of understandability of conceptual schema. The NA metric
+has the second highest sensitivity (81.8%), specificity (55.50%) and accuracy (70%) for
+prediction of understandability of conceptual schema. However, specificities and
+accuracy of other metrics are lesser than NDC and NA metrics. The sensitivity, specificity
+and the accuracy of the understandability prediction model are 90.9%, 77.7% and 85.7%
+respectively. The value R2 of the predicted model is 0.551.
+140
+
+Metric Sensitivity Specificity Accuracy AUC
+NDC 1 0.666 0.85 0.853
+NBC 0.615 0.571 0.6 0.686
+NC 0.818 0.333 0.6 0.789
+RBC 0.545 0.444 0.5 0.585
+NAFC 0.909 0 0.5 0.591
+NADC 0.727 0.666 0.7 0.747
+NABC 0.727 0.444 0.6 0.686
+NA 0.818 0.555 0.7 0.838
+NH 0.818 0.444 0.65 0.697
+DHP 1 0.222 0.3 0.697
+RSA 0.727 0.555 0.65 0.773
+Model 0.909 0.777 0.857 0.934
+Table 6.8: LR analysis - sensitivity, specificity, accuracy and AUC
+6.6.4 DECISION TREES (DT) ANALYSIS RESULTS
+The results are shown in table 6.9. As seen in the results, the NDC metric has highest
+sensitivity (100%), specificity (66.66%), and highest accuracy (85%) for prediction of
+understandability of DW conceptual schema. The NA metrics has also the highest
+sensitivity (100%), second-highest specificity (55.55%), and second highest accuracy
+(80%) for prediction. However, all other metrics have lesser accuracy than NDC and NA
+metrics. The prediction model has the highest sensitivity (100%), specificity (88.88%)
+and accuracy (95%).
+141
+
+Metric Sensitivity Specificity Accuracy AUC
+NDC 1 0.666667 0.85 0.833
+NBC 0.363636364 1 0.65 0.682
+NC 0.363636364 1 0.65 0.682
+RBC 1 0.444444 0.75 0.823
+NAFC 1 0 0.55 0.5
+NADC 0.818181818 0.666667 0.75 0.742
+NABC 0.363636364 1 0.65 0.682
+NA 1 0.555556 0.8 0.778
+NH 1 0 0.55 0.5
+DHP 1 0.222222 0.65 0.611
+RSA 0.727272727 0.888889 0.8 0.808
+Model 1 0.888889 0.95 0.985
+Table 6.9: DT analysis - sensitivity, specificity, precision, accuracy and AUC
+6.6.5 NAIVE BAYESIAN CLASSIFIER (BC) ANALYSIS RESULTS
+The results of naive BC analysis are shown in figure 6.10. The NDC metric has highest
+sensitivity (100%), second-highest specificity (66.66%), and highest accuracy (85%) for
+prediction of understandability of DW conceptual schema. The RSA metric has second-
+highest sensitivity (81.81%), highest specificity (88.88%), and highest accuracy (85%) for
+prediction. Both NA and NC metrics has third-highest sensitivity (72.72%), second-
+highest specificity (77.77%), and second-highest accuracy (75%) for prediction.
+However, all other metrics have lesser accuracy than NDC, NC, NA and RSA metrics.
+The prediction model has the sensitivity of 81.81%, specificity of 100%, and accuracy of
+90%.
+142
+
+Metric Sensitivity Specificity Accuracy AUC
+NDC 1 0.666667 0.85 0.854
+NBC 0.363636364 0.888889 0.6 0.687
+NC 0.727272727 0.777778 0.75 0.788
+RBC 0.545454545 0.444444 0.5 0.626
+NAFC 0.363636364 1 0.65 0.682
+NADC 0.818181818 0.444444 0.65 0.747
+NABC 0.363636364 0.888889 0.6 0.687
+NA 0.727272727 0.777778 0.75 0.848
+NH 0.363636364 0.888889 0.6 0.697
+DHP 0.181818182 1 0.55 0.682
+RSA 0.818181818 0.888889 0.85 0.848
+Model 0.818181818 1 0.9 0.96
+Table 6.10: Naive BC analysis - sensitivity, specificity, accuracy and AUC
+6.7 COMPARISON OF PREDICTION METHODS
+We have applied statistical method (LR analysis) and machine learning methods
+(Decision Tree, Bayesian Classifier) to predict understandability of DW conceptual
+schema using structural metrics. We have evaluated the accuracy of each method through
+10 folds cross validation. Following are the results of each prediction method applied, as
+shown in table 6.11: The method is called better for prediction, if it reports high
+sensitivity and high specificity during prediction of understandability of DW conceptual
+schema. The decision tree method shows highest sensitivity of 81.81 %, whereas naive
+bayesian classifier method shows highest specificity of 77.77%. Further, Naive BC
+method reports prediction accuracy of 75% accuracy, which is same as reported by the
+DT method. The area under curve (AUC) is a combined measure of accurate prediction.
+143
+
+The method that reports AUC value closer to 1 is said to have good method for more
+accurate prediction. The Naive BC method reports highest value of AUC, i.e. 0.889
+amongst DT and LR analysis method.
+Method Sensitivity Specificity Accuracy AUC
+LR analysis 0.6363 0.5555 0.60 0.71
+Na ve Bayesian
+Classifier (BC) 0.7272 0.7777 0.75 0.889
+J48 Decision
+Trees(DT) 0.8181 0.6666 0.75 0.773
+Table 6.11: Prediction methods comparison
+6.8 VALIDATION OF HYPOTHESIS AND DISCUSSION
+In this section, we validate our hypothesis formulated in section 3.2. We also compare our
+results with earlier research findings.
+(cid:120) According to the results of LR analysis, the NDC has significant effect on
+understandability prediction of conceptual schema. The machine learning methods
+(Naive BC, DT) also confirmed the findings of regression analysis as the values of
+sensitivity, specificity and accuracy for NDC metric are high and same as of LR
+analysis. Therefore, we reject the null hypothesis and accept the alternative
+hypothesis (H ). However, Serrano at al. [Ser07] found out that NDC metric does not
+1
+have a significant relationship with understandability of conceptual schema.
+(cid:120) According to the results of LR analysis, the NBC metric does not have a significant
+effect on understandability prediction of conceptual schema. The machine learning
+methods (Naive BC, DT) also confirmed the findings of regression analysis as the
+144
+
+values of sensitivity is low than that of LR analysis. Hence, we reject the alternate
+hypothesis H and accept the null hypothesis. However, Serrano at al. [Ser07] found
+2
+out that NBC metric has significant relationship with understandability of conceptual
+schema.
+(cid:120) According to the results of LR analysis, the NC has significant effect on
+understandability prediction of conceptual schema. The Naive BC method also
+confirmed the findings of regression analysis as value of sensitivity is high. The DT
+method also offers high specificity as of LR analysis. Both Naive BC and DT
+methods offer higher accuracy than that of LR analysis. Serrano et al. [Ser07] also
+confirms that NC metric has significant relationship with understandability of
+conceptual schema. Therefore, we reject the null hypothesis and accept the alternate
+hypothesis H .
+3
+(cid:120) According to the results of LR analysis, the RBC metric does not have a significant
+effect on understandability prediction of conceptual schema. The Naive BC method
+also confirmed the findings of regression analysis as the values of sensitivity,
+specificity and accuracy are low. The DT method also offers the same specificity as
+of LR analysis. Hence, we reject the alternate hypothesis H and accept the null
+4
+hypothesis. However, Serrano at al. [Ser07] found out that NBC metric has
+significant relationship with understandability of conceptual schema.
+(cid:120) According to the results of LR analysis, the NAFC metric does not have a significant
+effect on understandability prediction of conceptual schema. The DT method also
+confirmed the findings of regression analysis as the value of specificity is low.
+Hence, we reject the alternate hypothesis H and accept the null hypothesis. Serrano
+5
+at al. [Ser07] also found out that NAFC metric does not have a significant
+relationship with understandability of conceptual schema.
+145
+
+(cid:120) According to the results of LR analysis, the NADC metric does not have a significant
+effect on understandability prediction of conceptual schema. The machine learning
+methods (Naive BC and DT) also offers less or equal specificity as of LR analysis.
+Serrano at al. [Ser07] also found out that NADC metric does not have a significant
+relationship with understandability of conceptual schema. Hence, we reject the
+alternate hypothesis H and accept the null hypothesis.
+6
+(cid:120) According to the results of LR analysis, the NABC metric does not have a significant
+effect on understandability prediction of conceptual schema. The machine learning
+methods (Naive BC, DT) also confirmed the findings of regression analysis as values
+of sensitivity and accuracy are low. Serrano at al. [Ser07] also found out that NABC
+metric does not have a significant relationship with understandability of conceptual
+schema. Hence, we reject the alternate hypothesis H and accept the null hypothesis.
+7
+(cid:120) According to the results of LR analysis, the NA has significant effect on
+understandability prediction of conceptual schema. The machine learning methods
+(Naive BC, DT) also confirmed the findings of regression analysis as values of
+sensitivity, specificity and accuracy are high. Serrano et al. [Ser07] also confirms that
+NA metric has significant relationship with understandability of conceptual schema.
+Therefore, we reject the null hypothesis and accept the alternate hypothesis H .
+8
+(cid:120) According to the results of LR analysis, the NH metric does not have a significant
+effect on understandability prediction of conceptual schema. The DT method also
+confirmed the findings of regression analysis as the values of specificity and
+accuracy are low. Therefore, we reject the alternate hypothesis H and accept the null
+9
+hypothesis. However, Serrano et al. [Ser07] found that NH metric has significant
+relationship with understandability of conceptual schema.
+146
+
+(cid:120) According to the results of LR analysis, the DHP metric does not have a significant
+effect on understandability prediction of conceptual schema. The DT method also
+confirmed the findings of regression analysis as the value of specificity is low.
+Therefore, we reject the alternate hypothesis H and accept the null hypothesis.
+10
+However, Serrano et al. [Ser07] found that NH metric has significant relationship
+with understandability of conceptual schema.
+(cid:120) According to the results of LR analysis, the RSA metric does not have a significant
+effect on understandability prediction of conceptual schema. The DT method also
+confirmed the findings of regression analysis as the value of sensitivity is low.
+Serrano et al. [Ser07] also found that RSA metric does not have a significant
+relationship with understandability of conceptual schema. Therefore, we reject the
+alternate hypothesis H and accept the null hypothesis.
+11
+(cid:120) The NDC and NC metrics are included in the multivariate analysis method, i.e. NDC
+and NC metrics in combination are best predictors for understandability of
+conceptual schema. Therefore, we accept the alternate hypothesis H and reject the
+12
+null hypothesis.
+6.9 THREATS TO VALIDITY OF RESULTS
+In this section, we discuss threats to construct, internal, external and conclusion validity.
+(a) Construct Validity. The construct validity is the degree to which the independent
+and the dependent variables are accurately measured by the measurement instruments
+used in the study. We use the dependent variable as understanding time i.e., the time each
+subject taken to perform given tasks, so we consider that variable is constructively valid.
+The construct validity of the measures used for the independent variables (Structural
+147
+
+Metrics) is guaranteed by the Distance framework [Poe99] used for their theoretical
+validation.
+(b) Internal Validity. The internal validity is the degree to which conclusions can be
+drawn about the causal effect of independent variables on the dependent variables. The
+following issues should be considered:
+(cid:120)(cid:120) Differences among subjects. Experiments with in the subjects reduce
+variability among subjects.
+(cid:120) Differences among schemas. The considered schemas had different
+domains. This could affect the results obtained in some way.
+(cid:120) Precision of time recorded. The subjects were asked to record the start
+and finish times of each given test. In our view, this method is more
+effective than deploying another person to records the time of each
+subject. However, we also understand that the subject could introduce
+some imprecision while recording the time.
+(cid:120) Learning effects. The tests were ordered and given in a distinct order for
+different subjects. So, each subject answered the tests in the given order.
+In doing this, we tried to minimize learning effects.
+(cid:120) Fatigue effects. The average time for completing the experiment was
+16.85 minutes varying from a minimum of approximately 12.30 minutes
+and a maximum of about 22.21 minutes. With this range of times we
+believe that fatigue effects hardly exist at all. Also, the different order of
+the tests helped to avoid these fatigue effects.
+(cid:120) Persistence effects. In our case, persistence effects were not present
+because the subjects had never participated in a similar experiment.
+148
+
+(cid:120)(cid:120) Motivation among subjects. Subjects were volunteers and they were
+convinced that they were doing useful exercises. The subjects wanted to
+participate in the experiment. Therefore, we believe that subjects were
+motivated at doing the experiment.
+(cid:120) Plagiarism and influence among subjects. In order to avoid these
+effects a supervisor was present during the experiment. Subjects were
+informed they should not talk to each other and they will not share their
+answers with other subjects.
+(c) External validity. The external validity is the degree to which the results of the
+research can be generalized to the population under study and to other research settings.
+The greater the external validity, the more the results of an empirical study can be
+generalized to actual software engineering practice. Two threats to validity have been
+identified which limit the ability to apply any such generalization:
+(cid:120) Materials and tasks used. We tried to use schemas and operations
+representative of real world cases in the experiments, although more
+experiments with larger and more complex schemas are necessary.
+(cid:120) Subjects. Although this experiment was run by M.Tech students, we
+understand that the number of subjects, in our case 18 subjects could be
+insufficient for generalizing the results obtained. More experiments with
+practitioners and professionals must be carried out in order to be able to
+generalize the results.
+(d) Conclusion Validity. The conclusion validity defines the extent to which
+conclusions are statistically valid. The only issue that could affect the statistical validity
+149
+
+of this study is the size of the sample data (20 values), which we feel is not enough for
+both parametric and non-parametric statistic tests. We will try to obtain bigger sample
+data through more experimentation.
+150

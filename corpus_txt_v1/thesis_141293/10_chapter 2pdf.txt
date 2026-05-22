@@ -1,0 +1,585 @@
+13
+CHAPTER 2
+LITERATURE SURVEY
+A survey of literature is conducted on the various adder circuits
+used for designing multipliers. The existing multiplier designs are studied and
+analyzed.
+2.1 SURVEY ON WALLACE TREE MULTIPLIERS
+In the past, multiplication was generally implemented via a
+sequence of addition, subtraction, and shift operations. Among the different
+types of multipliers such as array Multiplier, Baugh Wooley Multiplier and
+booth multiplier. Wallace Tree Multiplier is chosen for design as it is the high
+performance and high speed multiplier (Takagi et al 1985). Figure 2.1
+explains the structure of a Wallace Tree Multiplier.
+A Wallace tree is an efficient hardware implementation of a digital
+circuit that multiplies two integers, devised by an Australian Computer
+Scientist (Wallace 1964).
+The Wallace tree has three steps as shown in Figure 2.1.
+ Multiply (that is AND) each bit of one of the arguments by
+each bit of the other yielding results. Depending on
+position of the multiplied bits the wires carry different
+weights. For example wire of bit carrying result of a b is 32.
+2 3
+
+14
+ Reduce the number of partial products to two by layers of full
+and half adders.
+a a a a
+3 2 1 0
+b b b b
+3 2 1 0
+a b a b a b a b
+3 0 2 0 1 0 0 0
+a b a b a b a b
+3 1 2 1 1 1 0 1
+a b a b a b a b
+3 2 2 2 1 2 0 2
+a b a b a b a b
+3 3 2 3 1 3 0 3
+C C C C C S a b
+5 4 3 2 1 1 0 0
+a b S S a b S
+3 3 5 4 3 0 2
+S
+3
+Q Q Q Q
+3 2 1 0
+C C C C C S S a b
+10 9 8 7 6 6 1 0 0
+S S S S
+10 9 8 7
+P P P P P P P P P
+8 7 6 5 4 3 2 1 0
+Full Adder Hall Adder
+Figure 2.1 Structure of Wallace Tree Multiplier
+
+15
+ Group the wires in two numbers and add them with a
+conventional adder.
+The second phase works as follows. As long as there are three or more wires
+with the same weight add a following layer:
+ Take any three wires with the same weights and input them
+into a full adder. The result will be an output wire of the
+same weight and an output wire with a higher weight for
+each three input wires.
+ If there are two wires of the same weight left, input them
+into a half adder.
+ If there is just one wire left, connect it to the next layer.
+The benefit of the Wallace tree is that there are only 0(logn)
+reduction layers and each layer has 0(1) propagation delay. As making the
+partial products is 0(1) and the final addition is 0(logn), the multiplication is
+only 0(logn) which is not much slower than addition (however, much more
+expensive in the gate count). Naively adding partial products with regular
+adders would require 0(log2n) time. From a complexity theoretic perspective
+the Wallace tree algorithm puts multiplication in the class NC1.
+These computations only consider gate delays and do not deal with
+wire delays which can also be very substantial. The Wallace tree can be also
+represented by a tree of 3/2 or 4/2 adders. It is sometimes combined
+with Booth encoding.
+Wallace trees were introduced to design the multipliers whose
+completion time grows as the logarithm of the number of bits to be multiplied
+increases (Dakupati & Shaik 2013). Wallace tree multiplier is based on tree
+
+16
+structure. Wallace method uses three steps to process the multiplication
+operation.
+i) Formation of bit products
+ii) Reduction of the bit product matrix to a 2 row matrix by using
+a carry save adder (Wallace tree).
+The partial sum adders can also be rearranged in a tree like fashion
+reducing both the critical path and the number of adder cells needed. The tree
+multiplier realizes substantial hardware savings for larger multipliers. The
+propagation delay is reduced as well. In fact it can be shown that the
+propagation delay through the tree is equal to 0(log3/2)(N)). It is faster than
+the carry save structure for large multiplier word lengths.
+The characteristics of Wallace Tree Multiplier are
+ Each column is characterised by the inputs to that column and
+the outputs from that column.
+ The inputs to a column are:
+ the bits of the partial product (Booth or non-Booth
+encoded) plus
+ the carry bits from one column to the right plus
+ the sum bits that are generated within the column.
+ The outputs from a column are the carry bits to the column
+one to the left plus.
+As all bits from partial products are available at the same time the
+Wallace tree multiplier uses a tree of adder cells. It is one of the well known
+high speed multiplier and is an efficient hardware implementation of a digital
+
+17
+circuit that multiplies two integers (Shatakshi Chauhan & Singh 2013).
+Wallace Tree Multiplier is a combination of half adders and full adders which
+has an advantage of a logarithmic circuit delay.
+Previously, the Wallace Tree multiplier has been designed with
+various full adders such as Conventional (28T) full adder, Transmission gate
+based full adder, 16T full adder and 14T full adder (Michael Moeng & Jason
+Wei 2010).
+2.2 SURVEY ON DADDA MULTIPLIERS
+Luigi Dadda, the computer scientist has invented the Dadda
+hardware multiplier during 1965. Dadda multiplier is an extracted form of
+parallel multiplier (Ramkumar & Kittur 2013). It is slightly faster and requires
+fewer gates. Different types of schemes are used in parallel multiplier. The
+Dadda scheme is one of the parallel multiplier schemes that essentially
+minimizes the number of adder stages required to perform the summation of
+partial products. This is achieved by using full and half adders to reduce the
+number of rows in the matrix and number of bits at each summation stage.
+Even though the Dadda multiplication has regular and less complex structure
+the process is slower in manner due to serial multiplication process. Further
+Dadda multiplier is less expensive compared to that of Wallace tree
+multiplier. Hence in this research, Dadda multiplier is designed and analysed
+by considering different methods using full adders involving different logic
+styles.
+The algorithm of Dadda multiplier (Peter & Kenneth Steiglitz
+1983) is based on the matrix form shown in Figure 2.2. The partial product
+matrix is formed in the first stage by AND stages which is illustrated in
+Figure 2.3.
+
+18
+a a a a
+3 2 1 0
+a b a b a b a b
+3 3 2 3 1 3 0 3 b
+3
+a b a b a b a b
+3 2 2 2 1 2 0 2 b
+2
+a b a b a b a b
+3 1 2 1 1 1 0 1 b
+1
+a b a b a b a b
+3 0 2 0 1 0 0 0 b
+0
+Figure 2.2 4 4 Dadda Algorithm
+a3 a2 a1 a0
+b0
+m2 m1 m0 m2
+b1
+m3 m8 m7 m6
+b2
+m4 m9 m1 m1
+2 1
+b3
+m5 m1 m1 m1
+0 3 4
+Figure 2.3 Product terms generated by a collection of AND gates
+Steps involved in DADDA multiplier algorithm:
+ Multiply (that is AND) each bit of one of the arguments by
+each bit of the other yielding N results. Depending on
+position of the multiplied bits, the wires carry different
+weights.
+
+19
+ Reduce the number of partial products to two layers of full
+adders.
+ Group the wires in two numbers, and add them with a
+conventional adder.
+The Structure of a 4x4 Dadda Multiplier is shown in Fig. 2.4.
+Dadda tree
+(4 FAs + 2 HAs + 6-bit adder)
+1 2 3 4 3 2 1
+FA FA
+1 3 2 2 3 2 1
+FA HA HA FA
+2 2 2 2 1 2 1
+6-bit adder
+1 1 1 1 1 1 1 1
+Figure 2.4 Structure of 4x4 Dadda Multiplier
+Unlike Wallace multipliers that reduce as much as possible on each
+layer, Dadda multipliers do as few reductions as possible (Bharat Kumar &
+Abhijit 2013). Due to this, Dadda multipliers have a less expensive reduction
+phase but the numbers may be a few bits longer. Thus requiring slightly
+bigger adders.
+To achieve this the structure of the second step is governed by
+slightly more complex rules than in the Wallace tree. As in the Wallace tree a
+
+20
+new layer is added if any weight is carried by three or more wires. The
+reduction rules for the Dadda tree are as follows:
+ Take any three wires with the same weights and input them
+into a full adder. The result will be an output wire of the same
+weight and an output wire with a higher weight for each three
+input wires.
+ If there are two wires of the same weight left and the current
+number of output wires with that weight is equal to 2 (modulo
+3) then input them into a half adder. Otherwise pass them
+through to the next layer.
+ If there is just one wire left, connect it to the next layer.
+The Dadda multiplier has been designed previously with various
+full adders such as Conventional (28T) full adder, Transmission gate based
+full adder, 16T full adder and 14T full adder.
+2.3 SURVEY ON VEDIC MULTIPLIERS
+Vedic Mathematics (VM) is the name given to the ancient Indian
+system of mathematics that was rediscovered in early twentieth century. VM
+is mainly based on sixteen principles or word formulae which are termed as
+Sutras (Ganesh Kumar & Charisham 2012). A simple digital multiplier
+(referred henceforth as Vedic multiplier) architecture based on the Urdhva
+Triyakbhyam (Vertically and Cross wise) Sutra is presented. This Sutra was
+traditionally used in ancient India for the multiplication of two decimal
+numbers in relatively less time. The hardware architecture of the Vedic
+multiplier is shown to be very similar to that of the popular array multiplier. It
+is also equally likely that many such similar technical applications might
+come up from the storehouse of knowledge Veda, if investigated properly.
+
+21
+VM is part of four Vedas (books of wisdom). It is part of
+Sthapatya-Veda (book on civil engineering and architecture), which is an upa-
+veda (supplement) of Atharva Veda. It covers explanation of several modern
+mathematical terms including arithmetic, geometry (plane, co-ordinate),
+trigonometry, quadratic equations, factorization and even calculus. After
+extensive research in Atharva Veda, 16 sutras (formulae) and 16 Upa sutras
+(sub formulae) were constructed. The very word Veda has the derivational
+meaning i.e. the fountainhead and illimitable storehouse of all knowledge.
+VM is the name given to the ancient system of mathematics which has unique
+technique of calculations based on simple rules and principles with which
+many mathematical problems can be solved (Poornima et al 2013).
+The system is based on 16 Vedic sutras or aphorisms, which are
+actually word formulae describing natural ways of solving a whole range of
+mathematical problems. The beauty of VM lies in the fact that it reduces the
+otherwise cumbersome looking calculations in conventional mathematics to a
+very simple one. This is so because the Vedic formulae are claimed to be
+based on the natural principles on which the human mind works. This is a
+very interesting field and presents some effective algorithms which can be
+applied to various branches of engineering such as computing and digital
+signal processing.
+Multiplication methods are extensively discussed in VM. Various
+tricks and short cuts are suggested by VM to optimize the process. These
+methods are based on concept of 1 multiplication using deficits and excess 2
+changing the base to simplify the operation. Various methods of
+multiplication proposed in VM are:
+a. Urdhva Tiryagbhyam - vertically and crosswise
+
+22
+b. Nikhilam Navatashcharamam Dashatah: All from nine and
+last from ten
+c. Anurupyena: Proportionately Vinculum
+The hardware architecture of 2 2 and 4 4 bit Vedic multiplier
+module are displayed in the following sections. Here Urdhva Tiryagbhyam
+(vertically and crosswise) sutra is used to propose such architecture for the
+multiplication of two binary numbers. The beauty of Vedic multiplier is that
+here partial product generation and additions are done concurrently. Hence it
+is well adapted to parallel processing. The feature makes it more attractive for
+binary multiplications. This in turn reduces power which is the primary
+motivation behind this work.
+2.3.1 Vedic Multiplier for 2 2 bit Module
+Figure 2.5 depicts the method to multiply two, 2 bit numbers A and
+B where A = a1a0 and B = b1b0. First the least significant bits are multiplied
+which gives the least significant bit of the final product (vertical). Then the
+LSB of the multiplicand is multiplied with the next higher bit of the multiplier
+and added with the product of LSB of multiplier and next higher bit of the
+multiplicand (crosswise). The sum gives second bit of the final product and
+the carry is added with the partial product obtained by multiplying the most
+significant bits to give the sum and carry. The sum is the third corresponding
+bit and carry becomes the fourth bit of the final product. The 2 2 Vedic
+multiplier module is implemented using four input AND gates and two half-
+adders (Anju 2013). It is found that the hardware architecture of 2 2 bit Vedic
+multiplier is same as the hardware architecture of 2 2 bit conventional Array
+Multiplier.
+Hence, it is concluded that multiplication of 2 bit binary numbers
+by Vedic method does not make significant effect in improvement of the
+
+23
+multiplier s efficiency. Very precisely, it is found that the total delay is only
+2-half adder delays after final bit products are generated, which is very similar
+to an array multiplier. So 4 4 bit Vedic multiplier can be implemented using
+the 2 2 bit multiplier as a basic building block. The same method can be
+extended for input bits 4 and 8. But for higher number of input bits little
+modification is required.
+a b a b a b a b
+1 1 0 1 1 0 0 0
+Half Adder
+C
+2
+Half Adder
+C
+2
+S
+2
+S
+1
+S
+0
+Figure 2.5 Structure of 2x2 bit Vedic Multiplier
+2.3.2 Vedic Multiplier for 4 4 bit Module
+The 4 4 bit Vedic multiplier module shown in Figure 2.6 is
+implemented using four 2x2 bit Vedic multiplier modules. The inputs of the
+module are A= A A A A , B= B B B B and output is S S S S S S S
+3 2 1 0 3 2 1 0 7 6 5 4 3 2 1
+S . Here A and B are divided into two parts that is A A and A A for A and
+0 3 2 1 0
+B B and B B for B.
+3 2 1 0
+
+24
+A A A A
+3 2 1 0
+B B B B
+X 3 2 1 0
+A A A A A A
+3 2 3 2 1 0
+X X X
+B B B B B B
+3 2 3 2 1 0
+A A
+1 0
+X
+B B
+3 2
+Figure 2.6 Structure of 4 4 bit Vedic multiplier
+Each block as shown is 2 2 bit Vedic multiplier. First 2 2 bit
+multiplier inputs are A A and B B . The last block is 2 2 bit multiplier with
+1 0 1 0
+inputs A A and B B . The middle one shows two 2 2 bit multiplier with
+3 2 3 2
+inputs A A & B B and A A & B B . So the final result of multiplication,
+3 2 1 0 1 0 3 2
+which is of 8 bit, S S S S S S S S . To get final product (S S S S S S
+7 6 5 4 3 2 1 0 7 6 5 4 3 2
+S S ), four 2 2 bit Vedic multiplier and three 4-bit Ripple-Carry (RC)
+1 0
+Adders are required (Anju 2013). This Vedic multipliers can be used to
+reduce delay. Early literature speaks about Vedic multipliers based on array
+multiplier structures. But this architecture is efficient in terms of speed and
+parallel processing. The arrangements of RC adders as shown in Figure 2.6
+help to reduce delay. Interestingly, 8x8 Vedic multiplier modules are
+implemented easily by using four 4x4 multiplier modules.
+
+25
+2.4 SURVEY ON ADDERS
+The extensive development in the field of portable systems and
+cellular networks has intensified the research efforts in low power electronics.
+The low power design has become a major design consideration
+(Padmanabhan et al 2007). The design criterion of a full adder cell is usually
+multi-fold. Transistor count is of course a primary concern which largely
+affects the design complexity of many function units such as multiplier and
+algorithmic logic unit (ALU). The limited power supply capability of present
+battery technology has made power consumption an important factor in
+portable devices. The speed of the design is limited by the size of transistors,
+parasitic capacitance and delay in the critical path. The driving capability of a
+full adder is very important because full adders are mostly used in cascade
+configuration where the output of one provides the input to other.
+A basic cell in digital computing systems is the 1-bit full adder
+which has three 1-bit inputs (A,B,C) and two 1-bit output(Sum and Carry).
+Full adder circuit is the functional building block and most critical component
+of complex arithmetic circuits like microprocessors, digital signal processors
+and any ALUs. Almost every complex computational circuit requires full
+adder circuitry. The entire computational block power consumption can be
+reduced by implementing low power techniques on full adder design. Several
+full adder circuits have been proposed targeting on design accents such as
+power, delay and area (Sathiyabama & Raja 2012).
+Among those, designs with less transistor count using pass
+transistor logic have been widely used to reduce power consumption. In spite
+of the circuit simplicity, these designs suffer from severe output signal
+degradation and cannot sustain low voltage operations. Computations need to
+be performed using low power, area efficient circuits operating at greater
+
+26
+speed. Addition is the most basic arithmetic operation and adder is the most
+fundamental arithmetic component of the processor.
+Full adders are extensively used in various circuits, especially in
+circuits used for performing arithmetic operations such as compressors,
+comparators, parity checkers and so on. There are several issues related to the
+full adders. Some of them are, power consumption, performance, area, noise
+immunity, regularity and good driving ability. Several research have been
+done in order to decrease transistor count, power consumption and area. Some
+of them has threshold loss problem that cause non full swing outputs, low
+speed and low noise immunity (Karthik Reddy 2013). However, usually they
+have less power consumption in comparison to full adders with full swing
+outputs. Not full swing full adders are useful in building up larger circuits as
+multiple bit input adders and multipliers. With the increasing demand for
+battery-operated portable applications such as cell phones, laptop computers,
+as well as low-intensity applications such as distributed sensor networks, the
+need for power sensitive design has grown significantly. Now the
+performance of a full adder has improved a lot. The secret behind this
+improvement is that the designers always targets on the basic design goals
+such as minimizing the power consumption and increasing the speed.
+There are different types of full adders such as conventional full
+adder, hybrid full adder, transmission gate based adder, transmission function
+adder, 16T adder, 14T adder and 10T adder. Of these adders, multipliers have
+been previously designed with the conventional full adder, transmission gate
+based full adder, 16T and 14T adder and they are discussed as follows.
+2.4.1 Conventional Full Adder
+Adders form to be the most important component in the
+applications such as Digital Signal Processing architectures and
+
+27
+microprocessors. The essence of the digital computing lies in the full adder
+design (Damle et al 2013). Conventional full adder consists of 28 transistors
+and is shown in Figure 2.7. Conventional CMOS implementation consists of
+two functional blocks, pull-up and pull-down. Pull-up functional block is
+implemented with P-channel MOS transistors and pull-down functional block
+is implemented with N-channel MOS transistors. One of the most significant
+advantages of this full adder was its high noise margins and thus reliable
+operation at low voltages. The layout of CMOS gates was also simplified due
+to the complementary transistor pairs. The voltage scaling and high noise
+margin design makes them highly advantageous than others thus it makes
+them to work at low voltages at ratio less transistor sizes.
+Due to complementary relationship between pull-up and pull-down
+networks, an input combination which turns OFF the pull-up transistor will
+turn ON the pull down network and vice-versa. This eliminates the possibility
+of floating output. Pull down network is constructed using nMOS devices
+whereas, pMOS devices are used for pull up network. The main reason for
+this choice is that nMOSFET transistors produce strong zeroes and
+pMOSFET transistors give strong ones . A pMOS switch is able to charge
+the output all the way to vdd and nMOS transistor fails to raise the output
+above (v to v ). In CMOS logic, all switches in pull-up network are
+dd tn
+implemented by using pMOS transistors whereas in pull-down network, all
+switches are implemented by using nMOS transistors.
+
+28
+Figure 2.7 Conventional Full Adder
+Multiplier designs based on Conventional Full Adder : A
+multiplier is a hardware implementation of a digital circuit that multiplies two
+integers. Conventional CMOS implementation consists of two functional
+blocks pull-up and pull-down. Pull-up functional block is implemented with
+P-channel MOS transistors and pull-down functional block is implemented
+with N-channel MOS transistors. One of the most significant advantages of
+this full adder was its high noise margins and thus reliable operation at low
+voltages. The layout of CMOS gates was also simplified due to the
+complementary transistor pairs.
+The voltage scaling and high noise margin design makes them
+highly advantageous than others, thus making them to work at low voltages at
+ratio less transistor sizes. As the conventional full adder has more number of
+transistors, it increases the power consumption of the circuit. Thus,
+implementing multiplier using a conventional full adder increases the
+transistor count and the power consumption. Figures 2.8, 2.9 and 2.10 show
+
+29
+the 4 4 Wallace Tree multiplier, Dadda multiplier and Vedic multiplier
+designed based on the conventional full adder respectively.
+Figure 2.8 Wallace Tree Multiplier based on Conventional Adder
+
+30
+Figure 2.9 Dadda Multiplier based on Conventional Adder
+
+31
+Figure 2.10 Vedic Multiplier based on Conventional Adder
+
+32
+2.4.2 Transmission Gate based Full Adder
+A CMOS transmission gate shown in Figure 2.11 is created by
+connecting an nFET and pFET in parallel (Vahid Foroutan et al 2008). The
+nFET M is controlled by the signal s, while the pFET M is controlled by the
+n p
+complement . When wired in this manner, the pair acts as a good electrical
+switch between the input and the output variables x and y respectively. The
+operation of the switch can be understood by analysing the two cases for s. If
+s=0, the nFET is OFF; since =1, the pFET is also OFF, so that the TG acts
+as an open switch.
+Figure 2.11 Transmission Gate Full Adder
+The transmission gate based full adder produces outputs of proper
+polarity for both sum and carry with the disadvantage of high power
+consumption. The circuit has two inverters followed by two transmission
+
+33
+gates which act as 8T-XOR (Santhosh Chede et al 2010). It is the fastest
+adder and is also simpler compared to conventional adder.
+Multiplier designs based on Transmission Gate Based Adder:
+Transmission Gate based adder has less transistor count when compared to
+the conventional adder. It also consumes less power when compared to the
+conventional full adder. An important electrical feature of the transmission
+gate is that there are no direct signal connections to the power supply or
+ground. Transmission gate appears to be an RC parasitic to the driving gate so
+the response is slower than if the transmission gate were absent. Additional
+buffer circuits are thus needed to maintain the speed. Figures 2.12, 2.13
+and 2.14 show the 4 4 Wallace Tree multiplier, Dadda multiplier and Vedic
+multiplier designed based on the transmission gate based adder respectively.
+Figure 2.12 Wallace Tree Multiplier based on Transmission Gate Adder
+
+34
+Figure 2.13 Dadda multiplier based on Transmission Gate Adder
+
+35
+Figure 2.14 Vedic Multiplier based on Transmission Gate Adder
+
+36
+2.4.3 14T Full Adder
+The new improved 14T adder cell requires only 14 transistors to
+realize the adder function and is shown in Figure 2.15 (Vigneshwaran et al
+2006). It produces better result in threshold loss, speed and power by
+sacrificing four extra transistors per adder cell. Even though the transistor
+count increases by four per adder cell, it reduces the threshold loss problem,
+which exists in the previous discussed adders by inserting the inverter
+between XOR Gate outputs to form XNOR gate.
+Figure 2.15 14T Full Adder
+The 14T full adder contains a 4T pass transistor logic XOR gate, an
+inverter and two transmission gates based multiplexer designs for sum and
+carry signals. This circuit has 4 transistor XOR which in the next stage is
+inverted to produce XNOR. These XOR and XNOR are used simultaneously
+to generate sum and carry. The signals C and Cbar are multiplexed which can
+controlled either by A XOR B or A XNOR B. Similarly the carry can be
+
+37
+calculated by multiplexing A and C controlled by A XOR B. The one
+advantage of this 14T adder is that it is the fastest and simpler than
+conventional adder. The main disadvantage of this adder is the large power
+dissipation which is more compared to conventional adder. However with
+same power consumption it performs faster.
+Multiplier designs based on 14T Adder: The 14T adder is one of
+the area efficient adder compared to the conventional adder and transmission
+gate adder. The 14T adder consists of 14 transistors. The circuit have two
+inverters followed by two transmission gates which act as 8T-XOR.
+Figures 2.16, 2.17 and 2.18 show the 4 4 Wallace Tree multiplier, Dadda
+multiplier and Vedic multiplier designed based on the 14T adder respectively.
+Figure 2.16 Wallace Tree Multiplier based on 14T Full Adder
+
+38
+Figure 2.17 Dadda Multiplier based on 14T Full Adder
+
+39
+Figure 2.18 Vedic Multiplier based on 14T Full Adder
+
+40
+2.4.4 16T Full Adder
+CMOS employs both n-type and p-type transistors to realize logic
+functions. Today, CMOS technology has carved a niche for itself as the
+feasible semiconductor VLSI technology for microprocessor, memories and
+ASICs. A 16T adder is shown in Figure 2.19. It is an improved version from
+14T. It is the same as 14T in terms of the output modules. However, the
+XOR-XNOR module has been modified to reduce delay and power
+consumption (Eriksson et al 2003).
+Figure 2.19 16T Full Adder
+
+41
+The XOR-XNOR modules does not have full-swing outputs thus,
+the transistors which have been connected to this module are turned on or off
+slowly. The circuit operates with full swing voltage output but consumes
+significant power and has more delay compared to adders having less
+transistor count. It uses the low-power designs of the XOR and XNOR gates,
+pass transistors, and transmission gates. Eliminating an inverter and the short
+circuit power component in addition to reducing cell capacitances would
+result in low power consumption.
+The cell offers higher speed and lower power consumption than
+standard implementations of the 1-bit full-adder cell. It consumes less power
+compared to existing adders as it uses the XOR-XNOR circuits, pass
+transistor and transmission gates for its design (Hajar Zare et al 2013). This
+adder has 16 transistors. It is based on the 4-transistor implementations of the
+XOR and XNOR functions presented in, pass transistor, and transmission
+gates. It has several advantages. First, it removes the inverter from the critical
+path of the cell, which decreases the cell delay. Second, it balances the delays
+of generating each nodes, which leads to fewer glitches at the outputs. Third,
+it decreases the capacitance at each nodes. This eliminates the short-circuit
+power component within the cell. Finally, the incomplete voltage swing for
+some input combinations (A = B = 0, A = B = 1) reduces the power consumed
+by the circuit.
+Multiplier designs based on 16T Adder: Figures 2.20, 2.21
+and 2.22 show the 4 4 Wallace Tree multiplier, Dadda multiplier and Vedic
+multiplier designed based on the 16T adder respectively.
+
+42
+Figure 2.20 Wallace Tree Multiplier based on 16T Full Adder
+
+43
+Figure 2.21 Dadda Multiplier based on 16T Full Adder
+
+44
+Figure 2.22 Vedic Multiplier based on 16T Full Adder
+2.5 CONCLUSION
+The basic structure of Wallace, Dadda, Vedic multipliers, 28T,
+TGFA, 14T and 16T full adders are studied and reviewed. Then a survey was
+conducted on Wallace, Dadda and Vedic multipliers based on 28T, TGFA,
+14T and 16T full adders. The survey reported that the power consumption of
+full adders and multipliers are reduced when the number of transistors in the
+full adder is reduced. This served as a motivation for designing multipliers
+with few more full adders circuit designs in order to further reduce the
+number of transistors and the power consumed.

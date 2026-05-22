@@ -1,0 +1,1430 @@
+103
+CHAPTER 4
+PERFORMANCE ANALYSIS OF PCFICH AND PHICH
+4.1 PREAMBLE
+In this chapter, the error performance of the proposed ML based
+receiver structures for the PCFICH and PHICH are analyzed for the channel
+models namely static AWGN, frequency flat fading channel, frequency
+selective fading channel with different transmit and receive antenna
+configurations, and space-frequency block codes (SFBC). This analysis would
+provide insight into system performance and can be used to study sensitivity to
+design parameters, for example, channel models and algorithm designs
+(Theodre S.Rappaport 2002). Further, it would serve as a reference tool for
+fixed-point computer simulation models that are developed for hardware
+design. Comparison is made between the analytical results and computer
+simulations.
+4.2 PERFORMANCE ANALYSIS FOR PCFICH
+4.2.1 Performance Analysis of PCFICH with Single Antenna Port
+Transmission
+Without loss of generality, it is assumed that the data vector
+corresponding to CFI=1 is transmitted from eNodeB. From the Equation
+(2.9), the expression for CFI detection is written as
+(cid:1)
+CFI = argmax
+K
+
+ 1 
+
+16
+h(k)(i)
+2
+d(n)(i)d(1)*(i)+ w(k)(i)h(k)*(i)d(1)*(i)
+
+n=1,2,3,4 k=0 i=1
+(4.1)
+
+104
+4.2.1.1 Static AWGN channel
+In static AWGN channel,h(k)(i) = h i,k, then the expression for
+CFI detection in the Equation (4.1) is simplified as
+(cid:1)
+K 1
+CFI = argmax r(k) (4.2)
+n
+n=1,2,3,4 k=0
+where r(k) = Re{h 2 16 d(n)(i)d(1)*(i)+ w(k)(i)h(k)*(i)d(1)*(i)} . As per the
+n
+i=1
+predefined CFI codewords in Table 2.1, the summation in the first term of r(k)
+n
+is determined as
+ 16+ j0 if n =1
+
+16
+ 6 j10 if n = 2
+ (d(1)d(n)*)= (4.3)
+i=1 i i 5+ j11 if n =3
+ -5 - j1 if n = 4
+Substituting the Equation (4.3), the expressions of r(k) for n= {1, 2,
+n
+3, 4} are determined as
+r(k) =16 h 2 + Re(h* 16 w(k)(i) d(1)*(i)) k = 0,..K 1 (4.4)
+1
+i=1
+r(k) = 6 h 2 +Re(h* 16 w(k)(i)d(2)*(i)) k = 0,..K 1 (4.5)
+2
+i=1
+r(k) = 5 h 2 + Re(h* 16 w(k)(i)d(3)*(i)) k = 0,..K 1 (4.6)
+3
+i=1
+r(k) = 5 h 2 + Re(h* 16 w(k)(i)d(4)*(i)) k = 0,..K 1 (4.7)
+4
+i=1
+Thus, r(k) is Gaussian with mean 16h 2 and variance8 2 h 2, r(k)
+1 w 2
+is Gaussian with mean 6h 2 and variance8 2 h 2 , r(k) is Gaussian with
+w 3
+mean 5 h 2 and variance8 2 h 2andr(k) is Gaussian with mean 5 h 2 and
+w 4
+variance8 2 h 2. In the AWGN case, the probability of error in detecting CFI
+w
+
+105
+is well approximated by the Union bound. With single antenna at UE, it is
+defined as
+4 4
+P(CFI) p(r(1) <r(1)|n =1)= p(r(1) r(1) <0|n =1) (4.8)
+b 1 m 1 m
+m=2 m=2
+In the case of single receive antenna, letx = r(1) r(1),x = r(1) r(1)
+1 1 2 2 1 3
+and x = r(1) r(1). x is Gaussian with mean 22h 2and variance 22 2 h 2,
+3 1 4 1 w
+x is Gaussian with mean 21h 2and variance 21 2 h 2 and x is Gaussian with
+2 w 3
+mean 21h 2and variance 21 2 h 2. The probability of error in CFI detection is
+w
+determined as
+ 2 2 
+22 h 21h
+P(CFI) Q +2Q (4.9)
+b 2 2 
+ w w 
+1 t2 
+where Q(x) is the Marcum Q function defined as exp dt. As
+2 2 
+x
+CFI=4 is reserved for future use in LTE wireless standard, currently, CFI can
+take the value from the set {1, 2, 3} only. Then, the probability of error in CFI
+detection is given by
+ 2 2 
+22 h 21h
+P(CFI) Q +Q (4.10)
+b 2 2 
+ w w 
+The approximation can be tightened by considering the joint
+probability of error due to CFI =2 and CFI =3. In AWGN case, the probability
+of error in detecting CFI is given by,
+ 2 2 2 2 
+22 h 21h 22 h 21h
+P(CFI) Q +Q Q Q 
+b 2 2 2 2 
+ w w w w 
+(4.11)
+
+106
+The Marcum Q function can be approximated as
+Q(x) = exp( x2/2) using the Chernoff bound. Then, the joint probability
+term in Equation (4.11) can be written as,
+ 22 h 2 21h 2 21.5 h 2 
+Q Q exp (4.12)
+ 2 2 2 
+ w w w 
+Using this approximation, the tight bound expression for the
+probability of error in detecting CFI at AWGN channel is given by
+ 22 h 2 21h 2 21.5 h 2 
+P(CFI) Q +Q exp (4.13)
+b 2 2 2 
+ w w w 
+4.2.1.2 Frequency flat fading channel
+In flat-fading channels,h(k)(i) = h(k) i, h(k) is a circularly
+symmetric complex Gaussian random variable with zero mean and unit
+variance. With Kreceive antennas at UE, the instantaneous probability of
+error in detecting CFI is given by,
+ K 1 2 K 1 2 K 1 2 
+22 h(k) 21 h(k) 21.5 h(k)
+
+P
+b
+(
+,
+C
+f
+F
+la
+I
+t
+) Q k=
+
+0
+2
+ +Q k=
+
+0
+2
+ exp
+
+k=
+2
+0
+
+ w w w 
+
+(4.14)
+K 1
+In this expression, let = h(k) 2 . is chi-square distributed
+k=1
+random variable with 2K degrees of freedom. The PDF of is given by
+1
+f ( ) = K 1exp( / ), 0 (4.15)
+ (K 1)! K
+
+107
+where =E[ ]. The average pair-wise probability of error in detecting CFI is
+determined by computing the statistical average of Equation (4.14) over the
+distribution of . It is expressed as
+
+P(CFI) = E P(CFI) = P(CFI) f ( )d (4.16)
+b, flat b,flat b,flat 
+0
+Substituting the Equation (4.14) and Equation (4.15) in Equation
+(4.16), the average probability of error in detecting CFI over flat fading
+channels is determined as
+P b ( , C fl F a I t ) i= 2 1 1 2 i K K k= 0 1 K k 1+k 1+ 2 i k P b ( 3 C , F fl I a ) t (4.17)
+where P(CFI) represents the average probability of error of the term
+b3,flat
+ K 1 2 
+ 21.5 h(k)
+
+exp k=0 in Equation (4.14). It is determined as
+ 2 
+
+w
+
+1 K 1 k
+P(CFI) = b (K 1+k)! (4.18)
+b3,flat 22K+1(K 1)!(1+ )K k=0 k 1+ 
+and i = 1+ s i s i , = 1 2 w , =21.5 , b k = K n = 1 0 -k 2K n 1 and the scaling factors
+s =11and s =10.5.
+1 2
+When 2 antennas are employed at UE, the average probability of
+=
+error in detecting CFI is determined by substitutingK 2 in Equation (4.17).
+NeglectingP(CFI) in the Equation (4.17), it can be simply expressed as
+b3,flat
+P(CFI) 2 1 i 2 (3+ i ) (4.19)
+b,flat
+i=1
+ 2 2
+
+108
+4.1.2.3 Frequency selective fading channel
+For frequency selective fading channels, the channel frequency
+response coefficients h(k)(i),k = 0...K 1,i = 1,2....16 are independent and
+identically distributed circularly symmetric complex Gaussian random
+variables with zero mean and unit variance (John G.Prokias, 2000). With K
+receive antennas at UE and M =16, the instantaneous probability of error in
+symb
+detecting CFI is given by,
+ 22 K 1M symb h(k)(i) 2 21 K 1M symb h(k)(i) 2 21.5 K 1M symb h(k)(i) 2 
+P b ( , C b F l I o ) ck Q k=0 i= 1 2 + Q k=0 i= 1 2 exp k=0 i= 2 1 
+ w w w 
+
+(4.20)
+In this expression, let
+
+b
+= 
+K 1M
+ symb h(k)(i) 2 . 
+b
+is chi-square
+k=0 i=1
+distributed random variable with 2KM degrees of freedom. The PDF of
+symb
+ is given by
+b
+1
+f
+ b
+( 
+b
+) =
+(KM 1)! KM symb
+
+b
+KM symb 1exp( 
+b
+/ 
+b
+), 
+b
+ 0
+symb b
+(4.21)
+where
+
+= E 
+
+. The average pair-wise probability of error in detecting CFI
+b b
+is determined by computing the statistical average of Equation (4.20) over the
+distribution of . It is expressed as
+b
+
+P(CFI) = E P(CFI) = P(CFI) f ( )d (4.22)
+b, block b b,block
+0
+b,block b b b
+Substituting the Equation (4.14) and Equation (4.15) in Equation
+(4.22), the average probability of error in detecting CFI over frequency
+selective fading channels is determined as
+2 1 KM symb KM symb 1 KM 1+m 1+ m
+P(CFI) 
+
+i
+
+symb
+
+i
+
+ P(CFI)
+b,block i=1 2 m=0 m 2 b3,block
+(4.23)
+
+109
+where P(CFI) represents the average probability of error of the term
+b3,block
+ K 1M symb 2 
+ 21.5 h(k)(i)
+
+exp k=0 i=1 in Equation (4.20). It is determined as
+
+ 2
+ w 
+
+1 KM symb 1 m
+P(CFI) = b (K 1+m)! 
+b3,block 22KM symb +1(KM
+symb
+ 1)!(1+ )KM symb m=0 m 1+ 
+(4.24)
+and i = 1 + s i s i , = 1 u 2 , =21.5 , b m = KM s n ym = b 0 1-m 2KM n symb 1 and the
+scaling factors s =11and s =10.5.
+1 2
+The simulation and analytical results for PCFICH detection in one
+transmitting antenna at the eNodeB and one antenna at UE and one
+transmitting antenna at the eNodeB and two antenna at UE systems in the
+presence of AWGN and Rayleigh fading channels are shown in Figure4.1 and
+Figure 4.2 respectively. It is observed that the Union bound approximation is
+not close at lower SNR. The close approximation, considering the joint
+probability of error term, is almost matching with the simulation results even
+at the very low SNR of -15dB. From the Figure 4.1 ,SISO represents single
+antenna port transmission at eNodeB and single antenna at UE, SIMO
+represents single antenna at eNodeB and two antennas at UE, MISO represents
+two antenna with transmit diversity at eNodeB and single antenna at UE and
+MIMO represents two antenna at eNodeB and at UE configurations. It is
+observed that SIMO provides the best performance due to the array gain and
+diversity gain in UE.
+
+110
+0
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-15 -10 -5 0
+SNR per-antenna (dB)
+-
+Figure 4.1 PCFICH performance in AWGN
+REB
+PCFICH Detection in AWGN
+SISO (simulation)
+SISO (analytical)
+SISO (Close Approx.)
+SIMO (simulation)
+SIMO (analytical)
+SIMO (Close Approx.)
+0
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-15 -10 -5 0 5 10
+SNR per-antenna (dB)
+REB
+PCFICH Detection in Flat Fading
+SISO simulation
+SISO analytical
+SISO close approx.
+SIMO simulation
+SIMO analytical
+SIMO close approx.
+
+111
+Figure 4.2 PCFICH performance in flat fading channel
+The performance of the (32, 2) block code of CFI encoding is
+compared with a simple rate 1/16 repetition code. The repetition code for CFI
+= 1 is represented by a 32-bit-length vector [0 1 0 1], CFI = 2 by [1 0 1
+0], and CFI = 3 by [1 1 1 1]. When CFI = 1 or CFI = 2, the Hamming
+distance between the other codewords are 32 and 16, otherwise, the Hamming
+distance is 16. Since the CFI assumes the value between 1 and 3, in an
+equiprobable manner, the probability of error, in the static AWGN channel, is
+given by
+ 2 2 
+32 h 16 h
+P(CFI) Q +Q (4.25)
+b,repetition 2 2 
+ u u 
+Figure 4.3 shows the analytical performance of PCFICH in one
+transmitting antenna at the eNodeB and single antenna at UE system with the
+10
+ 2
+repetition codes for CFI in AWGN. It is observed that at the BER of , the
+predefined codes for CFI gives approximately 0.5dB SNR gain compared to
+the repetition codes.
+0
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-15 -10 -5 0
+SNR per-antenna (dB)
+REB
+PCFICH Detection in AWGN
+Repetition Code (Analytical)
+Predefined Code(Analytical)
+
+112
+Figure 4.3 PCFICH Performance in AWGN (with Repetition codes
+for CFI)
+4.2.2 Performance Analysis of PCFICH with Transmit Diversity
+Without loss of generality, it is assumed that the data vector
+corresponding to CFI=1 is transmitted from eNodeB. Then, from the Equation
+(2.25), the expression for CFI detection is written as
+(cid:1) K 1M
+s
+la
+ym
+ye
+b
+r 1 
+
+CFI=argmaxRe d(n)*H(k)Hy(k) (4.26)
+l l l
+n=1,2,3,4 k=0 l=0 
+From the Equations (2.16) and Equation (2.17), the expressions
+for y(k)and H(k)are given by
+l l
+y(k) = H(k)d(n) +w(k), l =0,1,...Mlayer 1, k =0,...K 1and
+l l l l symb
+1 hk,1 hk,2 
+H(k) =
+
+l l
+
+l 2 hk,2* hk,1* 
+l l
+4.2.2.1 Static AWGN channel
+In static AWGN channel,hk,m = hk,m l, substituting the expressions
+l
+for y(k)and H(k), the expression for CFI detection is written as
+l l
+(cid:1)
+CFI =argmaxRe{r(k)} (4.27)
+n
+n=1,2,3,4
+where
+r(k) =
+1K
+
+ 1 
+hk,1
+2
++ hk,2
+2 M s l
+
+a ym ye b r 1
+d(n)*d(1) +
+K
+
+ 1M s l
+
+a ym ye b r 1
+d(n)*H(k)Hw(k); n=1,2,3,4
+n 2 k=0 l=0 l l k=0 l=0 l l
+(4.28)
+Mlayer 1
+symb
+In this expression, the numerical value for the term d(n)*d(1) is
+l l
+l=0
+calculated as
+
+113
+ 16+ j0 if n =1
+
+Mlayer 1 6 j10 if n = 2
+symb
+ d(n)*d(1) = (4.29)
+l=0 l l 5+ j11 if n =3
+ -5 - j1 if n = 4
+
+Equation (2.57) can be written as
+r(k) =8(hk,1 2 + hk,2 2)+Re
+
+ K 1
+Ml
+s
+a
+ y
+y
+m
+er
+b
+ 1
+d(n) H(k)H w(k)
+
+ k =0,1,K 1
+1 l l 
+ k=0 l=0 
+(4.30)
+r(k) = 3( hk,1 2 + hk,2 2)+Re 
+
+K 1
+Ml
+s
+a
+ y
+y
+m
+er
+b
+ 1
+d(n) H(k)Hw(k) 
+
+k =0,1,K 1
+2 l l 
+ k=0 l=0 
+(4.31)
+r(k) = 2.5( hk,1 2 + hk,2 2)+Re 
+
+K 1
+Ml
+s
+a
+ y
+y
+m
+er
+b
+ 1
+d(n) H(k)Hw(k) 
+
+k =0,1,K 1
+3 l l 
+ k=0 l=0 
+(4.31)
+r(k) = 2.5( hk,1 2 + hk,2 2)+Re 
+
+K 1
+Ml
+s
+a
+ y
+y
+m
+er
+b
+ 1
+d(n) H(k)Hw(k) 
+
+k =0,1,K 1
+4 l l 
+ k=0 l=0 
+(4.32)
+Thus, r(k) and r(k) are Gaussian random variables with mean
+1 2
+values of 8( hk,1 2 + hk,2 2), 3( hk,1 2 + hk,2 2) respectively. r(k) and r(k) are
+3 4
+Gaussian with mean value of 2.5(hk,1 2 + hk,2 2)with variance
+4 2 ( hk,1 2 + hk,2 2). In the AWGN case, the probability of error in detecting
+w
+CFI is well approximated by the Union bound, with single antenna at UE. It is
+defined as
+4 4
+P(CFI) p(r(0) < r(0)|n =1) = p(r(0) r(0) < 0|n =1) (4.33)
+b 1 m 1 m
+m=2 m=2
+
+114
+In the case of single receive antenna, let x = r(0) r(0),
+1 1 2
+x = r(0) r(0)and x = r(0) r(0). x is Gaussian with mean 11( h0,0 2 + h0,1 2)
+2 1 3 3 1 4 1
+and variance 11 2 (h0,0 2 + h0,1 2) , x is Gaussian with mean
+w 2
+10.5( h0,0 2 + h0,1 2)and variance 10.5 2 ( h0,0 2 + h0,1 2) and x is Gaussian
+w 3
+with mean 10.5( h0,0 2 + h0,1 2)and variance 10.5 2 ( h0,0 2 + h0,1 2) . As CFI=4
+w
+is reserved for future use in LTE wireless standard, currently, CFI can take the
+value from the set {1, 2, 3} only. Then, the probability of error in CFI
+detection is determined as
+
+11( h0,0 2 + h0,1 2) 10.5( h0,0 2 + h0,1 2)
+
+P(CFI) Q +Q (4.34)
+b 2 2
+ w w 
+
+The approximation can be tightened by considering the joint
+probability of error due to CFI =2 and CFI =3. In AWGN case, the probability
+of error in detecting CFI is given by,
+
+11( h0,0 2 + h0,1 2) 10.5( h0,0 2 + h0,1 2)
+
+P(CFI) Q 
+
++Q 
+
+b 2 2
+ w w 
+
+(4.35)
+
+11( h0,0 2 + h0,1 2)
+
+10.5( h0,0 2 + h0,1 2)
+
+ Q Q 
+ 2 2
+ w w 
+
+The Marcum Q function can be approximated as
+Q(x) = exp( x2/2) using the Chernoff bound. Then, the joint probability
+term in Equation (2.24) can be written as,
+
+115
+ 11( h0,0 2 + h0,1 2) 10.5( h0,0 2 + h0,1 2) 10.75( h0,0 2 + h0,1 2) 
+
+Q 2 Q 2 exp 2 
+ w w w 
+
+(4.36)
+Using this approximation, the tight bound expression for the
+probability of error in detecting CFI at AWGN channel is given by
+
+11( h0,0 2 + h0,1 2) 10.5( h0,0 2 + h0,1 2)
+
+P(CFI) Q 
+
++Q 
+
+b 2 2
+
+w w
+
+(4.37)
+ 10.75( h0,0 2 + h0,1 2) 
+
+ exp
+ 2 
+
+w
+
+4.2.2.2 Frequency flat fading channel
+In flat-fading channels, hk,m = hk,m l, hk,m is a circularly
+l
+symmetric complex Gaussian random variable with zero mean and unit
+variance. With Kreceive antennas at UE, the instantaneous probability of
+error in detecting CFI is given by,
+
+11
+K
+
+ 1
+( h(k,0)
+2
++ h(k,1)
+2) 
+10.5
+K
+
+ 1
+( h(k,0)
+2
++ h(k,1)
+2) 
+
+P(CFI) Q k=0 +Q k=0 
+b, flat 2 2
+
+w w
+
+ 10.75 K 1 ( h(k,0) 2 + h(k,1) 2) 
+
+ exp k=0
+ 2 
+
+w
+
+(4.38)
+K 1
+In this expression, let 
+= (h(k,0) 2+ h(k,1) 2)
+.
+
+is chi-square
+k=0
+distributed random variable with 4K degrees of freedom. The PDF of is
+
+given by
+
+116
+1
+f ( ) = 2K 1exp( / ), 0 (4.39)
+ (2K 1)! 2K
+where =E[ ]. The average pair-wise probability of error in detecting CFI is
+determined by computing the statistical average of Equation (2.39) over the
+distribution of . It is expressed as
+
+P(CFI) = E P(CFI) = P(CFI) f ( )d (4.40)
+b, flat b,flat b,flat 
+0
+Substituting the Equation (4.38) and Equation (4.39) in Equation
+(4.40), the average probability of error in detecting CFI over flat fading
+channels is determined as
+2 1 KK 1 K 1+k 1+ k
+P(CFI) i i P(CFI) (4.41)
+b,flat i=1 2 k=0 k 2 b3,flat
+where P(CFI) represents the average probability of error of the term
+b3,flat
+ 10.75 K 1 ( h(k,1) 2 + h(k,2) 2) 
+
+exp k=0 in Equation (4.38). It is determined as
+ 2 
+
+w
+
+1 K 1 k
+P b ( 3 C , F fl I a ) t = 22K+1(K 1)!(1+ )K k =0 b k (K 1+k)! 1+ (4.42)
+and i = 1 + s i s i , = 1 u 2 , =21.5 , b k = K n = 1 0 -k 2K n 1 and the scaling factors
+s =11and s =10.5.
+1 2
+When 2 antennas are employed at UE, the average probability of
+=
+error in detecting CFI is determined by substitutingK 2 in Equation (4.41).
+NeglectingP(CFI) in the Equation (4.41), it can be simply expressed as
+b3,flat
+P(CFI) 
+2 1 
+i
+ 2 (3+ 
+i
+)
+(4.43)
+b,flat
+i=1
+ 2 2
+
+117
+4.2.2.3 Frequency selective fading channel
+For frequency selective fading channels, the channel frequency
+response coefficients hk,m(i),k =0...K 1,m=0,1l =0,1,2....M 1 are
+l symb
+independent and identically distributed circularly symmetric complex
+Gaussian random variables with zero mean and unit variance. With Kreceive
+antennas at UE and M =16, the instantaneous probability of error in
+symb
+detecting CFI is given by,
+ 11 K 1Ms ymb 1 (h(k,0)(i) 2 + h(k,1)(i) 2) 10.5 K 1Ms ymb 1 (h(k,0)(i) 2 + h(k,1)(i) 2) 
+P(CFI) Q k=0 i=0 +Q k=0 i=0 
+b, block 2 2
+
+ w w 
+
+ 10.75 K 1Ms ymb 1 (h(k,0)(i) 2 + h(k,1)(i) 2) 
+
+ exp k=0 i=0
+
+ 2
+ w 
+
+(4.44)
+In this expression, let
+
+= 
+K 1M
+ symb
+ 1
+(h(k,0)(i) 2 + h(k,1)(i) 2) . 
+b
+is
+b
+k=0 i=0
+chi-square distributed random variable with 4KM degrees of freedom.
+symb
+The PDF of is given by
+b
+1
+f ( ) = 2KM symb 1exp( / ), 0
+ b b (2KM 1)! 2KM symb b b b b
+symb b
+(4.45)
+where
+
+= E 
+
+. The average pair-wise probability of error in detecting CFI
+b b
+is determined by computing the statistical average of Equation (4.44) over the
+distribution of . It is expressed as
+b
+
+P(CFI) = E P(CFI) = P(CFI) f ( )d (4.46)
+b, block b b,block
+0
+b,block b b b
+
+118
+Substituting the Equation (4.44) and Equation (4.45) in Equation
+(4.46), the average probability of error in detecting CFI over frequency
+selective fading channels is determined as
+2 1 KM symb KM symb 1 KM 1+m 1+ m
+P(CFI) 
+
+i
+
+symb
+
+i
+
+ P(CFI)
+b,block i=1 2 m=0 m 2 b3,block
+(4.47)
+where P(CFI) represents the average probability of error of the term
+b3,block
+ 10.75 K 1M symb(h(k,1)(i) 2 + h(k,2)(i) 2) 
+
+exp k=0 i=1 in Equation (4.44). It is determined as
+
+ 2
+ w 
+
+1 KM symb 1 m
+P(CFI) = b (K 1+m)! 
+b3,block 22KM symb +1(KM
+symb
+ 1)!(1+ )KM symb m=0 m 1+ 
+(4.48)
+and i = 1 + s i s i , = 1 u 2 , =21.5 , b m = KM s n ym = b 0 1-m 2KM n symb 1 and the
+scaling factors s =11and s =10.5.
+1 2
+Figure 4.4 shows the performance of PCFICH detection for MISO
+and MIMO systems, along with the one transmitting antenna at the eNodeB
+and one antenna at UE and one transmitting antenna at the eNodeB and two
+antenna at UE system for comparison. The close approximations can be
+obtained at low SNRs, for flat, block fading channels, by considering the joint
+probability term and averaged over the channel h 2 distribution.
+
+119
+0
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-15 -10 -5 0 5 10
+SNR per-antenna (dB)
+Figure. 4.4 PCFICH performance in flat fading channel
+When SFBC is applied for transmit diversity, it is conventionally
+assumed that the channel is static for two consecutive tones. However, in
+PCFICH, due to the insertion of pilot signals in the resource element mapping,
+some of the symbol pairs are not assigned consecutive two tones. In block
+fading channel, this introduces self interference between the tones in these
+pairs. The channel matrixH(k), when the channel is not static for two
+l
+consecutive tones, is represented as,
+1 hk,1 hk,2 
+H(k) = (cid:1) l (cid:1) l (4.49)
+l 2 hk,2* hk,1* 
+l l
+At the receiver, the received signal vector is premultiplied with the
+transpose conjugate of the equivalent channel matrix for maximal ratio
+combining and the output is given by
+REB
+PCFICH Detection in Flat Fading
+SISO (simulation)
+SISO (analytical)
+SIMO (simulation)
+SIMO (analytical)
+MISO (simulation)
+MISO (analytical)
+MIMO (simulation)
+MIMO (analytical)
+
+120
+ 2 (cid:1) (cid:1) 
+1 hk1 hk2 H hk1 hk2 
+1 
+h
+l
+k1 + h
+l
+k2 h
+l
+k1*h
+l
+k2 h
+l
+k1*h
+l
+k2
+
+H(k)(H)H(k) = l l l l =
+l l 2 h (cid:1) k2* h (cid:1) k1* h (cid:1) k2* h (cid:1) k1* 2 hk1hk2 h (cid:1) k1hk2* h (cid:1) k1 2 + hk2 
+l l l l 
+l l l l l l
+
+(4.50)
+The diagonal terms are the desired signal components whereas the
+off-diagonal terms contribute self interference. In the case of static channel for
+consecutive two tones, the off- diagonal elements vanish and the self
+interference becomes zero.
+In a block fading channel, the correlation between the channel
+coefficients on two different consecutive tones is zero. It is represented as
+~ ~
+ = E(h ,h ) = E(h ,h ) = 0. Incorporating, the ratio of signal power to
+k,1 k,1 k,2 k,2
+1
+=
+self-interference power, the original SNR , is modified to
+k 2
+u
+ =
+3 
+k per symbol detection, in the symbol pairs, in which the channel
+k
+( 
++3)
+k
+is not static. In the case of PCFICH detection, in block fading channel, half of
+the symbol pairs introduce self interference when N(2) = 0.2 and ifN(2) = 1,
+ID ID
+all the 8 symbol pairs introduce self interference. The modified SINR per-
+antenna is given by
+ ( +6)
+k k if N(2) = 0.2
+ 2( +3) ID
+ = k (4.51)
+k 3 
+ k if N(2) =1
+ ( +3) ID
+k
+Figure 4.5 shows the PCFICH performance for multi transmitting
+antenna at the eNodeB and one antenna at UE and two transmitting antenna at
+the eNodeB and two antenna at UE systems using the Monte Carlo
+simulations. It is verified that the SNR gap between the ideal assumption of
+
+121
+channel static for consecutive two tones and the effect of the self interference,
+due to the insertion of pilot signals, is matching with the analytical results. It is
+also noticed that the SNR gap increases with the SNR-per-antenna.
+0
+10
+-1
+10
+-2
+10
+-3 10
+-4
+10
+-15 -10 -5 0 5 10
+SNR per-antenna (dB)
+Figure 4.5 PCFICH Performance in Block fading channel (in Transmit
+Diversity)
+4.3 PERFORMANCE ANALYSIS OF PHICH
+4.3.1 Performance Analysis with Single Antenna Port Transmission
+Without loss of generality, it is assumed that the data vector
+corresponding to ACK/NACK value of mth UE is transmitted from eNodeB.
+From the Equation (3.12), the expression for HI detection is written as
+(cid:1) K 1 3 4 
+HI = argmax Re y(k)(i)h(k)*(i)w*(i) x* 
+mp mp m m
+x m 1 2 +j 1 2 , 1 2 j 1 2 k=0 p=1 i=1 
+(4.52)
+REB
+MISO block ideal
+MISO N(2)=1
+ID
+MISO N(2)=0,2
+ID
+MIMO block ideal
+MIMO N(2)=1
+ID
+MIMO N(2)=0,2
+ID
+
+122
+Substituting the expression for y(k)(i), p =1,2,3,k =0,...K 1from
+mp
+the Equation (3.10), the decision statistics for HI detection in the Equation
+(4.51) is written as
+ K-1 3 4 
+ h(k)*(i) 2 w (i) 2 x 2 +
+
+mp m m
+
+k=0 p=1 i=1
+HI = Re 
+ds K-1 3 4 8 K-1 3 4
+ h(k)*(i) w (i)w* (i)x x* )+ u(k)(i)h(k)*(i)w* (i)x* 
+ mp n m n m mp mp m m 
+
+k=0 p=1 i=1 n=1,n m k=0 p=1 i=1
+(4.54)
+Since the elements of the 4
+
+1spreading sequence belong to the set
+{1, 1,j, j}, w (i) 2 =1 i,m. Further, the spreading sequences are also
+m
+orthogonal. It is mathematically expressed as
+4
+ w (i)w*(i)=0if n m
+n m
+i=1
+=4 if n=m
+(4.55)
+Hence, the second term of the decision statistics becomes zero.
+Applying these in Equation (4.52), it is simplified as
+ K-1 3 4 K-1 3 4 
+HI =Re h(k)(i) 2 + u(k)(i)h(k)*(i)w* (i)x* 
+ds mp mp mp m m
+
+k=0 p=1 i=1 k=0 p=1 i=1
+(4.54)
+4.3.1.1 Static AWGN channel
+In the case of a static AWGN channel, with single antenna at UE,
+h(0)(i)= h i,p. Then, the decision statistic of HI detection is simplified as
+mp m
+ 3 4 
+HI =Re 12 h 2 + u(0)(i)h*w*(i)x* (4.56)
+ds m mp m m m
+ p=1 i=1 
+
+123
+Thus, HI is the Gaussian with mean 12 h 2 and variance of
+ds m
+6 2 h 2. The probability of error in the detection of HI at m-th UE is defined
+u m
+as
+1 1
+P(HI) = P(HI < 0|HI = 1) + P(HI > 0|HI = 1)
+(4.57)
+b 2 ds 2 ds
+since each of the terms in the Equation (4.55) results in the same probability,
+P(HI) = P(HI < 0|HI = 0)
+b ds
+ 2 
+0 1 HI ds 12 h m 2 (4.58)
+= exp dHI
+ 2 6 u 2 h m 2 12 u 2 h m 2 ds
+The probability of error in HI detection is determined as
+ 2 
+12 h
+p(HI) =Q m (4.59)
+b 2 
+ u 
+The constant 12 in the Equation (4.59) is the processing gain
+obtained from the spreading code of length 4, and (3,1) repetition code. In case
+of extended CP, maximum of 4 HI channels are allowed in a PHICH group
+and hence spreading code of length 2 is used for each HI channel which results
+in the processing gain of 6.
+4.3.1.2 Frequency flat fading channel
+In flat-fading channels,h(k)(i)=h(k) i,p, h(k) is a circularly
+mp m m
+symmetric complex Gaussian random variable with zero mean and unit
+variance. With Kreceive antennas at UE, the instantaneous probability of
+error in detecting HI is given by,
+
+124
+ K 1 2 
+12 h(k)
+
+m
+P(HI) =Q k=0 (4.60)
+b, flat 2
+ u 
+
+K 1
+In this expression, let 
+= h(
+m
+k) 2
+.
+
+is chi-square distributed
+k=0
+random variable with 2K degrees of freedom. The PDF of is given by
+
+1
+f ( ) = K 1exp( / ), 0 (4.61)
+ (K 1)! K
+where =E[ ]. The average pair-wise probability of error in detecting HI is
+determined by computing the statistical average of Equation (4.60) over the
+distribution of . It is expressed as
+
+P(HI) = E P(HI) = P(HI) f ( )d (4.62)
+b, flat b,flat
+0
+b,flat 
+Substituting the Equation (4.60) and Equation (4.61) in Equation
+(4.62), the average probability of error in detecting HI over flat fading
+channels is determined as
+ 1 K K 1 K 1+k 1+ k
+P(HI) (4.63)
+b,flat 2 k=0 k 2 
+= 12 = 1
+and and . When 2 antennas are employed at UE, the
+1 + 12 2
+
+u
+average probability of error in detecting HI is determined by substituting
+=
+K 2 in Equation (4.63). It is determined as
+P(HI) =
+ 1 2 (3+ )
+(4.64)
+b,flat 2 2
+
+125
+4.3.1.3 Frequency selective fading channel
+For frequency selective fading channels, the channel frequency
+response coefficients h(k)(i),k =0...K 1,p =1,2,3,i =1,2,3,4 are independent
+mp
+and identically distributed circularly symmetric complex Gaussian random
+variables with zero mean and unit variance. With Kreceive antennas at mth UE
+and M =12, the instantaneous probability of error in detecting HI is given by,
+symb
+ K-1 3 4 2 
+ h(k)(i)
+
+mp
+P(HI) =Q k=0 p=1i=1 (4.65)
+b, block
+
+ 2
+
+ u 
+
+K-1 3 4
+In this expression, let 
+b
+= h
+m
+(k
+p
+)(i) 2 . 
+b
+is chi-square
+k=0 p=1i=1
+distributed random variable with2KM
+symb
+degrees of freedom. The PDF of 
+b
+is given by
+1
+f ( ) = KM symb 1 exp( / ), 0
+ b b (KM 1)! KM symb b b b b
+symb b
+(4.66)
+where
+
+= E 
+
+. The average pair-wise probability of error in detecting HI
+b b
+is determined by computing the statistical average of Equation (4.62) over the
+distribution of . It is expressed as
+b
+
+P(HI) = E P(HI) = P(HI) f ( )d (4.67)
+b, block b b,block b,block b b b
+0
+Substituting the Equation (4.65) and Equation (4.66) in Equation
+(4.67), the average probability of error in detecting HI over frequency
+selective fading channels is determined as
+ (1 ) M symb M symb 1 M 1+k (1+ ) k
+P(HI) = B symb B (4.68)
+b 2 k=0 k 2 
+where =
+K 
+.
+B 1+K 
+
+126
+The simulation and analytical results for PHICH performance in
+one transmitting antenna at the eNodeB and one antenna at UE with AWGN,
+one transmitting antenna at the eNodeB and one antenna at UE and one
+transmitting antenna at the eNodeB and two antenna at UE with Rayleigh flat
+fading channels is shown in Figure 4.6. Figure 4.7 shows the simulation and
+analytical results for PHICH performance in one transmitting antenna at the
+eNodeB and one antenna at UE and one transmitting antenna at the eNodeB
+and two antenna at UE systems with Rayleigh flat fading and frequency
+selective block fading channels. In both the cases, the simulation results match
+with the analytical results.
+0
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-15 -10 -5 0 5 10
+SNR per-antenna (dB)
+Figure 4.6 PHICH performance one transmitting antenna at the eNodeB
+and one antenna at UE and one transmitting antenna at the
+eNodeB and two antenna at UE with flat fading channels
+REB
+SISO AWGN (analytical)
+SISO AWGN (simulation)
+SISO Flat Fading (analytical)
+SISO Flat Fading (simulation)
+SIMO Flat Fading (analytical)
+SIMO Flat Fading (simulation)
+
+127
+0
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-15 -10 -5 0 5 10
+SNR per-antenna (dB)
+Figure 4.7 PHICH performance in singletransmitting antenna at the
+eNodeB and single antenna at UE and two antenna at UE with
+flat and block fading channels
+4.3.2 Performance Analysis with Transmit Diversity
+For the MISO flat fading channel, the average probability of error,
+averaged over the channel h 2 distribution, is given by
+Error! Reference source not found.P(HI) =E P(HI) 
+b h2 b 
+(4.69)
+For a Rayleigh fading channel, Equation (3.74) reduces to
+K k
+ (1 ) K 1 K 1+k (1+ ) 
+P(HI) = f f (4.70)
+b 2 k=0 k 2 
+P
+where f = 1+ 6 6 k k , k = 1 u 2 , is the SNR per-antenna per-tone SNR
+For MIMO (2 x 2) flat fading channel, (3.75) simplifies to
+L k
+ (1 ) L 1 L 1+k (1+ ) 
+P(HI) = f f (4.71)
+b 2 k=0 k 2 
+REB
+Dots: Simulation
+Solid Line: Analytical
+Flat Fading
+Block Fading
+
+128
+where, the diversity order L=4.
+For MISO and MIMO frequency selective (Block fading) channels,
+the average probability of error, averaged over the channel h 2 distribution
+M
+withL = symb = 6 degrees of freedom, is given by
+2
+L k
+ (1 
+
+) L 1 L 1+k (1+
+
+) 
+P(HI) = B B (4.72)
+b 2 k=0 k 2 
+where =
+K 
+k .
+B 1+K 
+k
+Figure4.8 shows the simulation and analytical results for PHICH
+performance in two transmitting antenna at the eNodeB and single antenna at
+UE and two antenna at UE with flat and block fading channels. It is observed
+that the performance is better in block fading channel compared to flat fading
+channel and MIMO provides the best performance due to the array gain and
+diversity gain in UE and eNodeB
+0
+10
+-1
+10
+-2
+10
+-3
+10
+-4
+10
+-15 -10 -5 0 5 10
+SNR per-antenna (dB)
+REB
+PHICH: MISO,MIMO (Flat Fading, Block Fading)
+MISO flat analytical
+MISO flat simulation
+MIMO flat analytical
+MIMO flat simulation
+MISO block analytical
+MISO block simulation
+MIMO block analytical
+MIMO block simulation
+
+129
+Figure 4.8 PHICH performance in two transmitting antenna at the
+eNodeB and single antenna at UE and two antenna at UE
+with flat and block fading channels
+4.4 IMPLEMENTATION RESULTS IN PCFICH AND PHICH
+The performances of the floating point and fixed point number
+representation based implementation of single antenna PCFICH receiver
+architecture are studied in this section. When CFI=0, the values of RPB
+outputs r,r ,r,r in both the fixed and floating point representations are given
+1 2 3 4
+in Table 4.1, at different SNRs by varying the noise variance. Further, there is
+a possibility for presence of error in the pre-computed values of channel
+frequency response. The estimated channel frequency response is given by
+(cid:1)
+= +
+h h e. The error vector is denoted as e. The pre-computed set of values
+(cid:1) (cid:1) (cid:1)
+for each CFI is obtained from zCFI =dCFI (cid:2) (h(cid:2) y), where dCFI is the
+conjugate of modulated vector of the CFI codeword. CFI is detected based on
+which RPB output r,r ,r,r is maximum.
+1 2 3 4
+When SNR is greater than or equal to 10 dB, the RPB output r is
+1
+higher than other outputs and the CFI is correctly detected as 0. As SNR
+increases, the RPB output corresponding to the desired CFI also increases. At
+SNR=0dB, -10dB and -15dB, the RPB output r becomes smaller than any one
+1
+of the other RPB outputs due to the increase in noise variance and/or the increase
+in channel frequency response error variance. In Table 4.1, the values in red
+colour represent that these would produce error in CFI detection. For example,
+the receiver misdetects the value as CFI = 3 instead of CFI= 0 at SNR=0dB in
+both fixed and floating point representations. At SNR= -10dB, the receiver
+misdetects the value as CFI = 2 . At SNR= -15dB, the receiver misdetects the
+value as CFI = 3 for the error variances of 0 and 0.1. It is detected as CFI=2 at
+
+130
+error variance of 0.01. Moreover, it is found that floating point method is
+accurate and less error prone compared to fixed point as expected.
+Table 4.1 Analysis of different RPB values for different SNR for CFI=0
+error variance=0 error variance=0.01 error variance=0.1
+CFI Floating
+Fixed Floating Fixed Floating Fixed
+point
+SNR= -15dB (noise variance=31.622)
+1 -345 -345.19806 -223 -223.40845 -349 -348.99603
+2 233 233.28522 194 193.95352 229 228.68665
+3 258 257.9274 117 119.24686 268 268.18524
+4 -146 -146.01447 -90 -89.7919 -148 -147.87578
+SNR= -10dB (noise variance=10)
+1 -103 -103.01872 -80 -80.52362 -86 -86.4763
+2 97 96.60807 57 56.75122 70 69.52782
+3 72 72.01812 49 48.9989 67 67.1492
+4 -66 -65.60747 -25 -25.226479 -50 -50.20069
+SNR= 0dB ( noise variance=1)
+1 -29 -29.734 -21 -21.048824 -26 -26.044788
+2 5 4.874029 0 -0.358188 5 4.615242
+3 29 29.477856 20 19.758617 24 23.855137
+4 -5 -4.6174936 2 1.6483921 -2 -2.425591
+SNR= 10dB ( noise variance=0.1)
+1 21 20.987354 18 17.932848 18 17.932848
+2 1 0.7591327 -3 -2.913783 -3 -2.913783
+3 -19 -18.686499 -12 -11.84198 -12 -11.84198
+4 -3 -3.0467758 -3 -3.1770792 -3 -3.1770792
+Ideal case( Zero noise)
+1 22 22.017544
+2 3 2.66868E-6
+3 -19 -19.43253
+4 -3 -2.5850239
+
+131
+Table 4.2 Performance analysis of PHICH Receiver with decision variable
+values
+SNR -15dB -10 dB 0 dB 10 dB 100 dB
+Noise variance 31.622 10 1 0.1 Zero noise
+Error Variance=0
+Fixed point -83 31 74 79 81
+Floating point -81.0909 28.2043 73.6976 78.2469 78.7524
+Error Variance=0.01
+Fixed point -105 22 75 79 80
+Floating point -107.4453 21.3766 74.9978 80.3600 80.9557
+Error Variance=0.1
+Fixed point -113 17 71 76 77
+Floating point -110.5461 16.5008 69.3832 74.6714 75.2590
+The PHICH receiver performance with fixed point and floating
+point data path is studied. It is assumed that the channel estimation is ideal. In
+that case, due to the orthogonal property of the spreading codes, no
+interference is introduced to w from other HI channels within a PHICH
+m
+group. However, in practice, ideal channel estimation is not possible and an
+estimate of channel frequency response is used in the receive processing. This
+introduces interference from the HI channel which uses jw as the spreading
+1
+(cid:1)
+code in a PHICH group. The estimated channel frequency response h is given
+i
+(cid:1)
+by h = h +e and e is the error in the estimate of h. The error e is
+i i i i i i
+uncorrelated with h and spatially white with zero mean. Table 4.2 shows the
+i
+values of decision variable obtained for Negative Acknowledgement
+corresponding to the different SNR obtained by varying the noise and channel
+error. Ideally, without any error, the decision variable is positive for NACK
+and negative for ACK. As error variance increases, the value of decision
+variable for NACK decreases leading to a wrong decision. The decision
+becomes incorrect when SNR= -15dB. It is found that floating point method in
+
+132
+spite of higher hardware resource demand, is accurate and less error prone
+compared to fixed point. But for the hardware aspect, fixed point data path
+gives the better solution.
+4.5 SUMMARY
+In this chapter, the performance of Maximal Ratio Combining
+(MRC) based receiver structures for PCFICH and PHICH was evaluated for
+different types of fading channels and antenna configurations. It is observed
+that the Union bound approximation is not close at lower SNR. The close
+approximation, considering the joint probability of error term, is almost
+matching with the simulation results even at the very low SNR. The effect of
+channel estimation error on the orthogonality of spreading codes used in a
+PHICH group is studied. These analytical results provide a bound on the
+channel-estimation-error variance and thus, ultimately decide the channel-
+estimation algorithm and parameters needed to meet such a performance
+bound.

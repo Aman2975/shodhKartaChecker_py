@@ -1,0 +1,460 @@
+92
+CHAPTER 5
+ENERGY CONSERVATION AND RESOURCEFUL
+HANDLING OF VIRTUAL MACHINE MIGRATIONS IN
+IAAS CLOUD ENVIRONMET
+This chapter describes the energy conservation of data centers and
+resourceful handling of virtual machine migration while serving IAAS
+requests with fluctuated resource demand. It also illustrates the functionalities
+of novel algorithms namely Virtual Machine Migration Decision Algorithm
+(VMMDA) and Right Destination Finding Algorithm (RDFA) for efficient
+virtual machine migration management during resource demand fluctuation of
+consumer requests. At last, the proposed algorithms are implemented in
+CloudAnalyst tool to measure its performance and the results are discussed.
+5.1 INTRODUCTION ABOUT VIRTUAL MACHINE
+MIGRATION
+Cloud computing provides the striking features of elasticity, through
+which customers can change their resource demand during service based on
+their current requirements. This feature leads VMs migration is inevitable in
+IAAS cloud service. During resource demand fluctuation, making migration
+decision on VMs from its running host and to find suitable destination host
+for the migrated VMs are the key concern of service provider. The live
+migration of VMs is a sensitive task as well as expensive activity in cloud
+provider side as it increases the down time of VMs. The down time is the time
+
+93
+between virtual machine stop on the original running host and resuming it on
+destination host. The increased down time of VMs amplify the customer
+application span time, which raises the rental cost of hired resources. The
+ineffective handling of VMs during resource demand fluctuation leads to
+frequent migration of VMs that affects the benefits of both cloud provider and
+consumer. This problem is address by the proposed algorithms of this
+research work VMMDA and RDFA.
+The proposed algorithms VMMDA and RDFA are developed to
+handle the VMs migration management efficiently, through which the energy
+of data center is conserved by reducing its processing time. It also reduces the
+response time consumer applications by minimizing the VMs down time. The
+role of VMMDA is to monitor the fluctuation of customer demand in
+allocated VMs. Whenever the customer demand is increased, it checks the
+availability of required resources in VMs running host. If availability does not
+exist then it triggers migration otherwise the VMMDA predicts the near
+future availability of VMs running host to accommodate the current demand.
+The resource availability prediction helps to assess the capability of hosts
+since more than one virtual machine are running on it. The predicted resource
+availability is within allowable limit then the requested resource demand is
+accommodated in the VMs running host itself, otherwise the virtual machine
+is migrated from the host. Once virtual machine migration is identified, the
+RDFA algorithm is initiated for handling migration. The role of RDFA is to
+identify a suitable destination to accommodate the migrated virtual machine.
+The prime consideration of destination host selection is that it could
+accommodate further resource fluctuation from consumer; it should not
+trigger migration for every request enlargement. The RDFA predicts the
+resource availability of all hosts in the data center, among them which posse s
+
+94
+high resource availability that will be targeted as destination for migrated
+virtual machine.
+The performance of the proposed algorithms in virtual machine
+migration management is validated in CloudAnalyst tool. The minimization
+of virtual machine migration during fluctuated resource demand certainly
+reflects in processing time of data centers and response time of consumer
+applications. The performance of the proposed algorithms is compared with
+existing VMs management algorithms. The dwindling of data center
+processing time conserves the energy of data center servers as well it greatly
+extends supports to the initiatives of green world.
+5.2 THE IAAS CLOUD ARCHITECTURE WITH VIRTUAL
+MACHINE MIGRATION ACTIVITIES
+The Figure 5.1 depicts the virtual machine migration management
+activities in IAAS cloud architecture. In the architecture, the VMs migration
+management is supported by two algorithms VMMDA and RDFA. These
+algorithms utilizes ANN model of near future load prediction process to
+perform their task successfully. The migrations of allocated VMs are
+triggered by the enlargement of customer resource demand. The abrupt failure
+of either hardware or software of VMs running server also explicitly calls
+migration of VMs. This architecture focuses on VMs migration which
+occurred due to the fluctuation of customer resource demand.
+
+95
+Figure 5.1 The IAAS Architecture with VMs Migration Methodologies
+The reduction of resource demand may not cause migration but the
+enlargement of demand might lead migration of virtual machine because the
+demand could not meet by running server. The novelty of the architecture is
+that the migration decision making and new destination finding for migrated
+virtual machine are based on the future resource availability of the hosts. It
+significantly reduces the migration of VMs. The architecture uses pre-copy
+based migration of virtual machine memory pages to the identified
+destination. In pre-copy migration, the hypervisor copies all the memory
+pages from source to destination while the virtual machine is running on the
+source. The main objectives of the proposed algorithms in IAAS cloud
+architecture are to minimize the VMs migration. In the architecture, the
+virtual machine monitoring unit utilizes the proposed algorithms VMMDA
+and RDFA. For every request fluctuation, the monitoring unit calls VMMDA
+to ensure that the virtual machine running host could meet the requirement at
+present and near future. The VMMDA calls RDFA to find a destination in
+
+96
+case the running host could not meet the resource demand. This approach
+minimizes VMs migration which occurs due to resource scarcity. The flow of
+activities takes place in VMs migration management in IAAS cloud
+environment is discussed in subsequent section.
+5.2.1 Work Flow of Virtual Machine Migration Management
+The sequence diagram presented in Figure 5.2 illustrates the
+sequence of activities that occurs in cloud environment while handling
+fluctuated customer resource demand. The entire sequences of activities take
+place in VMs migration is describes as follows.
+1. The IAAS requester logs on by valid authorization and submits
+their request details.
+2. Checking whether the requested resource availability in cloud
+database.
+3. If availability exits, then the virtual machine is created as per
+request and allocated to using the novel approach of FLBVC,
+otherwise the request is forwarded to another cloud hub.
+4. Customer s current resources demands send to the virtual
+machine allocation unit.
+5. The resource allocation unit forwards fluctuated request to
+virtual machine monitoring unit.
+6. The virtual machine monitoring unit initiate migration decision
+unit to decide whether the migration is required or not for
+current resource demand.
+
+Figure 5.2 Sequence diagram of Virtual Machine Migration Activities
+9
+7
+
+98
+7. The migration decision unit initiate load prediction unit to
+predict the near future resource availability of the virtual
+machine running host.
+8. If the predicted load of running server is within the allowable
+limit then the current demand is served by same host
+otherwise, migration is initiated by calling destination finding
+unit.
+9. If destination finding unit is called then it returns suitable host
+identity as a destination for migrated virtual machine. The
+destination host is identified among the entire hosts in the
+cloud hub based on future resource availably.
+10. The required resource is provided to consumers. The resource
+availability and accounting units are updated accordingly.
+11. After usage is over the customer sends virtual machine de-
+allocation request.
+12. The virtual machine is revoked; accordingly resource
+availability is updated and the rental cost is intimated to
+consumers for payment.
+5.2.2 Resource Provisioning Model
+The elasticity feature of cloud computing leads to the consumers can
+change their resource request as per their current demand. In IAAS service
+architecture, the change of infrastructure request may fall into the demand of
+any one of the category of virtual machine specified in the chapter 4 in
+sections 4.3. The consumer resource demand may change the type of virtual
+machine which is initially provided to consumer. The VMs are classified into
+9
+8
+
+99
+three types: High, Standard and Small according to their capacity. The initial
+creation of VMs for consumer request is based on proposed methodology
+FLBVC in chapter 5. The VMs are classified as the above mentioned three
+types for identity purpose based on their capacity. The consumers are
+liberated to amplify or shrink the resource claim at any moment. The VMs
+migration may require when customer demand is increased, in case the
+resource demand is reduced the migration may not be required.
+5.3 PROPOSED ALGORITHMS FOR VIRTUAL MACHINE
+MIGRATION MANAGEMENT
+The research works carried out on virtual machine migration
+management in cloud environment is describes in chapter 2, section 2.4.
+Whereas the researches concentrates on reducing the down time of virtual
+machines, also presented strategic methodologies to minimize the amount of
+virtual machine memory page transfer to new destination during migration.
+In this work, the novelty of the proposed algorithms are resourceful handling
+of customer demands by timely identifying migration and providing reliable
+destination for migrated VMs that avoid further migration. The new
+destination is chosen in such a manner that resource a demand swelling in
+future also accommodates by the new destination, which most likely never
+triggered further migration. This activity is embedded in proposed algorithm
+RDFA.
+Typically, the migration of virtual machine is triggered from the
+source when the currently required resource does not exist in the source. If
+availability exists then the required resources are provided from the source
+itself. In the proposed methodology, however the resource availability exists,
+the near future availability of the virtual machine running host is predicted
+because more VMs are running on it. If the predicted availability is not in the
+
+100
+allowable limits then migration is initiated. It reduces the failure of hosts due
+to hefty workload.
+The pseudo code of the proposed algorithm VMMDA and RDF is
+given as follows. The RDFA algorithm is part of VMMDA algorithm in
+virtual machine migration management. The RDFA returns the suitable
+destination host identity to VMMDA when migration is required. The both
+algorithm utilizes genetically weight optimized ANN model for predicting the
+resource availability of computing resources.
+5.3.1 Virtual Machine Migration Decision Algorithm (VMMDA)
+This algorithm receives virtual machine specification and customer-
+id as input. The output of the algorithm indicates either the requested resource
+is provided at the same running host or on another suitable destination. The
+migration of virtual machine is indicated by the flag, the flag will be set if
+migration is required. The VMMDA algorithm calls RDFA algorithm for
+identifying suitable destination, if migration flag is set.
+Algorithm : Pseudo Code of VM Migration Decision Algorithm (VMMDA)
+Input : Req-Spec., Cus-id
+Output : Requested resource providing Host Identity
+Procedure VM Migration Decision ( Req-Spec., Cus-id)
+String: Flag = False, VM-Type; Integer : Host-Id, Pre-Load,
+Begin
+1. If (Req-Spec. < Already allotted resource capacity)
+2. {
+
+101
+3. The requested resource is provided in currently running host
+itself;
+4. break }
+5. Else {
+6. If (Req-Spec. exists in VM running host)
+7. {
+8. Pred-Load = Call ANN for availability prediction of VM running
+host;
+9. VM-Type = Identify appropriate VM type based on request
+specification;
+/* Checking whether current running host able to meet the
+requirement */
+10. If ( Pred-Load is more than 80% and VM request type is
+High / Standard)
+11. { Flag = True 
+12. break }
+13. Else {
+14. The requested resource is provided in VM running host itself;
+15. break }
+/* The requested resource is not available in the VM running host */
+
+102
+16. Else
+17. { Flag = True;
+18. } }
+/* Calling RDFA function to identify suitable destination host */
+19. If ( Flag = True )
+20. {
+21. Host-Id = Call RDFA (VM-Type)
+22. Create requested infrastructure on the host identified as Host-Id;
+23. }
+24. Update currently allotted resource detail to user account
+through Cus-Id for metering the service.
+25. End
+5.3.2 Right Destination Finding Algorithm (RDFA)
+The following pseudo code of the algorithm illustrates the
+destination host finding for the migrated virtual machine, in which all the
+computing hosts in the cloud hub are categorized into three major categories
+such as heavy, medium and low according to their predicted load by ANN.
+The less loaded host is identified as destination for migrated virtual machine.
+If none of the host is suited then the request is hold or redirected to another
+cloud hub according to the SLA executed.
+
+103
+Algorithm : Pesudo-Code for Right Destination Finding Algorithm
+Input : VM-Type
+Output : Destination Host-id || Request Redirection
+Procedure Right Destination Finding Algorithm (VM-Type)
+/* The array parameter n depends on number of host in data centre, the
+array contains Host-id and corresponding predicted load */
+Array : Heavy [n][2], Medium [n][2], Low [n][2]; Integer : Pre-Load
+Begin
+/* classifying host according to their predicted load */
+1. For each Physical Host i in data center do
+2. {
+3. Pre-Load = Call Load Prediction Process of ANN;
+4. If (Pre-Load is greater than 80%)
+5. Move Host id and predicted load into array Heavy;
+6. Else {
+7. If (Pre-Load is between 60% and 80%) {
+8. Move Host id and predicted load into array Medium;
+9. } Else {
+10. Move Host id and predicted load into array Low;
+11. } } }
+12. SORT the arrays High, Medium and Low according to load
+
+104
+value
+/* identifying suitable host for current resource demand */
+13. If (VM-Type is High)
+14. {
+15. Return less load host from Low array;
+16. Break;
+17. }
+18. Else
+19. Return minimum load host from Medium array;
+20. End
+The performances of these algorithms are tested in cloud
+environment using CloudAnalyst tool, where pseudo code of this algorithms
+are converted into JAVA code. The genetically weight optimized ANN plays
+a crucial role for the better performance of above two algorithms. The
+VMMDA utilized ANN to predict the forth coming load of virtual machine
+running host to check whether it is able to meet the requirements in near
+future. The RDFA algorithm employed ANN to predict the near future load of
+all the hosts in the data centre to choose the optimal host. The selected host
+acts as a destination for the migrated virtual machine.
+
+105
+5.4 IMPLEMENTATION AND RESULTS OF THE PROPOSED
+METHODOLOGY IN VIRTUAL MACHINE MIGRATION
+MANAGEMENT
+In this section the implementation and results of the proposed
+methodology in virtual machine management is presented. The
+implementation is carried out in CloudAnalyst tool, which provides modeling,
+simulation and experimental designing in cloud computing. The performance
+result of the proposed methodology is compared with the existing
+methodologies in cloud environment. The experimental setup made in
+CloudAnalyst and performance results are explained as follows.
+5.4.1 Experimental Setup in CloudAnalyst
+The simulation setup is made in CloudAnalyst tool to evaluate the
+performance of proposed algorithm in VMs management during requirement
+fluctuation from consumers. The number of data centers, servers in data
+centers and number of user bases are made as specified in the following
+Table 5.1. The proposed method FLBVC is used for initial creations of VMs
+for consumer s requests.
+The fundamental components of CloudAnalyst tools and its
+functionalities are explained in chapter 4 section 4.7.1 itself. The internet
+characteristics in simulation for regions are set as specified in chapter 4. The
+simulation duration is set as sixty hours and hundred requests per hour from
+each user bases. The requests are change their resource demand in frequent
+intervals to evaluate the performance of proposed algorithms. In the
+simulation set up, seven user bases and five data centers are placed indifferent
+regions to make the request and cater to the requests. The service broker
+policy for forwarding the user request from user bases to data center is the
+service proximity based routing, which forwards the user request to data
+
+106
+centre which proximity is close to the requested user base. The simulation
+setup is as follows.
+Table 5.1 Simulation Setup in CloudAnalyst
+Simulation Setup in CloudAnalyst
+Number of User Base 7
+Number of Data centers 5
+Data center OS Linux
+Number of hosts in each Data centers 20
+Number of Processors in each host 4
+Service Broker policy Service Proximity base based Routing
+Request per user / hour 100
+Data size per request (Bytes) 100
+The user bases are configured to make the resource demand in
+fluctuation that is likely to initiate virtual machine migration from source. The
+performance result of the proposed methodology that handles VMs
+management during fluctuation of consumer resource demand is presented in
+the subsequent section.
+5.4.2 Performance Results of VMMDA & RDFA in Migration
+The performance of the proposed methodology is measured by the
+average data center processing time for handling the user requests. The large
+number of VMs migration increases the processing time of data centers that
+ultimately reflects in response time of the consumer application. The frequent
+migration also increases the down time of VMs that is one of the prime
+factors for SLA slippage. The average data center processing time of the
+proposed methodology against the existing virtual machine handling
+
+107
+methodologies in IAAS cloud environment is depicted in Figure 5.3. The
+experiment is executed with the same input setting for both proposed and
+existing methodologies.
+Active Monitoring
+Average Data Centers Processing Time Throttled
+FLBVC (VMMDA&RDFA)
+15
+14.12
+) 14 13.82
+s m 13 13.63
+(
+e 1
+1
+1
+2 13.23 10.56 11.45
+m 10 10.72
+iT
+g n 8
+9 11.08
+8.
+1
+7
+0
+1
+. 01
+9.11
+8.66 11.02
+i s 7 7.92
+s e 6
+c
+o 5 5.98
+r P 4
+3
+2
+1
+0
+1 2 3 4 5
+Data Centers
+Figure 5.3 Data centers Processing Time Comparison of Proposed and
+Existing Methodology
+The average processing time of each data centers for handling the
+fluctuated consumer resource request from user bases is depicted in
+Figure 5.3. The figure shows that the average processing time of all the five
+data centers using existing and proposed virtual machine handling
+methodologies VMMDA & RDFA. The proposed methodology is embedded
+with novel virtual machine creation algorithm FLBVC. The FLBVC has the
+feature of creating virtual machine as per the demand of customer request in
+reliable host. The result shows that the proposed methodology along with
+FLBVC significantly reduces the processing time of data centers. The
+minimization of VMs down time by reducing VMs migration decreases the
+response time of customer s application. The average response time of seven
+user bases using existing and proposed methodology is shown in Figure 5.4.
+
+108
+Average Response Time of User Bases
+275
+)
+250
+s m 225
+(
+e
+200
+m 175
+iT
+150
+e s 125
+n
+o 100
+p
+s 75
+e
+R
+50
+25
+0
+1 2 3 4 5 6 7
+Active Monitoring 188.16 88.19 236.7 95.17 178.35 99.22 253.44
+Throttled 186.24 85.45 232.43 94.12 176.44 97.18 249.07
+FLBVC(VMMDA&RDFA) 180.02 81.02 226.11 91.01 171.31 93.44 242.01
+Figure 5.4 User Bases Response Time Comparison
+The initial creation of virtual machine in right physical host (using
+FLBVC) and opt destination for it s very first migration from initial host
+(using VMMDA & RDFA) significantly reduces the virtual machine
+migration in cloud data centers. It aids the IAAS provider to provide
+trustworthy and cost worthy service to consumers.
+5.5 SUMMARY
+Cloud computing attracts the attention of IT aspirants by its elastic
+resource provisioning capability. Through this striking feature of cloud the
+customers can change their resource demand as per their current
+requirements. It greatly supports the consumers to reduce their rental cost of
+hired resources from the provider. In cloud provider perspective, handling this
+elastic resource provisioning is a susceptible task since it causes the migration
+of virtual machine from current running host to new destination to meet the
+requirements. The proposed methodologies VMMDA and RDFA are
+supported to the cloud provider for effective management of virtual machine
+
+109
+migration. The VMMDA evaluates the fluctuated request and decide either
+migration is required from presently running host or not. The RDFA played a
+crucial role of finding suitable destination for migrated virtual machine. The
+major criterion followed for choosing destination is that it could
+accommodate further variation of resource demand. Both the methodologies
+utilized by the genetically weight optimized ANN is to perform their task
+effectively. The performance of the proposed methodology is validated in
+CloudAnalyst tool. The result demonstrated that the average data center
+processing time as well as response time of consumer application is
+minimized by the proposed methodology when compared with existing
+methodologies. It saves the energy of data centers, which greatly supports to
+the initiatives of green world.

@@ -1,0 +1,446 @@
+CHAPTER 4
+IMAGE DENOISING USING SWT AND DWT
+
+WITH SOFT SHRINKAGE RULE
+
+4.1 Brief outline of the chapter
+
+The proposed SS-SWT method of chapter three infers, the systems is very stable
+at low level noise variances but the performance slightly decreases in terms of PSNR as
+noise variance is increased. Also, the overall time complexity is slightly more than
+classical SWT. To resolve these shortcomings of proposed SS-SWT method an improved
+approach based on both SWT and DWT with Soft Shrinkage Rule (SS-SWT&DWT) is
+derived in this chapter. In the denoising procedure, the noise in image is removed by soft
+thresholding of high frequency sub bands of SWT and DWT. In the present method the
+high frequency sub bands of DWT are interpolated with the high frequency sub bands of
+SWT through bilinear interpolation in order to obtain the modified noise free sub bands,
+which are then combined with the average low frequency sub band of SWT to obtain the
+denoised image by using inverse SWT (ISWT). Experimental results show that the
+proposed SS-SWT&DWT method gives better PSNR values than the classical DWT
+method as well as other state of the art methods for image denoising. Despite improved
+PSNR the proposed SS-SWT&DWT method preserves the image edge information to
+
+higher extent.
+
+54
+
+4.2 Earlier related work
+
+According to Akhilesh Bijalwan et al., [4], wavelet transform is a powerful tool of
+signal processing for its multidimensional possibilities and many promising image
+denoising schemes based on wavelet transforms [18, 27, 55, 60 and 64] infers that, the
+DWT allow for fast implementation of linear wavelet methods. At the same time,
+methods utilizing non-linear options in the wavelet domain accomplish tasks which are
+not possible for traditional linear approaches. Traditional linear approaches fail in
+addressing problems like, linear inverse problems, non-linear wavelet packet
+approximation and non-linear multi resolution [23].
+
+An Adaptive switching median based filter for impulse noise removal from
+extremely corrupted image was proposed by A.Fabijanska et al., [28], where the
+switching filter identifies the noisy pixel by an analysis of local extrema, which are
+corrected by a median filter thereafter. A new adaptive weight algorithm was developed
+by Chen Cong-Ping et al., [17] for the removal of salt and pepper noise where noise
+pixels are classified according to correlation between image pixel, and noise removal
+depends on the estimated noise level i.e., for low noise level. The neighborhood signal
+pixel mean method is adopted in the Adaptive weight algorithm for high corruption.
+
+Many image denoising methods were developed based on local Weiner filtering
+with directional windows replacing traditional denoising methods [19, 48, 49 and 74]. A
+
+translation invariant method for image denoising based on orthogonal wavelet was
+
+55
+
+proposed by Harnani Hassan et al., [32]. This method assumed that, the visual
+information transmitted in the form of image is naturally corrupted by Gaussian noise,
+which can be removed using wavelet denoising technique due to the ability to capture the
+energy of a signal in few energy transform values. Similar approach of denoising based
+
+on DWT was proposed by S. Kother Mohideen et al., [45].
+
+4.3 Proposed SS-SWT&DWT image denoising method
+
+After careful, in-depth analysis and critical survey of the above discussed methods
+
+of image denoising, the following problems are noticed in the existing methods,
+
+1. In most of the methods noise removal depends on the estimated noise level
+only.
+
+2. All the above DWT based denoising methods suffers from shift sensitivity,
+which is an undesirable property of DWT, fails to distinguish between input
+shift and signals, with poor directionality.
+
+3. Further the transform coefficients of DWT based methods reveals only a few
+orientations in the spatial domain.
+
+4, DWT are only suitable for implementing on discrete signal images whose
+
+sizes are a power of 2 only.
+
+56
+
+To address the above issues an improved approach based on both SWT and DWT
+with soft shrinkage rule called SS-SWT&DWT is derived in the present thesis. The
+proposed SS-SWT&DWT method resolves the shortcomings of proposed SS-SWT
+method of the previous chapter. The novelty of the proposed SS-SWT&DWT method is
+it preserves the properties of wavelets like multi resolution analysis of real world signal
+and images with good localization, both in spatial and frequency domain. The other
+novelty of the proposed SS-SWT&DWT method is it overcomes the various other
+disadvantages of denoising algorithms by introducing soft shrinkage rule on SS-
+SWT&DWT.
+
+The proposed SS-SWT&DWT method is developed under the fact that, wavelet
+coefficients with larger magnitude are connected with prominent features in the image
+data. Therefore the denoising can be achieved by applying a threshold operator to the
+wavelet coefficients in the transform domain followed by reconstruction of the signal to
+the original image in spatial domain. In the proposed method, the Scaled Median
+Absolute Difference (SMAD) is calculated from which the threshold value (T) is deduced
+for both DWT and SWT coefficients. The functional block diagram of the proposed SS-
+SWT&DWT method is depicted in Fig.4.1 and its algorithm is summarized below and it
+
+consists of the following steps.
+
+57
+
+4.3.1 The SS-SWT&DWT Algorithm
+Begin:
+
+Step 1: Convert the input image to gray scale of size 256 x 256 by using MATLAB
+function, imresize(GRAY, [256 256]);
+
+Step 2: Noisy images are obtained by polluting the clean image with AWGN under
+various noise variances (Gy) in dB = 10, 20, 30 and 40 etc.
+
+Step 3: One level DWT (Haar Transform) decomposition is applied on the noisy input
+image of step 2 to generate four sub bands (LL-Low-Low, LH-Low-High, HL-High-Low
+and HH-High-High). LL gives the average coefficients, labeled as Al. LH gives the
+horizontal coefficients, labeled as H1. HL gives the vertical coefficients, labeled as V1
+and HH gives the diagonal coefficients, labeled as D1.
+
+Step 4: In parallel, one level SWT (Haar Transform) decomposition is applied on the
+noisy input image of step 2 to generate four sub bands (LL-Low-Low, LH-Low-High,
+HL-High-Low and HH-High-High). LL gives the average coefficients, labeled as A2. LH
+gives the horizontal coefficients, labeled as H2. HL gives the vertical coefficients, labeled
+as V2 and HH gives the diagonal coefficients, labeled as D2.
+
+Step 5: The Scaled Median Absolute Difference (SMAD) is obtained from the high
+frequency sub band vectors of step 3 and 4 for DWT and SWT as given in Equation (3.1).
+The threshold value (T) for both DWT & SWT processes are calculated as the
+
+multiplicative factor of their respective SMAD using Equation (3.2).
+
+58
+
+Step 6: Soft thresholding is applied onto higher bands of both DWT and SWT in order to
+minimize the noise in the higher order bands of DWT {H11- Modified horizontal, V1 1-
+Modified vertical and D11 Modified diagonal bands}, and SWT {H22- Modified
+horizontal, V22- Modified vertical and D22 Modified diagonal bands} respectively.
+The average band coefficients are left out based on the fact that, wavelet coefficients with
+larger magnitude are connected with prominent features in the image data.
+
+Step 7: Using bilinear interpolation, the modified higher order sub bands of DWT {H11,
+V11 and D11} are added with the modified higher order sub bands of SWT {H22, V22
+and D22} to obtain new estimated higher order bands, {Estimated LH, Estimated HL &
+Estimated HH}
+
+Step 8: The resultant higher order bands of step 7 and the average band of SWT (A2) of
+step 4, are combined and applied with inverse SWT to obtain denoised image.
+
+Step 9: Noise minimized image is restored.
+
+End.
+
+59
+
+Input Image
+
+Applying
+
+Gaussian Noise
+
+l pwr
+t t Y y
+(it) (1) Ce ) (Can) Ci) (ce ) (at) Ca J
+J
+
+Adaptive
+thresholding,
+
+Adaptive
+thresholding
+
+G0 Gr) Gx)
+~ |
+
+Interpolation by 2
+LH HL HH
+
+Gr) Ga Gi)
+
+De-noised Image
+
+Fig. 4.1 Functional block diagram of the proposed SS-SWT&DWT image denoising
+method.
+
+60
+
+4.4 Experimental results
+
+The denoising performance of the proposed SS-SWT&DWT method is
+quantitatively evaluated with PSNR and time complexity. The PSNR is calculated using
+Equation (1.3). Table 4.1 shows the performance of the proposed SS-SWT&DWT
+method computed with wide noise variances ranging from 10 to 40 dB computed for four
+different medical images Med01 jpg, Med02.jpg, Med03.jpg and Med04.jpg in terms of
+PSNR along with the time taken in seconds for the denoising procedure.
+
+A detailed comparative chart depicting the performance analysis in terms of
+average PSNR and average computational time for all tested medical images between the
+proposed SS-SWT&DWT method and classical DWT method are presented in Fig.4.2
+and Fig.4.3 respectively. The visual quality performance of the proposed SS-SWT&DWT
+method exercised with all tested medical images with noise variance level of 30 dB is
+
+presented in Fig.4.4.
+
+4.4.1 Inferences on the performance evaluation of the proposed
+
+SS-SWT&DWT method
+
+From the table 4.1 the following interesting observations are noted in terms of
+
+average PSNR and time for computation when compared to classical DWT.
+
+61
+
+Table.4.1 PSNR Performance of proposed SS-SWT&DWT method.
+
+Noise variance = 10 dB
+
+Noise variance = 20 dB
+
+Time (Sec) PSNR in dB Time (Sec) PSNR in dB
+Input
+image Proposed Proposed Proposed Proposed
+DWT | SS-SWT | DWT | SS-SWT|} DWT | SS-SWT| DWT | SS-SWT
+method | & DWT | method | & DWT | method | & DWT | method | & DWT
+method method method method
+Med01 0.4 0.41 27.98 30.34 0.4 0.41 25.3 26.68
+Med02 0.4 0.41 31.71 33.3 0.41 0.42 27.31 28.14
+Med03 0.4 0.42 31.64 33.11 0.4 0.41 26.88 27.63
+Med04 0.41 0.42 31.72 33.06 0.42 0.43 26.97 27.6
+Average | 0.4025 0.415 30.7625 | 32.4525 | 0.4075 0.4175 26.615 | 27.5125
+i nput Noise variance = 30 dB Noise variance = 40 dB
+image
+Med01 0.41 0.42 22.99 23.87 0.533 0.55 21.746 | 22.27
+Med02 0.41 0.42 24.4 24.94 0.533 0.55 22.436 22.96
+Med03 0.41 0.42 23.76 24.25 0.533 0.55 21.766 | 22.29
+Med04 0.4 0.41 23.79 24.2 0.523 0.54 21.656 | 22.18
+Average | 0.4075 0.4175 23.735 24,315 0.5305 0.5475 21.901 22.425
+
+62
+
+eS
+%
+
+%
+
+Dod
+
+At 10 dB noise variance, the average PSNR value of the proposed SS-
+SWT&DWT method is 32.4525 dB which is 1.69 dB more when compared to
+classical DWT s average of 30.7625 dB and 0.49 dB less than the proposed SS-
+SWT method. The average computational time taken is 0.415 seconds which is
+just 0.0125 seconds more than classical DWT and 0.14 seconds less when
+compared to the proposed SS-SWT method.
+
+At 20 dB noise variance, the average PSNR value of the proposed SS-
+SWT&DWT method is 27.5125 dB which is 0.8975 dB more when compared to
+classical DWT s average of 26.615 dB and 0.19 dB less than the proposed SS-
+SWT method. The average computational time taken is 0.4175 seconds which is
+just 0.01 seconds more than classical DWT and 0.135 seconds less when
+compared to the proposed SS-SWT method.
+
+At 30 dB noise variance, the average PSNR value of the proposed SS-
+SWT&DWT method is 24.315 dB which is 0.58 dB more when compared to
+classical DWT s average of 23.735 dB and just 0.067 dB less than the proposed
+SS-SWT method, which is almost negligible. The average computational time
+taken is found same with noise variance of 20 dB, 0.01325 seconds less when
+
+compared to the proposed SS-SWT method.
+
+63
+
+ At 40 dB noise variance, the average PSNR value of the proposed SS-
+SWT&DWT method is 22.425 dB which is 0.524 dB more when compared to
+classical DWT s average of 21.901 dB and 0.0225 dB more than the proposed SS-
+SWT method. Also the average time complexity is reduced by 0.0825 seconds by
+
+proposed method when compared to the proposed SS-SWT method.
+
+The above critical observations of table 4.1 clearly indicate the fact that the
+
+proposed SS-SWT&DWT method out performs the proposed SS-SWT method.
+
+PSNR - Comparison chart
+
+ Med01
+ @ Medo2
+ Med03
+ Med04
+
+Fig.4.2 Average PSNR comparison chart between proposed SS-SWT&DWT and
+classical DWT methods.
+
+64
+
+Time - Comparison chart
+
+mmm
+i i i a] ssmedo3
+diy Hy i 7 ane
+
+\Noise variance =Noise variance =Noise variance =Noise variance
+10d8 20dB 30dB 40dB
+
+ Medo2
+
+Fig.4.3 Average time complexity comparison chart between proposed SS-SWT&DWT
+and classical DWT methods.
+
+Fig.4.4 Visual quality performance of proposed SS-SSWT&DWT method with noise
+variance level o,= 30 dB. Test images are Med01.jpg and Med02,jpg (First row) and
+Med03.,jpg and Med04.jpg (Second row). Within each row, from left to right shows noisy
+and denoised images, respectively.
+
+65
+
+General inferences made with the experimental analysis with respect to the
+
+proposed SS-SWT and SS-SWT&DWT methods noted the following:
+
+1. At low noise variances (10-20 dB) the proposed SS-SWT method is better
+both in terms of PSNR and time complexity.
+
+2. At moderate noise variances (30-40 dB) the proposed SS-SWT&DWT
+method is better both in terms of PSNR and time complexity.
+
+3. The proposed SS- SWT&DWT method is more stable and consumes less time
+for image denoising process as noise variance is increased and thus meeting
+the core objective of research.
+
+4. More than quantitative results it is apparently visible, that the image quality of
+denoised image with the proposed SS- SWT&DWT method is good and
+bright. Further, the edges are preserved without blurring effects which are the
+
+essential criteria for any image denoising procedure.
+
+4.4.2 Comparative analysis of the proposed SS-SWT&DWT
+
+method with other existing methods
+
+The proposed SS-SWT&DWT method is compared in terms of PSNR and image
+quality with two other methods for image denoising. Firstly, with two band diffusion
+
+technique proposed by A.C.Shih et al., [69] and secondly, with a non- linear diffusion
+
+66
+
+method based on Diffusion with 3x3, 5x5 and 7x7 neighborhood pixel classification in
+Stationary Wavelet Domain (SWCD) and context information by Ajay kumar mandava et
+al., [3].
+
+Table 4.2 gives the quantitative comparison of the proposed SS-SSWT&DWT
+method with above discussed methods on Lena test image of size 256 x 256, under
+various noise variances ranging from 20 to 80 dB. The PSNR comparison chart between
+proposed SS-SWT&DWT method and other discussed methods are depicted in Fig.4.5.
+Fig.4.6 gives the visual quality comparison of denoised results with proposed SS-
+SWT&DWT method and other compared methods from Lena image with noise variance
+level o;=40 dB. The pixel values of the noisy images and denoised ones are clipped to the
+
+range of [0,255].
+
+From the comparative analysis the following inferences are made:
+
+ The average PSNR of the proposed SS-SWT&DWT method when analyzed with
+Lena image is 3.7406 dB more when compared to A.C.Shih et al. method, and
+0.732 dB, 1.1118 dB and 1.4826 dB more with neighborhood pixel classification
+scale of 3x3, 5x5 and 7x7 respectively by Ajay kumar mandava et al. methods.
+This observation proves the fact that as scale of neighborhood pixel is increases
+precision of image decreases. Thus the proposed method outperforms the other
+
+methods.
+
+67
+
+ From the visual quality of the denoised Lena image, it is evident that proposed
+
+SS-SWT&DWT method outperforms other methods discussed. Also, the edges
+
+are preserved more without any blurring effect. The proposed SS-SWT&DWT
+
+method is very optimal with the computational time.
+
+Table.4.2 PSNR Comparison of the proposed SS-SWT&DWT method vs. Similar
+
+state of the art methods.
+
+ Noise Noisy ACShih | SVCD_3x3 SWCD_5x5 | SWCD_7x7 Proposed SS-
+image | variance(o,) | image ' SWT & DWT
+al.,method Ajay kumar et al., method a
+20 17.2 26.59 27.07 26.75 26.47 27,802
+30 15.76 | 24.553 25.036 24.727 24.453 25.768
+Lena 40 14.45 21.99 25.55 25.19 24.76 26.282
+60 13 19.49 24.41 23.96 23.56 25.142
+80 12.03 17.98 23.58 23.12 22.65 24.312
+Average 22.1206 25.1292 24.7494 24.3786 25.8612
+
+63
+
+eos8sssssss
+
+Fig.4.5 Average PSNR Comparison chart of proposed SS-SWT&DWT vs. Similar state
+of the art methods.
+
+Fig.4.6 Visual quality comparison of proposed SS-SWT&DWT vs. Similar state of the
+art methods from noisy image with noise level 6,= 40 dB (Lena). From left to right place
+of first and second row: noisy images, denoised images produced by A.C.Shih et al., Ajay
+kumar Mandava et al., (7x7, 5x5 and 3x3 neighborhood pixel) and the proposed SS-
+SWT&DWT methods respectively.
+
+69
+
+4.5 Summary
+
+The proposed SS-SWT&DWT image denoising method gives better performance
+in terms of PSNR and lesser computational time when compared to classical SWT and
+DWT methods. Further, for moderate level of noise inclusions the proposed SS-
+SWT&DWT method outperforms the proposed SS-SWT method inferring better utility.
+The experimental results clearly indicate the fact that the proposed SS-SWT&DWT
+method is a better choice in instances where both quality and time consumption are the
+key factors.
+
+The proposed SS-SWT&DWT method is translation invariant, i.e., even if the
+signal is shifted, the obtained coefficients are not changed and can offer more precise
+flow information. The proposed SS-SWT&DWT method invoked good property of un-
+decimated transform. This indicates the fact that, the system can be applied to any
+arbitrary size of images and the time of occurrence and type of disturbances can be
+calculated directly from the detail coefficients. This factor avoids the necessity of energy
+level and phase information for calculating harmonics of signals. Moreover, the proposed
+SS-SWT&DWT method is fast, local, sparse, having good localization both in spatial and
+frequency domain. The proposed SS-SWT&DWT method consumes relatively less time
+for decomposition and reconstruction also has better ability to capture and represent
+effectively the low frequency and high frequency components. The system provides a
+
+better approximation at half the width and half as wide translation.
+
+70
+
+The denoising performance of the proposed system is quantitatively evaluated
+using PSNR. And the time for computation of denoising process is also verified.
+Experimental results show that the proposed SS-SSWT&DWT method gives significant
+improvement in PSNR when compared to classical DWT and other similar methods for
+image denoising. Also, the time taken for computation is comparatively lesser to when
+
+compared to the proposed SS-SWT method thus satisfying the aim of present study.
+
+71

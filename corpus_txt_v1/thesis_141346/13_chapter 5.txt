@@ -1,0 +1,1167 @@
+133
+CHAPTER 5
+IMPLEMENTATION OF PHYSICAL CHANNEL
+PROCESSING MODULES OF DOWNLINK CONTROL
+CHANNELS
+5.1 PREAMBLE
+The realization of physical channel processing of transmitter is to
+analyze the performance of the receivers for control and data channels of LTE
+wireless systems. In this thesis, FPGA is chosen for implementation due to its
+concurrent processing compared to the sequential processing in the signal
+processors. Further, the ever increasing demand for higher data rates forces
+the implementation of transmit and receive modules of LTE wireless systems
+in FPGA. The objective of this chapter is to synthesize and implement the
+modules of physical channel processing of downlink control and data channels
+shown in Figure 5.1.
+Code words Antenna ports
+Layers
+Resource OFDM
+element signal
+Modulation
+Scrambling mapper Layer Precoding mapper generation
+Mapper
+Resource OFDM
+Scrambling MoMduoldautiloatni o
+element signal
+manp pMerapper
+mapper generation
+Figure 5.1 Overview of physical channel processing
+Implementation of transmitter modules is used as test-bed in
+analyzing the performance of the downlink control and data channels. The
+test-bed is designed such that the parameters like bandwidth, type of
+
+134
+modulation type, type of cyclic prefix of transmitter sub modules can be
+changed independently. Further, a new module/channel can be inserted or any
+channel/module can also be removed. Each module of physical channel
+processing is synthesized and implemented in FPGA device.
+The physical channel processing involves scrambling, modulation,
+layer mapping, precoding, mapping to REs blocks and baseband OFDM signal
+generation. In physical channel processing, the scrambled code words are
+mapped into modulation complex valued modulation symbols based on the
+type of modulation. Depending on the mode of transmission, layer mapping
+and precoding are carried out. The precoded symbol sequences are provided as
+input to resource element mapper for each antenna port. Then baseband
+OFDM signal is generated at each antenna port. Three different architectures
+have been developed using multirate, parallel processing and reconfiguration
+methods for FPGA implementation. The performance of the proposed
+architectures is analyzed in terms of resource utilization and timing
+constraints.
+5.2 IMPLEMENTATION OF PHYSICAL CHANNEL PROCESSING
+MODULES
+5.2.1 Scrambler
+Each code word at the physical layer is scrambled to make the clock
+recovery, timing recovery process easier at UEs and the data as unintelligible
+to the intruder. The data to be transmitted for each channel is passed through
+this module initially. Considering the code word value q to be 0 , the
+(cid:1)
+scrambled bit sequence b(0)(i) is defined as
+(cid:1)
+b(0)(i) = (b(0)(i) +c(0)(i))mod2 (5.1)
+
+135
+where c(0)(i) is the Pseudo Random Binary Sequence (PRBS), b(0)(i) is the
+input bit sequence. PRBS is generated using two maximal length sequence
+c
+Linear Feedback Shift Registers (LFSR) as
+c(n) = (x (n) + x (n))mod2 (5.2)
+1 2
+x x
+where and are maximal length sequence. The LFSR for the generation of
+1 2
+first maximal length sequence is initialized with (cid:1)(cid:1)(cid:2)0(cid:4) (cid:5) 1,(cid:1)(cid:1)(cid:2)(cid:8)(cid:4) (cid:5) 0 ,
+n=1,2 30. The first LFSR is defined as
+x (n+31) = (x (n+3) + x (n))mod2 (5.3)
+1 1 1
+The second LFSR is defined as
+x (n+31) = (x (n+3) + x (n+2) + x (n+1) + x (n))mod2 (5.4)
+2 2 2 2 2
+The initialization of the second LFSR is given by
+30
+= i
+c x (i)2 (5.5)
+init 2
+i=0
+Using, the Equations (5.2), (5.3) and (5.4) the architecture for
+scrambler is shown in Figure 5.2.
+Figure 5.2 Architecture of LTE scrambler
+The is initialized depending on the different parameters like
+(cid:10)(cid:2)(cid:3)(cid:2)(cid:4)
+physical layer identity, downlink bandwidth configuration, slot number etc.
+
+136
+The initialization sequence for second LFSR for the physical downlink
+channels namely PDSCH, PBCH, PMCH, PDCCH and PCFICH& PHICH are
+defined as
+ n 
+cPDSCH = n 214 +q213 + s 29 + Ncell (5.6)
+
+init RNTI 2 ID
+cPBCH = Ncell (5.7)
+init ID
+ n 
+cPMCH = s 29 + NMBSFN (5.8)
+
+init 2 ID
+ n 
+cPDCCH = s 29 + Ncell (5.9)
+
+init 2 ID
+ n 
+c
+i
+P
+n
+C
+it
+FICH =c
+i
+P
+n
+H
+it
+ICH =
+ 2
+s
+
++1
+
+(2N
+I
+c
+D
+ell +1)29 + N
+I
+c
+D
+ell (5.10)
+where n is the Radio Temporary Network identifier (RTNI) number, q
+RTNI
+refers to the codeword number, n is slot number and Ncellis the physical
+s ID
+layer cell identity. NMBSFN is the MBSFN area identity for PMCH. The
+ID
+maximal length sequences x (n) and x (n)are bit by bit EX-ORed to form
+1 2
+the PRBS. The PRBS is EX-ORed with the data sequence to form the
+scrambled sequence.
+5.2.2 Modulation Mapper
+Four different types of modulation techniques namely Binary Phase
+Shift Keying (BPSK), Quadrature Phase Shift Keying (QPSK), 16-QAM and
+64-QAM are employed in LTE wireless systems. The scrambled data
+sequence is applied to modulation mapper. The input-output (in terms of in-
+phase and Quadrature) of BPSK , QPSK and 16-QAM modulation mappers
+are listed in Table 5.1-5.3.
+
+137
+Table 5.1 BPSK modulation mapper
+(cid:1)
+b(i) In-phase Quadrature
+0 1/ 2 1/ 2
+1 -1/ 2 -1/ 2
+Table 5.2 QPSK modulation mapper
+(cid:1) (cid:1)
+b(i),b(i+1) In-phase Quadrature
+00 1/ 2 1/ 2
+01 1/ 2 -1/ 2
+10 -1/ 2 1/ 2
+11 -1/ 2 -1/ 2
+Table 5.3 16-QAM Modulation mapper
+(cid:1) (cid:1) (cid:1) (cid:1)
+b(i),b(i+1), b(i),b(i+1),
+In-
+(cid:1) (cid:1) phase
+Quadrature
+(cid:1) (cid:1)
+In-phase Quadrature
+b(i+2),b(i+3) b(i+2),b(i+3)
+0000 1 10 1 10 1000 1 10 1 10
+0001 1 10 3 10 1001 1 10 3 10
+0010 3 10 1 10 1010 3 10 1 10
+0011 3 10 3 10 1011 3 10 3 10
+0100 1 10 1 10 1100 1 10 1 10
+0101 1 10 3 10 1101 1 10 3 10
+0110 3 10 1 10 1110 3 10 1 10
+0111 3 10 3 10 1111 3 10 3 10
+The architecture for the implementation of modulation mapper
+involving all the types of modulation in LTE wireless system is shown in
+Figure 5.3.
+
+138
+Figure 5.3 Architecture of modulation mapper
+The multiplexer in the architecture provides the modulation mapper
+output based on the type of modulation. Type of modulation for the physical
+downlink control and data channels and its corresponding control value is
+listed in Table 5.4. For PHICH channel, modulation and scrambling are jointly
+carried out since it combines the signals for 8UEs in a single PHICH group
+using spreading sequences.
+Table 5.4 Description of modulation mapper
+Type of Number of bits
+Channels Control bits
+Modulation to be shifted
+PBCH,PCFICH,PDCCH QPSK 01 1
+QPSK, 16-
+PDSCH,PMCH QAM, 64- 01/10/11 2/4/6
+QAM
+PHICH BPSK 00 1
+For BPSK modulation, the control bits are set as 00 . The shifter
+allows one bit at a time to the multiplexer. Based on the scrambled bit
+( 0 or 1 ), in-phase and quadrature values of the complex modulated symbol
+are provided by the multiplexer using the RAM table.
+
+139
+5.2.3 Layer Mapper
+In LTE, the signals of physical downlink control and data channels
+are transmitted using single/two/four antenna ports from eNodeB. Spatial
+multiplexing or transmit diversity is applied when two/four antenna ports are
+used. In spatial multiplexing the number of layers formed is less than or equal
+to the antenna ports depending on the number of antennas at UE and the
+channel frequency response. In the transmit diversity, the number of layers
+formed is equal to the number of antenna ports. The modulated symbols are
+mapped to one or more layers depending upon the type of transmission mode
+as given in Table 5.5.
+Table 5.5 Layer mapping for single, two and four antenna ports
+No. of Antenna
+Layer Mappingi =0,1,...Mlayer 1
+Layers symb Ports
+1 x(0)(i) = d(0)(i) Port 0
+x(0)(i) = d(0)(2i)
+2 x(1)(i) = d(0)(2i+1) M
+s
+l
+y
+a
+m
+ye
+b
+r = M
+s
+(
+y
+0
+m
+)
+b
+/2, Port 0,1
+i =0,1,...Mlayer 1
+symb
+x(0)(i) = d(0)(4i)
+x(1)(i) = d(0)(4i+1)
+4 Ports 0,1,2,3
+x(2)(i) = d(0)(4i+2) Mlayer = M(0) /4
+symb symb
+x(3)(i) = d(0)(4i+3)
+The realization structure for layer mapper is shown in Figure 5.4.
+The modulated symbol sequence d(0)(i) is provided as input to the layer
+mapper. Depending on the values 01,10 and 11 of Cntrl the modulated
+lm
+symbol sequence d(0)(i)is divided into single sequence of length
+Mlayer = M(0) , two sequences of length Mlayer = M(0) /2 or four sequences
+symb symb symb symb
+of length Mlayer = M(0) /4 respectively. M (0) is the number of symbols in
+symb symb symb
+modulated data sequence.
+
+140
+Figure 5.4 Architecture of layer mapper
+5.2.4 Precoder
+For transmission on a single antenna port, precoding is defined by
+y(p) (i) = x(0) (i), i =0,1,...Mlayer 1, Map = Mlayer (5.11)
+symb symb symb
+Where Map is the number of modulation symbols transmitted per antenna
+symb
+port. For transmission on two antenna ports, the output
+T
+y(i)= y(0) (i)y(1) (i) , i = 0,1,...,Map 1 of the precoding operation is
+ symb
+defined by
+ Re(x(0)(i)) 
+ y(0)(2i) 1 0 j 0 
+
+y(1)(2i)
+
+1
+
+0 1 0 j
+ Re(x(1)(i)) 
+ = (5.12)
+ y(0)(2i+1) 2 0 1 0 j Im(x(0)(i)) 
+
+ y(1)(2i+1) 1 0 j 0 
+Im(x(1)(i)) 
+
+fori =0,1,...Mlayer 1with Map =2Mlayer.
+symb symb symb
+For transmission using four antenna ports, p {0,1,2,3}, the output
+T
+y(i)= y(0) (i)y(1) (i)y(2) (i)y(3) (i) , i = 0,1,...,Map 1 of the precoding
+ symb
+operation is defined by expression
+
+141
+ y(0)(4i) 1 0 0 0 j 0 0 0 
+
+y(1)(4i) 0 0 0 0 0 0 0 0
+
+ y(2)(4i) 0 1 0 0 0 j 0 0 
+
+y(3)(4i)
+
+0 0 0 0 0 0 0 0
+
+ y(0)(4i +1) 0 1 0 0 0 j 0 0 Re(x(0)(i)) 
+
+ y(1)(4i +1) 0 0 0 0 0 0 0 0 Re(x(1)(i)) 
+
+y(2)(4i +1)
+
+1 0 0 0 j 0 0 0
+ Re(x(2)(i)) 
+
+ y(3)(4i +1) 1 0 0 0 0 0 0 0 0 Re(x(3)(i)) 
+=
+ y(0)(4i + 2) 2 0 0 0 0 0 0 0 0 Im(x(0)(i)) 
+
+ y(1)(4i + 2) 0 0 1 0 0 0 j 0 Im(x(1)(i)) 
+
+y(2)(4i + 2) 0 0 0 0 0 0 0 0 Im(x(2)(i))
+
+ y(3)(4i + 2) 0 0 0 1 0 0 0 j Im(x(3)(i)) 
+
+ y(0)(4i + 3) 0 0 0 0 0 0 0 0 
+
+y(1)(4i + 3) 0 0 0 1 0 0 0 j
+
+ y(2)(4i + 3) 0 0 0 0 0 0 0 0 
+
+ y(3)(4i + 3) 0 0 1 0 0 0 j 0 
+ 4Mlayer if M(0) mod4=0
+for i = 0,1,...,Mlayer 1 with Map = symb symb
+symb symb (4M
+s
+la
+ym
+ye
+b
+r) 2 if M(
+sy
+0
+m
+)
+b
+mod4 0
+(5.13)
+The precoding block of one, two and four antennas are as shown in
+Figure 5.5. For single antenna port,
+x(0)(i)is
+directly passed to the output as
+y(0)(i).
+When two antennas are used, data from layer mapper
+x(0)(i)and
+x(1)(i)
+are multiplied with 1/ 2, their real and imaginary parts are separated
+and their signs are changed according to Equation (5.12). Similarly for
+transmission using four antenna ports, the layer mapper outputs
+x(0)(i),
+x(1)(i),x(2)(i),x(3)(i)
+for all the four antennas are precoded and the necessary
+zero padding is done pertaining to Equation (5.13).
+
+142
+Figure 5.5 Precoding structure for single, two or four antennas
+5.2.5 Resource Element Mapper
+Let p represent the antenna port andM ap represent number of
+symb
+modulation symbols to be transmitted in an antenna port. While mapping, the
+control and data channels for each antenna port, the block of complex-valued
+symbols y(p)(0),...,y(p)(Map 1) confirm to the downlink allocation and are
+symb
+mapped in sequence starting with y(p)(0) to REs (k,l). According to the
+precoded control information, data is mapped to the LTE grid structure. This
+grid structure is designed to accommodate all the data and control channel
+
+143
+information. The mapping to REs (k,l) on antenna port 'p' which is not
+reserved for other purposes is in increasing order of the index k over the
+assigned physical resource blocks and then the index l, starting with the first
+slot in a subframe as shown in Figure 5.6.
+Figure 5.6 Realization of mapping to REs module for 1.4MHz
+5.2.6 Baseband OFDM signal generation
+The continuous time signal s(p) (t) on antenna port p in OFDM
+1
+symbol l in a downlink slot is defined by
+ 1
+s(p) (t) = a(p) exp( j2 k f (t N T ))
+1 k( ),l CP,l s
+k= (NDLNRB)/2 
+ RB SC 
+ (NDLNRB)/2 
+ RB SC 
++ a(p) exp( j2 k f (t N T ))
+k(+),l CP,l s
+k=1
+(5.14)
+k( ) = k + (NDLNRB)/2 
+ RB SC 
+for 0 t< (N +N)T where k( ) = k + (NDLNRB)/2 
+CP,l s RB SC 
+and k(+) = k + (NDLNRB)/2 1
+ RB SC 
+
+144
+The variableN equals 2048 for f =15 kHz subcarrier spacing and
+4096 for f =7.5 kHz subcarrier spacing. The number of resource blocks,
+the number of REs and the FFT size in an OFDM symbol for a particular
+bandwidth is given in Table 5.6.
+Table 5.6 Resource Blocks and REs
+Operating No. of resource FFT
+No. of REs
+Bandwidth (MHz) blocks
+NDL
+size
+RB
+1.4 6 72 128
+3 15 180 256
+5 25 300 512
+10 50 600 1024
+15 75 900 1536
+20 100 1200 2048
+5.3 IMPLEMENTATION OF TRANSMITTER SUBMODULES
+OF PCFICH
+The Physical Control Format Indicator Channel (PCFICH) is
+transmitted on the first symbol of every sub-frame carrying the Control
+Format Indicator (CFI) field. The CFI contains a 32 bit code word that
+represents 1, 2, 3 or 4. CFI-4 is meant for future use. The value of the PCFICH
+informs the UE about the number of OFDM symbols used for the transmission
+of PDCCH information in a sub-frame. The general block diagram of the
+transmitter processing for PCFICH is shown in Figure 5.7.
+
+145
+Figure 5.7 OOvveerrvviieeww ooff ttrraannssmmiitttteerr ssttrruuccttuurree ffoorr tthhee PPCFICH
+TThhee CCFFII value is rreepprreesseenntteedd aass 3322 bbiitt bblloocckk ccooddeess aass ggiivveenn iinn
+Table 22..11 iinn cchhaapptteerr 22.. TThheessee bbiittss aarree ssccrraammbblleedd aanndd qquuaaddrraattuurree pphhaassee sshhiifftt
+kkeeyyiinngg ((QQPPSSKK)) mmoodduullaatteedd aanndd aafftteerr llaayyeerr mmaappppiinngg aanndd pprreeccooddiinngg pprroocceessss,, tthhee
+infooorrrmmmaaatttiiiooonnn iiisss mmmaaappppppeeeddd tttooo gggrrriiiddd aaannnddd tttrrraaannnsssmmmiiitttttteeeddd aaasss pppeeerrr LLLTTTEEE ccchhhaaannnnnneeelll ppprrroooccceeessssssiiinnnggg...
+TTThhheee iiinnniiitttiiiaaalll tttiiimmmiiinnnggg ssseeeqqquuueeennnccceeesss ooofff ttthhheee PPPCCCFFFIIICCCHHH rrreeesssooouuurrrccceee bbbllloooccckkksss oooccccccuuupppiiieeeddd iiinnn aaannn
+OOFFDDMM ssyymmbbooll aarree ddeennootteedd bbyy z ,z ,z and z .. IItt ddeeppeennddss oonn tthhee LTE frame
+0 1 2 3
+parameters lliikkee nnuummbbeerr ooff subcarriers in resource
+blockNNRB
+, physical layer
+SSCC
+cell identity Ncell,, ddoowwnnlliinnkk bbaannddwwiiddtthh ccoonnffiigguurraattiioonn NDL. The mathematical
+ID RB
+eexxpprreessssiioonnss ttoo ccaallccuullaattee the initial timing sequences are ggiivveenn bbyy
+z =k (5.15)
+0
+ NDL NRB
+z == k ++ RB . SC (5.16)
+1 2 2
+ 2NDL NRB
+z == k ++ RB . SC (5.17)
+2 2 2
+ 3NDL NRB
+z == k ++ RB . SC (5.18)
+3 2 2
+wwhheerree tthhee aaddddiittiioonnss aarree mmoodduulloo (N RB,N DL)andkk ==(NNRRBB //22))(NNcceellll mmoodd22NNDDLL)
+SC RB SSCC IIDD RRBB
+
+146
+Figure 5.8 AAllggoorriitthhmmiicc ffllooww ooff resource element maappppiinngg module for
+PPCCFFIICCHH
+TThhee aallggoorriitthhmmiicc ffllooww ffoorr rreessoouurrccee eelleemmeenntt mmaappppiinngg ffoorr PPCCFFIICCHH is
+shown in Figure 5.88. The Calculate NDL block provides NDL value based
+RB RB
+on chhaannnneell bbaannddwwiiddtthh. The output of Calculate NDL bblloocckk pprroovviiddeess iinnppuutt ttoo
+RB
+calculate k bbyy tthhee CCAALLCCUULLAATTEE k block using NNcceellll,NNDDLL and NRB as the
+IIDD RRBB SC
+inputs and NDL iiss uused to compute the initial ttiimmiinngg sseeqquueenncceess ooff tthhee
+RB
+ddoowwnnlliinnkk ccoonnttrrooll cchhaannnneell. Thhee iinniittiiaall ttiimmiinngg sseeqquueenncceess ooff PPCCFFIICCHH are
+represented as zz ,,zz ,,zz aannddzz . TThheessee ffoouurr vvaalluueess aarree uusseedd ffoorr mmaappppiinngg aass wweellll
+00 11 22 33
+aass ffoorr ggeenneerraattiinngg ccoonnttrrooll ssiiggnnaallss ffoorr mmaappppiinngg.. TThheerree iiss aa sseeppaarraattee counter k
+wwwhhhiiiccchhh ssstttaaarrrtttsss iiinnncccrrreeemmmeeennntttiiinnnggg fffrrrooommm 000 tttooo ttthhheee nnnuuummmbbbeeerrr ooofff RRREEE uuussseeeddd iiinnn ttthhheee gggrrriiiddd...
+WWhheenneevveerr tthhee rreessoouurrccee eelleemmeenntt ccoouunntt 'k' is equal to z ,, MMAAPPPPIINNGG bblloocckk
+0
+gggeeennneeerrraaattteeesss aaa tttrrriiiggggggeeerrr tttooo aaa cccooouuunnnttteeerrr wwwhhhiiiccchhh gggeeennneeerrraaattteeesss ttthhheee cccooonnntttrrrooolll sssiiigggnnnaaalllsss fffooorrr
+mmaappppiinngg tthhee PPCCFFIICCHH.. AA ccoouunntteerr iiss ssyynntthheessiizzeedd wwhhiicchh iinnccrreemmeennttss wwiitthh z as
+0
+ttthhheee iiinnniiitttiiiaaalll vvvaaallluuueee,,, aaannnddd ttthhheee tttiiimmmiiinnnggg ssseeeqqquuueeennnccceeesss ooofff ttthhheee aaallllll ttthhheee ccchhhaaannnnnneeelllsss iiinnn that
+rreessoouurrccee bblloocckk aarree llooccaatteedd.. WWhheenn tthhee ccoouunntt rreeaacchheess z ,, tthhee ccoouunntteerr iiss rreesseett aanndd
+1
+tthhee pprroocceessss iiss rreeppeeaatteedd ffoorr determining ttiimmiinngg sseeqquueenncceess wwiitthh z and z .
+2 3
+
+147
+Figure 5.9 AAArrrccchhhiiittteeeccctttuuurrreee fffooorrr cccaaalllcccuuulllaaatttiiinnnggg iiinnniiitttiiiaaalll tttiiimmmiiinnnggg ssseeeqqquuueeennnccceeesss ooofff
+PPCCFFIICCHH
+TTThhheee aaarrrccchhhiiittteeeccctttuuurrreee fffooorrr cccooommmpppuuutttiiinnnggg ttthhheee iiinnniiitttiiiaaalll tttiiimmmiiinnnggg ssseeeqqquuueeennnccceeesss fffooorrr
+PPPCCCFFFIIICCCHHH rrreeesssooouuurrrccceee eeellleeemmmeeennnttt mmmaaappppppiiinnnggg iiisss ssshhhooowwwnnn iiinnn FFFiiiggguuurrreee 555...999... TTThhheee ssseeettt ooofff
+Equations (5.15)-((55..1188)) aarree rreeaalliizzeedd bbyy uussiinngg vvaarriioouuss ccoommppoonneennttss lliikkee
+mmmuuullltttiiipppllleeexxxeeerrrsss,,, aaaddddddeeerrrsss aaannnddd mmmuuullltttiiipppllliiieeerrrsss aaannnddd dddiiivvviiidddeeerrrsss iiinnn ttthhheee ppprrrooopppooossseeeddd aaarrrccchhhiiittteeeccctttuuurrreee...
+IInniittiiaallllyy,, tthhee vvaalluuee ooff k is calculated for a given NDL. TThhee mmoodduulluuss ooppeerraattiioonn
+RB
+(Ncell mod2NDL) bbyy uussiinngg ppaarraalllleell ddiivviissiioonn aarrcchhiitteeccttuurree wwhheerree
+ID RB
+the quotient of (NNcceellll /2NNDDLL) iiss oobbttaaiinneedd aanndd tthhee mmoodd vvaalluuee iiss ddeetteerrmmiinneedd aass
+IIDD RRBB
+(dividend - (((qqquuuoootttiiieeennnttt***dddiiivvviiisssooorrr))))))... TTThhheee rrreeesssuuullltttaaannnttt iiisss mmmuuullltttiiipppllliiieeeddd wwwiiittthhh NRB /2 to
+SC
+generate, k . z iiss tthhee vvaalluuee ooff aass ppeerr tthhee EEqquuaattiioonn ((55..1155)).. TThhee vvaalluuee ooff k is
+0
+used to determine z ,z andz uussiinngg tthhee EEqquuaattiioonnss ((55..1166)),, ((55..1177)) aanndd ((55..1188))
+1 2 3
+respectively.
+
+148
+Figure 5.10 AAArrrccchhhiiittteeeccctttuuurrreee fffooorrr gggeeennneeerrraaatttiiinnnggg cccooonnntttrrrooolll sssiiigggnnnaaalllsss ooofff PPPCCCFFFIIICCCHHH
+mmaappppiinngg
+TThhee aarrcchhiitteeccttuurree ffoorr llooccaattiinngg tthhee rreemmaaiinniinngg RREEss of the PCFICH
+cchhaannnneell bbyy uuttiilliizziinngg tthhee iinniittiiaall ttiimmiinngg sseeqquueenncceess (z toz ) iiss shown in Figure
+0 3
+5.10. Here, tthhee ttiimmiinngg sseeqquueenncceess (z ,z ,z andz ) aarree ccoommppaarreedd wwiitthh tthhee
+0 1 2 3
+generic 10 bit rreessoouurrccee eelleemmeenntt ccoouunntteerr k . It is incremmeenntteedd aatt eevveerryy clock
+cycle.. OOnn rreeaacchhiinngg tthhee vvaalluuee eeqquuaall ttoo nnuummbbeerr ooff RREEss ffoorr aa ggiivveenn bandwidth, it
+is reset to 0. AAnnootthheerr 10 bit counter giving output c1 iiss ttrriiggggeerreedd wwiitthh aann
+iinniittiiaall vvaalluuee ooff zzeerroo wwhheenn 'k' is equal to z aanndd iitt iiss iinnccrreemmeenntteedd ttiillll k = z .
+0 1
+Then, c1 iiisss rrreeessseeettt tttooo zzzeeerrrooo aaannnddd ttthhheee ppprrroooccceeessssss iiisss cccooonnntttiiinnnuuueeeddd wwwhhheeennn 'k' reaches z
+2
+and z . TTThhheee aaarrrccchhhiiittteeeccctttuuurrreee fffooorrr mmmaaappppppiiinnnggg ttthhheee dddaaatttaaa eeellleeemmmeeennntttsss ooofff PPPCCCFFFIIICCCHHH oooccccccuuupppiiieeeddd
+3
+iinn aann OOFFDDMM ssyymmbbooll tthhrroouugghh tthhee ggaattee oouuttppuutt iiss sshhoowwnn iinn Figure 5.11. The
+output 'c1' fffrrrooommm ttthhheee cccooouuunnnttteeerrr iiisss uuutttiiillliiizzzeeeddd aaasss ttthhheee iiinnnpppuuuttt tttooo ttthhhiiisss aaarrrccchhhiiittteeeccctttuuurrreee... There
+aarree ttwwoo ppaatttteerrnnss ooff mmaappppiinngg ooff tthhee REs ooff PPCCFFIICCHH.. WWhheennmod(Ncell,3) = 1,
+ID
+ eeennnaaabbbllleee iiisss ssseeettt tttooo 111 aaannnddd ttthhheee ssseeerrriiiaaalll iiinnnpppuuuttt dddaaatttaaa iiisss ssseeennnttt aaasss ttthhheee gggaaattteee ooouuutttpppuuuttt aaattt ttthhheee
+clock pulses whencc11=1, 2, 4 and 5 and ifmmoodd((Ncell,,33)) == 00oorr 22, enable is it
+ID
+ssseeettt tttooo 000 aaannnddd ttthhheee ssseeerrriiiaaalll iiinnnpppuuuttt dddaaatttaaa iiisss ssseeennnttt aaasss ttthhheee gggaaattteee ooouuutttpppuuuttt aaattt ttthhheee cccllloooccckkk pppuuulllssseeesss
+
+149
+wwhheenn cc11==11,, 33,, 44 aanndd 66.. TThhiiss eennttiirree pprroocceessss iiss enabled oonnllyy wwhheenn tthhee vvaarriiaabbllee
+ CTRL signal iiss sseett ttoo 11 as shown in Figure 5.10.
+Figure 5..111 Architecture for mapping to REs ooff PPCCFFIICCHH
+5.4 IIIMMMPPPLLLEEEMMMEEENNNTTTAAATTTIIIOOONNN OOOFFF TTTRRRAAANNNSSSMMMIIITTTTTTEEERRR SSSUUUBBBMMMOOODDDUUULLLEEESSS
+OF PPHHIICCHH
+TTThhheee bbbllloooccckkk dddiiiaaagggrrraaammm fffooorrr ttthhheee PPPHHHIIICCCHHH tttrrraaannnsssmmmiiittt ppprrroooccceeessssssiiinnnggg iiisss ssshhhooowwwnnn iiinnn
+FFFiiiggguuurrreee 555...111222... AAACCCKKK///NNNAAACCCKKK bbbiiittt uuunnndddeeerrrgggoooeeesss rrreeepppeeetttiiitttiiiooonnn cccooodddiiinnnggg,,, BBBPPPSSSKKK mmmoooddduuulllaaatttiiiooonnn,,,
+ssscccrrraaammmbbbllliiinnnggg aaannnddd mmmuuullltttiiipppllliiicccaaatttiiiooonnn wwwiiittthhh sssppprrreeeaaadddiiinnnggg ssseeeqqquuueeennnccceeesss... TTThhheee ccchhhaaannnnnneeelll cccaaarrrrrriiieeesss
+iinnffoorrmmaattiioonn ooff 88 UUEEss iinn 1122 ssuubbccaarrrriieerrss.. IInn LLTE, 2M sspprreeaaddiinngg sseeqquueenncceess aarree
+uusseedd iinn aa PPHHIICCHH ggrroouupp,, wwhheerree M = 44 ffoorr nnoorrmmaall ccyycclliicc pprreeffiixx.. TThhee ffiirrsstt sseett ooff
+
+M sspprreeaaddiinngg sseeqquueenncceess iiss ffoorrmmeedd bbyy 4 4 HHaaddaammaarrdd mmaattrriixx,, aanndd tthhee sseeccoonndd
+sseett ooff 44 sspprreeaaddiinngg sseeqquueennccee iiss iinn qquuaaddrraattuurree ttoo tthhee ffiirrsstt sseett aass lliisstteedd in Table 3.1.
+
+150
+Figure 5.12 Overview of transmitter structure for PHICH
+
+151
+For resource element mapping of PHICH, the number of initial
+timing sequences is determined by the variable m' . It is calculated by using
+NDL and the group factor N , as given by
+RB g
+m'=( N (NDL /8)) 1 (5.20)
+g RB
+The timing sequences to locate the initial REs of the PHICH
+resource blocks are calculated by
+ n 
+ Ncell 1 +m modn ,i =0 
+ ID n 1 
+0
+
+ n n 
+k ji = N I c D ell n 1 +m + 3 1 modn 1 ,i =1 , j =0,1,...,25
+0
+
+ n 2n 
+
+ N I c D ell n 1 0 +m + 3 1 modn 1 ,i = 2 
+(5.21)
+where n denotes the number of resource groups (a resource group is a
+1
+collection of six REs) which are not occupied by PCFICH REs. Assuming the
+value of n to be (n /(n +1)) and by using the value of 'm' and Ncell the
+0 1 1 ID
+value of k is calculated. An algorithmic flow for resource element mapping
+ij
+of PHICH channel is depicted in Figure 5.13. To locate the Resource Element
+Groups (REGs) not occupied by PCFICH, the resource groups occupied by
+PCFICH (r ,r,r andr ) are calculated using the initial timing sequences
+0 1 2 3
+z ,z ,z andz of PCFICH. For the calculation of resource groups mentioned
+0 1 2 3
+above, a resource group count r is generated from the resource element count
+g
+k(r =k%6). The CALCULATE m block parameter required to determine
+g
+the value of 'm ' based on NDL and N as shown in Table 5.7. The initial
+RB g
+timing sequences of PHICH channel with the group factor and number of
+
+152
+downlink resource blocks as inputs used to determine the value of k . The
+ji
+initial timing sequences are calculated using NDL,N ,Ncell,n andn as per
+RB g ID 1 0
+Equation (5.21). The resource group count r and the PCFICH REGs are
+g
+compared and when they are not equal, the REGs that are not occupied by
+PCFICH are counted. The REGs unoccupied by PCFICH and the PHICH
+initial timing sequences are compared and when both are equal, it triggers a
+counter C2 to locate the successive timing sequences of PHICH in a resource
+group. Then, the PHICH information is released through the gate at the
+appropriate PHICH timings.
+Figure 5.13 Algorithmic flow of PHICH resource element mapping
+Table 5.7 Influence of NDL and N on m 
+RB g
+
+m
+Bandwidth
+NDL
+(MHz) RB N =1/6 N =1/2 N =1 N =2
+g g g g
+1.4 6 0 0 0 1
+3 15 0 0 1 3
+5 25 0 1 3 6
+10 50 0 3 6 12
+15 75 0 4 9 18
+20 100 2 6 12 25
+
+153
+The REGs unoccupied by PCFICH are sent to the mapping
+module. Whenever the initial timing sequences of PHICH are equal to the
+PHICH REGs count, a trigger ctrl is sent to the counter which generates the
+control signals for mapping as shown in Figure 5.14. Whenever k equals
+ji
+PHICH resource group count, counter C2 is reset and it is incremented
+otherwise.
+The architecture for mapping the REs of PHICH occupied in an
+OFDM symbol through the gate output is described in the Figure 5.15. The
+output C2from the counter is utilized as the input to this architecture. There
+are two patterns for mapping of the REs of PHICH. Whenmod(Ncell,3) = 1,
+ID
+the serial input data is sent as the gate output at the clock pulses when c =1,
+2
+2,4 and 5, otherwise the serial input data is sent as the gate output at the clock
+pulses when c =1,3,4 and 6. This entire process is started only when the
+2
+variable ctrl or enable is set to 1. The signal ctrl is the signal trigger
+which is derived from Figure 5.14. The resource groups unoccupied by
+PCFICH and PHICH are mapped by the PDCCH.
+
+154
+Figure 5.14 Architecture for generating control signals for PHICH
+Figure 5.15 Architecture for mapping PHICH to REs
+
+155
+5.5 IMPLEMENTATION OF TRANSMITTER SUBMODULES
+OF PDCCH
+The Physical Downlink Control Channel (PDCCH) is used to carry
+the DCI, which contains downlink/uplink scheduling decisions and power-
+control commands. More specifically the DCI includes downlink scheduling
+assignments, PDSCH resource allocation, transport format, HARQ related
+information, and control information related to spatial multiplexing. Each
+PDCCH is transmitted using one or more Control Channel Elements (CCEs)
+and each CCE has 9 REGs. The number of REGs that are not assigned to a
+PCFICH or PHICH is denoted by N . The CCEs available in the system are
+REG
+numbered from 0 to N -1, where N = N /9. The PDCCH supports
+CCE CCE REG
+multiple formats as listed in Table 5.8. Multiple PDCCHs can be transmitted
+in a subframe. The number of CCEs and the corresponding REGs, number of
+PDCCH bits depending upon the DCI format.
+Table 5.8 Formats for PDCCH
+PDCCH No. of No. of No. of PDCCH
+format CCEs REGs bits
+0 1 9 72
+1 2 18 144
+2 4 36 288
+3 8 72 576
+Baseband Transmit Processing at Base
+station eNodeB
+Transmit Diversity . .
+.
+Complex .
+symbols .
+Resource OFDM .
+DCI Scrambler QPSK Layer Precoding Element symbol
+Codeword Modulator Mapping Mapper Generator
+Layers
+Figure 5.16 Overview of transmitter structure for the PDCCH
+
+156
+The overview of the transmitter structure of PDCCH is shown in
+Figure 5.16. Based on the CFI, the PDCCH occupies 1, 2 or 3 OFDM symbols
+in every subframe. The multiplexed block of coded and rate-matched bits are
+scrambled with a cell-specific sequence prior to modulation. The scrambling
+function provides more robustness through inter-cell interference
+randomization. If necessary, null elements are inserted in the block of bits
+prior to scrambling to ensure that the PDCCHs start at the permissible CCE
+positions, and to ensure that the length bit of the scrambled block of bits
+matches the amount of REGs not assigned to the PCFICH or PHICH. The
+block of scrambled bits is modulated using QPSK modulation, resulting in a
+block of complex-valued modulation symbols. The block of modulated
+symbols are further mapped to spatial layers and precoded, yielding the block
+of precoded vectors. The REGs which are occupied by PCFICH and PHICH
+are used by PDCCH.
+5.6 RESULTS AND DISCUSSION
+The transmitter modules for the control channels PCFICH, PHICH
+and PDCCH are simulated using Modelsim Simulation tool and the simulation
+result is shown in Figure 5.17. In the simulation, the clock and reset signals,
+transmit diversity td , physical layer cell identity cellid , bandwidth and
+PHICH group factor 'N ' are used as inputs. Count is the global counter
+g
+based on which row 'k', column l , slot and subframe 's' are counted.
+Physical layer cell identity and 'N ' are chosen as 1, bandwidth is chosen to
+g
+be 1.4 MHz. Hence, 'k' ranges from 0 to 71 (corresponding to 1.4 MHz), 'l'
+varies between 0 and 13, after which slot is incremented after 7 columns and
+'s' is incremented for every 2 slots or 14 columns. Since the synthesis has
+been done for 4 transmit antenna ports, the first 4 PCFICH complex symbols
+are mapped out when 'k'=6,8,9and11. In the waveform at time instance
+126256 ps, resource element (k,l) is (12,1) and it is mapped with PHICH
+
+157
+value. 'k'=12,14,15and17 are mapped with four PHICH REs constituting
+one PHICH resource group (r ). The next 'r ' which is occupied by neither
+g g
+PCFICH nor PHICH, corresponds to PDCCH 'k'=18,20,21and23. The REs
+at 'k'=7,10,13,16and23 are allotted for reference signals or unused by the
+selected antenna port.
+Figure 5.17 Simulation waveform for transmitter part of control channels
+Figure 5.18 Simulation waveform for transmitter part of control
+channels ( bandwidth = 1.4 MHz )
+
+158
+Figure 5.19 Simulation waveform for transmitter part of control
+channels ( bandwidth = 3 MHz )
+Figure 5.20 Simulation waveform for transmitter part of control
+channels ( bandwidth = 5 MHz )
+
+159
+Figure 5.21 Simulation waveform for transmitter part of control
+channels ( bandwidth = 10 MHz )
+Figure 5.22 Simulation waveform for transmitter part of control
+channels ( bandwidth = 15 MHz )
+
+160
+Figure 5.23 Simulation waveform for transmitter part of control channels
+( bandwidth = 20 MHz )
+The simulation waveforms of transmit modules of PCFICH,
+PHICH, PDCCH are shown in Figure 5.18 to Figure 5.23 for operating
+bandwidth of 3 MHz, 5MHz, 10 MHz, 15MHz and 20 MHz respectively. The
+execution time interval marked between the cursor points for input clock
+period of 0.1 picoseconds. In the scrambling module, the value of N =1600.
+c
+The execution cycle requires 'k' clock cycles after scrambling which requires
+N counts for PRBS generation. For the purpose of illustration N is taken as
+c c
+16 in the simulation waveform. Figure 5.18 shows 8.8ns execution time per
+OFDM symbol for 0.1ps clock period. Here, 8.8ns includes 1.6ns for PRBS
+generation and 7.2ns for RE mapping. Similarly the execution times are
+19.6ns, 31.6ns, 61.6ns, 91.6ns, 121.6ns per OFDM symbol at the bandwidths
+of 3MHz, 5MHz, 10MHz, 15MHz and 20 MHz respectively. The increase in
+delay is due to the increase in the number of REs from 72 to 1200. When
+N =1600 in real time, the required number of clock cycles for different
+c
+bandwidths is listed in Table 5.9.
+
+161
+Table 5.9 BBBaaannndddwwwiiidddttthhh aaannnddd sssiiimmmuuulllaaatttiiiooonnn cccllloooccckkk cccyyycccllleeesss fffooorrr tttrrraaannnsssmmmiiitttttteeerrr
+Bandwidth Clock cycles
+(MHz) (N +k)
+c
+1.4 1672
+3 1780
+5 1900
+10 2200
+15 2500
+20 2800
+TTThhheee RRRTTTLLL sssccchhheeemmmaaatttiiiccc ooofff ttthhheee tttrrraaannnsssmmmiiitttttteeerrr mmmoooddduuullleee fffooorrr cccooonnntttrrrooolll ccchhhaaannnnnneeelllsss
+iiss sshhoowwnn iinn FFiigguurree 5.24. It consists of ssccrraammbblliinngg,, mmoodduullaattiioonn,, llaayyeerr mapper,
+pprreeccooddeerr,, rreessoouurrccee eelleemmeenntt mmapper module and 44 aanntteennnnaa ppoorrttss oouuttppuutt for
+PPCCFFIICCHH,, PPHHIICCHH aanndd PPDDCCCCHH.. TThhee ccoonnnneeccttiivviittyy bbeettwweeeenn tthheessee mmoodduulleess are
+aallssoo sshhoowwnn iinn FFiigguurree 55..2244..
+Figure 5.24 RRTTLL sscchheemmaattiicc ffoorr trraannssmmiitttteerr mmoodduullee ffoorr ccoonnttrrooll cchhaannnneellss
+
+162
+TTThhheee tttrrraaannnsssmmmiiitttttteeerrr mmmoooddduuullleee wwwaaasss iiimmmpppllleeemmmeeennnttteeeddd iiinnn xxxccc666vvvlllxxx222444000tttffffff111111555666-1
+ddeevviiccee aanndd tthhee FFiigguurree 5.25 shows the resource utilization bbyy tthhee mmoodduullee in the
+iiimmmpppllleeemmmeeennntttaaatttiiiooonnn... RRReeegggiiisssttteeerrr rrreeeppprrreeessseeennntttsss ttthhheee pppeeerrrccceeennntttaaagggeee ooofff iiinnnttteeerrrnnnaaalll rrreeegggiiisssttteeerrrsss uuussseeeddd
+ffoorr aammoonngg tthhee aavvaaiilable resources in the device. LUT iiss tthhee llooookkuupp ttaabbllee
+wwwhhhiiiccchhh iiisss uuussseeeddd wwwhhhiiillleee uuusssiiinnnggg dddiiissstttrrriiibbbuuuttteeeddd aaarrriiittthhhmmmeeetttiiiccc iiinnn FFFPPPGGGAAA... SSSllliiiccceee iiisss aaa ccceeellllll
+ssstttrrruuuccctttuuurrreee wwwhhhiiiccchhh cccooonnnsssiiissstttsss ooofff fffeeewww LLLUUUTTTsss,,, RRReeegggiiisssttteeerrrsss aaannnddd MMMuuullltttiiipppllleeexxxeeerrrsss... TTThhheee sssllliiiccceeesss
+aaarrreee uuutttiiillliiizzzeeeddd aaaccccccooorrrdddiiinnnggg tttooo ttthhheee lllooogggiiiccc ooofff ttthhheee ppprrrooogggrrraaammm... TTThhheee dddeeevvviiiccceee uses DSP slices
+aallssoo ttoo mmaanniippuullaattee tthhee RE mapping mmoodduullee.. TThhee nnuummbbeerr ooff IIOOss ddeeppeennddss oonn
+ttthhheee nnnuuummmbbbeeerrr ooofff bbbiiitttsss ooofff iiinnnpppuuuttt aaannnddd ooouuutttpppuuuttt llliiinnneeesss... CCCllloooccckkksss aaannnddd bbbuuuffffffeeerrrsss rrreeeqqquuuiiirrreee 111888
+ppeerrcceenntt ooff tthhee aavvaaiillaabbllee BBUUFFGG..
+FFiigguurree 5.25 IImmpplleemmeenntteedd rreessoouurrccee uuttiilliizzaattiioonn ggrraapphh
+The vvviiieeewww ooofff iiimmmpppllleeemmmeeennnttteeeddd dddeeevvviiiccceee dddeeesssiiigggnnn iiinnn ttthhheee VVViiirrrttteeexxx 666 dddeeevvviiiccceee fffooorrr
+ttthhheee cccooonnntttrrrooolll ccchhhaaannnnnneeelllsss ooofff tttrrraaannnsssmmmiiitttttteeerrr mmmoooddduuullleee iiinnn ttthhheee FFFPPPGGGAAA eeedddiiitttooorrr iiisss ssshhhooowwwnnn
+Figure 5.26.
+AAAccccccooorrrdddiiinnnggg tttooo ttthhheee tttiiimmmiiinnnggg rrreeepppooorrrttt gggeeennneeerrraaattteeeddd iiinnn XXXiiillliiinnnxxx PPPlllaaannnAAAhhheeeaaaddd tttoooooolll,,,
+tthhee ssyynntthheessiizzeedd mmoodduullee wwoorrkkss wwiitthh aa mmiinniimmuumm ppeerriioodd ooff 44..333344nnss ((MMaaxxiimmuumm
+FFFrrreeeqqquuueeennncccyyy iiisss 222333000...777333000MMMHHHzzz)))... LLLeeeaaakkkaaagggeee pppooowwweeerrr iiisss dddooommmiiinnnaaannnttt aaannnddd iiittt aaammmooouuunnntttsss tttooo
+3.422 Watts.
+
+163
+Figure 5.26 Implemented device design in FPGA editor
+5.7 PROPOSED ARCHITECTURES FOR PHYSICAL CHANNEL
+PROCESSING
+5.7.1 Transmitter Architectures using Multirate Processing
+The transmitter architecture using Multirate processing technique is
+shown in Figure 5.27. It consists of standard modules set comprising of the
+channel processing steps such as scrambling, modulation, layer mapping and
+precoding for transmitter. Considering the bandwidth of 1.4 MHz, the standard
+modules are constructed for 36 set and 24 set for PBCH, PDSCH and PMCH
+channels, as 20 set for PDCCH, as 16 set for PCFICH and 12 set for PHICH
+channels. These sets are synthesized depending on the number of REs to be
+fixed in the grid.
+
+164
+Figure 5.27 Multirate processing architecture of transmitter
+The Table 5.10 depicts the number of scrambling bits generated
+based on the column values for each of the channels for 1.4 MHz bandwidth.
+The number of REs is 72. 'l' represents the column value of the LTE grid.
+When
+'l'=0,
+12 REs of PHICH, 16 REs of PCFICH and 20 REs of PDCCH
+are required. For
+'l'=1,2,3
+72 REs of PDCCH is required. These are
+generated from the 36 set standard module. When 'l' value is 1 then
+frequency for the processing of the standard module gets doubled thus
+generates the 72 REs for the same grid clock cycle. As the column value
+changes, the standard base modules undergo multirate processing in order to
+obtain the respective number of REs and provide the same to the Mapping to
+Resource Element processing. This has been represented in table as
+Frequency Up-Conversion (FUC).
+
+165
+Table 5.10 Scrambling using multirate processing
+Channel Modulation Number of Scrambling Bits
+96 for 48 REs
+144 for 72 REs
+QPSK (l =4,7,11) FUC=1
+(l =5,6,8,9,10,12,13), FUC=2
+192 for 48 REs 288 for 72 REs
+PDSCH 16QAM (l =4,7,11), FUC=1 (l =5,6,8,9,10,12,13), FUC=2
+288 for 48 REs 432 for 72 REs
+64QAM (l =4,7,11), FUC=1 (l =5,6,8,9,10,12,13), FUC=2
+96 for 48 REs 144 for 72 REs
+PBCH QPSK (l =7,8), FUC=1 (l =9.10), FUC=2
+40 for 20 REs 144 for 72 REs
+PDCCH QPSK (l=0), FUC=2 (l =1,2,3), FUC=2
+144 for 72 REs (s=mbsfn; l =2 to 13) FUC=2
+QPSK
+288 for 72 REs (s=mbsfn; l =2 to 13) FUC=2
+16QAM
+PMCH
+4 32 for 72 REs (s=mbsfn; l =2 to 13) FUC=2
+64QAM
+32 for 16 REs (l =0) FUC=1
+PCFICH QPSK
+12 for 12 REs (l =0) FUC=1
+PHICH BPSK
+When FUC is 1, rate of operation of the standard set module has no
+change. When FUC is 2, rate of operation of the standard set module gets
+doubled. The normal clock speed is given for the LTE resource element
+mapping. For 0th subframe, when l = 4, 11 PDSCH channel occupies 48 REs
+and for l =12, 13 PDSCH channel occupies 72REs in the grid. For other
+subframes, PDSCH requires 48REs for l =4,7,11 and 72REs for
+l =5,6,8,9,10,12,13. PBCH channel requires 48 REs for 'l'=7, 8 and for
+'l'=9,
+10 it requires 72 REs. PBCH occupies only the first subframe of every
+frame. For s=mbsfn the entire subframe is occupied by PMCH channel except
+'l'= 0 and 1l and requires 72 REs for 'l'= 2 to 13. This sort of multirate
+processing could be extended for other bandwidths.
+
+166
+5.7.2 Transmitter Architectures using parallel Processing
+The parallel processing method architecture for transmitter modules
+is shown in Figure 5.28 the number of hardware lines purely depends on the
+type of channel, transmit diversity and modulation. Based on the modulation
+and transmitter diversity the number of scrambling bits to be generated varies.
+Table 5.11 depicts the number of scrambling bits generated and the number of
+hardware lines for 1.4 MHz bandwidth. Since PCFICH employs QPSK
+modulation, it requires 16/32/64 scrambling bits in 1/2/4 layers and
+accommodate 16 hardware lines to bring the output in parallel . The PHICH
+employs BPSK modulation for 1 bit and it requires 12 hardware lines.
+PDCCH employs QPSK modulation where the maximum number of bits
+generated is 72/144/288 for 1/2/4 layers and the maximum number of
+hardware lines is 72. Similarly the hardware lines required to execute the
+transmit channel processing for other channels are also given in Table 5.11.
+The hardware lines implemented are considered to the maximum REs required
+for one column in the LTE grid for the specific channel.
+Figure 5.28 Parallel processing architecture of transmitter
+
+167
+Table 5.11 Number of scrambling bits for parallel processing at 1.4 MHz
+bandwidth
+Type of No. of No. of REs
+Channel Layers
+Modulation scrambling bits (hardware lines )
+PBCH QPSK 1/2/4 72/144/288 72
+PDSCH QPSK 72/144/288 72
+16 QAM 1/2/4 288/576/1152
+64 QAM 432/864/1728
+PMCH QPSK 1(fourth 144 72
+16QAM antenna) 288
+64 QAM 576
+PCFICH QPSK 1/2/4 64 16
+PDCCH QPSK 1/2/4 72/144/288 72
+PHICH BPSK 1/2/4 1 only 12
+5.7.3 Transmitter Architectures using Reconfiguration Techniques
+The system model for the Partial Reconfiguration (PR) of PHICH
+transmitter is shown in Figure 5.29. The system design is divided into static
+logic and reconfigurable logic. The functionality of the static logic does not
+change during operation. The static logic contains the repetition coder,
+modulator, orthogonal cover assignment, scrambler and resource element
+mapping modules. In PR transmitter design, 4 modes of reconfigurable
+module are single antenna port at both eNodeB and UE, single antenna at
+eNodeB and 2 antenna ports at UE, two antenna ports with Space Frequency
+Block Code (SFBC) at base station and one/two antenna ports at UE. Using
+PR technique, flexibility of the hardware modifies the system functionality
+and it is reconfigured for one of the four diversities.
+Based on diversity selection, layer mapped output from 1 or 2
+layers are precoded for specific diversity. Finally, precoded output from
+dynamic region is mapped to the REs of LTE grid. The configuration Bit files
+are converted into SystemACE File format and it is stored in the Compact
+Flash (CF) memory. Maximum of 8 Configuration images are stored in CF
+memory with 8 configuration address. During system run time, diversity
+
+168
+selection signal is used as input for configuration address selection. The
+modules for single antenna at eNodeB and UE(SATSAR), single antenna at
+eNodeB and two at UE (SATMAR), two antennas at eNodeB and single at UE
+(MATSAR), two antennas at eNodeB and UE(MATMAR) are stored in CF. It
+is observed that reconfiguration time is shorter for partial bitstream.
+Figure 5.29 Hardware setup for implementation of PR transmitter
+5.7.3.1 Simulation and Implementation Results
+The simulation waveforms of PHICH transmitter is shown in
+Figure 5.30. The PHICH channel transmitter with LTE specifications of
+Frequency: 1.4 MHz, Physical Layer Cell ID: 1, PHICH Ng factor: 1.
+Modulated signal assigned by orthogonal cover, and the scrambling output
+given the Reconfiguration modules. The precoded output from Dynamic
+module, for the given specifications PHICH information must be released at
+k =12,14,15,17 that is first resource group of PHICH). PDCCH. clk and
+ rst represent the clock input and a reset input. The variables z ,z ,z andz
+0 1 2 3
+represent the initial timing sequences of PCFICH. The variables
+ k01 , k02 , k03 represent the initial timing sequences of PHICH such that
+the variable phich represents the PHICH mapping gate output which releases
+
+169
+one PHICH group each when phich_count encounters the value of k01=1 ,
+ k02=3 , k03=6 .
+Figure 5.30 Simulation wave for PHICH transmitter
+Implementation results of direct and PR method of PHICH
+transmitter are summarized in Table 5.12. It is observed that PR
+implementation requires less resources compared to the direct implementation.
+Partial bitstream size increases the flexibility to configure the specific
+diversity of PHICH transmitter. Partial bitstream size for layer mapping
+module and precoding module is 151KB, 323 KB. Base design configuration
+bitstream size is 9017 KB. Reconfiguration values are calculated for 200MHz
+system speed of Virtex 6 FPGA, and the measured values are given in Table
+5.13. It satisfies the LTE time constraints. One useful symbol length without
+cyclic prefix of single column in LTE grid is 66.7 s. The values in the
+reconfiguration table satisfy the LTE grid Time constraint. The PR
+architecture can also reduce the reconfiguration time. The full bit stream is
+9017 KB, while the partial bit stream is 151KB and 323KB for reconfiguration
+module. Since the size of the bit stream is directly proportional to the number
+
+170
+of resources being configured, partial reconfiguration utilizes a smaller bit
+stream than a full bit stream for the FPGA.
+Table 5.12 Performance of partial reconfiguration method
+Resources (in %) Max
+Speed
+Delay /
+Method Diversity LUT Registers Slice DSP (MHz)
+clk(ns)
+Direct Single configuration 5 3 7 1 4.3340 230.730
+Single antenna at
+3 1 6 1 4.9720 201.126
+eNodeB and UE
+Single antenna at
+eNodeB and two 3 1 6 1 4.9720 201.126
+PR antennas UE
+Two antennas at
+eNodeB and single 4 1 5 1 5.0579 197.707
+antennas UE
+Two antennas at
+4 1 5 1 5.0579 197.707
+eNodeB and UE
+Table 5.13 Reconfiguration and processing time of PHICH transmitter
+on xc6vlx240tff1156-1 device
+Reconfiguration Processing Total time
+From RM To RM
+time(ns) time (ns) taken(ns)
+Single antenna Single antenna
+at eNodeB and at eNodeB and
+20 5.3870 25.3870
+UE two antennas
+UE
+Two antenna at
+eNodeB and
+35 5.3870 40.3870
+single antenna
+at UE
+Two antenna at
+eNodeB and 35 5.3870 40.3870
+UE
+Single antenna Single antenna
+at eNodeB and at eNodeB and 35 5.3870 40.3870
+two antennas UE
+UE Two antenna at
+eNodeB and
+20 5.3870 25.3870
+single antenna
+at UE
+
+171
+Two antenna at
+eNodeB and 35 5.3870 40.3870
+UE
+Two antenna at Single antenna
+eNodeB and at eNodeB and 35 5.3870 40.3870
+single antenna UE
+at UE Single antenna
+at eNodeB and
+35 5.3870 40.3870
+two antennas
+UE
+Two antenna at
+eNodeB and 20 5.3870 25.3870
+UE
+Two antenna at Single antenna
+eNodeB and at eNodeB and 35 5.3870 40.3870
+UE UE
+Single antenna
+at eNodeB and
+35 5.3870 40.3870
+two antennas
+UE
+Two antenna at
+eNodeB and
+35 5.3870 40.3870
+single antenna
+at UE
+5.8 PERFORMANCE OF THE PROPOSED TRANSMITTER
+STRUCTURE
+The baseband transmitter processing chain is an important part of
+the entire transmission system which involves digital processing prior to the
+OFDM and RF signal generation. The design and implementation of the
+hardware architecture for the same and its effective timing utilization
+complying with the LTE timing constraints is an indispensable work for the
+real time realization of the LTE transmitter. The combined architecture of
+control channel transmitter which is adaptive to LTE bandwidth ranging from
+1.4 to 20 MHz is designed and synthesized. The minimum clock period for the
+proposed architecture is found to be 4.334ns from the timing synthesis report.
+
+172
+The subcarrier spacing is thus equal to the per-subcarrier
+modulation rate 1/T . The OFDM symbol duration is defined as T =T +T ,
+u s u cp
+where T is the cyclic prefix or the guard interval. According to LTE
+cp
+specifications, a subcarrier spacing of 15 kHz corresponds to a useful OFDM
+symbol time T
+u
+which is (1/subcarrier spacing) 66.7 s. The overall OFDM
+symbol time consists of useful OFDM symbol time plus cyclic prefix time T
+cp
+(4.7 s for normal cyclic prefix).With normal cyclic prefix the whole OFDM
+symbol time is 71.4 s. The LTE processing chain must satisfy this timing
+constraint. The number of subcarriers together with the subcarrier spacing
+determines the overall transmission bandwidth of the OFDM signal. Based on
+the synthesis, minimum time period obtained is used to estimate the time
+utilized by the hardware to verify that it requires minimum fraction of the
+OFDM symbol timing for the execution.
+Table 5.14 shows the percentage of LTE timing utilization for the
+different bandwidths. The number of subcarriers 'k' varies with bandwidth.
+The transmit channel processing steps, scrambling, modulation mapping, layer
+mapping, precoding and Mapping to RE together require k 4.334 ns to
+generate OFDM symbol (one column in resource grid). The total time could
+be calculated by including N =1600 required for pseudo random sequence
+c
+generation during the scrambling process. The fraction of the total time taken
+(T ) within the OFDM time constraint (T ) gives the percentage of time
+max u
+utilized by the hardware.
+
+173
+Table 5.14 Maximum time utilization per OFDM symbol
+Delay one
+percentage
+OFDM
+Maximum Total of LTE
+No. of symbol
+Bandwidth OFDM time taken time
+subcarriers after
+(MHz) T =(N +k)*4.334 utilization
+(k) mapping max c
+ns (T /T )
+=(4.334 * max u
+%
+k) ns
+1.4 72 312.048 7246.448 10.86
+3 180 780.12 7714.52 11.56
+5 300 1300.2 8234.6 12.34
+10 600 2600.4 9534.8 14.29
+15 900 3900.6 10835 16.24
+20 1200 5200.8 12135.2 18.18
+The performance of the proposed architectures namely direct
+method, multirate processing, parallel processing and reconfiguration methods
+are compared for the processing delay in Table 5.15. The parallel processing
+takes less amount of processing time when compared to all other methods but
+it takes the maximum REs as shown in Table 5.16. Multirate timing is less
+than the direct timing. The number of registers and LUTs used are more in
+multirate method. If this utilization is reduced then the multirate processing
+would be better option than other architectures.
+Table 5.15 Performance analysis of processing delay
+Multirate Parallel
+Operating No. of Direct Reconfiguration
+processing processing
+bandwidth resource method Time
+Approach Approach
+(MHz) element (4.334 ns) (5.387ns)
+(3.942ns) (1.234 ns)
+1.4 72 312.048 283.824 88.848 387.36
+3 180 780.12 709.56 222.12 968.4
+5 300 1300.2 1182.6 370.2 1614
+10 600 2600.4 2365.2 740.4 3228
+15 900 3900.6 3547.8 1110.6 4842
+20 1200 5200.8 4730.4 1480.8 6456
+
+174
+Table 5.16 Performance analysis of resource utilization
+Parallel
+Direct Multirate
+processing Reconfiguration
+Resources method processing
+Approach (5.387ns)
+(4.334ns) Approach(3.942ns)
+(1.234 ns)
+Registers 9430 28083 39553 5835
+LUT 8668 37609 52193 6077
+DSP 3 4 7 3
+BUFG 6 4 16 6
+5.9 SUMMARY
+The transmitter modules for PCFICH, PHICH, PDCCH are
+realized in the Virtex 6 FPGA device. The modules of physical channel
+processing namely scrambling, modulation mapping, layer mapping,
+precoding and resource element mapping realized as arithmetic logic blocks.
+Architectures based on multirate, parallel and reconfiguration methods were
+proposed and implemented in FPGA. The performance of the proposed
+methods of implementation is analyzed in terms of resource utilization and
+timing constraints. The parallel processing approach consumes more resource
+but it has less delay.The multirate processing method consumes medium
+resource with medium delay. Hence at present, multirate processing is found
+to be suitable. In reconfiguration method, though it cosumes less resource,
+delay is more for higher bandwidth. In future, using high speed processing
+hardware, reconfiguration method would be more suitable.

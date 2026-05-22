@@ -1,0 +1,341 @@
+109
+CHAPTER 9
+LabVIEW BASED REMOTE MONITORING SYSTEM
+9.1 SCHEMATIC OF REMOTE MONITORING SYSTEM
+Intensive development of the information systems which are based
+on the internet and web-technologies creates the possibility to access to these
+systems from any place in the world. Therefore development of web-based
+measurement and control system is a hot research topic. Most of the internet
+based condition monitoring systems use client/server architecture. It is a
+conventional and scalable architecture, whereby server acts to serve client
+when there is a request. In this architecture, the processes requiring the
+majority of the computing horsepower were put on the server and the user
+interface and less processor-intensive processes were put on the client.
+The general configuration of a remote monitoring scheme is
+depicted in Figure 9.1. The typical operating steps are:
+ The client accesses a dedicated server through a defined
+connection.
+ The server decodes client s request and sends the proper
+commands to the measurement instrumentation by means of a
+standard communication protocol (IEEE 488, RS 232, USB)
+and a software running on it.
+ The software has to be capable of managing the
+communication according to the standard.
+
+110
+ Server receives the measurement results.
+ Server finally forwards results to the client.
+Figure 9.1 General schematic of a remote monitoring system
+Figure 9.2 shows the overall structure of the pollution severity
+remote monitoring system. Leakage current is the important parameter
+measured from the tower insulator. It is then processed in the data acquisition
+system and stored in the server. Server performs the LC time-frequency
+domain analysis, extracts important features from the LC data and performs
+clustering using data mining techniques. The client will have the access to
+the data in the server through internet protocols of LabVIEW software.
+Figure 9.2 Overall structure of the proposed remote monitoring system
+
+111
+Figure 9.3 shows the overall flowchart of the remote monitoring
+system implemented using LabVIEW internet protocols. In this work, TCP/IP
+protocol is implemented in the LabVIEW software to connect the main server
+terminal and client A terminal. Client 'B' terminal can be connected with
+client A terminal through web server configuration mode developed in the
+LabVIEW software. Main server terminal performs all the operations of LC
+data such as feature extraction and clustering and then indicates the pollution
+level through a pollution severity meter. Client 'A' terminal will have the
+access to the pollution severity meter readings from main server. Client 'B'
+terminal can view the front panel of client 'A' through web server protocol.
+Figure 9.3 Overall flowchart of the remote monitoring system
+implemented using LabVIEW internet protocols
+9.2 DEVELOPMENT OF TCP BASED MONITORING SYSTEM
+IN LabVIEW
+In the present work, TCP/IP and http web server configuration, are
+implemented in LabVIEW software. The techniques presented in this work
+
+112
+are usually indicated as VI-based solutions, since both the server and client
+applications are developed in LabVIEW environment. VI-based techniques
+allow an easier implementation and more flexibility, but impose a specific
+version of LabVIEW Run Time engine (LRT) to be installed on client
+computer. VI Server and TCP VI tools of LabVIEW environment are used in
+the present work. The major advantage of LabVIEW based software is that
+the already developed sub-VI can be used directly in developing the internet
+based pollution monitoring system, therefore, the development speed can be
+enhanced.
+VI server is a LabVIEW add-on that allows the easy building of
+client-server applications over TCP/IP for networked computers. A dialog
+box of VI server configuration allows the developer to enable the server and
+set its properties such as port number and TCP/IP access privileges needed for
+security. Client and server can reliably exchange data and results only if a
+proper synchronization has been realized between their programs. Major
+benefit of TCP/IP is the security of client-server sessions; generally only
+authorized users have, in fact, client applications and host name or IP address
+of server machine. Moreover, these technologies allow exploiting
+communication ports different from port 80, employed by HTTP
+communication (communication port in client and server program has
+obviously to be the same). It provides error detection and ensures that data
+arrive in order and without duplication. For these reasons, TCP has been
+adopted in the present work and it is one of the best choices for network
+applications. TCP is a connection-based protocol, which means that sites must
+establish a connection before transferring data. A connection is made by
+seeking a specified address to establish a connection or to wait for an
+incoming connection. The address and port number at that address must be
+specified. TCP permits multiple, simultaneous connections. The TCP-based
+pollution monitoring system can be implemented by using the functions
+
+113
+provided by LabVIEW. TCP is a reliable and connection-based protocol and
+is available on all platforms of LabVIEW. Figure 9.4 shows the flowchart of
+the server program using TCP/IP developed in this work.
+Start
+Initialize acquire waveform VI
+Activate the TCP connection with client
+A
+Set the channel number in DAQ
+Read LC data from DAQ card
+Feature extraction and data mining
+clustering
+Send LC data to client A through TCP/IP
+Send pollution severity to client A through TCP/IP
+No
+Reading data from
+channel completely ?
+Yes
+No
+Disconnect TCP/IP
+Stop
+Figure 9.4 Flowchart of the server program using TCP/IP
+
+114
+Figure 9.5 shows the VI coding developed for the server program
+using TCP/IP functions of the LabVIEW. TCP Open VI is used to actively
+establish a connection with a specific address and port. When the connection
+is successful, the function returns a network connection refnum that
+uniquely identifies the connection. TCP Listen VI is used to wait for an
+incoming connection. The TCP Listen VI function creates a listener and
+ wait for an accepted TCP connection at a specified port. When a connection
+is established, the TCP Read and TCP Write VIs are used to read and write
+data to the remote application. After data transmitting, the TCP Close VI is
+used to close the connection to the remote application. In this work, TCP
+based pollution severity monitoring system was developed by integrating
+these TCP VIs. The only thing needed for the client system is the LabVIEW
+run-time engine. It works under all operating systems on which LabVIEW
+runs.
+Figure 9.5 GUI coding of server program developed using TCP/IP
+The major function of the server PC is to collect the waveform data
+from the data acquisition card and process the signal using advanced data
+mining techniques. Then it sends the data to the client 'A' for remote
+
+115
+monitoring application. In client 'A' (remote PC), it receives the waveform
+data from the server, and analyze the trend followed by leakage current and
+its features instantly. Its flowchart is shown in figure 9.6.
+Start
+Initialize TCP/IP connection with server
+Initialize the local variables in the client
+Set number of reading data = N
+Receive data from server N=N-1
+Display LC waveform data
+Display LCpeak trend data
+Display pollution severity
+meter
+No
+All data read from
+channel completely ?
+Yes
+No
+Disconnect TCP/IP
+Yes
+Stop
+Figure 9.6 Flow chart of the client 'A' programming
+
+116
+The GUI coding developed for the client 'A' program using the
+LabVIEW TCP/IP functions are shown in Figure 9.7. TCP Read VIs are used
+to read the leakage current waveform data sent by the server once the
+connection is established between server and client 'A'. Once all the data from
+the server is read, the client 'A' program will calculate the harmonic
+characteristics of leakage current data of the transmission line insulator and it
+will predict the pollution severity of the insulator based on the characteristic
+features of the leakage current signal.
+Figure 9.7 GUI coding of client 'A' program developed using TCP/IP
+9.3 DEVELOPMENT OF WEB SERVER BASED MONITORING
+SYSTEM
+LabVIEW web server is a tool provided with LabVIEW
+environment; it allows, by means of web publishing tool, to build HTML
+pages with embedded dynamic images (plug-in) of VIs. The web server has
+obviously to be enabled and properly configured. The required information
+consists of the list of allowed users, the list of denied users and the visible
+VIs. When client accesses the HTML page, he sees the front panel of the VI
+during its execution and can require the VI control in order to change program
+
+117
+inputs. If another client is controlling the VI at the same time, user is queued;
+if this is the case, the client operating the VI maintains its control only for a
+fixed time, set by web server developer.
+Advantages of using web server are:
+ Published pages are dynamic
+ Web Server includes itself a queue procedure
+ Web Server is the most straight forward way to publish
+previously developed LabVIEW applications
+However, users have to download LabVIEW run time engine in
+order to see the plug in.
+ Web server configuration tool can be used to enable or disable
+the LabVIEW web server. The tool can specify a port to use for http normally
+port 80 and enable or disable the log file. The tool can also set the web server
+time-out, which has a default of 60 secs, and specify the LabVIEW web
+server root directory. The Web server: Visible VIs tool is accessed from the
+tools menu in LabVIEW. This specifies the VIs that will be visible for remote
+viewing and the control time limit for each VI. The control time limit is
+defaulted to 300 secs and this is the time limit the client has to continue to
+monitor and access the remote site.
+The Web Server: Browser Access tool configures the browser to
+allow viewing and controlling access completely. These options can be
+applied to a specific computer name or IP address. A VI can prompt for a user
+name and password and look up access times in a database to determine
+whether to allow access to the remote panel. The client 'B' program is
+developed using the web server configuration of the LabVIEW software. The
+
+118
+flow chart of the client 'B' program is shown in Figure 9.8. In client 'B', it
+views the pollution severity analysis results same as client 'A' by the web site
+(internet explorer) simultaneously.
+Figure 9.8 Flowchart of the Client 'B' programming
+In summary, the above described solutions allow exchange of live
+data between client and server; this feature makes them particularly attractive
+for real-time remote monitoring applications.
+
+119
+9.4 FRONT PANEL OF SERVER PC IMPLEMENTED IN
+LabVIEW
+The complete pollution severity monitoring system has been
+developed using LabVIEW software. Figure 9.9 shows the developed VI
+panel of server which consists of leakage current capture and leakage current
+analysis module. The graphical user interface developed in LabVIEW
+displays the acquired leakage current waveforms in the front panel of the
+server program. LC capture module is developed with control over leakage
+current signal parameters such as time scale, magnitude scale, sampling
+frequency and no. of samples of each signal. Also, it is possible to set the
+number of signals to be captured at a particular time using the acquisition
+settings. LC analysis module consists of both time and frequency domain
+analysis of LC signals. In this work, both time and frequency characteristics
+of the LC signals are mainly used as a measure to predict pollution severity of
+transmission line. Since the NI DAS and LabVIEW software has the facility
+to capture and analyze a set of data at a particular time, signals are captured
+continuously and stored in PC for further processing.
+Figure 9.9 VI front panel of server developed in LabVIEW
+
+120
+In the server side, the TCP Listen VI function is used to wait for a
+connection. The port, which is the same port as that of the client is attempting
+to access, must be specified. In the present work, port number 2055 and time
+out limit of 5 seconds are set initially. The server will send data to the
+specified TCP port once the connection has been detected. The software
+program is developed in such a way that the numeric leakage current data and
+pollution severity meter readings are cast into string data and sent via TCP
+Write. Two TCP write functions are used in the server program. The first TCP
+Write sets the amount of data to send and second TCP Write sends the data.
+Error checking the loop will stop the loop if a connection error occurs. TCP
+Close function closes the connection once the waveform data has been sent.
+The FFT frequency domain analysis panel developed in this project
+is shown in Figure 9.10. It is designed in such a way to view the trend
+followed by the harmonic/fundamental ratios, THD value and FFT plot. In
+this window, it is also possible to track the FFT plot of individual leakage
+current signals.
+Figure 9.10 VI front panel of FFT frequency domain analysis
+
+121
+Figure 9.11 shows the wavelet transform analysis panel developed
+in this work. In this window, it is possible to select the type of wavelet filter
+and the number of level of decomposition of leakage current signal. It also
+shows the standard deviation plot of wavelet decomposition of leakage
+current signal. Processed results are sent to pollution severity meter, which
+indicates the surface pollution condition.
+Figure 9.11 VI front panel of wavelet transform analysis
+9.5 FRONT PANEL OF CLIENT 'A' PC IMPLEMENTED IN
+LabVIEW
+The free LabVIEW run-time engine must be installed on the client
+computer to operate a LabVIEW program using remote panels. Figure 9.12
+shows the VI panel developed for the client 'A' side control. The client 'A'
+side VI panel shows both leakage current waveform and individual signal rms
+value. In the client 'A' side, TCP Open function is used to open connection
+with port and specified IP address of server. The data will be read at the
+specified port using the TCP Read function. Two TCP Read functions are
+used in the client side. First TCP Read acquires the size of the data and the
+second TCP Read reads the data and passes it to the waveform chart. Error
+checking in the loop will stop the loop if a connection error occurs. TCP
+
+122
+Close function is used to close the connection when the reading procedure is
+done.
+Figure 9.12 VI front panel of client A
+9.6 WEB SERVER CONNECTION OF CLIENT 'B' & CLIENT
+'A' IMPLEMENTED IN LabVIEW
+Figure 9.13 shows the web publishing tool to display the VI front
+Panel in client B. LabVIEW web publishing tool was used to set the
+computer at client 'A' allowing client 'B' to access the GUI from any remote
+location on the web. The number of clients gaining access to the GUI could
+be set by assigning a list of IP (Internet Protocol) numbers or leaving the
+control open to any number of clients. The GUI could be observed by many
+clients, but only one web client could exert control over the web-page display
+at any one time. The client 'A' has priority over any other web client in
+gaining control, so it could request and have control back at any time.
+
+123
+Figure 9.13 Web publishing tool to display front panel in client B
+The client 'A' could also lock up the page-accessing at any time, so
+client 'B' is not able to control the display until this lock is released.
+Moreover, the GUI settings and LabVIEW code were password protected,
+thus no one without proper authorization could observe or alter the settings
+and the code. The URL was created to access this page from a browser. While
+accessing this page from the internet explorer, the URL path should be
+included with the client A's IP address.
+The graphical user interface developed in this project is fully
+accessible and controllable through the Internet. This means that the operating
+personnel at the receiving end could set the controls, the alarm limits, and
+threshold values. LabVIEW Web Publishing Tool was used to set the
+computer at the substation location as a server allowing web clients (operator
+at anywhere in the world) to access the server s GUI from any remote
+location on the web.
+
+124
+9.7 POLLUTION SEVERITY MONITORING METER
+Figure 9.14 shows the developed VI panel of the pollution severity
+meter. The user in client PC can input the server IP address and port
+configurations and then connect to server PC. After successful connection,
+client PC user can get the pollution severity analysis results. The pollution
+severity meter will show the surface pollution condition report as no
+pollution, lightly polluted, moderately polluted or heavily polluted. In this
+work, the pollution severity meter is made available in both server and client
+side.
+Figure 9.14 LabVIEW VI panel of pollution severity meter
+The proposed remote pollution severity monitoring system under
+on line real-time control via TCP/IP and web server was implemented
+successfully in the laboratory. Reported results show that the developed
+internet-based system can effectively realize the real-time remote pollution
+severity monitoring of outdoor transmission line insulators. Since the web
+based monitoring system has been developed using LabVIEW software, it is
+highly user friendly and faster one. In order to validate the pollution severity
+
+125
+monitoring system developed in this work, HFCT was installed in a 110 kV
+power transmission line tower (as shown in Figure 9.15) located in the coastal
+area. NI data acquisition system collected the LC data from the HFCT and
+data was processed in the laptop. The processed data in the laptop was
+accessed from a remote substation PC using the LabVIEW web server
+configuration.
+Figure 9.15 Photograph of the monitoring system located in a 110 kV
+transmission tower
+Proposed pollution monitoring system developed using LabVIEW
+software, can be operated even by a substation operator without much
+knowledge in the signal processing techniques. This system can be
+implemented for online real time measurements using advanced embedded
+processor boards permanently installed in the tower and it will be useful for
+electricity boards and power utilities. Storage and retrieval of data is much
+faster and easier in LabVIEW based system. This prototype model can be
+extended for online condition monitoring of the power transmission line
+insulators from the substation itself.
+9.8 CONCLUSION
+In this chapter, development of LabVIEW based remote pollution
+monitoring system using TCP/IP and web publishing tool are discussed.

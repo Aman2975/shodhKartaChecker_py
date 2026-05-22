@@ -1,0 +1,428 @@
+38
+CHAPTER 3
+SELECTIVE ADDRESS ALLOCATOR CONFIGURATION
+PROTOCOL (SAACP)
+3.1 INTRODUCTION
+The heterogeneity, multi-interfaces, extreme resource constraints
+and miniaturization of the nodes participating in multiple networks affect the
+autoconfiguration schemes. The significant roles of resource utilization
+caused by multiple communications, and its challenges to autoconfiguration
+have not drawn attention. A few autoconfiguration schemes that fulfil the
+characteristic requirements of autoconfiguration, employ allocator selection
+based on address space availability, cluster head, gateway connectivity, etc.
+Technological developments introduced multi-interfaces for devices to
+participate and communicate in multiple networks (Blanchet & Seite 2010).
+The multi-interface nodes differ from single interface nodes in various aspects
+listed below:
+(cid:120) The multi-interface nodes can be either IPv4 or IPv6
+compliant or both.
+(cid:120) The multi-interface node can be configured with more than
+one IP address excluding the loopback or link-local address.
+(cid:120) The interfaces in the node may be logical, virtual or physical.
+
+39
+(cid:120) The nodes can communicate using multi-interface IP address
+simultaneously and independently.
+(cid:120) The packet scheduling and forwarding through the interfaces
+are interdependent based on the service load of the node.
+T h e multi-interface mobile nodes have interfaces configured to
+participate in different networks or same network. Hence the performance of
+the node is degraded when it participates in multiple networks
+simultaneously. The resource utilizations in these nodes are higher when
+compared to the single interface nodes. These existing autoconfiguration
+schemes are targeted on single interface architectures and are empirical and
+heuristic for multi-interface architectures.
+Based on the resource level of nodes, the nodes in MANET
+applications are classified into three types (Bormann et al 2013): The class 0
+nodes are very resource constrained and simple sensor nodes. The class 1
+nodes have 10 kB of RAM memory and 100 kB of flash memory. The class 2
+nodes possess 50 kB of RAM memory and 250 kB of flash memory. Often
+the nodes in the network may not have the ability to dynamically allocate or
+configure IP addresses due to multi-interface communication or lack of
+embedded resources. The survey by Teemu et al (2013) also states that the
+existing autoconfiguration protocols have failed to address resource
+constraints.
+The existing autoconfiguration scheme called DAACP (Sonia et al
+2010) handled node failures caused by resource starvation, mobility, network
+merging and partitioning, etc. The DAACP scheme selected an allocator
+(called as configuring node or agent node) based on the analysis of the
+configuration parameters namely node state, address space and network
+identifier. The allocator with large address space is considered to be the best
+
+40
+allocator in the existing scheme. Hence the scheme did not perform well in
+networks with resource constrained nodes. Addressing those issues faced in
+the autoconfiguration of resource constrained nodes, the Selective Address
+Allocator Configuration Protocol (SAACP) is proposed in this chapter.
+3.2 PROPOSED WORK
+The SAACP scheme proposed in this chapter presents an efficient
+autoconfiguration scheme for resource constrained MANETs. The SAACP
+scheme uses a novel cross layer approach for the selection of specilaized
+nodes called allocators. The scheme assumes all the nodes in network support
+multi-interfaces and pursue operations based on its architecture. The SAACP
+scheme highlights the benefits of analyzing more node performance factors
+other than using only address space to evaluate the resource constraints of the
+nodes during autoconfiguration. Hence the resource constrained nodes are
+isolated from being selected as allocators during autoconfiguration, thereby
+reducing the risk of address allocation failures.
+The SAACP is designed to introduce new interfaces, which collect
+information from non-adjacent interfaces of different layers of TCP/IP stack
+without disturbing their functionality. The SAACP selects allocator based on
+the node s resource utilization information collected from different layers.
+A weighing algorithm is used in this selection of allocators, by extracting the
+node performance parameters. This method of allocator selection based on the
+weighing algorithm ensures faster and reliable servicing of packets without
+queuing delay and packet drops. Hence the scheme guarantees service
+responsiveness and continuity of the autoconfiguration scheme in resource
+constrained environments.
+
+41
+3.2.1 Cross Layer Design
+The SAACP is a loosely coupled cross layer approach which
+exchanges the information between different TCP/IP layers for selection and
+initiation of the packet flow to an allocator. The interdependence of the
+various layers throughout the communication is exploited in the cross layer
+design. The SAACP protocol is designed to introduce new interfaces that
+collect information for analyzing the node performance and selection of
+allocators. This information on the performance parameters at different layers
+enhances the preciseness of the node performance status, and hence the
+scheme relies on multiple layer information. The interdependence of the
+various layers used in the cross layer design of SAACP is shown in
+Figure 3.1.
+Figure 3.1 Cross layer design
+
+42
+The link layer and the transport layer in the stack exchanges
+information to analyze the node performance and sent information to the
+network layer. The network layer embeds the collected information in the
+reply packet and initiates the flow to the configuring node. At the receiving
+end analyzing the information sent by the neighbor nodes, the configuring
+node calculates the weightage for each node based on its resource level and
+construct the allocator list. As soon as the allocator list is constructed, the
+protocol initiates the packet flow to the first node in the allocator list
+concluding it as a node with excess resource.
+3.2.2 Node Architecture
+The scheme considers MANET with multi-interface node
+population and Figure 3.2 presents the architecture of multi-interface nodes.
+The packets forwarded through the conforming channel of each interface are
+encoded and decoded depending upon the technique employed in the physical
+layer. Each interface possesses a separate queue to enqueue and dequeue the
+incoming and outgoing packets of the node. The routing agent multiplexes or
+demultiplexes the interface address in the packets passing through the interface.
+The module in SAACP called software defined flow control extracts the node
+performance parameters and regulates the embedded routing agent to select the
+allocator based on weighing algorithm. The transport layer analyzes the packets
+to understand the type of traffic. Based on the type of traffic, the packets are
+delivered at concerned ports of the application level user interfaces.
+
+43
+Figure 3.2 Node architecture
+3.2.3 Weighing Algorithm
+The algorithm uses varying scale of the six node parameters such as
+neighbor node density, forwarding delay of the node, service load on the
+node, free address space in the node, residual power of the node, and node
+speed to evaluate the performance of the mobile node and normalized before
+calculating the overall weight of all allocators. The parameters used in the
+proposed scheme are an extension of metric used in a leader selection
+algorithm (Safdar & Sasase 2009). There are two techniques used for
+normalization, namely efficiency criteria and cost criteria. The formula for
+calculating normalized parameters of efficiency and cost criteria is given in
+Equation (3.1). For efficiency criteria, the maximum values are considered as
+the best, whereas the minimum values are assumed to be the best for cost
+criteria.
+(cid:173) a (cid:16)amin (cid:189)
+xy y
+(cid:176) (cid:176)
+(cid:176)amax (cid:16)amin(cid:176)
+Value (cid:32) (cid:174) y y (cid:190) (3.1)
+xy amax (cid:16)a
+(cid:176) y xy (cid:176)
+(cid:176)amax (cid:16)amin(cid:176)
+(cid:175) y y (cid:191)
+
+44
+The Value represents the normalized value of the yth resource of
+xy
+the neighbor node x. The a min and a max represent the minimum and
+y y
+maximum values of the yth resource of the neighbor node respectively.
+Similarly, a is the actual value of the yth resource of the neighbor node x.
+xy
+The overall weight of the node is calculated using Equation (3.2).
+n
+(cid:166)W Value
+y xy
+(3.2)
+W (v)(cid:32) y(cid:32)1
+i d (v)(cid:14)1
+x
+where n denotes the maximum number of node performance parameters, W
+y
+represents the weightage declared for each parameter used in this
+implementation and are given in Table 3.1. These weightage declared for the
+performance parameters can be changed based upon the application of
+MANETs. The value d(x,v) represents the distance of neighbor x from the
+requestor node v. To signify the parameter hop-distance as a main factor and
+to improve the contrast of weightage even when the distance is 1-hop extra
+the denominator, hop-distance is increased by 1. So as the distance increases,
+the overall weightage of the node decreases.
+Table 3.1 Weightage of node performance parameters
+Parameter Weightage
+Neighbor node density 0.25
+Forwarding delay of the node 0.2
+Service load of the node 0.2
+Free address space in the node 0.175
+Residual power of the node 0.125
+Node speed 0.05
+
+45
+3.2.4 Allocator Selection
+The selection of allocator based on the weighing algorithm is
+discussed in Figure 3.3. The SAACP in requestor node uses the weighing
+algorithm and performs the allocator selection by constructing the allocator
+list. The information on performance advertised by the neighbor nodes is
+analyzed by the requestor node to construct an Allocator List (AL). An
+example of the AL* constructed by a new node is given in Table 3.2. The
+nodes are listed in the descending order of the weightage and the SAACP
+selects the first allocator in the list and initiates the address request.
+Input: Parameters y{6}={hop_count, neighbor_density, addressbuffer_size,
+service_load, residual_ power, node_speed and forwarding_delay},
+Configuration_timer CT, n n = Node with nodeid i and j (where i,
+i, j
+j=1,2,3, .. n).
+Output: Allocator_list, Shortlisted_allocators{M}, Selected_allocator,
+Allocated_IPaddress
+Process: Allocator selection
+Requestor Node sends DHCPv6_Solicitation message to the 1-hop and 2-hop
+neighbors
+if (addressbuffer_size (cid:143) NULL) then the node sends DHCPv6_Advertisement
+message
+Requestor node starts constructing the Allocator_list.
+for each ni Allocator_list
+for (parameter y {a}/ a=0; a<6; a++)
+Calculate the efficiency and cost criteria of each parameter
+Normalize the parameter values and find the total weightage W(n)
+Figure 3.3 Algorithm for allocator selection
+
+46
+if W(n) >=threshold then
+i
+Add n to Shortlisted_allocators {M}
+i
+else
+Reject ni
+endif
+Sort the allocator based on the descending order of weightage and build the
+Shortlisted_allocators {M}
+if ni Shortlisted_allocators {M}
+Select the first node in the Shortlisted_allocators {M} as allocator
+Send DHCPv6_Request message
+endif
+Start the Configuration timer CT
+if (current time <= CT)
+if the requestor receives DHCPv6_Reply message from then allocator
+Configure the interface with the Allocated _IPaddress
+else
+Send another DHCPv6_Request to the next node n where n
+j, j
+Shortlisted_allocators {M}
+Figure 3.3 (Continued)
+
+47
+Table 3.2 Allocator list
+Free
+Service Residual
+Neighbor Forwarding Address Speed
+Node load Power Hops Weightage
+density delay(ms) space (m/s)
+(packets/s) (Joules)
+(kB)
+24 3 1.2 100 75 3.84 2 1 17.35
+63 4 1.7 150 45 3.43 2 2 11.06
+15 4 2.1 200 55 2.45 5 2 9.64
+AL* The values used for constructing the AL are assumed based on
+comparison with real time values and can be varied based on applications.
+3.2.5 Message Exchanges
+The nodes entering the network send an RS message to understand
+the network prefix of the network and the router nodes respond to RA
+messages. The M and O flags in RA messages are set to 1 to inform nodes to
+acquire IP addresses from allocators. The requestor node multicasts the
+DHCP Version 6 (DHCPv6) Solicitation message to find the allocators in the
+network. The allocators with free IP addresses in its address space replies
+with DHCPv6 Advertisement message. On receiving the replies, the SAACP
+in requestor node uses weighing algorithm and selects a replied node as its
+allocator. The requestor node initiates a DHCPv6 Request message to the
+selected allocator and receives a DHCPv6 Reply message as a response. The
+requestor node accepts the allocated IP address and advertises the joining in
+the network. Figure 3.4 shows the message exchanges of the scheme.
+
+48
+Figure 3.4 Sequence flow diagram of SAACP scheme
+3.2.6 Handling Uncertainties
+(cid:120) Network Initialization: When a node enters a network, it sends
+RS message and if the node does not receive any reply until
+the configuration timer expires, it assumes that it is the first
+node in the network and initiates network formation. The node
+self-generates an IP address and an address buffer space to
+distribute addresses to the nodes joining the network. The
+node starts acting as the router node as well as the DHCPv6
+server to the new nodes. Following the scheme, the new nodes
+entering the MANET multicast RS messages and receive
+responses from the preconfigured nodes.
+
+49
+(cid:120) Address Space Initialization and Regeneration: The number of
+addresses in the distributed address space b , reduces on each
+allocation and a new sequence of addresses will be
+regenerated when the addresses in b are emptied. The keys are
+distributed to all the allocator nodes in MANETs and are
+exchanged during the allocation process. The same keys act as
+the seed for the address generation in the address space too.
+For example, if a node x is given a key k for the
+communication in MANETs, the address space is generated
+using the function given below. The A(t) is the attempt for the
+address buffer generation and Node address is the permanent
+IP address of the node.
+) (3.3)
+(cid:120) Network Merging and Partitioning: When a network merging
+or partitioning occurs, the node detects it by the neighbor
+discovery process. The neighbor discovery process occurs at
+regular intervals to update the neighbor list of all the nodes.
+When a node receives the Neighbor discovery messages from
+another network prefix, it suspects a network merging or
+partitioning and starts sending RS message. The RA messages
+received are analyzed to match the network prefix with its
+own address prefix. If there is a mismatch, the nodes start
+checking the neighbor node density of all of the nodes in both
+prefixes and the network with the least number of nodes is
+reconfigured.
+(cid:120) Node departure: When a node leaves a network without any
+intimation regarding its departure, it is sensed during the
+neighbor discovery process. If a node departs, the neighbor
+
+50
+node density of the nodes adjacent to the departed node is
+updated. No address recovery mechanism is used in this
+scheme to avoid the packet flooding in the network.
+3.3 PERFORMANCE EVALUATION
+The performance of the SAACP autoconfiguration scheme was
+evaluated using Network Simulator-2 (NS-2). The scheme was compared with
+an appreciable stateful scheme called Distributed address autoconfiguration
+protocol (DAACP) (Sonia et al 2010). The message formats used for the
+simulation were structured as directed in the Generalized MANET
+Packet/Message Format (Clausen et al 2009).
+3.3.1 Simulation Environment
+The simulation parameters used for the simulations are given in
+Table 3.3. The simulation was carried out for a duration of 50 seconds and the
+results obtained were averaged over 50 runs by using different seeds. The
+arrivals and departures were simulated as independent procedures at regular
+intervals. The time interval between the messages was set to 0.15 seconds.
+Table 3.3 Simulation parameters
+Simulation area 1250 m x 1250 m
+Number of nodes 50-250 (variable)
+Mobility Model Random way point
+MAC Model IEEE 802.11
+Transmission Range 250 m
+Node mobility 10 m/s
+Protocol SAACP, DAACP
+
+51
+3.3.2 Performance Metrics
+The following performance metrics were used to evaluate the
+SAACP and DAACP schemes. These are chosen to evaluate the efiiciency in
+addition to the effectiveness of the protocols.
+(cid:120) Protocol overhead: The total number of control and
+maintenance packet exchanges in the network.
+(cid:120) Address acquisition delay: The time taken by the scheme to
+configure a node interface with an allocated IP address.
+(cid:120) Packet loss: The total numbers of control and maintenance
+packets dropped during the packet exchanges of the scheme.
+(cid:120) Successful allocation ratio: It is the ratio of the number of
+successful IP addresses allocated to the total number of IP
+address requested at a varying population of resource
+constrained nodes.
+3.3.3 Simulation Results and Analysis
+Extensive simulations are performed to verify and to validate the
+effectiveness of SAACP. The performance of the SAACP scheme was
+compared with the existing DAACP scheme by varying the node population.
+The simulated results were analyzed in the given section.
+Protocol Overhead: The impact of node population over the protocol
+overhead has been plotted in Figure 3.5. The results show that in SAACP, the
+protocol overhead increases with the node population. The SAACP incurs an
+average of 47.61% less overhead packets when compared with DAACP. The
+
+52
+periodic maintenance packets and the packet exchanges for address retrieval
+contribute more overhead in DAACP. From the results, it can be concluded
+that SAACP implies very less protocol overhead when compared with
+DAACP.
+Figure 3.5 Protocol overhead as a function of node population
+Address Acquisition Delay: The time taken by the node to configure its
+interface with addresses using the SAACP and DAACP was evaluated using
+simulations. The results plotted in Figure 3.6 show that the address
+acquisition time increases as the number of the nodes in the network
+increases. The average address acquisition time taken by the SAACP is 21.3%
+less when compared with the DAACP. The SAACP selects the best allocator
+node using the weighing algorithm and requests for an IP address. Since the
+request packets are quickly serviced by the allocator node with sufficient
+resources, the packets are not dropped and the time-outs are prevented.
+
+53
+Figure 3.6 Address acquisition delay as a function of node population
+Packet Loss: The packet losses during the message exchanges of the SAACP
+and DAACP were evaluated and plotted as a graph shown in Figure 3.7. The
+results show that the packet loss of SAACP is 39.66% less compared with the
+DAACP scheme. The allocator selection using weighing algorithm reduces
+the chances of packet drops and avoids retransmission of messages in
+SAACP. Moreover the total number of control and maintenance packets in
+SAACP is comparatively less and hence packet losses are low.
+Figure 3.7 Packet loss as a function of node population
+
+54
+Successful allocation ratio: The performance impact of the varying
+population of the resource starved nodes on the total number of nodes and the
+allocation ratio was evaluated for both the schemes and plotted in Figure 3.8
+and Figure 3.9. The histograms show that when the number of resource
+starved nodes increases, the performance of the DAACP scheme is highly
+deteriorated compared with the SAACP. The successful allocation ratio in
+both the schemes drastically decreases with the increase in population of
+resource constrained nodes in the network. But since SAACP selects the
+efficient allocator that are reliable and do not fail, they perform well even in
+high resource constrained networks. The results show that SAACP performs
+67% more successful allocations, even when the network is populated with
+80% of resource starved nodes. Thus SAACP outperforms DAACP with high
+successful allocation ratio.
+Figure 3.8 Successful allocation ratio in SAACP scheme as a function
+of resource constrained node population
+
+55
+Figure 3.9 Successful allocation ratio in DAACP scheme as a function
+of resource constrained node population
+3.4 SUMMARY
+SAACP is a stateful autoconfiguration scheme for resource
+constrained MANETs. The existing autoconfiguration schemes are mostly
+empirical and heuristic for multi-interface and resource constrained
+environment. The SAACP is a loosely coupled cross layer approach with a
+design framework extending from MAC to transport layer of the network
+stack. The scheme highlights the benefits of analyzing node performance
+information gathered from different layers for allocators selection. The
+scheme renders autoconfiguration by validating and comparing the node
+performance and constructing an allocator list. The weighing algorithm
+ensures an ordered allocator list based on the node performance and avoids
+the address allocation failure by isolating resource constrained nodes during
+allocator selection. Hence SAACP ensures high service responsiveness and
+availability during autoconfiguration in resource constrained networks. The
+
+56
+performance of the scheme has been evaluated and compared with an existing
+scheme using simulation.
+The simulation results show that SAACP incurs an average of
+47.61% less overhead packet compared with the existing DAACP scheme.
+Similarly packet loss of SAACP is 39.66% less compared with DAACP
+scheme. The average address acquisition time taken by the SAACP is 21.3%
+less compared with the DAACP. The SAACP accomplishes 67% more
+successful allocation, even when the network is populated with 80% of
+resource starved nodes. Hence, the results prove that SAACP is autonomous,
+decentralized and incurs less communication overhead. The SAACP
+outperforms the existing scheme even at high node population and resource
+constraints.

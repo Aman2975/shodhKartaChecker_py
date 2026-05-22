@@ -1,0 +1,1348 @@
+Chapter 6
+Validation of Fractional Order Controller
+6.1 Introduction
+The main component in underwater vehicle is a thruster, because of which the various
+missions are undertaken by AUV. Typical AUVs are used for longer missions with
+four control surfaces, with propeller at the stern. The depth of the vehicle is adjusted
+by controlling thrust force. A typical AUV has four actuators to control it in vertical
+and horizontal planes. To maintain particular depth with proper thrust, minimum speed
+has to be maintained; otherwise the vehicle becomes unstable [108]. The position
+control, power consumption, wear and tear of propulsion system decides the operation
+and performance of AUV. To maintain the survey efficiency and low speed control for
+maneuvering capabilities robust control algorithm is always required. Hence the main
+aim of study is to model, simulate and control of thruster of an AUV.
+Here the fractional order controller is developed for thruster system of AUV. This
+controller is suitable for disturbed environmental conditions and variations in the
+temperature. Most AUVs are propeller driven and are fitted with propeller which is
+driven by motor. Two experimental set ups are developed, one is for speed control of
+thruster and the other one is for the depth control of thruster.
+The speed of the thruster is tested at different water levels applying fractional order
+controller and the changes in pressure of water column are monitored. Artificial
+disturbance is created with compressed air in water and performance of controller is
+observed. Effect of temperature on thruster speed is also observed using ice cold water.
+Another experimental set up is developed to control the depth of AUV. Different
+reference depths are tested applying fractional order controller. Disturbance is created
+artificially and performance of controller is observed.
+6.2 Modeling of Thruster
+A thruster is an electromechanical device with motor and propeller, which generates
+thrust to move the underwater vehicle. The thruster modeling and simulation is
+important in AUV, from practical modeling point of view [109]. In AUV thrusters are
+generally propeller driven by DC motors. Hence thrust force is affected by motor,
+propeller and hydrodynamics. Performance of AUV depends on different components
+in its propulsion system. To enhance the performance of propulsion system one must
+106
+
+understand the individual component and its characteristics and its interaction with
+each other [110]. Fig. 6.1 shows the block diagram of basic propulsion system.
+
+ Motor 
+Controller Propeller &
+ With 
+
+Shaft
+Tacho
+Thruster speed (n)
+Fig.6.1 Block Diagram of Basic Propulsion System
+ is reference thrust, is controller torque, is motor torque, is controlled
+
+motor torque, is motor propeller torque, is actual thrust and is motor shaft
+
+speed.
+6.2.1 Controller
+It is the micro controller used to control the current of the DC motor. The torque of DC
+motor is controlled by controlling its armature current. This controller is designed
+using Arduino microcontroller with LM 298 motor driver. The output of tacho motor is
+shifted using level shifter circuit. This is explained in detail in section 6.7.1.2.
+6.2.2 D. C. Motor
+DC motor is used to drive the propeller of AUV thruster. The thrust or torque is
+controlled by motor current to control the speed of motor for commanded torque. DC
+motor and its speed controller in closed loop system is an equivalent first order system.
+From Fig. 6.1
+ = 1/ ( ) (6.1)
+
+ is motor torque, is motor time constant and is torque commanded from
+
+controller.
+ = 2 (6.2)
+
+ is motor power, is motor torque and is motor speed. As per the requirement
+
+of thrust DC motor is selected. For the experimental set up 12V, 2A PMDC motor with
+tacho generator is used for driving the designed propeller.
+107
+
+6.2.3 Propeller and Shaft
+The actual propeller thrust and actual torque depend on many parameters.
+
+ = ( , , ) (6.3)
+ , 
+ = ( , , ) (6.4)
+ , 
+ Propeller state variables like pitch ratio, advance velocity. is propeller
+
+geometry i.e. propeller diameter, number of blades. For experimental set up propeller
+with fixed pitch is considered. & are functions of propeller characteristics, motor
+
+model, shaft dynamics and is water density. If the density of water is , D as
+diameter of propeller and as shaft speed, then & are as under:
+
+ = 4 2 (6.5)
+
+ = 5 2 (6.6)
+
+ & are thrust and torque coefficients, accounting the losses in thrust and torque.
+
+The power consumption in propeller is: [111]
+ = 2 = 2 5 3 (6.7)
+
+The thrust and torque coefficients can be written as:
+ = / 4 2 (6.8)
+
+ = / 5 2 (6.9)
+
+With no losses the nominal values of thrust, torque and power are , , and
+
+nominal thrust, torque coefficients are , . Hence neglecting losses actual thrust,
+ 0 0
+torque and power can be written as:
+ = 4 2 (6.10)
+ 0
+ = 5 2 (6.11)
+ 0
+ = 2 5 3 (6.12)
+ 0
+108
+
+For selected PMDC motor different propeller designs were considered and open water
+tests were carried out for getting maximum thrust from the motor. Propeller with
+following dimensions has given optimum results.
+Propeller Diameter: 70mm
+No of Blades: 3
+Pitch Angle: 30 
+Pitch Ratio: 0.5
+The shaft dynamics also affects on propeller torque. Equation of propeller torque can
+be written as :
+ = ( ) (6.13)
+
+ is motor torque at the propeller shaft, is shaft inertia, is angular velocity of
+
+shaft and ( ) is shaft friction. Low inertia shaft is used on PMDC motor.
+
+6.2.4 Thruster model and controller design
+Thruster model is designed with simulink using conventional PID and Fractional order
+PID controller. Thruster is modelled with first order motor dynamic model.
+Fig. 6.2 Thruster model for constant thrust
+Here thrust is , is torque and is a reference thrust. The gains of PID
+
+controller are adjusted for ideal response with reference thrust equal to 12. The step
+response is as shown in Fig.6.3. Similarly the gain values of FOPID controller are
+adjusted for optimum response. It is shown in Fig.6.4. It is observed that overshoot in
+fractional order controller is on lower side as compared to conventional PID controller.
+109
+
+14
+12
+10
+m
+-N 8
+n
+i
+ts
+u 6
+rh
+T
+4
+2
+0
+0 2 4 6 8 10
+Time in sec
+Fig.6.3 Thrust control using PID controller
+14
+12
+10
+m
+N 8
+n
+i
+ts
+u
+rh 6
+T
+4
+2
+0
+0 1 2 3 4 5 6 7 8 9 10
+Time in sec
+Fig.6.4 Thrust control using FOPID controller
+6.2.5 First Order Plus Time Delay Model (FOPTD)
+For systems with unknown dynamic behavior reduced order modeling is preferred.
+From the set of input and output experimental data model is predicted. Then the
+transfer function of system is obtained in the form of FOPTD.
+First Order Plus Time Delay (FOPTD) = (6.14)
+ +1
+Here is dead time and is time constant of the system. In many real nonlinear
+systems the order of system is high and in such cases integer order reduced model with
+FOPTD technique may give error in modeling. In such cases the designed controller
+for the closed loop system cannot give satisfactory results. Therefore FO technique is
+110
+
+used for model reduction as well as in controller design of that model. Reduced order
+model involving fractional calculus makes controller designer s task easier [112]. In
+robust control applications generally state space reduction techniques are preferred.
+Here Ziegler-Nichol s open loop step response method is used for estimating FOPTD
+model of thruster [113] [114]. Fractional Order modeling and to design fractional order
+controller CRONE Toolbox and NInteger Toolbox can be used from MATLAB
+[115].Here a system is considered with significant delay in input and output. Ideal
+transfer function is not known but experimental data from a step input is available.
+Using FOMCON toolbox the system identification is done and controller is designed
+using optimization.
+6.3 Approximation Methods in Fractional Order Control
+Practically Fractional order element is approximated for higher order system which has
+constant phase margin over selected frequency range. Several iterative techniques are
+used for approximation. Oustaloup s method, Refined Oustaloup s method, Carlson s
+method are some of them. Here 4th order Oustaloup s approximation method is used
+[116].
+Oustaloup s Method: This is common method used for approximation within selected
+frequency range. Suppose required frequency range is ( , ) and gain is K, then the
+
+function can be written as:
+ = + + (6.15)
+
+ + 
+
+Here gain, poles and zeros are as under:
+ + +1/2(1+ )
+ = 2 +1 (6.16)
+
+ + +1/2(1 )
+ = 2 +1 (6.17)
+
+ = (6.18)
+
+6.4 Frequency Response of Reduced Order FOPTD Model with FOPID
+Controller
+The fractional PID controller is given by:
+111
+
+ = + 1 + (6.19)
+
+As per frequency domain design of Monje [117], if is a function of system then
+for selected FOPID, the open loop system is given by:
+ = ( )
+To meet above equation phase margin is as under:
+arg [ ] = [ ( )] (6.20)
+= + 
+
+For Iso damping property of FOPID controller it is written as:
+
+ = 0 (6.21)
+
+ & are gain cross over frequency and phase. Gain margin for FOPTD model can
+
+be given as:
+ = (6.22)
+
+ +1
+
+= [cos + ] (6.23)
+ +1
+ -system gain
+L-dead time
+T- Time constant
+Gain and Phase margins for FOPTD model can be derived as:
+
+ = (6.24)
+ 1+( )2
+= tan 1[( )] (6.25)
+Non integer FOPTD model is given by:
+ 1 = (6.26)
+ ( ) +1
+112
+
+Gain and Phase margins for non integer FOPTD model is :
+ 1 = (6.27)
+
+(1+ )2+( + )2
+2 2
+
+arg 1 = tan 1[( 2 )] (6.28)
+ 1+ 
+2
+Here tuning of conventional PID controller is done using iopid_tune tool and then
+FOPID is tuned using fpid_optim tool. [118]
+6.5 Fractional order Controller Design
+3000
+2500
+2000
+d
+e e1500
+p
+S
+1000
+500
+0
+0 10 20 30 40 50
+Time in Seconds
+Fig. 6.5 step experiment data for FOPTD
+The system is identified from experimental data obtained in Fig. 6.5 and fractional
+order identification tool from fractional order tool box. From the transient response,
+the system can be described by first order model with gain close to 5.5. Additionally
+the delay is observed and is close to 13 seconds. Thus the initial guess model is:
+ = 5.5 13 . (6.29)
+(27 +1)
+Here fractional order PID controller is to be designed from above experimental data.
+The thruster model is considered as first order plus time delay model, therefore the
+controller structure is considered using Smith predictor. The basic Smith Predictor is
+given in Fig.6.6.
+113
+
+r e u y
+ ( ) ( ) 
+ ( )
+
+Fig. 6.6 Basic structure of Smith Predictor Control
+r- Reference input
+u-Control input
+y- Output
+ ( )-Primary controller
+ ( )- Rational function characterizing delay free system
+e- Error
+ -Positive constant for time delay
+ ( ), Nominal values of 
+Here initially the PID controller is formulated, then using optimization of controller
+gains and deciding orders of integrator and differentiators, fractional order controller is
+obtained. This is in Smith Predictor form. The conventional PID controller is tuned
+with FOPTD model using FOMCON identification graphical tool and gains of
+controller are obtained.
+The PID controller parameters = 0.08295, = 0.0047, = 0.5126.
+
+6.5.1 Fractional order controller optimization
+Here Simulink is used for application of fractional order controller. The design of
+fractional order controller is done through FOPID optimization tool, called fpid_optim
+tool. With initial approximated model doing several iterations the system is identified
+as:
+ = 5.4946 12.9871 (6.30)
+26.789 +1
+114
+
+Now the design of fractional order controller is carried out. This is in two parts, one is
+to formulate integer order PID controller and second is to optimize the parameters of
+obtained controller using Smith Predictor method [119]. This is shown in Fig. 6.7
+After several iterations optimized FOPID controller is obtained as:
+ = 3.3957+ 0.095765 +0.1427 0.88 (6.31)
+ 0.9887
+The parameter values are obtained as:
+ = 3.4, = 0.095, = 0.1, = 0.88, = 0.98, N=5
+
+6.6 Simulation results and discussions
+Designed fractional order controller and PID controller are simulated with FOPTD
+model and reduced order FOPTD model in Simulink. Simulation is done using unit
+step input.
+6.6.1 PID controller
+Designed PID controller is applied to FOPTD model of thruster and simulation is
+carried out
+1.4
+1.2 Unit step i/p
+Depth o/p
+1
+tu
+p0.8
+tu
+o
+h
+tp0.6
+e
+D
+0.4
+0.2
+0
+0 10 20 30 40 50
+Time in sec
+Fig.6.7 PID controller to FOPTD model of thruster
+115
+
+Bode Diagram for PID Controller
+20
+PID Controller
+0
+)g -20
+e
+d (
+e
+-40
+sa
+h P-60
+;
+)B
+d
+-80
+0
+(
+e
+d u-45
+tin
+g
+a M-90
+-135
+-180
+10-3 10-2 10-1 100 101
+Frequency (rad/s)
+Fig.6.8 Bode plot for PID controller
+The step response of PID controller shows overshoot in Fig. 6.7, which reduces
+stability of controller. In Fig.6.8 Bode plot of PID controller is shown wherein narrow
+phase margin is observed and which reduces the flexibility of controller.
+6.6.2 FOPID Controller to FOPTD Model
+Designed FOPID controller is applied for identified FOPTD model and the unit step
+response is as shown in Fig.6.9
+1.4
+Step I/P
+O/P
+1.2
+1
+e d0.8
+u
+tilp
+m0.6
+A
+0.4
+0.2
+0
+0 2 4 6 8 10
+Time
+Fig.6.9 Fractional order PID controller to FOPTD model of thruster
+116
+
+Bode Diagram
+0
+-50
+)g
+e
+d
+(
+e -100
+s
+a
+h
+P
+;
+)B -150
+d 0
+(
+e
+d
+u
+tin
+-45
+g
+a
+M
+-90
+-135
+10-6 10-4 10-2 100 102 104 106
+Frequency (rad/s)
+Fig.6.10 Bode Diagram of FOPID controller
+It is observed that FOPID is suitable in maintaining wide flatness in the phase plot
+around . This is as shown in Fig.6.10 and for the process gain variations over this
+
+area overshoot remains constant. Further, the overshoot in FOPID is less as compared
+to PID controller. (Refer Fig. 6.9 and Fig.6.7).
+For different values of gain k, PID and FOPID controllers are simulated. From
+Fig.6.11 it is seen that overshoot for PID controller changes with respect to k. This
+indicates that for different payloads overshoot will be different. However overshoot for
+FOPID controller remains almost unchanged for different values of k. This is observed
+in Fig.6.12. Hence FOPID controller becomes more robust in comparison with PID
+controller, which also ensures iso-damping property.
+1.4
+step i/p
+k1
+1.2 k2
+k3
+1 k4
+e d0.8
+u
+tilp
+m0.6
+A
+0.4
+0.2
+0
+0 2 4 6 8 10
+Time in sec
+Fig.6.11 PID controller to FOPTD model of thruster at different gains
+117
+
+Step Response
+1
+Step
+0.9
+k=k4
+0.8 k=k3
+k= k2
+0.7 k= k1
+e0.6
+d
+u
+tilp 0.5
+m
+A0.4
+0.3
+0.2
+0.1
+0
+0 2 4 6 8 10
+Time
+Fig.6.12 Fractional order PID controller to FOPTD model of thruster at different gains
+6.6.3 FOPID with Non Integer FOPTD model
+Most of the real time experiments are carried out to identify the process in time domain
+as it is difficult to apply excitation signal with wide frequency range. Hence, first the
+integer order model is identified using time domain approach and then pseudo
+frequency domain data is generated to get reduced fractional order or integer order
+model. Referring eq. (6.29) Non Integer FOPTD (NIFOPTD) system transfer function
+is as follows: [120]
+ 1 = 5.4946 (6.32)
+ 26.789 1.1+1
+Step Response
+1
+0.9
+0.8
+0.7
+e0.6
+d
+u
+tilp 0.5
+m
+A0.4
+0.3
+0.2
+0.1
+0
+0 1 2 3 4 5 6 7 8 9 10
+Time
+Fig.6.13 Fractional order PID controller to fractional order model of thruster
+118
+
+Bode Diagram
+50
+)B
+d 0
+(
+e
+d
+u tin -50
+g
+a
+M -100
+-150
+0
+)g -45
+e
+d
+(
+e -90
+s
+a
+h
+P -135
+-180
+10-5 100 105
+Frequency (rad/s)
+Fig.6.14 Bode plot for Fractional order PID controller for fractional order model
+The step response for FOPID controller with Non Integer FOPTD thruster model was
+observed and this is shown in Fig.6.13. The bode diagram for Non Integer FOPTD
+model with FOPID controller is shown in Fig.6.14.
+6.7 Validation of FOPID controller on experimental set up
+The designed FOPID controller is validated on developed experimental system of
+thruster of AUV. The block schematic of this system is as under.
+Identified
+FOPID
+Remote set T h r u s t e r Thruster speed
+Controller
+Model
+Point
+Fig.6.15 Identified System with FOPID Controller
+Designed FOPID and PID controllers are designed in Simulink and are validated on
+experimental set up. Fig. 6.16 shows block schematic of experimental set up of thruster
+model. The details of the experimental set up are discussed below.
+Arduino Motor PMDC Propeller
+Du Driver motor in water
+Simulink
+Lev el
+Model
+Shifter
+on PC
+Fig.6.16 Block schematic of thruster model
+119
+
+6.7.1 Details of experimental set up-I
+As described earlier in section (6.2), actual thruster experimental set up is fabricated.
+Mainly the fabricated model is scale down model of actual thruster of REMUS AUV.
+The details of set up are as under:
+6.7.1.1 PMDC Motor with Three Blade Propeller
+PMDC motor Transcoil make is used to drive the propeller. The propeller is attached
+to the shaft of PMDC motor with the help of Love-Joy coupling. The dynamic
+application like AUV calls for use of low inertia motor. Hence above PMDC motor is
+preferred. Table 6.1 shows detail specifications of motor.
+Fig.6.17 PMDC Motor and three blades Propeller
+Table 6.1
+DC Motor Specifications
+Sr. no. Description of Parameter Value Unit
+1 Speed 3000 RPM
+2 Inductance 7 mH
+3 Armature Resistance 10 Ohm
+4 Torque 0.0243 N-m
+5 Tacho output 1.9/1000 V/RPM
+Three blade propeller is made in stainless steel material due to its corrosive resistive
+property. Table 6.2 shows actual dimensions of the propeller.
+120
+
+Table 6.2 Propeller and Shaft Specifications
+Sr. no Description of Part Value Unit
+1 Propeller weight 0.018 Kg
+2 Diameter of Propeller 0.07 M
+3 Pitch angle 30 Degrees
+4 Shaft & Coupling Wt 0.026 Kg
+6.7.1.2 Electronic control unit with Arduino Microcontroller
+An electronic control unit is designed for the speed control of PMDC motor. The
+actual photograph of electronic control unit is as under.
+Fig. 6.18 Electronic control unit using Arduino microcontroller
+Tacho generator output of PMDC motor is 8 Volts which is shifted to 0-5 volts using
+level shifter circuit. It acts as analog input to Arduino in closed loop configuration.
+(Ref Fig. 6.18)
+6.7.1.3 Sensors used in set up
+Pressure sensor of 0-160 mbar ADZ NAGANO make is used for measurement of
+water pressure on the propeller at different water levels.IFM make level sensor is used
+to avoid overflow of water above 1.2 meter height in the acrylic tube used for applying
+water pressure on the propeller. Similarly IFM make PN5002 sensor is used for
+measurement of compressed air pressure which in turn is applied to create artificial
+disturbance in the water column.
+6.7.1.4 Thruster assembly set up
+In order to study the controller for thruster at different depths experimental set up is
+fabricated (ref. Fig.6.19 & Fig 6.20). Water tank in Polypropylene Plastic material to
+size 1000 mm x1000 mm x 350 mm ( ) is used for storage of water.
+121
+
+Fig. 6.19 Experimental Set Up of Thruster Assembly
+It is fitted with the acrylic cylinder of 100 mm diameter and 1200 mm height. Pressure
+on the propeller is varied by changing the height of the water column in acrylic
+cylinder. Pressure sensor ADZ NAGANO is used to measure water column pressure.
+Depth is measured using scale fitted on the set up. The water from acrylic cylinder is re
+circulated through water tank with separate DC Motor fitted at the bottom of water
+tank.
+Fig .6.20 Water Column Assembly
+While carrying out the experiments focus is on maintaining constant speed of thruster
+using FOPID controller. Different sets of readings are taken at different depths and
+122
+
+corresponding pressures of water column and speed of thruster is noted. Corresponding
+current and voltage at the input of PMDC motor are also noted. The control input of 0-
+5v at analog input of Arduino is in resolution of 0-255.
+6.8 Results and discussions
+700
+600
+Speed
+500
+m
+p400
+r
+n
+i
+d
+e e300
+p
+s
+Control i/p
+200
+100
+0
+0 0.2 0.4 0.6 0.8 1 1.2 1.4
+Time in min
+Fig 6.21 Experimental Results PID Controller at 260mm
+2500
+2000
+m1500
+p
+r
+n
+i
+d
+e
+e
+p1000
+S
+500
+0
+0 5 10 15 20 25 30 35 40 45
+Time in sec
+Fig.6.22 Experimental Results FOPID Controller at 260mm
+For 260mm height of water column, the control voltage is varied and the response of
+PID controller is shown in Fig.6.21. For the same height of water column the control
+voltage is varied, the response of FOPID is as shown in Fog.6.22. Changing height of
+water column to 740mm the pressure on thruster is changed. Again the control input is
+varied and responses of PID and FOPID controller are plotted as shown in Fig.6.23
+and Fig.6.24 respectively. The overshoot is unchanged and minimum in FOPID
+controller that of PID controller.
+123
+
+3500
+3000
+2500
+m2000
+p
+r
+n
+i
+d
+1500
+e
+e
+p s1000
+500 Control input
+0
+-500
+0 20 40 60 80 100
+Time in sec
+Fig 6.23 Experimental results PID controller at 740mm
+2500
+2000
+m1500
+p
+r
+n
+i
+d
+e
+e
+p1000
+S
+500 control input
+0
+0 2 4 6 8 10 12 14 16 18
+Time in sec
+Fig.6.24 Experimental result of FOPID controller at 740mm
+Table 6.3 Parametric Comparison
+Controllers for Thruster Model
+FOPID
+Description of PID with FOPID with
+with
+Parameter FOPTD FOPTD
+NIFOPTD
+Rise Time 22.6sec 15.1sec 11.4sec
+Overshoot 6.77% 1.15% 0%
+Settling Time 79.6sec 23.7sec 18.1sec
+124
+
+The objective of the thesis is to introduce a new type of controller on the thruster of
+AUV. FOPTD model of thruster is obtained from Z-N reaction curve method. The
+performance of newly developed FOPID controller is compared to conventional PID
+controller. Simulations have been carried out for both the controllers using Simulink
+and FOMCON toolbox. It is seen that FOPID controller improves the performance
+over classical PID controller. Further FOPID controller has the desirable feature of
+being robust to gain variations exhibiting a nearly iso damping property.
+6.9 Validation of Fractional Order Controller at NSTL
+The designed controller is validated on OPAL-RT [121] real time simulator. The
+OPAL-RT is a real time simulator used for hardware in loop (HIL) testing and
+for rapid control prototyping. HIL testing helps to test, validate the designed
+controller in secured environment. Developed mathematical model and
+controller can be tested against real time in OPAL-RT system. This way the
+parameters of the models are correctly identified and matched with the real
+system, are verified. OPAL-RT platform allows directly the Simulink model to
+the real time hardware through the input and output channels. The controller
+algorithm running inside is independent of platform used. OPAL-RT makes easy
+to interface Simulink model to real working prototype. In Hardware in Loop
+(HIL) the controller is tested on real time system. HIL avoids the risk of
+damaging the equipment.
+6
+5
+4
+e d 3
+u
+tilp
+m 2
+A
+1
+0
+-1
+0 10 20 30 40 50
+Time in sec
+Fig. 6.25 Depth system Fractional order control
+125
+
+35
+30
+25
+e d20
+u
+tilp
+m15
+A
+10
+5
+0
+0 5 10 15 20 25 30 35 40
+Time in sec
+Fig. 6.26 steering system fractional order control
+The results obtained on OPAL-RT system are found satisfactory.
+6.10 Experimental set up-II for depth control
+In experimental set up discussed in section (6.5) the thruster is fixed and the
+propeller speed control is achieved using fractional order PID controller. In
+experimental set up developed for depth control, the fractional order PID
+controller is designed for movable thruster. The thruster is moved in vertical
+direction. In equations (6.3) and (6.4) the functions include thrust and
+
+torque losses, in and out water effects, thruster dynamic effect, water effect and
+flow effects. In addition to these, motor and shaft dynamics is also considered.
+In this section modeling of thruster is in control point of view. The model is
+enough accurate to capture main dynamic effects due to water inflow, motor and
+shaft dynamics. Details of experimental set up are discussed in section (6.10).
+6.10.1 Mathematical model of thruster
+Most of the AUVs are operated by the Brushless DC motors (BLDC). These are
+further fitted with propeller which are usually in stainlesssteel. BLDC motor coupled
+with propeller is referred as the thruster.The performance of AUV depends on the
+mathematical modeling of thruster [122]. Usually it is observed that the performance
+of thruster detoriates at low speed of AUV. Hence it is important to have proper
+modeling of thruster.Fig.6.27 shows a block diagram of thruster model.
+126
+
+R+j L
+R+j L R+j L BLDC Motor
+Propeller
+Fig 6.27 General Model of thruster
+BLDC motor is used to drive the propeller of AUV thruster. BLDC motor is with Hall
+effect sensors which are symmetrically attached to the rotor. In mathematical model of
+BLDC motor the phases are involved and it affects on overall working of the motor.
+Mathematical model of BLDC motor is discussed below.
+Mechanical time constant can be expressed as:
+J 
+ = (6.33)
+
+Similarly electrical time constant will be:
+
+ = = (6.34)
+
+Since there is three phase symmetrical arrangement (6.33) is written as:
+ .3 
+ = (6.35)
+
+ = (6.36)
+
+3 
+ is electrical torque, is torque constant, phase to phase resistance, motor
+
+inductance and is load inertia.
+The transfer function of BLDC motor model is:
+1/
+ = (6.37)
+ 2+ +1
+127
+
+To obtain mathematical model of a thruster the values of & are calculated. In
+ , 
+the experimental set up 24V, 12A & 180 watts Tachometric make BLDC motor is
+used. Major parameters of the BLDC motor 23F-3 are as under:
+Table-6.4
+Motor parameters
+Sr.
+Specification Value
+No.
+1 Voltage 24V
+2 No load speed 3000rpm
+3 No load current 12A
+4 Maximum Torque 12Nm
+5 Max. Efficiency 83%
+6 Output Power 180watts
+Terminal Resistance
+7 1.1 
+(Phase to Phase)
+Inductance (Phase to
+8 0.5Mh
+Phase)
+The actual propeller thrust and actual torque are expressed as:
+
+ = ( , , ) (6.38)
+ , 
+ = ( , , ) (6.39)
+ , 
+Here Propeller state variables like pitch ratio, advance velocity. is propeller
+
+diameter. For the experimental set up propeller with fixed pitch is considered. & 
+
+are functions of propeller characteristic, motor model, shaft dynamics and as water
+density. If the density of water is , D as diameter of propeller and n as shaft speed,
+then & are as under:
+
+ = 4 2 (6.40)
+
+ = 5 2 (6.41)
+
+ & are thrust and torque coefficients, accounting the losses in thrust and torque.
+
+The power consumption in propeller is:
+ = 2 = 2 5 3 (6.42)
+
+128
+
+The thrust and torque coefficients can be written as:
+ = / 4 2 (6.43)
+
+ = / 5 2 (6.44)
+
+With no losses the nominal values of thrust, torque and power are , , and
+
+nominal thrust, torque coefficients are . Hence neglecting losses actual
+ 0 0
+thrust, torque and power can be written as:
+ = 4 2 (6.45)
+ 0
+ = 5 2 (6.46)
+ 0
+ = 2 5 3 (6.47)
+ 0
+For BLDC motor 23F-3 different propeller dimensions and trials are conducted on
+experimental set up for achieving maximum thrust from the motor. It is observed that
+propeller with following parameters has given better results.
+Propeller Diameter: 168mm
+No of Blades: 3
+Pitch Angle: 30 
+Pitch Ratio : 0.5
+The shaft dynamics also affects on propeller torque. Equation of propeller torque can
+be written as :
+ = ( ) (6.48)
+
+ is motor torque at the propeller shaft, is shaft inertia, is angular velocity of
+
+shaft and ( ) is shaft friction. Due to use of high torque motor shaft friction is small
+
+hence neglected.
+6.11 Design of fractional order PID controller
+Fractional calculus of fractional order controller is as follows:
+ = + + , > 0 (6.49)
+
+129
+
+ , , are proportion, integral and derivative gains for FOPID controller. , are
+
+real numbers and they are orders of integral and derivative terms respectively. The
+transfer function of FOPID controller can be obtained by Laplace Transformation as:
+ = + / + (6.50)
+
+Due to additional two tuning parameters and , fractional order controller gives more
+flexibility in comparison with integer order PID controller.FOPID controller improves
+the system control performance and they are less sensitive to the changes of parameters
+of a controlled system. This is mainly because of the two extra degrees of freedom to
+adjust the dynamical properties of FOPID system.
+R(s) E(s) D(s) Y(s)
+FOPID System
+Fig 6.28 Unity Feedback FOPID controller
+Fig (6.28) shows block diagram of unity feed back FOPID Controller. R(s) is
+reference input, E(s) is error, D(s) is disturbance and Y(s) is the output.
+6.11.1 Tuning of FOPID controller
+Based on Bode s reference model the open loop transfer function for the system
+without delay is : [123]
+ = ( / ) (6.51)
+
+Where is crossover frequency, is slope of cut off plot which may have a
+
+noninteger value. ( )is a fractional order differentiator with < 0 and fractional order
+integrator for > 0
+20log G(j )
+-20 (dB/sec)
+Log 
+(a) Magnitude Plot
+130
+
+ /2
+- /2
+- 
+Log 
+(b) Phase Plot
+r y
+1
+ =
+
+(c) Closed Loop System
+Fig.6.29 Bode Reference Model
+Bode diagram in Fig 6.29 (a) is a magnitude characteristics which has constant slope of
+-20 dB/sec. The phase plot is horizontal at /2 as shown in Fig 6.29(b). The
+transfer function of the closed loop system is shown in Fig.6.29 (c) and is as under.
+ ( ) ( ) 1
+= = (6.52)
+ ( )
+
+1+ ( ) 1+( / ) 
+The gain crossover frequency will vary as per changes in gains but the phase margin of
+the system will remain constant at = (1 /2)rad. Here the design of fractional
+
+order system with time delay is considered. The desired system is:
+
+1 +
+
+The transfer function of feedback controller ( ) is:
+
+1 
+ = (6.53)
+
+ ( ) 
+
++1 
+
+The above equation (6.53) includes delay part as well the ( ) part of process without
+delay. Hence generalized first order with time delay (FOPTD) system will be:
+131
+
+ ( ) =
+
+(6.54)
+ +1
+ , , are process gain, dead time and time constant respectively. Relative dead time is:
+
+ = (6.55)
+ + 
+Substituting equation (6.55) into equation (6.54) and = , it can be written as :
+ +1
+ = 1/ (6.56)
+
+1+ 
+
+By adjusting values of gain cross over frequency and , optimal overshoot is set. is
+selected such that lag and delay of the system will be balanced. For = the FOPTD
+processes are with lag and delay balanced plants. depends on value of .
+ = 1.1 if > 0.6
+ =1 if 0.4 < < 0.6 (6.57)
+ = 0.9 if 0.1 < <0.4
+Process with delay are with =1 or >1.
+6.11.2 Simulation Results for Designed FOPID Controller
+In this section the transfer function of thruster is obtained from the mathematical
+model of thruster. The transfer function of thruster is given by:
+1
+ = (6.58)
+2.66 10 6 2+0.161 +1
+It can be approximated to FOPTD as:
+ 14.48 
+ = (6.59)
+0.691 +1
+Here from equation (6.57) is selected as =1.1. The designed FOPID controller output
+response is as shown below in Fig 6.30
+132
+
+1.4
+o/p
+1.2 step i/p
+1
+e d0.8
+u
+tilp
+m0.6
+A
+0.4
+0.2
+0
+0 1 2 3 4 5
+Time in sec
+Fig.6.30 Fractional Order Controller Step Response for Vertical Thruster
+Model
+Bode Diagram
+100
+)B
+d
+(
+e
+0
+d
+u
+tin
+g-100
+a
+M
+-200
+360
+)g
+e 180
+d
+(
+e
+s
+a h 0
+P
+-180 Frequency (rad/s)
+-4 -2 0 2 4 6
+10 10 10 10 10 10
+Frequecy (rad/sec)
+Fig.6.31 Bode Plot for Fractional Order controller
+The best FOPID controller is:
+ = 0.09105854+0.09105854/ 1.1 0.0160 0.5 (6.60)
+
+The step response and corresponding bode plot for fractional order controller is as
+shown in Fig. 6.30 and Fig. 6.31 respectively. The performance of FOPID controller is
+compared with conventional PID controller, the step response and the bode plot are
+shown in Fig. 6.32 and Fig. 6.33.
+133
+
+1.4
+step i/p
+1.2 o/p
+1
+e d0.8
+u
+tilp
+m0.6
+A
+0.4
+0.2
+0
+0 2 4 6 8 10
+Time in sec
+Fig.6.32 Step response for PID controller in thruster model
+Bode Diagram
+20
+)B 0
+d
+(
+e
+d u -20
+tin
+g
+a M -40
+-60
+0
+)g -45
+e
+d
+(
+e
+-90
+s
+a
+h P -135
+-180
+10-1 100 101 102
+Frequency (rad/s)
+Fig.6.33 Bode plot for PID controller
+The best integer order PID controller is as under:
+0.2229
+ = 0.09105+ 0.0130 (6.61)
+ 1
+
+From the observations it is seen that FOPID controller is better than normal PID
+controller. Two extra parameters play role in better performance of FO controller. 
+and are optimally searched and are 1.1 and 0.5 respectively. By changing values of 
+the response varies which is shown in Fig.6.34
+134
+
+1.4
+step i/p
+lam- 1.1
+1.2
+lam- 1
+lam- 0.9
+1 lam-0.8
+e d0.8
+u
+tilp
+m0.6
+A
+0.4
+0.2
+0
+0 1 2 3 4 5 6 7 8
+Time in sec
+Fig. 6.34 Fractional order controller for different values of 
+Robustness of controller is tested by varying gain values. In integer order controller the
+overshoot increases as gain value is increased (refer Fig.6.35). In fractional order
+controller even though gain value is increased overshoots remains unchanged (refer
+Fig.6.36). In practical systems for changes in payload the controller response remains
+unchanged using FOPID controller.It makes the controller robust in nature.
+1.4
+step i/p
+k1
+1.2 k2
+k3
+1 k4
+e d0.8
+u
+tilp
+m0.6
+A
+0.4
+0.2
+0
+0 2 4 6 8 10
+Time in sec
+Fig.6.35 PID controller in thruster model for various gain values.
+135
+
+1.4
+step i/p
+k1
+1.2
+k2
+k3
+1 k4
+e0.8
+d
+u
+tilp
+m0.6
+A
+0.4
+0.2
+0
+0 1 2 3 4 5 6 7 8
+Time in sec
+Fig.6.36 FOPID controller in thruster model for various gain values.
+Iso damping property of fractional order controller is observed in Fig. 6.36.
+6.12 Validation of Fractional order controller
+The designed controller is validated on experimental set up, mentioned in section 6.8.
+In order to validate fractional order controller and thruster analysis at different depths
+experimental data is required. For this purpose thruster assembly set up is designed
+and manufactured.The thruster is mounted vertically on rack and pinion arrangement.
+Thruster is placed in fibre glass tube of size 100 mm dia. x 500 mm length. The depth
+measurement is taken from bottom to free surface of water. The measurements are
+carried out in fibre glass tank of dimensions 500 mm x 600 mm x1200 mm (l ).
+Separate disturbance is also created from bottom of tank by separate motor along with
+propeller arrangement. Different readings are taken for torque at different depths under
+disturbed conditions. FOPID controller and PID controller are validated by taking
+different sets of readings at different speeds. All the experiments are carried out at
+normal atmospheric conditions of water.
+6.12.1 Thruster Assembly
+The thruster is 180 watt Brushless DC motor controlled by an electronic speed
+controller. Torque and speed measurements are taken at different depths in water tank.
+The thruster control and data aquisition is carried out from computer through cables.
+This has enabled to carry out thruster analysis, controller performance and pressure
+sensing as per change in depth all observed in one system. The pressure sensor is
+checked against its calibrated vaue by applying water pressure and noting
+corresponding depth.
+136
+
+100
+80
+m
+60
+m
+n
+i
+h
+t
+p
+e 40
+D
+20
+0
+0 20 40 60 80 100
+Pressure in mbar
+Fig.6.37 Calibration of Pressure sensor
+Lab View Analog Motor
+DAQ Output Driver
+C
+h
+PC
+aAnalog
+sinput Active
+s Filter
+i
+s
+Fig.6.38 Block schematic of thruster
+The linear characteristic is as shown in Fig.6.37.To measure voltages from pressure
+sensor, Lab view analog input DAQ 9201 card is used.Motor is controlled using Lab
+view card DAQ 9422. This is shown in block schematic of thruster in Fig.6.38.
+Fig.6.39 Depth control Experimental set up using Lab View
+For stable operation of thruster system motor speed and depth setting are done. The
+readings of depth and speed setting are as follows.
+137
+
+Table 6.5
+Thruster speed as per depth
+Sr.no. Thruster speed Depth
+1 3500 rpm 0.2m
+2 3000rpm 0.4m
+3 2500rpm 0.6m
+4 2000rpm 0.8m
+5 2200rpm 0.9m
+A mathematical model of thruster with fractional order controller is used for
+experimental tests using Simulink tool. Practically the thruster speed controller has to
+be robust as the propeller of thruster is affected by external hydrodynamic forces like
+water currents. Different sets of readings of speed and depth using PID and FOPID
+controllers are taken.
+Here the thruster speed is selected as per the depth of tank to be attained. In first set of
+readings the depth is to be attained as 0.5meter, hence suitable thrusters speed is 2750
+rpm. The thrusters from its position will move and will attain the depth as 0.5m and
+thruster speed is maintained constant equal to 2750rpm. For reference depth 0.5m the
+depth response for applied control input is as shown in Fig. 6.40.
+0.7
+Control i/p
+0.6 Depth
+0.5
+m
+n
+0.4
+i
+h
+tp
+e0.3
+D
+0.2
+0.1
+0
+0 20 40 60 80 100
+Time in sec
+Fig.6.40 fractional order depth control for 2750rpm thrusters speed
+The depth is set as 0.75m, with suitable control input the depth is attained as 0.75m for
+speed 2250rpm. The step response is as shown in fig.6.41
+138
+
+0.8
+0.7
+Control i/p
+0.6 Depth
+0.5
+m
+n
+i h0.4
+tp
+e
+D
+0.3
+0.2
+0.1
+0
+0 20 40 60 80 100
+Time in sec
+Fig.6.41 Fractional order depth control for thrusters speed 2250rpm.
+As discussed in section 6.5, the thrusters speed control is achieved using fractional
+order PID controller. In similar way, experimental set up using Lab View is used for
+speed control of thruster by keeping suitable depth at constant value. Both PID and
+FOPID controllers are applied for thruster motor speed control. To test the
+performance of controller the speed of bottom thruster is varied. The responses are as
+shown in fig. 6.42
+2500
+2000
+m1500
+p
+r
+n
+Disturbance
+i d FOPID
+e e PID
+p1000
+S Ref speed
+500
+0
+0 10 20 30 40 50 60 70 80
+Timr in sec
+Fig 6.42 PID and FOPID controller for thrusters speed control
+At depth 0.8m and bottom thruster speed 1500rpm
+For purpose of comparison both PID and FOPID controllers responses are observed
+under same disturbance conditions. To achieve different disturbance conditions
+external thruster speed is kept at 1500 rpm.
+139
+
+Table 6.6
+Performance Parameters
+Parameter PID FOPID
+Rise Time 0.677sec 0.524sec
+Overshoot 6.77% 1.39%
+Settling Time 1.85sec 1.25sec
+From Fig. (6.42) and Table 6.6 it is observed that the performance of FOPID is better
+than PID controller for disturbance conditions and at similar speed settings. In
+fractional order controller response and the nonlinearity remains unchanged even with
+disturbance conditions.
+140

@@ -1,0 +1,889 @@
+133
+CHAPTER 7
+IMAGE DENOISING USING FMDFB
+7.1 INTRODUCTION
+This chapter proposes a novel image denoising framework using
+FMDFB. The application of FMDFB as a multiscale image representation
+scheme is introduced for the first time for image denoising in the proposed
+framework. FMDFB offers a perfect reconstruction platform, ensures that
+there is no loss or degradation due to transformation. Moreover, FMDFB has
+a good frequency resolution especially at higher frequencies, enabling to
+represent edges and contours effectively compared to other multiscale image
+representation schemes. Hence, the denoised images are better quantitatively
+and visually when compared to wavelet and contourlet-based denoising, even
+with simple threshold methods.
+Initially, the method of Gaussian noise removal using FMDFB is
+proposed. Then, a noisy subband selection algorithm (NSSA) is proposed to
+improve the denoising performance by estimating the threshold value based
+on the statistical nature of the subband coefficients. Furthermore, a FMDFB-
+based despeckling scheme is proposed that outperforms the wavelet and
+contourlet-based despeckling methods. It is also observed that the proposed
+denoising scheme is suitable for processing colour images.
+
+134
+7.2 CONCEPT OF GAUSSIAN NOISE REMOVAL USING
+FMDFB
+In general, the noise that occurs in images is modeled as an additive
+component that follows Gaussian probability distribution. The relation among
+the clean image (f), noise ((cid:536)), and the observed noisy image (g) is modeled as
+g = y + (cid:536) (Chang et al 2000). Image denoising is a process of estimating the
+image y from its noisy observation (g). In this work, the fast multiscale filter
+bank (FMDFB) is used to represent the image in transform domain.
+The algorithm of Gaussian noise removal using FMDFB is
+described as follows.
+Step 1: Get the noisy image.
+Step 2: Apply FMDFB to the noisy image and obtain decomposed
+coefficients.
+Step 3: Determine the threshold value.
+Step 4: Perform soft thresholding.
+Step 5: Apply inverse FMDFB to the thresholded coefficients to obtain the
+denoised image.
+In wavelet decomposition, among the four subbands (LL, LH,
+HL,HH) in any level of decomposition, the approximate coefficients contain
+the coarse information of the image and the high frequency fine details are
+present in the other three subbands namely horizontal, vertical, and diagonal
+subbands (Soman et al 2010, Zhou & Shui 2007). But in the subbands of
+FMDFB, the image information is spread over almost all subbands at any
+level of decomposition. Moreover, wavelet decomposition yields only four
+subbands at each level where as the number of subbands of FMDFB depends
+on the number of scale and directional decompositions performed (Cheng
+et al 2007a). For two levels of decomposition, wavelet transform produces
+
+135
+seven subbands (A , V , H , D , V , H and D ). With the number of DFB
+2 2 2 2 1 1 1
+levels l=2, at scale S=2, FMDFB yields 16 (2l 2S) directional subbands.
+i
+To achieve better denoising performance, it is apparent that the
+selection of optimal threshold is vital. In noise removal process, the noise
+power has to be estimated before fixing up the threshold. For real-time image
+processing applications, this noise power has to be estimated without the prior
+knowledge of noise distribution. The next section proposes a new scheme to
+identify the suitable subband out of 2l 2S subbands and estimate the noise
+power from the statistics of the subbands.
+7.3 NOISY SUBBAND SELECTION ALGORITHM (NSSA)
+The noisy subband selection algorithm is described as follows:
+l Number of levels in DFB
+S Number of scales in FMDFB
+S Scale index
+i
+Step 1: Get the noisy image.
+Step 2: Determine the number of levels in DFB (l) and FMDFB (s).
+Step 3: Decompose the noisy image into subbands (2l 2S)
+Step 4: Obtain the subband coefficients at the first stage of decomposition.
+Step 5: Calculate mean and variance of each subband.
+Step 6: Identify the subband with maximum variance, and designate the
+corresponding subband as noisy subband.
+Step 7: Estimate threshold for scale-1using the maximum variance and
+apply to all subbands in scale-1.
+Step 8: Repeat step 5 to step 7 for the next higher stage of decomposition.
+
+136
+7.3.1 Discussion
+In FMDFB, the number of DFB levels is set as 2 and two stages of
+scale decomposition are performed. After decomposition, the NSS algorithm
+is applied on the 16 (2l 2S) decomposed subbands to find out the noisy
+subband. This algorithm is also employed on wavelet subbands for its sound
+justification.
+The comparison of standard deviation of wavelet subbands for
+standard test images (peppers and Barbara) are shown in Figure 7.1 and
+Figure 7.2 with one level and two levels of decomposition respectively.
+Figure 7.1 Standard deviation of wavelet subbands with one level
+decomposition for peppers and Barbara images, respectively
+Figure 7.2 Standard deviation of wavelet subbands with two levels of
+decomposition for peppers and Barbara images, respectively
+
+137
+Table 7.1 Standard deviation of wavelet subbands with two levels of
+decomposition for various images
+Test Subband standard deviation
+image LL HL LH HH LL HL LH HH
+1 1 1 1 2 2 2 2
+Peppers 24.424 6.154 5.919 4.734 118.599 24.291 25.476 20.867
+Barbara 22.172 9.181 6.152 4.018 114.590 39.877 25.607 32.403
+Boat 21.089 5.536 5.510 3.577 105.794 25.142 23.100 19.423
+Goldhill 11.032 6.030 5.760 3.894 54.319 24.487 24.037 19.457
+Lena 29.074 5.067 4.549 3.725 148.068 27.744 21.690 19.269
+Mandrill 16.179 5.476 7.361 3.872 82.753 27.464 37.203 22.417
+Zelda 19.287 5.272 5.795 4.042 100.682 24.658 22.656 19.289
+Aerial 14.273 4.635 4.985 3.581 74.596 25.235 27.324 19.683
+Airfield 27.073 6.193 5.784 4.263 122.805 33.447 35.253 21.484
+Bridge 19.986 4.770 5.256 3.566 100.657 25.034 23.988 20.735
+Table 7.2 Standard deviation of FMDFB subbands with one level
+decomposition for various images
+Test Subband standard deviation
+image SB SB SB SB
+10 20 30 40
+Barbara 3.049 6.065 1.197 1.339
+Boat 1.440 1.563 0.660 1.241
+Goldhill 1.396 1.262 0.613 1.332
+Lena 1.293 1.237 0.579 1.236
+Peppers 1.648 1.219 0.703 1.341
+Zelda 1.325 1.099 0.658 1.132
+Aerial 1.421 1.276 0.765 1.652
+Airfield 1.710 2.025 0.950 2.142
+Bridge 1.753 1.650 0.942 1.841
+
+138
+Figure 7.3 Standard deviation of all 2l FMDFB subbands (l=2) with
+one level decomposition (SB SB SB , and SB ) for peppers
+1, 2, 3 4
+and Barbara images, respectively
+(a)
+(b)
+Figure 7.4 (a), (b) FMDFB standard deviation of all 2l 2s subbands
+(l = 2, s = 2) with two levels of decomposition (SB , SB ,
+1q 2q
+SB , and SB ) for peppers and Barbara images,
+3q 4q
+respectively
+
+139
+Table 7.3 Standard deviation of FMDFB subbands with two levels of decomposition for various images
+Test Subband standard deviation
+image SB SB SB SB SB SB SB SB SB SB SB SB SB SB SB SB
+11 12 13 14 21 22 23 24 31 32 33 34 41 42 43 44
+Barbara 1.77 0.91 0.41 0.81 0.89 0.42 0.18 0.37 0.48 0.24 0.11 0.22 1.05 0.50 0.23 0.48
+Boat 1.23 0.61 0.27 0.53 0.61 0.34 0.15 0.28 0.50 0.26 0.11 0.23 1.01 0.48 0.22 0.44
+Goldhill 1.42 0.67 0.31 0.66 0.86 0.47 0.20 0.37 0.57 0.28 0.12 0.24 1.10 0.59 0.26 0.49
+Lena 1.15 0.56 0.25 0.51 0.76 0.37 0.17 0.34 0.50 0.24 0.11 0.23 0.99 0.47 0.21 0.45
+Peppers 1.59 0.79 0.36 0.69 0.78 0.39 0.18 0.34 0.63 0.32 0.15 0.30 1.24 0.62 0.30 0.58
+Zelda 1.30 0.66 0.31 0.60 0.71 0.36 0.16 0.31 0.58 0.29 0.14 0.27 0.96 0.52 0.23 0.43
+Aerial 1.38 0.69 0.34 0.66 0.62 0.34 0.15 0.28 0.62 0.29 0.14 0.30 1.14 0.55 0.27 0.55
+Airfield 1.38 0.72 0.34 0.64 0.81 0.45 0.20 0.37 0.53 0.25 0.12 0.25 1.07 0.54 0.25 0.49
+Bridge 1.39 0.69 0.33 0.64 0.68 0.39 0.17 0.32 0.62 0.32 0.16 0.31 1.25 0.61 0.31 0.61
+
+140
+It is obvious from Table 7.1 that the minimum subband standard
+deviation always occurs at HH1 subband of the wavelet decomposition. Also
+the maximum standard deviation is exhibited by the approximate (LL)
+coefficients of the finest level.
+The graphical representation of standard deviation of all 2l 
+FMDFB subbands (l=2) with one level decomposition (SB , SB , SB , and
+10 20 30
+SB ) for peppers and Barbara images are shown in Figure 7.3. Figure 7.4 (a)
+40
+and (b) show the standard deviation of all 2l 2s FMDFB subbands (l=2, s=2)
+with two levels of decomposition (SB , SB , SB , and SB where q = 1,
+1q 2q 3q 4q
+2, , 2s) for peppers and Barbara images, respectively. From Figure 7.3 it is
+observed that the maximum subband standard deviation occurs in any one of
+the four subbands at level 1. Table 7.2 also appreciates this fact.
+The following facts are observed from the experimental results
+tabulated in Table 7.2 and Table 7.3
+(cid:120) Contrary to the wavelet decomposition, at level 1, the noise
+spread is wider and the higher subband standard deviation lies
+on any one of the FMDFB subbands (SB , SB SB and
+10 20, 30
+SB ). For smooth images, the subband standard deviations are
+40
+found to be lower when compared to that of images with more
+details.
+(cid:120) In level 2, unlike level 1, for all test images, higher subband
+standard deviation lies on SB , SB , SB , and SB ,which are
+11 21 31 41
+derived after second scale decomposition of SB , SB , SB ,
+10 20 30
+and SB , respectively.
+40
+(cid:120) Another significant inference is that at level 2 there is a higher
+degree of regularity i.e. for all test images higher subband
+standard deviation is observed at SB , SB , SB , and SB .
+11 21 31 41
+
+141
+(cid:120) However, the noisy image pixels result in FMDFB coefficients
+with lesser magnitude as in the case of wavelet and contourlet.
+In summary, the FMDFB attempts to decompose the highpass or
+bandpass image into directional subbands. Hence, a mere wavelet-like
+subband selection for estimating threshold is not sufficient for FMDFB-based
+noise removal. This proposed algorithm helps to identify the suitable subband
+from which the threshold for denoising can be calculated. As the noisy
+components in images are attributed to high frequency, the noisy components
+are present in the directional subbands. Further, the noisy pixels result in
+FMDFB coefficients with lesser magnitudes, the magnitude of the FMDFB
+coefficients present in directional subbands is less compared to that of the
+coarse (lowpass) image. In order to estimate the noise power for threshold
+estimation, the directional subband with maximum power is selected as the
+noisy subband.
+7.4 PROPOSED ALGORITM FOR GAUSSIAN NOISE
+REMOVAL
+This algorithm aims to decompose a noisy image into 2l (cid:117) 2S
+subbands and estimate the noise power from the statistics of the subband
+coefficients. Initially, standard deviation is estimated for all subbands at each
+scale. Then, the subband with maximum standard deviation is identified as the
+noisiest subband. Consequently, noise power is calculated by squaring the
+standard deviation of the subband. After estimating the threshold value using
+this noise power following the VishuShrink rule, it is applied on all subbands
+at this scale using soft threshold method with a global threshold approach. On
+reaching the desired finer scale, the subband coefficients are reconstructed
+with inverse FMDFB to get the denoised image.
+
+142
+Algorithm: Gaussian noise removal using FMDFB
+Parameters:
+l N umber of levels in DFB
+S N umber of scales in FMDFB
+S Scale index
+i
+M(cid:117)N Size of subband
+SB kth subband in the first scale
+k
+SB qth subband in the second scale after decomposing pth
+pq
+subband of the first scale
+p 1, 2, 3 2l
+q 1, 2, 3 2s
+Input: Noisy image, l, S
+Output: Denoised image
+Steps:
+Step 1: Decompose the noisy image into subbands (2l (cid:117) 2S)
+Step 2: for p = 1 to 2l
+for q = 1 to 2S
+1 M,N
+SB (cid:32) (cid:166)SB (i, j)
+pq M (cid:117)N pq
+i,j(cid:32)1
+1 M,N 2
+VAR(SB
+pq
+)(cid:32)
+M (cid:117)N
+(cid:166)[
+SBpq
+(
+i, j
+)(cid:16)
+SB pq
+]
+i,j(cid:32)1
+end
+end
+Step 3: for p = 1 to 2l
+for q = 1 to 2s
+Var_Si = max {var (SB i)}
+pq
+if Var (SB i) = Var_Si
+pq
+then
+
+143
+noisy_SBi = SB
+pq
+end
+end
+Step 4: Repeat step 3 for the next higher scale of decomposition.
+Step 5: Estimate threshold for ith scale, using Var_Si.
+Step 6: Apply soft thresholding to all subbands SB .
+pq
+Step 7: Reconstruct the denoised image.
+7.4.1 Performance of the Proposed Algorithm for Gaussian Noise
+Removal
+The proposed algorithm is tested with the standard grayscale
+images. The additive Gaussian noise is simulated using the MATLAB
+function imnoise with various noise levels. The proposed algorithm is
+compared with the wavelet and contourlet-based denoising. The PSNR values
+observed for various images are tabulated in Table 7.4.
+Table 7.4 Comparison of average PSNR of wavelet, contourlet, and
+proposed denoising methods (zero mean additive white
+Gaussian noise with noise variance 0.01)
+PSNR
+Test
+Wavelet Contourlet Proposed
+image
+denoising denoising method
+Barbara 15.6388 25.1078 30.4037
+Boat 19.5603 24.4662 30.8935
+Goldhill 18.8021 25.2024 32.8156
+Lena 16.2994 25.7342 31.8252
+Mandrill 21.2326 22.1011 29.4144
+Peppers 22.9932 25.9503 31.7193
+Zelda 11.6761 23.5271 32.9981
+Aerial 12.6595 23.8692 29.2590
+Airfield 23.0161 24.7708 29.7486
+Bridge 22.2105 24.5659 29.6587
+
+144
+Figure 7.5 Comparison of denoising performance (PSNR) of wavelet,
+contourlet, and the proposed algorithm for Peppers image
+(for additive white Gaussian noise with zero mean and
+variance 0.001)
+Figure 7.6 Comparison of denoising performance (PSNR) of wavelet,
+contourlet, and the proposed algorithm at various noise
+densities on Peppers image
+The proposed method yields better PSNR for all the test images as
+shown in Table 7.4. In Figure 7.5, the performance (PSNR) of wavelet,
+
+145
+contourlet, and the proposed algorithm (additive white Gaussian noise with
+zero mean and variance 0.001) are compared. From Figure 7.6 it is apparent
+that the proposed denoising method is consistent over wavelet and contourlet-
+based denoising with increase in strength of noise. The denoised images with
+wavelet, contourlet, and the proposed scheme are shown in Figure 7.7.
+Figure 7.7 Comparison of denoised images using wavelet, contourlet
+and the proposed algorithm with PSNR of 22.993, 25.950,
+and 31.719 for wavelet, contourlet, and the proposed
+denoising methods respectively (for additive white Gaussian
+noise with zero mean and variance 0.01)
+7.4.2 Discussion
+The proposed denoising algorithm adopted noisy subband selection
+(NSS) algorithm with VisuShrink rule to calculate the threshold value, and
+
+146
+denoising is carried out with Donoho s soft threshold. From the experimental
+results, it is clear that the performance of the proposed denoising algorithm is
+superior compared to the state-of-the-art methods, in terms of PSNR and
+visual quality in the presence of zero mean additive white Gaussian noise.
+However, the images denoised with the proposed algorithm are over-
+smoothed due to the fixed global threshold.
+7.5 SPECKLE MITIGATION USING FMDFB
+Speckle is a multiplicative type of noise that arises due to phase
+sensitive transducers and probes used for acquisition (Andria et al 2012). The
+presence of speckle noise reduces the contrast resolution of the image that
+results in poor discrimination of the details of interest. This is a serious issue
+in clinical image diagnosis where accuracy of diagnosis is a crucial factor. An
+image g(.) corrupted by multiplicative noise is often modelled as Equation
+(7.1), where f(.) is the clean image, (cid:536)(.) is the noise component, and (x, y) are
+the spatial coordinates.
+g(x,y)(cid:32) f(x,y)(cid:75)(x,y) (7.1)
+There are many ways to statistically model the noise (cid:536)(.). Yet,
+modelling (cid:536)(.) with normal (Gaussian) and Rayleigh distribution is widely
+accepted by the research community. Speckle mitigation methods can be
+broadly classified as single scale and multiscale methods. The proposed work
+emphasizes multiscale speckle mitigation methods such as wavelet,
+contourlet, and FMDFB.
+7.5.1 Proposed FMDFB-Based Speckle Mitigation Algorithm
+The noisy image is decomposed into 2l (cid:117) 2S subbands in order to
+estimate the noise power from the statistics of the subband coefficients.
+
+147
+Consequently, noise power is calculated by squaring the mean subband
+standard deviation of 2l (cid:117) 2S subbands. After estimating the threshold value
+using this noise power, it is applied on all subbands at this scale using soft
+threshold technique. On reaching the required finer scale, the subband
+coefficients are then reconstructed with inverse FMDFB to get the despeckled
+image. Figure 7.8 describes the step by step procedure of the proposed
+speckle mitigation method using FMDFB.
+Algorithm: Proposed speckle mitigation method using FMDFB
+Parameters:
+l Number of levels in DFB
+S Number of scales in FMDFB
+S Scale index
+i
+M(cid:117)N Size of subband
+SB k th subband in the first scale
+k
+SB qth subband in the second scale after decomposing pth
+pq
+subband of the first scale
+p 1, 2, 3 2l
+q 1, 2, 3 2s
+Input: Noisy image, l, S
+Output: Denoised image
+Steps:
+Step 1: Decompose the noisy image into subbands (2l (cid:117) 2S)
+Step 2: for p = 1 to 2l
+for q = 1 to 2S
+
+148
+1 M,N
+SB (cid:32) (cid:166)SB (i, j)
+pq M (cid:117)N pq
+i,j(cid:32)1
+1 M,N 2
+VAR(SB
+pq
+)(cid:32)
+M (cid:117)N
+(cid:166)[
+SBpq
+(
+i, j
+)(cid:16)
+SB pq
+]
+i,j(cid:32)1
+end
+end
+Step 3: for p = 1 to 2l
+for q = 1 to 2l
+Var_Si = mean{var (SB i)}
+pq
+end
+end
+Step 4: Repeat step 3 for the next higher scale of decomposition.
+Step 5: Estimate threshold for ith scale, using Var_Si.
+Step 6: Use soft thresholding to threshold the coefficients all subbands
+SB .
+pq
+Step 7: Reconstruct the despeckled image.
+7.5.2 Motivation for FMDFB-Based Speckle Mitigation in Gallstone
+Ultrasound Images
+Gallstones or gall bladder disease is becoming more common
+across the world in developing as well as developed nations because of food
+consumption patterns, obesity, hormonal imbalance, and heredity. Women are
+three times more likely to be affected by gallstones than men. According to
+the national health service (NHS) choices program in the United Kingdom
+(http://www.nhs.uk), about 8% of adults are affected by gallstones.
+Ultrasound imaging is an integral part of modern medical diagnosis. Although
+computed tomography (CT), magnetic resonance imaging (MRI), and
+scintigraphy are in practice to diagnose gallstones, ultrasonography has
+emerged as the principal diagnostic test in gallbladder disease diagnosis
+
+149
+because of its availability, low cost, safety, and accuracy. Nonetheless,
+ultrasound images are prone to granular like appearance called speckle noise.
+Despeckling the ultrasound images has a key place in the image processing
+literature. However, despeckling gallstone ultrasound images is an issue that
+has not been widely addressed as the cases involving the fetus, carotid artery,
+prostate, and other categories. Thus there is a pressing need to test the
+proposed FMDFB-based despeckling method on gallstone ultrasound images.
+Figure 7.8 Proposed speckle mitigation method using FMDFB
+
+150
+7.5.3 Performance of the Speckle Mitigation Method Using FMDFB
+The performance of the proposed speckle mitigation algorithm for
+despeckling natural and gallstone ultrasound images is discussed in the
+following section.
+7.5.3.1 Experimental setup
+The experiments were carried out with MATLAB 7.5.0 (R2007b)
+on a set of standard grayscale images. The number of DFB levels is chosen as
+2, and two stages of decomposition are performed. For simulation purpose,
+speckle noise is generated with the MATLAB image processing tool box
+function imnoise , at various speckle variances with zero mean following
+normal probability distribution.
+7.5.3.2 Experiments with ultra sound images
+Extensive experiments were carried out with real ultrasound images
+collected from the database of ultrasound case studies (http://www.
+ultrasoundcases.info). The performance of the proposed speckle mitigation
+method using FMDFB on the gallbladder images with rolling and floating
+gallstones is evaluated with simulated speckle noise, at various noise
+variances in MATLAB environment.
+7.5.3.3 Experimental results and discussion
+The simple and computationally efficient VisuShrink method is
+used to calculate the threshold value, and despeckling is carried out with
+Donoho s soft threshold (Donoho 1995).
+
+151
+Figure 7.9(a) MSE of wavelet, contourlet and the proposed despeckling
+methods on standard grayscale images with simulated
+speckle noise variance of 0.01
+Figure 7.9(b) PSNR of wavelet, contourlet and the proposed despeckling
+methods on standard grayscale images with simulated
+speckle noise variance of 0.01
+
+152
+Figure 7.9(c) SSIM of wavelet, contourlet and the proposed despeckling
+methods on standard grayscale images with simulated
+speckle noise variance of 0.01
+Figure 7.9(d) PSNR of wavelet, contourlet and the proposed despeckling
+methods on standard grayscale images with simulated
+speckle noise variance of 0.01
+
+153
+Figure 7.10 Comparison of denoised images using wavelet, contourlet, and the proposed despeckling methods on
+standard grayscale images with simulated speckle noise variance of 0.01
+
+154
+For a zero mean multiplicative speckle noise, despeckling by using
+the proposed method outperforms the wavelet and contourlet-based
+despeckling. Figure 7.9 shows a comparison of the proposed method with
+wavelet and contourlet-based denoising at constant noise variances in terms of
+MSE, PSNR, SSIM, and FSIM.
+The images despeckled using wavelet, contourlet, and the proposed
+method are shown in Figure 7.10 for comparison. Figure 7.11 shows the
+performance of the proposed algorithm on real ultrasound images of
+gallstones. Figure 7.12 and Figure 7.13 show despeckled real ultrasound
+images of mobile and floating gallstones. From the experimental results
+presented in Table 7.5 to Table 7.7, it is obvious that the proposed denoising
+algorithm is superior when compared to the state-of-art methods with
+significant improvement in MSE, PSNR, SSIM, and FSIM and visual quality.
+Figure 7.14 compares the SSIM and FSIM for wavelet, contourlet, and the
+proposed despeckling methods for real ultrasound images of rolling and
+floating gallstones with various simulated speckle noise variance.
+Also an experimental study on computation time of the algorithms
+compared was carried out with the work station specification of Intel(R)
+Core(TM) i3 CPU M330 @2.13GHz, 3.00Gb RAM, and 32-bit Windows 7
+home premium operating system. The results of this study show (Table 7.6)
+that the proposed method requires 2.6% to 15.3% less computation time with
+an average of 4.6% than the contourlet-based despeckling. However, wavelet-
+based despeckling takes less time than contourlet and the proposed
+despeckling methods as observed from the Figure 7.15.
+
+155
+Figure 7.11 Comparison of wavelet, contourlet, and the proposed despeckling methods on real ultrasound images of
+floating gallstones with simulated speckle noise variance of 0.001
+
+156
+Figure 7.12 Comparison of denoised images using wavelet, contourlet, and the proposed despeckling methods on real
+ultrasound images of floating gallstones (49954-Afbeelding8) with simulated speckle noise variance of 0.001
+
+157
+Figure 7.13 Comparison of denoised images using wavelet, contourlet, and the proposed despeckling methods on real
+ultrasound images of mobile gallstones (47214-Afbeelding2) with simulated speckle noise variance of 0.001
+
+158
+Table 7.5 PSNR, SSIM, and FSIM of wavelet, contourlet, and the proposed despeckling methods on standard grayscale
+images with simulated speckle noise variance of 0.01
+egamI
+PSNR SSIM FSIM
+Proposed Proposed Proposed
+Wavelet Contourlet Wavelet Contourlet Wavelet Contourlet
+method method method
+1 27.65 27.67 30.73 0.15 0.14 0.76 0.62 0.61 0.88
+2 27.75 27.76 31.62 0.16 0.16 0.78 0.64 0.63 0.86
+3 27.85 27.91 32.62 0.22 0.23 0.78 0.53 0.53 0.83
+4 28.26 28.25 32.00 0.22 0.21 0.75 0.64 0.64 0.84
+5 27.85 27.90 31.88 0.15 0.16 0.81 0.69 0.69 0.88
+6 28.16 28.17 31.31 0.18 0.17 0.73 0.55 0.55 0.80
+7 27.63 27.61 28.55 0.12 0.09 0.65 0.56 0.56 0.79
+8 26.45 28.52 32.17 0.07 0.26 0.80 0.57 0.59 0.85
+9 28.42 28.43 30.95 0.18 0.18 0.74 0.56 0.56 0.80
+10 28.23 28.25 31.88 0.19 0.20 0.84 0.54 0.55 0.86
+
+159
+Table 7.6 Average time taken for computation of wavelet, contourlet, and
+the proposed despeckling methods with pyramidal and
+directional filters as 5/3 
+Average time elapsed in seconds
+Image
+Proposed
+size Wavelet Contourlet
+method
+256 256 0.057005 0.316450 0.301675
+512 512 0.118508 1.296645 0.582972
+Though the FMDFB introduces extra scale decomposition, since
+the scale decomposition is performed prior to directional decomposition in the
+first two scales, the computational complexity is significantly reduced
+compared to contourlet while improving the directional resolution. Moreover,
+on examining the average computational time of the wavelet, contourlet and
+the proposed despeckling method, wavelet and the proposed despeckling
+method take less time when compared to contourlet-based despeckling. This
+is due to the fact that, wavelet representation is critically sampled (i.e number
+of coefficients is the same as the image size) whereas the contourlet
+decomposition is redundant by a factor 4/3. Hence, the thresholding
+contourlet coefficients take more time than thresholding FMDFB coefficients.
+As illustrated in Figure 7.12 and Figure 7.13, the denoised images
+using the proposed FMDFB despeckling algorithm are exhibiting some blur
+with significant amount of speckle components removed. In order to improve
+the visual quality without much increase in computational complexity, the
+NSSA algorithm is combined with the proposed despeckling algorithm. This
+outperforms the wavelet and contourlet denoising as shown in Figure 7.14 and
+Figure 7.16.
+
+160
+Table 7.7 PSNR, SSIM, and FSIM of wavelet, contourlet, and the proposed despeckling methods on real ultrasound
+images of floating gallstones with simulated speckle noise variance of 0.01
+Image - PSNR SSIM FSIM
+floating Contour- Proposed Contour- Proposed Contour- Proposed
+Wavelet Wavelet Wavelet
+galstones let method let method let method
+49947-
+27.74 27.86 33.63 0.20 0.24 0.77 0.64 0.66 0.82
+Afbeelding1
+49948-
+27.54 27.70 34.59 0.14 0.18 0.80 0.60 0.63 0.82
+Afbeelding2
+49949-
+27.51 27.71 34.29 0.17 0.22 0.78 0.65 0.68 0.82
+Afbeelding3
+49950-
+28.25 28.57 35.16 0.27 0.33 0.82 0.65 0.67 0.82
+Afbeelding4
+49951-
+27.94 28.25 35.07 0.23 0.30 0.82 0.65 0.69 0.84
+Afbeelding5
+49952-
+27.70 27.92 34.06 0.18 0.23 0.80 0.63 0.66 0.83
+Afbeelding6
+49953-
+28.04 28.31 34.54 0.23 0.28 0.79 0.65 0.68 0.84
+Afbeelding7
+49954-
+27.73 27.96 33.94 0.20 0.25 0.78 0.64 0.67 0.83
+Afbeelding8
+
+161
+Figure 7.14 Comparison of SSIM and FSIM for wavelet, contourlet, and
+the proposed despeckling methods on real ultrasound
+images of rolling and floating gallstones with various
+simulated speckle noise variance
+The comparison of despeckled images using Wavelet, Contourlet,
+FMDFB-based despeckling method and FMDFB despeckling method with
+NSSA on real ultrasound image of floating gallstones (49950-Afbeelding4)
+with speckle noise variance 0.001 is shown in Figure 7.17.
+
+162
+Figure 7.15 Comparison of average time taken for computation of
+wavelet, contourlet, and the proposed despeckling methods
+with pyramidal and directional filters as 5/3 
+Figure 7.16 Comparison of SSIM for wavelet, contourlet, proposed
+FMDFB-based despeckling method and FMDFB-based
+despeckling method with NSSA on real ultrasound images of
+rolling and floating gallstones with speckle noise variance
+0.001
+
+163
+Figure 7.17 Comparison of despeckled images using wavelet, contourlet,
+proposed FMDFB-based despeckling method and FMDFB-
+based despeckling method with NSSA on real ultrasound
+image of floating gallstones (49950-Afbeelding4) with
+speckle noise variance 0.001
+
+164
+7.6 A PROPOSED SUBBAND ADAPTIVE THRESHOLD
+ESTIMATION FOR IMAGE DENOISING WITH FMDFB
+This section proposes a subband adaptive threshold estimation
+method for FMDFB based image denoising. A distinct threshold value for
+each FMDFB subband is estimated from the subband statistics of the noisy
+image. The noise power in each subband is calculated with the following
+assumptions:
+Assumption 1: The clean image (f), the noise present in the image ((cid:536)),
+and the noisy image (g) are independent of each other, they
+are related by g = f + (cid:536), and their variances are related as
+expressed in Equation (7.2).
+(cid:86)2 (cid:32)(cid:86)2 (cid:14)(cid:86)2 (7.2)
+g f (cid:75)
+where
+(cid:86)2 Variance of noisy image
+g
+(cid:86)2 Variance of clean image
+f
+(cid:86)2 Variance of noise present in the image
+(cid:75)
+Assumption 2: The coefficients of any FMDFB subband are identically
+distributed with the same probability density function.
+Assumption 3: The coefficients of FMDFB subbands of the same level of
+decomposition are not independent and they are highly
+correlated.
+Assumption 4: The coefficients of FMDFB subbands of different levels of
+decomposition are independent, and they are not correlated.
+
+165
+The proposed subband adaptive threshold is estimated as follows.
+Let s be the number of scale decompositions and l be the
+number of directional decompositions. SB denotes the FMDFB subbands of
+pq
+size M N at scale s where s=1,2, ,s. Then, the power of noisy image
+i i
+subband (cid:86) 2 is estimated using Equation (7.3) where p and q represent
+g(p,q)
+the subband index p=1,2, ,2l and q=1,2, ,2s.
+1 M,N
+(cid:86) 2 (cid:32) (cid:166)[SB (i, j)]2 (7.3)
+g(p,q) M (cid:117)N (p,q)
+i,j(cid:32)1
+where
+(cid:86) 2 Estimated power of noisy image subband
+g(p,q)
+M, N Number of rows and columns of FMDFB subbands
+SB FMDFB subband
+p 1,2, ,2l
+q 1,2, ,2s
+The noise power (cid:86) 2 in each subband SB is estimated as in
+(cid:75)(p,q) pq
+Equation (7.4).
+(cid:11) (cid:12)
+median SB (i, j)
+(cid:86) 2 (cid:32)(cid:68) (p,q) (7.4)
+(cid:75)(p,q) 0.675
+The scaling parameter (cid:181)(cid:302) is calculated from the subband statistics.
+At the finest scale s the variance is calculated for each subband SB as
+pq
+expressed in Equation (7.5) and (7.6).
+VAR(SB pq )(cid:32) M 1 (cid:117)N M
+i
+(cid:166)
+,j
+,
+(cid:32)
+N
+1
+[ SB pq ( i,j )(cid:16) SB pq ] 2 (7.5)
+
+166
+1 M,N
+SB (cid:32) (cid:166)SB (i, j) (7.6)
+pq M (cid:117)N pq
+i,j(cid:32)1
+where
+M, N Number of rows and columns of FMDFB subbands
+SB FMDFB subband
+p 1,2, ,2l
+q 1,2, ,2s
+VAR(SB ) Variance of the subband SB
+pq pq
+Then, the scaling parameter (cid:181)(cid:302) is calculated using Equation (7.7)
+and the subband adaptive threshold (SAT) T for FMDFB is
+FMDFB_SAT
+calculated using Equation (7.8).
+(cid:68)(cid:32)max{VAR(SB )} (7.7)
+pq
+(cid:86) 2
+(cid:11) (cid:12)
+T FMDFB_SAT (cid:32) (cid:75)(p,q) (cid:39) (cid:86) f(p,q) (cid:32) max(cid:86) 2 g(p,q) (cid:16)(cid:86) (cid:75) 2 (p,q) ,0 (7.8)
+(cid:86) 
+f(p,q)
+where
+(cid:86) 2 Estimated variance of noisy image subband SB
+g(p,q) pq
+(cid:86) Estimated variance of clean image subband SB
+f(p,q) pq
+(cid:86) 2 Estimated variance of noise present in the subband SB
+(cid:75)(p,q) pq
+This T can be applied using the soft threshold method to
+FMDFB_SAT
+shrink the noisy FMDFB subband coefficients.
+
+167
+7.6.1 Experimental Results and Discussion
+The proposed subband adaptive threshold (SAT) for FMDFB
+performs better for Gaussian and speckle noise removal applications. Table
+7.8 compares SSIM and FSIM values of wavelet denoising, contourlet
+denoising, denoising with FMDFB+NSSA, and denoising using
+FMDFB+SAT. The experimental results show that image denoising using
+FMDFB+SAT outperforms the methods compared. Furthermore, from Table
+7.9 it is obvious that the proposed denoising scheme using FMDFB with SAT
+takes less time than contourlet-based denoising. However, it takes more time
+than the wavelet-based denoising. The proposed FMDFB-based image
+denoising algorithms FMDFB+NSSA and FMDFB+SAT tend to preserve the
+fine details of the images when compared to wavelet and contourlet-based
+image denoising.
+Table 7.8 Comparison of SSIM and FSIM of wavelet denoising,
+contourlet denoising, denoising with FMDFB+NSSA, and
+denoising with FMDFB+SAT for grayscale images degraded
+with zero mean additive white Gaussian noise with variance
+0.001
+Wavelet Contourlet FMDFB+ FMDFB+
+denoising denoising NSSA SAT
+Image
+SSI FSI SSI FSI SSI FSI SSI FSI
+M M M M M M M M
+Aerial 0.85 0.92 0.67 0.86 0.82 0.92 0.89 0.95
+Barbara 0.86 0.92 0.57 0.81 0.81 0.91 0.86 0.93
+Boat 0.83 0.92 0.60 0.83 0.80 0.91 0.86 0.94
+Bridge 0.85 0.90 0.53 0.81 0.84 0.92 0.89 0.94
+Cameraman 0.80 0.92 0.52 0.74 0.73 0.89 0.82 0.91
+Goldhill 0.82 0.91 0.53 0.81 0.82 0.92 0.87 0.93
+Houses 0.91 0.93 0.60 0.82 0.80 0.89 0.86 0.94
+Lake 0.84 0.92 0.46 0.78 0.81 0.92 0.87 0.94
+
+168
+Table 7.8 (Continued)
+Wavelet Contourlet FMDFB+ FMDFB+
+denoising denoising NSSA SAT
+Image
+SSI FSI SSI FSI SSI FSI SSI FSI
+M M M M M M M M
+Lena 0.81 0.92 0.66 0.85 0.79 0.92 0.86 0.93
+Lighthouse 0.84 0.92 0.49 0.81 0.76 0.89 0.84 0.93
+Livingroom 0.85 0.92 0.61 0.84 0.81 0.92 0.87 0.94
+Mandrill 0.84 0.90 0.61 0.83 0.80 0.91 0.86 0.94
+Monarch 0.84 0.93 0.68 0.84 0.80 0.90 0.85 0.93
+Peppers 0.81 0.92 0.56 0.81 0.81 0.92 0.86 0.94
+Tulips 0.86 0.91 0.52 0.79 0.85 0.90 0.89 0.93
+Walkbridge 0.85 0.90 0.53 0.81 0.84 0.92 0.89 0.94
+Zelda 0.81 0.92 0.64 0.85 0.83 0.92 0.87 0.93
+Zoneplate 0.95 0.91 0.94 0.89 0.75 0.86 0.95 0.97
+Table 7.9 Comparison of average time elapsed for wavelet denoising,
+contourlet denoising, denoising with FMDFB+NSSA, and
+denoising with FMDFB+SAT with pyramidal filter 9/7 and
+directional filter pkva 
+Time elapsed in seconds
+Image size Wavelet Contourlet FMDFB+ FMDFB+
+denoising denoising NSSA SAT
+256 256 0.19513 1.365108 0.191658 0.525668
+512 512 0.274278 3.831108 0.618808 1.24172
+1024 1024 0.66695 13.772 2.43159 3.81458
+
+169
+Figure 7.18 Performance of denoising algorithms on grayscale image (cropped houses) degraded with zero mean
+additive white Gaussian noise with variance 0.001 (with FSIM of 0.9355, 0.8299, 0.8997, and 0.9412 for
+wavelet, contourlet, FMDFB+NSSA, and FMDFB+SAT respectively)
+
+170
+7.7 COLOUR IMAGE DENOISING
+The proposed FMDFB-based denoising is also extended to colour
+image denoising. The procedure of colour image denoising based on RGB
+colour model is shown in Figure 7.19
+Figure 7.19 Colour image denoising based on RGB colour model using
+FMDFB
+First, the colour image is split into red, green and blue colour
+planes. Then, FMDFB decomposition is performed on each colour plane
+followed by the estimation of threshold value. The FMDFB coefficients are
+then shrinked by soft thresholding technique. Then, each colour plane is
+reconstructed using the synthesis FMDFB filter structure. Finally, the colour
+planes are combined to form the denoised colour image. From Table 7.10,
+Figure 7.20 to 7.23, it is evident that the denoising performance of the
+proposed algorithms is consistent with grayscale image denoising in terms of
+IQA metrics and computation time. Further, to reduce the time complexity
+incurred in processing colour images, the proposed algorithms are employed
+with HSI (Hue Saturation Intensity) colour model as shown in Figure 7.24.
+
+171
+Figure 7.20 Performance of denoising algorithms on colour images (cropped peppers image) degraded with zero mean
+additive white Gaussian noise with variance 0.001 (with FSIM of 0.9277, 0.8074, 0.9193, and 0.9379 for
+wavelet, contourlet, FMDFB+NSSA, and FMDFB+SAT respectively).
+
+172
+Figure 7.21 Performance of proposed denoising algorithms on colour images (cropped Lena image) degraded with zero
+mean additive white Gaussian noise with variance 0.001 (with FSIM of 0.9264, 0.8591, 0.9195, and 0.9295
+for wavelet, contourlet, FMDFB+NSSA, and FMDFB+SAT respectively).
+
+173
+Figure 7.22 Performance of proposed denoising algorithms on colour images (cropped tulips image) degraded with zero
+mean additive white Gaussian noise with variance 0.01(with FSIM of 0.9019, 0.7893, 0.9008, and 0.9080 for
+wavelet, contourlet, FMDFB+NSSA, and FMDFB+SAT respectively)
+
+174
+Figure 7.23 Comparison of average time elapsed for colour images using
+wavelet denoising, contourlet denoising, denoising with
+FMDFB+NSSA, and denoising using FMDFB+SAT with
+pyramidal filter 9/7 and directional filter pkva 
+Table 7.10 Comparison of SSIM and FSIM of wavelet denoising,
+contourlet denoising, denoising with FMDFB+NSSA, and
+denoising with FMDFB+SAT for colour images degraded
+with zero mean additive white Gaussian noise with variance
+0.001
+Wavelet Contourlet
+FMDFB+NSSA FMDFB+SAT
+Image denoising denoising
+SSIM FSIM SSIM FSIM SSIM FSIM SSIM FSIM
+Fruits 0.80 0.91 0.55 0.79 0.76 0.91 0.84 0.92
+Kp07 0.85 0.92 0.65 0.83 0.80 0.91 0.86 0.94
+Kp21 0.82 0.92 0.60 0.83 0.74 0.90 0.82 0.93
+Lena 0.80 0.92 0.69 0.85 0.78 0.91 0.85 0.92
+Mandrill 0.84 0.91 0.51 0.79 0.80 0.91 0.87 0.94
+Monarch 0.84 0.93 0.65 0.83 0.80 0.91 0.85 0.93
+Peppers 0.80 0.92 0.53 0.80 0.79 0.91 0.85 0.93
+Sails 0.86 0.91 0.61 0.85 0.81 0.90 0.86 0.93
+Tulips 0.86 0.91 0.49 0.77 0.84 0.90 0.89 0.93
+
+175
+Figure 7.24 Colour image denoising based on HSI colour model using
+FMDFB
+With HSI model, the denoising is performed only in the intensity
+plane while keeping the saturation and intensity planes unaltered.
+Nonetheless, before HSI and FMDFB decomposition the image needs to be
+converted from RGB to HSI model. With HSI colour model, the time
+complexity is significantly reduced as shown in Figure 7.25. The wavelet
+based denoising takes less time when compared to contourlet and the
+proposed denoising methods as in the case of RGB colour model. However,
+
+176
+similar denoising performance of the algorithms is obtained using RGB and
+HSI colour models.
+Figure 7.25 Comparison of average time elapsed in seconds using RGB
+and HSI colour models
+7.8 CONCLUSION
+This chapter proposed the application of FMDFB as a multiscale
+image representation scheme for image denoising. The statistical analysis of
+FMDFB subbands was carried out and a noisy subband selection algorithm
+(NSSA) is proposed to identify the suitable subband for threshold estimation
+for image denoising. Image denoising with FMDFB along with NSSA
+performs better than image denoising with global threshold. Further, a new
+subband adaptive threshold estimation method is proposed and it is promising
+as it improves the denoising performance. From the experimental results, it is
+observed that the proposed algorithms yield better results in terms of the
+image quality assessment metrics and preserve the image details when
+compared to wavelet and contourlet-based image denoising algorithms.

@@ -1,0 +1,710 @@
+Chapter 5
+Integration of Legacy and New Applications for
+SMEs
+5.1 Introduction
+In view of the problems faced by Small and Medium Enterprises (SMEs) in
+developing countries regarding their Legacy Systems Integration, we propose a
+strategy for enterprise application integration for such a group. The strategy has
+following features:
+1. It is based on all shareware components, like J2EE, JMS, and XML, all available
+freely on internet
+2. Since majority SMEs work on LAN platforms, this platform is considered
+3. SME applications like mini ERP, Open Office, Financial Accounting systems are
+considered. These all form^different legacy systems.
+4. The Affordable Solution Lab. At KReSIT, IIT Bombay (www.it.iitb.acin/asl/) is
+engaged in this activity.
+5. It was tested with an experimental setup.
+5.2 Issues in Application Integration for SMEs
+Legacy applications have traditional platforms. These are typically developed
+independent of each other, by different set of programmers. The operating system
+platforms and front-end/ back-end softwares are chosen as per the suitability of the
+then team of programmers. This results in a typical set of application components/
+modules as listed below:
+60
+
+Fig. 1 : Typical SME Layout
+Fig. 5.1 shows a typical SME layout. These legacy system modules are complete
+monolithic softwares and have their own user interface, data entry/ query screens,
+transactions and reports. These modules are self-sufficient. In this complex and
+dynamic environment, homogeneous IS architectures are no longer practical options
+61
+
+[55]. However integration across any two such applications requires an external agent
+to act as intermediary. In this chapter we have proposed the use of J2EE server with
+its own messaging framework to act as intermediary.
+5.2.1 Architecture of the intermediary
+Fig. 5.2 : System Architecture
+Fig. 5.2 shows the overall system architecture viz. Legacy System Interface( LSI ),
+Data Transformation (DT), Communication Interface (Cl), Intermediary software
+(IS), and J2EE application server. The software components that are shown in dotted
+rectangle can be configured in following three ways:
+a> All software components on J2EE Application server
+b> All software components on legacy system server, if the server is configurable
+c> A new server added in between the legacy system and J2EE application server
+These configuration variations are possible since whatjve are considering is SME and
+Local area network.
+5.2.2. Implementation Issues
+All these software components, except some part of LSI are in the form of Enterprise
+Java Beans (EJBs). LSI uses session beans while DT and Cl uses Message Driven
+Beans (MDBs). The LSI is divided into two parts, first one being specific to legacy
+system and second being portable. The communication between LSI-DT-CI-IS
+modules can be synchronous or asynchronous. In case of asynchronous
+62
+
+communication, logs can be maintained between every two components e.g. a log
+between LSI and DT and another log between DT and CL The tasks expected by
+various software components are as follows:
+a> Legacy software: The legacy system software is modified to certain extent so
+as to generate triggers/events to initiate first part of LSI on occurrence of local
+(legacy) database updates.
+b> Legacy System Interface (LSI): First part receives triggering action from
+modified legacy software and initiates second part to create communication
+message which may be handed over directly to DT (in case of synchronous
+communication) or may be placed in the log provided between the two (in case
+of asynchronous communication). In reverse scenario it receives message from
+DT, either directly or through log. These messages are then converted and
+transferred to legacy software for local (legacy) database updates.
+c> Data Transformation (DT): It may receive messages from LSI or CI. In first
+case, upon receipt of message from LSI, the DT converts message into XML
+format. The XML file may contain DTD or may adhere to standard global DTD.
+ * i
+It then hands over the message in the form of XML file to CI for dispatch.
+In second case it may receive message from CI in the form of XML file, which
+it needs to convert into message format, agreed between DT and LSI. The XML
+format is suggested since using XML, data is more transparent during transfers
+and facilitates easy adoption of changes to the schemas and business processes
+[23].
+d> Communication Interface (CI): The CI is built from a reliable messaging
+service e.g. Java Messaging Services (JMS). The job of CI on one hand is to
+accept XML files from DT and convert them into messages, and send them to
+required destinations, while on the other hand receive messages, detach XML
+files and hand them over to DT.
+e> Intermediary Software (IS): This acts as an interface between J2EE server and
+the portable part of software, e.g. it may be a bean container with its own logs
+and statistical information. The CI, instead, may maintain logs. These logs are
+63
+
+forwarded to LSI periodically to help LSI decide upon status of
+transactions/actions triggered by it.
+n
+5.2.3 Interface with Legacy System
+As mentioned earlier the LSI is made up of two parts. First part is specific to legacy
+system and may vary from system to system. This works as interface with legacy
+system e.g. if the legacy system is payroll and is developed using Foxpro then the
+interface can have access to *.dbf files of Foxpro directly. A Foxpro dbf file is
+typically divided into two parts, the first one contains Meta data and the second part
+contains actual data. Depending upon the version of Foxpro, structure of Meta data
+varies slightly, which is programmed in LSI and is specific to legacy system
+installation. In case the legacy system is developed in COBOL (say accounting
+application), the data files can be directly accessed, upon once knowing the record
+structure and then programmed into LSI.
+However^ accessing data files directly,do mean disturbing other local functionality.
+This necessitates local agent software on top of legacy or in the form of modified
+legacy software, which initiates the necessary triggers. The option that is chosen here
+is to modify legacy software in a way so as to record updates to local database and
+transaction commits and then triggering first part of LSI. In case of multi-system
+transactions, which may involve local as well as other legacy system, which divide
+the transaction into two sub-transactions, one for the local and another for other
+remote legacy system. The first sub-transaction then can be treated as local
+transaction, with a difference of commit, which is dependent on successful
+completion of other sub-transaction. The other sub-transaction is then handed over to
+DT, converted to XML, handed over to Cl, sent to other legacy system, may be on
+other server with equal architecture. When successful commit of this sub-transaction
+is received, the local sub-transaction is also committed. Of course in case of
+failure/abort of any sub-transaction, the other sub-transaction, and hence the main
+transaction need to be aborted.
+64
+
+5.3 Experimental Setup
+The approach presented in this chapter was based on an experimental setup conducted
+in an in-house laboratory. There were four computer machines connected through
+LAN. The platforms/ softwares running on them were as follows:
+1. Computer 1: A J2EE (1.2) application Server was running under Windows 2K
+OS. This is intended to be an application server.
+2. Computer 2: A database was created in FoxPro 2.6. The system was working
+under Windows 2K OS. This is intended to be running a Legacy
+System.
+3. Computer 3: A database was created in DB2. The system was working under
+Windows 2K OS. This is intended to be running a software system
+developed recently.
+4. Computer 4: Oracle Server 8 was running under Windows 2K OS. This is
+intended to be a Data Warehouse.
+The experimental database was considered of a banking application. Only limited
+transactions viz. Opening an account, deposit to an account, withdraw from an
+account and money transfer from one account to another were considered. The money
+transfer transaction was designed to transfer amount from an account at Computer 2
+to an account at Computer 3 or visa-versa. FoxPro was chosen for legacy system
+since FoxPro allows direct access of its database (*.dbf ) files. Structural layout of
+any dbf file is fixed for a particular version of FoxPro. Software design Specification
+(SDS) of the software is produced below.
+5.4 System Architecture Description
+5.4.1 Overview of Modules
+There are two modules in our EAI software
+65
+
+ Legacy Site module
+ Application Server module
+Legacy System Module
+This module will be concerned with the following work load:
+1. Login
+2. Firing a transaction.
+3. All the transactions are send to Application server module for routing
+or to be entered into warehouse.
+4. Accept and perform sub-transactions routed by application server to
+this site
+Application Server Module
+This module will be concerned with the following work load:
+1. Transactions are routed to their respective destinations. A log of all
+such transactions is maintained
+2. All committed transactions are loaded to data warehouse.
+Legacy System module is further organized into following modules:
+1. LS Interface: This module gets the information of transaction form the user
+JSP pages specific to the enterprise. This information is processed and based
+on the result the following action will be taken:
+a. If the transaction is local transaction then respective updates is
+made in local legacy database and its entry is made in DTLog.
+b. If the transaction is remote transaction then respective entry is
+made in DTLog for sending it to remote site.
+c. If the transaction is distributed transaction containing a local and
+a remote part then respective updates is made in local legacy
+66
+
+database and entry is made in DTLog for sending it to remote
+site.
+d. If the transaction is distributed transaction containing more then
+one remote part then respective entries are made in DTLog for
+sending it to remote site for every remote part.
+Also when a transaction arrives from the server the respective transaction is
+carried out and proper response is generated.
+2. DT : This module performs the following two function
+a. Reads the DT Log entries made by LS Interface
+and converts then into XML files and make their entries in Cl
+Log.
+b. Read Cl Log entries and XML file created by Cl
+Interface and convert it into general information for which an
+entry are made in DT Log.
+3. Cl: This module perform the following two function:
+a. Read the entries in Cl log and XML file and
+transfer the XML file using JMS.
+b. On the reverse when a message arrived at Cl,
+then respective XML file is retrieved from message and entry is
+made in Cl Log.
+Server module is further organized into following modules:
+1. Cl : This module receive the message and can perform the following two
+function:
+a. If the message is meant for Server then
+respective XML file is retrieved from message and entry is made
+in Cl Log.
+b. If the message is meant for a remote site the
+proper mapping is done and the message is sent to respective CL
+67
+
+2. DI: This module work same as DT of Legacy Systran module, however DT
+log is called Commit Log at Server module.
+3. Server interface : This module do the following work:
+a. Reads the commit log entries.
+b. Check for the proper data type conversion.
+c. Prepare the query to be fire to the database.
+d. Proper response is generated when query is committed to ware
+house.
+5.5 Architecture and Relationships
+The architecture and interrelationships of the modules is shown in fig. 5.3
+gnmAnMtwfm
+IwacrSwhM Jtfednfe 1
+Figure 5.3 Architecture and inter-relationships
+68
+
+5.6 User Interface Issues
+Users of the system are:
+ Operator
+ Administrator
+The operator will be the user who will be firing all the transactions at the legacy
+system(s) and the one who will be noticing and taking care of all generated responses.
+Administrators work is to monitor the whole system and to add or remove new sites
+into the system.
+5.7 Detailed Description of Components
+5.7.1 Legacy System Module
+Type This module is a combination of sub modules running on every
+Legacy system.
+Purpose This module is mainly meant for connecting the legacy system
+with the application in hand and also sending the corresponding
+entries to the application server. Also accepts and perform sub 
+transactions routed by application server to this site.
+Function The main functions performed by this module are:
+ Login Authentication
+ Firing a transaction (specific to application)
+ Generating proper responses depending on the result
+produced after the transaction is fired.
+Subordinates Various subordinates present under this module are:
+ Legacy System Interface (LSI)
+ Data Transformer (DT)
+ Communication Interface(CI)
+69
+
+Dependencies This module depends on the inputs made by the operator working
+on the system and on the messages coming from the remote sites
+for some operation to be carried out.
+Interfaces The Legacy System Module has only one interface:
+- JSP pages for firing transactions specific to the
+enterprise
+Resources The module uses all the resources used by individual subordinate
+modules.
+Processing The whole processing under this module is carried out by the sub
+modules present. They will process the inputs taken by the JSP
+pages and then the extracted information is transferred to the
+application server
+Data Data will vary from enterprise to enterprise as for the project
+scope we are considering banking application, where the data will
+be the transaction information provided by the operator using JSP
+pages.
+5.7.2 .Legacy System Interface
+Type This module is subordinate of the above module present at all the
+legacy systems.
+Purpose The purpose of this module is:
+ To accept the input data from the JSP pages and pass the
+required information to the next module for further
+operations.
+ To perform the operations on the legacy database ( If
+needed).
+Function The main functions performed by this module are:
+70
+
+ After taking all the input^ from the JSP pages and then
+analyze it and accordingly perform the following
+operations:
+1. If the transaction is local transaction then respective
+updates is made in local legacy database and its entry
+is made in DTLog.
+2. If the transaction is remote transaction then respective
+entry is made in DTLog.
+3. If the transaction is distributed transaction containing
+a local and a remote part then respective updates is
+made in local legacy database and entry is made in
+DTLog.
+4. If the transaction is distributed transaction containing
+more then one remote part then respective entries are
+made in DTLog.
+ If any new entry is made into the DTLog by the
+DT module then the following tasks can be done:
+1. If the entry is a transaction then it is
+performed on the database present.
+2. Or if the entry is a response for any
+previously fired transaction then if the transaction is
+complete it is written into the DTLog to be sent to the
+data warehouse..
+Subordinates -NA-
+Dependencies This module depends on the inputs given by the JSP pages and on
+the entries made into the DTLog by the DT module.
+Interfaces The Legacy System Interface Module has following interfaces:
+ JSP pages for firing transactions specific to the
+Enterprise.
+ DT Log, which is the interface between LSI and DT
+modules.
+71
+
+Resources A local meta-data repository for firing local and remote
+transactions.
+Processing Data from the JSP pages is analyzed using the local
+Metadata repository present on the system. Based on the
+result, local and distributed transaction is identified. Then
+the transaction is subdivided if necessary. Entries of all
+the transactions are made into LSI Log. Local
+transactions are performed on the Legacy database. For
+remote sub-transactions entries are made into DT Log.
+ Data received from DT module can be a new transaction
+or response for a transaction.
+i. If it is new transaction then its entry is made in LSI
+Log for transaction to be carried out at local
+Database.
+ii. If it s a response ,which indicate the completion of a
+transaction , then an entry is made in DTLog to be
+sent to the data warehouse..
+Data Data will vary from enterprise to enterprise.
+5.7.3 Data Transformer module
+Type This module is subordinate of the above module present at all the
+legacy systems.
+Purpose The purpose of this module is:
+ Convert the information from DT Log into a standard
+XML format.
+ Extracting the information from the XML file received
+from Cl module.
+Function Functions performed by this module are:
+72
+
+ Reads the DT Log entries made by LS Interface and
+converts them into XML files and make their entries in
+Cl Log.
+ Reads Cl Log entries made by Cl Interface and
+accordingly read the XML file and extracting the general
+information about the transaction and putting it into the
+DT Log.
+Subordinates -NA~
+Dependencies This module depends on the entries made into the DT Log by the
+LSI module and the entries made into the Cl Log by the Cl
+module.
+Interfaces The Data Transformer module has following interfaces:
+ DT Log, which is the interface between LSI and DT
+modules.
+ Cl Log, which is the interface between DT and Cl
+modules.
+Resources A DTD for identifying the format of XML file.
+Processing It Consist of two parts :
+i. An entry (which is an object of DT Log class) is read
+from DT Log and Constructing the XML document
+referring the predefined DTD. Then an entry is made
+in Cl Log.
+ii. An entry (which is an object Cl Log class) is read
+from Cl Log and the information from XML file is
+extracted. An Object of DT Log class is created and
+saved to DT Log.
+Data Data consist of Objects of DT Log class which is used for storing
+entries in DT Log and on the other hand the XML file.
+ Format ofDT Log class:
+73
+
+public class DTLog
+{
+char Transaction;
+String Source_siteID;
+String Transaction s;
+String Transactiontype;
+Relevant info r_i;
+String Response=null;
+String DestinationsitelD;
+char Transmission;
+String Read;
+String For;
+Public ReadDTLogO
+{/* This Function is used to read an object from DT Log.}
+Public WriteDTLogO
+{/* This Function is used to write an object into DT Log.}
+}
+public class Relevant_info
+{
+String attrib_name[];
+String attrib_value|];
+}
+74
+
+5.7.4 Communication Interface Module
+Type This module is subordinate of the above module present at all the
+legacy systems.
+Purpose The purpose of this module is:
+ Communication between Legacy System module and
+Application Server module.
+Function Functions performed by this module are:
+ Routing of XML file to Application Server Cl.
+ Receiving XML files from application server module and
+handing it over to DT module by writing its entry in Cl
+log.
+Subordinates ~NA~
+Dependencies This module depends on the inputs provided by the DT module
+through Cl log, and on the other side on the inputs from the Cl
+module at the Application Server side.
+Interfaces The Data Transformer module has following interfaces:
+ Cl Log, which is the interface between DT and Cl
+modules.
+ Connection to Application Server Cl via JMS.
+Resources --NA--
+Processing It processes in two parts :
+ Read new entries from Cl Log and will send XML files
+to Cl module at Application Server side along with some
+header information.
+ When any message comes at the Cl module its entry is
+made into the Cl log and the XML file is handed over to
+DT module.
+Data Data consist of Objects of Cl Log (a class which is used for
+75
+
+storing entries in Cl Log) and the respective XML files.
+Format of Cl Log Class:
+Class CILog
+{
+String destination_siteID;
+String sourcesitelD;
+String filename;
+String for;
+String read;
+String error;
+Public ReadCILog()
+{/* This Function is used to read an object from Cl Log.}
+Public WriteCILogO
+{/* This Function is used to write an object into Cl Log.}
+}
+5.8 Application Server Module
+Type This module is a combination of sub modules running on every
+Application Server system.
+Purpose The main purpose of this module consists of two parts:
+ Act as router, to route messages between different Legacy
+System.
+ To make entries of all committed transaction into data
+warehouse.
+Function The main functions performed by this module are:
+ Accept messages from various Legacy sites and analyze it
+76
+
+, accordingly performs the following:
+1. If the message is meant for any other legacy site, then
+it is routed to the proper destination.
+2. If the message is meant to be commitment in data
+warehouse then the proper update is made.
+Subordinates Various subordinates present under this module are:
+ Communication Interface(CI)
+ Data Transformer (DT)
+ DWH Interface.
+Dependencies Depends on the inputs from Legacy System modules.
+Interfaces No user interface, however it has a JDBC connectivity with the
+DWH. It is connected to all other Legacy System module through
+JMS.
+Resources A metadata repository is used containing metadata for data of all
+Legacy sites.
+Processing The whole processing under this module is carried out by the sub
+modules present. Accepting messages from various Legacy
+System modules, routing of messages and commitment of
+transactions to data ware house.
+Data Data consist of the JMS messages from different legacy system
+module containing information about various transactions
+occurred.
+5.8.1 Communication Interface Module
+Type This module is subordinate of the above module.
+Purpose The purpose of this module is:
+ Communication between Legacy System modules and
+Application Server module.
+
+Function Functions performed by this module are:
+ Receiving XML files from Legacy System module and
+routing it appropriate other Legacy System module.
+ Receiving XML files from Legacy System module and
+handing it over to DT module by writing its entry in Cl
+log.
+Subordinates ~NA~
+Dependencies This module depends on the inputs provided by the DT module
+through Cl Log, and on the other side on the inputs from the Cl
+module at the Legacy System module.
+Interfaces The Data Transformer module has following interfaces:
+ Cl Log, which is the interface between DT and Cl
+modules.
+ Connection to Legacy System Cl via JMS.
+Resources --NA--
+Processing It processes in two parts :
+ When any message comes at the Cl module
+1. Its entry is made into the Cl log and the XML
+file is handed over to DT module.
+2. Or routed to respective Legacy System module.
+ Read new entries from Cl Log and will send XML files
+to Cl module at Legacy System module along with some
+header information.
+Data Data consist of Objects of Cl Log (a class which is used for
+storing entries in Cl Log) and the respective XML files.
+Format of Cl Log Class is same as in each Legacy System
+module mentioned above.
+78
+
+5.8.2 Data Transformer Module
+Type This module is subordinate of the above module present at all the
+legacy systems.
+Purpose The purpose of this module is:
+ Convert the information from Commit Log into a
+standard XML format.
+ Extracting the information from the XML file received
+from Cl module.
+Function Functions performed by this module are:
+ Reads the Commit Log entries made by DWH Interface
+and converts them into XML files and make their entries
+in Cl Log.
+ Reads Cl Log entries made by Cl Interface and
+accordingly read the XML file and extracting the general
+information about the transaction and putting it into the
+Commit Log.
+Subordinates --NA-
+Dependencies This module depends on the entries made into the Commit Log by
+the DWH interface and the entries made into the Cl Log by the Cl
+module..
+Interfaces The Data Transformer module has following interfaces:
+ Commit Log, which is the interface between DWH
+interface and DT modules.
+ Cl Log, which is the interface between DT and Cl
+modules.
+Resources A DTD for identifying the format of XML file.
+Processing It Consist of two parts:
+iii. An entry (which is an object of Commit Log class) is
+79
+
+read from Commit Log and Constructing the XML
+document referring the predefined DTD. Then an
+entry is made in Cl Log.
+iv. An entry (which is an object Cl Log class) is read
+from Cl Log and the information from XML file is
+extracted. An Object of Commit Log class is created
+and saved to Commit Log.
+Data Data consist of Objects of Commit Log class which is used for
+storing entries in Commit Log and on the other hand the XML
+file.
+ Format of Commit Log class:
+public class CommitLog
+{
+String SourcesitelD;
+String Transaetion_no;
+String Transactiontype;
+Relevantinfo r_i;
+String Response=null;
+String DestinationsitelD;
+String Read;
+String For;
+Public ReadDTLog()
+{/* This Function is used to read an object from DT Log.}
+Public WriteDTLogQ
+{/* This Function is used to write an object into DT Log.}
+}
+public class Relevant info
+{
+80
+
+String attrib_name[];
+String attrib_value[];
+5.8.3 Data Warehouse (DWH) Interface
+Type This module is subordinate of the above module present at all the
+legacy systems.
+Purpose The main purpose of this module is:
+ Commitment of transactions to data warehouse.
+Function Functions performed by this module are:
+ Reads the Commit Log entries convert them into proper
+queries to be fired to data warehouse.
+ Proper data format conversion is done is necessary.
+Subordinates NA 
+Dependencies This module depends on the entries made into the Commit Log by
+the DT module.
+Interfaces The Data Transformer module has following interfaces:
+ Commit Log, which is the interface between DWH
+interface and DT module.
+Resources A meta data repository is used for mapping and Data type
+conversion.
+Processing It Consist of two parts:
+I. An entry (which is an object of Commit Log class) is
+read from Commit Log, Proper mapping of fields
+and data type conversion is done.
+81
+
+II. An entry (which is an object Cl Log class) is made
+in Server Log and a query is formatted to firing the
+transaction to data warehouse.
+Data Data consist of Objects of Commit Log class which is used for
+storing entries in Commit Log containing information of
+transaction.
+5.9 Reuse and Relationship to Other Products:
+We have designed our software modules with adequate foresight so that whatever we
+implement can finally be extended and implemented later on a larger scale with added
+features or modules can be taken away and attached to some other architecture. These
+are some of the ways in which the software modules can be reused:
+ The EAI software can be used for varied number of Enterprise application
+with some application specific changes. The architecture is so build that it
+can be used for varied application efficiently.
+ The Legacy System Module is designed in such a way that any new branch
+can be easily introduced to the existing Enterprise (which is running with
+EAI). All the classes used in Legacy System Module are reusable as our
+software provides the facility of using Enterprise Beans hence, will be less
+complex to do above task.
+ In future, queries can be fired to data warehouse directly.
+5.10 Design Decisions and Tradeoffs
+ For building the EAI software we have used EJBs for handling business
+logic. EJBs are used for large-scale project as they are portable components,
+the application assembler can build new applications from existing beans.
+82
+
+ Many operators can work simultaneously as we are using JSP as user
+interface. JSP provides an efficient way to display dynamic content.
+ Totally autonomous software - Operator comes into picture only once when
+data is fed for the transaction.
+ Multiple transactions can be fired from various Legacy Systems. Concurrent
+transactions are also handled by Application Server as we are using EJB
+technology.
+5.11 Pseudo Code for Components
+ Calling of an session bean using JSP
+fry {
+InitialContext ic = new InitialContextO;
+Object objRef = ic.lookup("java:comp/env/ejb/selfbeanwar");
+MainHome home
+=(MainHome)PortableRemoteObject.narrow(objRef, MainHome.class);
+mr = home.createO;
+}
+catch (Exception ex)
+{}
+ Connectivity with local legacy database :
+public void makeConnectionO
+{
+try
+{
+//InitialContext ic = new InitialContextO;
+//DataSource ds = (DataSource) ic.lookup(dbName);
+Class.forName("sun.jdbc.odbc.JdbcOdbcDriver");
+83
+
+con=DriverManager.getConnection("jdbc:odbc:DSN_Bank");
+//DSN - Data Source Name
+//con = ds.getConnectionQ;
+st=con.createStatement();
+}
+catch (Exception ex)
+{}
+}
+ Preparation of XML file using information from DT Log
+FIS = new FileInputStream("xml.dtd");
+Parser parser = new Parser("xml.dtd");
+DTD dtd = parser.readDTDStream(FIS);
+Enumeration en = dtd.intemalElementsO;
+TXDoeument doc = new TXDocumentQ;
+ele = (ElementDecI)en.nextElement();
+root = (TXElement)doc.createElement(ele.getNameQ);
+doc.printWithFormat(wr);
+ JMS messaging:
+try {
+Context jndiContext = new InitialContext()
+queueConnectionFactory
+(QueueConnectionFactory)
+jndiContext.lookup("QueueConnectionFactory")
+84
+
+ringQueue (Queue)
+jndiContext.lookup("RingQueue")///queue name
+} catch (NamingException nameEx)
+{System.out.println("Naming Exception: " +
+nameEx.toString());}
+QueueConnection queueConnection = null;
+try {
+queueConnection =
+queueConnectionFactory.createQueueConnection();
+QueueSession queueSession
+queueConnection.createQueueSession(false,Sessio
+n.AUTO_ACKNOWLEDGE) ;
+QueueSender queueSender =
+queueSession.createSender(ringQueue);
+TextMessage textMessage
+queueSession.createTextMessage();
+queueSender.send(textMessage);
+ Oracle Data Warehouse Thin Driver connectivity :
+DriverManager.registerDriver (new oracle.jdbc.driver.OracleDriverO);
+Connection conn =
+DriverManager.getConnection("jdbc:oracle:thin:@mml5:1521 :eai","scott","tiger
+85
+
+Statement stmt = conn.createStatement();
+5.12 Summary of Work
+In this chapter, we have presented our work in the form of a simple approach for
+integration of applications that run on a LAN. Typical application setup considered is
+of a SME wherein there are one or more servers, may be Linux/Windows based, and
+number of independently working modules which are typical legacy systems.
+Keeping in view the cost factor, the architecture emphasizes use of all open source
+software components like J2EE, XML, and JMS. Considered geographically, servers
+are not at far distance. Due to LAN environment, reliable messaging is possible and
+also the distributed transaction commit protocol related issues are simpler. The DT,
+Cl and part of LSI are totally portable and only part of LSI acting as interface to
+legacy system is specific and needs to be rewritten/rebuild, though once for a specific
+version/ platform. Owing to all these factors, it is easy to conclude that such an
+approach for integration is affordable to SMEs.
+A paper based on this work, titled Application Integration Strategy for SME
+Segment in Developing Countries has been submitted for international conference
+namely European Management ami Technology Conference , Rome, Italy, 20-21
+June 2005. (emt @triof.org).
+This paper has been accepted [56] for presentation and publication in the conference
+proceedings.
+86

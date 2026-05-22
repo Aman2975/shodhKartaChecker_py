@@ -1,0 +1,681 @@
+3 DECISION TREE CLASSIFIER
+A decision tree classifier is a hierarchical structure where at each level a test is applied to
+one or more attribute values that may have one of two outcomes as shown in figure 3.1.
+The outcome may be a leaf, which allocates a class, or a decision node, which specifies a
+i
+further test on the attribute values and forms a branch or sub-tree of the tree.
+Classification is performed by moving down the tree until a leaf is reached [16]. The
+method for constructing a decision tree as summarized by Quinlan (1993) is as follows:
+ If there are k classes denoted {Cy, C2, , C*}, and a training set, T, then
+ If T contains one or more objects which all belong to a single class C,, then the
+decision tree is a leaf identifying class Cj.
+ If T contains no objects, the decision tree is a leaf determined from information
+other than T. If T contains objects that belong to a mixture of classes, then a test is
+chosen, based on a single attribute that has one or more mutually exclusive
+outcomes {Oj, 02.... On), T is partitioned into subsets Tt, T2,..., T , where 7}
+contains all the objects in T that have outcome 0, of the chosen test. The same
+method is applied recursively to each subset of training objects to build the
+decision tree.
+Figure 3.1: Decision Tree
+23
+
+Decision tree classifiers differ in the ways they partition the training sample into subsets
+and thus form sub-trees. That is, they differ in their criteria for evaluating splits into
+subsets. The See5 or C4.5 induction algorithm uses information theory (Shannon, 1949)
+to evaluate splits. CART uses Gini Index to split the training samples (Breiman, 1984)
+and some methods use Chi-Square measure.
+Many studies have been done comparing See5 decision tree algorithm with other
+classifiers and found that See5 based on the Information theory is more accurate and
+gives reliable results. The other advantage of See5 algorithm is that it can convert
+decision tree into corresponding classification rules. Rules are more comprehensive, easy
+to understand and easy to implement. Therefore the working of the decision tree
+explained in this chapter is in context to See5 algorithm.
+3.1 Strengths of Decision Tree Methods
+S Ability to Generate Understandable Rules: The ability of decision trees to
+generate rules that can be translated into comprehensible English or SQL is the
+greatest strength of this technique.
+S Ease of Calculation at Classification Time : A decision tree can take many
+forms, in practice, the algorithms used to produce decision trees generally yield
+trees with a low branching factor and simple tests at each node. Typical tests
+include numeric comparisons, set membership, and simple conjunctions. When
+implemented on a computer, these tests translate into simple Boolean and integer
+operations that are fast and computationally inexpensive.
+ S Ability to Handle Both Continuous and Categorical Variables: Decision-tree
+methods are equally adept at handling continuous and categorical variables.
+Categorical variables, which pose problems for neural networks and statistical
+techniques, come ready-made with their own splitting criteria: one branch for
+each category. Continuous variables are equally easy to split by picking a number
+somewhere in their range of values.
+24
+
+S Ability to Clearly Indicate Best Fields: Decision-tree building algorithms put
+the field that does the best job of splitting the training records at the root node of
+the tree.
+3.2 Weaknesses of Decision Tree Methods
+Decision trees are less appropriate for estimation tasks where the goal is to predict the
+value of a continuous variable such as remote sensing data. Decision trees are also
+problematic for time-series data unless a lot of effort is put into presenting the data in
+such a way that trends and sequential patterns are made visible.
+x Computationally Expensive to Train: The process of growing a decision tree is
+computationally expensive. At each node, each candidate splitting field must be
+sorted before its best split can be found. In some algorithms, combinations of
+fields are used and a search must be made for optimal combining weights.
+Pruning algorithms can also be computationally expensive since many candidate
+sub-trees must be formed and compared.
+x Trouble with Non-Rectangular Regions: Most decision-tree algorithms only
+examine a single field at a time. This leads to rectangular classification boxes that
+may not correspond well with the actual distribution of records in the decision
+space.
+25
+
+3.3 Criteria for Evaluating Splits -
+Information Theory
+As mentioned above that different decision tree algorithms have different criteria for
+splitting the training samples, See5 uses criteria, which is based on the information
+theory. It defines a statistical property called information gain that measures how well a
+given attribute separates the training samples according to their target classification. See5
+uses this information gain measure to select among the candidate attributes at each step
+while growing the tree.
+For any subset S of X, where X is the population, let freq{j S) be the number of objects in
+S, which belongs to class /. Then consider the message that a randomly selected object
+belongs to class j). The message has probability freq (jb S) / \S\, where |S| is the total
+number of objects in subset S. The information conveyed by the message (in bits) is given
+by -log2 freq (/,-, S) / \S\). Summing over the classes gives the expected information (in
+bits) from such a message:
+Info(s) = -log* (Freq (Q, S)/|s|)--------------------3.1
+When applied to a set of training objects, Info(T) gives the average amount of
+information needed to identify the object of a class in T. This amount is also known as the
+entropy of the set T. Consider a similar measurement after T has been partitioned in
+accordance with the n outcomes of a testX The expected information requirement can be
+found as a weighted sum over the subsets {T,}:
+Infox(T)=Ii=1n|Ti|/|T|.Info(Ti)----------------------------3.2
+The quantity
+gain(X) = info(T) - info X(T) --------------------3.3
+26
+
+Measures the information that is gained by partitioning T in accordance with the test X.
+The gain criterion selects a test to maximize this information gain. The gain criterion has
+one significant disadvantage in that it is biased towards tests with many outcomes. The
+gain ratio criterion (Quinlan, 1993) was developed to avoid this bias [11]. The
+information generated by dividing T into n subsets is given by
+Split Info(X) = Zi=in |T1|/|T|.log2(|Ti|/[T|)-----------------------3.4
+The proportion of information generated by the split that is useful for classification is
+[14]
+Gain ration = gain(X)/ split info(X)------------------------3.5
+If the split is near trivial, split information will be small and this ratio will be unstable.
+Hence, the gain ratio criterion selects a test to maximize the gain ratio subject to the
+constraint that the information gain is large.
+3.4 Tests on Continuous Attributes
+The main crux of a decision tree lies in deciding appropriate attributes and the
+corresponding threshold for each node of the tree. The algorithm for finding appropriate
+thresholds for continuous attributes is explained as follows:
+In the induction of decision trees from continuous-valued data, a suitable threshold 1\
+which discretizes the continuous attribute A into two intervals Ai~ {min (A), I) and A2-
+(T, max (A)), is determined based on the classification information gain generated by the
+corresponding discretization. Given a threshold, the test A = T is assigned to the left
+branch of the decision node while A > T is assigned to the right branch.
+Assuming there are to select an attribute for a node having a set S of N examples, these
+examples are sorted according to the values of the continuous attribute A; and an ordered
+27
+
+sequence . of distinct values aj, a2, ...a# is formed. Every pair of adjacent data points
+suggest a potential threshold T = (a,+ai+/) i 2 to create a cut point and generate a
+corresponding partition of A. Fayyad (1992) had proved that only the class boundary
+points could be the cut points to obtain the maximum information in classification, which
+implies if a, and cti+i belong to the same class, a cut point between them cannot lead to a
+partition that has maximum information gain. Therefore, generate a smaller set of
+candidate cut points from the class boundary points. Let there be k classes cj, c2, ...c/t, and
+let p(cj, S) be the proportion of examples in S that belong to class Cj. The residual
+uncertainty in classification is expressed as the class entropy:
+E(S) = -Ij.!k P(Cj,S) log(P(Cj,S))---------------------------------3.6
+After the set of example S is partitioned into two subsets Si and S2 by a threshold T, the
+class information entropy is expressed as the weighted average of their resulting class
+entropy:
+E(A,T;S)=Ni/N.E(Si)+N2/N.E(S2)------------------------------3.7
+E(S,)= - Zj-1K PCCj.SOlogCPCCj.S,))-----------------------------3.8
+E(Si)= - P(Cj,S2)log(P(Cj,S2))-----------------------------3.9
+Where, N\= |<S/|, N2= l&l, and N= |S| and are the number of examples in Si, S2, and S, and
+p (cj, Si) and p (Cj, S2) are the proportion of examples of class Cj in Sj and S2 respectively.
+The cut point for which E(A,Ta;S) is minimal among all the candidate cut points of
+attribute A is used; and the attribute Ap for which the E(Aj, 'Pa ;S) is minimum, or the
+information gain E(S) - E(Aj, EA ;S) is maximum, will be then selected to generate two
+child nodes. In each child node, discretization and attribute selection are performed again
+based on the partitioned examples. The above process is repeated recursively until a
+stopping criterion is matched.
+28
+
+3.5 Data Preparation for Decision Tree
+The data for our experiment was prepared by the KDD Cup 1999 intrusion detection
+evaluation program by University of California, Irvine [3].
+The data set has 41 attributes and one class label. The actual total data full data set
+contains 743M uncompressed with lacks records. Actual data set contains 22 attack types
+mainly those attacks divides four groups [3]
+ Denial of Service (DoS)
+ Unauthorized Access from A Remote Machine (R2L)
+ Unauthorized Access to Local Super User (U2R)
+ Surveillance And Other Probing (Probing)
+3.5.1 Training and Testing Dataset
+Stratified random sampling methods were used to collect separate training and test data
+sets from actual KDD Cup data set. The data collected by random sampling were divided
+into two subsets, one of which was used for training and the other for testing the
+classifiers. Three files were created [3]:
+ Name file: The first essential file is the names file (shown Figure 3.2) that
+describes the attributes and classes. All the attributes (attributes from data set)
+shown Figure 3.3 with data type and attacks classes were defined in this file. It
+serves as a meta-data file for the decision tree training dataset. Shows at below
+. Mainly attributes data types are continuous and symbolic. The following Figure
+shows all attributes list and data types. Symbolic means having some fixed values for
+attribute that means example attribute protocoljype is symbolic it is having only tcp
+or icmp or udp not possible to allow other values. Here some attributes are Booleans
+29
+
+but that attributes are also converted to symbolic, for example Is_host_login and
+Is_guest_login.
+.... &&2MfcjauS^c I a b^S** ** *"
+l'^ i
+,< }
+f2 t 3s> np-rtMil.
+15, WBviaWWfr: -;4 s,tt:
+^"1* fpeefaseal_iypn: tep, icoj, tip.
+4 3?fa*r ios! http, eo_i, feelaet, fcp_dsta, sstp, prime, ftp, desaln_u.
+RS7K, OF, REJ.
+^^srcjbsttwr; ctntimiear,
+caniirsiioisr-
+'u&ViUtSiii; 3,0.
+ ' , V,
+4|; j ti>63_irai3BeK;: cMsieseo*.
+ 'sjjgjaejMM Ksinuess.
+CSijsitoi: car.tir.u5us.
+cwtimwus,
+J$)ti':He9j d_ 1,0.
+kj^<|*uaj iip &ia dt ceaslnysea.
+;^?|raet_sh&llt coasiisueua.
+\>i^* i_ W pwA cer.tirujus.
+\0.jmjn9&t eeotiiwof,
+ $ ;r.5ia_fila_crestior.s: watiisuaus.
+-ityasfi! shells: etust insects.
+ .': ' * ,4>S *
+;4ii>':jiuB!_aec6sajfil ES eats: tames 
+:Tlf.'f >a!i_sBtb is)d_ adst ceatiaianie,
+1.0.
+It .
+Sifcteaaftts ca.rtir. jaus.
+* ! :}
+:.;s :jstv_cs8at: cestieiwas.
+eeaciawma,
+'% ** setroc rate! eantitwocs.
+ypy-rsrrer.roter caattmwva.
+43-risc* rerrcr rate: eaatitraois#.
+yMMsaabjuajnMi ccntisbc.
+! SXydittjsrejMM: Mtinw.
+t$3^strjiitfjhest_rat#: wsiiiwsas.
+pis j4st_test_<M8Bt: wntitsaeus.
+5-iJ
+Figure 3.2: Name File
+30
+
+iprotocol_type: tap, lamp, udp.
+"service: http, eco__ , telnet, tp__daca, szntp, private, tp, domain u
+jaClag: RSTR,SF,REJ.
+|src_toyt.es: continuous.
+dstjcytess continuous.
+.'land: 1,0.
+|wcong_ ragTtient; continuous.
+] urgent: continuous.
+:;hot: continuous.
+|nure_ ailed__login3 s continuous.
+|log0ed_in; 1,0.
+$nurn_compromised; continuous.
+;!root_shell; contInuous.
+ysu_attempted; continuous.
+[|n i _root: continuous.
+Inwa^file^creatlons: continuous.
+ynui __sfciells; continuous.
+|| nurn_ac ces s_ lies j continuous.
+nura_outb o und__crnds: continuous.
+|is_host_login: 1,0.
+|i is_guest_login; 1, Q.
+Pco nt: continuous.
+> ' , 3 rv_count: continuous.
+ilserror_rate: continuous.
+|srv_secror_rate: continuous.
+krerror_rate: continuous.
+j fsrv_rerror_rate: continuous.
+|sa ie_SEV_rate: continuous.
+pdi i__sry_rate: continuous,
+; s rv_cl i _ho s t_r ate s cont inuous .
+jdst^host^count; continuous.
+3dst__faost__srv_count: cont inuous.
+dst_host_aanie_3rv_rate: continuous.
+!dst_host_difi_sEv_rate: continuous.
+|dBt_host_saiBe__src_port__rate s continuous.
+dst_host_3rv_diff__ho3t_>rate r continuous.
+dst_ho3t_3erroE_rate: continuous.
+dst__host_srv___serror_rates continuous.
+|dst_host_rerror_rate: continuous.
+ dst host srv rerror rate: continuous.
+Figure 3.3: List of Attributes
+ Training File: It is a notepad file, which provides information on the training
+cases from which classification rules, or knowledge is extracted. One by one
+training data were selected and their corresponding values for all the attributes
+were written in this file. Classes for corresponding record were written at the end
+of the record.
+For example:
+0, tcp, http, SF, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 0.00,
+0.00, 0.50, 0.11, 1.00, 0.00, 0.22,255,229, 0.90, 0.01, 0.00, 0.00, 0.00, 0.00, 0.01,
+0.00 - 41 attributes values, dos -- class label
+31
+
+mm
+ rte fc* Search-W*>*' neo*9$ Unju*9* 5eai f*t.M f %*o *%~n $F^jg*ki ~Mmmm ; pTf$!ai f wT_fimur*
+% *?
+' y ;54S40, 6914, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, Q , 0.00 11, 1.00, 0. .22, 25S, 229, O.SO, 0.01, O.OO, 0. ,00, 0.00, 0.00, i.oi, o.oo, isoe <*}
+2>/|54S40, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, . 0, 0, 0, 0, 0 , 0.00 33, 1.00, 0. .00, 255, 229, 0.90, 0.01, O.CO, 0. .00, 0.00, 0.00, 0,
+i'V
+fV
+'j
+-
+S
+]s
+I
+4
+S
+5
+I
+4
+O
+0
+,
+, 6
+8
+3
+3
+1
+1
+4
+4
+,
+,
+0
+0
+,
+,
+0 0. , 0
+0
+,
+,
+2
+2
+,
+,
+o
+0
+,
+.
+1
+1
+,
+, 1
+1,
+,
+0
+0
+,
+,
+0
+0,
+, 0
+0
+,
+. .
+0
+0
+,
+,
+0
+0
+,
+,
+0
+0
+,
+,
+0
+0
+,
+,
+0
+c O, 5,
+,
+,
+0
+0
+.
+.
+0
+0
+0
+0
+2
+2
+5
+0
+,
+, 3
+1.
+.0
+00
+0
+,
+,
+0
+0.
+, .0
+0
+0
+0
+,
+.
+0
+o.
+, .
+.0
+0
+0
+0
+.
+, 2
+2
+5
+5
+5
+5
+,
+,
+2
+2
+2
+2
+9
+9
+,
+,
+0
+0.
+.
+9
+9
+0
+0
+,
+, 0
+0
+.
+.
+0
+0
+1
+1
+,
+,
+0
+0.
+.
+0
+0
+0
+0
+.
+, 0
+0
+.
+. 0
+0
+0
+0
+,
+,
+O
+O
+.
+.
+O
+OO
+O,
+, 0
+0
+.
+.
+0
+0
+0
+0
+,
+,
+0
+0
+.
+.
+3
+3
+.
+.
+0
+0
+0
+0
+,
+.
+d
+do
+o
+s
+s
+j
+j
+,,- .7 i/ ,; j J 1 s4 5 si 4 5 5 5 4 1 1 0 0 0 , , , 6 6 6 3 3 3 1 1 1 4 4 4 , , , 0 0 0 , , , 0 0 0 , , , 0 0 0 , , , 2 2 Z, , , 0 0 0 , , , 1 1 1 , , , 1 } 1 , , , 0 0 o , , , 0 o 0 , , , 0 a 0 , , , . O 0 o , , , 0 o 0 , , , o O 0 , , , 0 a 0 , , , 0 o 0 0 0 0 , ,, s 6 , , , , , , 0 0 0 . . . 0 0 0 0 0 0 0 0 1 0 0 7 , , . 1 1 l.G . . 0 0 O 0 0 , , , 0 0 0 . , , 0 0 0 0 , , 0 0 . . . . . 0 0 0 0 0 0 . , , 2 2 2 5 5 5 5 5 5 , , , 2 2 2 2 2 2 9 9 9 , , , 0 0 0 . . . 9 9 9 0 0 0 , , , 0 0 0 . . . . .0 0 0 1 1 1 , , , O o 0 . . .O o 0 O o 0 . , , 0 a 0 . . 1 . o 0 0 0 0 o , , , o O O . . . O O oo O O , , , o O O . . . O O oo O O , , , o 0 0 . . . .01, 0. .OO, dosj
+:,"5 9 J |S , 45 5 1 1 0 51 , 0 8 , 3 6 1 3 4 1 , 4 0 , , 0 0 , , 0 0 , , 0 2 , , 2 0 , , 0, 1 , 1 1 , , 1 0 , , 0 0 , , 0 0 , , . 0, o , 0 , 0 , 0, 0 , 0 , 0 , 0 0 , 0 0 , , 0 5 , , ( , 5 0 , .0 0 0 .0 , 0, 0. 0 1 , 7 , o 0. ) 1 , 7, 1 .0 1 0 .0 , 0 0 , . .0 0 0 .0 , 0 0 , . . 0 00 .0 , 0, 2 2 5 5 S 5 , , 2 2 2 9 2 , 9 0 , .9 0 0 .9 , 0 0 , .. 0 01 .0 , 1 O , .O 0 O .0 , 0 0 , . . 0 00 .0 , 0 0 , .0 0 0 .0 , 0 0 , .0 0 0 .0 , 0 0 , . . 0 01 .0 , 1 0 , . . 0 0 . 0 0 , 1 d , o* |
+'lir'isiMO, 8314. 0, 0, 0, 2 0, 0, 0, 0, 0, 0, 0 0, s, , 0.00, 20, 0 1.00, 0, .00, 0. .00, 255. 229, 0.90, 0..01, 0.00, 0. .00, 0.00, 0.00, 0. .01, o. .01, do*
+.-il,. , 51510, 6314, 0, 0, 0, Z, 0, 0, 0, 0, 0, 0, 0 0, 6, , 0.00 17, 0 1.00, 0. .00, 0. .00, 255, 29, 0.90, 0.01. 0.00. 0. .00, O.OO, 0.00, 0. .01, 0, .01, dos
+3Utf 54S40, 8314, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0 0, 5, , 0.00 20, 0 1.00, 0. .00, 0. ,00, 255, 229, 0.90, 0..01, 0.00, 0. .00, 0.00, 0.00, 0. .01, 0, .01, dos'
+ . T.3V , 51540, 8314, 0, 0, 0, 2. 0, 0, o, o, a, o, o 0, 4, , 0.00 00, D 00, 1.00, 0. .00, 0. ,00, 255, 229, 0.90, 0..01, 0.00, 0, ,00, O.OO, 0.00, 0. .01, 0. .01, dos
+.24 -54510, 8314, 0, 0, 0, 2, I, 1, 1. 0, 0, 0, 0, 0, 0, 0 0, 3, , 0.00, 00, 00, 0 00, 1.00, 0. .00, 0. .00, 255, 229, 0.90, 0..01, 0.00, 0. ,00, O.OO, 0J30, 0. .01, 0. .01, dos
+-,15 'S, 27496, 7300, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 4, 0.00, 0.00, 0.25, 0.25, 1.00, 0.00, 0.00, 255, 229, 0.90, 0.01, 0.00, 0.00, 0.00, 0.00, 0.02, 0. 01, d
+:<2(is334510, 9314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4. 4, 0.00. 0,00, 0, 25, 0,. 25, 1.00, 0. DO, 0. .00, 255, 229, 0.90, 0. .01. 0.00. 0. .00, 0.00, 0.00, 0. .02, 0. 01, dos
+24504, 8214, 0, 0, 0, 0, 0, ), 0, 0, 0, 0, 0, 0, < 4, 0.00, 0.00, 0.50, O.SO, 1.00, 0.00, 0.00. 255. 229, 'O.OO, 0.01, 0.00. 0.00, 0.00, 0.00, 0.02, 0.02, d
+1, 18384. 8314 , 0, 0, 0, 2, 0. 1, 1, 0, 0, J, 0, 0, 0, 0, 0, 0, ! 5, 0.00, 0.00, 0.60, 0.60, 1.00, 0.00, 0.00, 265, 230, 0.90, o.ai, a.oo, 0.00, 0.00, 0.00, 0.02, 0.02, d
+,.HI Jsi510, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, o, 4, , 0.00, 0. 50, 0. 50, 1.00, 0. 00, 0. 00, 255, 230, 0.90, 0,.oi, a.oo, o. ,00, o.oo, a.oo, o. .02, 0. 02, dos
+29J31S10, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, , 0.00, 0, 50, 0, .50, 1.00, 0. CO, 0. 00, 255, 230, 0.90, 0..01, 0.00, 0. .00, 0.00, 0.00, 0. 02, 0. 02, dos
+< 42-5S4540, 8314, 0, 0, 0, 2, 0, 1, 1, o, 0, 0, 0, 0, 0, 0, o, 0, 5, , 0.00, 0.00, 0. 40, 0, 40, 1.00, 0. 00, 0. 00, 255, 230, 0.90, 0.,01, 0.00, 0. .00, 0.00, 0.00, 0. 02, 0. .02, dos
+*.51540, 8314, 0, 0, 0, 2, 0. 1, 1. 0, 0, 0. 0, 0. 0, 0, 0. 0, 4. , 0.00, 0.00, 0. 00, 0,00, 1.00, 0. 00, 0. 00. 255. 230, 0.90, 0,.01, 0.00. 0. .00, 0.00, 0.00, 0. .02, 0. 02, dos
+ 54510, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, , 0.00, 0,00, 0. 00, 1.00, 0, CO, 0, 00, 255, 230, 0.90, 0.,01, 0.00, 0. .00, 0.00, O.CO, 0. 02, 0. .02, dos'
+,.r'4;<is4510, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, a, o, 5, , 0.00, 0. 00, 1.00, 0. 00, 0. 00, 255, 230, 0.90, 0..oi, a.oo, o. .00, O.OO, 0.00, 0. 02, 0. .02, dos
+3&/S54540, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, , 0.00, 0. 00, 1.00, 0. OO, 0. 00, 255, 230, 0.90. 0..01, 0.00, 0. .00, 0.00, 0.00, 0. 02, 0. .02, dos
+'ffS.l|S4S10, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, , 0.00, 0. 00, 1.00, 0. 00, 0. 00, 255, 230, O.SO, 0.,01, 0.00, 0. ,oo, o.oo, o.oo, o. 02, 0, 02, dos
+ST-151510, 8314, 0, 0, 0, 2, 0, 1, 1. 0, 0, 0. 0, 0. 0, 0. 0, 0, 8, , 0.00. 0. 00, 1.00, 0. .00, 0. 00, 255, 230, 0.90, 0.,01, 0.00, 0. .00. 0.00, O.OO, 0. 02, 0. .02. dos
+: 20*^54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, o, O, 5, , 0.00, o. 00, 1.00, 0. 00, 0. 00, 255, 230, 0.90, 0..01. 0.00, 0. 00, 0.00, 0.00, 0. 02, 0. .02, dos
+ ,2$ '{54840, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, O, 4, , O.OO, 0. OO, 1.00, 0. 00, 0. .00, 255, 230, 0.90, 0..01, 0.00, 0. ,00. 0.00, 0.00, 0. 02, 0. .02, dos
+3a; <54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, O, 5, , 0.00, 0. 00, 1.00, 0. .00, 0. .00, 255, 230, 0.90, 0,.01, 0.00, 0. 00, 0.00, O.OO, 0, .02, 0. 02, dos
+*0l:' -54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, Q, 4, , 0.00, o. 00, 1.00, 0. 00, 0. 00, 2S5, 230, 0.90, 0..01, 0.00, 0. .00, 0.00, 0.00, 0. 02, 0. .02, dos
+\v; .J51540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, , O.OO, 0. 00, 1.00, 0. 00, 0. .00, 255, 230, 0.90, 0,,01, 0.00. 0. .00. 0.00, 0.00, 0. .02, 0. .02, dos
+/j^ '.lMSIO.fMlT, ~0,^6,T , *7 Q,JJ,O, 0,J3,'o, o.bv ,/qToo/Q. rco.j.oo; o. qqVTb. oo,si,'lab, "oTscC S.'oi', , o.bp.'o. fpo7 biofC b'.oo;, fc 'w/.o:
+>V' JS4S40, 8314, 0, 0, 0, 2, b, a.Of 0, 0, 0, a. Of 4, , 0.00, 0. oo, i.oo, b. 00,0, .00, 25S, 230, 0.90, 0..oi,' o.oo, o. .oo, o.oo, o.oo/ d! .02, 0. .02, dos
+.;-55 ';54340, 6314, 0, 0, 0, 2, 0. o, s, . 0.00, 0. 00, 1.00, 0. 00, 0. 00, 255, 230, 0.90, 0..01, 0.00, 0. .00, 0.00, 0.00, 0. .02, O.. 02, dos
+ ' 3 !> X > ,eJ '|5 S 4 4 5 5 1 40 0 , , 8 8 3 3 1 1 4 4 , , 0 0 , , 0 0 , , 0 0 , , 2 2 , , , , 0 0 . . 0 0 9 0 , , 0 0 . . 0 00 0 , , 1 1. .0 00 0 , , 0 0 . . 0 00 0 , , 0 0 . . 0 0 0 0 , , 2 2 5 5 5 5 . . 2 2 3 3 0 1 , , 0 0 . . 9 9 0 1 , , 0 0 . . . .0 0 1 1 , , 0 0 . . 0 0 0 0 , , 0 0 . . . .0 0 0 0 , , 0 0. .0 0 0 0, , 0 0 . . 0 0 0 0, , 0 0 , , . 0 0 2 2 , , 0 0 . . .0 0 2 2, . d d o o s s
+4rt"jS13ia, 8314, 0, 0, 0, 2, , 0.00, 0. 20, 0.100, 0. OO, 285, 231, 0.91, 0..01, O.OO, o. .00, 0.00, 0.00, 0. .02, Q. .02, dos
+54540, 8314, 0, 0, O. 2, , O.OO, 0. 1.00, 0.00, 255, 231, 0.91, 0..01, O.OO, 0. oo, o.oo, o.oo, a. 02, 0. 02, doa
+7*3.' i54540,. 8314 v0,^ 0, , 25$. 231, 0.91, Q..01, 0.00, 0.00._0.00, 0.00, 0.02, 0..02.. dawF
+_ ___tJv.i.WJV aX7Z
+Figure 3.4: Training File
+ Test file: The third file consists of test cases on which the classifier can be
+evaluated. The test and the training files are almost similar only cases inside are
+different.
+32
+
+Jfib'Rfc Search flat Dodhg. ta S^..5gtthp Haro Run Pkjgfns, Wrtbw .7^' 'r
+is a sa j a al Vs [ % Cm S* *
+\irf ,o,
+Cep, http, 57, 54540, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 , 2 , 0.60, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 1, 1, 1.00, 0.00, 1.00, 0.00, 0.00, 0.00, 0
+jrVo,tep, http, RSTR, 45909, 7300, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2 , 0.00, 0.00, 0.50, 0.50, 1.00, 0.00, 0.00, 2, 2, 1.00, 0.00, 0.50, 0.00, 0.00, 0.00,
+:;o,tep, http, Sr, 54540, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3 , 3, 0.00, 0.00, 0.33 , 0.33, 1.00, 0.00, 0.00, 3, 3, 1.00, 0.00, 0.33, 0.00, O.QO, 0.00, 0
+40, tep, http, ST, 54540, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0.00, 0.00, 0.25, 0.25, 1.00, 0.00, O.QO, 4, 4, 1.00, 0.00, 0.25, 0.00, O.OO, 0.00, 0
+,?*> tep, http, SF, 54540, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0.00, 0.00, 0.25, 0.25, 1.00, 0.00, 0.00, 5, 5, 1.00, 0.00, 0.20, 0.00, 0.00, 0.1
+V $i\0, tep, http, Sf, 54540, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 0.00, 0.00, 0.00, 0.00, 1.0Q, 0.0Q, 0.75, 6, 6, 1.00, 0.00, 0.17, 0.00, 0.00, 0.00, 0^
+tep, http, 57, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.60, 7, 7, 1.00, 0.00, 0.14, Q.GO, 0.00, 0.00,
+'t'j ? w < s o # , tep, http, 57, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 6, B, 1.00, 0.08, 0.12, 0.00, 0.00, 0.00, 0
+tep, http, 57, 54540, 6314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0.00, 0.00, 0.00, 0.00, 1.00, O.OO, 0.00, 9, 9, 1.00, 0.00, 0.11, Q.8Q, 0.00, 0.00, 0
+tep, http, 57, 54540, 6314, 0, 0, 0, 2, 0, 1, 1, *0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, O.CO, 10, 10, 1.00, 0.00, 8.10, 0.00, 8.00, 0.80,
+~*ir ;- o, tep, http, 57, 54540, 8314, 0, 0, 0, 2 , 0, 1, 1, 0, 0, Q, 0, 0, 0, 0, 0, 0, 3, 3, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 13, 13, 1.00, 0.00, 0.06, O.CO, 0.80, 0.09,
+:ik.a tep, http, 57, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0.08, Q.CO, 0.00, 0.80, 1.00, 0.00, 0.00, 14, 14, 1.00, 0.00, 0.07, 0.00, 0.00, 0.00,
+tep, http; 37, 54540, 8314, 0, 0, 0, 2 , 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0.00, 0.00, 0.00, 0.80, 1.00, 0.00, 0.00, 15, 15, 1.00, 0.00, 0.07, 8.00, 0.08, 0.00,
+::\14' :$,
+'-is-.vc, tep, http, 57, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 8, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0.08, 0.80, 0,00, 0.00, 1.00, 0.00, 0.00, 16, 16, 1.00, 0.00, 0.06, 0.80, 0.00, 0.00,
+tep, http, 37, 54540, 8314, 0, 0, 0, 2 , 0, 1, t, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 17, 17, 1.00, 0.00, 0.06, 0.00, 0.00, 0.00,
+VlS/^O, tep, http, 37, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, S, S, 0.00, 0.00, Q.CO, 0.00, 1.00, 0.00, 0.00, 18, 16, 1.00, 0.00, O.OS, 0.00, 0.00, O.CO,
+; i > 'r > < t } o, tep, http, 57, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, Q, 2, 2, 0.00, 8.00, Q.CO, 0.00, 1.00, 0.00, 0.00, 19, 19, 1.00, 0.00, 0.05, 8.00, 0.00, 0.00,
+tep, http, 87, 54540, 8314, 0, 0, 0, 2 , 0, X, l, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0.00, 8.00, 0.00, 8.08, 1.00, 0.00, O.QO, 20, 20, i.GO, 0.09, 0.05, 0.00, 0.00, 0.08,
+H.
+;20'?0, tep, http, 57, 54540, 8314, 0, 0, 0, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, Q, 0, 3, 3, 0.00, 0.08, 0.00, 0.08, 1.00, 0.00, 0.00, 21, 21, 1.00, 0.80, O.OS, 0.08, 8.00, 0.09,
+tep, http, 57, 54540,^6314, 0, 0, 0, 2, 0,_U_1, 0, 0, 0, 0, 0, 0, 0, 0, 0,_4, 4, 0.00, 0.00, O.QO, 0.00, 1.00,_0.0G, 0.00, 22, 22, 1^00^0.00,J3,05, O.CO, Q.0Q, 0.00,
+Yepp, xcojj sf,~k, o, ^roToYo, 6,,oisit 6f o, o,~o, o,. o7.o;- 0/i,.24,To'.oo, _o*P <j*co, J> o.Qo~i;ep, 1, e?, judo,0.06,^0.00,^0.06
+leap, eco_i, 57, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 1, 28, 0.00, 0.00, 0.00, O.QO,*1.00, 0.00, 1.00, 1, 77, 1.00, 0.00, l.Q0,"V.5l/O.CO,'V /o.CO
+A;| .0, leap, eeo_i, 57, 8, 0, 0, 0, 0, 0, 0, C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 33, 0.00, 0.00, 0.00, 0.00, 1.00, 8.00, 1.00, 1, 87, l.OC, 0.00, 1.00, 0.S1, 0.80, 0.00, O.CO
+leap, e _i, 57, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, G, 1, 37, 0.08, 0.08, 0.00, 0.80, 1.00, 0.00, 1.00, 1, 97, 1.00, O.QO, 1.03, 0.51, 0.00, 8.00, 0.08
+fis'-.-Ip, leap, eeo_i, 57, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 20, 0.00, O.CO, 0.00, 0.80, 1.00, 0.00, 1.08, 1, 107, i.QQ, 0.00, 1.00, 0.50, 0.00, 8.00, 8.0
+, e.v o, leap, eeo_l, 37, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, G, 1, 24, 0.00, 0.08, 0.00, 0.00, 1.00, 0.00, 1.00, 1, 117, 1.00, 0.00, 1.00, 0.50, 0.00, 0.00, 0.0
+' V 5S r - * jo 0 , , leap, eco_i, 57, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 , 0, 0, 0, 0, 1, 29, O.CO, 0.00, 0.00, 0.00, 1.00, 0.00, 1.80, 1, 127, 1.08, 0.00, 1.00, O.SO, 0.00, O.CO, O.O'
+leap, eeo_i, 57, 8, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0.00, O.CO, 0.00, 0.00, 1.00, 0.08, 0.00, 1, 137, 1.00, 0.00, 1.00, 0.50, 0.00, 0.00, O.CO
+;iy |o, leap, eco_l, 57, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 38, 0.00, 0.00, 0.00, O.CO, 1.00, 0.00, 1.00, 1, 147, l.CO, 0.00, 1.08, 0.50, 0.00, 0.00, 0.0
+?aVp, leap, eco_i, 37, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 43 , 0.00, 0.00, 0.00, O.CO, 1.00, 0.00, 1.00, 1, 157, 1.09, 0.00, 1.00, 0.50, 0.00, O.CO, 0.0
+ >>^12,tep, http, S7, 51, 8127, 0, 0, 0, 2 , 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.00, 0.00, 0.00, 0.58, 1.00, 0.00, 1.00, 255, 255, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, .
+>5-^0, tep, http, 57, 51, 8127, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 255, 246, 0.96, 0.01, O.CO, O.CO, O.CO, 0.08,
+tep, http, 57, 51, 8127, 0, 0, 0, 2 , 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.00, 0.00, 0.08, 0.00, 1.08, 0.00, 0.00, 255, 241, 0.95, 0.01, 0.00, 0.00, 0.00, 0.00,
+tep, http, 57, 51, 6127, 0, 0, 0, 2 , 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 255, 249, 0.S8, 0.01, 0.00, 0.00, 0.00, 0.00, :
+ 'W\0,tep, http, 97, 51, 8127, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.00, 0.08, 0.00, 0.50, 1.00, 0.00, 1.00, 2S5, 255, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, '
+tep, http, 57, 51, 8127, 0, 0, 0, 2 , 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.00, 0.00, 0.00, 0.00, l.OQ, 0.00, 0.00, 255, 246, 0.96, 0.01, 0.00, 0.00, 0.00, 0.00,.
+%$ , tep, http, 37, 51, 8127, 0, 0 , 0, 2 , 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.08, 255, 241, 0.95, 0.01, 0.00, 0.08 , 0.00, 0.00, :
+tep, http, S7, 51, 6127, 0, 0, 0, 2 , 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00 , 2S5, 249, 0.96, 0.01, 0.00, 0.00, 0.00, 0.00, j
+tep, http, 57, 51, 6127, 0, 0, 0, 2, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.00, 0.00, 0.00, 0.50, 1.00, 0.00, 1.00, 255, 255, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, ^
+" bUtyi, tep, http, 57 , 51, 8127, 0, 0, 0 , 2 , 0, 1, 0, 1, 0 , 0, 0, 0, 1, 0 , 0, 0, 1, 1, 0.00, 0,00, 0.00, 0.00, 1.00 , 0.00, 0.00, 2SS, 246. 0.96, 0.01, 0.00,^0,00,.0.00,, 0.00.
+tarwUrdffe-'- :<fcin#ul3t7? fcWJTO Jtftttt 04131 Sd!D fDtt^Wirabwi J ANSI :k\.
+Figure 3.5: Test Data
+Using the training set samples created above, the classifier was built in the form of a
+decision tree. Figure 3.6 shows the decision tree generated using See5 algorithm
+Read 179 cases (41 attributes) from mvsp.data
+Decision tree:
+num_file_creations > 0: u2r (30)
+num_file_creations < = 0:
+.. ,dst_host_sarae_src_port_rate > 0.49: Probing (30)
+dst_h st_sa e_src_port_rate <= 0.49:
+:...nui_compromised > 0: dos (48)
+mim_compromised <= 0:
+:...src_bytes >51: normal (38/1)
+srcjbytes <=51:
+:..,srv_count <= 1: r21 (30)
+srv_count > 1: normal (3)
+Figure 3.6: Output of Decision Tree
+33
+
+To investigate the affect of the size of training set on the accuracy of the classifier,
+different training samples of different sizes were prepared (for example 5000, 20000,
+30000 samples etc). Each classifier generated from particular training sample dataset was
+then tested on unseen test cases to know how the accuracy of the classifier is related to
+the size of the training set. For every training set the classifier s accuracy on training and
+test cases was checked and graphs were plotted to study the patterns.
+3.6 Decision Trees to Rules
+Though pruning makes a decision tree both simpler and more accurate, decision trees can
+still be cumbersome and complex. In fact, it does not matter whether it is pruned or not
+pruned, for decision trees are always difficult to understand.
+To simplify a decision tree and convert them into rules, which are easier to understand
+and to implement, every path from the root to a leaf is converted to an initial rule by
+regarding all the test conditions appearing in the path as the conjunctive rule antecedents,
+while regarding the class label held by the leaf as the rule consequence (Quinlan, 1993).
+From figure 3.7, derive rules from the decision tree, such as:
+Mel: (48, lift 3.6)
+nun_compronised > 0
+-> class dos [0.980]
+Me 2: (30, lift 5.8)
+dstJiost_sane_src_port_rate >0.49
+->. class Probing [0.969]
+Figure 3.7 Derived Rules Set from Decision Tree
+After that, each initial rule is generalized by removing antecedents that do not seem
+helpful for distinguishing a specific class from other classes, which is performed by a
+pessimistic estimate of the accuracy of the rule. In detail, the accuracy of the initial rule
+34
+
+and that of its variant where an antecedent is removed are estimated. If the latter is not
+worse than the former then the initial rule is replaced by the variant of it.
+It is worth noting that usually there are several rule antecedents that could be removed. In
+such cases, See5 Rule carries out a greedy elimination, that is, the removal of the
+antecedent that produces the lowest pessimistic error rate of the generalized rule is kept,
+and such kind of removal is repeatedly performed until the rule could not be generalized
+further [10].
+After all the initial rules are generalized, they are grouped into rule sets corresponding to
+the classes respectively. All rule sets are polished with the help of the Minimum
+Description Length (MDL) Principle so that rules that do not contribute to the accuracy
+of a rule set are removed (Quinlan, 1993).
+Then, the rule sets are sorted according to the ascending order of their false positive error
+rates. Finally, a default rule is created for dealing with instances that are not covered by
+any of the generated rules. The default rule has no antecedent and its consequence is the
+class that contains the most training instances not covered by any rule.
+3.6.1 Classification Rules
+Decision trees can sometimes be quite difficult to understand. An important feature of
+See5 is its ability to generate classifiers called rule sets that consist of unordered
+collections of (relatively) simple if then rules, as shown in the Figure no.
+Each rule consists of:
+ A rule number, which serves only to identify the rule.
+ Statistics (n, lift x) or (n/m, lift x) that summarizes the performance of the rule
+Similarly to a leaf, n is the number of training cases covered by the rule and m, if
+35
+
+it appears, shows how many of them do not belong to the class predicted by the
+rule. The rule's accuracy is estimated by the Laplace ratio {n-m+X) / (n+2). The
+lift x is the result of dividing the rule's estimated accuracy by the relative
+frequency of the predicted class in the training set.
+ One or more condition that must all be satisfied if the rule is to be applicable.
+ A class predicted by the rule.
+ A value between 0 and 1 that indicates the confidence with which this prediction
+is made.
+For each corresponding path from the root of a decision tree to a leaf, a separate
+classification rule is generated. There are chances that some redundant and undesirable
+rules are also extracted, therefore care should be taken to remove such rules which do not
+contribute in improving the accuracy of the classification. The following strategy was
+adopted to filter out the desired rules out all extracted rules:
+ If only one rule is activated, which means the attribute values match the
+conditions of this rule, let the final class be the same as stated by this rule.
+ If several rules are activated, let the final class be the same as stated by the rule
+with the maximum confidence.
+ If several rules are activated and the confidence values are the same, then let the
+final class be the same as stated by the rule with the maximum coverage of
+learning samples.
+ If no rule is activated, then let the final class be the same as stated by the default
+class.
+36
+
+Rules:
+Rule 1: (48, lift 3.6)
+num_compromised > 0
+-> class dos [0.980]
+Rule 2: (30,. lift 5.8)
+dst_host_same_src_port_rate > 0.49
+-> class Probing [0.969]
+Rule 3: (30, lift 5.8)
+src_bytes <= 51
+srv_count <= 1
+dst_host_same_src_port_rate <= 0.49
+-> class r21 [0.969]
+Rule 4: (30, lift 5.8)
+num_file_creations > 0
+-> class u2r [0.969]
+Rule 5: (38/1, lift 4.3)
+src_bytes > 51
+num_compromised <= 0
+num_file_creations <= 0
+-> class normal [0.950]
+Rule 6: (35/1, lift 4.2)
+num_compromised <= 0
+srv_count > 1
+-> class normal [0.946]
+Default class: dos
+Figure 3.8: Rule Set
+37

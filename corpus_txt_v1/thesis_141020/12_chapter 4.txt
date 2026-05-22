@@ -1,0 +1,721 @@
+44
+CHAPTER 4
+GENETIC ALGORITHM WITH
+GENETIC OPERATOR COMBINATIONS (GOCs)
+4.1 INTRODUCTION
+The multicast routing problem in ad hoc networks is solved using
+stochastic optimization algorithms since it is a NP complete problem. GA is
+one of the best among the existing stochastic optimization algorithms for
+solving NP complete problems. GA includes encoding techniques and genetic
+operators. The performance of GA depends on selecting the right encoding
+and genetic operators for the problem. Various encoding schemes such as
+vertex encoding, edge encoding, prufer encoding, modified prufer encoding,
+determinant encoding, connectivity matrix of edges encoding and ST encoding
+have applied for multicast routing problem and it was reported that ST
+encoding is one of the best encoding techniques for this problem. In ST
+encoding, different genetic operators are reported. The performance of each
+operator may vary with respect to the generation. To select the best genetic
+operators for ST encoding, performance comparison of various genetic
+operators need to be conducted.
+In this chapter, a set of GOCs are proposed to improve the
+performance of GA for multicast routing problem. The GOCs include
+proposed MTC and selected combinations of existing mutation operators such
+as energy mutation, node mutation and inverse mutation, and the proposed
+Energy-II and Energy-III mutation operators. The proposed algorithm is a
+
+45
+source routing algorithm, where the whole information of the network must be
+kept at each node and the routing tree is computed locally (source node). The
+proposed genetic operators such as MTC, Energy-II and Energy-III mutations
+are discussed in the subsequent section.
+4.2 MODIFIED TOPOLOGY CROSSOVER (MTC)
+MTC is proposed by extending the operations of TC. In MTC, the
+traditional two point crossover is applied only on the topological part of the
+chromosome. The sequential part of the chromosome remains unchanged. The
+offspring is generated from the two selected parents using the two selected
+points. The MTC method is illustrated in Figure 4.1. New offspring C is
+i
+formed from genes of the selected cut points from parent P and the genes
+i
+except the cut points from parent P and the vice versa for offspring C. In the
+j j
+Figure 4.1, C is formed from the cut points between 3 and 6 of P and the
+i i
+remaining genes from P. The sequence part of C is obtained completely from
+j i
+the parent P whereas the sequence part of C is obtained completely from the
+i j
+parent P. The Algorithm 4 describes the steps of MTC.
+j
+
+46
+Sequence Part Topological Part
+P 2 5 3 4 1 6 7 8 0 1 2 3 1 2 2 1
+i
+C 2 5 3 4 1 6 7 8 0 1 2 3 1 2 5 6
+i
+P 2 4 1 6 5 8 3 7 0 1 1 2 1 3 5 6
+j
+P 2 5 3 4 1 6 7 8 0 1 2 3 1 2 2 1
+i
+C 2 4 1 6 5 8 3 7 0 1 1 2 1 3 2 1
+j
+P 2 4 1 6 5 8 3 7 0 1 1 2 1 3 5 6
+j
+Figure 4.1 Modified topology crossover
+Algorithm 4 : Modified Topology Crossover (MTC)
+Input : Two solutions P and P , N
+i j
+Output : Two solutions C and C
+i j
+Step 1: S = P (1:N); S = P (1:N);
+Pi i Pj j
+Step 2: T = P (N+1:2N); T = P (N+1:2N);
+Pi i Pj j
+Step 3: R = rand ( ) of N; R = rand ( ) of N;
+1 2
+Step 4: If R < R Then goto step 5
+1 2
+Step 5: T = T ; T (R :R ) = T (R :R );
+Ci Pj Ci 1 2 Pi 1 2
+Step 6: T = T ; T (R :R ) = T (R :R ); and goto step 8
+Cj Pi Cj 1 2 Pj 1 2
+Step 7: Else goto step 3
+Step 8: C = [ S T ];
+i Pi Ci
+Step 9: C = [ S T ];
+j Pj Cj
+Step 10: Stop
+
+47
+4.3 ENERGY MUTATIONS
+In energy mutation (Chao et al 2008), genetic operation is
+performed only in sequence part of the chromosome and the topological part
+of the chromosome remains unchanged. The offspring is generated from the
+selected parent based on RBE of individual nodes in the tree. The list of core
+nodes and the list of leaf nodes are identified for the selected tree. The core
+node with lowest energy (except source node) can be replaced by leaf node
+having highest energy. So in energy mutation, swapping takes place between
+two nodes only. The energy mutation described in Chao et al 2008 is named as
+Energy-I in this work.
+To improve the performance of Energy-I mutation, swapping of
+two core nodes with two leaf nodes in Energy-II mutation and swapping of
+three core nodes with three leaf nodes in Energy-III mutation are proposed.
+Algorithm 5 and 6 explain the steps of the proposed Energy-II and Energy-III
+mutations. More than one swapping operation between highest energy core
+nodes and lowest energy leaf nodes increase the total life of the network. The
+adjacency information of the nodes in the resultant tree cannot be changed.
+However, as the swapping of nodes increases, the topological change of the
+network also increases, and it leads to more number of infeasible offspring
+production.
+An illustration for Energy-II mutation method is shown in Figure 4.2,
+where, the genes 1 and 4 are assumed as the first lowest RBE core node and
+highest RBE leaf node, respectively. These genes are interchanged in the
+offspring. Similarly the genes 5 and 3 are assumed as the second lowest RBE
+core node and highest RBE leaf node, respectively. These genes are
+interchanged in the offspring.
+
+48
+Sequence Part Topological Part
+Parent 2 5 1 4 3 6 7 8 0 1 2 3 1 2 2 1
+Child 2 3 4 1 5 6 7 8 0 1 2 3 1 2 2 1
+Figure 4.2 Energy-II mutation
+Algorithm 5 : Energy II Mutation Operator
+Input : Solution P, N
+i
+Output : Solution C
+i
+Step 1: S = P (1:N);
+Pi i
+Step 2: T = P (N+1:2N);
+Pi i
+Step 3: C = findCorenodes ( );
+n
+Step 4: L = findLeafnodes ( );
+n
+Step 5: If First_max in battery (C ) > First_min in battery (L )
+n n
+Then goto step 6
+Step 6: Interchange the C with L in S and goto step 8
+n n Pi
+Step 7: Else goto step 8
+Step 8: If Second_max in battery (C ) > Second_min in battery (L )
+n n
+Then goto step 9
+Step 9: Interchange the C with L in S and goto step 11
+n n Pi
+Step 10: Else C = P; and goto step 11
+i i
+Step 11: C = [ S T ];
+i Pi Pi
+Step 12: Stop
+
+49
+Algorithm 6 : Energy III Mutation Operator
+Input : Solution P , N
+i
+Output : Solution C
+i
+Step 1: S = P (1:N);
+Pi i
+Step 2: T = P (N+1:2N);
+Pi i
+Step 3: C = findCorenodes ( );
+n
+Step 4: L = findLeafnodes ( );
+n
+Step 5: If First_max in battery (C ) > First_min in battery (L )
+n n
+Then goto step 6
+Step 6: Interchange the C with L in S and goto step 8
+n n Pi
+Step 7: Else goto step 8
+Step 8: If Second_max in battery (C ) > Second_min in battery (L )
+n n
+Then goto step 9
+Step 9: Interchange the C with L in S and goto step 11
+n n Pi
+Step 10: Else goto step 11
+Step 11: If Third_max in battery (C ) > Third_min in battery (L )
+n n
+Then goto step 12
+Step 12: Interchange the C with L in S and goto step 13
+n n Pi
+Step 13: Else C = P; and goto step 15
+i i
+Step 14: C = [ S T ];
+i Pi Pi
+Step 15: Stop
+An illustration for Energy-III mutation method is shown in Figure
+4.3, where, the genes 1 and 7 are assumed as the first lowest RBE core node
+and highest RBE leaf node, respectively. These genes are interchanged in the
+offspring. Similarly the genes 5 and 3 are assumed as the second lowest RBE
+core node and highest RBE leaf node, respectively. These genes are
+interchanged in the offspring. Similarly the genes 4 and 6 are assumed as the
+third lowest RBE core node and highest RBE leaf node, respectively. These
+genes are interchanged in the offspring.
+
+50
+Sequence Part Topological Part
+Parent 2 5 1 4 3 6 7 8 0 1 2 3 1 2 2 1
+Child 2 3 7 6 5 4 1 8 0 1 2 3 1 2 2 1
+Figure 4.3 Energy-III mutation
+4.4 OTHER MUTATIONS
+Other than the energy mutations, inverse and insert mutation
+operators (Eiben & Smith 2010) are also incorporated in the proposed GA for
+solving multicast routing problem. These two mutation operators are discussed
+earlier in chapter 3.1. They are applied only on sequence part of the
+chromosome. The topological part of the chromosome remains unchanged.
+Algorithm 7 : Inverse Mutation Operator
+Input : Solution P , N
+i
+Output : Solution C
+i
+Step 1: S = P (1:N);
+Pi i
+Step 2: T = P (N+1:2N);
+Pi i
+Step 3: R = rand ( ) of N;
+1
+Step 4: R = rand ( ) of N;
+2
+Step 5: IfR < R Thengoto step 5
+1 2
+Step 6: Temp = S (R :R );
+Pi 1 2
+Step 7: RT = reverse(Temp);
+Step 8: S (R :R ) = RT;and goto step 10
+Pi 1 2
+Step 9: Else goto step 3
+Step 10: C = [ S T ];
+i Pi Pi
+Step 11: Stop
+
+51
+Algorithm 8 : Insert Mutation Operator
+Input : Solution P , N
+i
+Output : Solution C
+i
+Step 1: S = P (1:N);
+Pi i
+Step 2: T = P (N+1:2N);
+Pi i
+Step 3: R = randPerm(N-1);
+1
+Step 4: R = R (1:N/2);
+2 1
+Step 5: Set S =[ ]; S =[ ];
+1 2
+Step 6: For k = 1 to N
+Step 7: If R (k) equals to S (k)Then goto step 7
+2 Pi
+Step 8: S = [S S (k)] goto step 11
+1 1 Pi
+Step 9: Else goto step 9
+Step 10: S = [S S (k)]
+2 2 Pi
+Step 11: Increment k and goto step 6
+Step 12: C = [ S S T ];
+i 1 2 Pi
+Step 13: Stop
+The Algorithm 7 and Algorithm 8 are explaining the steps of
+inverse and insert mutation operators respectively.
+4.5 PROPOSED GENETIC ALGORITHM (GA) WITH
+GENETIC OPERATOR COMBINATIONS (GOCs)
+Performance of the proposed GA is improved with GOCs. The
+GOCs are formed with a set of proposed and existing crossover and mutation
+operators. The purpose of this combinations are to find the right set of genetic
+operators for producing best solutions using GA for multicast routing problem.
+Table 4.1 illustrates the proposed GOCs. In GOC1 to GOC4, the MTC,
+mutation 1 (node mutation) and mutation 2 (Energy-I, Energy-II, Energy-III
+
+52
+and Inverse mutation) operators are employed. All these genetic operators are
+tested individually with GA and their performances are compared with one
+another. Based on the performance of various genetic operators, the
+combinations of GA are decided. Figure 4.4 illustrates working process of the
+proposed GA with GOC.
+Table 4.1Genetic operator combinations
+Combinations Crossover Mutation 1 Mutation 2
+GOC1 MTC Node Energy-I
+GOC2 MTC Node Energy-II
+GOC3 MTC Node Energy-III
+GOC4 MTC Node Inverse
+The initial population is generated using random permutation of
+integer elements for the sequence part of the chromosome based on the
+network size and random integer elements for the topological part of the
+chromosome based on the network size and node s positional value. The
+fitness of individuals is evaluated using fitness function. If the chromosome is
+invalid, then the number of broken links is counted and that count is given to
+the constraint handling method to make use of that chromosome. In the
+proposed GA, tournament selection is used because it has low chromosome
+selection pressure when compared with other selection operators.
+
+53
+Initial Population
+Evaluation
+Selection
+Genetic Operator
+Parents
+Combination
+(GOC)
+Crossover
+Mutation 1 Mutation 2
+Offspring
+No Is stopping
+criteria met?
+Yes
+Final Population
+Figure 4.4 Working process of the proposed GA with GOC
+The parents are selected from the population for mating using
+tournament selection. The offspring are produced from the adapted GOC and
+are evaluated. The offspring are replacing their parents in the current
+generation and are continuing as a new population in the next generation. This
+evolutionary process is continued until it reaches the stopping criteria. In the
+
+54
+proposed GA, the maximum number of generations is considered as stopping
+criteria. The Algorithm 9 outlines the steps of proposed GA with GOC.
+Algorithm 9 : Proposed Genetic Algorithm (GA) with Genetic Operator
+Combination (GOC)
+Input : Pop_Size, P , P and Max_Gen
+c m
+Output : Final Population POP
+final
+Step 1: Initialize Gen = 0; POP = 0; POP = 0;
+final gen
+Step 2: Randomly generate the initial population POP with Pop_Size
+init
+Step 3: POP = POP ;
+gen init
+Step 4: Evaluate POP using fitness function
+gen
+Step 5: Apply the tournament selection
+Step 6: Produce POP with Genetic Operator Combination
+offspring
+based on P and P
+c m
+Step 7: POP = POP ; Gen = Gen +1;
+gen offspring
+Step 8: If Gen equals Max_Gen Then goto step 10
+Step 9: Else goto step 4
+Step 10: POP = POP ;
+final gen
+Step 11: Stop
+4.6 OBJECTIVE FUNCTION
+The multicast routing problem with two objectives - maximization
+of the network lifetime and the minimization of the total delay of the network
+(Chao et al 2008) is considered in this work. The network life time t is given
+net
+in Equation (4.1).
+. (4.1)
+(cid:1)(cid:2)(cid:3) (cid:4)(cid:5)(cid:6) (cid:4)
+(cid:1) (cid:2) (cid:4)(cid:5)(cid:6) (cid:7)(cid:1) (cid:8)
+where t is the lifetime of ith node and is given in Equation (4.2).
+i
+
+55
+(cid:7)(cid:8)(cid:9)(cid:1) (4.2)
+(cid:4) (cid:2)(cid:1)(cid:3)
+(cid:1) (cid:2) 
+(cid:3)(cid:4)(cid:5)(cid:6)(cid:7)(cid:1)
+The set of nodes connected to node i by links is denoted as .
+(cid:4)
+(cid:9)(cid:10)(cid:11)
+Each node i is assumed to have Residual Battery Energy as . Let
+(cid:4)
+(cid:12)(cid:13)(cid:14)
+denote the flow (in datagram unit/s) from node i to node j. Assume that the
+(cid:4)(cid:11)
+(cid:15)
+energy consumption of node i to transmit a unit of datagram to node j is .
+(cid:4)(cid:11)
+
+Based on the assumption that and values for all the nodes are same, the
+(cid:4)(cid:11) (cid:4)(cid:11)
+(cid:15) 
+datagram flow rate is equated to the product of and . i.e.
+(cid:4)(cid:11) (cid:4)(cid:11) (cid:4)(cid:11) (cid:4)(cid:11) (cid:4)(cid:11)
+(cid:17) (cid:15) (cid:17) (cid:2) (cid:15) (cid:18)
+. Total lifetime of the network is determined only for a particular topology
+(cid:4)(cid:11)
+
+of the network and it is maintained till there is no new node arrival or leaving
+of existing node or any one of the existing nodes gets exhausted.
+From the network, multicast tree is formulated. The total
+(cid:19) (cid:19)
+(cid:20)(cid:21)(cid:22),(cid:24)(cid:25)
+delay is given in Equation (4.3).
+(cid:20)(cid:9)(cid:26)(cid:20)(cid:21)(cid:22),(cid:24)(cid:25)(cid:27)
+(4.3)
+(cid:12)(cid:5)(cid:13)(cid:14)(cid:15),(cid:17)(cid:18)
+(cid:20)(cid:9)(cid:26)(cid:20)(cid:21)(cid:22),(cid:24)(cid:25)(cid:27) (cid:2) (cid:9)(cid:10)(cid:29)(cid:30)(cid:31)(cid:21)(cid:29)(cid:25)
+where, the delay value of a link l is denoted as which is defined as
+(cid:9)(cid:10)(cid:29)(cid:30)(cid:31)(cid:21)(cid:29)(cid:25)
+(cid:19). (cid:19)is a positive real number. (i, j) denotes a link with node
+(cid:9)(cid:10)(cid:29)(cid:30)(cid:31)(cid:21)(cid:29)(cid:25):! " (cid:12) (cid:12) (cid:29)
+i and j where .
+(cid:29)(cid:21)(cid:5),#(cid:25) $ !
+From the multicast tree, the paths to reach the destinations are
+identified. Then total delay and network life time are calculated for
+determining the quality of the tree. When calculating the path from the source
+to multiple destinations, battery power of the source node is not taken into
+account. It is assumed that the source node contains unlimited power (Pilski
+and Seredynski 2008). The node locations are determined using GPS. The
+nodes do not move frequently and hence the GPS has to operate for a very less
+
+56
+number of periods and works in regular time intervals. This is for determining
+the locations of the network nodes, based on which the distance between the
+two nodes is calculated. The distance metric is directly proportional to overall
+delay of the links.
+For the intention of practical deployment, the two objectives
+(Network lifetime and total delay) of the network are combined into a single
+maximization objective as given in Equation (4.4) where, is
+(cid:17)%&(cid:26)(cid:20)(cid:21)(cid:22),(cid:24)(cid:25)(cid:27) '
+a positive real coefficient.
+(cid:20) (4.4)
+(cid:1)(cid:2)(cid:3)
+(cid:17)%&(cid:26)(cid:20)(cid:21)(cid:22),(cid:24)(cid:25)(cid:27) (cid:2) ' (cid:18)(cid:13)(cid:21)(cid:22)(cid:13)(cid:14)(cid:15),(cid:17)(cid:18)(cid:23)(cid:18)(cid:1)
+4.7 CONSTRAINT HANDLING SCHEME
+In multicast routing problem, solution is a multicast tree without
+any link break. The genetic operators employed in this work are specific to
+this problem. Initial population of number of trees without link break is
+generated using Waxman s graph generator. During reproduction (crossover
+and mutation) there is a chance of producing an invalid tree. A penalty
+parameter-less constraint handling scheme proposed by Deb (2000) is adopted
+in this work for handling the link break constraint. The fitness value of the ith
+chromosome is given in Equation (4.5).
+(cid:4) (cid:4) (4.5)
+(cid:4) (cid:17)%&(cid:21)) (cid:25), (cid:5)((cid:15)(cid:21)) (cid:25) (cid:2) 0 (cid:19)
+((cid:5)(cid:1)(cid:6)(cid:10)(cid:22)(cid:22)(cid:21)) (cid:25) (cid:2) * (cid:24)(cid:25)(cid:26)(cid:15)(cid:3) (cid:4)
+(cid:17)%& ,(cid:15)(cid:21) ) (cid:25), %(cid:1)-(cid:10)./(cid:5)(cid:22)(cid:10)
+where,
+- Combined objective value of the ith chromosome
+(cid:4)
+(cid:17)%&(cid:21)) (cid:25)
+- Combined objective value of the worst feasible chromosome in
+(cid:24)(cid:25)(cid:26)(cid:15)(cid:3)
+(cid:17)%&
+the population
+- Number of link breaks in the ith chromosome
+(cid:4)
+(cid:15)(cid:21)) (cid:25)
+
+57
+Hence, without using a penalty factor, fitness value is determined
+by using combined objective values and constraint violations properly.
+4.8 SIMULATION RESULTS
+There are three different investigations done, namely performance
+comparison of various crossover operators with MTC, performance
+comparison of various mutation operators with node mutation and
+performance comparison of different GOCs. The five different networks with
+10, 20, 30, 40 and 50 nodes are considered for all the three cases. To compare
+the performance of various genetic operators and GOCs, statistical tests have
+been conducted in 50 independent trails. Waxman s random graph generator
+(Salama et al 1997) is used for generating the network graph. To find suitable
+GA parameters such as population size (pop-size), mutation probability (P ),
+m
+and crossover probability (P ), extensive simulations are conducted with
+c
+different combinations of parameters before taking actual results. The best
+results are achieved with pop-size=100, P = 0.3 and P = 0.7. This is
+m c
+illustrated through the figures given in the following three cases.
+From the simulation results, variants of genetic algorithm are
+compared using nonparametric statistical tests such as Friedman, Aligned
+Friedman and Quade. These tests are introduced recently for comparing
+various evolutionary algorithms. First, it will rank the algorithms and then
+generate p-value from the tests such as Holm, Hommel and Holland for each
+algorithm. The significance of first rank algorithm is measured by the obtained
+p-value of various algorithms. Based on the p-value, the tests Holm, Hommel
+and Holland may or may not reject the algorithms during statistical analysis
+(Derrac et al 2011; Garcia et al 2010).
+
+58
+4.8.1. Case 1
+In this case, the performance of GA with proposed MTC is studied.
+The proposed MTC is compared with TC (Chao et al 2008) and STC (Huang
+et al 2007). The node mutation is used in all the above and the results are
+obtained individually for different networks. From the results, average
+rankings of the three crossover operators are calculated from the three tests
+(Friedman, Aligned Friedman and Quade). Average rankings of the proposed
+and existing crossover operators are specified in Table 4.2. The average
+ranking shows that MTC is the best crossover operator in all the three tests
+when compared with others.
+Table 4.2 Average rankings of various crossover operators
+Crossover Operators Friedman Aligned Friedman Quade
+MTC 1.0 3.0 0.999999
+STC 3.0 8.0 3.0
+TC 2.0 4.0 1.999998
+The p-values generated from Holm, Hommel and Holland tests
+with a level of significance = 0.05 for the two crossover operators are given
+in Table 4.3. The statistical tests reject the hypothesis that have a p-value 
+0.05. So it is clear that the STC and TC operators are rejected which implies
+that the proposed MTC is significantly far better than the existing crossover
+operators.
+Table 4.3 The p-values with level of significance = 0.05 (STC, TC)
+Friedman/ Aligned Friedman/ Quade
+Crossover Operators
+Holm Hommel Holland
+STC 0.025 0.025 0.025320
+TC 0.05 0.05 0.05
+
+59
+The convergence characteristic of GA with three crossover methods
+for 10 nodes is shown in the Figure 4.5, where, MTC operator is producing
+higher fitness values than the others. Even though the TC and STC are
+converging faster, the obtained fitness values of the two existing schemes are
+very less when compared with the proposed MTC.
+Figure 4.5 Convergence curve of MTC, TC and STC
+The mean value obtained from the fitness of various crossover
+operators for 10 nodes network in different crossover and mutation probability
+values are shown in Figure 4.6, where, the mean obtained from the crossover
+probability (P ) 0.7 and the mutation probability (P ) 0.3 is the maximum than
+c m
+the others irrespective of the crossover operators.
+
+60
+Figure 4.6 Mean values of MTC, TC and STC in different crossover and
+mutation probability values
+4.8.2 Case 2
+The performance of MTC in combination with various mutation
+operators such as node, Energy-I, Energy-II, Energy-III, insert and inverse
+mutations are studied individually. The results of various mutation operators
+are acquired from different networks. From the results, average rankings of the
+six mutation operators are attained from the Friedman, Aligned Friedman and
+Quade tests and given in Table 4.4. The average ranking shows that node
+mutation is the best among the mutation operators. The p-values generated
+from Holm, Hommel and Holland tests with a level of significance = 0.05
+for different mutation operators are given in Table 4.5. The statistical tests
+reject the hypothesis that has a p-value 0.05. From the results of Table 4.5, it
+is proved that the node mutation operator is superior to the others.
+
+61
+Table 4.4 Average rankings of various mutation operators
+Mutation Operators Friedman Aligned Friedman Quade
+Node 1.0 3.333333 0.999999
+Energy-I 3.333333 11.999998 3.5
+Energy-II 3.333333 8.0 2.999996
+Energy-III 5.333333 14.000002 5.5
+Inverse 2.333333 5.333334 2.5
+Insert 5.666666 14.333334 5.5
+Table 4.5 The p-values with level of significance = 0.05 of different
+mutation operators
+Friedman/ Aligned Friedman/ Quade
+Mutation Operators
+Holm Hommel Holland
+Energy I 0.016666 0.016666 0.016952
+Energy II 0.025 0.025 0.025320
+Energy III 0.0125 0.0125 0.012741
+Inverse 0.05 0.05 0.05
+Insert 0.01 0.01 0.010206
+The convergence characteristic of GA with various mutations for
+10 nodes is shown in the Figure 4.7. Where, node mutation operator is
+producing higher fitness values than the others. Even though the other
+mutation operators are converging faster, the obtained fitness values of the
+other schemes are very less when compared with the node mutation.
+
+62
+Figure 4.7 Convergence curve of various mutations
+The mean value obtained from the fitness of various mutation
+operators for 10 nodes network in different crossover and mutation probability
+values are shown in Figure 4.8. The figure shows, the mean obtained from the
+crossover probability (P ) 0.7 and the mutation probability (P ) 0.3 is at the
+c m
+maximum unlike the others irrespective of the mutation operators.
+
+63
+Figure 4.8 Mean values of various mutations in different crossover and
+mutation probability values
+4.8.3 Case 3
+In general, the performance of EA highly depends on the genetic
+operators and their parameter settings. Also, during different evolutionary
+stages, different genetic operators are found to be more effective than others.
+Hence, in this work different combinations of genetic operators are proposed.
+Based on the results of case 1, all the proposed GOCs are employed with MTC
+and two mutation operators in the GA. In all the four combinations, node
+mutation is chosen as one of the best mutations due to its better performance
+in case 2. The proposed GOCs are already shown in Table 4.1.
+From the results obtained for different networks, average rankings
+of the four GOCs are obtained from the three statistical tests. They are
+arranged in Table 4.6 where the average ranking of Friedman test shows that
+
+64
+GOC1 and GOC2 have equal rank combinations. In Aligned Friedman test,
+GOC1 is ranked top and in Quade test, GOC2 is ranked top when compared
+with others. The p-values generated from Holm, Hommel and Holland tests
+with a level of significance = 0.05 for the GOCs are given in Table 4.7(a),
+4.7 (b) and 4.7 (c). The statistical tests reject the hypothesis that have a p-
+value 0.05.
+Table 4.6 Average rankings of GOCs
+Combinations Friedman Aligned Friedman Quade
+GOC1 1.8 6.4 1.866666
+GOC2 1.8 7.6 1.733333
+GOC3 3.000000 12.2 2.800000
+GOC4 3.400000 15.799999 3.599999
+From Table 4.7 (a) Friedman test, it is proved that GOC1 and
+GOC2 are significantly better than GOC3 and GOC4. From Table 4.7 (b)
+Aligned Friedman test, it is proved that GOC1 is significantly far better than
+the other combinations and from Table 4.7 (c) Quade test, GOC2 is
+significantly far better than the others. As per these observations, it is
+concluded that the performances of GOC1 and GOC2 are equally good on
+different network size.
+Table 4.7 (a) The p-values (Friedman) with level of significance = 0.05
+of GOC3 and GOC4
+Combinations Holm Hommel Holland
+GOC3 0.025 0.025 0.025320
+GOC4 0.016666 0.016666 0.016952
+
+65
+Table 4.7 (b) The p-values (Aligned Friedman) with level of significance
+ = 0.05 of GOC2, GOC3 and GOC4
+Combinations Holm Hommel Holland
+GOC2 0.05 0.05 0.05
+GOC3 0.025 0.025 0.025320
+GOC4 0.016666 0.016666 0.016952
+Table 4.7 (c) The p-values (Quade) with level of significance = 0.05 of
+GOC1, GOC3 and GOC4
+Combinations Holm Hommel Holland
+GOC1 0.05 0.05 0.05
+GOC3 0.025 0.025 0.025320
+GOC4 0.016666 0.016666 0.016952
+From the simulation results of case 3, it is also observed that the
+obtained results for GOCs gave better results than the cases 1 and 2. Also it is
+clear that, the performance of GA with GOC1 and GOC2 are significantly
+better than the other two GOCs.
+The mean value obtained from the fitness of various GOCs for 10
+nodes network in different crossover and mutation probability values are
+shown in Figure 4.9, where, the mean obtained from the crossover probability
+(P ) 0.7 and the mutation probability (P ) 0.3 is the maximum unlike the
+c m
+others irrespective of the GOCs. The convergence characteristic of GA with
+various GOCs for 10 nodes is shown in the Figure 4.10.
+
+66
+Figure 4.9 Mean values of various GOCs in different crossover and
+mutation probability values
+Figure 4.10 Convergence curve of various GOCs
+
+67
+It is also necessary to validate the performance of GA with GOC1
+and GOC2 with reported results using GAs such as Huang s GA and Chao s
+GA. Table 4.8 shows the average ranking generated from the results of
+proposed and existing algorithms. From the Friedman and Aligned Friedman
+tests, GA with GOC1 gets higher rank than the others. From Quade test, both
+GOC1 and GOC2 get higher rank than the others.
+Table 4.8 Average rankings of the proposed and existing algorithms
+Algorithms Friedman Aligned Friedman Quade
+GOC1 1.5 2.5 1.666666
+GOC2 2.0 3.0 1.666666
+Chao s GA 3.5 6.5 3.333333
+Huang s GA 3.0 6.0 3.333333
+The p-values generated from Holm, Hommel and Holland tests
+with a level of significance = 0.05 for the reported results of proposed and
+existing algorithms are given in Table 4.9 (a), 4.9 (b) and 4.9 (c). The
+statistical tests have rejected the hypothesis that has a p-value 0.05.
+Table 4.9 (a) The p-values (Friedman) with level of significance = 0.05
+of proposed and existing algorithms
+Algorithms Holm Hommel Holland
+GOC2 0.05 0.05 0.050004
+Chao s GA 0.016666 0.016666 0.0169524
+Huang s GA 0.025 0.025 0.025320
+
+68
+Table 4.9 (b) The p-values (Aligned Friedman) with level of significance
+ = 0.05 of proposed and existing algorithms
+Algorithms Holm Hommel Holland
+GOC2 0.05 0.05 0.050004
+Chao s GA 0.016666 0.016666 0.0169524
+Huang s GA 0.025 0.025 0.025320
+Table 4.9 (c) The p-values (Quade) with level of significance = 0.05 of
+proposed and existing algorithms
+Algorithms Holm Hommel Holland
+Chao s GA 0.016666 0.016666 0.0169524
+Huang s GA 0.025 0.025 0.025320
+From Table 4.9 (a) Friedman and (b) Aligned Friedman tests, the
+proposed GA with GOC1 is better than the reported results of existing
+algorithms. But GA with GOC2 is equal to the GA with GOC1 as far as the p-
+value obtained from Holland test is concerned. From Table 4.9 (c) Quade test,
+it is proved that GA with GOC1 and GOC2 are significantly better than the
+existing algorithms. For the existing algorithms, results are reported for the
+same networks that are used in GOC1 and GOC2.
+Table 4.10 shows the best results of the two objectives obtained
+from 50 individual runs in each networks of the proposed and existing
+algorithms. Results clearly show that the better performance of the proposed
+GA is due to GOCs. Hence the proposed GA is more suitable for the multicast
+routing problem in ad hoc networks.
+
+69
+Table 4.10 The best objective values of the proposed and existing algorithms
+Proposed Proposed
+Chao s GA Huang s GA
+Network GA - GOC1 GA - GOC2
+Size Life time Delay Life time Delay Life time Delay Life time Delay
+(Minutes) (ms) (Minutes) (ms) (Minutes) (ms) (Minutes) (ms)
+10 1.89 18.23 1.12 19.28 0.6 21.75 0.57 34.56
+20 0.16 58.42 0.09 73.9 0.08 76.11 0.07 82.59
+30 0.08 136.72 0.06 122.49 0.04 146.49 0.04 148.56
+40 0.06 148.26 0.05 154.27 0.02 188.63 0.02 195.67
+50 0.04 167.34 0.04 169.12 0.02 201.23 0.01 231.18
+69
+
+70
+4.9 CONCLUSION
+In this work, genetic algorithm with sequence and topological
+representation has been chosen for addressing the multicast routing problem in
+ad hoc networks. An objective function combining network lifetime and total
+network delay is used. Penalty parameter-less constraint handling scheme is
+used to deal with broken links. To improve the search efficiency of GA, MTC
+is proposed by modifying the existing TC. New mutation schemes such as
+Energy-II and Energy-III are proposed for improving the energy mutation.
+Four GOCs are also proposed with MTC, node mutation, energy mutations
+and inverse mutation. Three case studies such as Case-1: Performance
+comparisons of various crossover methods with MTC, Case-2: Performance
+comparisons of various mutation methods with node mutation and Case-3:
+Performance comparisons of various GOCs are conducted on different
+networks which vary in size. The non-parametric statistical tests such as
+Friedman, Aligned Friedman and Quade showed that the proposed GA with
+GOC1 and GOC2 produced better results than the existing approaches such as
+Huang s GA and Chao s GA for multicast routing problem.

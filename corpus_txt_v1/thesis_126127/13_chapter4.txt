@@ -1,0 +1,1374 @@
+Chapter 4
+Forecasting of Air Quality Parameters
+Plans to protect air and water, wilderness and wildlife are
+infact plans to protect man.
+Stewart Udall
+38
+
+Chapter 4
+Forecasting of Air Quality Parameters
+4.1 Introduction
+Air quality forecasting is a major tool in the hands of planners for regulating and
+controlling the air quality. Air quality parameters are stochastic in nature thus short term
+predictions are possible on the basis of historical meteorological data (Giorgio and Piero,
+1996). Air quality forecasting tools have been discussed in chapter 3. They range from
+traditional physical methods to modern soft computing methods. Availability of the
+resources and the accuracy requirements, decide the choice of the tool. However the tool
+should be robust enough to take into account the data fluctuations without compromising
+the accuracy. Identification of such a tool would require extensive experimentation with
+different types of models.
+The objective of the present study is to test the feasibility of GP for air quality
+forecasting. Models have been developed for one day and two days ahead forecasting of
+criteria air pollutants for the study area. They take into account the annual and the
+seasonal behavior of the meteorology as well as air quality parameters. Materials and
+methods , details of the model inputs, actual modeling strategy and various modeling
+options using soft computing tools of ANN and GP are discussed and the quantitative and
+qualitative analysis of the prediction models is presented in the following sections.
+4.2 Scope of the Chapter
+This chapter presents SO , NOx and RSPM forecasting models up to two days in
+2
+advance. They are developed on the basis of available input parameters, which consists of
+meteorological factors and previous concentrations of the respective air pollutant.
+Temporal and cause effect models are formulated using annual and seasonal data.
+Traditional (MLR and ARIMA) and modern (ANN and GP) forecasting tools are used to
+build the models. Models are developed with previous as well as recent dataset. Various
+39
+
+modeling options are suggested to develop models in the constrained environment. A
+web based GUI is also developed for one day ahead forecasting of air quality parameters.
+4.3 Study area and Data
+Pune is one of the highly polluted and fastest developing metropolitan cities in
+Maharashtra state; India which is considered to be the premier industrial center of the
+country (www.dnaindia.com). It is located in the Western Maharashtra on the Deccan
+Plateau at the confluence of Mula Mutha rivers at an elevation of about 560 m above
+mean sea level at Karachi. Location sketch of the Study area can be found in Fig. 4.1.
+Rapid industrialization and construction activities have resulted into exponential growth
+in vehicular population. This has worsened the air quality of Pune which is evident from
+increased pollutant concentrations for the last the few years (www.mpcb.gov.in).
+SO , NO and RSPM are considered as the criteria air pollutants which decide the air
+2 x
+quality (www.epa.gov/the Clean Air Act, 1970). Refer appendix A for details about the
+criteria air pollutants. As per National Ambient Air Quality Standards of India
+(www.cpcb.nic.in/NAAQS, 2009) the upper limits set for daily average concentration of
+SO , NO and RSPM are 80, 80, 100 g/cum respectively. For the last decade, it has been
+2 x
+observed that the upper limits have been crossed for SO , NO and RSPM with a
+2 x
+maximum value recorded as high as 87,158 and 680 g/cum respectively for Pune city
+(www.mpcb.gov.in).
+Models are developed for forecasting of air quality parameters. Previous concentrations
+of the pollutants as well as of the meteorological parameters are considered as model
+inputs. Data for meteorological parameters was collected from India meteorological
+department, Pune (www.imd pune.gov.in) and pollutant concentration data was obtained
+from Maharashtra Pollution Control Board (www.mpcb.gov.in). Air pollutants are
+recorded at five monitoring stations (Swargate, Bhosari, Nalstop, Karve Road and
+PCMC) in Pune. For the present study, the air pollutant data of the monitoring station
+(Nalstop) which is closer to the station (Shivaji Nagar) where meteorological parameters
+40
+
+are recorded is chosen. Meteorological data was available for 2005-2008 whereas
+pollutant concentration data was available for 2005-2015.
+Meteorological parameters such as relative humidity (RH) is measured by hygrographs,
+solar radiation (SR) is recorded using solarimeter, wind speed (WS) is measured by
+anemometer, rainfall (RF) is measured by raingauges. Similarly, temperature difference
+(TD) is recorded by thermometer, station level pressure & vapor pressure (SLP &VP) are
+measured by barometer (Murthy, 2009). Pollutant concentrations are recorded using High
+Volume Sampler by Improved West and Gaeke Method for SO , Jacob & Hochheiser
+2
+Method for NO and by Gravimetric Method for Particulate Matter (www.cpcb.nic.in,
+x
+NAAQS monitoring and analysis guidelines, 2009).
+4.4 Modelling Strategy
+Meteorological and air quality data has been collected for the study periods. Both the
+datasets were arranged on the same time line and scanned for any missing values.
+Observed missing values (11% for 2005-2008 data set and 14% for 2005-2015 dataset)
+were filled using linear interpolation method. This pre-processed data was used as the
+input for the temporal and the cause effect models. The sequence for development of
+forecasting models is outlined in Fig. 4.2.
+Yearly data has been arranged serially for the annual models so as to obtain the complete
+annual picture about the air quality. Pollutant concentrations fluctuate with the season,
+hence seasonal models are also developed. The data has been divided into four seasons
+such as Winter (Jan-Feb), Summer (Mar-May), Monsoon (Jun-Sept) and Post Monsoon
+(Oct- Dec) (Murthy, 2009). There were certain assumptions made while developing
+forecasting models such as seasonal patterns were assumed to be uniform, meteorological
+processes were considered to be simplified and linearity between the inputs was also
+assumed.
+41
+
+4.4.1 Temporal Models
+As air pollution is the time dependent phenomenon, initially temporal models are
+developed with air pollutant time series. Pollutant concentrations (SO , NO and RSPM)
+2 x
+recorded for January 2005 to July 2015 have been considered for model development. In
+order to decide the optimum number of input parameters, the temporal annual data
+spanning over the week is considered. Inputs were added one by one and the Multiple
+Linear Regression (MLR) models were developed and evaluated. It was found from the
+correlation coefficient of the MLR models that three, four and three antecedent values
+shall be used as model inputs for SO , NOx and RSPM models respectively. The same
+2
+number of inputs were used for respective seasonal models.
+Temporal annual one day ahead forecasting models can be written as,
+SO (t+1) = f (SO (t), SO (t-1), SO (t-2)) (4.1)
+2 2 2 2
+NO (t+1) = f (NO (t), NO (t-1), NO (t-2), NO (t-3)) (4.2)
+x x x x x
+RSPM (t+1) = f (RSPM (t), RSPM (t-1), RSPM (t-2)) (4.3)
+Temporal annual two days ahead forecasting models can be written as,
+SO (t+2) = f (SO (t), SO (t-1), SO (t-2)) (4.4)
+2 2 2 2
+NO (t+2) = f (NO (t), NO (t-1), NO (t-2), NO (t-3)) (4.5)
+x x x x x
+RSPM (t+2) = f (RSPM (t), RSPM (t-1), RSPM (t-2)) (4.6)
+and
+Temporal seasonal one day ahead forecasting models can be written as,
+SO (t+1) =f (SO (t), SO (t-1), SO (t-2))
+2 2 2 2
+for Winter/Summer/Monsoon/Postmonsoon (4.7)
+NO (t+1) = f (NO (t), NOx (t-1), NO (t-2), NO (t-3))
+x x x x
+for Winter/Summer/Monsoon/Postmonsoon (4.8)
+RSPM (t+1) = f (RSPM (t), RSPM (t-1), RSPM (t-2))
+for Winter/Summer/Monsoon/Postmonsoon (4.9)
+Similarly, temporal seasonal one day ahead forecasting models can be written as,
+SO (t+2) = f (SO (t), SO (t-1), SO (t-2))
+2 2 2 2
+for Winter/Summer/Monsoon/Postmonsoon (4.10)
+42
+
+NO (t+2) = f (NO (t), NO (t-1), NO (t-2), NO (t-3))
+x x x x x
+for Winter/Summer/Monsoon/Postmonsoon (4.11)
+RSPM (t+2) = f (RSPM (t), RSPM (t-1), RSPM (t-2))
+for Winter/Summer/Monsoon/Postmonsoon (4.12)
+4.4.2 Cause Effect Models
+Meteorological parameters and the previous concentration of the pollutant is used as the
+model inputs for cause effect models. Equal weightage is assumed to all the inputs. Cause
+effect models are developed for the data from January 2005 December 2008.
+Processing time for data collection and data dissemination is very high, hence 2009
+onwards data could not be included in cause effect modelling.
+Cause effect annual one day ahead forecasting models can be written as,
+SO (t+1) =f (RH,WS,SR,SLP,VP,RF,TD,SO )t (4.13)
+2 2
+NO (t+1) = f (RH,WS,SR,SLP,VP,RF,TD,NO )t (4.14)
+x x
+RSPM (t+1) = f (RH,WS,SR,SLP,VP,RF,TD,RSPM)t (4.15)
+Cause effect annual two days ahead forecasting models can be written as,
+SO (t+2) =f (RH,WS,SR,SLP,VP,RF,TD,SO )t (4.16)
+2 2
+NO (t+2) = f (RH,WS,SR,SLP,VP,RF,TD,NO )t (4.17)
+x x
+RSPM (t+2) = f (RH,WS,SR,SLP,VP,RF,TD,RSPM)t (4.18)
+Cause effect seasonal one day ahead forecasting models can be written as,
+SO (t+1) = f (RH,WS,SR,SLP,VP,RF,TD,SO )t
+2 2
+for Winter/Summer/Monsoon/Postmonsoon (4.19)
+NO (t+1) = f (RH,WS,SR,SLP,VP,RF,TD,NO )t
+x x
+for Winter/Summer/Monsoon/Postmonsoon (4.20)
+RSPM (t+1) = f (RH,WS,SR,SLP,VP,RF,TD,RSPM)t
+for Winter/Summer/Monsoon/Postmonsoon (4.21)
+Similarly, Cause effect seasonal two days ahead forecasting models can be written as,
+43
+
+SO (t+1) = f (RH,WS,SR,SLP,VP,RF,TD,SO )t
+2 2
+for Winter/Summer/Monsoon/Postmonsoon (4.22)
+NO (t+2) = f (RH,WS,SR,SLP,VP,RF,TD,NO )t
+x x
+for Winter/Summer/Monsoon/Postmonsoon (4.23)
+RSPM (t+2) = f(RH,WS,SR,SLP,VP,RF,TD,RSPM)t
+for Winter/Summer/Monsoon/Postmonsoon (4.24)
+4.5 Experimentation
+The above modelling strategy was used to develop one day and two days ahead
+forecasting models for Pune, using four tools namely MLR, ARIMA, ANN and GP. The
+relationship between previous pollutant concentration with the new pollutant
+concentration (in case of temporal models) and the relationship between meteorology and
+air quality (in case of cause effect models) is established using MLR. Meteorology and
+air quality time series are modelled using time series approach of ARIMA. ANN is a soft
+computing tool which is extensively used by researchers for air quality forecasting hence
+used as a benchmarking tool and performance of GP is assessed for air quality
+forecasting. In all 240 models are developed using MLR, ARIMA, ANN and GP. The
+pollutants are predicted in g/ m3 using control parameters stated in section 4.5.1. The
+results of all the developed models are summarized in Table 4.1 to 4.20. Annual model
+results are plotted along the time line and are graphically represented in Fig. 4.3 to Fig.
+4.16. In pollution forecasting, mapping of the episodes or peaks is important. Some
+episodic events were observed especially during festive season are also summarized in
+Table 4.21 to Table 4.24 and Fig. 4.17 and Fig. 4.18.
+4.5.1 Control Parameters
+a) MLR models-
+Couple of trials were executed to decide the data division. It was observed that 70 % data
+for calibration and 30% for testing yield better results, hence the same data division was
+adopted for MLR models and also for all the models developed with other tools so that
+44
+
+the results can be compared. MLR models are developed using regression tool of MS
+Excel. 95% of confidence interval is set and the model is evaluated till all partial
+regression coefficients are non-significant.
+b) ARIMA models-
+ARIMA models are developed for the same data division and the confidence interval is
+set as 95%. Stopping criteria is chosen as either 500 iterations or convergence of error to
+0.00001 whichever takes place first during execution of the program. ARIMA models are
+developed using XL Stat version 12.
+c) ANN models-
+ANN architecture consists of number of input neurons as the previous pollutant
+concentrations suggested by correlation analysis for respective model and one output
+neuron corresponding to next day s pollutant in temporal models.
+Cause effect models use eight input neurons comprising of seven meteorological
+parameters and previous concentration of pollutant and one output neuron as next day s
+concentration. Number of hidden neuron were decided as the smallest number of neuron
+which yield a minimum prediction error on the validation dataset (Khare and Nagendra,
+2007). Each network had logsig and pureline as transfer function and mean squared
+error as a performance function. Training of the network is continued till a very low value
+of mean squared error was achieved in each case. Network weights were uniformly
+distributed in the range of -1 to 1. Training algorithm used in each case was Levernberg-
+Marquardt algorithm. ANN models are developed using NN tool box of the commercial
+software MATLAB 7.0.
+d) GP models-
+The control parameters of GP were updated in every run executed by the software to
+judge the performance of the model. Each trial was continued till there was no further
+improvement in results. The best program with lowest fitness measure (error) is selected
+45
+
+as the best model. Mean squared error is considered to be the fitness criteria. Average
+values of initial parameters selected for GP are Initial population size = 500, Mutation
+frequency = 95% and Crossover frequency = 50%.
+In the present work, LGP is used and models are developed using commercial software
+Discipulus 4.0.
+Testing performance of all the models was assessed by statistical parameters like
+correlation coefficient (r), root mean square error (RMSE), d statistics (d), Mean bias
+error (MBE) between observed and the predicted values of pollutant concentrations
+(details of the performance evaluators can be referred in chapter 3,section 3.7). Goodness
+of fit is measured using r and d. RMSE and MBE are the absolute error measures.
+4.6 Results and Discussion
+4.6.1 One day ahead air quality forecasting
+a) Annual Models
+One day ahead forecasting of air quality parameters has been carried out using temporal
+and cause effect models with annual and seasonal data. For temporal annual SO NOx
+2 ,
+and RSPM models the correlation coefficient of 0.65, 0.82 and 0.84 was observed
+respectively. ANN and GP models show better performance compared to MLR and
+ARIMA which is evident from the increased values of r and d and decreased values of
+RMSE and MBE (Table 4.1). ARIMA models are consistently found to be under
+predicting especially for SO as seen from time series plot and negative MBE (Table 4.1
+2
+and Fig. 4.3). The possible reason could be, ARIMA assumes no level shift in the time
+series. But there are level shifts in the observed time series of all the pollutants. Peak
+predictions by all the tools has been shown in Table 4.21 to 4.24 and Fig. 4.15, Fig. 4.16.
+GP models seem to predict peak better than all other models for all the pollutants. The
+possible reason could be the inherent process in GP which involves the generations and
+generations of offsprings based on fitness criteria and genetic operations which seems to
+capture the natural phenomenon of air pollution better than other tools.
+46
+
+Statistically, meteorology based cause effect models show lesser performance compared
+to temporal models. The correlation of 0.59, 0.72 and 0.83 is recorded for SO , NO and
+2 x
+RSPM models respectively. Performance of ANN and GP is better as compared to MLR
+and ARIMA for temporal and cause effect models.
+b) Seasonal models
+Seasonal forecasting of pollutants was also carried out. Results show that SO models has
+2
+shown better performance in summer and post monsoon, NOx models have performed
+well in monsoon and post monsoon and all RSPM models performed very well in all the
+seasons except for winter for temporal as well as cause effect models (Table 4.3- 4.10).
+The possible reason could be in winter there are very low movements of the air masses
+resulting in to stagnation of the pollutants.
+It was observed that maximum concentrations of SO , NOx and RSPM was recorded in
+2
+winter whereas the minimum concentrations have been recorded in monsoon as well as
+winter for temporal and cause effect models. Heavy fog during early mornings of winter
+supports the highest concentrations during winter. Rainfall was observed during study
+time in winter resulting in the minimum pollutant concentrations. Rainfall acts as a
+cleansing agent and results in washing away of the pollutants in monsoon.
+4.6.2 Two days ahead air quality forecasting
+a) Annual Models
+Two days ahead air quality parameters have been forecasted with an objective of
+providing sufficient warning so that preventive steps can be taken. Alike one day ahead
+forecasting models, two days ahead temporal and cause effect models are developed
+with annual and seasonal data. It was found that the accuracy of prediction decreases
+with increase in the time horizon. Correlation coefficient of forecast is recorded as 0.59,
+0.74, and 0.75 respectively for temporal annual SO , NOx and RSPM models
+2
+respectively (Table 4.12).
+47
+
+Out of the four tools, GP predictions are better. Peak values predicted by GP are closer to
+observed readings (Table 4.23, Table 4.24 and Fig. 4.15 and Fig. 4.16). Correlation
+coefficient for two days ahead cause effect models was recorded as 0.51, 0.58 and 0.78
+for SO , NOx and RSPM respectively (Table 4.12).
+2
+It can be seen that for SO model, peak values predicted by ANN are closer than those
+2
+with other tools. MLR predicts peak better for NOx than other tools. But when the
+predictions are closely observed, it was found that MLR has a tendency of over prediction
+as evident from positive MBE (Table 4.12). It may result into false alarms whereas ANN
+and GP predictions are consistent and closer to observed readings (Fig. 4.12 to 4.14). GP
+predicts the peak better for all pollutants.
+b) Seasonal Models
+SO models has shown better performance in summer and monsoon , NOx models have
+2
+performed well in monsoon and post monsoon and all RSPM models performed well in
+summer & monsoon for temporal as well as cause effect models (Table 4.13 to 4.20). It
+was observed that maximum concentrations of SO , NO and RSPM was recorded in
+2 x
+winter and minimum concentrations were recorded in monsoon for both the data sets.
+Effects of air pollution are magnified in winter due to temperature inversion. It traps the
+pollutants closer to the earth surface and increases the ground level concentration. From
+the meteorological records, it can be seen that for both the study periods, the quantity of
+rainfall was sufficient to reduce the concentrations of the pollutants in monsoon.
+Meteorology based forecast can give a realistic picture about the future air quality. One
+day ahead predictions are encouraging as compared to two day hence one day ahead
+meteorology based Air Quality Index forecasting is carried out for highly polluted cities
+of Maharashtra state of India (refer chapter 5).
+4.7 Forecasting of the criteria air pollutants with Recent Dataset
+On the basis of the models developed so far it was observed that soft computing tools of
+ANN and GP are found to be suitable for short term forecasting of air quality. The
+48
+
+models developed so far consists of dataset ranging from 2005-2015. Recent data of
+criteria pollutant concentrations for the period of January 2012 to June 2015 was used to
+develop forecasting models using ANN and GP. Data for the meteorological parameters
+was not available due to high processing times hence only temporal models are
+developed on annual and seasonal basis. Number of inputs to the model as suggested by
+correlation coefficients from regression analysis were used. It was found that three, four
+and four antecedent values can be used to develop SO , NO and RSPM forecasting
+2 x
+models. Results show that the performance of recent data has been improved with
+predicted peaks closer to observed (Table 4.25 and Fig. 4.17 to 4.22). The possible reason
+could be the quality of the data. As compared to the previous data (2005-2015) this data
+has lesser % of missing values (9% for 2012-2015 data as compared to 14% for 2005-
+2015 data). It has also been observed that the data collection methods have also been
+improved from manual to automated for the recent data.
+From Table 4.25 it can be seen that GP model results are better than ANN models for
+temporal forecasting.
+Seasonal forecasting of criteria air pollutants for the recent data shows that performance
+of GP models is consistently better than ANN (Table 4.26 to 4.28). For one day ahead
+seasonal forecasting, winter results are better than other seasons. Similarly summer
+results are better for two days ahead forecasting.
+4.8 Models developed for situations when there are constraints in availability of data
+Availability of the continuous and accurate meteorological and pollutant concentration
+data is the major factor deciding the model prediction accuracy. Instrumental errors,
+adverse meteorological conditions etc. are also the reasons for non-availability of
+continuous and accurate data of all the meteorological parameters as well as pollutant
+concentrations. In such situations, the models developed should be robust enough to be
+useful for prediction of short term concentration of the criteria air pollutants. An attempt
+has been made to develop various forecasting alternatives. Correlation of inputs
+(meteorological parameters) with the output (pollutant concentrations) was calculated.
+49
+
+Inputs are arranged in the descending order of their correlation with the output. Three
+inputs with high correlation with the output are called as top 3 causes and those having
+low correlation with the output are called as bottom 3 causes (Table 4.29).
+The models are developed as
+Model A- Model with top three inputs (4.25)
+Model B- Model with bottom three inputs (4.26)
+Model C- Model with bottom three and top one inputs (4.27)
+Model D- Temporal models (4.28)
+As temperature difference is the common input amongst top three inputs for SO , NO
+2 x
+and RSPM , temperature model has been developed with TD (t) and TD(t-1) as inputs
+along with previous value of the pollutant,
+Model E- Temperature models (4.29)
+Above mentioned five different conditions of data availability have been considered for
+short term prediction of each of the three pollutants using ANN and GP. ANN models are
+developed using NN tool box of MATLAB whereas tree type GP is executed using GP
+Kernel. Tree type GP is specifically used so as to display the model output in the form of
+an equation (refer appendix D).These equations have been used to develop the GUI. ANN
+as well as GP models exhibited a reasonable performance in testing between the observed
+and forecasted pollutant concentrations for all the models which is evident from the
+results as outlined in Tables 4.30, 4.31 and 4.32.
+From the performance evaluators, it can be seen that the results of model type A, C, D &
+E are similar. Model E (temperature model) could be a good choice with minimum
+inputs. GP models have consistently proved to be better than ANN as evident from the
+increased r & d and decreased values of RMSE and MBE (Table 4.30, 4.31 and 4.32).
+This study led to various options available for forecasting of criteria pollutants so that
+they can be predicted on a continuous basis. Graphical User Interface has been developed
+for the temperature model (model E).
+50
+
+4.9 Graphical User Interface
+Web based GUI is developed for one day ahead forecasting of the criteria air pollutants
+and the air quality index is computed. Final GP models for Pune has been used.
+Necessary formulae for forecasting of SO , NOx and RSPM as given by GP model have
+2
+been embedded in GUI. From the forecasted values of the pollutants next day s AQI is
+calculated as per the USEPA formula (EPA, 2009). The inputs required to be submitted
+to GUI for obtaining next day s pollutant concentrations are temperature difference at
+time t (TD (t)) , temperature difference at time t-1 (TD (t-1)) and pollutant concentration
+at time t (SO (t), NOx (t), RSPM (t)) for forecasting of next day s pollutant
+2
+concentrations (SO (t+1), NOx(t+1), RSPM(t+1)). GUI can forecast air pollutants for a
+2
+lead time of one day, then it calculates the AQI and displays the warning. Screenshots of
+GUI are shown in Fig. 4.23 and 4.24.
+4.10 Closure
+The emphasis of the present work was on forecasting of criteria air pollutants up to two
+days in advance. Models are developed and evaluated using traditional and modern
+forecasting tools. MLR and ARIMA models are used to establish relationship between
+input and output. ANN is used as a benchmarking tool and feasibility of GP is assessed
+for short term forecasting of air quality. GP is proved to be better compared to other
+tools. GP is also found to be a robust tool as it can predict the episodic events and can
+also perform better when availability of data is a constraint. Web based GUI is also
+developed for one day ahead forecasting of the criteria air pollutants.
+51
+
+Location of Pune
+Pune
+Fig. 4.1 The Study Area (Pune, Maharashtra state, India)
+(Source- www.mapsofIndia.com)
+52
+
+DDaattaa
+CCoolllleeccttiioonn
+Data
+Preprocessing
+Temporal
+Cause Effect
+Modeling
+Modeling
+Annual Seasonal Annual Seasonal
+Models Models Models Models
+One Day Two Days One Day Two Days One Day Two Days One Day Two Days
+Ahead Ahead Ahead Ahead Ahead Ahead Ahead Ahead
+Fig. 4.2 The Sequence of Development of Forecasting Models
+53
+
+Table 4.1
+One Day Ahead Temporal Annual Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.6513 0.8199 0.8371
+ARIMA 0.6647 0.8239 0.8371
+r ANN 0.6673 0.8110 0.8374
+GP 0.6776 0.8258 0.8434
+MLR 6.1778 11.4553 32.2137
+RMSE ARIMA 9.0659 12.0431 34.3043
+ANN 6.1876 11.6846 32.4299
+GP 6.0417 12.2770 31.6747
+MLR 0.7902 0.8888 0.9067
+d ARIMA 0.6698 0.8796 0.8960
+ANN 0.7989 0.8863 0.8956
+GP 0.7995 0.8943 0.9088
+MLR 0.4325 -0.0487 -0.3450
+MBE ARIMA -6.6519 -4.0440 -11.7804
+ANN 0.5077 0.2663 -2.1348
+GP 0.2041 -0.0391 -0.5727
+54
+
+SO Model
+2
+Observed MLR ARIMA ANN GP
+80
+m
+u 60
+c
+/g
+ 40
+O220
+S
+0
+1 101 201 301 401 501 601 701 801 901
+Days
+Fig. 4.3 Time Series Plot for One Day Ahead Temporal Annual SO
+2
+NO Model
+x
+Observed MLR ARIMA ANN GP
+160
+m
+u 120
+c
+/g
+ 80
+Ox 40
+N
+0
+1 101 201 301 401 501 601 701 801 901
+Days
+Fig. 4.4 Time Series Plot for One Day Ahead Temporal Annual NO
+x
+RSPM Model
+Observed MLR ARIMA ANN GP
+m 800
+u
+c 600
+/g
+ 400
+M
+200
+P
+S
+R 0
+1 101 201 301 401 501 601 701 801 901
+Days
+Fig. 4.5 Time Series Plot for One Day Ahead Temporal Annual RSPM
+55
+
+Table 4.2
+Two Days Ahead Temporal Annual Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5341 0.7445 0.7768
+ARIMA 0.5366 0.7744 0.7769
+r ANN 0.6523 0.8109 0.7006
+GP 0.6487 0.7752 0.7864
+MLR 7.0392 13.3404 37.1712
+RMSE ARIMA 7.7425 14.9590 37.1926
+ANN 6.2901 11.6856 42.3596
+GP 6.2298 12.6171 36.4318
+MLR 0.6928 0.8441 0.8679
+d ARIMA 0.6722 0.8096 0.8677
+ANN 0.7880 0.8862 0.8173
+GP 0.7585 0.8591 0.8713
+MLR 0.6782 -0.0409 -0.5201
+MBE ARIMA -3.3068 -7.9440 1.3398
+ANN 0.4669 -0.2707 -2.1363
+GP 0.3714 -0.1105 -1.2505
+56
+
+SO Model
+2
+Observed MLR ARIMA ANN GP
+80
+m
+u 60
+c
+/g
+ 40
+O220
+S
+0
+1 101 201 301 401 501 601 701 801 901
+Days
+Fig. 4.6 Time Series Plot for Two Days Ahead Temporal Annual SO
+2
+NO Model
+x
+Observed MLR ARIMA ANN GP
+160
+m
+u 120
+c
+/g
+ 80
+Ox 40
+N
+0
+1 101 201 301 401 501 601 701 801 901
+Days
+Fig. 4.7 Time Series Plot for Two Days Ahead Temporal Annual NO
+x
+RSPM Model
+Observed MLR ARIMA ANN GP
+m800
+u
+c600
+/g
+ 400
+M
+P200
+S
+R 0
+1 101 201 301 401 501 601 701 801 901
+Days
+Fig. 4.8 Time Series Plot for Two Days Ahead Temporal Annual RSPM
+57
+
+Table 4.3
+One Day Ahead Temporal Winter Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.4625 0.6476 0.4999
+ARIMA 0.4600 0.6478 0.5000
+r ANN 0.4734 0.6495 0.5244
+GP 0.5577 0.6846 0.5553
+MLR 8.2511 17.1578 31.8549
+RMSE ARIMA 8.2600 20.4374 32.8483
+ANN 8.4177 17.2756 30.8937
+GP 7.5759 16.4143 28.8443
+MLR 0.6397 0.7691 0.5858
+d ARIMA 0.6386 0.7187 0.5859
+ANN 0.6688 0.7647 0.6563
+GP 0.6963 0.7849 0.6839
+MLR 0.4162 -1.1860 11.0802
+MBE ARIMA 0.0490 -11.2055 13.6880
+ANN 0.7368 -1.1737 9.4319
+GP 0.3866 -1.4931 3.1098
+58
+
+Table 4.4
+One Day Ahead Temporal Summer Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.6331 0.6649 0.8473
+ARIMA 0.6324 0.6651 0.8470
+r ANN 0.6544 0.6758 0.7935
+GP 0.6546 0.6920 0.8850
+MLR 5.0030 8.1651 19.3733
+RMSE ARIMA 5.3885 9.6772 22.5731
+ANN 4.8672 8.1350 19.3564
+GP 4.7015 7.8885 18.7333
+MLR 0.7315 0.7950 0.8681
+d ARIMA 0.8137 0.8440 0.8163
+ANN 0.7408 0.8163 0.8681
+GP 0.8267 0.8687 0.8810
+MLR 0.0150 0.3945 -0.3806
+MBE ARIMA 0.9243 1.0402 -1.3778
+ANN -0.0325 0.5864 -0.4552
+GP 0.3179 0.3330 -0.1921
+59
+
+Table 4.5
+One Day Ahead Temporal Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5327 0.6611 0.7801
+ARIMA 0.6822 0.7520 0.6930
+r ANN 0.5692 0.7221 0.7806
+GP 0.7067 0.7784 0.7964
+MLR 5.5055 8.9312 19.3733
+RMSE ARIMA 4.6676 7.8615 22.5731
+ANN 5.1757 8.1978 19.3564
+GP 4.3710 7.4318 18.7333
+MLR 0.7315 0.7950 0.8681
+d ARIMA 0.8137 0.8440 0.8163
+ANN 0.7408 0.8163 0.8681
+GP 0.8267 0.8687 0.8810
+MLR 0.0105 0.3945 -0.3806
+MBE ARIMA 0.9243 1.0402 -1.3778
+ANN -0.0325 0.5864 -0.4552
+GP 0.8267 0.3330 -0.1921
+60
+
+Table 4.6
+One Day Ahead Temporal Post Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.6287 0.7946 0.6721
+ARIMA 0.6289 0.7949 0.6590
+r ANN 0.6338 0.7248 0.6675
+GP 0.7066 0.8080 0.6826
+MLR 7.5009 11.6739 34.1937
+RMSE ARIMA 7.6700 11.6026 37.6642
+ANN 7.8940 13.1202 34.4305
+GP 6.8280 11.0645 33.6118
+MLR 0.7580 0.8523 0.7949
+d ARIMA 0.7591 0.8540 0.7641
+ANN 0.7865 0.8074 0.7947
+GP 0.8219 0.8848 0.7914
+MLR 0.3831 -1.2165 -0.1843
+MBE ARIMA -1.6406 0.0036 -14.4446
+ANN 0.6965 -1.7946 -0.5861
+GP 0.3703 0.0178 -0.3259
+61
+
+Table 4.7
+Two Days Ahead Temporal Winter Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.3072 0.5731 0.3420
+ARIMA 0.3074 0.5740 0.5763
+r ANN 0.3024 0.5625 0.3491
+GP 0.3588 0.6511 0.3801
+MLR 8.9648 18.5130 34.8432
+RMSE ARIMA 8.9742 24.2560 41.4707
+ANN 9.0665 18.6040 34.4683
+GP 8.6694 17.0322 32.5224
+MLR 0.5171 0.7110 0.8806
+d ARIMA 0.5250 0.6308 0.8703
+ANN 0.5142 0.6885 0.8810
+GP 0.5503 0.7722 0.8824
+MLR 0.5435 -1.8654 12.9744
+MBE ARIMA -0.6355 -15.8365 28.0092
+ANN 1.0553 -1.5606 11.6724
+GP -0.0517 -0.6801 6.3909
+62
+
+Table 4.8
+Two Days Ahead Temporal Summer Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5574 0.5716 0.7817
+ARIMA 0.5580 0.5715 0.7816
+r ANN 0.6022 0.5860 0.7729
+GP 0.5914 0.5946 0.7926
+MLR 5.6531 8.9952 48.0979
+RMSE ARIMA 7.6469 10.6281 49.4168
+ANN 5.4609 8.9691 52.3487
+GP 5.0841 8.7939 47.1344
+MLR 0.6424 0.6993 0.8542
+d ARIMA 0.5676 0.6536 0.8477
+ANN 0.6044 0.7328 0.7881
+GP 0.7040 0.7301 0.8596
+MLR 2.3598 1.1377 -3.8987
+MBE ARIMA -5.6585 -5.7618 11.9469
+ANN 2.0816 1.1892 -9.3464
+GP 0.9720 0.7584 -3.0583
+63
+
+Table 4.9
+Two Days Ahead Temporal Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5547 0.6682 0.7745
+ARIMA 0.5514 0.7369 0.6910
+r ANN 0.5556 0.6352 0.6942
+GP 0.5734 0.6775 0.7104
+MLR 5.2558 8.8411 19.6150
+RMSE ARIMA 8.9146 10.6938 22.4768
+ANN 5.3268 9.4085 22.2994
+GP 5.0645 8.7317 21.7756
+MLR 0.7365 0.7897 0.8549
+d ARIMA 0.5789 0.7475 0.8042
+ANN 0.7079 0.7155 0.8072
+GP 0.7313 0.7903 0.8122
+MLR 0.1735 0.5940 -0.4047
+MBE ARIMA 7.2015 7.0827 1.8247
+ANN 0.0609 2.0252 -0.5772
+GP 0.1971 0.5660 -0.4177
+64
+
+Table 4.10
+Two Days Ahead Temporal Post Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.4084 0.6192 0.5199
+ARIMA 0.4085 0.6103 0.5172
+r ANN 0.4560 0.6245 0.4932
+GP 0.4582 0.6343 0.5527
+MLR 8.9410 14.7385 39.6663
+RMSE ARIMA 8.9814 20.6727 48.5066
+ANN 8.7618 14.9824 81.7014
+GP 8.6370 14.4177 38.2645
+MLR 0.5744 0.7176 0.6838
+d ARIMA 0.5810 0.6374 0.6227
+ANN 0.6392 0.7135 0.4789
+GP 0.6161 0.7526 0.6815
+MLR 0.5667 -1.4223 -0.7944
+MBE ARIMA -1.0027 14.4829 -27.8871
+ANN 0.4464 -1.4086 -31.2984
+GP 0.4400 -0.0676 -0.02559
+65
+
+Table 4.11
+One Day Ahead Annual Cause Effect Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.4600 0.6884 0.8148
+ARIMA 0.6000 0.6964 0.8240
+r ANN 0.6560 0.7220 0.8248
+GP 0.6610 0.8007 0.8350
+MLR 4.2580 8.7770 28.8405
+RMSE ARIMA 5.1168 8.6359 27.9985
+ANN 3.5760 8.3599 28.8405
+GP 3.5211 7.2389 26.8816
+MLR 0.6498 0.7909 0.8817
+d ARIMA 0.6556 0.8035 0.8906
+ANN 0.7869 0.8150 0.8817
+GP 0.7856 0.8854 0.9039
+MLR -0.0371 1.1170 6.4815
+MBE ARIMA -3.7230 0.6645 5.4612
+ANN -0.3230 0.8881 6.4815
+GP -0.0371 0.7518 3.7097
+66
+
+SO Model
+2
+Observed MLR ARIMA ANN GP
+60
+m
+u
+c 40
+/g
+
+O220
+S
+0
+1 51 101 151 201 251
+Days
+Fig. 4.9 Time Series Plot for One Day Ahead Cause Effect Annual SO
+2
+NO Model
+x
+Observed MLR ARIMA ANN GP
+m
+120
+u
+c
+/g 80
+
+Ox 40
+N
+0
+1 51 101 151 201 251 301 351 401
+Days
+Fig. 4.10 Time Series Plot for One Day Ahead Cause Effect Annual NO
+x
+RSPM Model
+Observed MLR ARIMA ANN GP
+m
+u300
+c
+/g
+ 200
+M
+100
+P
+S
+R 0
+1 101 201 301
+Days
+Fig. 4.11 Time Series Plot for One Day Ahead Cause Effect Annual RSPM
+67
+
+Table 4.12
+Two Days Ahead Annual Cause Effect Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.4365 0.3734 0.7883
+ARIMA 0.3342 0.4141 0.7599
+r ANN 0.6997 0.5107 0.7087
+GP 0.5024 0.5843 0.7828
+MLR 4.3998 13.5549 29.9034
+RMSE ARIMA 5.0910 11.2373 32.2277
+ANN 3.6792 10.5412 34.9139
+GP 4.1691 9.4940 30.2012
+MLR 0.5892 0.5007 0.8689
+d ARIMA 0.5149 0.5621 0.8384
+ANN 0.7546 0.6958 0.8131
+GP 0.6231 0.6976 0.8604
+MLR 0.4373 8.0408 3.3364
+MBE ARIMA -2.1394 -3.5700 -5.8561
+ANN -0.4564 -1.3109 7.3551
+GP -0.0536 -0.7527 1.3936
+68
+
+SO Model
+2
+Observed MLR ARIMA ANN GP
+60
+m
+u
+c 40
+/g
+
+O220
+S
+0
+1 51 101 151 201 251
+Days
+Fig. 4.12 Time Series Plot for Two Days Ahead Cause Effect Annual SO
+2
+NO Model
+x
+Observed MLR ARIMA ANN GP
+120
+m
+u
+c 80
+/g
+
+Ox 40
+N
+0
+1 51 101 151 201 251 301 351
+Days
+Fig. 4.13 Time Series Plot for Two Days Ahead Cause Effect Annual NO
+x
+RSPM Model
+Observed MLR ARIMA ANN GP
+m300
+u
+c
+/g200
+
+M100
+P
+S
+R 0
+1 101 201 301
+Days
+Fig. 4.14 Time Series Plot for Two Days Ahead Cause Effect Annual RSPM
+69
+
+Table 4.13
+One Day Ahead Cause Effect Winter Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5182 0.7235 0.5523
+ARIMA 0.5128 0.8047 0.5014
+r ANN 0.5955 0.7499 0.6829
+GP 0.6912 0.8662 0.6783
+MLR 2.8684 9.4364 16.1927
+RMSE ARIMA 3.0555 19.7850 24.0314
+ANN 3.6992 4.3320 16.5716
+GP 2.3361 3.0701 14.1251
+MLR 0.5911 0.9169 0.5325
+d ARIMA 0.6365 0.9881 0.5292
+ANN 0.5957 0.9882 0.8065
+GP 0.7651 0.9942 0.7081
+MLR 1.4630 11.8059 -3.6216
+MBE ARIMA -2.0475 -4.3393 -24.9285
+ANN 1.3522 2.0133 -0.4481
+GP 0.8229 1.0490 -0.6800
+70
+
+Table 4.14
+One Day Ahead Cause Effect Summer Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.6504 0.4951 0.6950
+ARIMA 0.6508 0.4943 0.6942
+r ANN 0.8803 0.6101 0.8842
+GP 0.7107 0.7346 0.7684
+MLR 4.0186 15.9944 34.2767
+RMSE ARIMA 3.7924 19.2559 40.1580
+ANN 3.3501 14.1691 28.2849
+GP 3.5071 11.3273 29.2432
+MLR 0.7639 0.5951 0.7806
+d ARIMA 0.7802 0.5705 0.7263
+ANN 0.8728 0.7245 0.8334
+GP 0.8216 0.8136 0.8567
+MLR 1.4524 6.9207 9.9279
+MBE ARIMA -0.5856 12.7947 23.1921
+ANN 1.5643 3.9914 6.9773
+GP 0.5687 0.4063 1.5977
+71
+
+Table 4.15
+One Day Ahead Cause Effect Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.6445 0.7310 0.6510
+ARIMA 0.6410 0.7307 0.3651
+r ANN 0.6879 0.8084 0.8083
+GP 0.7450 0.8250 0.9538
+MLR 4.1706 6.1290 22.6859
+RMSE ARIMA 4.4142 5.8426 27.9785
+ANN 4.3124 16.8869 19.4335
+GP 3.7168 4.6029 9.2620
+MLR 0.7562 0.7170 0.7975
+d ARIMA 0.7439 0.7421 06051
+ANN 0.7810 0.8441 0.8371
+GP 0.8372 0.8864 0.9630
+MLR -0.2323 -1.9756 -0.3116
+MBE ARIMA 1.4205 0.6609 0.4455
+ANN -0.4455 4.8117 -0.0310
+GP -0.4486 0.7070 -0.3116
+72
+
+Table 4.16
+One Day Ahead Cause Effect Post Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5871 0.7084 0.6938
+ARIMA 0.5874 0.7085 0.6949
+r ANN 0.6232 0.5706 0.7215
+GP 0.7204 0.7680 0.7138
+MLR 3.3259 5.3840 25.6291
+RMSE ARIMA 4.0833 5.8018 19..6237
+ANN 4.2321 7.7580 24.3537
+GP 2.7764 4.8818 24.5846
+MLR 0.6849 0.7900 0.8038
+d ARIMA 0.6176 07717 0.9046
+ANN 0.6147 0.6348 0.8092
+GP 0.8154 0.8522 0.8184
+MLR 0.7971 0.05624 -0.2962
+MBE ARIMA 2.4900 2.1723 -0.2961
+ANN 1.8143 0.9539 -0.1485
+GP 0.2256 0.5724 -0.1054
+73
+
+Table 4.17
+Two Days Ahead Cause Effect Winter Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.3072 0.5731 0.3420
+ARIMA 0.3074 0.5733 0.5763
+r ANN 0.3023 0.5625 0.3491
+GP 0.3588 0.6511 0.3801
+MLR 8.9648 18.5130 34.8430
+RMSE ARIMA 8.9742 24.2562 41.4707
+ANN 9.0665 18.6040 34.4683
+GP 8.6693 17.0322 32.5224
+MLR 0.5171 0.7110 0.8806
+d ARIMA 0.5250 0.6308 0.8703
+ANN 0.5142 0.6885 0.8810
+GP 0.5503 0.7722 0.8824
+MLR 0.5435 -1.8654 12.9744
+MBE ARIMA -0.6355 -15.8365 28.0092
+ANN 1.0554 -1.5600 11.6723
+GP -0.0517 -0.6801 6.3900
+74
+
+Table 4.18
+Two Days Ahead Cause Effect Summer Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5574 0.5716 0.7817
+ARIMA 0.5580 0.5715 0.7816
+r ANN 0.6022 0.5860 0.7729
+GP 0.5913 0.5946 0.7925
+MLR 5.6531 8.9952 48.0979
+RMSE ARIMA 7.6469 10.6281 49.4167
+ANN 5.4609 8.9691 52.3487
+GP 5.0841 8.7939 47.1344
+MLR 0.6423 0.6993 0.8542
+d ARIMA 0.5676 0.6536 0.8477
+ANN 0.6044 0.7327 0.7881
+GP 0.7040 0.7301 0.8596
+MLR 2.3597 1.1377 -3.8987
+MBE ARIMA -5.6585 -5.7618 11.9469
+ANN 2.0816 1.1892 -9.3464
+GP 0.9720 0.7584 -3.0583
+75
+
+Table 4.19
+Two Days Ahead Cause Effect Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.5547 0.6681 0.7745
+ARIMA 0.5514 0.7369 0.6910
+r ANN 0.5556 0.6352 0.6943
+GP 0.5730 0.6757 0.7104
+MLR 5.2558 8.8411 19.6151
+RMSE ARIMA 8.9146 10.6938 22.4768
+ANN 5.3268 9.4085 22.2994
+GP 5.0645 8.7317 21.7756
+MLR 0.7365 0.7897 0.8549
+d ARIMA 0.5789 0.7475 0.8042
+ANN 0.7079 0.7155 0.8072
+GP 0.7313 0.7903 0.8121
+MLR 0.1735 0.5940 -0.4047
+MBE ARIMA 7.2015 7.0827 1.8247
+ANN 0.0609 2.0253 -0.5772
+GP 0.1971 0.5660 -0.4177
+76
+
+Table 4.20
+Two Days Ahead Cause Effect Post Monsoon Model Results
+Performance Models Pollutant
+Evaluator SO NO RSPM
+2 x
+MLR 0.4084 0.6191 0.5199
+ARIMA 0.4084 0.6103 0.5173
+r ANN 0.4560 0.6245 0.4932
+GP 0.4582 0.6343 0.5573
+MLR 8.9410 14.7385 39.6663
+RMSE ARIMA 8.9814 20.6727 48.5066
+ANN 8.7618 14.9824 31.7014
+GP 8.6370 14.4177 38.2645
+MLR 0.5744 0.7176 0.6838
+d ARIMA 0.5810 0.6373 0.6227
+ANN 0.6393 0.7135 0.4789
+GP 0.6162 0.7526 0.6815
+MLR 0.5667 -1.4223 -0.7944
+MBE ARIMA -1.0227 14.4829 -27.8871
+ANN 0.4464 -1.4086 -71.2984
+GP 0.4400 -0.0676 -0.2559
+77
+
+Peak Value Prediction Results
+Table 4.21
+One Day Ahead Temporal Peak Predictions
+Observed Peak Predicted by
+Pollutant Peak MLR ARIMA ANN GP
+SO 66 37.02 29.92 39.12 39.82
+2
+NOx 155 69.06 73.04 74.81 78.25
+RSPM 680 141.19 264.42 271.85 275.81
+Table 4.22
+One Day Ahead Cause Effect Peak Predictions
+Observed Peak Predicted by
+Pollutant Peak MLR ARIMA ANN GP
+SO 50 41.021 37.309 45.604 44.350
+2
+NOx 115 85.32 86.85 53.64 123.446
+RSPM 291 205.61 204.025 242.55 244.115
+Table 4.23
+Two Days Ahead Temporal Peak Predictions
+Observed Peak Predicted by
+Pollutant Peak MLR ARIMA ANN GP
+SO 66 31.14 27.83 33.81 38.14
+2
+NOx 155 78.25 71.77 80.26 83.83
+RSPM 680 140.40 142.27 145.36 153.28
+Table 4.24
+Two Days Ahead Cause Effect Peak Predictions
+Observed Peak Predicted by
+Pollutant Peak MLR ARIMA ANN GP
+SO 50 30.56 32.31 55.79 35.14
+2
+NOx 155 79.53 49.37 65.79 76.05
+RSPM 291 162.87 204.52 221.68 227.41
+78
+
+Fig. 4.15 Peak Predictions by Temporal Models
+Fig. 4.16 Peak Predictions by Cause Effect Models
+79
+
+Table 4.25
+Forecasting of Air Quality Parameters using Recent Data
+Annual Models
+Tool Pollutant One day ahead Two days ahead
+r RMSE d MBE r RMSE d MBE
+SO 0.7285 5.8597 0.8362 0.5976 0.7108 6.4458 0.8002 2.0471
+2
+ANN NO 0.7633 2.7236 0.9669 0.5949 0.7418 13.2450 0.8247 1.027
+x
+RSPM 0.7222 44.7890 0.8424 -3.8822 0.7178 44.1541 0.8290 0.7985
+SO 0.9687 2.7236 0.9669 0.5949 0.9264 3.9918 0.9215 0.3882
+2
+GP NO 0.9504 6.8757 0.9607 -0.0198 0.9143 8.6636 0.9329 -0.011
+x
+RSPM 0.9751 16.2018 0.9804 -1.4020 0.8257 35.7305 0.8932 -1.7210
+80
+
+SO Model
+2
+Observed ANN GP
+60
+m
+u
+c 40
+/g
+
+O220
+S
+0
+1 51 101 151 201 251
+Days
+Fig. 4.17 Time Series Plot for One Day Ahead Temporal Annual SO for Recent Data
+2
+NO Model
+x
+Observed ANN GP
+160
+m
+u 120
+c
+/g
+ 80
+Ox
+40
+N
+0
+1 51 101 151 201 251 301 351 401 451 501 551
+Days
+Fig. 4.18 Time Series Plot for One Day Ahead Temporal Annual NO for Recent Data
+x
+RSPM Model
+Observed ANN GP
+m
+u600
+c
+/g
+ 400
+M
+200
+P
+S
+R 0
+1 101 201 301 401 501
+Days
+Fig. 4.19 Time Series Plot for One Day Ahead Temporal Annual RSPMfor Recent Data
+81
+
+SO Model
+2
+Observed ANN GP
+60
+m
+u
+c 40
+/g
+
+O220
+S
+0
+1 51 101 151 201 251 301 351
+Days
+Fig. 4.20 Time Series Plot for Two Days Ahead Temporal Annual SO for Recent Data
+2
+NO Model
+x
+Observed ANN GP
+160
+m
+u 120
+c
+/g
+ 80
+Ox
+40
+N
+0
+1 51 101 151 201 251 301 351 401 451 501 551
+Days
+Fig. 4.21 Time Series Plot for Two Days Ahead Temporal Annual NO for Recent Data
+x
+RSPM Model
+Observed ANN GP
+m
+u600
+c
+/g
+ 400
+M
+200
+P
+S
+R 0
+1 101 201 301 401 501
+Days
+Fig. 4.22 Time Series Plot for Two Days Ahead Temporal Annual RSPMfor Recent Data
+82
+
+Table 4.26
+Forecasting of Air Quality Parameters for Recent Data
+Seasonal Models for SO
+2
+Pollutant Time of Season Tool Performance Evaluator
+prediction r RMSE d MBE
+ANN 0.9360 4.2202 0.9124 0.7966
+Winter GP 0.9362 3.4362 0.9643 0.6477
+ANN 0.9320 3.3729 0.8137 2.7181
+Summer GP 0.9546 1.5449 09598 0.5001
+One day ANN 0.8668 3.3423 0.9283 0.5609
+Monsoon GP 0.9515 2.1985 0.9649 0.2535
+Post ANN 0.9289 3.7692 0.9578 0.3882
+SO 2 Monsoon GP 0.9813 2.9859 0.9706 0.1224
+ANN 0.7027 2.7734 0.7718 1.0128
+Winter GP 0.8965 1.7657 0.9292 0.7258
+ANN 0.8972 4.2976 0.7217 0.3633
+Two days Summer GP 0.9546 1.8452 0.9395 0.8439
+ANN 0.7859 4.5004 0.8815 0.8629
+Monsoon GP 0.8992 3.0159 0.9298 0.3646
+Post ANN 0.8667 10.9361 0.8318 1.1145
+Monsoon GP 0.8960 10.8969 0.8217 1.2289
+83
+
+Table 4.27
+Forecasting of Air Quality Parameters for Recent Data
+Seasonal Models for NO
+x
+Pollutant Time of Season Tool Performance Evaluator
+prediction r RMSE d MBE
+ANN 0.8785 13.3543 0.9125 -0.2804
+Winter GP 0.9198 11.8257 0.9305 0.2838
+ANN 0.8762 5.5196 0.9273 0.0671
+Summer GP 0.9174 5.0151 0.9337 0.3650
+One day ANN 0.9212 5.1363 0.9472 0.5465
+Monsoon GP 0.9303 4.9105 0.9514 0.4977
+Post ANN 0.8943 8.3644 0.8783 0.2173
+NO x Monsoon GP 0.9027 9.4089 0.8217 -0.4433
+ANN 0.7810 17.2573 0.8330 -0.5251
+Winter GP 0.8559 15.0270 0.8759 0.8280
+ANN 0.7582 7.7253 0.8634 0.4269
+Two days Summer GP 0.8729 6.0591 0.8967 -1.0703
+ANN 0.7583 8.2399 0.8420 0.9141
+Monsoon GP 0.8328 7.1016 0.8863 1.4544
+Post ANN 0.7305 11.1728 0.7496 0.2173
+Monsoon GP 0.9027 9.4089 0.8217 0.7849
+84
+
+Table 4.28
+Forecasting of Air Quality Parameters for Recent Data
+Seasonal Models for RSPM
+Pollutant Time of Season Tool Performance Evaluator
+prediction r RMSE d MBE
+ANN 0.9510 18.4962 0.9053 7.3941
+Winter GP 0.9810 11.5991 0.9536 0.2546
+ANN 0.7151 59.0849 0.8247 -10.9739
+Summer GP 0.8669 41.0200 0.9236 0.3494
+One day ANN 0.7236 26.0579 0.7430 -11.5100
+Monsoon GP 0.9660 11.1013 0.9625 -1.6125
+Post ANN 0.7862 30.0531 0.8777 -1.8110
+RSPM Monsoon GP 0.9337 20.7445 0.9341 -2.1869
+ANN 0.8252 27.2473 0.8154 10.9619
+Winter GP 0.9155 21.6398 0.8861 6.6677
+ANN 0.7601 60.5463 0.7667 -20.7608
+Two days Summer GP 0.8352 46.3046 0.8881 -4.7613
+ANN 0.6099 27.5234 0.7660 -0.5641
+Monsoon GP 0.7672 21.5234 0.8327 -2.1607
+Post ANN 0.6068 40.4700 0.7701 -1.9204
+Monsoon GP 0.6344 37.3719 0.7386 -2.9103
+85
+
+Table 4.29
+The Most and the Least Influential Parameters Responsible for the Phenomenon
+Sr. No. Pollutant Top 3 Causes Bottom 3 Causes
+1 SO SO (t-1),TD,SLP WS,VP,SR
+2 2
+2 NOx NOx (t-1),WS,TD RF,SLP,VP
+3 RSPM RSPM (t-1),VP,TD RF,SR,RH
+Model Results When there are Constraints in Availability of Data.
+Table 4.30
+Results of SO Model
+2
+Tools
+Model ANN GP
+r RMSE d MBE r RMSE d MBE
+A(top 3 inputs) 0.671 3.762 0.768 5.883 0.673 3.735 0.777 0.595
+B (Bottom 3 0.126 5.896 0.437 2.746 0.303 5.810 0.442 2.748
+inputs)
+C (Bottom 3 & 0.672 5.819 0.769 0.774 0.678 5.819 0.806 2.751
+top1 inputs)
+D (Temporal) 0.670 3.610 0.798 0.080 0.706 2.873 0.815 0.050
+E (Temperature & 0.664 3.661 0.791 0.3715 0.670 3.604 0.797 0.1984
+previous Pollutant
+Concentration
+86
+
+Table 4.31
+Results of NO Model
+x
+Tools
+Model ANN GP
+r RMSE d MBE r RMSE d MBE
+A(top 3 inputs) 0.683 8.572 0.792 -0.08 0.774 7.810 0.878 -0.03
+B (Bottom 3 inputs) 0.088 12.132 0.174 5.845 0.708 13.302 0.366 -4.74
+C (Bottom 3 & top1 0.731 8.010 0.825 -0.02 0.860 6.027 0.919 0.693
+inputs)
+D (Temporal) 0.765 7.694 0.869 -0.09 0.809 6.920 0.881 -0.45
+E (Temperature & 0.743 5.741 0.822 1.377 0.750 5.614 0.837 1.496
+previous Pollutant
+Concentration
+Table 4.32
+Results of RSPM Model
+Tools
+Model ANN GP
+r RMSE d MBE r RMSE d MBE
+A(top 3 inputs) 0.834 26.760 0.907 1.932 0.838 26.413 0.909 1.745
+B (Bottom 3 inputs) 0.541 43.934 0.572 15.35 0.546 42.310 0.624 15.12
+C (Bottom 3 & top1 0.824 27.573 0.895 2.098 0.826 27.330 0.901 2.098
+inputs)
+D (Temporal) 0.746 32.628 0.857 0.070 0.831 26.908 0.903 0.060
+E (Temperature & 0.823 27.369 0.901 2.344 0.830 27.196 0.903 2.312
+previous Pollutant
+Concentration
+87
+
+Graphical User Interface (GUI)
+Fig. 4.23 Opening Screen of GUI
+Fig. 4.24 Forecasting of Pollutants and AQI page of GUI
+88

@@ -1,0 +1,733 @@
+CHAPTER I
+INTRODUCTION
+The focus of this thesis is on the contemporary research work done on
+Intraframe video coding compression techniques preceded with a corresponding study
+and analysis in the same area of work. The aim of this research work is to study and
+analyze the various techniques of Intraframe coding in video sequence and report
+advancements made during the course of this research work. The outcome of the
+study includes development of a new compression scheme which can cater to various
+applications like lossless medical image compression, mobile communication and
+video conferencing environment involving video transmissions from geographically
+distinct locations. The newly proposed schemes overcome significantly certain
+limitations faced by existing schemes under study, especially in respect of the
+prediction mode selection, blocking effect at the time of reconstruction, Peak Signal
+Noise Ratio(PSNR), bit rate ratio and hardware complexity.
+This Chapter discusses the research issues in compression necessary for video
+coding, introduces the fundamental of video image formation. The efficient, fast
+encoding, lossy and lossless technique are required for video coding for different
+application. Focus is concentrated on the lossy and lossless intra coding methods in
+video image besides various video coding standards.
+At early stages, the compression field was confined to analog methods that
+will reduce the bandwidth of the analog signal. Compression work began as early as
+1940's and was formulated by C.E.Shannon [1]. With the advent of digital devices,
+the focus on compression was shifted to digital signal. The digital signal from the
+video camera for an hour occupies approximately 97 GB of disk space. Storing,
+processing and transmitting such a huge volume of the data is tedious and very
+1
+
+complicated. To solve this problem, researchers have developed different algorithmic
+compression techniques for reducing the size of the digital data.
+Algorithms are classified as Lossy and Lossless based on the reconstruction of
+the compressed file. If an algorithm reconstructs the original file exactly as such, it is
+called Lossless otherwise it is called Lossy. The need for developing both Lossy and
+Lossless compressions have become more challenging to the research community as
+there is no single technique that is suitable to all the fields of information technology
+particularly in the area of medical, video and mobile image processing.
+Most of the video compression techniques exploit the Spatial, Spectral and
+Temporal redundancies present in the video image. Though there exists a lot of
+schemes for the lossless compression techniques, achieving the real lossless
+compression depends largely on the Intra frame coding.
+1.1 Necessity of Video Compression
+Digital Video Communication is used today in many applications, such as
+broadcast, pay-per-view services over satellite, cable and terrestrial transmission
+channels, wire-line and wireless real-time conversational services, internet or local
+area network(LAN) video streaming services, storage formats etc. The fundamental
+problems in video communication are encoding the source data within an available bit
+rate or decoding the lowest bit rate code to better source data reproduction with good
+fidelity for the case of lossy compression methods in both the cases the bit rate and
+fidelity are the fundamental tradeoffs. If the good source coding algorithm makes
+these tradeoffs well, then the algorithm will support coding efficiency or rate-
+distortion performance. Lossless compression is one of the most important areas in
+digital image processing field. The latest image acquisition devices produce high
+volume of information and the data generated from modern bio medical equipments is
+2
+
+still very high. Pre-processing and manipulation of such a volume of data requires
+new fast compression algorithms with minimum computational cost. This research
+study both lossey and lossless coding in intra frame of video image, and develop a
+family of algorithms which support to improve the performance of the current
+standards H.264 /AVC-INTRA and MPEG-4.
+1.2 Fundamentals of video image formation
+A digital image or a frame of digital video typically consists of three
+rectangular arrays of integer-valued samples, one array for each of the three
+components of a tri-stimulus color representation for the spatial area represented in
+the image [2]. Video is a sequence of frames as shown in Figure 1.1.
+Spatial samples
+Temporal samples
+Figure 1.1 Spatial and Temporal sampling of video image
+Video coding often uses a color representation having three components called
+Y, Cb, and C. Component Y is called luma and represents brightness. The two
+r
+chroma components Cb and C represent the color deviation from gray towards blue
+r
+and red, respectively. The human visual systems are more sensitive to luma than
+chroma. A sampling structure is used in which each of the chroma component arrays
+have only one-fourth as many samples as the corresponding luma component array
+(half the number of samples in both the horizontal and vertical dimensions). This is
+3
+
+called 4:2:0 (4:1:1) sampling. The amplitude of each component is typically
+represented with 8 bits of precision per sample for consumer-quality video.
+There are two basic video formats called progressive and interlaced [2] (see
+Figure 1.2). A frame array of video samples can be considered to contain two
+interleaved fields, a top field and a bottom field. The top field contains even-
+numbered rows (with 0 being top row number for a frame and being its total number
+of rows), and the bottom field contains odd-numbered rows (starting with the second
+row of the frame). When interlacing is used, rather than capturing the entire frame at
+each sampling time, only one of the two fields is captured. Thus, two sampling
+periods are required to capture each full frame of video. If the two fields of a frame
+are captured at different time instances, the frame is referred as an interlaced frame,
+and otherwise it is referred as a progressive frame.
+Figure 1.2 Interlaced Video Sequence
+The video sequence is sampled from scenery through a video camera at the
+rate of 25 to 30 frames per seconds (fps) (HD cameras record at 24 fps). Therefore,
+for every 25 frames, there is only a little or no change between any two consecutive
+frames in an interval of l/25th of a second. In this sequence, there are three kinds of
+frames, namely, I-Frame, P-Frame and B-Frame; I-frames are coded with intra coding
+techniques, i.e. they are encoded without any reference to other frames. The P-frames
+are forward predicted ones from the last I-frame or P-frame, i.e. it is impossible to
+4
+
+encode them without the data of another I or P frame. The B-frames are both, forward
+predicted and backward predicted from the last/next I-frame or P-frame or B-frame,
+i.e. there are two other frames necessary to encode them. P-frames and B-frames are
+referred to as inter coded frames. The goal of video compression processing is to
+encode image data to reduce the number of bits used to represent a sequence of video
+images while maintaining an acceptable level of quality in the decoded video
+sequence.
+Every frame has spatial redundancy and consecutive frames have temporal
+redundancy between them. Therefore, the spatial redundancy is addressed first for the
+first frame of the 25 frames and for the following frames, temporal redundancies are
+addressed. The redundancies can be removed either by direct coding in spatial
+domain or by transform coding in other domain (DCT, DFT, DWT, IWT,' Hadamard
+etc.). The redundancy techniques include either one of the compression approaches,
+namely, pixel based, block based and object based techniques.
+Finally, any one of the encoding methods, like Huffman coding, Run-Length
+coding, Arithmetic coding, Lempel-Ziv and Welch (LZW) coding, Golomb-Rice
+Code is used for coding the frames.
+1.3 Video Compression System Models
+Video sequences contain a significant amount of statistical and subjective
+redundancy within and between frames. The ultimate goal of video source coding is
+bit-rate reduction for storage and transmission by exploring both statistical and
+subjective redundancies, and to encode a "minimum set" of information using
+entropy-coding techniques. This usually results in a compression of the coded video
+data compared to the original source data. The performance of video compression
+techniques depends on the amount of redundancy contained in the image data as well
+5
+
+as on the actual compression techniques used for coding. With practical coding
+schemes a trade-off between coding performance and implementation complexity is
+balanced [4].
+Source ^ Pre-Processing Video Encoding Bitstream
+(Video) 
+Channel/
+i -i Storage
+Post-Processing & Video ! Bitstream
+Receiver Decoding
+Error Recovery < 1-
+(Video) I r<
+I
+i
+I Scope of Standard
+I
+I
+Figure 1.3 General video compression system models
+Dependent on the applications requirements, video image coding may use
+either "lossless" or "lossy" compression. The aim of "lossless" coding is to reduce
+image or video frame data for storage and transmission while retaining the quality of
+the original images; the decoded image quality is required to be identical to the image
+quality prior to encoding. Important applications for lossless coding techniques are the
+storage of video or film in the studio environment, primary distribution of video or
+film and the transmission or storage of highest quality still images, such as satellite
+imaging and medical imaging.
+In contrast, the aim of "lossy" coding techniques is to meet a given target bit-
+rate for storage and transmission while maintaining an acceptable level of visual
+fidelity. Important applications comprise transmission of video over communications
+channels with constrained or low bandwidth and the efficient storage of video. In
+these applications high video compression is achieved by compromising the video
+quality the decoded image "objective" quality is reduced, compared to the quality of
+the original images prior to encoding (i.e., taking the mean-squared-error between
+both the original and reconstructed images as an objective image quality criterion).
+
+The smaller the target bit-rate of the channel, the higher is the necessary compression
+rate of the video data. The ultimate aim of lossy coding techniques is to optimize
+image quality for a given target bit rate subject to "objective" or "subjective"
+optimization criteria.
+1.4 Video Coding Standards
+The International Telecommunications Union (ITU) has published a number
+of standards aimed at coding video for real time applications, such as video
+conferencing. The standard organizations ISO and IEC joined together to make
+MPEG standards for viewing movies and television. The latest video coding standard
+from ITU, H.264 is combined with MPEG-4 part 10 under a process run by a Joint
+Video Team (JVT) [2, 3].
+A predictive video coder regularly incorporates an image that does not require
+any previous frames for decompression. This makes it easy for the user to navigate to
+any part of the sequence and decode an image, without having to decode the whole
+sequence. A number of technologies are maturing for video coding use.
+The organization presently known as VCEG (Video Coding Engineering
+Group) has standardized the following video compression formats and ancillary
+standards[2]:
+H.120: The first digital video coding standard, vl (1984) featured conditional
+replenishment, Differential Pulse Code Modulation - DPCM, scalar
+quantization, variable-length coding and a switch for quincunx sampling. v2
+(1988) added motion compensation and background prediction. This standard
+was little-used and no codecs exist.
+H.261: It is a video coding standard (ITU-T) used for videoconferencing and video
+telephony through circuit switched network. It was designed computationally
+7
+
+simple to support the multiples of 64 Kbits/s network. The standard uses the
+hybrid model of DPCM and DCT with motion compensation[2] of Integer
+accuracy. This was the first practical digital video coding standard (late 1990).
+This design was a pioneering effort, and all subsequent international video
+coding standards (MPEG-4) have been based closely on its design. It supports
+non-interlaced 352 x 288 and 176 x 144 resolution images, called
+CIF(Common Intermediate Format) and QCIF(Quarter CIF) respectively.
+H.262: Is identical in content to the video part of the ISO/IEC MPEG-2 standard
+(ISO/IEC 13818-2). This standard was developed in a joint partnership
+between VCEG and MPEG, and thus it became published as a standard of
+both organizations. ITU-T Recommendation H.262 and ISO/IEC 13818-2
+were developed and published as "common text" international standards. As a
+result, the two documents are completely identical in all aspects.
+H.263: To improve the compression performance of H.261, ITU-T developed a new
+standard H.263 [46] with video quality at bit rates below 30 Kbits/s. It was
+developed as an evolutionary improvement based on experience from H.261,
+and the MPEG-1 and MPEG-2 standards. H.263 coding model operate over
+the wide range of circuit-switching and packet-switched networks. The
+baseline H.263 was the hybrid DPCM/DCT with half-pixel motion
+compensation. H.263 has four operational modes. The first version was
+completed in 1995 and provided a suitable replacement for H.261 at all bit
+rates.
+H.263v2: also known as H.263+ or as the 1998 version of H.263, is the informal name
+of the second edition of the H.263 international video coding standard. It
+retains the entire technical content of the original version of the standard, but
+enhances H.263 capabilities by adding several annexes which substantially
+improve encoding efficiency and provide other capabilities (such as enhanced
+8
+
+robustness against data loss in the transmission channel). The H.263+ project
+was completed in between late 1997 and early 1998, and was then followed by
+an "H.263++" project that added a few more enhancements in late 2000.
+H.264/AVC: The new H.264/Advanced Video Coding (AVC) is designed to provide
+the solution of all type of broadcasting application based on international
+video coding standards. It is currently the most powerful and state-of-the-art
+standard, and was developed by a Joint Video Team (JVT) consisting of
+experts from ITU-T's Video Coding Experts Group (VCEG) and ISO/IEC's
+Moving Picture Experts Group (MPEG) created in 2001. The ITU-T H.264
+standard and the ISO/IEC MPEG-4 Part 10 standard (formally, ISO/IEC
+14496-10) are technically identical. The final drafting work on the first version
+of the standard was completed in May of 2003. As has been the case with past
+standards, its design provides the most current balance between the coding
+efficiency, implementation complexity, and cost based on state of VLSI design
+technology (CPU's, DSP's, ASIC's, FPGA's, etc). This standard support all
+types of broad cast over cable, satellite, cable modem, DSL, terrestrial.
+MPEG-4 : In this, the concept of object oriented video coding was specified. Video is
+no longer restricted to a rectangular format; multiple arbitrary shape video
+objects can be included in the video stream. Very few codecs can actually
+produce visually meaningful objects but could be considered an extension to
+previous region based video coding approaches where different coding
+parameters are applied to regions of the video that have specific qualities.
+In model based video coding some prior knowledge is incorporated
+concerning the type of video data, e.g. a 3D face model is very useful for head and
+shoulders type shots.
+9
+
+In Scalable Video Coding the aim is to code the video such that the decoder
+can access at different scales; spatially, temporally and quality. For example, it would
+be convenient if someone using a PDA can view the same video data as someone
+using a HDTV.
+1.5 Intra frame coding
+The term intra frame[ 12-20, 48] coding refers to the fact that the various
+lossless and lossy compression techniques are performed relative to information that
+is contained only within the current frame and not relative to any other frame in the
+video sequence.
+Macroblock
+G 16x 16
+f *
+C
+r
+J
+DCT
+OUAN
+Huffman-Coding Zig-Zag
+1110111... <
+Figure 1.4 Block Diagram of a Basic Video Encoder
+In other words, no temporal processing is performed outside of the current
+picture or frame. This mode will be described first because it is simpler, and because
+non-intra coding techniques are extensions to these basics. Figure 1.4 shows a block
+diagram of a basic video encoder for intra frames only. It turns out that this block
+diagram is very similar to that of a JPEG [25] still image video encoder, with only
+slight implementation detail differences. The basic processing blocks shown are the
+10
+
+video filter, discrete cosine transform, DCT coefficient quantizer, and run-length
+amplitude/variable length coder.
+The basic Intra Frame Coding Scheme is as follows: Macroblocks are 16x16
+pixel areas on Y plane of original image. A macroblock usually consists of 4 Y
+blocks, 1 C block, and 1 C block. In the example HDTV data rate calculation shown
+b r
+previously, the pixels were represented as 8-bit values for each of the primary colors
+red, green, and blue. It turns out that while this may be good for high performance
+computer generated graphics, it is wasteful in most video compression applications.
+Research into the Human Visual System (HVS) has shown that the eye is most
+sensitive to changes in luminance, and less sensitive to variations in chrominance.
+Since absolute compression is the name of the game, it makes sense that MPEG
+should operate on a color space that can effectively take advantage of the eye's
+different sensitivity to luminance and chrominance information.
+A macroblock can be represented in different manners when referring to the
+YCbC color space. Figure 1.5 below shows 3 formats known as 4:4:4, 4:2:2, and
+r
+4:2:0 video. 4:4:4 is foil bandwidth YQ,C video, and each macroblock consists of
+r
+16x16 Y-Components pixels, 16x16 Cb components pixels, and 16x16 C components
+r
+pixels. Being full bandwidth, this format contains as much information as the data
+would if it were in the RGB color space. 4:2:2 contains half as much chrominance
+information as 4:4:4,(i.e.) 16x16 Y-Components pixels, 16x8 Cb components pixels,
+and 16x8 C components pixels and 4:2:0 contains one quarter of the chrominance
+r
+information (i.e.) 16x16 Y-Components pixels, 8x8 Cb components pixels, and 8x8 C,
+components pixels. Although MPEG-2 has provisions to handle the higher
+chrominance formats for professional applications, most consumer level products will
+use the normal 4:2:0 mode.
+11
+
+(a) Lumma Cromo(Cb) Cromo(C,)
+(b) Lumma Cromo(Cb) Cromo(C)
+r
+(c) Lumma Cromo(Cb) Cromo(C)
+r
+Figure 1.5 Block Diagram of a Basic Block Format (a) 4:4:4 YC C, Model(b)
+b
+4:2:2 YC C Model (c) 4:2:0 (4:l:l)YC C Model
+b r b r
+1.6 The H.264/AVC Coding Scheme
+To make H.264/AVC [4] a successful video coding scheme, it is needed to
+improve the performance of Intra coding, motion compensated prediction; transform
+coding, entropy coding, the adaptive deblocking filter[88] as well as error robustness
+and network friendliness.
+Intra Prediction
+Intra prediction [44, 47, 56] means that the current sample of a macroblock
+(16 x 16 pixels) in a video frame is predicted by using already encoded or decoded
+macroblock in the same frame of the video image. In H.264/AVC, INTRA 4x4 and
+INTRA 16 x 16 are two types of intra prediction are possible in Luminance
+component Y of the video frame.
+12
+
+In INTRA 4x4 type, the macroblock (16x16 pixels) is further partitioned into
+sixteen 4x4 micro blocks. In this prediction, each micro block is predicted by using
+already encoded/decoded micro blocks within the macroblock of video frame. There
+are nine prediction modes[59, 60] supported in INTRA 4x4 predictions (See Table 1.1).
+Table 1.1 Direction Mode Predictions
+Mode Prediction
+0 Vertical prediction
+1 Horizontal prediction
+2 DC prediction
+3 Diagonal down - left prediction
+4 Diagonal down - right prediction
+5 Vertical - right prediction
+6 Horizontal - down prediction
+7 Vertical - left prediction
+8 Horizontal - up prediction
+Figure 1.6 shows a 4 x 4 micro block in a macro block of Luminance
+component of a video frame. The labels A, B, C ... and Q are already encoded pixels
+in the neighboring micro block of the macroblock in the frame. The labels a, b, c ...,
+and p are samples of current micro block.
+0 A B C D E F G H
+I a b c d
+J e f 8 h
+K i J k 1
+L m n 0 P
+M
+N
+0
+P
+Figure 1.6 4x4 Microblock
+13
+
+Mode 0 (Vertical Prediction) - In this prediction the upper sample A, B, C and
+D are extrapolated vertically in all samples of the current block. Mode 1 (Horizontal
+prediction) - In this prediction the left samples I, J, K, and L are extrapolated
+horizontally. Mode 2 (DC) - In this prediction, all the samples of the current block are
+predicted by the average of samples {A, B, C, D} and {I, J, K,L}. Mode 3(Diagonal
+Left) - In this prediction the samples are interpolated at 45 degree of angle between
+lower-left and upper-right. Mode 4(Diagonal Down-Right) - In this prediction the
+samples are extrapolated at a 45 degree angle down and to the right. Mode 5
+(Vertical-Right) - In this prediction, the samples are extrapolated at an angle of
+approximately 26.6 degree to the left of vertical. Mode 6(Horizontal-Down)- In this
+prediction the samples are extrapolated at an angle of approximately 26.6 degree to
+the below horizontal. Mode 7(Vertical-Left)- In this prediction the samples are
+extrapolated/interpolated at an angle of approximately 26.6 degree to the right of
+vertical. Mode 8(Horizontal-Up)- In this prediction the samples are interpolated at an
+angle of approximately 26.6 degree above horizontal. All possible directions are
+shown in Figure 1.7 except the mode 2 (DC).
+Figure 1.7 Direction of prediction
+Mode 0 (vertical prediction), Mode 1 (horizontal prediction) and Mode 2 are
+shown explicitly in Figure 1.8. For example, if the vertical prediction mode is applied,
+all samples below sample A are predicted by the sample value A, all samples below
+the sample B are predicted by sample value B and so on.
+14
+
+Q A B C D E F G H Q A B C D E F G H
+I a b c d
+I A B C D
+J e b 8 h J A B C D
+K i J k 1 K A B C D
+L m n 0 P L A B C D
+M
+M
+N
+N
+0
+0
+P
+P
+(a) (b)
+Q A B C D E F G H Q A B C D E F G H
+I I I I I I Mean of
+J J J J J J A to D and
+K K K K K K ItoL
+L L L L L L
+M M
+N N
+0 O
+P P
+(c) (d)
+Figure 1.8 Three out of nine possible intra prediction modes for the intra prediction
+type INTRA_4x4. (a) Current Block (b) Mode 0 : Vertical Prediction
+(c) Mode 1: Horizontal prediction (d) Mode 2 : DC prediction
+In INTRA 16><16[4], only one prediction mode is applied for the whole
+macroblock. Four different prediction modes are supported for the type INTRA
+16x16: Vertical prediction, horizontal prediction, DC-prediction and plane-prediction.
+Hereby plane-prediction uses a linear function between the neighboring samples of
+encoded/decoded macro block of the same video frame to the left and to the top in
+order to predict the current samples of the macro block. This mode works very well in
+areas of a gently changing luminance. The mode of operation of these modes is the
+same as the one of the 4x4 prediction modes. The only difference is that they are
+applied for the whole macroblock instead of for a 4x4 subblock in Figure 1.9. The
+pixels A, B, C ... P and Q are neighboring samples that are already reconstructed at
+the encoded and at the decoder side. The pixels a, b, c... o and p are samples to be
+predicted.
+15
+
+The efficiency of these modes is high if the signal is very smooth within the
+macroblock. The intra prediction for the chrominance signals Cb and C of a
+r
+macroblock is similar to the INTRA 16x16 type for the luminance signal because the
+chrominance signals are very smooth in most cases. It is performed always on 8x8
+blocks using vertical prediction, horizontal prediction, DC-prediction or plane-
+prediction.
+1.7 Motion Compensated Prediction
+Motion compensated prediction [4] means the macroblocks of current frame
+are predicted from the video frames already transmitted as the reference images. In
+this prediction the frames divided into smaller partitions of luminance block sizes of
+16x16, 16x8, 8x16, and 8x8 samples are supported. In case of an 8x8 microblock in a
+P-slice, one additional syntax element specifies if the corresponding 8x8 microblock
+is further divided into partitions with block sizes of 8x4, 4x8 or 4x4. The partitions of
+a macroblock and a microblock are shown in Figure 1.9.
+,f; u 16x8 8x16 8x8
+
+(a)
+8x8 8x4 4x8 4x4
+(b)
+Figure 1.9 (a) Macroblock Partitions (b) Microblock Partitions
+The standards MPEG-4 and H.263 are used only blocks of the size 16x16 and
+8x8 are supported. A moving vector is estimated and transmitted for each block,
+16
+
+refers to the corresponding position of its frame in an already transmitted reference
+frame. The MPEG standards this reference frames as the most recent preceding frame.
+In H.264/AVC it is possible to refer to several preceding frames. For this purpose, an
+additional picture reference parameter has to be transmitted together with the motion
+vector. This technique is called motion-compensated prediction with multiple
+reference frames. The accuracy of moving vectors is a quarter of a picture element
+(quarter-pixel or 1/4-pixel). Such moving vectors with fractional-pixel resolution may
+refer to positions in the reference frame, which are spatially located between the
+sampled positions of its frame data. In order to estimate and compensate fractional-
+pixel displacements, the frame data of the reference frame has to be generated on sub-
+pixel positions by interpolation. In H.264/AVC applying a one-dimensional 6-tap FIR
+filter, which was designed to reduce aliasing components that deteriorate the
+interpolation, generates the luminance signal at half-pixel positions and the motion
+compensated prediction. By averaging the luminance signal at integer- and half-pixel
+positions the frame data at quarterpel positions is generated. The chrominance data at
+all fractional-pixel positions is obtained by averaging. In comparison to prior video-
+coding standards, the classical concept of B-pictures is extended to a generalized B-
+slice concept in H.264/AVC.
+In the classical concept, B-pictures are pictures that are encoded using both
+past and future pictures as references. The prediction is obtained by a linear
+combination of forward and backward prediction signals. In former standards, this
+linear combination is just an averaging of the two prediction signals whereas
+H.264/AVC allows arbitrary weights. In this generalized concept, the linear
+combination of prediction signals is also made regardless of the temporal direction.
+1.8 Transform Coding
+Transform coding [2-4] is applied in order to code the prediction error signal.
+The task of the transform is to reduce the spatial redundancy of the prediction error
+17
+
+signal. For the purpose of transform coding, all earlier standards such as MPEG-1 and
+MPEG- 2 applied a two dimensional Discrete Cosine Transform (DCT) of the size
+8x8. Instead of the DCT, different integer transforms are applied in H.264/ AVC. The
+size of these transforms is mainly 4x4, and 2x2 in special cases. This smaller block
+size of 4x4 instead of the conventional 8x8 enables the encoder to better adapt the
+prediction error coding to the boundaries of moving objects, to match the transform
+block size with the smallest block size of the motion compensation, and to generally
+better adapt the transform to the local prediction error signal. Three different types of
+transforms are used. The first type is applied to all samples of all prediction error
+blocks of the luminance component Y and also for all blocks of both chrominance
+components Cb and C regardless of whether motion compensated prediction or intra
+r
+prediction was used. The size of this transform is 4x4. Its transform matrix H, is
+shown in Figure 1.10.
+1 1 1 1 1 1 1 1
+2 1 -1 -2 1 1 -1 -1 ~1 1
+//, = H 2 = H,=
+1 -1 -1 1 1 -1 -1 1 1 -1
+1 -2 2 -1 1 -1 1 -1
+Figure 1.10 Transform Matrixes
+If the macroblock is predicted using the type INTRA 16x16, the second
+transform, a Hadamard transform with matrix H2, is applied in addition to the first
+one. It transforms all 16 DC coefficients of the already transformed blocks of the
+luminance signal. The size of this transform is also 4x4. The third transform is also a
+Hadamard transform but of size 2x2. It is used for the transform of the 4 DC
+coefficients of each chrominance component. Its matrix H3 is shown in Figure 1.10.
+If the macroblock is predicted using the intra prediction type INTRA 16x16,
+the block with the label "-1" is transmitted first. This block contains the DC
+18
+
+coefficients of all blocks of the luminance component. Afterwards all blocks labeled
+"0"-"25" are transmitted whereas blocks "0"-"15" comprise all AC coefficients of
+the blocks of the luminance component. Finally, blocks "16" and "17" comprise the
+DC coefficients and blocks "18" "25" the AC coefficients of the chrominance
+components. Compared to a DCT, all applied integer transforms have only integer
+numbers ranging from -2 to 2 in the transform matrix. This allows computing the
+transform and the inverse transform in 16-bit arithmetic using only low complex shift,
+add, and subtract operations. In the case of a Hadamard transform, only add and
+subtract operations are necessary. Furthermore, due to the exclusive use of integer
+operations mismatches of the inverse transform are completely avoided that was not
+the case in former standards which caused problems. A scalar quantizer quantizes all
+coefficients. The quantization step size is chosen by a so-called quantization
+parameter QP that supports 52 different quantization parameters. The step size
+doubles with each increment of 6 of QP. An increment of QP by 1 results in an
+increase of the required data rate of approximately 12.5%.
+1.9 Data redundancy
+Data redundancy is the central issue in digital video image compression. Data
+redundancy may contain no relevant information or it restates the already known
+information. Equation 1-1 shows the formula to find relative data redundancy
+^=1-7!- 0-1)
+where CR is the compression ratio and it is calculated using the Equation 1-2.
+C =^- (1-2)
+R
+"2
+where ni and n are original and compressed file size respectively. If ni=n , then
+2 2
+CR=1 and RD becomes zero which indicates that there is no data redundancy. If n is
+2
+19
+
+lesser than n\,C -^oo and RD->I, indicating significant compression for the highly
+R
+redundant data. When n2 is larger than nl, CR - 0, R - -oo
+D
+Three basic data redundancies in intra frame in a video image are explained as
+follows:
+1) Coding Redundancy
+2) Interpixel Redundancy
+3) Psycho visual Redundancy
+1.9.1 Coding Redundancy: If the video data are encoded in a way that uses more
+symbols than what is absolutely necessary to represent them, then the video data is
+considered to have coding redundancy [1]. Coding Redundancy depends on the
+number of bits used to represent gray level values. A natural binary coding of the
+gray levels assigned to same number of bits to both the most and least probable
+values, results in coding redundancy. Assigning fewer bits to the more probable
+values than to the less probable ones will remove coding redundancy leading to higher
+data compression. This process is called variable length coding. The average number
+of bits required to represent each pixel is defined in Equation 1-3 [1].
+4, =!>*)/>,('*) (1-3)
+Where l(rk) is the number of bits required to represent the pixel intensity rk and
+pr(rk) is the probability of the pixel intensity rj< in the image.
+1.9.2 Interpixel Redundancy: Interpixel Redundancy depends on correlation
+between the pixels. Correlation results from the structural or geometric relations
+between the objects in the image [1]. In order to reduce the interpixel redundancies in
+an image, the 2-D pixel array normally used for human viewing and interpretation
+20
+
+must be transformed into a more efficient format. For example, the differences
+between adjacent pixels can be used to represent an image. Transformations of this
+type are referred as mappings. They are called reversible mappings if the original
+image elements can be reconstructed from the transformed data set.
+1.9.3 Psycho visual Redundancy: Here, the data elimination is made possible only
+because the eliminated data is not essentfal for normal visual processing. This
+eliminated data are said to be psycho visually redundant [1]. It depends only on visual
+perception. Elimination of this redundant data causes loss in quantitative information,
+usually referred as quantization.
+1.10 Entropy Coding
+The pixel color values of digital video frames are usually pre-quantized to
+fixed-length words with typically 8 bits or 10 bits accuracy per color component.
+However, for most video material it can be assumed that not all quantized color
+values occur equally likely within the video scenes. The average number of bits per
+word can be reduced if color values having lower probability are assigned longer code
+words, whereas values having higher probability are assigned shorter code words.
+This method is called variable word-length coding or entropy coding and forms one of
+the most basic elements of today's video coding standards, especially in combination
+with transform domain or predictive coding techniques. If the resulting code words
+are concatenated to form a stream of binary digits (bits), then correct decoding by a
+receiver is possible if the code words are uniquely decipherable. Of many possibilities
+to construct sets of uniquely decipherable codewords, the Huffman-code has found
+widespread application and is used in all standard coding schemes. The concept of
+21
+
+entropy coding can be combined with a run-length coding procedure to achieve
+further data reduction. This method is useful if consecutive pixels along a scan line
+are highly correlated.
+1.11 Organization of the dissertation
+The research contributions discussed in this thesis on "Study and Analysis of
+Intra Frame Video Image Compression Techniques and Development of Improved Intra
+Frame Video Compression Algorithms" is organized into five distinct chapters and the
+organizations of the chapters are briefly stated below.
+Chapter 1 Introduction- is an introduction to the research area, a prologue on
+significance of video images these days, the necessity towards digitizing the image
+data and the steps involved in the formation of a video image. The chapter is also
+discussing the standard video coding schemes, transform coding, encoding techniques
+of Intra Frame coding for the lossless and lossy coding.
+Chapter-2 The Intraframe Coding Technique - discusses the details of the
+characteristics of various intra coding techniques designed earlier for the compression
+of video images. The distinct features of H.26x intra coding techniques in each of the
+class including their limitations are discussed here: Fast and Efficient Lossless Image
+Compression System (FELICS)[11], Context-based, Adaptive, Lossless Image
+Coding (CALIC)[7-9], LOw Complexity, context-based LOssless image
+Compression algorithm (LOCO-I)[5-6], Grey Level Image Compression By Adaptive
+Weighted Least Squares (GLICBAWLS)flO], Improved Lossless Intra Coding for
+H.264/MPEG-4 AVC [12,16], Scalable Lossless Video Coding Based On Adaptive
+22
+
+Motion Compensated Temporal Filtering[18], A JPEG-based interpolative image
+coding scheme [25], Down-scaling for better transform compression [24], DCT-Based
+Video Downscaling Transcoder Using Split and Merge Technique[32], An Adaptive
+Down sampling to Improve Image Compression at Low Bit Rates [23], vector
+quantization [26], Fast Quantizing and decoding algorithms for lattice quantizers and
+codes [28], Image compression by vector quantization with non-iterative derivation of
+a codebook: applications to video and confocal images [29], A Color Vector
+Quantization based video coder[30] and Modified Vector Quantization Method for
+Image Compression^ 1], segmentation-driven adaptation strategy to change the
+H.264/AVC quantization parameter on a macroblock by macroblock basis[33],
+Enable efficient compound image compression in H.264/AVC INTRA coding[34]. In
+this algorithm, the text blocks are all study and analysis in this chapter.
+Chapter-3 discusses The new family of Lossless and lossy Intra frame coding(that
+emerged from this research work)-deals with the proposed family of algorithms
+including improved versions of lossy, lossless video coding and the current standard
+H.264/AVC lossless intra coding techniques, DCT Transform, Wavelet Transform
+and Huffman Algorithm, Golom Rice Code Algorithm for encoding.
+The family of intra frame coding is listed below.
+Lossless Intraframe coding 1 - ASPLIC: Adaptive Single Pixel based
+Lossless Intra Coding encodes the intra frame, selects a source pixel adaptively and
+finds the direction mode from each macro block (16 x 16) and estimates the DPCM
+code and encodes the macroblock. This method reduces the compression ratio.
+Lossless Intraframe coding 2 - HBLIC: Hierarchical Based Lossless Intra
+Coding technique fixes the source block in a hierarchical manner and predicts the
+23
+
+pixel values based on source block and employs sample wise DPCM. HLIC shows
+good improvement over other methods without introducing additional capabilities
+both in the encoder and decoder. The results confirm that the new hierarchical
+coding of source block really has an impact in the overall performance of system.
+Lossy Intraframe coding 1 - DSIC: In Down Sampling I-Frame Coding
+method, the I-Frame of video image is down sampled by leaving alternate pixels in
+chessboard fashion and the same procedure is repeated to reduce the image to one-
+fourth of its original size and then follow the JPEG procedure.
+Lossy Intraframe coding 2 - MoVQASIC : Modified Vector Quantization
+Algorithm for Secure Intraframe Coding method performance is found to be good
+over various other methods. The initialization of codebooks is performed based on
+the Euclidean distance of the input vectors from a reference vector thus providing
+knowledge about the input vectors during the initialization itself. Experiments were
+carried out using the intra frame and found that the proposed algorithm outperforms
+the standard FALVQ.
+Lossy Intraframe coding 3 - In video coding the intra frame mode
+H.264/AVC, usually, the encoder uses single quantization parameter for quantization
+of macro block with text or graphics contents affecting the text quality in that frame.
+A method called Compound Video Image Compression - CVIC operates in intra
+frame mode to compress a mixed image, i.e., composed of text, graphics, and pictures.
+Eventhough mixed contents (compound) documents usually require the use of
+multiple compressors, CVIC applies a single compressor for both text and pictures.
+For that, distortion is taken into account differently between text and picture regions
+to keep text edges sharp, i.e., it changes the H.264/AVC quantization parameter on a
+macroblock by macroblock basis. The reconstructed images have better text
+24
+
+sharpness with the good PSNR rate. However, CVIC introduces false contouring on
+the video image which is undesirable. The proposed Pixel-wise Compound Intra
+Frame Coding - PCIC algorithm for H.264/AVC-INTRA overcomes the false
+contouring problem besides yielding better compression ratio than the adaptive coding
+done on spatial domain.
+The proposed novel method, PCIC algorithm for H.264/AVC-INTRA, forms a
+code mask distinguishing text pixels region, pixels on the regions having both text and
+image involving edges and image pixels regions. It applies Hadamard transform on
+the original image on macroblock by macroblock of size 16x16. On each macroblock,
+pixel wise quantization is applied based on pixel classification through code mask
+rather than macro block wise adaptive coding. This process not only improves text
+sharpness significantly compared to both un-adapted coding and adaptive coding done
+in spatial domain, but also retains the visual quality in pictorial regions, overcoming
+the limitations of adaptive coding done in spatial domain. Further, PCIC yields better
+compression ratio than the adaptive coding done on spatial domain. Experimental
+results have shown that PCIC yields better visual quality, better compression ratio,
+good PSNR and low bit rate (below 0.731426) compared to other methods.
+Chapter-4 Experimental Results and Analysis-discusses the experimental analysis
+and simulation results on the performance of the proposed compression methods in
+terms of visual and objective parameters. The HBLIC is tested with video images of
+size 2027520 bits. The result shows that for a larger image size, HBLIC increases
+both the compression ratio and the bit rate and certainly performs far better for videos
+with the image size, of 91832400 bits and 364953600 bits. Compared to the state of
+art lossless coding technique JPEG-LS and Motion JPEG2000, the new HBLIC
+method, performs better in terms of compression ratio and bit rate. ASPLIC method
+25
+
+experiments were conducted on YUV 4:4:4 and 4:2:2 with QCIF (Quadrature
+common intermediate format), having 100 frames of 30hz frequencies. For the
+entropy coding, the Huffman algorithm is used. Due to the limitation in the
+computing power of our computers and non availability of high resolution video
+frames (image size of 91832400 bits and 364953600 bits), all the experiments were
+conducted using video image size of 393216 bits. The results confirm that the new
+ASPLIC really has a good impact in the overall performance of system.
+In the DSIC method, the Intraframe of video image is down sampled by
+leaving alternate pixels in chessboard fashion and the same procedure is repeated to
+reduce the image to one-fourth of its original size and then followed the JPEG
+procedure. DSIC proves better down sampling method of Intraframe coding for
+maintaining edge details in the compressed file.
+In MoVQASIC, the initialization of codebooks is performed based on the
+Euclidean distance of the input vectors from a reference vector thus providing
+knowledge about the input vectors during the initialization itself and it adds a gray
+signature into the Intraframe without affecting the visual quality. This is a way to
+authenticate the video frames and video file. Experiments were carried out using the
+Intraframe and found that the proposed algorithm outperforms the standard FALVQ.
+PCIC work is very effective for compound documents because of its
+intraframe prediction mode. It has better compression ratio and the global PSNR rate
+around 28dB. Since this work concentrates on text edges PCIC will not be able to
+produce good global PSNR rate. PCIC yields better visual quality, better compression
+ratio, good PSNR and low bit rate (below 0.731426) compared to other methods. It is
+empirically verified that decompressed image has better text sharpness than any other
+system. PCIC applies less quantization for text areas and more quantization to
+26
+
+pictorial regions. It is possible to improve the quality in text regions significantly
+with a little negligible loss in the pictorial regions. The impact of the losses in
+pictorial regions towards PSNR is bare minimum. PCIC overcomes the false
+contouring problem besides yielding better compression ratio than the adaptive coding
+done on spatial domain. Eventhough there is not an overall objective gain over AVC-
+I, the proposed work encode text regions at higher quality and yields an overall
+visually higher quality to the image.
+Objective analysis on the performance of coder is made using the objective
+metrics, the Compression Ratio (CR), Bite Rate (BR), Peak Signal to Noise Ratio
+(PSNR), Mean Square Error (MSE) and Mean Absolute Error (MAE). The results are
+compared with existing techniques.
+Chapter-5 Conclusion gives the concluding remarks on the research work and
+suggests future research directions from the completed research work.
+27

@@ -1,0 +1,534 @@
+9
+CHAPTER 2
+LITERATURE REVIEW
+2.1 INTRODUCTION
+Image denoising has a long way literature records. Image denoising
+is a preprocessing technique that is performed prior to high level image
+processing operations such as segmentation, analysis, feature extraction,
+classification, etc. Image denoising techniques addressed in the literature can
+be categorised as follows:
+(cid:120) Domain of processing
+o Spatial domain image denoising
+o Transform domain image denoising
+(cid:120) Type of noise handled
+o Additive noise
+o Multiplicative noise
+(cid:120) Number of images used for denoising
+o Single-image-based methods
+o Learning-based methods
+(cid:120) Principle used
+o Bayesian patch-based methods
+o Sparse coding
+
+10
+o Pixel averaging and block averaging
+o Transform thresholding
+This chapter reviews the state-of-the-art image denoising methods,
+comprehends the modeling of coefficients for transform domain denoising
+and colour image processing.
+2.2 REVIEW OF IMAGE DENOISING TECHNIQUES
+Image denoising is a well studied area in image processing and it
+attracts many researchers. In spite of the state-of-the art image denoising
+techniques that showed considerable improvement in peak signal-to-noise
+ratio (PSNR), and mean square error (MSE), there is still scope for better
+improvement in the image quality assessment (IQA) metrics. According to
+Priyam Chatterjee and Peyman Milanfar (2010), the MSE of the state-of-the-
+art methods is far higher than the estimated lower bound on MSE based on the
+Cramer Rao bound (Eldar 2008). This section surveys the distinct categories
+of image denoising techniques.
+2.2.1 Spatial and Transform Domain Image Denoising
+Spatial domain denoising techniques process and manipulate the
+pixel intensities directly in the spatial domain. The classic examples of this
+category are mean and median filters including their variants like weighted
+(Xuming Zhang & Xiong 2009), rank ordered (Singh et al 2002), and trimmed
+mean filters (Zhang & Kouri 2005), weighted median filter (Dong & Xu
+2007), trimmed median filter (Esakkirajan et al 2011), switching median filter
+(Wang & Zhang 1999, Ng & Ma 2006) and decision based median filters
+(Leavline & Singh 2013), etc. Adaptive mean filter (Xuming Zhang & Xiong
+2009) and adaptive median filters (Hwang & Haddad 1995) have also been
+proposed in literature, which alter the coefficients based on the image and
+
+11
+noise properties. Further, fuzzy based adaptive filters (Lee & Kuo 1999,
+Arakawa 1996) with better denoising performance were proposed in which
+the adaptive coefficients are determined with the help of learning methods.
+Most of the spatial domain filters are window/kernel based filters,
+and their performance relies on the size of the kernel used (Gonzalez et al
+2004). Further, the computation complexity increases with the size of the
+kernel. Researchers proposed some other non-linear spatial filters such as Lee
+filter (Lee 1980, Lee 1983), Kaun filter (Kuan et al 1985), Frost filter (Frost et
+al 1982), etc. These filters enhance the corrupted images using the local
+statistics of the images as well as preserve edge shapes compared to simple
+mean and median filters with fixed window size. However, for homogeneous
+regions large window size is needed to improve noise reduction. These filters
+result in artefacts around the object or edge (Sudha et al 2009) when tiny
+bright objects are handled resulting in roughly defined backgrounds in the
+neighborhood of bright edges.
+Denoising schemes using second and higher order (Lysaker et al
+2003, Chang et al 2009, Liu et al 2012) partial differential equations (PDE)
+were also proposed. PDE based denoising methods have several advantages
+such as mathematical theory, numerical algorithms, easy representation of
+local features and detail preserving nature. Anisotropic diffusion based
+denoising algorithms were proposed by many researchers (Sapiro & Ringach
+1996, Tolga Tasdizen et al 2002, Abd-Elmoniem et al 2002, Ma & Plonka
+2007, Bai & Feng 2007). However, these anisotropic diffusion based
+denoising methods are not much effective in the presence of higher levels of
+noise (Zhong & Sun 2008).
+On the other hand, transform domain techniques became popular
+because of their reduced computational complexity and efficient software and
+hardware implementations. Transform domain techniques work on the
+
+12
+assumption that the true signal can be approximated well by a linear
+combination of few basis elements (Dabov et al 2007a). Since the clean pixels
+result in larger transform coefficients, shrinking the smaller coefficients will
+suppress the noise present in the image (Soman et al 2010). Starting from
+Fourier transform, several transform domain denoising techniques have been
+proposed including discrete cosine transform (DCT) based denoising
+(Alessandro Foi et al 2006), wavelet denoising (Chang et al 2000, Mihcak
+et al 1999) and denoising with overcomplete multiscale transforms such as
+ridgelet (Chen & K gl 2007), curvelet (Starck et al 2002), contourlet (Do &
+Vetterli 2005), etc.
+The 2D DCT does not represent sharp transitions and singularities
+such as edges and contours, whereas wavelets would typically perform poorly
+for textures and smooth transitions (Po & Do 2006). Unfortunately, the
+enormous natural images make it impossible for any fixed 2D transform like
+DCT and wavelet transform to accomplish excellent sparsity (Dabov et al
+2007a). The overcomplete multiscale and multiresolution transforms were
+proposed to overcome this problem by achieving better sparsity than the fixed
+wavelet transform. Image denoising using wavelet coefficient shrinkage is
+further addressed in section 2.2.4.4.
+2.2.2 Denoising Based on the Type of Noise
+Image noise is the random variation in brightness of the image
+captured. It is generally modeled as additive or multiplicative noises that
+include different types of noise such as Gaussian (Chang et al 2000), speckle
+(G tzinger et al 2011), Rician (Coup et al 2010) and Poisson (Salmon et al
+2014) noises. The denoising algorithm employed for image restoration must
+consider the type of noise present in the image. As most of the denoising
+algorithms require the prior knowledge of the image and noise, it is essential
+
+13
+to estimate the characteristics of noise with the valid assumption of noise
+type.
+2.2.2.1 Additive noise
+Additive noise is usually considered as a zero mean additive white
+Gaussian noise (AWGN) that is also termed as Gaussian noise (Gonzalez
+2002). The additive noise with Gaussian probability distribution with the
+whole bandwidth (white) is often encountered in real time applications. When
+the image is transmitted over linear dispersive channels, the edges and sharp
+details in the images are blurred. In addition, all the channels are non-ideal,
+and hence every image received in the communication system is noisy.
+Gaussian noise removal is difficult since almost all the pixels are
+affected by Gaussian noise unlike the substitutive noises like salt and pepper
+noise that does not affect all pixels (Bhoi 2009). Further, the Gaussian
+assumption is considered when the clear knowledge about the noise
+probability distribution is unavailable (Lebrun et al 2012).
+2.2.2.2 Multiplicative noise
+The multiplicative type of noise is signal dependent. Speckle noise
+is one type of signal dependent noise, i.e., if the image intensity is high, then
+the noise intensity is also high and therefore it is named as multiplicative
+noise. Speckle noise is encountered in applications like ultrasound imaging,
+synthetic aperture radar (SAR) imaging, etc. Earlier, the homomorphic
+approach was used in despeckling by converting the multiplicative noise
+components into additive components with logarithmic transform. The
+statistics of the speckle noise was clearly discussed by Arsenault & April
+(1976) and Song Jin et al (1992). Following that, recent literatures (Argenti &
+
+14
+Alparone 2002, Mastriani & Giraldez 2005) approximate the multiplicative
+speckle noise as Gaussian noise (Hiremath et al 2010).
+Rician noise is another signal dependent noise that is often
+encountered in MRI images. It is very difficult to separate Rician noise from
+the images unlike Gaussian noise. The classic smoothing filters such as
+Gaussian and Wiener filters were used for Rician noise removal. However,
+these methods work on the Gaussian assumption of the noise and hence less
+effective in removing the Rician noise components. Alternatively, self
+similarity based denoising techniques such as non-local means (NLM) filter
+are effective even with Gaussian assumption. Many variants of the NLM filter
+have been proposed (Azzabou et al 2007, T. Tasdizen 2009, Kim et al 2011)
+in the literature. However, the Rician noise removal is not widely studied like
+Gaussian and Speckle noise removal.
+In applications like spectral imaging, night vision, nuclear
+medicine, astronomy, and fluorescence microscopy, only a few photons are
+collected by the photosensors, due to distinct physical constraints such as low-
+power light source, short exposure time, and phototoxicity (Salmon et al
+2014). In this scenario, the key source of noise is robustly signal-dependent
+(Luisier et al 2011). This type of noise was modeled with Poisson distribution
+and it is handled by Gaussianizing the Poisson intensities (Murtagh et al
+1995) with the help of variance-stabilizing transform (VST).
+A few researches have addressed the noise removal for images
+corrupted by a mixture of noises such as mixed Poisson-Gaussian noise
+(Luisier et al 2011), mixed Gaussian-impulse noise (Buades et al 2005a), and
+mixed Gaussian-speckle noise (Hiremath et al 2012).
+
+15
+2.2.3 Denoising Based on the Number of Images Used
+Based on the number of images used in the denoising process,
+image denoising can be classified as single-image-based and learning-based
+methods.
+The single-image-based denoising approaches use the correlation
+within the noisy image to remove noise. Originally, noise removal is
+performed with pixel by pixel approach, using bilateral filtering, total-
+variation regularization, or anisotropy diffusion. Recent researches discussed
+denoising with block by block approach, such as non-local means filtering
+(Buades et al 2005b), sparse representation (Elad & Aharon 2006), block
+matching and 3D filtering (BM3D) (Dabov et al 2007a), or low-rank
+regularization (Dong et al 2013). The denoising performance has been
+improved greatly at the block level rather than the pixel level (Yue et al
+2014).
+Learning-based approaches use some prior knowledge learned from
+the dictionary of noise-free images. In several learning-based methods, sparse
+representation is used to learn the priors for denoising (Elad & Aharon 2006)
+(Mairal et al 2009). Roth et al (2009) proposed a method of learning high-
+order Markov random field (MRF) models as image priors. A method of
+training finite Gaussian mixture models as priors was proposed by Zoran &
+Weiss (2011). All these methods have demonstrated that the priors learned
+from noise-free images are helpful in denoising. However, the single-image-
+based and learning-based approaches cannot effectively handle noisy images
+with heavy noise (Yue et al 2014). Multiscale approach may be adopted to
+overcome this issue.
+
+16
+2.2.4 Denoising based on Various Principles
+The denoising methods are classified based on the various
+algorithmic principles that are proposed in the recent past as follows:
+(cid:120) Bayesian patch-based methods
+(cid:120) Sparse coding
+(cid:120) Pixel averaging and block averaging
+(cid:120) Transform thresholding
+Each of these principles defines a model for the clean image and
+the noise. The present state-of-the-art denoising approaches employ the
+combination of these major principles.
+2.2.4.1 Bayesian patch-based methods
+Bayesian patch-based methods generally follow Gaussian patch
+model. Let f be the clean image and g be the noisy image corrupted with
+Gaussian noise n of variance (cid:305)2. Then the noisy image g and the conditional
+probability distribution P(g|f) are modeled as in Equation (2.1) and Equation
+(2.2), respectively.
+g = f + n (2.1)
+f(cid:16)g 2
+1 (cid:16)
+P(g | f) (cid:32) e 2(cid:86)2 (2.2)
+(2(cid:83)(cid:86)2)N/2
+where
+g Noisy image corrupted with Gaussian noise
+f Clean image
+n Additive Gaussian noise n of variance (cid:305)2
+
+17
+P(g|f) Conditional probability distribution
+(cid:305) Noise standard deviation
+N Number of pixels in the image
+To calculate the probability of the clean image given the corrupted
+image P(f|g), a prior P(f) on f needs to be estimated. This prior is estimated by
+employing different strategies. One possible way is that the prior can be
+specified by representing the statistical nature of each pixel with the Markov
+random field that is specified by its Gibbs distribution (Geman & Geman
+1984).
+Recent Bayesian methods form local non-parametric patch
+(neighbourhood) models learned from the image itself. The prior is
+represented as a local Gaussian model around each given patch, or as a
+Gaussian mixture. The size of the patch is usually 8 8 neighbourhood. This
+type of prior estimation requires the probability model of the clean patch.
+These models will be learnt from the image itself (single image) or from a set
+of images. Chatterjee & Milanfar (2012) used clustering methods based on
+geometrical similarity of patches to estimate the prior. Another approach to
+the prior estimation problem proposed by Zoran and Weiss (2011) applied
+clustering technique on a larger set of patches from several images (Chatterjee
+& Milanfar 2009). Each cluster is considered as a set of Gaussian samples
+yielding a Gaussian mixture model. Each observed patch is associated with
+the belike cluster and denoising is carried out with a Bayesian approximation
+in this cluster.
+Several non-Gaussian patch models have also been proposed.
+Raphan & Simoncelli (2010) used a local exponential model to represent the
+noisy image patches with Gaussian noise assumption. A space-time patch
+based adaptive statistical method was depicted by Boulanger et al (2010) for
+
+18
+microscopy image sequence restoration. The authors of this work considered
+spatio-temporal neighbourhoods with on-line adaptive neighbourhood size.
+Patch-based denoising algorithms with multiscale approach were proposed
+using wavelet transform (Ram et al 2014) and using finite ridgelet transform
+(Liu et al 2014).
+Block matching and 3D filtering (BM3D) is another patch
+redundancy-based framework that makes use of a hybrid approach that works
+in two phases (Dabov et al 2007a). First, the similar patches are grouped
+together and then collaborative filtering is performed in transform domain
+such as DCT. Colour version of the BM3D algorithm was also formulated by
+Dabov et al (2007b) by extending the collaborative filtering across the colour
+spaces.
+In patch based denoising, larger window size yields more accurate
+prior estimation since it conveys the information of distant pixels with respect
+to the pixel of interest (Levin et al 2012). However, in a non-parametric
+approach, this requires a much larger training set thereby increasing the
+computational complexity.
+2.2.4.2 Sparse coding
+Sparse coding considers a dictionary of patches on which most
+image patches can be decomposed with a sparse set of coefficients. Sparse
+coding algorithms learn a redundant set of vectors called a dictionary, and
+choose the right atoms to describe the current patch. A typical learning
+dictionary may contain the orthogonal bases such as discrete cosine transform
+(DCT), wavelets, curvelets, etc., together with the patches extracted from
+clean image or noisy image.
+
+19
+Michael Elad & Michal Aharon (2006) proposed a sparse and
+redundant representation-based dictionary construction for denoising. They
+used an example based method to learn the dictionary from the noisy image
+patches itself or from corpus of patches brought from a high-quality set of
+images. Another dictionary learning algorithm, K-means singular value
+decomposition (K-SVD) was proposed to learn an over-complete dictionary
+efficiently from a set of training signals. It alternates between the sparse
+coding and dictionary updation and hence achieves faster convergence. K-
+SVD (Aharon et al 2006) focuses on the best sparse representation for the
+training signals of the learned dictionary, but does not consider the
+discrimination capability of the dictionary.
+Another interesting variant of this sparse coding principle namely
+hierarchical sparse coding was proposed by Rodolphe Jenatton et al (2011).
+This method uses a fixed transform like wavelet transform to form a
+hierarchical tree structured sparse coefficients for denoising.
+However, dictionary construction and sparse coding during training
+and testing are time-consuming when there are a large number of classes
+(Jiang et al 2011).
+2.2.4.3 Pixel averaging and block averaging
+The pixel and block averaging principles are quite simple and
+appealing that they replace the intensity of the pixel by the average of
+neighbouring pixels. These principles explore the inherent self similarity of
+the image pixels. According to Lebrun et al (2012), if n pixels of the same
+intensity are averaged, the noise is reduced by a factor of (cid:165)n. Averaging
+spatially closer pixels amounts to convolving the image with a fixed radial
+positive Gaussian kernel. This ensures reduction in standard deviation and the
+nearby pixels do not necessarily share their intensities. However, this is
+
+20
+limited to the homogeneous image regions. The noise present in the boundary
+of homogeneous regions (edges) cannot be handled effectively.
+In order to overcome this issue, the block averaging filters like Lee
+filter (Lee 1983) termed as sigma filter and YNF (Yaroslavsky neighbourhood
+filter) (Yaroslavsky & Yaroslavskij 1985) were proposed. With a certain
+predefined degree of similarity, these filters average the pixels with similar
+intensity. Several enhanced versions of these filters have been proposed such
+as SUSAN filter (Smith & Brady 1997) and bilateral filter (Tomasi &
+Manduchi 1998, Elad 2002) that perform averaging based on the spatial
+distance to the pixel of interest. The famous non-local means filter (Buades
+et al 2005b) and its variants (Lebrun et al 2013) are also based on the block
+averaging principle. The major limitation of these neighbourhood filters is
+that the neighbourhood is determined by comparing the noisy pixels. Further,
+any increase in the neighbourhood size beyond a certain value will not
+improve the denoising performance.
+2.2.4.4 Transform thresholding
+The traditional transform threshold denoising schemes such as DCT
+or wavelet denoising works with the assumption that faithful reconstruction is
+possible only with larger transform coefficients while setting the smaller
+coefficients to zero. The transform thresholding generally uses 3(cid:305)
+thresholding and it is assumed that most of the significant coefficients fall
+within the 3(cid:305) range. The DCT has fixed shape (square or rectangle) basis
+functions and excellent energy compaction (Jain 1989). However, the DCT
+bases fail to sparsely represent the singularities (discontinuities such as edges)
+in natural images. A locally adaptive DCT based denoising namely sliding
+window DCT was proposed by Yaroslavsky (1996). This uses a moving
+window, and DCT spectrum is calculated and altered at every window
+position using an optimal operator. Some modifications to the DCT bases
+
+21
+were also proposed (Foi et al 2006) so as to ensure optimal representation of
+details with the help of shape adaptiveness (Foi et al 2007) property.
+On the other side, wavelet-based denoising algorithms gained
+popularity because of their local, multiresolution and critical sampling
+properties. Numerous shrinkage rules lined up after hard threshold (Donoho
+& Johnstone 1994) and soft threshold (Donoho & Johnstone 1995) methods
+were proposed. The denoising performance using wavelet thresholding
+depends on the basis function used and how well it approximates the image
+features. But, practically a few image features (fine details such as textures
+and edges) also resemble noise in their magnitude. Hence, removing all the
+smaller coefficients does no longer ensure faithful reconstruction of the image
+features, rather it introduces some undesirable oscillations resulting in Gibbs
+oscillations or ringing. Even in homogeneous regions, some false wavelet
+coefficients can be seen due to the abrupt removal of smaller coefficients.
+This issue is overcome by soft thresholding to some extent.
+Several orthogonal bases that adapt better to the local geometry of
+the image have been proposed. These representations are overcomplete and
+they exhibit desirable properties like multiresolution, local, flexible basis
+functions, etc. These multiscale transforms are successfully used in several
+applications and of course in image denoising too. The Gabor wavelet
+(Nezamoddini-Kachouie & Fieguth 2005) was proposed as an alternative to
+wavelet transform for image denoising with the well known BayesShrink and
+it showed better image quality than the wavelet denoising.
+The ridgelet transform was proposed by combining the fast Fourier
+transform (FFT) and 1-D wavelet transform in order to obtain optimal sparse
+representation for homogeneous as well as discontinuous regions of the
+image. The experimental results reported by Starck et al (2002) and Chen
+(2007) exhibited better denoising performance with very few artefacts. Some
+
+22
+other multiscale transforms such as bandelets (Peyr & Mallat 2005),
+steerable pyramid (Tzagkarakis et al 2006, Rabbani 2009), and shearlet
+(Easley et al 2008, Lim 2010) were also successfully used for denoising.
+Another family of multiscale transform known as curvelet
+transform has a vital role in image denoising literature. In spite of its high
+redundancy, curvelet offers perfect reconstruction. The curvelet transform
+was formulated by combining the ridgelet transform and a local band pass
+filter that supports the non-adaptive sparse representation. Starck et al (2002)
+and Zhang et al (2008) reported that the images denoised with curvelet are
+more pleasing than the wavelet denoised images.
+The contourlet transform (Do & Vetterli 2005) was proposed that
+uses a multiscale transform like wavelet and local directional filter for
+directional decomposition. The contourlet transform attracted many
+researchers since it can be easily implemented in software and hardware with
+iterative filter banks (Po & Do 2006). Modified versions of the contourlet
+transform were proposed with sharp frequency localization (Lu & Do 2006)
+and non sub-sampled properties (Da Cunha et al 2006). Image denoising
+using translation-invariant contourlet transform and complex contourlet
+transform were proposed by Eslami & Radha (2006) and Dai et al (2007),
+respectively. In contourlet domain many denoising approaches have been
+reported such as cycle spinning (Eslami & Radha 2003), directional windows
+(Zhou & Shui 2007), neighbourhood approach (Chen & Zhu 2008),
+mathematical morphology (Liu Sheng-peng & Fang Yong 2008), and normal
+inverse Gaussian prior (Xin Zhang & Jing 2010).
+The drawback of contourlet transform is the high redundancy factor
+with less high frequency resolution. A modification to the contourlet
+transform was proposed (Chan et al 2003) namely multiscale directional filter
+bank (MDFB) with improved high frequency resolution at the expense of
+
+23
+additional computations. Cheng et al (2007a) modified the MDFB by
+interchanging the scale and directional decompositions resulting in reduced
+redundancy and computational complexity. This scheme was named as fast
+multiscale directional filer banks (FMDFB) and was successfully used for
+texture classification and pattern recognition.
+In all of the above mentioned transform threshold methods, the
+denoising performance is determined by the ability of the algorithm to
+distinguish between the image details and noise. This is achieved by obtaining
+optimal threshold value for denoising. A simple yet efficient approach uses
+the statistical nature of the transform coefficients for fixing the optimal
+threshold. Adaptive algorithms are also helpful in improving the denoising
+performance by fixing the threshold based on the local statistics of the
+transform coefficients.
+2.3 STATISTICAL MODELING OF TRANSFORM
+COEFFICIENTS
+As discussed in section 2.2.4.1 and section 2.2.4.4, understanding
+the statistical nature of the clean and noisy image (Bayesian methods), and the
+transform coefficients (transform thresholding methods) is indispensable. The
+natural images generally exhibit Gaussian probability distribution with the
+assumption of additive white Gaussian noise. Even with other noise models
+such as speckle, Rician, and Poisson noise, the noise probability distribution
+is generalized as Gaussian distribution (Luisier et al 2011, Kim
+et al 2011).
+The DCT coefficients were modeled using generalized Gaussian
+model with Gaussian and Laplacian probability density functions (PDF)
+(Muller 1993, Joshi & Fischer 1995) as a special case. Lee et al (1993)
+evaluated the goodness-of-fit of Gaussian assumption using Kolmogorov
+
+24
+goodness-of-fit test by comparing the cumulative probability density function
+(CDF) of a given data set to that of a reference distribution.
+Wavelet transform coefficients are conveniently modeled as
+Gaussian (Mallat 1989) in the early wavelet literatures themselves. More
+accurate statistical models of the marginal distribution of wavelet coefficients
+(Do & Vetterli 2002) uses generalized Gaussian density (GGD) function.
+Simoncelli & Adelson (1996) extended the generalized Gaussian density
+model to the steerable wavelet pyramid. They proved that the wavelet
+subbands are not near-Gaussian as the sample kurtosis is around 9.8 for the
+test image they have shown while the sample kurtosis of the reference
+Gaussian distribution was around 3.
+An experimental study on curvelet statistics revealed that the
+marginal distributions of the curvelet subbands are highly non-Gaussian
+(Boubchir & Fadili 2005). Another study examined the statistical nature of
+significant and insignificant curvelet coefficients separately. In the curvelet
+domain, the noise-free curvelet coefficients follow a generalized Laplacian
+(also called generalized Gaussian) distribution well. The first-order PDF of
+the noise in the subbands is a normal distribution. The PDF of the significant
+and insignificant noisy curvelet coefficients was modeled by convolving
+respective noise-free distribution with the normal distribution (Tessens et al
+2008). Further, it was observed that the noise in the curvelet subbands is not
+white. Also, the curvelet coefficients exhibit strong intra-band correlation and
+very less inter-band correlation (approximately decorrelated). However, there
+exist some dependencies between the curvelet subbands.
+Adequate study on the statistical nature of the ridgelet coefficients
+has not been carried out in the literature. From the analysis of Foucher et al
+(2004), it is observed that it follows a PDF that is near-Gaussian. However, no
+sound argument to prove this statement was made by the authors. The
+
+25
+Gaussian scale mixture model (GSMM) originally developed for steerable
+wavelet pyramid was extended to the contourlet transform too (Buccigrossi &
+Simoncelli 1999). The log marginal histogram and joint statistics of the
+contourlet coefficients are found to be non-Gaussian (Matalon et al 2005). In
+addition, the contourlet coefficients at closer spatial position, scale and
+orientation, exhibit stronger dependencies that cannot be decorrelated.
+2.4 COLOUR MODELS
+Colour images need to be processed with utmost care as they are
+often prone to colour artefacts. Some denoising algorithms used a vector
+model for each pixel that combines all the colour channels of each pixel
+(Buades et al 2005b, Dabov et al 2007b, Marc Lebrun et al 2013). Another
+possible way of extending an algorithm for colour image denoising is to apply
+the denoising algorithm separately on each colour channel. Generally the
+RGB (red green blue) image (S sstrunk et al 1999) is converted into any other
+colour space such as YUV (Y luminance/brightness, U, V 
+chrominance/colour), YCbCr (Dabov et al 2007b), or Hue Saturation
+Intensity (HSI) and then denoising is performed on each channel. The YUV
+colour space closely resembles the human visual system (HVS) with emphasis
+on the geometric components of the image.
+In implementation point of view, the RGB and YUV colour models
+have similar computational complexity as the denoising is performed
+separately in all the colour channels. However, the computational complexity
+of the HSI colour model is notably less since the denoising algorithm needs to
+be performed only on the intensity channel.
+
+26
+2.5 SUMMARY
+This section summarizes the denoising methods that are discussed
+in this chapter. The denoising literature is categorised into several types based
+on the domain of processing, type of noise handled, number of images used,
+and the denoising principle used. Spatial domain denoising techniques are
+simple in concept but they tend to oversmooth the high frequency details of
+the images. Transform domain methods rely on the underlying statistical
+nature of the transform coefficients and fix an optimal threshold value for
+denoising in their respective domains. Further, the denoising algorithm needs
+to be carefully chosen considering the type of noise to be removed. In most of
+the cases, the noise type is assumed to be Gaussian, if not it is generalized to a
+Gaussian distribution.
+Single image based denoising schemes use the noisy image itself to
+learn the prior required for denoising. On the other hand, dictionary learning
+based methods use a dictionary of reference images that are derived using
+sparse decompositions or a reference data base. The dictionary based methods
+perform better than the single image based methods; however, the inherent
+complexity and memory requirements are obvious. Sparse coding schemes
+combined with dictionary learning seemed to be an effective way of
+denoising.
+Patch based denoising methods generally model the image patches
+with Gaussian distribution while the non-Gaussian assumption may also be
+acceptable. Some patch-based methods use hybrid schemes like BM3D and
+they are more effective in removing noise. Nevertheless, the block matching
+and collaborative filtering stages result in quite high computational
+complexity.
+
+27
+Transform thresholding schemes attracted researchers because of
+their several advantages. Multiscale transform schemes play a key role in
+denoising literature. The denoising performance depends on the threshold
+value chosen considering the statistical nature of the clean image and noisy
+transform coefficients.
+Further, the statistical modeling of several transform coefficients
+was addressed as it is essential to fix the optimal threshold. Most of the
+multiscale transforms assume generalized Gaussian distribution to model the
+transform coefficients as the clean image is non-Gaussian. Literature on the
+image colour models reveal that the YUV colour model is generally adopted.
+However, the other colour models can also be employed considering the
+trade-off between the reconstructed image quality and the computational
+complexity.
+2.6 CONCLUSION
+This chapter comprehended the image denoising methods and
+algorithms under different categories. This work emphasizes on the transform
+thresholding method for image denoising. From the earlier researches, it is
+obvious that the wavelets fail to explore the geometric structures of the
+natural images and hence the wavelet-based denoising methods are less
+effective as they are prone to visual artefacts. Multiscale transforms with
+flexible bases such as contourlet overcome this problem to some extent, but
+the inherent computational complexity and high redundancy are obvious. To
+address these issues, an image denoising scheme with fast multiscale
+directional filter banks (FMDFB) is proposed in this work. Further, the noisy
+subband selection algorithm (NSSA) and a subband adaptive threshold (SAT)
+estimation method are proposed. These algorithms surmount the wavelet and
+contourlet based denoising methods in terms of image quality assessment
+metrics such as MSE, PSNR, SSIM, and FSIM.

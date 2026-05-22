@@ -1,0 +1,1375 @@
+CHAPTER III
+DEVELOPMENT OF IMPROVED INTRA FRAME VIDEO
+COMPRESSION ALGORITHMS
+This chapter deals with a family of lossless and lossy intra frame coding
+which overcomes most of the limitations specified in the previous Chapter II, which
+dealt with the Study and Analysis of Intra Frame Video Image Compression
+Techniques. The development plan sketch was done for both Lossless Intraframe-
+coding and Lossy Intraframe-coding.
+Under the design of Lossless Intraframe Coding, the following open problems
+identified during the study and analysis of Intraframe video compressions techniques
+were taken up and solved:
+1. Reducing the time complexity during the Prediction Mode Selection phase of
+the lossless Intraframe coding algorithms was identified as one of the pressing
+needs in lossless Intraframe video compressions techniques[ 11,13-15]. This
+research work has yielded the development of two land mark algorithms,
+namely ASPLIC: Adaptive Single Pixel based Lossless Intra Coding and HLIC:
+Hierarchical based Lossless Intra Coding which are very efficient and have
+reduced the time complexity considerably during the prediction mode selection
+phase of lossless Intraframe coding the algorithms as they predict the pixels
+used array processing model.
+2. Block wise prediction technique applied to some of the lossless Intraframe
+coding algorithms [16-22] was found to be not effective in terms of compression
+performance, as it is needed to encode at least one micro block of size 4x4 in
+64
+
+entirety yielding reduction in compression. To address this problem, in this
+research work, the proposed two land mark algorithms, namely ASPLIC:
+Adaptive Single Pixel based Lossless Intra Coding and HLIC:
+Hierarchical based Lossless Intra Coding have resorted to pixel-wise prediction
+technique which keeps one pixel as source to predict the entire pixels in the
+source micro block of a given macro block. The source micro block will be
+subsequently used for predicting the other micro blocks (again using the border
+pixels in the source micro block, rather than the entire source micro block) in the
+macro block.
+3. Improving Compression Ratio (CR) is one of the major issues in lossless
+Intraframe coding since most of the intraframe coding algorithms surveyed have
+reported achieving compression ratio between 0 and 2 only [16,17]. The two
+predictions based lossless intraframe coding methods, namely ASPLIC and
+HLIC, evolved during this research work have improved the compression ratio
+substantially (between 2.05 and 3.0). These algorithms work on a new pixel
+based prediction technique to predict the pixel, increasing the data redundancy
+leading to much improved compression ratio and use Differential Pulse Code
+Modulation-DPCM for prediction.
+4. The Hardware complexity of Intraframe coding is a critical performance issue
+faced by most of the popular algorithms on Intraframe coding cited in the
+literature survey [19,21,22]. Addressing the issue of minimizing the hardware
+complexity was another focus of this research work. The two pixel based
+algorithms ASPLIC and HLIC emerged out of this research have concentrated
+on this issue and achieved a substantial reduction in the hardware complexity in
+preprocessing by reducing the number of modes to just two to predict the pixels
+65
+
+in the macro block in comparison with the other algorithms which use between 4
+modes and 9 modes.
+Under the design of Lossy Intraframe Coding, the following open problems
+identified during the study and analysis of lossless Intraframe video
+compressions techniques were taken up and solved:
+1. Most of the down sampling algorithms in video coding face the edge preserving
+problem as the edge details are lost considerably when they remove either an
+entire row or column at the time of down sizing process [23,24]. This problem
+is addressed in this research through development of an algorithm, Down
+Sampling Intraframe Coding-DSIC which is used a new pattern called chess
+board for down sizing the entire frame. In this approach, the edge details are
+retained keeping the fidelity of the video image intact.
+2. Blocky artifact is another major problem in lossy Intraframe coding due to
+higher level of quantization in the compression process resulting drastic
+decrease in the image quality [26-28 ]. Addressing the issue of minimizing
+blocky artifact was another focus of this research work. To improve this, three
+land mark algorithms namely DSIC, MoVQASIC (Modified Vector
+Quantization Algorithm for Secure Intraframe Coding) and PCIC (Pixel-wise
+Compound Intraframe Coding) were developed. These algorithms solve the
+blocky artifact up to a mark-able level by using appropriate quantization
+technique and using proper transformation.
+3. Bitrate (bpp) reduction is one of the major issues in lossy Intraframe coding
+since most of the Intraframe coding algorithms surveyed have reported
+achieving poor bit rate only [29-31]. The two predictions based lossy Intraframe
+coding methods, namely DSIC, MoVQASIC and PCIC, evolved during this
+66
+
+research work have improved the bit rate substantially. These algorithms work
+on a new down sizing technique and improved VQ, decreasing the data leading
+to much better bpp.
+4. Enhancement of image quality is another key aspect discussed in most of the
+algorithms reviewed in the literature survey (i.e. on improving the Peak Signal
+to Noise Ratio (PSNR) value) [30-33]. The newly developed algorithms DSIC,
+MOVQASIC and PCIC are designed to yield good PSNR value. They are
+designed to preserve the Edge details to increase the image quality and due care
+was taken to ensure that the transforms used are reversible wherever possible.
+5. Authentication is another important issue to be addressed in a video coding not
+given due attention by most of the algorithms during the coding phase [30-33].
+One of the landmark algorithms MoVQASIC developed during this work
+handles authentication issue during the coding phase. At the time of encoding,
+MoVQASIC embeds a signature to every Intraframe of the video file, thus
+helping to authenticate the video file.
+6. Most of the video coding algorithms did not concentrate on the compound frame
+videos; that is, on handling video frames containing both text and graphics
+[33,34]. Retaining text sharpness is required in the video file for maintaining
+text details. Pixel based Compound Intraframe Coding - PCIC algorithm
+designed during this research addresses this important issue of coding
+compound frame videos; this algorithm used different quantization and code
+mask to maintain the text details in Intraframe making this algorithm better than
+many other existing lossy Intraframe coding algorithms with respect to
+compound frame videos.
+67
+
+The family of intra frame coding resulted in this research are given below:
+Lossless Intraframe coding
+[1] ASPLIC: Adaptive Single Pixel based Lossless Intra Coding[82-84].
+[2] HLIC: Hierarchical based Lossless Intra Coding[81].
+Lossy Intraframe coding
+[3] DSIC: Down Sampling I-Frame Coding[85].
+[4] MoVQASIC: Modified Vector Quantization Algorithm for Secure
+Intraframe Coding[86,87].
+[5] PCIC: Pixel-wise Compound Intra Frame Coding[89].
+3.1 Adaptive Single Pixel Based Lossless Intra Coding (ASPLIC)
+ASPLIC [82-84] is a new source pixel based prediction technique for lossless
+intra coding technique; it employs DPCM (Differential Pulse Code Modulation) and it
+is developed as an enhancement of intra frame coding of H.264/MPEG-4 AVC
+standard. Identification of a source block adaptively among the sixteen micro blocks
+of a macro block in 4:4:4 format is based on visual perceptual considerations for both
+luma and chromo components. From the selected source block, ASPLIC selects a
+source pixel adaptively within the block. Using the selected source pixel ASPLIC
+predicts other pixels in the selected source block and then predicts all pixels in the
+remaining fifteen micro blocks in a macro block using this source block.
+The prediction is carried out using DPCM. The philosophy of predictive
+techniques is to remove inter pixel redundancy between successive pixels. In order to
+reduce the time complexity in mode selection, the residual of predicted pixel is
+calculated by using only the two directional modes 1 and 2 of DPCM rather than all of
+its nine modes. Finally, the residuals are encoded with the Huffman entropy coder.
+However, it is worth noting that the block based approach of H.264/AVC is not
+68
+
+altered for the transform encoding and decoding process in ASPLIC. The experiment
+results show that the ASPLIC technique offers good compression ratio, fast intra
+mode prediction and bit rate as compared with the H.264/AVC standard. If the visual
+significance of source block is considered for spatial prediction, the performance of
+the system is improved. ASPLIC highlights the exclusion of excess visual data
+present in both Luma and Chromo components of a video frame for lossless Intra
+coding of H.264/AVC Standard.
+3.1.1 Architecture of ASPLIC System
+In H.264/AVC standard Intra coding of video frames, for every macro block
+(16x16), one source micro block (4x4) has to be coded as such. Here, for images of
+size 512x512, 1024 source m.b.s (micro blocks) have to be coded without any
+changes irrespective of whether those m.b.s have image information or not. ASPLIC
+uses a new technique to select a perceptually significant pixel and code one pixel per
+source m.b. (micro block) as such, requiring only 1024 pixels for an image of
+512x512 (instead of 1024 source m.b.s as in H.264/AVC), to be coded thereby
+reducing the bit rate (bpp.) considerably. The intention of this method is to minimize
+the time complexity and enhance the coding efficiency in terms of reduction in bit rate
+(bpp.) for lossless applications and to optimize the design complexity. The
+architecture of ASPLIC is shown in Figure 3.1.
+For image of any size, in a 4x4 block prediction, the use of one column pixel
+of the bordering block to predict the entire row pixels of the prediction block using
+the pixel wise DPCM of ASPLIC will minimize a lot of coding redundancy present in
+the adjacent pixels in the prediction m.b. This research suggests that this method
+could be adopted as a new amendment in the current standard of H.264 /AVC Intra
+coding.
+69
+
+Intra
+Frame
+Residual
+Process using Gradient
+16X16
+DPCM operation
+Compressed
+image
+Figure 3.1 Architecture of ASPLIC System
+3.1.2 Selection of Source Pixel
+3.1.2.1 Intraframe Partition
+The Intraframe is first partitioned into Macro Block (M.B.) of size 16x16
+Each M.B. is again partitioned into micro block (m.b.) of size 4x4 as shown in the
+Figure 3.2. In ASPLIC, using the gradient operator discussed in 3.1.2.2, the source
+m.b. is selected from the M.B. and subsequently the source pixel is selected from the
+selected source m.b. by considering the high intensity value. The entire pixels within
+the M.B. can be predicted using this selected source pixel.
+Video Frame Source Micro Block Source Pixel
+u
+eo Image . 
+
+ -j 
+16x16 Macro 4x4 Micro 4x4 Pixels
+Partition Partition
+Figure 3.2 Selection of Source Pixel in Intraframe partitioning
+70
+
+3.1.2.2 Gradient Operation
+The model of gradient is shown in the Figure 3.3. These are represented by
+pair of masks Hi and H2, which measure the gradient of the image u(m,n) in two
+orthogonal directions. The bidirectional gradients are defined in Equation 3-4.
+(m ,n)A (U ,H ,) ,g (m ,n)A^(U ,H > (3-4)
+gl = (m <n) 2 2 ( m ,n )
+the gradient vector magnitude and direction given by the Equation 3-5
+g(m,n) = yjg (m,n) + g (m,n) (3-5)
+l 2
+-1 g Q>rc)
+9 Jm,n) = tan 2
+gi(m,n) (3-6)
+\(m,n)
+Magnitude
+h (-m,-n) g{m,n)
+x g = ^g> +gl
+U(m,n)
+G=tm~\g /g )
+-,(m,n) 2 ]
+" Direction
+h (-m,-n) Edge map
+2 @(m,n)
+Figure 3.3 Model of Gradients
+often the magnitude gradient is calculated by using the Equation 3-7
+A
+g(m, n) =\g (m, n)\ + \g (m, n)\ (3-7)
+l 2
+This calculation is easier to perform and it is preferred especially when
+implemented in digital hardware. Intra coding of video frames for lossless application
+demands the coding of all the samples in it. Certain Hi-Fi applications demand a
+good compression ratio. Therefore, the huge amount of redundant data present in the
+image frame has to be removed before coding. ASPLIC method highlights the
+exclusion of such excess image data present in both Luma and Chromo components
+of a video frame, of H.264/AVC by improving the bit rate effectively. This method is
+functional for any 4x4, 8x8, and 16x16.
+71
+
+3.1.2.3 Differential Pulse Code Modulation (DPCM)
+The mathematical model of differential spatial prediction is shown in the
+Figure 3.4. The philosophy of predictive techniques[82-84, 90] is to remove mutual
+redundancy between successive samples and encode only the new information [3, 16].
+Consider a sampled sequence {u(m)}, which has been coded up to m = n-1.
+Let u\n-\),u'{n-2),...be the reproduced (i.e. decoded) sequence. At m = n, when
+u{ri) arrives, a quantity, u{n) an estimate of u(n) is predicted from the decoded
+samples u'(n - \),u'(n - 2),... is defined in Equation 3-8.
+u(n) = x [u(n-\lu(n-2),...] (3-8)
+where *P[ ]denotes the prediction rule.
+Prediction error e(n) to be coded is defined in Equation 3-9.
+e(n)A u(n) u(n) (3-9)
+if e ( )is the quantized value of a e(n) ,then the produced value of u(n) is defined in
+Equation 3-10.
+u (n) = u(n) + e (n) (3-10)
+e'(n)
+u(n) e(")
+e'(n) u'(n)
+Quantizer Communication
+channel
+u(n) u(n)
+Prediction Predictio
+with delays nwith
+delays
+Figure 3.4 Model of DPCM.
+72
+
+But in any standard, the place of the source block is not explicitly addressed
+[16]. If gradients operators are used for selecting the source block position, and if
+such a selected source block is used for the prediction of other blocks, then, better
+results are always guaranteed; otherwise hierarchical DPCM spatial prediction would
+suffice.
+3.1.4 Horizontal right and left prediction
+As an alternative to the prediction method found presently in H.264/ AVC,
+ASPLIC suggests that source micro block is identified adaptively based on the
+measure of high degree of correlation among the pixels within each micro block of the
+macro block; there after a high frequency pixel within the source micro block is
+chosen as a source pixel to predict the entire source block, and that source block will
+be used subsequently to predict other blocks using different prediction modes. Figure
+3.4, shows the horizontal left and right prediction of the third row of the source
+block and its residuals R9, Rll and R12 are calculated from the samples S9, S10
+and S12 by Pixel based DPCM, assuming 'S10' as the source pixel [see in Figure 3.5].
+Similarly, the other pixels of the source block are also predicted using the
+supplementary eight modes. After predicting the source block, the same logic is
+extended for predicting the remaining blocks.
+SI S2 S3 S4 SI S2 S3 S4
+R9 = S9-S10
+S5 S6 S7 S8 S5 S6 S7 S8
+Rll = S11-S10
+S9 S10S11 S12 R9 S10R11R12
+R12 = S12-S11
+S13S14S15S16 S13S14S15S16
+Figure 3. 5 Horizontal Prediction using a Source Pixel
+73
+
+The encoder first sends 'S10' along with the fifteen residuals of the source
+block and then the decoder decodes the source residuals and reconstruct the source
+block, and there after it decodes the other residuals and reconstructs the other 15,
+micro blocks.
+3.1.5 Vertical Top and Bottom Prediction
+The vertical prediction in the top and bottom directions shown in Figure 3.6
+are carried out in an analogous way to the horizontal right and left prediction. The
+prediction for other pixels follows the remaining modes. After predicting the source
+block, the same logic is applied for predicting the extra blocks in the macro block.
+Employing pixel based DPCM does not introduce any changes in the existing style of
+H.264/AVC, however, by slightly modifying the algorithm design, it can obtain
+optimized better bit rate.
+SI S2 S3 S4 SI R2 S3 S4
+R6 = S6 -S10
+S5 S6 S7 S8 S5 R6 S7 S8
+R2 = S2 - S6
+R9 S10 Rll Rl2 R9 S10RJ1R12
+R14= S14-S10
+S13S14S15S16 S13 i?7^S15 S16
+Figure 3. 6. Vertical Prediction using a source Pixel
+3.1.6 Algorithm of ASPLIC
+Step 1: Change the Color model of intra frame RGB to YUV model
+Step 2: Partition the intra frame into 16x16 Macro Block (M.B)
+Step 3: Partition Each M.B. into sixteen 4x4 micro blocks (m.b.)
+Step 4: Select a Source m.b. (micro block) based on gradient values.
+Step 5: Select a Source pixel from the selected Source m.b.
+74
+
+Step 6: Predict and find the residual values of all pixel within the Source m.b. and
+other fifteen m.b.s (micro blocks) using DPCM in horizontal and vertical
+directional mode.
+Step 7: Encode the residual values of all pixels including the source pixel using
+Huffman entropy coder (discussed in section 3.2.3)
+Step 8: Transmit the compressed code
+ASPLIC algorithm predicts a source pixel from the selected source m.b.(micro
+block) of M.B.(Macro Block) based on Gradient operator and DPCM adaptively to
+improve the coding redundancy. Therefore, the ASPLIC algorithm gives a better
+compression ratio than the other video coding [15, 16]. The experimental result shows
+that the new Intraframe coding technique has a compression capability of 28.42 %
+higher than the current standard H.264/AVC and 16% higher over other modified
+methods [15,16]. Also, ASPLIC does not introduce any major changes in the design
+of encoding and decoding process.
+3.2 Hierarchical Based Lossless Intra Coding (HBLIC)
+Hierarchical Based Lossless Intra Coding (HBLIC)[81] is another efficient
+pixel based prediction technique. In this algorithm there is no preprocessing for
+selecting the source pixel from the micro block in a macro block. At first, it selects a
+source pixel from the top-left pixel from the top-left micro block in a macro block.
+Using the source pixel HBLIC predicts all other pixel in the micro block and the
+corresponding macro block of the Intraframe using DPCM methods. The current
+video standard H.264/AVC follows a block design, uses nine prediction modes to
+leverage the compression ratio [15, 16]. Most of the H.264/AVC standard video
+75
+
+coding algorithms consume high computation time to fix the source block and to fix
+the directional mode [2,16]. But, HBLIC, select the source block and source pixel in
+hierarchical manner without any computational overhead. Then the M.Bs. (Macro
+Blocks) are predicted using Intra-prediction from the decoded samples in the current
+slice. The prediction is applied either for the complete M.B. (Macro Block) or for
+each 4x4 m.b.(micro block) of luma samples in the M.B.(Macro Block). In the Intra-
+prediction of video frames using 4x4 block luma samples, for every M.B. (Macro
+Block-16x16), one 4x4 block is considered as source micro block; from that source
+micro block, other micro blocks are predicted using nine directional modes. In this
+coding method, source block is always fixed in the top left corner in the M.B. (Macro
+Block) in contrast to a random choice, which enhances the overall performance of the
+system.
+3.2.1. Architecture of HBLIC System
+HBLIC fixes the top left macro block as the source block and selects a source pixel
+from the top-left pixel from the top-left source micro block of the macro block.
+HBLIC uses only two prediction modes in contrast to nine modes to code
+hierarchically; the residuals are then entropy coded; This approach has improved the
+compression ratio as compared to the previous standards [16]. The intention of this
+method is to improve the compression ratio and reduction in bit rate for lossless
+applications, and to optimize the design complexity and without bringing any
+variation in the design of H.264/AVC standard. Major applications include Medical
+Image Processing, still image compression, Messaging Services, Conversational
+Services and Entertainment Video and Satellite Applications etc. The architecture of
+HBLIC is shown in the Figure 3.7. For image of any size, the block based H.264
+/AVC Intra coding, in a 4x4 block prediction, one column sample of the bordering
+76
+
+block predicts the entire row samples of the prediction block. But, the sample wise
+DPCM makes better prediction and reduces a lot of inter pixel redundancy, which can
+be added as a new amendment in H.264 standard, where the position of the source
+block is not addressed [16]. This method always fixes the first micro block as the
+source block and the prediction process proceeds in the left to right ar1 top to bottom
+fashion.
+4X4
+Video
+image DPCIN.
+Spatial
+V CCno mpressed
+Image
+Residual difference Entropy
+vector 16X16 array Coding
+Figure 3.7 Architecture of HBLIC
+The concept of predictive techniques is to remove mutual redundancy between
+successive samples and encode only the new information.
+This algorithm works well in the spatial domain and yields better results. This
+method is applied to luma and two chromo components of a video frame to minimize
+the inter pixel redundant data present. The hierarchical based Intra lossless coding
+method is functional for any 4x4, 8x8, and 16x16 block size.
+3.2.2 Hierarchical based Selection of Source Pixel
+Hierarchical based lossless intra coding method is functional for any 4x4, 8x8,
+and 16x16. The intra prediction can be done either for the complete macro block
+16x16 or for each 4x4 block of luma samples. In the current standard H.264, the
+77
+
+Intra prediction of video frames using 4x4 block luma samples, for every macro
+block (16x16), one 4x4 block is considered as source block and using that other
+micro blocks are predicted using the directional modes. Instead of deciding the source
+block randomly anywhere in the macro block, fixing the source block always in the
+top left corner (ie: the first block) as shown in the Figure 3.8. It enhances the overall
+compression performance of the system.
+Intraframe Partition
+The Intraframe is first partitioned into Macro Block (MB.) of sizel6xl6.
+Each M.B. is again partitioned in to micro block (m.b.) of size 4 x 4 as shown in the
+Figure 3.8. In HBLIC, the source m.b. is selected from the top left of the M.B. and
+subsequently the source pixel is selected from the top left selected source m.b. The
+entire pixels within the M.B. can be predicted using this selected source pixel.
+Video Frame Source Micro Block Source Pixel
+
+Video Image ^1
+16x16 Macro 4x4 Micro 4x4 Pixels
+Partition Partition
+Figure 3.8 Hierarchical based Source pixel selection of Image partitioning
+3.2.3 Intra coding Prediction using DPCM
+In HBLIC, Intra mode a prediction block P is formed based on previously encoded
+and reconstructed blocks and is subtracted from the current block prior to encoding.
+For the luma samples, P is formed for each 4x4 block or for a 16x16 block macro
+block. The horizontal and vertical modes are used instead of nine modes for each 4x4
+luma block, four modes for a 16x16 luma block and four modes for the chroma
+78
+
+components. The prediction is shown in Figure 3.9. All the samples in the predicted
+block are derived using the same mode. After predicting all micro blocks, residual
+transform are entropy coded. The encoder sends the source block with source pixel
+first along with the residuals of other 15 micro blocks.
+WE "t"i""i>i""i"'f"i>
+l: i- zi --Z->z -JL:ZZ>Z -jL h.
+j. > >.. >. ...>
+ >z i^iu^>: >:
+:
+_ i ; ^ "- > - - - - -> -->
+ ~ ~ ~ ~ ~ " ^ ~"
+> > >
+> _> ; >
+v v v y > > >
+"" " " ~ ~ ~ >
+; > >
+> > >
+y y y y > > >
+Figure 3.9 Hierarchical Prediction Directions
+Horizontal/Vertical Prediction: In Figure 3.10, a, b, c, d, ..., p are the pixel value
+of the current micro block to be predicted and A, B, C, ..., M are the border pixel of
+the neighboring micro block which are already encoded/decoded. In horizontal
+prediction, the 4 x 4 micro block a, b, c, d, ..., p are predicted by using the micro
+block's left border pixels I, J, K and L. In vertical prediction, the 4 x 4 micro block a,
+b, ..., p are predicted by using the micro block's top border pixels A, B, C, ..., and H.
+For example, in the horizontal prediction case, the first row of the micro block a, b, c
+and d are predicted by the pixel I using DPCM. The predicted residues ro, ri, rj and r?,
+are calculated using the Equation 3-4.
+M A B C D E F G H
+I a b c d
+J e f g h
+K i J k 1
+L m n 0 P
+Figure 3.10 Micro Block and its Neighbours
+79
+
+r =a-I
+0
+r, b a
+(3-4)
+r = d -c
+3
+The encoder sends ro, n, r2 and r as the part of residual block and the decoder
+3
+can then decode all the residues of the micro block. The decoder decodes the residuals
+and reconstructs the samples by using the Equation 3-5
+a T l 0 0 o" ro
+b l l 1 0 0 rx
+= 1 + (3-5)
+c 1 l 1 1 0
+r2
+_d l l 1 1 1
+fi.
+3.2.3. Entropy Coding:
+Huffman coding is a variable length loss less compression coding method.
+Huffman coding yields the smallest possible number of code symbols per source
+symbol. The first step in Huffman's approach is to create source reductions by
+ordering the frequencies of the symbols under consideration and combining lowest
+frequent symbols into a single symbol that replaces them in the next source reduction.
+Table 3.1 Frequency table of symbols used in Original Source
+Original Source Source Reduction
+Symbol Frequency 1 2 3 4
+A2 40 40 40 40 L 60
+A6 30 30 30 30 40
+Al 10 10 -*>0 1 *i 30
+A4 10 10 10
+A3 6 "TO
+A5 4 '
+A hypothetical set of source symbols and their frequencies are ordered from
+top to bottom in terms of decreasing frequency values as shown in Table 3.1. To form
+the first source reduction the bottom two frequencies 6 and 4 are combined to form a
+compound symbol with frequency 10. This compound symbol and associated
+80
+
+frequency are placed in the first source reduction column so that the frequencies of the
+reduced source are also ordered from the most to least frequent. This process is then
+repeated until a reduced source with two symbols is reached.
+The second step in Huffman's procedure is to code each reduced source,
+starting with the smallest source and working back to the original source. The
+minimal length binary code for two symbol source is the symbols 0 and 1. These
+symbols are assigned to the two symbols on the right. As the reduced source symbol
+with frequency 6 was generated by combining two symbols in the reduced source to
+its left, the 0 used to code it is now assigned to both of these symbols, and a 0 and 1
+are arbitrarily appended to each to distinguish them from each other. This operation is
+repeated for each reduced source until the original source is reached as shown in
+Table 3.2.
+Table 3.2 Huffman Code
+Original Source Source Reduction
+Symbol Freq Code 2 3 4
+A2 40 1 40 1 40 1 40 1 -6.0 0
+A6 30 00 30 00 30 00 30 00 *- 40 1
+Al 10 011 10 011 20 010 * ^0 01 
+A4 10 0100 10 0100 * 10 011 *
+A3 6 OlOlO^j -10 0101 *
+A5 4 01011
+The average length of this code is
+L g -(40*1 +30*2 +10*3 +10*4 + 6*5 + 4* 5)/100
+aV
+= 2.2 bits/symbol
+Huffman's procedure creates the optimal code for set of symbols and
+frequencies subject to the constraints that the symbols are coded one at a time. After
+the code has been created, coding and decoding is accomplished in a simple lookup
+table manner. Any string of code symbols can be decoded in only on way. Any string
+81
+
+of Huffman encoded symbols can be decoded by examining the individual symbols of
+the string in a left to right manner. A left to right scan of 100011 reveals that the first
+valid code is 1, which is the code for symbol for a2, the next valid code is 00, which
+corresponds to a6. Continuing this way gives the decoded message a2a6al.
+HBLIC used for encoding the prediction value by using entropy coder
+Huffman. In this encoder first prepare the Huffman code book for the given frame.
+Using this code book the encoder is encoding the prediction value of every pixel.
+Huffman Coding and decoding is done simply by looking up values in a table. Since
+the code words have variable length, a better is needed if, as is usually the case,
+information is to be transmitted over a constant-rate channel. The size of the code
+book is L and the longest code word can have as L bits. These parameters become
+prohibitively large as L increases. The mathematical model of Huffman coding is
+shown in the Figure 3.11.
+Residual Code to
+array transmit
+Zero- memory
+Digital
+Quantizer and
+Sample and modulator
+Coder
+hold
+i
+Code
+Pr obability
+Figure 3.11 Model of Huffman Coder
+Here, the hierarchical lossless intra coding is demonstrated in the perspective of
+block based H.264 /AVC and the improved lossless intra coding for H.264/AVC. The
+experiments were conducted on many YUV 4:4:4 and 4:2:2 with QCIF (quadrature
+common intermediate format), having 100 frames of 30Hz frequencies. For the
+entropy coding, the Huffman algorithm is used.
+82
+
+At the present, much of the online data is either graphical or pictorial. Besides,
+certain Hi-Fi application hassles for a good compression ratio. Especially, Video
+encoders used in Tele and video conferencing applications demand to fuse the
+diverged views coming from multiple cameras and into a single channel. So, a good
+compression algorithm could alleviate the burden of the modern video codec's and
+aids to handle multiple video more efficiently. The H.264 lossless intra coding
+process is performed by using the spatial prediction method and followed by entropy
+coding of the difference block obtained from prediction. In the decoder side, there is
+a substantial increase in processing complexity. This algorithm uses only two modes
+instead of nine prediction modes as in H.264/AVC, which increases the time to
+predict the pixel values of a block.
+From the experiments, it is shown that the new HBLIC method improves the
+compression ratio by 21.04 % more over the current standard of H.264/AVC and 9 %
+more over modified and state art of technologies [15-22].
+3.3 Down Sampling I-Frame Coding (DSIC)
+Video adaptation through downsizing is one of the most promising methods,
+which can provide dynamic adjustment of bit-rate and display resolution to meet
+various requirements of devices.
+In the Internet and other multimedia applications, digital images need to be
+coded at low bit rates for efficient transmission and storage [23,24]. The image
+compression methods attempt to allocate the available bits for every nonzero
+quantized transform coefficient in the whole image. JPEG and JPEG2000 schemes
+usually cause very severe blocky artifact because of the insufficient bit representation
+of each coefficient [24, 25]. For better quality at low bit rate methods, for instance,
+83
+
+multilevel portrait video coding and projection pursuit image compression are devised
+[23 ]; however, these approaches try to allocate bits for every pixel/coefficient in an
+image unless it has been quantized to zero. In a natural image there exists high spatial
+correlation among neighboring pixels which need to be exploited for compression
+[23].
+Most of the images are obtained through interpolation from sparse pixel data
+acquired by a single-sensor camera [23]. Therefore, image is down sampled before
+compression and the transmission/storage. At the other end they can be restored from
+the available data by using interpolation techniques. The down sampling prior to
+encoding and up sampling after decoding improved the quality of coded image at low
+bit rates in comparison with the standard JPEG method at low bit rate [23,24].
+In low bit rate coding, the strategies3 to adaptively decide the appropriate down
+sampling ratio/direction and quantization step for encoding every macro block in an
+image based upon the local visual significance of the signal [23]. During down
+sampling, most of the methods involve leaving alternate horizontal rows or column or
+both or none adaptively leading to losses in edge details and sharpness [23].
+Most of the down sampling algorithms in video coding face the edge
+preserving problem as the edge details are lost considerably when they remove either
+an entire row or column at the time of down sizing process [23]. Edge preserving in
+low bit rate video coding is addressed in this research through development of an
+algorithm, Down Sampling Intraframe Coding-DSIC, which uses a new pattern called
+chess board for down sizing the entire frame. This minimizes the losses in the edge
+details of the image while avoiding blocky artifacts considerably. As DSIC deploys a
+good interpolation algorithm for upsampling, the fidelity of the video image is intact.
+84
+
+3.3.1 DSIC Architecture [85]
+In this method, the I-Frame of video image is down sampled by leaving
+alternate pixels in chessboard fashion and the same procedure is repeated to reduce
+the image to one-fourth of its original size. Then, DCT transformation, JPEG
+quantization, Huffman coding are applied sequentially to the resultant image. The
+resultant bit stream is stored /transmitted. On the other side, decoding of Huffman
+code, De-Quantization, inverse DCT are applied and the resultant image is up
+sampled twice to get the full resolution and in each stage bilinear interpolation
+technique is used to fill the intermediate pixels. Figure 3.12 shows the block diagram
+of the algorithm.
+Reconstructed frame
+Intra frame
+Bilinear
+Down sampling in
+Interpolation
+chessboard fashion
+DCT
+IDCT
+JPEG Q50
+Dequantization
+Huffman
+Huffman
+coding
+decoding
+Decoder
+Encoder
+Figure 3.12 Block diagram DSIC
+85
+
+3.3.2 Down Sampling in Chessboard Fashion
+Let I be the original (full resolution) color image and I is a down sampled
+D
+image based on chess board fashion. For example 8x8 image is first level down
+using chess board gives 8x4 image and the second level downsizing using chess board
+given 4x4 image as shown in Figure 3.13.
+ ^^^w 
+Figure 3.13 Chess board pattern
+By leaving pixels in the position of black squares and taking only the pixels in
+the position of white squares in the chess board fashion from the original image is
+resulted the down sampled image ID as shown in Figure 3.14.
+I - original image ID - down sampled image ID - down sampled image
+(I Level) (II Level)
+Figure 3.14 Illustration of Down Sampling in Chess Board Fashion of an intra frame
+3.3.3 Applying DCT transform and JPEG quantization
+DCT (Discrete Cosine Transform): DCT is used to convert data in time
+domain to data in frequency domain. If the time domain data is smooth (with little
+variation in data) then frequency domain data will make low frequency data larger
+and high frequency data smaller.
+86
+
+In DCT, coefficient in location (0, 0) is called DC coefficient and the other
+values are called AC coefficients. In general, at the time of quantization, large
+quantization step is used in quantizing AC coefficients, and small quantization step is
+used to quantize DC coefficient so as to have high precision preservation. In general
+most of the energy (value) is concentrated to the top-left corner of the DCT
+transformed block. After quantizing, the most of the data in this quantized block may
+be zero, then using zig-zag order scan and run length coding can achieve a high
+compression ratio.
+In this transformation, the Intraframe[85,88] is partitioned into 8x8 block and
+Discrete Cosine Transform is applied to each block using the forward DCT transform
+Equation 3-6. It produces another 8x8 block containing one DC components and
+sixty three AC components. In general most of the energy (value) is concentrated to
+the top-left corner. After quantizing the transformed matrix, most data in this matrix
+may be zero, then using zig-zag order scan and run length coding can achieve a high
+compression ratio.
+Two-dimensional 8x8 DCT transform is defined in Equation 3-6
+F(u,v) = -C(u)C(v)2 X,f(x>y)cos 77 cos ~^7 (3-6)
+J
+4 .r==n0 y==n0 V 16 J V 16
+v
+,7 = 0
+Where C(j) = u, v, x, y = 0, 1,2, ...,7
+1,7 >0
+Inverse two-dimension 8x8 DCT transform is defined in Equation 3-7
+(2x + X)un\ ((2y + X)vn
+/(* y) = 7 i I C(u)C(v)F(u, v) cos cos (3-7)
+16 16
+4 =o v=o
+87
+
+The down sampled image I as the case may be now applied with Discrete
+D
+Cosine Transform (DCT) by taking sub sample of 8x8 pixels.
+The DCT transformed image matrix is the applied with JPEG Q50
+quantization is defined in Equation 3-8 [2, 3].
+16 11 10 16 24 40 51 61
+12 12 14 19 26 58 60 55
+14 13 16 24 40 57 69 56
+14 17 22 29 51 87 80 62
+(3-8)
+&o = 18 22 37 56 68 109 103 77
+24 35 55 64 81 104 113 92
+49 64 78 87 103 121 120 101
+72 92 95 98 112 110 103 99
+3.3.4 Applying Huffman code>
+The quantized image thus obtained to be encoded with Huffman code
+(discussed in Section 3.2.3) for each three component (R, G, B). The frequency of
+each pixel component values is calculated and new bits are allotted to each
+component values of the pixel. Th^new bits are transmitted/stored as a bit stream.
+3.3.5 Reconstruction of the image using interpolation
+On the other side, the transmitted /stored bit stream is Huffman decoded, de-
+quantized, and applied inverse DCT using Equation 3-7. The resultant image thus
+obtained to be made to full resolution as the original image by placing the pixel in the
+position of white squares of the chess board and the missing pixel in the black squares
+to be calculated using bilinear interpolation. This process of interpolation is to be
+whetii r , lactone
+done once or twice according Y the down sampl once or twice.
+88
+
+This part of the work has been devoted to improve digital color image
+compression at low bit rates with spatial down sampling. The high correlation existing
+among neighboring pixels (edge and finer details) is effectively maintained due to the
+down sampling method based on chessboard pattern of leaving alternate pixels and
+subsequent bilinear interpolation during upsampling. The proposed scheme can be
+adopted for mobile Technology for image compression as this provides better bit rate
+and visual quality. Retracing the steps of the proposed algorithm up to inverse DCT
+and fixing the upsampling to the extent required by the application (always it is not
+required to up sample to the original size if the application like mobile transmission
+requires lesser size) before deploying interpolation to restore the full resolution will
+yield optimum results with minimum time complexity.
+3.4 Modified Vector Quantization Algorithm for Secure Intraframe Coding
+(MoVQASIC)
+Authentication is an important issue to be addressed in a video coding not
+given due attention by most of the algorithms during the coding phase [27-31]. The
+MoVQASIC [86, 87] algorithm handles authentication issue during the coding phase.
+At the time of encoding, MoVQASIC embeds a signature to every Intraframe of the
+video file to authenticate the video content.
+3.4.1 Architecture of MoVQASIC
+MoVQASIC is a secure intra frame coding using fuzzy vector quantization.
+This method describes a robust, oblivious data embedding scheme which uses lattice
+vector quantization and fuzzy vector quantization. The embedding is done in the DCT
+domain. The signature image is vector quantized and the indices obtained are coded
+using error-correcting codes (BCH codes). The codeword's obtained are multiplied by
+a scaling factor and perturbed into the DCT coefficients of the intra frame which is
+89
+
+lattice vector quantized or fuzzy vector quantized.The architecture of MoVQASIC is
+shown in Figure 3.15 and Figure 3.16.
+Stegno
+vector
+Host Intra dpoint
+frame
+Watermarked
+Image
+Signature Image
+Figure 3.15 Block Diagram of MoVQASIC- Watermarking Process
+1/
+a
+dP int ~\ I*C odeword Codeword
+DCT Lattice VQ /V '*
+Watermarked 
+Image stcgvec i i
+Recovered
+Signature
+Image
+Figure 3.16 Block Diagram of MoVQASIC -Watermark Extraction Process
+3.4.2 Transform domain
+There are two domains in which the watermarking can be done. They are the
+spatial domain and the transform domain. In the spatial domain the least significant
+bits of, the pixel values of the host image are replaced by the watermark bits. This is
+not an efficient method, and therefore transform domain is used for watermarking. In
+the transform domain, DCT and DWT are the main transforms. In this domain, first
+the transform of the intra frame is taken, perturb the watermark bits in the transform
+90
+
+coefficients and take the inverse transform to get the watermarked image. There is a
+third domain in which the watermarking is done. This is the vector quantization
+domain. Vector quantization is a technique to obtain image compression.
+The DCT coefficients into which the watermarking is done should have the
+following properties for the watermarks to be invisible and robust.
+1. They should have large perceptual capacity that allows strong watermarks to be
+embedded without perceptual distortion.
+2. They should change little with common image processing and noise corruption.
+Low frequency components in the DCT coefficients are considered to be
+better choice to embed a watermark rather than the high frequency ac components.
+3.4.3 Vector Quantization
+Vector quantization can be considered as a mapping Q of an n-dimensional
+Euclidean space Rn into a finite subset C of Rn, Q:Rn -> C, where C = {c; : i =
+1,2,...,N} is called a codebook and Cj is referred to as "codeword" or "code vector".
+To make clear, it uses the term "code vector" for c; in a VQ codebook and reserve the
+term "codeword" for an element in a binary block code. There are two categories of
+codebooks called the table-based and the algorithm-based.
+A table based codebook contains a number of entries and each entry includes
+an index and the code vectors. Usually the number of bits representing the index is
+smaller than the number of bits representing the code vectors. A lookup table of index
+and code vectors is required for the search process. The iterative vector quantizer
+algorithm presented by Linde, Buzo, and Gray (LBG), is one of the table-based vector
+quantizer. This algorithm is used in our paper for vector quantization of the signature
+data.
+91
+
+3.4.3.1 Lattice Vector Quantization
+Lattice vector quantizer is one of the algorithm-based vector quantizer, which
+reduces the complexity over the table-based VQ [26-27]. A codebook of a lattice
+vector quantizer is a truncated version of a lattice, so that the codebook size will be
+finite. In lattice VQ, a code vector corresponds to a lattice point. Around each lattice
+point is its voronoi regions, consisting of all points of the underlying space which are
+closer to that lattice point than to any other [30]. In the algorithm-based VQ, the code
+vectors are specified by a formula and an algorithm is used to compute an index for a
+code vector. Lattice VQ, has two steps called the lattice decoding and the lattice
+labeling [26]. In this algorithm, the lattice decoding process is used for the host intra
+frame and D lattice is used.
+n
+3.4.3.2 Fuzzy Vector Quantization
+Learning Vector Quantization (LVQ) is the name used for unsupervised learning
+algorithms associated with the competitive network(see Figure 3.1>). The network
+consists of an input layer and an output layer. Each node in the input layer is
+connected directly to the cells in the output layer. A prototype vector is associated
+with each cell in the output layer. The input layer of an LVQ network is connected
+directly to the output layer. Each node in the output layer has a weight factor (or
+prototype) attached to it. The prototype V = {v ,v ,...,v } are essentially a network
+1 2 c
+array of (unknown) cluster centers y e Rp for each cluster i. In this context the word
+i
+learning refers to finding values for the {V;J}. When an input vector z is submitted to
+this network, distances are computed between each v and z. The output nodes
+r
+compete a (minimum distance) winner node, say v is found; and it is then updated
+s
+using one of the several update rules. Consider the set of samples x e X from an n-
+92
+
+dimensional Euclidean space and let f(x) be the probability density function of x e R".
+LVQ is frequently based on the minimization of the function (see Equation 3-10)
+Xik *2k *3k Xnk
+Figure 3.17 The LVQ Competitive network
+Ily ,r=Xl..c)=\\f\\x-v \f f(x)dx (3-10)
+r r
+which represents the expectation of the loss function is defined in Equation 3-11.
+Lx = L (v,r = l,2....c)
+x r
+= 2>||x-v||2 (3-11)
+r r
+r=l
+In the above definitions, u=u(x), r=l,2,..., c is a set of weights
+r r
+Fuzzy algorithms LVQ (FALVQ) was proposed by Karayiannis [31]. FALVQ
+was developed by interpreting the weights u=u (x) , r=l,2,...,c as membership
+r r
+functions which regulate the competition between the prototypes, v, r=l,2,...,c for
+r
+the input x. The specific form of membership functions determine the strength of
+93
+
+attraction between each input and the prototypes during the learning process. The loss
+function is often defined with respect to the winning prototype. Assuming that Vj is
+the winning prototype corresponding to the input vector x, that is the closest prototype
+to x in the Euclidean distance sense, the membership u, r=l,2,...c can be defined in
+r
+Equation 3-12.
+1 if r = i
+ll*-v,-ir ., ^. (3-12)
+w, =w,v =i
+u r it r T* i
+II l|2
+\\x-v
+The minimization of Loss Function using gradient descent is a difficult task, since
+the winning prototype involved in the definition of the loss function L* is determined
+with respect to the corresponding input vector x e X, So sequential update of the
+prototype with respect to the input vectors x e X is performed and is frequently used
+in the development of Learning Algorithms. Modifications on learning vector
+quantization also developed.
+A variety of FALVQ was derived by minimizing the loss function using gradient
+descent. If x is the input vector, the winning prototype Vj can be updated by the
+Equation 3-13.
+Av,.=77(*-v,. )(1 + | > ,) (3"13)
+I! II2
+\\x - v-
+Where w = u -
+jr
+\\x - v,.
+Each non winning prototype can be updated by the Equation 3-14
+Av^nCx-vX (3-14)
+lk-v,|f
+where .. = u tj - HI w ij
+94
+
+Karayiannis and Pai proposed scientific rules for selecting membership
+functions [31]. According to these rules, the development of competitive learning
+vector quantization algorithms is guaranteed in the membership functions assigned to
+each prototype:
+i. is invariant under uniform scaling of the entire data set.
+ii. is equal to one if the prototype is the winner
+iii. takes values between zero and one if the prototype is not the winner; and
+iv. approaches zero if the prototype is not a winner and its distance from the input
+vector approaches infinity.
+The FALVQ algorithms [31] can be summarized as follows
+Step 1: Select c; Fix no ; N; set it=0;Randomly generate an initial codebook
+Step 2: Calculate 77 = T/ (1 - )
+0
+Step 3: Set it = it + \
+Step 4: For each input vector x
+a) Find i such that \\x-v ||2<||*-v . ||2 Vj*i
+tJlA y>1H
+11 112
+\\x - v.
+(
+b) Calculate u = u V r &i
+jr u
+X-V;
+l|2
+c) Calculate w = u
+X-ViJ,-l\
+: \fr*i
+irll
+P~Vr./M
+bc-v.
+(
+d) Calculate n , = u - w Vr i
+jr irit iril
+\\x - v.
+95
+
+Update v by v, = v, _, + rj(x - v, _, )(1 + w . )
+I(
+Update Vj not equal to v, by v = v _, + ^(x - v, _, ) 
+jU y
+Step 5: If it<N , the go to step 2
+Three families of FALVQ [31, 64-66] were developed by varying
+the membership functions
+In family 1 FALVQ,
+1 if r = i
+-A
+x-v,i
+w... = < x - v.
+l + a if r*i
+*-v Vi^-^ll y
+w =(l-au y
+[r
+n = au
+v y
+In family 2 FALVQ,
+if r = i
+u, = \\x - v,
+r vA if r*i
+\\x - v.
+2 A
+\-fi-Wx-v.
+if r*i
+w 
+V Wx-v.
+r\\ J
+2 -/?
+\x-v.
+*,=P-
+x-v.
+96
+
+In family 3 FALVQ,
+1 if r = i
+2 f 2\
+x-v, x v
+ .-_ t
+\-y- if r*i
+2 2
+x-v x-v
+r r J
+x-v.
+w., =1-2/
+x-v.
+f
+2\
+x-v.
+n =r
+tJ 2
+x-v
+r J
+V
+The update of the prototypes during the learning process depends on the learning
+rate which lies between 0 and 1. The FALVQ showed superior performance to the
+standard LVQ in Image Compression.
+3.4.4 Data Embedding
+Low frequency AC components are considered to be good locations for
+embedding watermarks. In this algorithm, the host image into blocks of 8x8 pixels
+and takes the DCT and groups the first n low frequency components to embed a 2x2
+blocks of the signature data [67, 71-79].
+To embed a large gray scale data block of 2x2, first convert it into a vector of
+size 1x4. Then it vector quantizes, the vectors obtained using the LBG algorithm and
+get the index of each vector. The size of the codebook will determine the length of the
+index. When there are b levels in the codebook, the index is of length k = log b. These
+indices are encoded into n length codeword using an error correcting code. The error
+correcting code used in this algorithm is the Bose-Chauduri-Hocquenqhem(BCH)
+code (n,k), where n is the length of the codeword and k is the length of the message.
+97
+
+The code words of length n is multiplied by a scaling factor 'a' and used to perturb
+the lattice vector quantized vectors of the host image.
+To lattice vector quantize the vectors of the DCT coefficients of the host
+image the fast algorithm described in [26, 27] are used. The addition of the scaled
+codeword of the signature data to the lattice vector quantized vectors of the DCT
+coefficients of the host image makes the data hiding method an oblivious one. The D
+n
+lattice is used in this work.
+For the host intra frame of size 256x256, a signature image of size 64x64 can
+be embedded and the data embedding is done as follows:
+Step 1: Split the host image into non-overlapping blocks of size 8x8 and find the
+DCT. From the DCT coefficients find the first n low frequency
+o
+coefficients to form the origvecs(Original vectors). Using the fast
+algorithm in [26, 31] lattice vector quantize the vectors to obtain the
+dpoints.
+Step2: Split the signature image into non-overlapping blocks of size 2x2 and
+form the vectors of size 1x4. These vectors are Vector quantized, using
+the LBG algorithm [31], and get the index of each vector, which are
+the message bits. BCH (n, k) encode these message bits and get the
+codewords.
+Step 3: Multiply these codewords by a scaling factor 'A,' and added to the lattice
+vector quantized dpoints, to get the stegvecs (Stegeno Vectors).
+Stegvec = dpoint + X * codeword, 0 < A, < 0.5.
+Step 4: The stegvecs are replaced in each block of the DCT coefficients, from
+the positions from where they have been taken.
+Step 5: Encode the embedded indices using any one of the entropy coding.
+98
+
+Step 6: Decode the Encoded data and take the Inverse DCT (IDCT) to get the
+watermarked image.
+The data embedding process is shown in Figure 3.15.
+3.4.5 Watermark Extraction
+The watermark extraction process is as described below. The watermark
+extraction process is as shown in Figure 3.16.
+Step 1: Take the watermarked image and do the same procedure as in step 1 of
+the watermark embedding process to get the stegvec.
+Step 2: Lattice vector quantize using fast algorithm, the stegvecs to get the
+dpoints.
+Step 3: Get the codewords from the stegvecs and dpoints by the following
+formula.
+Codeword = (stervec - dpoint)/ X,
+Where ' X ' is the scaling factor. Round the obtained codewords to get
+the codewords in the binary sequence.
+Step 4: Get the message bits from the codewords by BCH decoding. These
+message bits are the indices of the code vectors of the signature image.
+Replace these indices with the code vectors with the help of the source
+codebook. Rearrange the code vectors to get the recovered signature
+image.
+The MoVQASIC algorithm gives an improved security level without much
+loss in visual quality. In this algorithm gray scale image (signature image) is
+embedded in to the Intraframe whereas in most of the technique uses binary image as
+99
+
+a signature image. The PSNR value obtained in this algorithm nearly 33 and above
+with a bit rate of 0.125 bpp. The detailed analysis of this algorithm is dealt in the next
+chapter.
+3.5 Pixel-wise Compound Intra Frame Coding (PCIC) For H.264/AVC-INTRA
+Electronic documents are represented either as vectorized or as raster formats.
+In vectorized documents each object can be compressed individually to enable
+lossless compression for the whole document, however compressing the raster
+o
+documents are the real tough issues. The Compound document is a mixture of text
+and image contents and is generally stored in raster format. Most of the compression
+algorithms are designed for handling image specific characteristics. It is very difficult
+to design a single algorithm that is suitable for all types of images. When
+compressing text, it is important to protect the edges and shapes of characters
+precisely in order to retain a pleasant reading. Mixed content (compound) documents
+usually require the use of multiple compressors [33,70] for handling the different
+types, namely, image, graphics and text.
+Wenpeng Ding et. al.[34] proposed an efficient compound image compression
+approach at transform domain for H.264/AVC intra coding. The text blocks are
+distinguished from the picture blocks and compressed with a new coding mode.
+Particularly the text blocks are represented by base colors and index map in spatial
+domain. A color quantization algorithm optimized for compression is designed to
+generate this representation.
+Even though mixed content (compound) documents usually require the use of
+multiple compressors, this work applies a single compressor for both text and pictures.
+For that, distortion is taken into account differently between text and picture regions.
+100
+
+The new approach separates bits in text region from pictorial regions in order to keep
+text edges sharp, i.e., change the H.264/AVC quantization parameter on a macroblock
+by macroblock basis. The reconstructed images have sharper text with good PSNR
+rate. At implementation level, this algorithm used different quantization and code mask
+to maintain the text details in Intraframe, making this algorithm work better than many
+other existing lossy Intraframe coding algorithms with respect to compound frame
+videos [33, 34,70].
+The new video standard H.264/AVC can achieve more bit-rate reduction with
+the same video coding quality. Intra-prediction is a new technique used in
+H.264/AVC, achieves prediction by using the already encoded/decoded pixels of
+neighbours' Macroblocks. There are three types of intra predictions 4x4, 8x8 and
+16x16. Intra 4x4 has nine prediction modes and both 8x8 and 16x16 have four
+prediction modes. It used context-adaptive binary arithmetic coding (CABAC).
+As for the entropy coding of text blocks, a structure-aware context-based
+arithmetic coder is developed. The mode selection algorithm based on rate distortion
+optimization is used to select the text blocks along with H.264/AVC intra modes,
+which can adapt to the targeted bit-rate. Experimental result shows that the proposed
+scheme can achieve 3.5 dB gains on average for compound images compared with
+H.264/AVC intra coding.
+Many of the existing systems do not take into account the presence of text
+edges in compound document [33, 34,70]. With the fast development of Internet and
+widespread rich media applications, this algorithm works not only on natural images
+but also handles compound images such as web pages, slides and posters retaining
+text edges effectively.
+101
+
+3.5.1 Architecture of PCIC -Decoder/Encoder
+This algorithm [89] is designed to handle compound images having text with
+the help of a coding mask and transform domain. The Encoder/Decoder block
+diagram explains the process of video coding in Figure 3.18. The Golomb Rice
+coding method is used for entropy encoding, because it is a lossless coding technique
+[3]. In this approach, standard image size 256x256 is taken for processing. In
+H.264/AVC, there are many decisions per block or macroblock that the encoder has to
+make. The standard macroblock sizes used in intra frame block prediction mode are
+4x4, 8x8 and 16x16.
+For text segmentation, this algorithm uses a simple thresholding algorithm
+where the threshold value is calculated by edge bound averaging [33]. However, it is
+to be noted that there is no need for text extraction at decoder side. The above
+segmentation algorithm process is applied only for the compound document. The
+output of encoder block is the compressed bits. But the output of decoder block is the
+decompressed image.
+The decoder has to handle a list of four side information. They are
+quantization values, Golomb coding value M and the coding mask.
+102
+
+Input Image
+Hadamard Transform
+Text
+[16x16]
+Extraction
+Text
+Coding mask for text Compare and select
+and o value
+0
+Golomb Rice
+Encoder coding
+Compressed bits
+Side information Dequantization
+DQ
+Inverse Hadamard
+*" transform
+Decoder
+Decompressed Image
+Figure 3.18 Encoder/Decoder Block Diagram
+The following steps are involved in PCIC
+Step 1: Extracting the text from a compound document using any one of text
+segmentation algorithm.
+Step 2: Find the Hadamard transform of the original image macroblock wise..
+Step 3: Find the coding mask for extracted text.
+103
+
+Step 4: Compare the coding mask and transformed image select the
+quantization values for text areas and pictorial regions.
+Step 5: Perform Quantization. If the value represents text then quantize it
+with o else with O values.
+Vptext ^ p
+Step 6: After quantization convert all negative values into positive by selecting
+minimum value (m) and apply Golomb coding.
+Step 7: Golomb decoding is applied.
+Step 8: Subtract the minimum value (m) from decoded values.
+Step 9: Dequantize the decoded values by comparing with coding mask. If,
+the value represents text then dequantize it with DQ , else with
+e DQ
+values.
+Step 10: Apply inverse Hadamard transform we get the decompressed image.
+3.5.2 Text Extraction
+Text Extraction is to extract text from the compound image. In this work, a
+threshold is used to extract the text from compound image. The threshold value is
+calculated by edge bound averaging [33]. Apply approximate threshold limit to
+extract text areas. Then to that image apply any one of the filter to extract the edge
+boundary. Then average the edge boundary value and fix that value as the threshold
+value.
+Let us consider a grayscale image as f(t) and threshold value as T if
+extracted text image is considered as g(t) means the output is calculated using the
+Equation 3-15
+g(t) = f(t) < T (3-15)
+104
+
+For example, consider the compound document shown in Figure 3.19(a).
+Figure 3.19(b) shows the result after applying approximate threshold value of 5.
+Figure 3.19(c) is the output after applying edge bound averaging.
+Signal
+(a) (b) (c)
+Figure 3.19 (a) Compound Image (b) Approximate threshold value and
+(c) Edge bound average threshold value
+3.5.3 Coding Mask
+To find the coding mask for the extracted text, classify each 16x16 pixels
+block called macroblock (MB). The binary image containing the segmented text is
+analyzed and each pixel in MB is classified as type 0, 1, or 2 and a coding mask is
+constructed. MBs of class 0 (pictorial regions) are composed exclusively by pixels
+marked as background. Class 1 MBs (text interior regions) are those composed
+exclusively by pixels marked as text. MBs which present a mixture of background
+and text interior, in any proportion, are considered as class 2 (text border
+macroblock). To make it easier to visualize, MB classes 0, 1, and 2 were
+represented as white, black and gray, respectively. Figure 3.20(a) shows the input
+image and Figure 3.20(b) shows the text extracted image. Figure 3.20(c) shows the
+Coding Mask of text extracted image. Figure 3.20 (d) shows the Zooming output of
+'S'.
+105
+
+Signal
+(a) (b)
+(c) (d)
+Figure 3.20 (a) Input Image (b) Text Extracted image (c) Coding Mask and
+(d) zoomed portion of S
+3.5.4 Hadamard Transform
+Hadamard Transform H is a 2m x2m matrix, the Hadamard matrix (scaled
+m
+by a normalization factor) that transforms 2"' eal numbers X into 2m real
+r n
+numbers x . Hadamard transform can be defined in two ways: recursively or by
+k
+using binary (base-2) representation of indices n and k.
+Here 22 X 22 Hadamard matrix is used which is found using recursive method.
+For example, recursively, Hadamard transform can be defined by the 2 X 2
+1
+H. =
+v2
+where 1/V2 is a normalization that is omitted. Hadamard matrices made only
+of 1 and-1.
+Some examples of the Hadamard matrices are as follow:
+106
+
+#0=+! -A_
+H
+]~f2
+'l 1 1 1 1 1 i n
+1 -1 1 -1 1 -1 i -i
+f\ i i n 1 1 -1 -1 1 1 -i -i
+l - i i -i i 1 -1 -1 1 1 -1 -i i
+H, 1 1 - 1 -1 H 3 2 % 1 1 1 1 -1 -1 -i -i
+J -i-i i, 1 -1 1 -1 -1 1 -i i
+1 1 -1 -1 -1 -1 i i
+,1 -1 -1 1 -1 1 i -i.
+imilarly for H
+4
+(\ 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+1 -1 1 -1 1 -1 1 -1 1 -1 1 -1 1 -1 1 -1
+1 1 -1 -1 1 1 -1 -1 1 1 -1 -1 1 1 -1 -1
+1 -1 -1 1 1 -1 -1 1 1 -1 -1 1 1 -1 -1 1
+1 -1 -1 -1 -1 1 1 1 1 -1 -1 -1 -1
+1 -1 1 -1 -1 1 -1 1 1 -1 1 -1 -1 1 -1 1
+1 1 -1 -1 -1 -1 1 1 1 1 -1 -1 -1 -1 1 1
+1 -1 -1 1 -1 1 1 -1 1 -1 -1 1 -1 1 1 -1
+22 1 1 1 1 1 -1 -1 -1 -1 -1 -1
+1 -1 1 -1 1 -1 1 -1 -1 1 -1 1 -1 1 -1 1
+1 1 -1 -1 1 1 -1 -1 -1 -1 1 1 -1 -1 1 1
+1 -1 -1 1 1 -1 -1 1 -1 1 1 -1 -1 1 1 -1
+1 -1 -1 -1 -1 -1 -1 -1 -1 1 1 1 1
+1 -1 1 -1 -1 1 -1 1 -1 1 -1 1 1 -1 1 -1
+1 1 -1 -1 -1 -1 1 1 -1 -1 1 1 1 1 -1 -1
+,1 -1 -1 1 -1 1 1 -1 -1 1 1 -1 1 -1 -1 1
+Multiply the 16x16 macroblock with H matrix to get a transformed image.
+4
+Consider 16x16 macroblock as h(t) and transformed image as H (7) and it is
+D
+calculated using the formula in Equation 3-16
+H (0 = h(t)*H. (3-16)
+D
+3.5.5 Quantization
+Quantization is done by comparing the values with the coding mask if it is a
+text area then use r> value otherwise use n value. Class 0 and 1 regions are
+V ptex! Vp o
+107
+
+encoded with a quantizer parameter Q , while class 2 regions are encoded with a
+p
+quantizer parameterQ^. Text region is quantized using the Equation 3-17 and
+pictorial region is quantized using Equation 3-18.
+Q = -^ (3-17)
+i m g
+Q =-^ (3-18)
+img
+After performing Quantization all the values are reduced to small
+negative values. But, Golomb code is applied to only positive integers. So, convert
+values into positive by adding the minimum value (Ml) of the transformed image.
+3.5.6 Golomb Rice Coding
+Golomb coding is based on entropy encoding and is optimal (in the sense of
+Shannon's source coding theorem) for alphabets following a geometric distribution,
+making it highly suitable for situations in which the occurrence of small values in the
+input stream is significantly more likely than large values. The quantized image
+contains negative values. But, this entropy encoding scheme is applicable only to
+sequence of positive numbers. Convert all negative numbers into positive by adding
+and
+with minimum value of quantized image^-Select that minimum value as M.
+Golomb coding uses a tunable parameter M to divide an input value into two
+parts: q, the result of a division by M, and r, the remainder. The quotient is sent in
+unary coding, followed by the remainder in truncated binary encoding. When M = 1
+Golomb coding is equivalent to unary coding.
+108
+
+In this algorithm, if the parameter (M) is a power of 2, it becomes equivalent
+to the simpler Golomb encoding.
+Algorithm:
+Stepl: Fix the parameter M to an integer value.
+Step2: For N, the number to be encoded, find
+a. quotient (q) = int[N/M]
+b. remainder (r) = N%M
+Step3: Generate Codeword
+Step4: The Code format: <Quotient CodexRemainder Code>, where
+a. Quotient Code (in unary coding)
+i. Write a q-length string of 1 bits .
+ii. Write a Obit
+b. Remainder Code (in truncated binary encoding)
+i. If M is power of 2, code remainder as binary format. So log2 (M)
+bits are needed. (Rice code)
+ii. If M is not a power of 2, set
+a. Code the first t-M values of r as plain binary using b-1 bits.
+b. Code the rest of the values of r by coding the number i+^-Af in
+plain binary representation using b bits.
+For example set M=8, assume N=156 then q=19; r=4. Quotient is encoded
+using unary code ie., q=l 1111111111111111110. Remainder is encoded using
+truncated binary code. log,(8)=3 Therefore, M is the power of 2 then use ordinary
+binary format r=100. If M=5 then code remainder as follows:
+log (5) ~ 3 (Approximately)
+2
+109
+
+Where b=3 and code the first 23 - 5 = 3 (2"-M) values by (b-1) 3-1=2 bits. Rest of the
+values is coded using the formula r+2b -M.
+4+23-5 = 7
+Therefore, the remainder r=4 is coded as 111. Consider M=5 for the Table
+3.3. Some of the sample quotient and all possible remainders are considered in Table
+3.3.
+Table 3.3 Examples for Golomb coding
+Encoding of quotient part . , g
+remainder part
+Q output bits r output bits
+0 0 0 00
+1 10 1 01
+2 110 2 10
+3 1110 3 110
+4 11110 4 111
+The important main nucleus in Golomb coding is the selection of M value. In
+this work, the minimum value of the quantized image is selected.
+3.5.7 Golomb Decoding
+Golomb decoding is the reverse process of encoding. The bits are read from
+the file and split quotient and remainder using delimiter zero. Count the number of
+ones till the first zero converts it to decimal. Then, convert the remainder into
+decimal form using the following logic:
+1. If M is power of 2, convert log2 (M) bits into decimal format.
+2. If M is not a power of 2, set
+a. If there is b-1 bits convert the first t-M values of r as decimal.
+110
+
+b. If there is b bits convert the rest of the values of r by using the number
+1+2 M in decimal format.
+Convert the quotient and remainder into a single value using Equation 3-19.
+V=(q*m)+r (3-19)
+For example, if M=5 then the bits 1111111111111111110111 as q=18, m=5.
+M is not a power of 2 and the value of b is 3 here we have 3 bits in the remainder part.
+Therefore, the remainder is inside the set {2, 3, and 4}.
+3.5.8 De-quantization
+De-quantization is done by comparing the values with the decoded values. If it
+is a text area then use D Q value otherwise use DQ value. Text region is de-
+texl p
+quantized using the Equation 3-20 and pictorial region is quantized using Equation 3-
+21. GD is the Golomb Decode value.
+DQ^GD'DQ^, (3-20)
+DQ =GD*DQ (3-21)
+lrag p
+After performing de-quantization all the values are subtracted using the
+minimum value (Ml) used in compression side.
+3.5.9 Inverse Hadamard Transform
+After performing de-quantization, take inverse Hadamard transform using the
+Equation 3-22. D is the de-quantized image.
+t
+Ill
+
+m (t) = D,*H (3-22)
+D 4
+The proposed work is very effective for compound documents because of its
+Intraframe prediction mode. It has better compression ratio and the global PSNR rate
+was around 28dB. Since this work concentrates on text edges also, it is not able to
+produce good global PSNR rate. But, it achieves decompressed image which has
+better text sharpness than any other system. Less quantization is applied to
+quantization for text areas and more quantization to pictorial regions. It is possible to
+improve significantly the quality text regions, with little to negligible losses to the
+pictorial regions. The losses to pictorial regions yield an overall PSNR loss so small.
+Even though there is not an overall objective gain over AVC-I, the proposed work
+encodes text regions at higher quality and yields overall higher quality to the image.
+Future works might consider extending the number of classes and it will improve the
+global PSNR value to high with large compression ratio.
+The objectives and requirements of this new family of Intraframe coding
+techniques are met by the well defined characteristics of the ASPLIC, HLIC, DSIC,
+MoVQASIC and CVIC Intraframe techniques. The outcomes of the Intraframe
+decoded are quantified through the objective metrics and an absolute visual quality
+analysis in the next Chapter IV.
+112

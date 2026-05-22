@@ -1,0 +1,875 @@
+30
+CHAPTER 3
+IMPROVED LOW-COMPLEX MIN-SUM
+BASED DECODING ALGORITHMS FOR
+IRREGULAR LDPC CODES
+3.1 INTRODUCTION
+Low-density parity-check (LDPC) codes, which were originally
+discovered by Gallager (1962), are one kind of linear block codes which can
+be decoded efficiently using soft decision based decoding schemes. Among
+various soft decision based decoding algorithms, the Belief Propagation
+algorithm (BPA) (MacKay 1999) is shown to achieve near Shannon capacity
+performance asymptotically (MacKay & Neal 1997). However, the BPA
+suffers from very high computational complexity and its hyperbolic tangent
+(tanh) function is too complex for hardware implementation. The drawbacks
+of the BPA are rectified in the conventional Min-Sum algorithm (MSA)
+(Fossorier et al 1999) in which the hyperbolic tangent (tanh) function is
+replaced by less complex compare and simple summation operations
+(Anastasopoulos 2001).
+Although, the MSA is most preferred for hardware realization of
+LDPC codes, it suffers from very high performance degradation compared to
+BPA (MacKay & Neal 1997). Hence the Normalized Min-Sum algorithm
+(NMSA) (Chen et al 2005) with one dimensional correction factor and
+Normalized Min-Sum with two-dimensional correction factors 2-D NMSA
+(Zhang et al 2006) were proposed to improve the decoding performance of
+
+31
+conventional MSA (Chen & Fossorier 2002). However, NMSA and 2-D
+NMSA can achieve better decoding performance in terms of FER and BER
+when compared to MSA at the cost of scarification in the computational
+complexity.
+However, for efficient hardware realization of irregular LDPC
+(Gallager 1962) codes, memory bandwidth has to be less. During the practical
+implementation of LDPC decoder, a good trade-off between hardware
+complexity and decoding performance can be achieved by reducing the finite
+precision effects (Daesun Oh & Parhi 2010). By significantly reducing the
+effects of the finite word lengths without compromising the decoding
+performance leads to an overall reduction in the quantity of memory banks
+accustomed to store high precision intrinsic and extrinsic messages (Masera
+et al 2005). In general, the conventional BPA (Richardson & Urbanke 2001)
+and various types of Min-Sum algorithms (Chen et al 2005, Ming Jiang et al
+2006) for irregular LDPC codes (Richardson et al 2001, Luby et al 2001 and
+Yang et al 2004), are widely applied in many practical applications. However,
+for the finite word length computations these algorithms suffer from severe
+performance degradations.
+In order to improve the performance degradation caused by finite
+precision effects of irregular LDPC codes, an improved Offset Min-Sum
+decoding algorithms (OMSA) with single correction factor (Daesun Oh 2008,
+Xiaofu Wu 2010) and two-dimensional Offset Min-Sum decoding algorithm
+(2D-OMSA) (Zhang et al 2006) with multiple correction factors have been
+proposed. Therefore, in order to minimize the communication errors and to
+facilitate reliable data storage, efficient decoding algorithms with good error
+correcting performance and simple computations are required.
+In this chapter, two improved low-complexity Min-Sum based
+decoding algorithms for irregular LDPC codes are proposed. The first
+
+32
+algorithm is a modified optimally quantized offset Min-Sum Decoding
+Algorithm (MOQOMSA) for low complexity, low-density parity-check
+(LDPC) decoder. In this proposed algorithm, more effective adjustment for
+the check node and variable node updating process is achieved by introducing
+optimally quantized adaptive offset correction factors. Unlike the
+conventional offset Min-Sum algorithm and its variants, the offset correction
+factor of the proposed algorithm can self adapt itself according to the state of
+both the check node and variable node during each iteration. This, improves
+the error correcting performance of the decoding algorithm which results in
+the significant coding gain without increasing the hardware complexity.
+The second algorithm is a modified normalized Min-Sum algorithm
+(MNMSA). In this proposed decoding algorithm, modifications have been
+carried out in both the check node and variable node update process as to
+achieve optimal decoding performance without increasing the hardware
+complexity. By employing multiple normalization factors at the check node
+update process and optimized scaling factors at the variable node update
+process, the magnitude overestimation issue and overall decoding iterations
+required to correct the channel errors are significantly reduced.
+3.2 DECODING ALGORITHMS FOR LDPC CODES
+3.2.1 Belief Propagation Algorithm
+Belief Propagation Algorithm (BPA) (MacKay 1999) is a soft-
+decision based decoding algorithm with iterative message passing
+(Richardson & Urbanke 2001) process. In the log-domain version of the BPA,
+the message multiplications and normalization process are not required to
+process the soft information. In general, the decoding process of the BPA
+comprises of two phases of message passing between the check node and the
+variable node where they operate serially. The following are the notations
+
+33
+associated with ith iterations for the decoding process: Let the set of
+variable nodes that participate in check node c be denoted as N(c), and set of
+check nodes in which variable nodes participate be denoted as M( ). Also
+N(c)\ and M( )\c denote the set N(c) and M( ) excluding variable node and
+check node c. The conventional iterative decoding process of BPA is
+based on the following steps
+Step 1: Initialization
+Set i =1 and maximum number of iterations to I .
+max
+For each check node c and variable node 
+ (0) =L (3.1)
+ c ch
+where (i) is the outgoing information from variable node to check node c
+ c
+and L is the logarithmic representation of bit probabilities received from
+ch
+the channel (LLR).
+Step 2: Check node processing (Horizontal Step)
+ (i 1) 
+ 1+ tanh( nc ) 
+2
+ =log n N(c)\ (3.2)
+c (i 1) 
+ 1 tanh( nc ) 
+2
+ n N(c)\ 
+where (i) is the outgoing a priori LLR information from check node c to
+c 
+variable node .
+Step 3: Variable node processing (Vertical Step)
+ (i) = L + (i) (3.3)
+ c ch m 
+m M( )\c
+
+34
+where (i)is the outgoing information from variable node to check node
+ c
+c.
+The estimated information bit can be determined by taking hard
+decisions on LLR information L , for a variable node it can be
+ch
+expressed mathematically as
+ (i) = L + (i) (3.4)
+ ch m 
+m M( )
+ (i) is the a posteriori LLR information computed during each iteration.
+
+Step 4: Decoding Stopping Criterion
+The difficulty in decoding process of BPA is to find the most
+~
+likely vector S such that
+~
+H ST =0 (3.5)
+If the estimated codeword satisfy the above condition or if
+maximum decoding iterations are reached then the decoding algorithm stops.
+The decoding performance of the BPA is close to the Shannon s limit due to
+the utilization of iterative message passing schedule between the nodes.
+However, the main drawback of the BPA arises in the check node processing,
+in which tanh and tanh-1 functions are too complex for implementation.
+3.2.2 Min-Sum Algorithm
+Min-Sum algorithm (MSA) (Fossorier et al 1999) is the simplified
+version of the BPA where the product of hyperbolic tangent (tanh) function is
+approximated as Min-Sum operation. The approximated updating equations
+
+35
+of check node-to-variable node (CTV) update information and variable node-
+to-check node (VTC) update information can be expressed mathematically as
+ (i) = sgn( (i 1)) min (i 1) (3.6)
+c nc nc
+n N(c)\ 
+n N(c)\ 
+ (i) = L + (i) (3.7)
+ c ch m 
+m M( )\c
+The estimated information bit can be determined by taking hard
+decisions on LLR information L , for a variable node it can be expressed
+ch
+mathematically as
+ (i) = L + (i) (3.8)
+ ch m 
+m M( )
+In MSA the overall reliability of CTV is equal to the minimum
+reliability of incoming VTC information bits along the outer edges. The
+implementation of MS algorithm is much simpler than the BPA as it uses
+simple addition and comparison operations (Chen et al 2005). However, the
+conventional MS algorithm suffers from severe performance degradation.
+3.2.3 Normalized and Offset Min-Sum Algorithms
+The conventional normalized Min-Sum algorithm (NMSA) (Chen
+et al 2005) improves the decoding performance of the MSA by normalizing
+the messages generated by the check node processing unit. The normalized
+CTV updating step is given by
+ (i) = sgn( (i 1)) min (i 1) (3.9)
+c nc nc
+n N(c)\ 
+n N(c)\ 
+
+36
+where is the normalization factor which is always less than 1 (Chen et al
+2005). The normalized MS algorithm achieves better decoding performance
+and significant reduction in computational complexity with regular LDPC
+codes with short and moderate lengths. However, the performance gap
+between the normalized MS algorithm and BPA is quite large.
+The offset Min-Sum algorithm (OMSA) (Zhao et al 2005) further
+improves the performance of conventional MSA. The updated CTV and VTC
+equation can be expressed mathematically as
+ (i) = sgn( (i 1)) max( min (i 1) ,0) (3.10)
+c nc nc
+n N(c)\ 
+n N(c)\ 
+where >0 is an offset constant optimized by quantization scheme to
+remove the bias of minimum input reliability value down to the minimum
+value of 0. The VTC updating process of NMSA and OMSA is similar to that
+of conventional MS algorithm. For implementation of irregular LDPC codes
+both NMSA and OMSA improve the decoding performance at the cost of
+increased hardware complexity.
+3.2.4 Two-Dimensional Min-Sum Algorithms
+Two-dimensional Min-Sum algorithms (2-D MSA) (Zhang et al
+2006) rectifies the drawbacks of one-dimensional min-sum algorithms. In
+2D-NMSA the messages generated by both check-nodes and variable-nodes
+are normalized. The decoding steps of 2D-NMSA are carried out as
+Step 1: Check node process (Horizontal Step)
+ (i) =W(i) sgn( (i 1)) min (i 1) (3.11)
+c d (m) n n 
+c
+n N(c)\ n N(c)\ 
+
+37
+Step 2: Variable node process (Vertical Step)
+ (i) = L + X(i) (i) (3.12)
+ c ch d (n) m 
+
+m M( )\c
+ (i) = L + X(i) (i) (3.13)
+ ch d (n) m 
+
+m M( )
+where W(i) and X(i) denotes the check node and variable node
+d
+c
+(m) d
+
+(n)
+normalization factors. The 2D-NMSA achieves better decoding performance
+than one-dimensional min-sum algorithms. However, it increases the total
+number of decoding iterations to suppress the error propagation.
+The two-dimensional offset min-sum algorithm is used to reduce
+the correlation between decoding iterations and to suppress error propagation.
+The decoding process of 2D-OMSA is carried out as
+Step 1: Check node process (Horizontal Step)
+ (i) = sgn( (i 1)) max( min (i 1) Y(i) ,0) (3.14)
+c c c d (m)
+c
+n N(c)\ n N(c)\ 
+Step 2: Variable node process (Vertical Step)
+ (i) = L +sgn( (i) ) max( (i) Z(i) ,0) (3.15)
+ c ch m m d (n)
+
+m M( )\c m M( )\c
+ (i) = L +sgn( (i) ) max( (i) Z(i) ,0) (3.16)
+ ch m m d (n)
+
+m M( ) m M( )
+where Y(i) and Z(i) denotes the check node and variable node offset
+d c (m) d (n)
+correction factors. The two offset factors utilized in check node and variable
+
+38
+node, improve the decoding efficiency and is more often preferred than
+normalized algorithm due to its simple computation process and enhanced
+error correcting performance. The 2D-NMSA and 2D-OMSA achieves
+decoding performance close to the Shannon limit with irregular LDPC codes
+and outperforms the one-dimensional Min-Sum algorithms.
+3.3 A MODIFIED OPTIMALLY QUANTIZED OFFSET MIN-
+SUM DECODING ALGORITHM FOR LOW-COMPLEXITY
+LDPC DECODER
+With the fast development in the field of communication, efficient
+LDPC decoding algorithms with simple computations are required to
+facilitate reliable data storage and to minimize the communication errors. The
+proposed algorithm is based on soft decision based decoding. In the proposed
+decoding algorithm, significant improvement in the decoding performance
+without increasing the hardware complexity is achieved by reprocessing, both
+the messages generated by check node unit and variable node unit with offset
+operations. If the input Log-likelihood ratio (LLR) information bits are close
+to each other in terms of magnitude, then the output information will be
+overestimated. This issue is known as magnitude overestimation. In the
+proposed algorithm, in order to avoid the magnitude overestimation issue,
+channel-independent high precision data is used instead of LLR values.
+Furthermore, in the check node update process, an additional stifling factor is
+utilized to subdue the checksum errors. This in turn successively reduces the
+substantial amount of processing time required to process a large bit stream of
+information concurrently between the check node and variable node process.
+In addition, a 6-bit non-uniform quantization scheme (Zarubica et al 2008) is
+utilized to achieve a good trade-off between decoding performance and
+computational complexity. In order to compensate for the performance
+degradation caused by approximation errors of the quantization scheme,
+
+39
+optimized down scaling factors are utilized in the variable node update
+process.
+Let N(c) denote the set of variable nodes that participate in the
+check node c, and let M( ) denote the set of check nodes that participate in
+variable node . Also N(c)\ and M( )\c denotes the set N(c) and M( )
+excluding variable node and check node c. The check node degree and
+variable node degree are denoted as d and d .The decoding process of the
+c 
+proposed algorithm is carried out as follows
+Step 1: Initialization
+ (0) =
+2s
+
+(i)
+(3.17)
+ c 2
+where (i) is the outgoing information from variable node to check node c
+ c
+and s (i) is the received high precision soft symbol information. The
+
+estimated standard deviation of channel noise is denoted as 
+.
+Step 2: Check node processing (Horizontal Step)
+ (i) = sgn( (i 1)) max( min (i 1) (i) ,0) (3.18)
+c nc
+n N(c)\ 
+nc dc(m)
+n N(c)\ 
+where (i) is the outgoing information from check node c to variable node 
+c 
+and (i) denotes the offset factor for the check node processing.
+dc(m)
+Message Stifling: In addition, a stifling factor is employed in the check node
+process to avoid the magnitude overestimation issue if (hT x= 1 mod 2),
+n
+where x = sgn( (i))
+
+40
+ (i) =(1+ (i) ) (i)
+(3.19)
+d
+c
+(m) d
+c
+(m) d
+c
+(m)
+Else use equation (3.20)
+where (i) denotes the optimally adaptive offset factor in the check node
+d c(m)
+update process and (i) denotes the stifling factor.
+d (m)
+c
+Then the modified offset check node processing is given by
+ (i) = sgn( (i 1)) max( min (i 1) (i) ,0) (3.20)
+c nc n N(c)\ nc dc(m)
+n N(c)\ 
+Step 3: Variable node processing (Vertical Step)
+ (i) =Z s (i) +sgn{ ( (i) (i 1))} 
+ c m m 
+m M( )\c
+(3.21)
+max{ ( 
+m
+(i
+
+) 
+m
+(i
+
+ 1)) 
+d
+(i)
+(n)
+,0}
+
+m M( )\c
+d (i)
+where (i) = d c (m) and the SNR range k = 3 for rate 1/2, and k =4 for
+d
+
+(n) 2
+kdB
+rate 3/4 irregular LDPC code, (Daesun Oh & Parhi 2008) and Z denotes the
+
+down - scaling factor for variable node processing.
+ (i) =Z s (i) +sgn{ ( (i) (i 1))} 
+ m m 
+m M( )
+(3.22)
+max{ ( (i) (i 1)) (i) ,0}
+m m d (n)
+
+m M( )
+where (i)is the a posteriori high precision data computed at each iteration.
+
+41
+Step 4: Decision
+If (H x==0) output x and stop the decoding process.
+During the decoding process of proposed MOQOMSA, the high
+precision intrinsic messages have absolute value greater than or equal to
+offset parameters (i) and (i) .
+d (m) d (n)
+c 
+In general, the selection of offset factor is a trivial process since it
+depends upon the estimated signal amplitude and practical channel models.
+However, there are certain ways to determine a suitable offset factor such as
+in pre-determined SNR condition or from observation and experimentation. In
+this work, the offset correction factor for the check node and variable node
+process are determined as mentioned in (Howard et al 2005) and are kept
+fixed throughout the decoding process. The main advantage of using multiple
+offset operation is to inhibit the error propagation and cut back the negative
+correlation effects during the iterative message passing operation.
+Furthermore, the stifling factor and the down-scaling factor used in the check
+node and variable node process are determined by randomized quasi-Monte
+Carlo method. Moreover, in the proposed algorithm same type of quantization
+scheme can be utilized to decode different types of LDPC codes without
+increasing the hardware overhead.
+3.3.1 Finite Precision Effects
+The finite precision effects for decoding algorithms are accustomed
+to achieving desirable tradeoff between hardware complexity and decoding
+performance (Masera et al 2005). Finite word length depends on fixed-point
+number format that is used in the processing and storage of data in memory
+during the iterative decoding process. When the range of the fixed-point
+number exceeds a fixed range it causes severe decoding performance
+
+42
+degradation. Finite word length of the soft high precision messages directly
+determines the overall memory size of the LDPC decoder. From the
+implementation view point the finite word length of high precision intrinsic
+(LLR) information decides the required total number of memory logic blocks
+to store and retrieve the processed data. Generally for an iterative soft
+decoders the number of messages communicated between the nodes is
+significantly higher than the number of input messages. Therefore, the
+complexity of the decoder is determined by the resolution of internal
+messages. However, the significant reduction in the total amount of memory
+resource reduces the unwanted processing delays which affect the time
+constraints of the decoding process. Therefore, by reducing the finite word
+length without compromising the decoding performance leads to an overall
+reduction in the hardware size and computational complexity of the LDPC
+decoder.
+3.3.2 Non-uniform Quantization Scheme
+Quantization process is a method of approximating the continuous
+set of values with a finite set of values. In general, the input to the decoder
+remains always same as the original value, but the output values will always
+be one among the finite set of values. Quantization schemes are classified as
+uniform and non-uniform quantization schemes. In uniform quantization the
+range of soft information is divided into equally spaced set of information and
+in the non-uniform quantization scheme, the range of soft information is
+divided into an unequally spaced set of information. In this work, a 6-bit non-
+uniform quantization scheme is utilized to reduce the finite word length
+effects. In this non-uniform quantization scheme, according to the magnitude
+of the messages the quantization steps are kept down to a minimum value to
+maintain the precision. This in turn reduces the overall memory accessing
+memory bits per iteration without degrading the decoding performance.
+
+43
+Table 3.1 shows the 6-bit non-uniform quantization scheme which
+consists of 32 different data which can be represented by a 5-bit word
+length excluding the sign bit. The number of quantization bits and step
+size are selected to achieve best trade-off between decoding performance
+and implementation complexity.
+In the proposed algorithm by employing 6-bit non-uniform
+quantization scheme to an irregular LDPC codes proposed by TGn Sync
+group (IEEE P802.11 wireless LANs TGn Sync Proposal) about 21.6%
+reduction in the total amount of memory bits can be achieved compared to
+7-bit uniform quantization scheme. In general, for a 7-bit uniform
+quantization scheme, the total variable node memory required is 13608
+bits (3 24 189).
+Table 3.1 6-bit non-uniform quantization scheme
+Quantization Step Floating Point Number Range Value
+2-3 (0.125) 0 |y| 1.750
+2-2 (0.250) 1.875 |y| 3.750
+2-1 (0.500) 3.875 |y| 7.875
+However, by employing a 6 bit non-uniform quantization
+scheme, the total memory required is 11664 bits (3 24 162), about
+14.28% of variable node memory is reduced. Similarly, for a 7-bit
+uniform quantization scheme the total check node memory required is
+106272 bits (72 36 41). Similarly, by employing 6-bit non-uniform
+quantization scheme about 7.32% of check memories can be reduced i.e.
+98496 bits (72 36 38).
+
+44
+The overall reduction in the total memory bits achieved by
+utilizing a 6-bit non-uniform quantization scheme is achieved at the cost
+of slight degradation in the decoding performance when compared with
+7-bit uniform quantization. From Figure 3.1 it is evident that the proposed
+algorithm with 6-bit non-uniform quantization achieves performance
+degradation of less than 0.1 dB for both (1728, 864) and (1728,1296)
+irregular LDPC codes at FER=10-3 and BER=10-5 when compared with 7-
+bit uniform quantization scheme.
+Figure 3.1 FER and BER decoding performance comparison of
+MOQOMSA for 7 - bit uniform and 6 - bit non - uniform
+quantization schemes
+3.4 SIMULATION RESULTS AND DISCUSSIONS
+3.4.1 Decoding Performance
+To illustrate the decoding performance of the proposed
+algorithm, two irregular LDPC codes of rate 1/2 and 3/4 belonging to
+IEEE 802.11n (IEEE P802.11 wireless LANs TGn Sync Proposal) standard
+are considered. The block length (M) and the dimension (N) of the two
+
+45
+irregular LDPC codes are (1728, 864) and (1728, 1296) respectively. For
+software simulations, random codewords with binary phase-shift keying
+(BPSK) modulation, and noise added using an emulated Additive White
+Gaussian Noise (AWGN) channel are utilized with 6-bit non-uniform
+quantization scheme. The maximum number of iterations is set to 12 (Zhang
+et al 2006).
+The decoding performances of (1728, 864) irregular LDPC code
+are shown in Figure 3.2. From Figure 3.2 it is evident that the proposed
+MOQOMSA with multiple correction factors, i.e. ( (i) , (i) , (i) ) =
+dc(m) d c(m) d (n)
+(0.19, 0.28, 0.31) achieves good error correcting performance at FER=10-3
+and BER=10-5 when compared to the other Min-Sum algorithms (Chen et al
+2005, Zhang et al 2006 and Ming Jiang et al 2006). This improvement in the
+decoding performance is due to the reprocessing of the messages generated by
+both check node and variable node by offset operations. The overall FER and
+BER coding gain improvement achieved by the proposed algorithm with
+respect to Two-Dimensional Offset Min-Sum algorithm (2D-OMSA) (Zhang
+et al 2006), Adaptive Offset Min-Sum Algorithm (AOMSA) (Ming Jiang et al
+2006) and Offset Min-Sum Algorithm (OMSA) (Chen et al 2005) are found to
+be 0.58 dB and 0.40 dB respectively.
+However, when compared to BPA (Richardson & Urbanke 2001)
+the proposed algorithm exhibits moderate FER and BER coding gain loss of
+0.06 dB and 0.04 dB as seen from Figure 3.2. The best decoding performance
+without increasing the hardware complexity for an (1728, 864) irregular
+LDPC code with non - uniform degree distribution can be achieved with
+distinct down scaling factor which are found to be Z = 0.9589 for messages
+
+to variable node with degree 2, Z = 0.9863 for messages to variable node
+
+46
+with degree greater than 5 and Z = 0.9726 for all the other messages
+
+considering the hardware implementation.
+Figure 3.2 FER and BER decoding performance of proposed
+MOQOMSA with other decoding algorithms for
+(1728,864) irregular LDPC code
+Figure 3.3 FER and BER decoding performance of proposed
+MOQOMSA with other decoding algorithms for
+(1728,1296) irregular LDPC code
+
+47
+Similarly, decoding performance of a (1728, 1296) irregular LDPC
+code as shown in Figure 3.3. It can be observed that the proposed algorithm
+exhibits good error correcting performance with correction factors ( (i) ,
+dc(m)
+ (i) , (i) )= (0.31, 0.35, 0.37). Furthermore, the proposed algorithm
+d c (m) d (n)
+achieves overall FER and BER coding gain improvement of 0.54 dB and 0.42
+dB when compared with 2D-OMSA, AOMSA and OMSA. However, when
+compared with BPA the proposed algorithm exhibits moderate FER and BER
+coding gain loss of 0.06 dB and 0.04 dB as shown Figure 3.3. The best
+decoding performance for a (1728, 1296) LDPC code without increasing the
+hardware complexity can be achieved with distinct down scaling factors
+which are found as Z = 0.9444 for messages to variable node with degree 2,
+
+Z = 0.9815 for messages to variable node with degree greater than 5 and
+
+Z = 0.9629 for all the other messages considering the hardware
+
+implementation.
+Complexity Reduction
+An important criterion from an implementation point of view is the
+substantial reduction of memory resources required to store and retrieve the
+processed data. This criterion in turn relates to the hardware complexity of the
+decoder. Therefore, to reduce the hardware complexity without mitigating the
+decoding performance a decoding algorithm should correct the channel errors
+at relatively low SNR without requiring additional decoding iterations. In the
+proposed algorithm, multiple correction factors are utilized to achieve better
+error correcting performance with faster convergence by consuming fewer
+iterations. This decoding process with multiple correcting factors are much
+better than the AOMSA and OMSA with single correction factor. The average
+decoding iteration comparison between proposed MOQOMSA and other
+decoding algorithms BPA, 2D-OMSA, AOMSA and OMSA are demonstrated
+in Figure 3.4 and Figure 3.5. From the comparisons it can be seen that the
+
+48
+proposed decoding algorithm can achieve 8% 14% reduction in the total
+number of decoding iterations required to correct the channel errors.
+Therefore, it is evident that the proposed MOQOMSA with minimum
+decoding iterations can achieve decoding performance close to BPA and
+better than other Min-Sum based algorithms without the requirement of
+channel information throughout the decoding process.
+Figure 3.4 Average decoding iteration comparison between
+proposed MOQOMSA and other decoding algorithms for
+a (1728,864) irregular LDPC code
+Figure 3.5 Average decoding iteration comparison between
+proposed MOQOMSA and other decoding algorithms for
+a (1728,1296) irregular LDPC code
+
+49
+Table 3.2 shows the computational complexity required per
+iteration. From the comparisons it can be observed that the conventional
+OMSA requires 2 N(c) [compare] operations to find the first minimum
+and second minimum values. In addition, OMSA requires two real addition
+operations for utilizing the offset correction factor. When compared to OMSA
+the proposed algorithm requires an extra real addition operation to utilize the
+stifling factor to correct the checksum errors which remain uncorrected
+during the iterative message passing process (Wen Ji et al 2010). Moreover,
+from Table 3.2 it is evident that the proposed algorithm can save about 67%
+of the computational units required per iteration when compared to AOMSA.
+This in turn reduces the overall hardware complexity of the decoder without
+degrading the decoding performance.
+From these simulation results it is evident that the proposed
+algorithm with fewer decoding iterations can achieve considerable coding
+gain improvement with faster convergence when compared to the state-of-art
+OMSA algorithms. Furthermore, the proposed MOQOMSA can utilize the
+same quantization scheme for an irregular LDPC decoder to decode different
+types of irregular LDPC codes simultaneously without increasing the
+hardware overhead. Therefore, the proposed algorithm with a simple
+decoding process and fewer iterations achieves error correcting performance
+close to BPA and better than other offset Min-Sum algorithms with faster
+decoding convergence and lower computational complexity.
+
+50
+Table 3.2 Computational complexities required per iteration for
+decoding an irregular LDPC code with various Offset Min-
+Sum algorithms
+Hardware Requirement
+Decoding
+Computation Cost per Iteration
+Algorithm Number of Gate
+Computation unit Count
+OMSA 2 N(c) [compare]+2 [add] 4 [adder 6] 144
+4 [adder 6]+
+AOMSA 2 N(c) [compare]+1 [shift]+2 [add] 8 word 3bit [LUT] 384
+Proposed
+2 N(c) [compare]+3 [add] 6 [adder 6] 216
+algorithm
+3.5 A MODIFIED NORMALIZED MIN SUM DECODING
+ALGORITHM FOR IRREGULAR LDPC CODES
+A unique advantage of NMSA and 2D-NMSA is that it improves
+the decoding performance without increasing the implementation cost.
+However, the normalization factor used in NMSA and OMSA is much
+suitable for regular LDPC codes with the uniform degree distribution. In this
+section, a modified normalized Min-Sum algorithm (MNMSA) is proposed
+with a varying normalization factor suitable for both regular LDPC codes
+with uniform degree distribution and irregular LDPC codes with non-uniform
+degree distribution is proposed. In the proposed algorithm, a 6-bit uniform
+quantization scheme (Zhengya et al 2009) (3 fractional bits, 2 magnitude bits
+and 1 sign bit) is utilized to achieve comparable decoding performance to that
+of the BPA without increasing the hardware complexity. Moreover, in the
+proposed algorithm, the magnitude overestimation issue is resolved by using
+scaling factors which are obtained using heuristic simulations
+(Zhang et al 2011).
+
+51
+3.5.1 Decoding Steps
+Consider a set of VTC messages [ , , ,...... ]that satisfies
+1c 2c 3c c
+the condition ....... .Then the updated CTV message
+1c 2c 3c c
+can be denoted mathematically as
+ = , = ...... = 
+c1 2c c2 1c c 1c (3.23)
+The following steps briefly illustrates the decoding process of the
+proposed algorithm.
+Step1: Initialization
+Set i =1 and maximum number of iterations to I . Therefore, for each
+max
+check node c and variable node 
+ (0) =L (3.24)
+ c ch
+Step 2: Check node processing (Horizontal Step)
+ (i) = sgn( (i 1)) min (i 1) (3.25)
+c nc nc
+n N(c)\ 
+n N(c)\ 
+where normalization factor 0< <1 which is used to reduce the
+incoming minimum reliability value. However, instead of using
+normalization factor like conventional NMSA the simplified version
+(Daesun Oh & Parhi 2010) is given by
+ , if = = 1st minimum message
+1 ,min
+ = (3.26)
+ , if = = 2ndminimum message
+2 ,min
+
+52
+However, for the decoding process of irregular LDPC code, the
+high precision intrinsic message generated from the nodes does not exhibit
+uniform degree distribution. Therefore, in the proposed algorithm varying
+normalization values are selected according to the code rate of the LDPC
+codes.
+Table 3.3 Proposed normalization values for different code rates
+Proposed Normalization Value 
+LDPC Code Code
+Type length rate 
+1 2
+Irregular 1944 1/2 0.825 0.875
+Irregular 1944 2/3 0.80 0.866
+Irregular 1944 3/4 0.77 0.825
+Irregular 1944 5/6 0.75 0.8125
+Table 3.3 shows the varying normalization values used for
+different code rates for an irregular LDPC code of length 1944. The
+normalized values for code length 1944 and code rate 1/2, 2/3 and 3/4 are
+obtained from heuristic simulations (Zhang et al 2011).
+Step 3: Variable node processing (Vertical Step)
+In the variable node update process of the proposed algorithm,
+the signs of all the current and previous messages are compared
+throughout the variable node process. This variable node update process
+avoids the loss of sign bit information due to magnitude overestimation of
+variable node messages during the decoding iterations. For decoding
+irregular LDPC codes the normalization factors are dependent on the
+degree distribution of variable node. The optimized down scaling values
+ and employed in the variable node process (Vikram & Aziz 2012)
+1 2
+
+53
+depend on the quantization scheme (Zhengya et al 2009) and the type of
+LDPC code. The following steps briefly illustrates the variable node
+process of the proposed algorithm
+ (i) = L + (i) (3.27)
+ c ch m 
+m M( )\c
+ (i) = L +( (i) (i 1)) (3.28)
+ c ch m m 
+m M( )\c
+ (i) = L + (i) (3.29)
+ ch m 
+m M( )
+ (i) = (i) (i 1) (3.30)
+ c m 
+By updating (i) for each m M( )
+ c
+ (i,t) = L(i) (i) (3.31)
+ c ch c 
+where t is the temporary soft information obtained from ith iteration
+If sgn( (i,t))==sgn( (i 1)) then the updated message is
+ c c
+( (i))= ( (i,t)) (3.32)
+ c 1 c
+Else if sgn( (i,t)) sgn( (i 1)) then the updated message is
+ c c
+( (i))= ( (i,t) + (i 1)) (3.33)
+ c 2 c c
+where and are optimized scaling values for variable node
+1 2
+processing obtained through extensive simulation.
+
+54
+3.6 RESULTS AND DISCUSSIONS
+To illustrate the FER and BER performance of the proposed
+decoding algorithm three IEEE 802.11n WLAN (Wireless LANs WWiSE
+Proposal 2004) irregular LDPC codes i.e. (1944, 972), (1944, 1296) and
+(1944, 1458) with 6-bit uniform quantization scheme is considered. The
+MATLAB simulations were carried out assuming that the encoded
+information bits are binary phase shift keying (BPSK) modulated and
+transmitted over symmetric Additive White Noise Gaussian (AWGN)
+channel. The maximum decoding iterations are chosen to be 10.
+3.6.1 Decoding Performance
+The overall performance comparison of various decoding
+algorithms for an irregular LDPC code (1944, 972) is shown in Figure 3.6.
+From the simulation results it is evident that the proposed MNMSA with
+normalization factors = 0.825 and = 0.875 achieves good error
+1 2
+correcting performance at FER=10-3 and BER=10-5 when compared to other
+Min-Sum algorithms (MSA) (Fossorier et al 1999, Chen et al 2005 and
+Zhang et al 2006). The overall FER and BER coding gain improvement
+achieved by the proposed algorithm with respect to 2D-NMSA (Zhang et al
+2006), NMSA (Chen et al 2005) and MSA (Fossorier et al 1999) are found to
+be 0.28 dB and 0.22 dB respectively from Figure 3.6.
+However, when compared to BPA (MacKay 1999) the proposed
+algorithm exhibits moderate FER and BER coding gain loss of 0.04 dB and
+0.08 dB. The best decoding performance without increasing the hardware
+complexity for an (1944, 972) irregular LDPC code with non - uniform
+degree distribution is achieved by optimized down scaling values and 
+1 2
+employed in the variable node process (Vikram & Aziz 2012). The values
+of optimized down scaling values are found through heuristic simulation
+methods since it depends on the type of the quantization scheme (Zhengya
+et al 2009) and the type of LDPC code.
+
+55
+Figure 3.6 FER and BER decoding performance of proposed
+MNMSA with other decoding algorithms for a (1944,
+972) irregular LDPC code
+Figure 3.7 FER and BER decoding performance of proposed
+MNMSA with other decoding algorithms for a (1944,
+1296) irregular LDPC code
+
+56
+The overall performance comparison of various decoding
+algorithms for an irregular LDPC code (1944, 1296) is shown in Figure 3.7.
+From the light of results depicted in Figure 3.7 it is evident that the proposed
+MNMSA with normalization factors = 0.80 and = 0.866 achieves
+1 2
+good decoding performance at FER=10-3 and BER=10-5 when compared to
+other Min-Sum algorithms (MSA). The overall FER and BER coding gain
+improvement achieved by the proposed algorithm with respect to 2D-NMSA
+(Zhang et al 2006), NMSA (Chen et al 2005) and MSA (Fossorier et al 1999)
+are found to be 0.36 dB and 0.42 dB respectively. Furthermore, when
+compared to BPA the proposed algorithm exhibits only a small FER and BER
+coding gain loss of 0.03 dB and 0.06 dB which is much better than the
+conventional ones.
+Figure 3.8 FER and BER decoding performance of proposed
+MNMSA with other decoding algorithms for a (1944,
+1458) irregular LDPC code
+The overall performance comparison of various decoding
+algorithms for an irregular LDPC code (1944, 1458) is shown in Figure 3.8.
+
+57
+It can be observed that the proposed MNMSA with normalization factors
+ = 0.77 and = 0.825 achieves error correcting performance close to
+1 2
+BPA while out performing other Min-Sum algorithms at FER=10-3 and
+BER=10-5. The overall FER and BER coding gain improvement achieved by
+the proposed algorithm with respect to 2D-NMSA (Zhang et al 2006), NMSA
+(Chen et al 2005) and MSA (Fossorier et al 1999) are found to be 0.30 dB and
+0.26 dB respectively. However, when validated with BPA, the proposed
+MNMSA exhibits a small FER and BER coding gain loss of 0.08 dB and 0.04
+dB respectively. This degradation in decoding performance suffered by the
+proposed algorithm is much smaller when compared to the performance
+degradation suffered by the conventional ones.
+The performance of the proposed decoding algorithm is validated
+with (1944, 972), (1944, 1296) and (1944, 1458) irregular LDPC codes. The
+simulation results show that decoding performance achieved by the proposed
+algorithm is better in all the three cases due to the utilization of two different
+normalization factors in the check node update process. Moreover, the
+performance degradation caused by the approximation errors of the
+quantization schemes are compensated by utilizing optimized down scaling
+values and in the variable node update process (Vikram & Aziz
+1 2
+2012). The values of optimized down scaling values are found through
+heuristic simulation methods.
+3.6.2 Complexity Reduction
+The average decoding iterations required to reduce the channel
+errors at relatively low SNR plays a crucial role in determining the overall
+complexity of the decoding algorithm. As the overall decoding iterations
+increase the memory resources required to store the processed data
+communicated between the nodes also increases. Therefore, by reducing
+the total number of decoding iterations required to correct the channel
+
+58
+errors the overall size of the decoder can be reduced. The average
+decoding iteration comparison between MNMSA and various decoding
+algorithms are depicted in Figure 3.9 Figure 3.11. It is shown that the
+proposed MNMSA for irregular LDPC code of block length 1944 and
+code rates 1/2, 2/3 and 3/4 compliant to WLAN standard requires
+significantly fewer decoding iterations to correct the channel errors when
+compared with BPA and other Min-Sum algorithms.
+Figure 3.9 Average decoding iteration comparison between
+proposed MNMSA and other decoding algorithms for a
+(1944, 972) irregular LDPC code
+Figure 3.10 Average decoding iteration comparison between
+proposed MNMSA and other decoding algorithms for a
+(1944, 1296) irregular LDPC code
+
+59
+Figure 3.11 Average decoding iteration comparison between
+proposed MNMSA and other decoding algorithms for a
+(1944, 1458) irregular LDPC code
+Furthermore, utilization of 7-bit uniform quantization (including
+1 sign bit) scheme requires 13608 memory bits per iteration when
+compared to 6-bit uniform quantization scheme (including 1 sign bit)
+which requires 11664 memory bits per iteration. Therefore, by utilizing a
+6-bit uniform quantization scheme can reduce the total number of memory
+accessing bits per iteration up to 14.28% which in turn reduces the
+hardware complexity of the decoder.
+The simulation results illustrated in Figure 3.9 Figure 3.11 shows
+that the proposed MNMSA can achieve about 10% to 17% reduction in the
+overall decoding iterations required to correct the channel errors at relatively
+low SNR. This is due to the utilization of optimally combined
+normalization factors in the check node and down scaling factors in the
+variable node update process. Furthermore, through simulations it is
+demonstrated that the proposed algorithm can achieve decoding
+performance close to the BPA while exhibiting minor performance
+degradation of less than 0.1 dB in terms of both FER and BER
+
+60
+respectively. Moreover, the proposed decoding algorithm can achieve
+coding improvement in the range of 0.03 dB to 0.39 dB and 0.04 dB to
+0.48 dB at FER of 10-3 and BER of 10-5 respectively when compared with
+2D-NMSA, NMSA and MSA. Therefore, the proposed decoding
+algorithm with a simple decoding process can achieve good decoding
+performance without increasing the total number of decoding iterations
+which is desirable for many emerging low complex wireless applications.
+3.7 SUMMARY
+In this chapter, two low complex Min-Sum based decoding
+algorithms for irregular LDPC codes were proposed. Besides the low
+decoding complexity of the two proposed decoding algorithms for irregular
+LDPC codes, experimental results demonstrate that they outperform other
+Min-Sum decoding algorithms with a faster rate of decoding convergence.
+These decoding algorithms with multiple correction factors can achieve better
+error correcting performance than the conventional Min-Sum based decoding
+algorithms with a relatively small additional decoding complexity. For
+efficient hardware implementations, the proposed algorithms require only few
+shifting operations and addition operations. Therefore, there is almost no
+hardware overhead compared to the conventional Min-Sum algorithms which
+involves complex operations. Furthermore, the proposed algorithms with
+quantization scheme achieves good trade-off between computational
+complexity and decoding performance for finite precision implementations.

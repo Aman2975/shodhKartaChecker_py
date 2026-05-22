@@ -1,0 +1,949 @@
+110
+CHAPTER 6
+PSO -SCALED FUZZY LOGIC FOR CONTROLLER
+DESIGN
+6.1 INTRODUCTION
+In the previous chapter, the optimum gain values of PID and TCPS
+controllers have been selected by GRMOGA and applied for LFC in a multi
+source multi area hydrothermal power system. Due to the complexity of the
+power system, the control action provided by PID and TCPS is not adequate.
+The main reason is the non-availability of required stored energy capacity other
+than the inertia of the generator rotors (Praghnesh et al 2011). Fast-acting
+energy storage system provides storage capacity in addition to the kinetic
+energy of the generator rotors which can share sudden changes in power
+requirement and effectively damp electromechanical oscillations in a power
+system. A superconducting magnetic energy storage (SMES) device which is
+capable of controlling active and reactive power simultaneously (Ise et al 1986)
+is expected as one of the most effective and significant stabilizers of frequency
+oscillations. In this chapter, the impact of the fast acting TCPS and SMES
+controllers in frequency stabilization has been analyzed. In this proposal, PI
+controller is considered as secondary controller due to its performance under
+disturbance condition. In PID controller, though the derivative action reduces
+the overshoot produced by integral action, due to its high sensitivity it amplifies
+the noise signal and this makes the system become unstable. Since the power
+system is subjected to continuous load change, the PI controller is more suitable
+than PID controller.
+
+111
+In addition to this, instead of fixed gain controller the variable gain
+controller is proposed for LFC in an interconnected hydrothermal power
+system. For tuning the variable gain controller, an intelligent technique such as
+fuzzy logic is proposed. PSO algorithm is applied for the selection of
+membership function boundaries of fuzzy logic controller (FLC).
+6.1.1 TCPS and SMES in Hydrothermal Power System
+The configuration of TCPS and SMES in a multi source multi area
+interconnected power system is shown in Figure 6.1. The TCPS has voltage
+ratio of 1:1 and is placed in series with tie-line near area 1. The resistance of
+the tie-line is neglected. TCPS is a device that changes the relative phase angle
+between system voltages. Therefore, the real power flow can be regulated to
+mitigate the low frequency oscillations and enhance power system transient
+stability. The transfer function model of TCPS controller has already been
+discussed in Chapter 5.
+Figure 6.1 Schematic diagram of multi source multi area power system
+with FACTS devices
+
+112
+6.1.2 Super Conducting Magnetic Energy Storage Device (SMES)
+SMES consists of a superconducting coil which is charged to
+a set value during the normal operation condition. Once charged, the
+superconducting coil conducts current, which supports an electromagnetic field
+and virtually has no losses. When there is a sudden raise in the demand, the
+stored energy in the coil is almost immediately released to meet the demand.
+The governor and other control mechanisms are used to set the power system
+to the new equilibrium condition and the coil is again charged to its initial
+current value. Similarly, during sudden release of loads, the coil will become
+immediately charged to its full value. Thus by absorbing some portion of the
+excess energy in the system, the coil will maintain the balanced condition.
+When the system returns to its steady state, the absorbed excess energy is
+released and the coil current reached the normal value (Tripathy & Juengst
+1997). However, the sudden release or absorption of power by SMES in
+accordance with the deviations of the load causes the supplementary control to
+experience the effect of load variations (Kunish et al 1986). The structure of
+SMES controller is shown in Figure 6.2 (Praghnesh et al 2011). In this
+proposal, area 2 is treated as over loaded area hence the preferred location of
+SMES is chosen near area 2.
+ P
+SMES
+ F 2 (s 1+ 1 1+ 3 
+) 1+ 1 + 1+ 
+2 4 
+Figure 6.2 Structure of SMES controller
+The charging and discharging of the superconducting coil can be
+attained by changing the firing angle of the thyristor circuit. If the firing angle
+is greater than 90 , then the coil will discharge; if it is less than 90 , the
+
+113
+converter charges the SMES coil. The energy stored in the SMES coil has an
+inductance L, which is expressed by
+ = 1 2 (6.1)
+2
+The power absorbed or delivered by SMES coil is given by
+
+ = = = (6.2)
+
+The incremental change in the power of SMES is mentioned by Ise et
+al (1986) as
+ = [
+
+][
+1+ 1][ 1+ 3] 
+(6.3)
+ 2
+1+ 1+ 2 1+ 4
+where T is the time constant of SMES unit; K is the gain of the SMES
+SMES SMES
+control loop. The phase compensation block with time constants T , T , T and
+1 2 3
+T provide the appropriate phase-lead characteristics to compensate for the
+4
+phase lag between input and the output signals. F is the per unit frequency
+2
+deviation of area 2 and it acts as the input signal to the SMES control unit.
+Equation (6.3) is applied in Equation (2.46) (vide Section 2.5.3) to get the
+expression for mechanical power developed by the generator. Fuzzy logic
+technique is also implemented in this work to get the variable gain values for
+the PI, TCPS and SMES controllers. The details of the development of fuzzy
+logic controller are presented in the next section.
+6.2 FUZZY LOGIC CONTROLLER
+The concept of fuzzy set theory was developed by Zadeh in 1965 to
+address uncertainty and imprecision which widely exist in engineering
+problems (Zadeh 1965). Much attention has been given in designing intelligent
+controllers using fuzzy set theory in recent years for many complex
+
+114
+industrial processes. In this thesis, Fuzzy Logic Controller (FLC) is proposed
+to solve LFC problem in an interconnected hydrothermal power system. The
+schematic representation of the fuzzy logic controller used in this work is
+shown in Figure 6.3.
+Fuzzy
+Knowledge
+Rule Base
+Base Block
+ACE
+A in1 Fuzzifier Inference Defuzzifier C out1
+Engine
+
+B
+in1
+
+u
++
+Fuzzy
+ Knowledge Rule Base Block ++
+B Base
+in2
+
+Inference
+A in2 Fuzzifier Engine Defuzzifier C out2
+Figure 6.3 Block diagram of fuzzy logic controller
+The fuzzy logic controller consists of four stages which include
+fuzzification of inputs, derivation of rules - based knowledge, inference
+mechanism and defuzzification of outputs.
+6.2.1 Fuzzification
+The fuzzification block in the fuzzy controller represents the process
+of changing crisp quantity into fuzzy. In fact, the fuzzifier converts the crisp
+input to a linguistic variable using the membership functions stored in the fuzzy
+knowledge base. Fuzziness in a fuzzy set is characterized by the membership
+functions. Using suitable membership functions, the ranges of input and output
+
+115
+variables are assigned with linguistic variables (Bevrani et al 2012). These
+linguistic variables specify the quality of the control.
+6.2.2 Membership Functions
+All the information contained in the fuzzy set is described by its
+membership functions. The membership function plays an important role in
+designing fuzzy systems (Passino & Yurkovich 1998). The design elements of
+the basic fuzzy inference algorithm are the design of membership functions for
+the fuzzy variables and rules. For each fuzzy variable, the universe of discourse
+has to be determined. The universe of discourse represents the extent of validity
+of the fuzzy inference rule on each variable domain. Next, the shape of the
+membership functions has to be fixed, then the number of membership
+functions (or the number of mapping categories) and their locations on the
+universe of discourse have to be found. Membership functions can be
+symmetrical or asymmetrical (Timothy 1995). In the proposed FLC, the
+membership functions are considered as symmetrical and Gaussian shaped.
+The database includes the membership functions of input and output
+variables and these are described by linguistic values. Seven linguistic values,
+namely LN, MN, SN, ZE, LP, MP and SP stand for Large negative, Medium
+Negative, Small Negative, Zero, Large Positive, Medium Positive and Small
+Positive respectively are used. Such values were used to represent the
+membership functions of the variables.
+6.2.3 Knowledge Base
+The knowledge base consists of the database and the linguistic
+control rule base. The database provides the information which is used
+to define the linguistic control rules and the fuzzy data manipulation in the
+fuzzy logic controller. The rule base contains a set of IF THEN rules and
+
+116
+these rules specify the control goal actions by means of a set of linguistic
+control rules, which would be provided by an expert.
+6.2.4 Inference Engine
+The inference engine determines how the fuzzy logic operations are
+performed, and together with the knowledge base determines the output of each
+fuzzy rule (Ilhan kocaarslan & Ertugrul cam 2005). Fuzzy model is a collection
+of IF-THEN rules with vague predictions that use a fuzzy reasoning. There are
+mainly two forms of inference systems such as Sugeno and Mamdani models.
+Sugeno type systems can be used to model any inference system in which
+the output membership functions are either linear or constant. The Mamdani
+type system produces either linear or nonlinear output (Mamdani 1974).
+Mamdani type fuzzy system is used in this work.
+6.2.5 Defuzzification
+Defuzzification is the conversion of a fuzzy quantity to a precise
+quantity. The outputs from the inference engine are in the form of fuzzy
+quantity which is converted into crisp value using the process of
+defuzzification. The various methods for defuzzification are
+ Max membership method
+ Centroid or centre of gravity method
+ Weighted average method
+ Mean-max membership method.
+One of the simplest methods of weighted average method is used in
+this work.
+
+117
+Based on the input and output variables membership functions, there
+are 49 fuzzy rules framed and presented in Fuzzy Associative Memory (FAM)
+Table 6.1.
+Table 6.1 FAM Table of fuzzy rules
+ACE
+i
+LN MN SN ZE SP MP LP
+ ACE
+i
+LN LP SP SP SP MP MP ZE
+MN MP LP MP MP SP ZE ZE
+SN LP MP LP MP ZE ZE ZE
+ZE ZE ZE ZE ZE ZE ZE ZE
+SP ZE ZE ZE LN ZE SN LN
+MP ZE ZE SN SN LN MN MN
+LP ZE LN LN MN MN MN MN
+6.2.6 Implementation of Fuzzy Logic
+Area control error (ACE) and its derivatives ( ACE) are considered
+i i
+as input variables in the Fuzzy PI controller. The controller gains K and K
+Pi Ii
+are considered as the output variables. In the fuzzy TCPS controller, frequency
+variations of control area 1 ( F ) and its derivatives are considered as the input
+1
+variables. The controller gain (K ) is treated as output variable. Similarly, in
+TCPS
+the case of fuzzy SMES controller, frequency variations of control area 2 ( F )
+2
+and its derivatives are considered as the input variables. The controller gain
+(K ) is treated as output variable. Under disturbance conditions, based on
+SMES
+error signals (input variables) the controller parameter values (output variables)
+are changed. This variable gain controller provides effective control action
+under dynamic conditions as compared to the fixed gain conventional
+controller.
+
+118
+Each fuzzy rule i in FAM Table 6.1 to select the gain value of K &
+P
+K is of the following form.
+I
+IF ACE (t) is A and (t) is B and ACE (t) is A and
+1 in1 1 in1 2 in2
+ (t) is B
+2 in2
+Then C is u and C is v
+out1 i out2 i
+where A is the membership function, u and v are the singleton values. In this
+inj i i
+study, a Gaussian membership function is used whose value is given by
+Timothy (1995) as
+2
+ ( ) = [ 1 ( ) ] (6.4)
+
+2 
+
+Where x is the ith input variable, c is the centre, and is the width of the
+i ij ij
+Gaussian fuzzy set A . The Gaussian membership function value B is
+inj inj
+evaluated in the same method. The firing strength of each fuzzy rule is
+calculated by fuzzy AND operation, which is mentioned as
+ = 2 ( ) (6.5)
+ =1 
+The final output variables are calculated by weighted average
+defuzzification method as
+
+ = =1 , = =1 (6.6)
+ 1 2 
+ =1 =1 
+where r is the total number of rules. The output variables C and C
+out1 out2
+represent the controller gain K and K respectively. In the same way, the
+P I
+remaining output variables such asC (K ) and C (K ) are selected.
+out3 SMES out4 TCPS
+The boundaries of the membership functions are adjusted based on expert s
+knowledge. (Bevrani et al 2012). The membership functions of input variables
+
+119
+applied in control area 1 (A , B ) and output variables u are as shown in
+in1 in1 1
+Figure. 6.4.
+(a)
+(b)
+Figure 6.4 Membership functions of (a) input variable error (b) input
+variable rate of change of error (c) output control variable
+The boundaries of membership functions used in fuzzy logic
+controller are presented in Table 6.2.
+
+120
+Table 6.2 Membership function boundaries
+Controller Input 1 Input 2 Output
+Fuzzy PI controller (K ) -1 to 1 -0.1 to 0.1 -10 to 10
+p
+Fuzzy PI controller (K) -2 to 2 -0.05 to 0.05 -5 to 5
+I
+TCPS Controller -1 to 1 -0.1 to 0.1 0 to 3
+SMES Controller -2 to 2 -0.5 to 0.5 0 to 5
+The fuzzy approximate reasoning is applied to the inputs mentioned
+in FAM table and the corresponding fuzzy rules viewer is shown in
+Figure 6.5.
+Figure 6.5 Fuzzy rules viewer
+
+121
+The boundaries of the input and the output membership functions are
+considered as uncertain parameters. The membership function boundaries and
+rules can be adjusted based on the performance of fuzzy logic controller
+(Hassan et al 2013). The precise information about the system is required for
+the optimal selection of membership function boundaries. Enhancements in the
+performance of FLCs can be obtained through the modification of the
+membership function boundaries (Ilhan kocaarslan & Ertugrul cam 2005). The
+optimal fuzzy controller will provide guaranteed performance over a wide
+range of operating conditions (Bevrani et al 2012). In this work, the optimal
+scaling factors are obtained by the application of PSO algorithm. The PSO
+algorithm is proposed to achieve the solutions with minimum value of J (ITAE)
+and then among those solutions the solution which provides the least settling
+time has been selected as the best solution. These optimal values are used to
+frame the boundaries of membership functions in the proposed PSO - scaled
+fuzzy logic controller.
+6.3 PSO -SCALED FUZZY LOGIC CONTROLLER
+From the previous section, it is found that the selection of scaling
+factor for membership functions is the main reason for the performance of the
+controller. The unsuitable scaling factors for the input or output signal can lead
+to poor transient and steady state responses (Ilhan kocaarslan & Ertugrul cam
+2005). To select the optimal boundaries of membership functions of linguistic
+variables, PSO - scaled fuzzy logic is proposed. The systematic design
+approach and its implementation are to be discussed in this chapter. The width
+(c ), center ( ) of each Gaussian membership function of error (ACE), rate of
+ij ij i
+change of error ( ), changes in frequencies (F), rate of change of
+i i
+frequencies ( ), the control output for proportional gain (u) the integral gain
+i i ,
+(v), TCPS gain (p) and SMES gain (q) are treated as particles (solutions) of
+i i i
+
+122
+PSO algorithm. Before a detailed description, the main issues in coding and
+initializations of variables can be discussed.
+6.3.1 Coding of Variables
+Coding is the way of representation of particles in the form of
+membership functions and parameters in PSO algorithm (Bouallegue 2012).
+The fuzzy network is designed by using the number of fuzzy rules employed.
+There are eight input variables and four output variables. If there are r rules,
+then the order of parameters coded as particles (individuals) is as follows. First,
+for rule 1, the centre c and width of input variables 1 to 8 are coded, followed
+by the consequent part parameter. Following rule 1, rule 2 to rule r are coded
+in the same way one after another. By this way the particles are coded as
+follows:
+| || || || || || | .| || |
+11 11 12 12 13 13 18 18
+ | || || |-for rule 1
+1 1 1 1
+
+| || || || || || | .| || |
+ 1 1 2 2 3 3 8 8
+ | || || |-for rule r (6.7)
+
+The value of the particle is randomly assigned within its searching
+range. The searching range of input variables membership function boundaries
+are given as
+
+123
+ACE = [-2 2]; = [-0.1 0.1]; c = [-5 5]; = [0.01 1];
+i i ij ij
+ F = [-0.5 0.5] ; = [-0.05 0.05]
+i 
+The searching range of output variables membership function
+boundaries are given as
+u = [-10 10]; v = [-5 5]; p = [0 5]; q = [0 3];
+i i i i
+Within the searching range, the position and width of each fuzzy set
+membership functions are selected independently. Within the search range,
+there is no restriction on the position and width of the fuzzy set, and each one
+is designed independently. This way, a flexible partition of the preconditioned
+part is allowed (Chia-Feng & Chun-Feng 2005). By this flexible partition, the
+number of fuzzy rules is reduced. Fuzzy rule base table consists of 49 logical
+input sets, each composed of 7 nominal parameters. Each input set corresponds
+to nominal optimal gains (C ) as output. The crisp value of output is obtained
+out
+as given in Equation (6.6), where i corresponds to input logical set being
+satisfied among 49 logical input sets, u is the nominal value of K , v is the
+i Pi i
+nominal value of K , p is the nominal value of K and q is the nominal
+Ii i SMES i
+value of K . The crisp value of C is appropriate for K and K , C is
+TCPS out1 P1 P2 out2
+for K and K , C is for K and C is for K . The time constant T
+I1 I2 out3 SMES out4 TCPS TCPS
+and T are considered as fixed values as mentioned in Appendix.
+SMES
+6.3.2 Initialization
+In PSO - scaled fuzzy, the particle size of P (individuals) is generated
+S
+randomly in the form of Equation (6.7). Here, each particle corresponds to a
+fuzzy system that consists of r rules. For each particle, the initial values of c
+ij
+
+124
+and are assigned randomly within their searching range. An initial
+ij
+population size of 50 is chosen for the particles. The PSO parameters such as
+particle size, c , c V , V , W and W are initialized to the values as
+1 2, min max max min
+mentioned below:
+No of particles = 20; c = c = 2; W = 0.9; W = 0.2;
+1 2 max min
+Iter = 50; V = 0.2; V = -0.2
+max max min
+6.3.3 Implementation of PSO - Scaled Fuzzy Logic
+The optimization is performed based on performance index value (J)
+and also the solution which provides minimum undershoot, minimum
+overshoot and minimum settling time for F , F and P . The Integral of
+1 2 tie1,2
+Time-weighted Absolute Error (ITAE) of the frequency deviations and tie-line
+power flow variations are taken as performance index value. The objective
+function J is given by
+J (K ,K ,K , K ) = t(| F |+| F |+| P |) dt(6.8)
+Pi Ii TCPS SMES 1 2 tie1,2
+After initialization, the objective function as in Equation (6.8) is
+evaluated for all the particles. The best position and the global best position for
+the whole population are selected by the application of PSO algorithm. Then,
+the algorithm updates the velocity and position of the particles based on
+Equation (4.4) and (4.5) until the convergence condition is met (50 iterations).
+The solution which provides the lower objective function value (J) and faster
+settling time is considered as the optimal solution. When sudden load changes
+take place, the variable gain controller applied in the system provides better
+performance as compared to the fixed gain controller. The flow of these
+operations is also described in Figure 6.6.
+
+125
+START
+Generate Initial
+Populations
+Optimal value of
+Scaled
+No. of Initialize PSO
+membership No
+iter Parameters
+functions (A ,
+in1
+Max
+B etc) Iter = 1
+in1
+iter
+Evaluate Objective
+END Function (ITAE)
+Yes
+Update Position
+Iter = Iter +1
+and Velocity Determine
+P and G
+best best
+Figure 6.6 Flow chart of PSO - scaled fuzzy logic
+As seen from Table 6.2, each set of input membership functions can
+be represented by two parameters A , B and output is represented by C .
+inj inj outj
+Therefore, there are 8 input membership function parameters and 4 output
+membership function parameters are to be optimized. Table 6.3 shows the
+twelve best solutions which are obtained using the PSO algorithm among the
+20 individual runs. The settling time (T ) of frequency variations in area 1
+s1
+( F ) has been evaluated with 2% tolerance.
+1
+
+Table 6.3 Best solutions of variables
+Sl.No. A B C A B C A B C A B C Ts (s) J
+in1 in1 out1 in2 in2 out2 in3 in3 out3 in4 in4 out4 1
+1 0.7543 0.0572 4.211 0.5832 0.0243 1.1440 0.7102 0.0322 2.765 0.4121 0.0552 1.786 10.1 0.0053
+2 0.4123 0.0678 4.978 0.6345 0.0402 1.5868 0.7554 0.0545 2.412 0.6324 0.0885 2.187 8.7 0.0023
+3 0.6012 0.0323 4.876 0.7123 0.0515 1.6115 0.8856 0.0345 2.551 0.5255 0.0727 2.112 10.5 0.0078
+4 0.4988 0.0452 4.565 0.6105 0.0546 1.3457 0.7822 0.0448 2.012 0.5782 0.0613 1.535 10.3 0.0015
+5 0.6256 0.0663 4.122 0.5724 0.0389 1.3122 0.6810 0.0281 2.045 0.7767 0.0656 1.715 9.8 0.0002
+6 0.5671 0.0526 4.715 0.7007 0.0449 1.7134 0.6795 0.0314 2.893 0.6621 0.0747 2.458 9.7 0.0007
+7 0.3892 0.0763 4.675 0.5434 0.0342 1.5250 0.6545 0.0435 2.353 0.6125 0.0944 2.516 9.1 0.0004
+8 0.4125 0.0673 4.456 0.5789 0.0289 1.5985 0.6359 0.0376 2.515 0.7008 0.0798 2.355 10.3 0.0042
+9 0.4125 0.0673 4.456 0.5789 0.0289 1.5985 0.6359 0.0376 2.515 0.7008 0.0798 2.355 10.3 0.0042
+10 0.3994 0.0801 4.515 0.5135 0.0378 1.5482 0.6791 0.0397 2.376 0.6679 0.0867 2.456 9.8 0.0014
+11 0.3789 0.0734 4.786 0.5843 0.0376 1.5645 0.6956 0.0512 2.387 0.7344 0.0567 1.998 10.2 0.0078
+12 0.4006 0.0689 4.245 0.6057 0.0441 1.6180 0.6894 0.0478 2.514 0.7867 0.0756 2.145 9.8 0.0008
+13 0.4123 0.0678 4.978 0.6345 0.0402 1.5868 0.7554 0.0545 2.412 0.6324 0.0885 2.187 8.7 0.0023
+14 0.3934 0.0725 4.610 0.5786 0.0456 1.6126 0.6890 0.0462 2.109 0.7043 0.0957 2.325 9.5 0.0012
+15 0.3994 0.0801 4.515 0.5135 0.0378 1.5482 0.6791 0.0397 2.376 0.6679 0.0867 2.456 9.8 0.0014
+16 0.5543 0.0723 4.702 0.5712 0.0471 1.5141 0.6851 0.0561 1.998 0.7154 0.0976 2.365 10.7 0.0012
+17 0.6206 0.0852 4.918 0.6003 0.0621 1.4934 0.7851 0.0525 1.835 0.7621 0.0723 2.004 9.5 0.0023
+18 0.3934 0.0725 4.610 0.5786 0.0456 1.6126 0.6890 0.0462 2.109 0.7043 0.0957 2.325 9.5 0.0012
+19 0.4231 0.0702 4.518 0.6192 0.0475 1.6191 0.7726 0.0287 2.284 0.5793 0.0845 2.189 10.4 0.0065
+20 0.6734 0.0956 5.045 0.9562 0.0761 1.785 0.8976 0.0587 2.188 0.7945 0.0931 2.508 11.2 0.0074
+61
+12
+2
+6
+
+127
+The second entry in Table 6.3 is the optimum solution to obtain the
+fast settling time but it has higher value of J. It must be mentioned that in order
+to obtain fast dynamic response the minimization of J has to be compromised.
+The parameter values of the second entry in the table yields fast dynamic
+response, whereas, that of the fifth entry gives minimum value of J. In this
+study, the settling time of area 1 is given significant importance and the
+optimum solution is considered as the seventh entry in Table 6.3.
+The optimal values of membership function parameters obtained
+using PSO algorithm based on linguistic variable SP are presented in
+Table 6.4.
+Table 6.4 Optimal values of membership functions parameters
+c c u c c v
+1 1 2 2 1 3 3 4 4 1
+0.123 0.1 0.024 0.014 4.675 0.182 0.103 0.012 0.006 1.525
+c c p c c q
+5 5 6 6 1 7 7 8 8 1
+0.214 0.125 0.015 0.008 2.353 0.204 0.117 0.031 0.018 2.516
+Based on those optimal values the membership function boundaries
+of the proposed fuzzy logic controller have been selected. The membership
+functions of A , B and u values are shown in Figure.6.7.
+in1 in1 1
+(a)
+Figure 6.7 (Continued)
+
+128
+(b)
+(c)
+Figure 6.7 Optimized membership functions of (a) input variable error
+(b) input variable rate of change of error (c) output control
+variable
+6.4 RESULTS AND DISCUSSION
+The proposed PSO - scaled Fuzzy Logic Controller (PSO FLC) was
+applied in a two-area interconnected hydrothermal system with PI, TCPS and
+SMES controllers. The simulation model and the power generation scheduling
+of the system have been discussed in Chapter 5and the same model is used in
+this proposal. To demonstrate the effectiveness of the proposed controller, a
+comparative study has been made with the conventional, GA and fuzzy logic
+controllers. In this work, the conventional PI controller parameters are tuned
+by the well-known Ziegler-Nichols method. The fixed gain values of PI, TCPS
+and SMES controllers and the optimal gain values obtained by Genetic
+Algorithm (GA) and their time constants are reported in Table 6.5. In Chapter
+5, the GA parameters used for optimization were mentioned and the same
+parameters are also applied for PI controller tuning.
+
+129
+Table 6.5 Parameters of GA and conventional controllers
+Controller K K K K K T K T
+P1 P2 I1 I2 TCPS TCPS SMES SMES
+Conventional 8.624 8.624 1.515 1.515 2.628 1.5 s 3.510 0.01s
+GA 12.365 10.268 1.398 2.612 1.928 1.5 s 2.914 0.01s
+6.4.1 Robustness Analysis
+Due to various factors, power system parameters are changed
+constantly, and this may degrade the performance of the system. To overcome
+those difficulties, intelligent controllers are proposed to improve the robustness
+of system against environmental and dynamical changes. For showing the
+adaptive property of the proposed PSO - scaled fuzzy logic controller, the
+system parameters have been changed by 20% and 40% when the load
+disturbance was applied under three scenarios. Scenario I analyze the impact of
+10% nominal loading disturbance applied in area 1 at the time of 20s and 50s
+with 20% changes in system parameters. Scenario II analyzes the impact of
+10% nominal loading disturbance applied in area 2 at the time of 20s and 50s
+with 20% changes in system parameters. Scenario III analyzes the impact of
+10% nominal loading disturbance applied in both areas with 40% changes in
+system parameters at the time of 20s and 50s. The response of the system to the
+load changes and parameter changes under all three scenarios is to be discussed
+in the following section.
+6.4.1.1 Scenario I
+In this scenario, a nominal load of 1250 MW is applied at t = 0 and
+the system meets the demand within a specified time period of 20s. At this
+instant, a decreased load disturbance of 10% nominal loading ( P ) was
+D1
+applied in area 1 and it is found that load frequency in area 1(F1) has been
+
+130
+increased proportionally at this instant. It is a well - known fact that an increase
+in K will result in a reduced steady state error at the cost of overshoot. The
+P
+overshoot can be reduced by decreasing the value of K, but this will lead to an
+I
+increase in steady state error and settling time. Hence, trade-off among the
+selection of conventional controller parameters has been made. The fixed gain
+values of the TCPS and SMES controllers result in poor transient response over
+the variable gain controller. As a consequence of this, the variations in
+frequency and tie-line power flow could not meet the sudden load changes
+immediately. At the time of 50s, an increased load disturbance of 10% nominal
+loading was applied in area 1. The load frequency of area 1 (F1) is found to be
+decreased accordingly. By this load perturbation, there are negligible variations
+in load frequency of area 2 (F2). The tie-line power flow variations ( P )
+tie1,2
+have been initiated to meet the increased demand. The response of the system
+in this Scenario I is shown in Figures 6.8, 6.9 and 6.10. It is observed that the
+system controlled by the proposed PSO fuzzy logic controller reached the
+steady state very shortly. The proposed PSO fuzzy logic controller has a small
+overshoot and fast settling time when compared with the conventional, GA and
+fuzzy logic controllers.
+Figure 6.8 Changes in F1 when area 1 load changed
+
+131
+Figure 6.9 Changes in F2 when area 1 load changed
+Figure 6.10 Changes in P when area 1 load changed
+tie1,2
+6.4.1.2 Scenario II
+In this scenario, an increased load disturbance in the range of 10%
+nominal loading ( P ) was applied in area 2 at the time of t= 20s and then a
+D2
+sudden release of 10% nominal loading was applied at t = 50s. The frequency
+deviations of both area ( F and F ) and variations in tie-line power flow of
+1 2
+the system are shown in Figures 6.11, 6.12 and 6.13 respectively. The SMES
+present in area 2 restored the system by providing fast response to the
+
+132
+disturbance and variations in frequency. It is also observed that the frequency
+deviations and inter-area tie-line power flow variations are quickly driven to
+steady state by the proposed controller. The proposed controller provides the
+improved performance in control and damping of frequency and tie-line power
+flow variations in a better way than the conventional, GA and fuzzy logic
+controllers.
+Figure 6.11 Changes in F1 when area 2 load changed
+Figure 6.12 Changes in F2 when area 2 load changed
+
+133
+Figure 6.13 Changes in P when area 2 load changed
+tie1,2
+6.4.1.3 Scenario III
+In this scenario, a load disturbance of 10% nominal loading was
+applied at the instant of 20s and 50s in both areas simultaneously. The
+frequency deviations of both areas ( F and F ) and variations in tie-line
+1 2
+power flow of the system are shown in Figures 6.14, 6.15 and 6.16 respectively.
+It can be found that when the load disturbances occur in both areas, the load
+frequencies are heavily disturbed and a large amount of tie-line power flow
+takes place to meet the demand. In all the test conditions, the proposed
+controller provides better dynamic performance as compared to the
+conventional, GA and fuzzy logic controllers.
+
+134
+Figure 6.14 Changes in F1 when both area loads changed
+Figure 6.15 Changes in F2 when both areas load changed
+
+135
+Figure 6.16 Changes in when both area loads changed
+Ptie1,2
+6.4.2 Performance Comparison
+The performance criteria such as peak time, settling time and
+overshoot of area frequencies and tie-line power variations are compared with
+the performance of the conventional, GA and fuzzy logic controllers which are
+detailed further in Table 6.6 for various load conditions.
+
+Table 6.6 Comparison of performance criteria
+Area 1 Frequency Deviations( F ) Area 2 Frequency Deviations( F ) Changes in Ptie1,2( P )
+Input Load 1 2 tie1,2
+Controller Peak Settling Over Peak Settling Peak Settling Over
+Parameters Condition Over shoot(pu)
+Time(s) Time(s) Shoot(pu) Time(s) Time(s) Time(s) Time(s) shoot(pu)
+Nominal Load
+T = 0.0866 Conventional 7 18 0.051 5.4 25.5 0.38 1.0 30.7 0.44
+12
+Bi = 0.545 GA 4.4 14 0.011 4.2 10.8 0.22 1.2 6.4 0.14
+Nominal
+Ri = 2.4 Fuzzy Logic 5 12 0.002 4.7 11.7 0.05 0.3 12.3 0.48
+Load
+Proposed PSO
+4 8 0.001 2.4 8.4 0.04 0.6 9.6 0.23
+Fuzzy Logic
+Scenario I
+T = 0.1039 10% load Conventional 5.2 25.4 0.025 1 10.2 0.042 4.6 17.6 0.034
+12
+Bi = 0.654 Decreased GA 5.1 12.4 0.015 0.4 6.4 0.004 4.1 11.2 0.022
+Ri = 2.88 in area 1 Fuzzy Logic 9.6 13.8 0.002 0.5 5.3 0.007 8.4 13.8 0.003
+Proposed PSO 6.3 7.4 0.001 0.2 3.2 0.002 6.3 8.6 0.001
+Fuzzy Logic
+T = 0.0629 10% load Conventional 2.8 19.5 0.032 3.4 10.6 0.023 3.5 18.3 0.043
+12
+Bi = 0.436 Increased GA 2.6 15.4 0.028 2.6 8.4 0.011 3.1 13.4 0.034
+Ri = 1.92 in area 1 Fuzzy Logic 8.3 12.6 0.001 1.2 4.7 0.003 8.4 11.2 0.003
+Proposed PSO 5.2 8.2 0.001 0.8 3.1 0.001 5.8 8.3 0.002
+Fuzzy Logic
+Scenario II
+T = 0.1039 10% load Conventional 6.8 18.5 0.085 7.5 18.5 0.000 8.6 19.5 0.001
+12
+Bi = 0.654 Decreased GA 2.4 13.2 0.058 4.2 9.4 0.002 5.4 7.2 0.002
+Ri = 2.88 in area 2 Fuzzy Logic 4.8 10.5 0.052 5.6 6.6 0.002 4.2 11.3 0.005
+Proposed PSO 1.3 8.2 0.002 3.6 5.2 0.001 2.5 8.4 0.004
+Fuzzy Logic
+61
+31
+3
+6
+
+Table 6.6 Comparison of performance criteria (continued)
+Area 1 Frequency Deviations( F ) Area 2 Frequency Deviations( F ) Changes in Ptie1,2( P )
+Input Load 1 2 tie1,2
+Controller Peak Settling Over Peak Settling Peak Settling Over
+Parameters Condition Over shoot(pu)
+Time (s) Time (s) Shoot(pu) Time(s) Time(s) Time(s) Time(s) shoot(pu)
+T = 0.0629 10% load Conventional 9.3 20.4 0.000 8.2 16.4 0.004 8.6 20.3 0.001
+12
+Bi = 0.436 Increased GA 5.6 12.3 0.002 4.6 7.8 0.002 4.2 15.4 0.001
+Ri = 1.92 in area 2 Fuzzy Logic 7.5 10.6 0.003 5.3 9.4 0.006 3.6 11.7 0.004
+Proposed PSO 5.3 9.4 0.002 4.2 5.3 0.002 3.4 7.2 0.002
+Fuzzy Logic
+Scenario III
+T = 0.12124 10% load Conventional 4.1 21.3 0.114 5.4 18.4 0.005 4.2 23.6 0.163
+12
+Bi = 0.763 Decreased GA 4.4 14.7 0.054 7.8 12.2 0.001 6.2 17.4 0.004
+Ri = 3.36 in both area Fuzzy Logic 8. 6 11.8 0.002 7.2 9.3 0.001 4.5 9.7 0.002
+Proposed PSO 6.3 7.2 0.001 3.6 5.1 0.001 4.3 6.5 0.001
+Fuzzy Logic
+T = 0.0519 10% load Conventional 4.1 23.4 0.124 4.5 18.7 0.046 4.5 22.5 0.112
+12
+Bi = 0.327 Increased GA 4.3 16.3 0.045 7.2 13.4 0.001 5.4 13.5 0.042
+Ri = 1.44 in both area Fuzzy Logic 8.4 18.2 0.002 5.7 11.2 0.002 5.2 11.3 0.002
+Proposed PSO 6.3 8.3 0.001 4.3 6.6 0.001 4.6 7.4 0.001
+Fuzzy Logic
+711
+33
+7
+
+138
+This comparative analysis shows that the performance criteria of F
+1,
+ F and P obtained by the PSO Fuzzy Logic Controller is better than that
+2 tie1,2
+of conventional, GA and Fuzzy logic controllers at various load conditions.
+This analysis also reveals that the proposed control strategy has outperformed
+with robustness in performance, for handling the parameter variations (20-
+40%) and load disturbances that are applied in the system. The simulation
+results show that the deviations of load frequencies and the tie-line power flow
+changes are reduced by 50% and 20% respectively than those of the
+conventional, GA and fuzzy logic controllers.
+It can also be found that the output feedback controller with the
+presence of TCPS and SMES in power system provides better dynamic
+response with relatively small peak overshoot, fast settling time and peak time
+with zero steady state error when compared to the power system without TCPS
+and SMES. The effective performance of the system with TCPS and SMES unit
+under all scenarios has been compared with the performance of the system
+without the presence of TCPS and SMES units and is presented in Table 6.7.
+Table 6.7 Comparison of FACTS devices performance
+Description Settling Time T (s) Peak Time T (s) Overshoot (pu)
+s p
+ F F P F F P F F P
+1 2 tie1,2 1 2 tie1,2 1 2 tie1,2
+Nominal Load
+Without TCPS and SMES 34.5 35.2 33.4 27.6 28.2 29.4 0.462 0.532 0.843
+With TCPS only 20.3 21.1 21.6 15.3 13.5 15.2 0.054 0.121 0.256
+With TCPS and SMES 8.2 8.4 7.6 4.1 2.4 0.3 0.003 0.042 0.234
+Scenario I (10% Increased load in area 1)
+Without TCPS and SMES 44.7 38.5 47.2 31.2 25.4 32.5 0.765 0.421 0.655
+With TCPS only 22.4 24.5 35.2 7.4 9.4 9.5 0.045 0.032 0.042
+With TCPS and SMES 8.2. 3.1 8.3 5.2 5.8 5.8 0.002 0.001 0.002
+Scenario II (10% Increased load in area 2)
+Without TCPS and SMES 43.2 36.4 48.7 22.4 28.2 29.5 0.433 0.525 0.467
+With TCPS only 16.5 15.7 16.2 8.7 12.3 15.2 0.034 0.112 0.165
+With TCPS and SMES 8.4 5.2 8.4 1.3 3.6 2.5 0.002 0.001 0.004
+Scenario III (10% Increased load in both areas)
+Without TCPS and SMES 56.5 58.7 57.4 42.6 43.2 46.7 0.543 0.412 0.473
+With TCPS only 26.3 28.4 28.7 10.4 8.8 10.6 0.125 0.034 0.142
+With TCPS and SMES 8.3 6.6 7.4 6.3 4.3 4.6 0.002 0.002 0.001
+
+139
+The quantitative comparison of settling time of area 1 frequency
+variations under all scenarios is presented in Figure 6.17.
+WITHOUT TCPS&SMES WITH TCPS ONLY WITH TCPS &SMES
+60 56.5
+s
+5n i 0 44.7 43.2
+e
+m
+4i0
+T
+g
+3n0 26.3
+i
+l t 22.4
+t
+e
+2S0 16.5
+8.2 8.4 8.3
+10
+0
+Scenario I Scenario II Scenario III
+Figure 6.17 Comparison chart for settling time ( F )
+1
+The quantitative comparison of overshoot that occurs in area 1
+frequency variations under all scenarios is presented in Figure 6.18.
+WITHOUT TCPS&SMES WITH TCPS ONLY WITH TCPS&SMES
+1.2
+0.765
+u1
+.
+p 0.543
+n
+0i .8 0.433
+t
+o
+o
+0h.6 0.12
+s
+0.045
+r
+e
+0v.4 0.034
+O
+0.005
+0.2 0.002 0.002
+0
+Scenario I Scenario II Scenario III
+Figure 6.18 Comparison chart for overshoot ( F )
+1
+
+140
+The performance index values (J) for different controllers are
+evaluated using Equation (6.8) and are reported in Table 6.8. According to the
+statistical analysis, it is found that the proposed PSO - scaled fuzzy logic
+approach has the least performance index value in all the test scenarios
+considered.
+Table 6.8 Comparison of performance index values
+Performance Index Values (ITAE)
+Control Strategy Nominal Scenario Scenario Scenario
+Load I II III
+Conventional 0.524 0.7832 1.165 2.523
+GA 0.012 0.0056 0.071 0.053
+Fuzzy Logic 0.0042 0.0012 0.004 0.026
+PSO Fuzzy Logic 0.0007 0.0004 0.0003 0.0054
+The proposed control strategy provides improved performance as
+compared to the existing GA based integral controller (Praghnesh et al 2010).
+In the existing work, the impact of load disturbance in a two-area
+interconnected hydrothermal power system in the presence of TCPS and
+capacitive energy storage (CES) devices were analyzed. The performance
+measures such as settling time, undershoot and overshoot of the proposed
+control approach has been compared with the existing GA based approach
+(Praghnesh et al 2010) on various control strategies under load perturbations
+applied in area 1. The comparison results are presented in Table 6.9.
+
+141
+Table 6.9 Performance measures of GA and PSO Fuzzy Logic
+Settling time Undershoot Overshoot
+Control Strategy Algorithm (s) (pu) (pu)
+ F P F P F P
+1 tie1,2 1 tie1,2 1 tie1,2
+Integral GA 19.9 26.4 0.0493 0.0022 0.0213 0.00584
+Integral -TCPS GA 15.7 19.4 0.0355 0.0018 0.0206 0.00069
+Integral -CES GA 9.7 14.1 0.0229 0.0012 0.0019 0.00022
+Proposed PI-TCPS- PSO Fuzzy
+8.2 8.3 0.0003 0.0002 0.0002 0.00214
+SMES Logic
+From Table 6.9, it is evident that the proposed control strategy
+provides improved transient response under varying load conditions.
+The performance of single source multi area system (SSMA) with the
+presence of PI, TCPS and SMES controllers has been compared under the
+application of PSO, GRMOGA and PSO fuzzy logic algorithm. The
+comparison is made by comparing the values of objective function (ITAE)
+obtained by Equation (6.8) by the application of PSO and the values obtained
+by the application of PSO - scaled fuzzy logic and GRMOGA in a single source
+multi area system. To justify the selection of ITAE as performance index, the
+objective function (J) has also been evaluated by Equation (5.7) which
+represents the ISE value. The values are furnished in Table 6.10.
+Table 6.10 Performance index value of single source multi area system
+Technique Controller ITAE ISE
+PSO PI, TCPS &SMES 0.0425 0.1412
+GRMOGA PI, TCPS &SMES 0.0117 0.1086
+PSO Fuzzy logic PI, TCPS &SMES 0.0036 0.0275
+
+142
+The performance index value (J) of multi source multi area (MSMA)
+system has been evaluated by Equations (5.7) and (6.8) in the presence of PI,
+TCPS and SMES controller and is presented in Table 6.11.
+Table 6.11 Performance index value of multi source multi area system
+Technique Controller ITAE ISE
+PSO PI, TCPS & SMES 0.0537 0.1021
+GRMOGA PI, TCPS & SMES 0.0105 0.0142
+PSO Fuzzy logic PI, TCPS & SMES 0.0054 0.00865
+The comparison made between various controllers based on their
+performance indices values are furnished as bar chart in Figure 6.19.
+PSO GRMOGA PSO Fuzzylogic
+0.1 0.1021
+0).09
+J
+(
+0 x.08
+e
+0d.07
+n
+i
+0 .06
+e
+c
+0n.05 0.0537
+a
+m
+0.04
+r
+o
+0f.03 0.0142
+r
+0 e P.02 0.0105
+0.00865
+0.0054
+0.01
+0
+ITAE ISE
+Figure 6.19 Comparison chart for various controllers: Performance
+index values
+From the robustness analysis made from simulation results and the
+comparison study made among various control strategy in terms of
+performance indices, it can be proved that the proposed PSO - scaled fuzzy
+logic controller enhances the transient and dynamic performance of SSMA
+
+143
+hydrothermal system and MSMA hydrothermal system. The steady state error
+values are also reduced in both the systems.
+6.5 CONCLUSION
+In this chapter, PI controller has been used as a secondary controller
+in a multi source multi -area hydrothermal power system. TCPS is connected
+in series with the tie-line. This improves the tie-line power flow control by
+controlling its phase angle. To improve the stability of the system, SMES in
+connected with heavy loaded area and acts as a frequency stabilizer due to its
+fast charging and discharging capabilities. The conventional PI controller
+parameters are tuned by ZN method. The optimal gain values of the PI, TCPS
+and SMES controllers are obtained by the implementation of Genetic
+Algorithm while considering the ITAE as performance index. The variable gain
+values of the secondary controllers are also obtained by Fuzzy logic controller.
+To enhance the dynamic performance of the system, the optimum membership
+function boundaries of fuzzy logic controller were selected by the application
+of PSO. The simulation model of the system has been developed in
+Matlab/Simulink 7.1. The PI, TCPS and SMES controller parameter values
+were obtained by various methods and are adopted in the Simulink model of
+the system. The performance measures such as the settling time, peak time and
+maximum overshoot and undershoot are being observed from the simulation
+results. To show the robust performance of the proposed PSO - scaled fuzzy
+logic controller, the system parameters are changed by 20% and 40% from their
+normal value and load disturbances are applied in different test conditions.
+To ensure the effective performance of the proposed approach, a
+comparative study was made among the conventional, GA, fuzzy logic and
+PSO fuzzy logic controllers. The obtained simulation results demonstrate the
+efficiency of the proposed design approach in terms of improved dynamic
+performance and robustness of the system under disturbance conditions. To
+
+144
+show the effectiveness of the proposed control strategy, the PSO - scaled fuzzy
+logic controller has also been applied in a single source multi-area system and
+the performance index values are compared with MSMA system. In both
+SSMA and MSMA hydrothermal systems with PI controller as a secondary
+controller, TCPS as tie-line power flow controller and SMES as frequency
+stabilizer have been adopted. This arrangement improves the frequency
+response of the system under disturbance condition. Hence the system can
+easily handle the unexpected load applied or removed conditions as compared
+to the conventional and fixed gain optimal controllers. From the simulation
+results it is evident that the variable gain controller yields the improved
+transient and dynamic response in both SSMA and MSMA hydrothermal
+systems.

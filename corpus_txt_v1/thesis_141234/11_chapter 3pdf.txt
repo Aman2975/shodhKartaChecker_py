@@ -1,0 +1,1043 @@
+41
+CHAPTER 3
+IMPLEMENTATION OF PROPOSED TECHNIQUES FOR
+REACTIVE POWER OPTIMIZATION BASED ON IPSO
+3.1 INTRODUCTION
+In this chapter, the implementation of Improved Particle Swarm
+Optimization (IPSO) is used in solving the Reactive Power Optimization
+(RPO) problem. In this new algorithm, the particles were made to perform
+studies not only on itself and the best one but also from every other individual
+particle considered in the system. Because of the enhanced study, the
+opportunity to find the global best solution is improved and also the time for
+convergence is reduced. The feasibility of the proposed method is
+demonstrated and results are compared with classical PSO. The
+implementations of IPSO were carried on Ward-Hale 6 bus system, IEEE 14
+bus system and IEEE 30 bus system for obtaining solution to the reactive
+power optimization and the results are found predominant when compared
+with classical PSO.
+The purpose of Reactive Power Optimization and Voltage Control
+focuses to improve the voltage stability in the system and to optimize system
+losses. Keeping the voltage security in concern, power systems are provided
+with a lot of voltage controlling devices such as generators, tap changing
+transformers, shunt capacitors/reactors, synchronous condensers, and static
+VAR compensators etc. Either by the variation of load or by the variation of
+network configuration, a real time control employing those controlling
+devices is required to alleviate the problems that cannot be solved exactly.
+
+42
+For the problems based on voltage control, Linear Programming (LP)
+utilizes linear models to attain an objective function and constraints to
+formulate the problem. The LP results may not represent the optimal solution
+for inherently nonlinear objective functions, as it involves tedious
+computational process. Heuristic algorithms such as Genetic Algorithm (GA)
+have been proposed for solving the Reactive Power Optimization problem.
+The anticipated convergence of GA degrades its performance and
+reduces search capability. Recently, Eberhart and Kennedy in 1995, being
+inspired by social behaviour of bird flocking and fish schooling framed a new
+population based stochastic optimization algorithm, called Particle Swarm
+Optimization (PSO). Both the evolutionary computational technique GA and
+PSO are shares similarities (Kennedy et al 2001). The system is initialized
+with a population of random solutions and searches for optimum by updating
+generations. In PSO, the potential solution called particles fly through the
+problem space following current optimum particles. Compared to GA, PSO is
+easy to implement and there are few parameters to adjust.
+The improvements on PSO were made by many since the inception of
+the algorithm and still many advancements of PSO are still being carried.
+Among those advancements, Y.Shi s proposal of an extra 'inertia weight' term
+which is used to scale down a particle's velocity over iterations and M.Clerc s
+idea of introducing a constriction factor in which the entire right hand side of
+the formula is weighted by a coefficient were found promising in attaining
+global solution as it allows infinite number of ways in which the balance
+between exploration and convergence can be controlled. Later Nuno Fonseca
+proposes an evolutionary PSO, where solution characteristics are mutated and
+passed on to the following generations by the action of a selective
+mechanism.
+
+43
+The classical PSO is able to handle only continuous controls.
+The method can be easily extended to handle discrete controls (Kennedy et al
+2001). The present paper describes an Improved PSO algorithm and its
+application to RPO problem considering both continuous and discrete
+controls. The continuous controls handled are generator reactive powers and
+generator voltage magnitudes. The discrete controls modelled are transformer
+tap settings and reactive power compensation equipment.
+3.2 PARTICLE SWARM OPTIMIZATION
+Particle Swarm Optimization is one among the evolutionary
+computation techniques. The method has been developed through simplified
+social models. The method is based on research on swarms such as fish
+schooling and bird flocking as mentioned earlier. It is based on the simple
+concept. Therefore, the computation time is short and it requires little memory
+(Kennedy et al 2001). It was originally developed for nonlinear optimization
+problems with continuous variables. However it is easily expanded to treat
+problems with discrete variables. Therefore it is applicable to Mixed Integer
+Non Linear Optimization (MINLP) problems with both continuous and
+discrete variables. The feature is suitable for ORPC problem because
+practically efficient methods have not been developed for nonlinear problems
+with both continuous and discrete variables. The above feature allows PSO to
+handle the ORPC problem and requires less computation time.
+Figure 3.1 Bird Flock Social Behavoiur
+
+44
+According to the research results for bird flocking, birds find food by
+flocking (not by each individual). It leads to the assumption that information
+is shared, in flocking. According to observation of behaviour of human
+groups, behaviour of each individual is also based on behaviour patterns
+authorized, to the groups such as customs and, other behaviour patterns
+according to the experience by each individual. This assumption is a basic
+concept of PSO. It is basically developed through simulation of bird flocking
+in two-dimension space. The position of each particle is presented by XY-axis
+position and the velocity is expressed, by vx (velocity of X-axis) and vy
+(velocity of Y-axis). Modifications of the particle position are realized by the
+position and velocity. Figure 3.1 shows the social behaviour of bird flock.
+Initialization and Termination
+Initialization consists of choosing swarm size, choosing particle
+positions randomly in the search space, where appropriate, and choosing
+random velocities. Even at this stage of the algorithm there are unresolved
+issues. There is controversy concerning an alleged origin seeking bias in PSO
+whereby problems with a global optimum near the origin would be easier and
+concerning the tendency of PSO to converge to optima lying within the
+initialization region if this is smaller than the search space.
+Although the termination criteria (usually acceptable error and total
+number of function evaluations) are part of the problem definition, PSO can
+suffer, in some circumstances, from premature convergence and a slow-down
+of the swarm as it approaches optima. This situation arises when the swarm is
+to one side of the optimum and is moving as a coordinated body down the
+function gradient.
+
+45
+Particle Selection, Movement and Evaluation
+In standard PSO, each particle is selected for updating in turn.
+A complete iteration corresponds to a single position update of each particle.
+However, in a more general swarm model, particles could be chosen at
+random or according to a selection scheme perhaps similar to parent selection
+in evolutionary computation. For example, better performing particles could
+be updated more frequently than others. Also, a particle might be given a
+number of iterations in which to adapt to a new attractor configuration. Or,
+perhaps, resources could be concentrated on badly performing particles, in
+order to improve the population as a whole. More research is needed to clarify
+these issues.
+Both in the classical velocity-dependent PSOs and bare-bone type of
+PSOs, a distinction is made between the memory of the best particle in the
+neighbourhood and the particle s own memory. FIPS blurs this distinction by
+equally weighting the memories of all particles in the neighborhood. However,
+clearly there are many opportunities for generalization. For example, the
+weighting given to each informer could be proportional to its fitness, or a
+ranking scheme could be employed.
+There has been much exploration of particle dynamics, with many PSO
+variants borrowing from the rich range of particle interactions in physical systems.
+For example, researchers have explored the use of spherical particles, inter-particle
+repulsive forces, sliding (rather than flying) particles, and quantum effects.
+However, many other types of physical interactions remain unexplored. Also,
+whilst it does seem that the inclusion of randomness in the form of random force
+parameters, or sampling from a distribution, is useful, it is not known if
+stochasticity is strictly necessary for good performance. However, so far a
+completely deterministic algorithm has eluded researchers.
+
+46
+Finally, occasionally particles may move to regions at very large
+distances from the main swarm or even outside the search space. There are
+alternative actions to deal with outliers, one of which is not evaluating the
+particle. There are other alternatives (e.g., moving the particle to the edge of
+the space or re-initialization), but there is controversy as to which method is
+best, and much more research is needed on this topic.
+Memory Selection and Update
+In a PSO, each particle has an associated private memory its own
+personal best. However, there is no need to require that each particle owns a
+specific portion of the PSO s memory. It is possible to imagine schemes
+where the size of PSO s memory is different from the population size. Also,
+each particle, in standard PSO, is informed by the same set of particles (its
+neighborhood). Since this neighborhood is fixed, the PSO memories
+themselves are part of a permanent social network. Once more this idea can
+be generalized. The memory network might adapt to take into account the
+performance of a particular memory, a subset of particles, and/or the swarm
+as a whole. Some of these dynamic adaptations of the memory population and
+of the sub-population as seen by a particle have been explored in Clerc s
+Tribes (2006). Other adaptations have been explored in a multi-swarm
+formulation (Blackwell 2007). However, far too little is known about the
+behaviour of these adaptations.
+Another deep issue in PSO concerns the very importance of particle
+movement. Perhaps the important aspect of PSO is the information flow into
+and out from the memories, rather than the details of how particles actually
+move to new positions. This issue will need to be clarified in future research.
+
+47
+Adaptation
+Current forms of swarm adaptations include addition and removal of
+particles and tuning of any of the PSO s parameters. A worthy goal of PSO
+research is to find the completely adapting, parameter-free optimizer.
+For example, a multitude of swarms could run on a given problem, each one
+with different parameters, numbers of particles, informer topologies etc.
+The swarms could breed and produce progeny, as in an evolutionary
+algorithm, with survival of the better optimizers for the current problem.
+Alternatively one could use a series of sequential trials with parameter tuning
+between each trial. However, the number of function evaluations of such
+schemes would be very high. More research is needed to establish if PSO self-
+adaptation can be obtained with efficiency, ease of use, and simplicity of
+implementation.
+Simplifications
+Another school of thought is that PSO should be simplified as much as
+possible without impairing its performance; a general concept often referred
+to Asoccam's razor. Simplifying PSO was originally suggested by Kennedy
+and has been studied more extensively, where it appeared that optimization
+performance was improved, and the parameters were easier to tune and they
+performed more consistently across different optimization problems.
+Another argument in favour of simplifying PSO is that metaheuristic
+can only have their efficacy demonstrated empirically by doing computational
+experiments on a finite number of optimization problems. A good example of
+this presented a promising variant of a genetic algorithm but it was later found
+to be defective as it was strongly biased in its optimization search towards
+similar values for different dimensions in the search space, which happened to
+be the optimum of the benchmark problems considered.
+
+48
+3.2.1 Multi Objective Optimization
+Multi-objective optimization also known as multi-criteria or multi-
+attribute optimization is the process of simultaneously optimizing two or more
+conflicting objectives subject to certain constraints. Maximizing profit and
+minimizing the cost of a product; maximizing performance and minimizing
+fuel consumption of a vehicle; and minimizing weight while maximizing the
+strength of a particular component are examples of multi-objective
+optimization problems.
+The PSO equations work on real numbers, a commonly used method to
+solve discrete problems is to map the discrete search space to a continuous
+domain, to apply a classical PSO, and then to de map the result. Such a mapping
+can be very simple or more sophisticated. However, it can be noted that the
+equations of movement make use of operators that perform four actions:
+ Computing the difference of two positions.
+ Multiplying a velocity by a numerical coefficient
+ Adding two velocities
+ Applying a velocity to a position
+Usually a position and a velocity are represented by n real numbers,
+and these operators are simply -, *, +, and again +. But all these mathematical
+objects can be defined in a completely different way, in order to cope with
+binary problems (or more generally discrete ones), or even combinatorial
+ones. One approach is to redefine the operators based on sets
+PSO procedures based, on the above concept can be described as
+follows. Bird flocking optimizes a certain objective function (Subbaraj et al
+2010). Each particle knows its best value so far (pbest) and its XY position.
+Moreover, each particle knows the best value in the group (gbest) among
+
+49
+pbest s. Each particle tries to modify its position using the current velocity
+and the distance from pbest and gbest. The modification can be represented
+by the concept of velocity (Selvakumar et al 2007).
+Velocity of each particle can be modified by the following equation
+( ) ( )
+where,
+current velocity of the particle i at iteration k
+modified velocity of particle
+, random numbers between 0 and 1
+current position of particle i at iteration k
+pbest of particle
+gbest of the group
+weight function for velocity of particle
+weight coefficients for each term
+Using the above equation a certain velocity that gradually gets close to
+pbest and gbest can be calculated. The current position (search point in the
+solution space) can be modified by the following equation
+Discrete variables can be handled in Equation (3.1) and Equation (3.2)
+with little modification; discrete numbers can be used to express the current
+position and velocity. If the Discrete numbers is used in Equation (3.1) the
+whole calculation on the right hand side of Equation (3.1) is discredited to the
+existing discrete number, both continuous and, discrete numbers can be
+handled, in the algorithm with no inconsistency (Yokoyamaj et al 1993).
+This search procedure is called as Classical Particle Swarm Optimization.
+
+50
+3.2.2 Features of the Search Process
+PSO utilizes several searching points like Genetic Algorithm (GA) and
+the searching points gradually get close to the optimal point using their pbest
+and the gbest. The RHS of Equation (3.1) consists of three terms, the first
+term is the inertia velocity of particle, which reflects the memory behaviour of
+particle, the second and third parts are utilized to change the velocity of the
+particle, without the second and third terms, the agent will keep on flying in
+the same direction until it hits the boundary. It tries to explore new areas and
+therefore, the first term is corresponding to diversification in the search
+procedure. The second part is cognition part, which represents the private
+thinking of the particle itself. The third part is the social part, which shows the
+particles behaviour stem from experience of other particles in the population.
+Figure 3.2 Searching Mechanism of PSO
+Figure 3.2 Searching Mechanism of PSO
+The particles find the optimal solution by cooperation and competition
+among the particles. There is no inconsistency in searching procedures even if
+continuous and discrete variables are utilized with continuous axes and grids
+for XY positions and velocities. Figure 3.2 shows the concept of the searching
+mechanism of PSO using the modified velocity.
+
+51
+Figure 3.3 Flowchart of PSO
+3. 3 CHARACTERISTICS OF IMPROVED PSO
+In the classical PSO, particle updates its velocity and position only
+according to its own best position (pbest) and the best of the groups (gbest).
+During the searching process, (Shi et al 1998) most particles contract quickly
+to a certain specific position. If it is a local minimum, then it is not easy for
+the particle to escape from it. Research shows that, in the initial stages the
+particles converge very quickly, however, as the iteration goes on, particles
+become very similar and almost have no ability to explore new areas.
+noitareti
+mumixam
+litnu
+pooL
+Start
+For each particle s position (p) evaluate fitness
+If fitness p better than fitness pbest then pbest = p
+Set best of pbests as gbest
+Update particle s position and velocity
+Give gbest, as optimal solution
+tsuahxe
+selcitrap
+lla
+litnu
+pooL
+Initialize Particle s position and velocity randomly
+Stop
+
+52
+The reason for this phenomenon is that particle doesn't consider the
+information of other particles except its own and the best one. The algorithm
+can only explore areas near the best particle in detail, but cannot explore other
+areas adequately.
+In classical PSO algorithm as formulated in Equation (3.1), a particle
+updates its velocity according to two randomly generated, parameters r and
+1
+r , which are independent. Therefore, there are cases where the two random
+2
+parameters are either too large are too small. In the former case the particle is
+moved too far away from the local optima and in the latter case the
+convergence speed of the algorithm is reduced (Hirotaka Yoshida et al 2000).
+In the proposed Improved PSO (IPSO), the particle learns not only
+from the best position of its own and best position of the group, but also from
+the neighbouring particles whose fitness is greater than the fitness of the
+current particle. The random particle movement is not independent of the
+local and global best particles, but its movement is related to the best particles
+movement in order to reach the global best solution quickly. The selection
+policy is given as follows:
+In the iteration, pr is a randomly generated particle between i and
+maximum number of particles, whose fitness is greater than fitness of current
+particle. Also pr should not be greater than fitness of current particle. Use
+Equation (3.2) to update the particle velocity, if not set c3 = 0. The velocity of
+the particle in IPSO is given by Equation (3.3)
+( )
+( ) ( )
+
+53
+where,
+randomly generated particle between 1 and maximum no. of
+particles
+, random numbers between 0 and 1
+weight function for velocity of particle
+Another variant of IPSO can be obtained using Equation (3.4) for
+particle velocity updates. As shown in (Ho et al 2005), PSO permits only
+those changes to particle positions that result in some improvement; there is
+no need for a term corresponding to pbesti.
+( ) ( )
+3.3.1 IPSO Algorithm
+The IPSO algorithm can be described as follows:
+Step1: Initialize learning factors c1, c2, c3, inertia weight w and MaxGen.
+Step2: Generate randomly the values of MaxGen, inertia weight w, and
+learning factors c1to c3.
+Step3: Generate the population of particles randomly within the minimum and
+maximum limits of the variables.
+Step4: Initialize the initial velocities of particles randomly clamped to the
+range [-vmax to +vmax] randomly.
+Step5: Calculate the fitness of each particle.
+Step6: Pick up a random particle pr, from I to number of particles, which is
+not similar to pbest or gbest particle whose fitness is better that that of
+current particle.
+
+54
+Step7: Update each particles velocity according to the policy above step 3 or
+step 4.
+Step8: Calculate each particle s new fitness; if it is better than previous pbesti,
+the current value is set to be pbesti. If the pbesti is better than gbest,
+the value is set to be gbest.
+Step9: Gen = Gen+1;
+Step10: If the number of generations is more than or equal to MaxGen then go
+to step 11, otherwise go to step 4.
+Step11: The position recorded in gbest is the optimal solution.
+The reason for this type of procedure is that particle doesn't consider
+the information of other particles except its own and the best one (Valle et al
+2008). The algorithm can only explore areas near the best particle in detail,
+but cannot explore other areas adequately. Figure 3.4 shows the flow chart of
+IPSO algorithm.
+3.4 FORMULATION OF RPO USING IPSO
+In order to use IPSO algorithm to solve the RPO problem, the
+objective function is transformed as
+The real power loss is expressed as a function of voltages at all the
+buses. For calculation of real power losses Fast Decoupled load flow solution
+is used. The IPSO algorithm takes the base case Load Flow solution as the
+initial stage of the system and assumes the decoupling between the active
+power, voltage magnitudes and reactive power, voltage angles. Therefore the
+bus voltage angles remain constant throughout.
+
+55
+Start
+Initialization of velocity & place of particles
+Initialization of pbest and gbest
+The evaluation of particles
+A
+Velocity updating
+Place updating
+Yes
+If Fitness value is
+better than pbest
+Select a particle from a particles No
+reserve to substitute the particle
+Set it as the new pbest
+If Fit the condition of
+substitution
+No
+Yes
+If Fitness value is better
+than gbest
+Yes
+No
+Set it as the new gbest
+No
+Stop? A
+Yes
+Stop
+Figure 3.4 Flowchart for IPSO algorithm
+
+56
+The following control variables are considered:
+ Generator reactive powers.
+ Generator voltage magnitudes.
+Of the above controls considered, the generator reactive powers and
+voltage magnitudes are considered as continuous, whereas the tap settings of
+transformers and shunt reactive sources are considered as discrete controls.
+So, the particles position vector is given by Equation (3.6)
+where,
+no. of generator buses
+no. of tap settings
+no. of shunt reactive sources
+The steps using IPSO to solve RPO problem is as follows:
+ Particles initialization - The particles are initialized to random values
+within their operating limits.
+ The particle represents the continuous and discrete control variables.
+Using these variables the load flow solution (equality constraints) is
+obtained and using the converged voltages, obtains the real and
+reactive power. Otherwise go to next particle.
+ Obtain the fitness of each particle and obtain the local and global best
+particles.
+ Check the load bus voltage limits.
+ Update the particle velocities using Equation (3.3) or Equation (3.4)
+and the position of particles. Repeat until MaxGen are reached.
+
+57
+Start
+Initialize the bus voltage and angle 
+Enter y bus matrix of the system
+Enter number of generations (n)
+i = 0
+NO
+If
+B C
+i < n
+YES
+Random generation and random selection of pr
+CV = wi vi +c1 r1 (pi xi) +c2 r2(pg xi )+ c3*
+i
+(1-r1)*(1-r2)*(pr- xi)
+V = V + CV
+i i
+Print voltage value
+Calculate real and reactive power
+A
+Figure 3.5 (Continued)
+
+58
+A
+Print real and reactive
+power value
+P of each bus
+loss
+P of t otal system
+loss
+B Print P
+loss
+C
+P = P
+MAX L
+i = 0
+NO
+i < n
+YES
+Print P
+MAX
+value
+IF
+P [i] < P
+L MAX
+NO
+Stop
+YES
+P = P
+M IN L
+Figure 3.5 Flowchart for RPO using IPSO algorithm
+
+59
+3.5 EXPERIMENTAL RESULTS
+Reactive power optimization is a complex combinational optimization
+problem. A new method based on IPSO is presented to solve this RPO
+problem. With a variety of constraints, evaluating the fitness of a set of initial
+solutions, choose the individuals which has the high evaluation value for the
+next iteration, and finally, to the trend of optimization.
+The optimization objective is to minimize the real power loss in the
+network and maintain the voltage profile, while satisfying all power system
+operation constraints. The proposed method has been applied to Ward-Hale 6
+bus system, IEEE 14 bus system and IEEE 30 bus system. The results
+obtained using Improved PSO and compared with other optimization
+methods. The two random parameters (rl, r2) not completely independent of
+each other, the convergence speed of the algorithm are improved.
+Ward-Hale 6 Bus System
+The basic idea for the RPO method is demonstrated using the
+Ward-Hale 6 bus system the sample system. The following control variables
+have been considered for the studies on the 6 bus system. The tap settings on
+both transformers, Voltages of generators at Buses 1 and 2, VAR s of shunt
+capacitors at Buses 6 and 4.
+The reactive power controlling devices are set to minimize the system
+real power losses and maintain the dependent variables within their limits.
+The limits on variables are furnished in Table 3.1. The Improved PSO is now
+used to solve the RPO problem to Ward-Hale 6 bus system. The results
+obtained using Improved PSO are compared with classical PSO, GA
+
+60
+(Zhang et al 1998) and Fuzzy approaches (Abdul et al 1992). With the new
+velocity Equation (3.3) or Equation (3.4) the IPSO gives optimized loss and
+controls with better convergence characteristic.
+Table 3.1 Limits on the variables for the 6 Bus System
+Bus No. Vmin Vmax Qmin Qmax
+1 1.00 1.10 -0.2 1.0
+2 1.10 1.15 -0.2 1.0
+3 0.90 1.00 - -
+4 0.90 1.05 0.0 0.05
+5 0.90 1.05 - -
+6 0.90 1.05 0.0 0.055
+Table 3.2 shows the comparison of best control variables settings for 6
+bus system. Figure 3.6 shows the voltage profile comparison of Classical PSO
+and Improved PSO of 6 bus system. In Improved PSO the weight functions
+and weight coefficients considered are same as Classical PSO. The Comparison
+of Power Loss (MW) of PSO and proposed IPSO for 6 bus system are
+postulated in Table 3.3.
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 2 3 4 5 6
+Figure 3.6 Voltage profile comparison of PSO and IPSO for 6 Bus System
+)u.p(
+eliforP
+egatloV
+PSO
+IPSO
+Bus Number
+
+61
+Table 3.2 Best control variables settings for 6 Bus System
+Control Base Fuzzy Genetic Classical Improved
+Variable Case System Algorithm PSO PSO
+V 1.10 1.10 1.10 1.07 1.02
+1
+V 1.15 1.15 1.15 1.12 1.05
+2
+V 1.0 1.01 0.98 0.97 1.00
+3
+V 1.0 1.01 0.99 1.01 1.02
+4
+V 1.0 1.01 1.01 1.00 1.00
+5
+V 1.0 1.00 1.02 0.95 0.97
+6
+Q 1.0 0.353 0.423 0.192 0.934
+1
+Q 1.0 0.194 0.378 0.601 0.598
+2
+Q 0.5 0.05 0.05 0.05 0.05
+4
+Q 0.55 0.055 0.055 0.055 0.055
+6
+T 1.0 0.98 0.9 0.9 0.9
+65
+T 1.0 0.99 0.9 0.9 0.9
+43
+8.93000 8.77835 8.77004 8.17452 8.10955
+Ploss
+(Abdul et (Abdul et al (Zhang et al (Mahadevan (Proposed
+(MW)
+al 1992) 1992) 1998) et al 2010) method 1)
+9.5
+9
+8.5
+8
+1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77
+Figure 3.7 Power Loss convergence characteristics of PSO and IPSO
+for 6 Bus System
+)WM(
+ssolP PSO
+IPSO
+Iterations
+
+62
+Table 3.3 Comparison of Power Loss (MW) of PSO and IPSO for 6 Bus
+System
+Iteration PSO IPSO Iteration PSO IPSO
+1 9.04965 8.86492 39 8.53168 8.36205
+2 9.03618 8.84751 40 8.52595 8.35009
+3 9.02457 8.82944 41 8.51706 8.34178
+4 9.01015 8.81857 42 8.50665 8.33954
+5 8.98547 8.81009 43 8.49004 8.32469
+6 8.97134 8.80748 44 8.47685 8.31113
+7 8.95689 8.80004 45 8.46244 8.30066
+8 8.94031 8.79950 46 8.45071 8.29689
+9 8.92948 8.79177 47 8.43997 8.28340
+10 8.91623 8.77233 48 8.42548 8.26988
+11 8.90105 8.75904 49 8.41622 8.25061
+12 8.89587 8.74618 50 8.40400 8.23997
+13 8.88004 8.73300 51 8.39376 8.22104
+14 8.87195 8.71388 52 8.38169 8.21300
+15 8.85376 8.69728 53 8.37452 8.20404
+16 8.84008 8.68660 54 8.35927 8.19001
+17 8.82735 8.66305 55 8.34552 8.18396
+18 8.81204 8.64266 56 8.33000 8.17845
+19 8.80077 8.63751 57 8.32189 8.16281
+20 8.78596 8.62040 58 8.31403 8.15096
+21 8.77154 8.60132 59 8.30272 8.14223
+22 8.75907 8.59164 60 8.29639 8.13010
+23 8.74452 8.57800 61 8.28057 8.12222
+24 8.73108 8.56017 62 8.26770 8.11075
+25 8.72240 8.54834 63 8.25624 8.10955
+26 8.71064 8.53209 64 8.24199 8.10955
+27 8.70003 8.52170 65 8.23410 8.10955
+28 8.69112 8.50978 66 8.22070 8.10955
+29 8.67825 8.49185 67 8.21685 8.10955
+30 8.66100 8.47830 68 8.20999 8.10955
+31 8.64761 8.46241 69 8.20031 8.10955
+32 8.62575 8.45007 70 8.19574 8.10955
+33 8.61660 8.44104 71 8.18963 8.10955
+34 8.60412 8.43388 72 8.18006 8.10955
+35 8.58855 8.42000 73 8.17452 8.10955
+36 8.57164 8.40845 74 8.17452 8.10955
+37 8.55931 8.38977 75 8.17452 8.10955
+38 8.54402 8.37532
+
+63
+It is seen from the Table 3.3 that IPSO method converges to the
+solution of 8.10955 MW against 8.17452 MW for PSO (Mahadevanet al
+2010), 8.77004 MW for GA (Zhang et al 1998) and 8.77835 MW obtained by
+Fuzzy (Abdul et al 1992). It is also clear that the minimum loss achieved by
+IPSO method is less than those reported in recent literature. The convergence
+characteristic of IPSO and PSO methods for the Ward-Hale 6 bus system is
+shown in Figure 3.7.
+IEEE 14 Bus System
+The IEEE 14 bus system consists of 20 branches, 5 generators, 3
+transformers and a parallel capacitor compensator. Specific variable is set as
+follows: Bus 1 is selected as swing bus, bus 2, 4, 6, 8 are Generator buses and
+the remaining buses of the test system are Load buses. Branch 4-7, 4-9, 5-6
+are the transformer branches, Variable limits are similar to those in (Boming
+et al 2007), Load bus, Generator bus voltage is in the range of [0.95, 1.10],
+on-line tap changer variable ratio is in the range of [0.90, 1.10], change step is
+0.0125 p.u., parallel capacitors is in the range of [0.00, 0.50], change step is
+0.05 p.u. The basic apparent power of the system is set to 100 MVA.
+The Power Flow Data (PSAT) for IEEE 14 bus system is postulated in Table 3.4.
+To authenticate the viability and effectiveness of IPSO, the simulation
+results was evaluated to those of basic PSO and BBO. The three methods have
+the same population size and the same maximum iteration. The parameters of
+IPSO are as follows: c =c =1.49618, w =0.9, w =0.4, W =1, to the basic
+1 2 max min max
+PSO, c =c =2.0, w=1. The Voltage Profile and power losses comparison for
+1 2
+IEEE 14 bus system are postulated in Table 3.5 and Table 3.6. The Figure 3.8
+shows voltage profile comparisons of PSO and proposed IPSO for IEEE 14
+bus system.
+
+64
+Table 3.4 Power Flow Data (PSAT) for IEEE 14 Bus System
+Bus No. Voltage Angle P load Q load
+1 1.06 0 3.5206 -0.27943
+2 1.045 -0.13564 0.0962 0.7754
+3 1.01 -0.33196 -1.3188 0.33333
+4 0.9975 -0.26398 -0.6692 -0.056
+5 1.0024 -0.22713 -0.1064 -0.0224
+6 1.07 -0.3962 -0.1568 0.35186
+7 1.0349 -0.36155 0 0
+8 1.09 -0.36155 0 -0.34081
+9 1.0117 -0.41098 -0.413 -0.2324
+10 1.0112 -0.41542 -0.126 -0.0812
+11 1.0351 -0.40862 -0.049 -0.0252
+12 1.0461 -0.41759 -0.0854 -0.0224
+13 1.0364 -0.41882 -0.189 -0.0812
+14 0.99617 -0.4405 -0.2086 -0.07
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+Figure 3.8 Voltage Profile comparison of PSO and IPSO for IEEE
+14 Bus System
+)u.p(
+eliforP
+egatloV
+PSO
+IPSO
+Bus Number
+
+65
+Table 3.5 Comparison of Voltage Profile for Classical PSO and IPSO
+of IEEE 14 Bus System
+Classical Improved Classical Improved
+Variable Variable
+PSO PSO PSO PSO
+V 1.03 0.96 V 1.05 0.96
+1 8
+V 1.03 0.96 V 1.02 0.96
+2 9
+V 1.02 0.96 V 1.02 0.96
+3 10
+V 1.03 0.96 V 1.02 0.96
+4 11
+V 1.06 0.96 V 1.02 0.96
+5 12
+V 1.02 0.94 V 1.02 0.96
+6 13
+V 1.02 0.97 V 1.01 0.97
+7 14
+9
+8.5
+8
+7.5
+7
+6.5
+1 5 9 13172125293337414549535761656973778185
+Figure 3.9 Power Loss Convergence Characteristics of PSO and IPSO
+for IEEE 14 Bus System
+)WM(
+ssolP PSO
+IPSO
+Iterations
+
+66
+Table 3.6 Comparison of Power Loss (MW) of PSO and IPSO for
+IEEE 14 Bus System
+Iteration PSO IPSO Iteration PSO IPSO
+1 8.59201 8.03542 40 8.32788 7.48153
+2 8.58670 8.01938 41 8.31706 7.48063
+3 8.57421 8.00891 42 8.30132 7.47762
+4 8.56003 8.00376 43 8.29600 7.45618
+5 8.55417 7.97635 44 8.29102 7.44003
+6 8.53994 7.92541 45 8.28457 7.43810
+7 8.52766 7.90033 46 8.27991 7.43111
+8 8.51009 7.89060 47 8.27426 7.42904
+9 8.50652 7.87425 48 8.26880 7.41655
+10 8.49381 7.85922 49 8.26101 7.41007
+11 8.48844 7.83240 50 8.25364 7.39922
+12 8.47698 7.82659 51 8.24931 7.39047
+13 8.46903 7.81698 52 8.24003 7.37660
+14 8.46007 7.80742 53 8.23764 7.35514
+15 8.45916 7.77921 54 8.23008 7.33145
+16 8.44911 7.75083 55 8.22995 7.32965
+17 8.44291 7.73995 56 8.22440 7.31888
+18 8.43654 7.72614 57 8.21927 7.29497
+19 8.42991 7.69895 58 8.20000 7.28657
+20 8.42000 7.69479 59 8.19865 7.27966
+21 8.41855 7.68820 60 8.19123 7.27003
+22 8.41065 7.66745 61 8.18659 7.24812
+23 8.40004 7.65007 62 8.18120 7.23691
+24 8.39950 7.64968 63 8.17694 7.19776
+25 8.39105 7.62957 64 8.17002 7.18600
+26 8.38836 7.62614 65 8.16400 7.16597
+27 8.38100 7.61990 66 8.16158 7.15432
+28 8.37999 7.61590 67 8.15955 7.12505
+29 8.37592 7.60336 68 8.15401 7.09909
+30 8.37240 7.60126 69 8.14933 7.07644
+31 8.36883 7.59309 70 8.14280 7.06312
+32 8.36605 7.58231 71 8.13967 7.05077
+33 8.36100 7.57966 72 8.13148 7.05077
+34 8.35687 7.56422 73 8.12964 7.05077
+35 8.35572 7.55055 74 8.12041 7.05077
+36 8.35311 7.53440 75 8.11999 7.05077
+37 8.35045 7.52698 76 8.11454 7.05077
+38 8.34254 7.51895 77 8.11008 7.05077
+39 8.33097 7.49879 78 8.10706 7.05077
+
+67
+It is seen from the Table 3.6 that IPSO method converges to the
+solution of 7.05077 MW against 8.10706 MW for PSO (Mahadevanet al
+2010), 9.65820 MW for Differential Evolution (DE) (Lixin Maet al 2010) and
+11.23660 MW obtained by Reactive Tabu Search (RTS) (Fukuyamaet al
+1998). It is also clear that the minimum loss achieved by IPSO method is less
+than those reported in recent literature. The convergence characteristic of
+IPSO and PSO methods for the IEEE 14 bus system is shown in Figure 3.9.
+The comparison of the results for several methods and the control
+variables of the optimized IEEE 14 bus system are presented in Table 3.7.
+It can be find obviously that IPSO algorithm has the lower loss. As can be
+seen from the Figure 3.10, IPSO curve stabilized earlier than PSO, so IPSO
+algorithm converges faster, more stable, and have the lower losses.
+The optimized voltage distribution is more reasonable than before
+optimization within the range of voltage constraints.
+Table 3.7 Best control variables settings for IEEE 14 Bus System
+Control
+Base Case RTS DE PSO IPSO
+Variables
+V 1.06 1.05 1.100 1.100 0.96
+1
+V 1.04 1.02 1.071 1.087 0.96
+2
+V 1.01 1.10 1.068 1.056 0.96
+3
+V 1.07 1.10 0.979 1.046 0.94
+6
+V 1.09 1.02 1.022 1.002 0.96
+8
+T 0.932 0.97 0.900 0.957 1.013
+56
+T 0.978 0.95 0.900 0.918 0.996
+47
+T 0.969 0.93 1.012 1.027 1.033
+49
+Q 0.190 0.180 0.100 0.172 0.151
+9
+11.83690 11.23660 9.65820 8.10706 7.05077
+Ploss
+(Fukuyama (Fukuyama (Lixin et (Mahadevan (Proposed
+(MW)
+et al 1998) et al 1998) al 2010) et al 2010) method 1)
+
+68
+IEEE 30 Bus System
+IEEE 30 Bus System consists of 41 branches, 6 generator buses and
+21 load buses. The line and bus data and the minimum and maximum limits
+on control variables and dependent variables have been adapted from
+(Lee et al 1985). The system has six generators at buses 1, 2, 5, 8, 11 and
+13 and four transformers with off-nominal tap ratio in lines 6-9, 6-10, 4-12,
+and 28-27. In addition, shunt VAR compensating devices are connected at bus
+bars 10, 12, 15, 17, 20, 21, 23, 24 and 29 for reactive power control as in
+(Mahadevan et al 2010). The system is on 100 MVA base. The voltages of all
+load bus and generator bus have been constrained within limits of 0.95 to
+1.15 p.u. The voltage profile and Power flow data for IEEE 30 bus system are
+postulated in Table 3.8 and Table 3.9. Figure 3.10 shows voltage profile
+comparisons of PSO and proposed IPSO.
+Table 3.8 Comparison of Voltage Profile PSO and IPSO of IEEE 30 Bus
+System
+Variable PSO IPSO Variable PSO IPSO
+V 1.03 1.01 V 1.07 1.06
+1 16
+V 1.04 1.01 V 1.01 1.06
+2 17
+V 1.02 1.02 V 1.03 1.06
+3 18
+V 1.02 1.02 V 1.02 1.05
+4 19
+V 1.05 1.03 V 1.02 1.05
+5 20
+V 1.06 1.03 V 1.03 1.03
+6 21
+V 1.04 1.03 V 1.04 1.03
+7 22
+V 1.04 1.04 V 1.00 1.04
+8 23
+V 1.02 1.05 V 1.06 1.06
+9 24
+V 1.05 1.07 V 1.03 1.05
+10 25
+V 1.06 1.07 V 1.04 1.05
+11 26
+V 1.01 1.06 V 1.05 1.04
+12 27
+V 1.01 1.06 V 1.05 1.06
+13 28
+V 1.00 1.05 V 1.02 1.05
+14 29
+V 1.07 1.05 V 1.02 1.06
+15 30
+
+69
+Table 3.9 Power Flow Data (PSAT) for IEEE 30 Bus System
+Bus No. Voltage Angle P gen Q gen P load Q load
+1 1.05 0 1.48749 -0.03707 0 0
+2 1.03380 -0.05176 0.57560 0.06451 0.21700 0.12700
+3 1.02849 -0.08717 -0.00000 0.00000 0.02400 0.01200
+4 1.02144 -0.10403 0.00000 0.00000 0.07600 0.01600
+5 1.00580 -0.16834 0.24560 0.26078 0.94200 0.19000
+6 1.02122 -0.11887 0.00000 -0.00000 0.00000 0.00000
+7 1.00269 -0.15439 -0.00000 0.00000 0.22800 0.10900
+8 1.02300 -0.11886 0.35000 0.31197 0.30000 0.30000
+9 1.06261 -0.15109 0.00000 0.00000 0.00000 0.00000
+10 1.05794 -0.18473 0.00000 0.00000 0.05800 -0.19265
+11 1.09130 -0.11892 0.17930 0.15338 0.00000 0.00000
+12 1.06588 -0.19419 0.00000 0.00000 0.11200 0.07500
+13 1.08830 -0.18446 0.08062 0.17467 0.00000 0.00000
+14 1.04768 -0.21086 -0.00000 0.00000 0.06200 0.01600
+15 1.03924 -0.21246 -0.00000 0.00000 0.08200 0.02500
+16 1.05572 -0.19498 -0.00000 0.00000 0.03500 0.01800
+17 1.05210 -0.19137 -0.00000 0.00000 0.09000 0.05800
+18 1.01616 -0.23442 -0.00000 0.00000 0.03200 0.00900
+19 1.00572 -0.24430 0.00000 0.00000 0.09500 0.03400
+20 1.05457 -0.18827 -0.00000 0.00000 0.02200 0.00700
+21 1.04325 -0.19381 -0.00000 0.00000 0.17500 0.11200
+22 1.04300 -0.19404 -0.00000 -0.00000 0.00000 0.00000
+23 1.02762 -0.21222 -0.00000 0.00000 0.03200 0.01600
+24 1.02046 -0.20576 -0.00000 0.00000 0.08700 0.02222
+25 0.99639 -0.19662 -0.00000 0.00000 0.00000 0.00000
+26 0.97833 -0.20426 0.00000 -0.00000 0.03500 0.02300
+27 0.99017 -0.18646 -0.00000 0.00000 0.00000 0.00000
+28 1.02085 -0.12625 -0.00000 0.00000 0.00000 0.00000
+29 0.96982 -0.20953 0.00000 0.00000 0.02400 0.00900
+30 0.95795 -0.22606 0.00000 -0.00000 0.10600 0.01900
+
+70
+Table 3.10 Comparison of Power Loss (MW) of PSO and IPSO for
+IEEE 30 Bus System
+Iteration PSO IPSO Iteration PSO IPSO
+1 5.94577 5.63002 40 5.46974 5.30003
+2 5.93185 5.62671 41 5.45192 5.29901
+3 5.92074 5.62055 42 5.43728 5.28044
+4 5.91920 5.61880 43 5.42247 5.26421
+5 5.90036 5.61026 44 5.41834 5.24387
+6 5.88249 5.60612 45 5.40200 5.22710
+7 5.87312 5.59650 46 5.39157 5.21466
+8 5.86090 5.59154 47 5.38040 5.20474
+9 5.84933 5.58877 48 5.36837 5.19988
+10 5.83910 5.57021 49 5.35099 5.18041
+11 5.82964 5.56804 50 5.33687 5.16575
+12 5.81378 5.56325 51 5.32119 5.14633
+13 5.80300 5.56109 52 5.30905 5.13047
+14 5.79055 5.55732 53 5.29914 5.11699
+15 5.78348 5.55300 54 5.28640 5.10005
+16 5.76174 5.55196 55 5.27398 5.09614
+17 5.75099 5.54993 56 5.26705 5.07855
+18 5.74308 5.54603 57 5.25329 5.06134
+19 5.73344 5.54006 58 5.24164 5.04826
+20 5.72846 5.53699 59 5.23641 5.03100
+21 5.71524 5.53428 60 5.22063 5.01977
+22 5.70093 5.53147 61 5.21230 5.00863
+23 5.68697 5.53068 62 5.20014 4.99887
+24 5.67132 5.52900 63 5.19696 4.98040
+25 5.65999 5.52743 64 5.18999 4.96888
+26 5.64201 5.51094 65 5.18497 4.94112
+27 5.63425 5.50850 66 5.17788 4.93277
+28 5.62088 5.48821 67 5.17185 4.92645
+29 5.61326 5.45764 68 5.16491 4.91555
+30 5.60104 5.43187 69 5.15809 4.89684
+31 5.59111 5.42002 70 5.15200 4.87411
+32 5.56278 5.41335 71 5.14961 4.85663
+33 5.55000 5.40066 72 5.14392 4.84322
+34 5.53986 5.39911 73 5.13948 4.83205
+35 5.52414 5.36814 74 5.12688 4.83205
+36 5.51888 5.34700 75 5.11095 4.83205
+37 5.50504 5.33089 76 5.10000 4.83205
+38 5.49033 5.32217 77 5.09894 4.83205
+39 5.48516 5.31645 78 5.09894 4.83205
+
+71
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 5 9 13 17 21 25 29
+Figure 3.10 Voltage Profile Comparisons of PSO and IPSO for IEEE 30
+Bus System
+It is seen from the Table 3.10 that IPSO method converges to the
+solution of 4.83205 MW against 5.09894 MW for PSO (Mahadevan et al
+2010), 4.96500 MW for BBO (Roy et al 2012) and 5.19950 MW obtained by
+MOEA (Abido et al 2005). It is also clear that the minimum loss achieved by
+IPSO method is less than those reported in recent literature. The convergence
+characteristic of IPSO and PSO methods for the IEEE 30 bus system is shown
+in Figure 3.11.
+The optimum settings of the control variables for minimization of real
+power loss as obtained from proposed IPSO, BBO (Roy et al 2012) and PSO
+(Mahadevan et al 2010) have been presented in Table 3.11. The optimal
+results by different methods for IEEE 30 bus system are postulated in
+Table 3.12. The IPSO is able to effectively reduce the real power loss with
+compare to other optimization methods.
+)u.p(
+eliforP
+egatloV
+PSO
+IPSO
+Bus Number
+
+72
+6.5
+6
+5.5
+5
+4.5
+1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85
+Figure 3.11 Power Loss Convergence Characteristics of PSO and IPSO
+for IEEE 30 Bus System
+Table 3.11 Best control variables settings for IEEE 30 Bus System
+Control Base
+MOEA BBO PSO IPSO
+Variables Case
+V 1.05 1.05 1.10 1.03 1.01
+1
+V 1.04 1.04 1.09 1.04 1.01
+2
+V 1.01 1.02 1.07 1.05 1.03
+5
+V 1.01 1.02 1.08 1.04 1.04
+8
+V 1.05 1.04 1.09 1.06 1.07
+11
+V 1.05 1.04 1.09 1.01 1.06
+13
+T 1.078 1.090 1.0435 0.9587 0.9514
+11
+T 1.069 0.905 0.9011 1.0543 0.9758
+12
+T 1.032 1.020 0.9824 1.0024 1.0006
+15
+T 1.068 0.964 0.9691 0.9755 0.9809
+36
+Q 0.0 0.190 0.0499 0.0428 0.0425
+10
+Q 0.0 0.043 0.0498 0.0500 0.0500
+24
+5.81280 5.19950 4.96500 5.09894 4.83205
+Ploss
+(Lee et (Abido et al (Roy et (Mahadevan (Proposed
+(MW)
+al 1985) 2005) al 2012) et al 2010) method 1)
+)WM(
+ssolP PSO
+IPSO
+Iterations
+
+73
+The IPSO approach has done two jobs simultaneously. In one hand it
+has minimized real power loss and on the other hand it has improved voltage
+profile in a prominent manner than the other approaches employed on this test
+system. Again IPSO converges to minimum value 42 times out of 50
+trials. Hence, it affirms that IPSO is statistically more robust in global
+searching ability and computational efficiency.
+Table 3.12 Comparison of optimal results by different methods for IEEE
+30 Bus System
+Method Initial GA MOEA ACO BBO PSO IPSO
+5.81280 5.32142 5.1995 5.1460 4.9650
+5.09894 4.83205
+Ploss (Lee (Aruna (Abido (Zhao (Roy
+(Mahadevan (Proposed
+(MW) et al et al et al et al et al
+et al 2010) method 1)
+1985) 2010) 2005) 2011) 2012)
+3.6 SUMMARY
+An Improved PSO algorithm is presented. The developed algorithm
+has been tested, on Ward-Hale 6 bus system, IEEE 14 bus system and IEEE
+30 bus system for Reactive power optimization. The results using Improved
+PSO and Classical PSO are compared. The numerical results show the
+competitiveness of developed IPSO over Classical PSO. In Classical PSO, in
+the initial stages the particles converge very quickly, however, as the iteration
+goes on, particles become very similar and almost have no ability to explore
+new areas. The results justify the fact that by considering the neighbouring
+particle the Global solution is enhanced and greater speed of convergence is
+achieved.

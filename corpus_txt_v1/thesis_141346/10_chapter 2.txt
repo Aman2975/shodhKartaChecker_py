@@ -1,0 +1,922 @@
+26
+CHAPTER 2
+DESIGN AND IMPLEMENTATION OF OPTIMAL
+RECEIVER STRUCTURES FOR PHYSICAL CONTROL
+FORMAT INDICATOR CHANNEL
+2.1 PREAMBLE
+PCFICH carries the control information regarding the number of
+Orthogonal Frequency Division Multiplexing (OFDM) symbols which is used
+for transmission of downlink control information. In PCFICH, the Control
+Format Indicator (CFI) contains a 32 bit code word that represents the value of
+CFI as 1, 2, 3 or 4 as given in Table 2.1. The CFI informs the UE about the
+number of OFDM symbols used for the transmission of PDCCH information
+in a sub-frame. The 32 bit code word corresponding to the value of CFI is
+scrambled and QPSK modulated. The resultant 16 QPSK complex symbols
+are mapped to the resource elements of the first OFDM symbol of every sub-
+frame after layer mapping and precoding to obtain transmit diversity when two
+or more antenna ports are used at eNodeB.
+Table 2.1 CFI 32bit block code
+CFI <b .......................................................b >
+31 0
+1 01101101101101101101101101101101
+2 10110110110110110110110110110110
+3 11011011011011011011011011011011
+4 00000000000000000000000000000000
+
+27
+A general block diagram of the transmitter and receiver processing
+of PCFICH is shown in Figure. 2.1. The OFDM signal is transmitted through a
+frequency selective fading channel. It is assumed that the number of receive
+antenna ports at UE is K. At each receive antenna port of the UE, resource-
+element de-mapping follows the cyclic prefix removal and the computation of
+Discrete Fourier Transform (DFT). The 16x1 receive signal vector at each
+antenna port is equalized in frequency domain at each subcarrier level using
+the corresponding 16x1 channel frequency response vector. The outputs of
+frequency domain equalizer from each antenna port are summed up. The
+resultant 16x1 complex vector is applied to the Maximum Likelihood (ML)
+detector for detecting the CFI value. The objective of this chapter is to design
+and develop the receiver architectures for PCFICH involving the tradeoff
+analysis between the resource requirements and timing constraints.
+Figure 2.1 Block diagram of transmitter and receiver processing
+
+28
+2.2 DESIGN OF OPTIMAL RECEIVERS FOR PCFICH
+In this section, optimal receiver structures are derived using
+Maximum Likelihood (ML) principle for PCFICH with single antenna port
+transmission and PCFICH with transmit diversity.
+2.2.1 Design of Optimal Receiver with Single Antenna Port
+Transmission
+After removing cyclic prefix and computing Discrete Fourier
+Transform (DFT), demapping resource elements and unscrambling, the
+16 1
+receive signal vector y(k) at kth receive antenna is given by
+y(k) = h(k) (cid:1)d(n) +w(k) k =0,..K 1 (2.1)
+where the element by element multiplication is represented by (cid:1) symbol d(n)
+is
+16 1data
+vector corresponding to transmit CFI value from the set
+{1,2,3,4}. The elements of this vector are complex QPSK symbols. h(k) is a
+16 1 complex channel frequency response vector at kth receive antenna. The
+term w(k)denotes 16 1 thermal noise vector, and its elements are modeled as
+independent and identically distributed circularly symmetric complex
+ 2
+Gaussian random variables with zero mean and variance . Now, the
+w
+objective is to detect the value of CFI from the receive signal vectors
+y(k),k =0,..K 1 at K receive antennas of the UE, assuming that the channel
+frequency response vectorsh(k),k =0,..K 1 at each receive antenna are
+known. In scalar form, the receive signal vector at kth receive antenna is
+written using the Equation (2.1) as
+y(k)(i)= h(k)(i)(cid:1)d(n)(i)+w(k)(i) k =0,..K 1,i =1..16 (2.2)
+
+29
+Given the channel frequency response at kth subcarrierh(k)(i),
+y(k)(i)becomes complex Gaussian with mean h(k)(i)d(n)(i) and variance 2 .
+w
+Then, the Probability Density Function (PDF) of y(k)(i) is expressed as
+ 2 
+ 1 y(k)(i) h(k)(i)d(n)(i) 
+f (y(k)(i))= exp ,k =0,..K 1,i =1,2...16
+y(k)(i) 
+
+2 
+
+2 2
+
+w w 
+(2.3)
+Since the elements of the receive signal vector y(k) are independent
+and identically distributed, the joint PDF or likelihood function of y(k) is
+defined as
+16
+f (y(k)) = f (y(k)(i)) , k =0,..K 1
+y(k)
+i=1
+y(k)(i) (2.4)
+Substituting Equation (2.3) in Equation (2.4), the likelihood
+function of the receive signal vector at kth receive antenna is determined as
+16
+f (y(k)) = 1 exp 1 16 y(k)(i) h(k)(i)d(n)(i) 2 , k = 0,..K 1
+y(k) 
+
+2 
+w
+
+ 2 
+w
+2
+i=1 
+(2.5)
+CFI is the value of n for which the likelihood function attains the
+maximum. Hence, by removing the terms that are independent of n in the
+Equation (2.5), the expression for the detection of CFI is given by
+(cid:1) 16 2
+CFI = argmin y(k) h(k)(cid:2) d(n) (2.6)
+n=1,2,3,4 i=1
+In order to simplify further, Equation (2.6) is expanded using the
+properties of norm and inner product as
+
+30
+(cid:1) K 1
+CFI =arg min y(k) 2 + h(k) (cid:2)d(n) 2 2Re{ y(k),h(k) (cid:2)d(n) }
+n=1,2,3,4 k=0
+(2.7)
+In the Equation (2.7), the first term is independent of n . As the elements of
+data vector d(n) are QPSK symbols with its magnitude equal to one, the
+second term also becomes independent of n Hence, it can be simplified as
+(cid:1) K 1
+CFI =arg max Re{ y(k),h(k) (cid:2)d(n) } (2.8)
+n=1,2,3,4 k=0
+Using the definition of the inner product, the expression for taking
+decision on CFI is given by
+(cid:1) K 1 16 
+CFI =arg max y(k)(i),h(k)*(i)(cid:2)d(n)*(i) (2.9)
+
+n=1,2,3,4 k=0 i=1 
+2.2.1.1 Receiver structure with single antenna port transmission
+Based on the expression for CFI detection in Equation (2.9), the
+basic architecture for estimating nth CFI value with single receive antenna
+=
+(K 1) at UE is shown in Figure 2.2. It consists of a frequency domain
+Equalization Block (EB) and 4 Receiver Processing Blocks (RPB). The
+16 1
+receive signal vector y(0)and 16 1channel frequency response vector h(0) are
+provided as input vectors to EB. In EB, the elements of the receive signal
+vector y(0)is multiplied with the conjugate of the elements of the channel
+frequency response vectorh(0).
+
+31
+Figure 2.2 Architecture for PCFICH receiver with single antenna at UE
+The internal diagram of EB is shown in Figure 2.3. The resultant
+16 x 1 vector
+z(0)
+is given as input to all the four RPBs along with
+pre-computed data vectors d(1),d(2),d(3)andd(4) corresponding to CFI = 1,2,3
+and 4 respectively. In mth RPB, the pre-computed data vector d(m) is
+multiplied element by element with the
+vectorz(0)
+.
+
+32
+Figure 2.3 Internal diagram of equalization block (EB)
+Figure 2.4 Internal diagram of RPB-CFI
+1
+The sum of the elements of the resultant vector is denoted as r .
+m
+The internal diagram for RPB-CFI is shown in Figure 2.4. The four RPBs
+1
+outputs r,r ,r and r are provided as 16 bit numbers to the CFI detector. The
+1 2 3 4
+CFI detector determines which RPB output has maximum value. The internal
+diagram of CFI detector is shown in Figure 2.5.
+
+33
+Figure 2.5 Internal diagram of CFI detector
+The CFI detector has 4 Comparator Modules (CM). In CM-1, 16 bit
+number r and one s complement of 16 bit number r are added. The control
+1 2
+outputs C =1 if r is greater than r and C =1 if r is greater than r The
+11 1 2 12 2 1.
+16 bit CM-1outputs are given by
+CM = r if C = 1
+11 1 11 (2.10)
+= 0 if C = 0
+11
+CM = r if C = 1
+12 2 12 (2.11)
+= 0 if C
+12
+= 0
+The outputs CM and CM are provided as inputs to the
+11 21
+comparator moduleCM-3. InCM-2, 16 bit number r and one s complement
+4
+of 16 bit number r are added. The control outputs C =1 if r is greater than
+4 21 3
+r and C =1 if r is greater thanr The 16 bit CM-2outputs are given by
+4 22 4 3.
+
+34
+CM = r if C = 1
+21 3 21 (2.12)
+= 0 if C
+21
+= 0
+CM = r if C = 1
+22 4 22 (2.13)
+= 0 if C
+22
+= 0
+Now, the outputs CM and CM are provided as inputs to the
+12 22
+comparator module CM-4.The multiplexer control input is activated based on
+the outputs from CM-3 and CM-4. One of outputs of comparator modules
+CM-3 and CM-4 w (CM ,CM , CM , CM ) would be 1 if the maximum
+31 32 41 42
+of four RPB outputs is (r,r ,r or r ) respectively. Based on this, the multiplexer
+1 2 3 4
+control unit would activate 00, 01, 10 or 11 to generate the CFI value.
+The basic architecture for estimating CFI with two receive antenna
+=
+(K 2) at UE is shown in Figure 2.6 using the expression for CFI detection in
+Equation (2.9). The receive signal vector y(k) and the channel frequency
+response vector h(k) are provided as input to EB(k). In EB(k), the elements of
+the vector y(k) and conjugate of the vector h(k)are multiplied element by
+element to produce the intermediate vector z(k). At kth receive antenna, z(k)
+is multiplied with the conjugate of the pre-computed data vectors
+d(1),d(2),d(3)andd(4) at the four RPBs (RPB-CFI (k)). The output of the m th
+m
+RPB at kth receive antenna is denoted asr(k) . Then, the m th input r of the
+m m
+CFI detector is the sum of
+r(0)
+and
+r(1)
+.
+m m
+
+35
+Figure 2.6 Architecture for PCFICH with two receive antennas at UE
+
+36
+2.2.1.2 Proposed receiver architectures for PCFICH with single
+antenna port transmission
+2.2.1.2.1 Folding method
+The VLSI signal processing technique folding reduces the number
+of hardware functional units in implementation of architecture at the expense
+of more computation time (Keshab K.Parhi 1999). The folding method based
+architecture for PCFICH receiver with two receive antenna at UE is shown in
+Figure 2.7. In this architecture, folding is applied for complex multiplication
+of the 16 1channel frequency response vector h(k)with 16 1the receive
+signal vector y(k) at equalization blocks EB(0) and EB(1). In each EB, two
+switches are used to pass the elements of the receive signal vector y(k) and its
+corresponding conjugate of channel frequency response vector h(k)to a
+complex multiplier. The output vector z(k)of EB(k) is applied to all the four
+corresponding RPBs, RPB-CFI(k), RPB-CFI (k), RPB-CFI (k), RPB-CFI (k)
+1 2 3 4
+along with the respective pre-computed data vectors d(1),d(2),d(3)andd(4).
+Each RPB requires a complex multiplier, a complex adder and a switch which
+operates in a system clock speed. The switch is used to pass the elements of
+the data vector and its corresponding output vector z(k) from the equalization
+block. After multiplication, the products are sent to the adder before moving to
+CFI detector. Each RPB requires 16 clock cycles to compute the sum of
+products of the data vector with EB output vector z(k). Further, eight switches
+are used to pass the sum of product of each RPB to the four adders to compute
+the sum of
+r(0),r(0),r(0),r(0)
+and
+r(1),r(1),r(1),r(1)
+on element by element basis and
+1 2 3 4 1 2 3 4
+the results are given as inputs to CFI detector. Hence, in folding based
+PCFICH receiver architecture with two receive antennas at UE, 10 complex
+multipliers, 12 complex adders and 20 switches are required to detect the CFI
+value.
+
+37
+Figure 2.7 Folding architecture for PCFICH with two receive antenna
+In single receive antenna at UE, folding based architecture requires
+5 complex multipliers, 4 complex adders and 6 switches compared to 80
+complex multipliers and 60 complex adders in the basic architecture. But,
+folding architectures requires 16 clock cycles compared to single clock cycle
+in the basic architecture. In the case of two receive antennas at UE, basic
+architecture requires 160 complex multipliers and 120 complex adders and
+single clock cycle compared to 10 complex multipliers and 12 complex adders
+and 16 clock cycles. In the folding method, the resource utilization is reduced
+though it takes more clock cycles and the speed of operation is well within
+LTE timing constraints.
+
+38
+2.2.1.2.2 Superscalar approach
+Superscalar approach is another low resource utilizing VLSI signal
+processing technique. It exploits the parallelism operation and pipelining
+strategies of basic functional units. The superscalar approach based receiver
+architecture for PCFICH with two receive antenna at UE is shown in Figure
+2.8. In this architecture, at clock cycle T , parallel processing is applied for the
+1
+complex multiplication of 16 1 channel frequency response vector h(k) with
+16 1receive signal vector y(k)in EB. In RPB, pre-computed data vectors
+d(1),d(2),d(3)andd(4) are selected for multiplication with output vector of the
+equalization block z(k) using switches in the clock cycles T to T respectively.
+2 5
+It requires 16 complex multipliers and 15 complex adders. The sum of the
+product of the precomputed data vectors d(1),d(2),d(3)andd(4) with z(k),
+denoted as r(k),r(k),r(k),r(k) are generated at clock cycles T ,T ,T ,T
+1 2 3 4 2 3 4 5
+respectively. At the clock cycle T , r(0),r(0),r(0),r(0) and r(1),r(1),r(1),r(1) are
+5 1 2 3 4 1 2 3 4
+added by using four complex adders on element by element basis and the
+result is applied to CFI detector to generate CFI value. Hence, this architecture
+requires 16 complex multipliers, 20 complex adders and 4 switches. In single
+receive antenna at UE, 16 complex multipliers, 16 complex adders and 2
+switches are required for the detection of CFI value using superscalar
+architecture compared to 80 complex multipliers and 60 complex adders in the
+basic architecture. Although the resource elements are more in this
+architecture compared to folding architecture, CFI is detected in 5 clock cycles
+only, compared to 16 clock cycles in folding method.
+
+39
+Figure 2.8 Superscalar architecture for PCFICH with two antennas at UE
+2.2.2 Design of Optimal Receiver for PCFICH with Transmit
+Diversity
+In LTE, transmit diversity with two transmit antennas or four
+transmit antennas is obtained by layer mapping and precoding using the
+concept of Space Frequency Block Code (SFBC). In transmit diversity, the
+number of layers is equal to the number of transmit antenna ports. The
+modulated symbol sequence d(0) is mapped into one or more layers depending
+
+40
+upon the number of antenna ports for transmission, as illustrated in Table 2.2.
+M layer represents the no. of symbols in each layer and M0 represents the
+symb symb
+number of symbols in the modulated symbol sequence.
+Table 2.2 Layer mapping for one, two and four antenna ports
+No. of Layers Layer Mapping i =0,1,...Mlayer 1
+symb
+1 x(0)(i) =d(0)(i)
+x(0)(i) =d(0)(2i)
+2
+x(1)(i) =d(0)(2i+1) Mlayer = M(0) /2
+symb symb
+x(0)(i) =d(0)(4i)
+x(1)(i) =d(0)(4i+1)
+4
+x(2)(i) =d(0)(4i+2) Mlayer = M(0) /4
+symb symb
+x(3)(i) =d(0)(4i+3)
+Then, the symbol sequence in each layer is passed to the precoder.
+For transmission on a single antenna port, precoding is defined as
+y(p) (i) = x(0) (i), i =0,1,...Mlayer 1, Map = Mlayer (2.14)
+symb symb symb
+whereMap is the number of modulation symbols transmitted per antenna
+symb
+port for the physical channel. For transmission on two antenna ports, the
+output y(i)=[y(0)(i) y(1)(i)]T, i=0,1,..., Map -1 of the precoding operation is
+symb
+defined by expression
+ Re(x(0)(i)) 
+ y(0)(2i) 1 0 j 0 
+
+y(1)(2i)
+
+1
+
+0 1 0 j
+ Re(x(1)(i)) 
+ = 
+ y(0)(2i+1) 2 0 1 0 j Im(x(0)(i)) 
+
+ y(1)(2i+1) 1 0 j 0 
+Im(x(1)(i)) 
+
+for i=0,1,...Mlayer 1with Map =2Mlayer. (2.15)
+symb symb symb
+When two antenna ports are used for transmission of
+16 1PCFICH
+symbol vector, the received signal is processed at UE as follows. The cyclic
+
+41
+prefix is removed, then the FFT is taken, followed by resource element
+demapping and unscrambling, at the lth layer (consecutive two tones) on the
+kth receive antenna is given by
+y(k) = H(k)d(n) +w(k), l =0,1,...Mlayer 1, k =0,...K 1 (2.16)
+l l l l symb
+M
+where Mlayer = symb = 8, y(k) is a 2x1 received signal vector at the kth
+symb 2
+receive antenna for the lth layer, d(n) is 2x1 transmit signal vector corresponds
+l
+to CFI = n, where 1 n 4, at the lth layer and w(k) denotes 2 1 thermal noise
+l
+vector, and its elements are modeled as independent and identically distributed
+circularly symmetric complex Gaussian random variables with zero mean and
+variance 2. The channel matrix H(k) is given by
+w l
+1 hk,1 hk,2 
+H(k) = l l (2.17)
+l 2 hk,2* hk,1* 
+l l
+ha,b
+is the complex channel frequency response during the transmission
+m
+between ath receive antenna and bth transmit antenna. Then, the 2x1 receive
+signal vector is multiplied with the transpose conjugate of the equivalent
+channel matrix H(k)for maximal ratio combining and the output is given by
+l
+z(k) = H (k)H y(k) l = 0,1,...Mlayer -1, k = 0,...K 1 (2.18)
+l l l symb
+Substituting the Equation (2.16) in Equation (2.18), it is given by
+z(k) = H(k)HH(k)d(n) + H(k)Hw(k) 0 l Mlayer 1, 0 k K-1
+l l l l l l symb
+(2.19)
+GivenH(k), the elements of the maximal ratio combiner output
+l
+vector
+z(k)
+are independent and identically distributed Gaussian random
+l
+
+42
+variables. The mean vector and covariance matrix of 2 1 vector z(k) are
+l
+determined as H(k)(H)H(k)d(n) and 2H(k)(H)H(k) respectively. Then, the PDF of
+l l l w l l
+z(k)
+is written as
+l
+ 1 1 
+f (z(k))= exp u(l,k,n) ,l = 0,1,...Mlayer 1, k = 0,...K 1
+z
+l
+(k) l 2 2
+
+ 2 2
+
+symb
+w w
+(2.20)
+Whereu(l,k,n) =(z(k) H(k)(H)H(k)d(n))H(H(k)(H)H(k)) 1(z(k) H(k)(H)H(k)d(n))
+l l l l l l l l l l
+. The joint PDF or likelihood function of z(k),l =0,1,...Mlayer 1, k =0,...K 1 is
+l symb
+given by
+ 1 KM s la ym ye b r 1 K 1M s la ym ye b r 1 
+f (z)= exp u(l,k,n) (2.21)
+z 2 2
+w 
+2 2
+w k=0 l=0 
+The estimate of CFI is the value of n for which the joint PDF
+gives the maximum. It is given by
+(cid:1)
+=
+CFI argmax f (z) (2.22)
+z
+n=1,2,3,4
+Removing the terms that are independent of n in the Equation
+(2.21), it is simply written as,
+CF (cid:1) I=argmin K M s la ym ye b r 1 (z(k) H(k)(H)H(k)d(n)) H (H(k)(H)H(k)) 1 (z(k) H(k)(H)H(k)d(n))
+l l l l l l l l l l
+n=1,2,3,4 k=1 l=0
+(2.23)
+Expanding and removing the terms that are independent of n , it is further
+simplified as
+
+43
+(cid:1) K M s la ym ye b r 1 
+CFI =argmaxRe d(n)*z(k) (2.24)
+l l
+n=1,2,3,4 k=1 l=0 
+Substituting Equation (2.24)
+forz(k)
+, the expression for detecting
+l
+CFI is given by
+(cid:1) K M s la ym ye b r 1 
+CFI = argmaxRe d(n)*H(k)H y(k) (2.25)
+l l l
+n=1,2,3,4 k=1 l=0 
+2.2.2.1 Receiver structure with transmit diversity
+The basic architecture for PCFICH with transmit diversity using
+two transmit antenna ports and single receive antenna at UE is shown in
+Figure 2.9. Assuming that the 16 1channel frequency response vectorsh(0)
+and h(1) are known, Equalization Block -Transmit diversity (EBT) computes
+the decoder output vector z(0) using the 16x1 receive signal vector y(0) as
+given in Equation (2.25). The internal structure of EBT is shown in Figure
+2.10. The (16x1) output vector z of EBT applied to four RPBs, RPB-CFI (1),
+1
+RPB-CFI (1) , RPB-CFI (1) , RPB-CFI (1) along with the respective pre-
+2 3 4
+computed data vectors d(1),d(2),d(3)andd(4). The internal blocks of RPB-
+CFI (1) are shown in Figure. 2.4. In RPB-CFI (1), 16x1data vector d(0) is
+1 1
+multiplied with (16x1) output vector z(0) of EBT. The sum of the elements of
+the resultant vector is denoted as r . Similarly, r ,r and r are computed at
+1 2 3 4
+RPB-CFI (1) , RPB-CFI (1) , RPB-CFI (1) respectively. The RPB outputs
+2 3 4
+r,r ,r and r are applied to the CFI detector circuit shown in Figure 2.5 to
+1 2 3 4
+detect the CFI value.
+
+44
+Figure 2.9 Arrcchhiitteeccttuurree ffoorr PPCCFFIICCHH wwiitthh transmit diivveerrssiittyy aanndd ssiinnggllee
+aanntteennnnaa aatt UUEE
+Figure 2.10 IInntteerrnnaall ddiiaaggrraamm ooff eeqquuaalliizzaattiioonn bblloocckk-ttrraannssmmiitt ddiivveerrssiittyy ((EEBBTT))
+FFoorr ttrraannssmmiitt ddiivveerrssiittyy wwiitthh 22 aanntteennnnaa ppoorrttss aatt eeNNooddeeBB and two
+receive antennas aatt UE, the signals at ith and (i+1)th sub-ccaarrrriieerr iinn tthhee rreecceeiivvee
+array are given by
+
+45
+ y(0) h0,0 h0,1 w(0) 
+i i
+
+y(0) h1,0 h1,1 d w(0)*
+ i+1 = i + i+1 i =0,2,4,6,8,10,12,14,
+
+ y(1)* h0,1* h0,0* d w(1) 
+ i i+1 i 
+ y(1)*
+
+ h1,1* h1,0*
+
+ w(1)*
+
+i+1 i+1
+(2.26)
+hab
+where is the complex channel frequency response during the transmission
+between ath receive antenna and bth transmit antenna and w(j)represents the
+i
+noise in ith subcarrier in jth receive antenna. In vector form, it is written as
+y = H d +w i =0,2,4,6,8,10,12,14 (2.27)
+i eff,i i i
+where y is
+4 1
+receive signal vector, H is the
+4 2
+channel frequency
+i eff,i
+response vector at ith and (i+1)th subcarrier, d is 2 1 data vector at ith and
+i
+(i+1)th subcarrier, and w is 4 1 noise vector. The objective is to detect the
+i
+elements d and d of the data vectord . Assuming that the elements of
+i i+1 i
+channel frequency response matrix H is perfectly known at the receiver,
+eff,i
+the decoder output vector z is given by
+z = HH y i = 0,2,4,6,8,10,12,14 (2.28)
+i eff,i i
+where HH is the Hermitian of the 4 2channel transmission matrix. This can
+eff,i
+be expanded as,
+ y(0) 
+i
+
+ z h0,0* h1,0* h0,1 h1,1 y(0)
+ i = i+1 i =0,2,4,6,8,10,12,14 (2.29)
+ z*
+
+ h0,1* h1,1* h0,0 h1,0
+
+ y(1)* 
+i+1 i 
+ y(1)*
+
+i+1
+The decoder outputs are given by
+z = h0,0*y(0) h1,0*y(0) + h0,1y(1)* h1,1y(1)* ,i = 0,2,4,6,8,10,12,14 (2.30)
+i i i+1 i i+1
+z* = h0,1*y(0) h1,1*y(0)+ h0,0y(1)* + h1,0y(1)* ,i = 0,2,4,6,8,10,12,14 (2.31)
+i+1 i i+1 i i+1
+
+46
+The PCFICH receiver architecture using four antennas at
+transmitter and two receive antenna at UE is shown in Figure 2.11.
+Figure 2.11 Receiver architecture for PCFICH with transmit diversity
+and two antenna at UE
+The basic receiver block diagram for PCFICH with transmit
+diversity two receive antenna at UE is shown in Figure 2.11. It is assumed that
+two antennas are employed at eNodeB to obtain transmit diversity. The
+Equalization Block with Multiple receive antennas and Transmit diversity
+(EBMT) computes the decoder output vector z(0) using the 16x1 receive
+signal vectors y(0) and y(1) and the 16x1channel frequency response vectors
+h0,0,h0,1,h1,0and h1,1as given in the Equation (2.30) and Equation(2.31). The
+16x1 received signal vectors y(0) and y(1) are multiplied with four
+16x1frequency response vectors to generate 16x1output vector z(0)which is
+given as input to the Receiver Processing Blocks (RPB).
+
+47
+Figure 2.12 Internal diagram of EBMT
+In each RPB, the
+16 1
+pre-computed data vectors
+d(1),d(2),d(3)andd(4) are multiplied with 16x1vector z(0). The architecture of
+RPBs and the CFI detection architecture are similar to that of the single
+antenna receiver system. The sum of all the elements in each RPB gives
+r,r ,r and r are computed for each CFI. The r,r ,r and r are compared to
+1 2 3 4 1 2 3 4
+determine the maximum value by the CFI detector shown in Figure 2.5.
+2.2.2.2 Proposed receiver architectures with transmit diversity
+2.2.2.2.1 Folding method
+The folding based receiver architecture for PCFICH with two
+transmit antenna ports and two receive antenna at UE is shown in Figure 2.13
+In this architecture, folding is applied for complex multiplication of the
+16 1
+channel frequency response vector h(0)andh(1) with 16 1the receive signal
+
+48
+vector y(0)and y(1)at Equalization Block EBMT(0) and EBMT(1) . In each
+EBMT, 4 switches are used to pass the elements of the
+16 1
+receive signal
+vector and its corresponding conjugate of
+16 1channel
+frequency response
+vector to two complex multipliers. The output of the EBMT(k) is applied to 4
+RPBs, RPB-CFI (k), RPB CFI-2(k) , RPB CFI-3(k) , RPB CFI-4(k) along with the
+1
+respective pre-computed data vectors d(1), d(2), d(3) and d(4). One complex
+multiplication and addition is involved in each RPB. A switch is used to pass
+the elements of the data vector and its corresponding output vector of EBMT.
+All the switches operate in system clock speed. After multiplication, the
+products are sent to the adder before moving to CFI detector. This process
+requires 16 clock cycles and the CFI is detected at the 16th clock cycle. Hence,
+totally, six complex multipliers, six complex adders and nine switches are
+required for a receiver of single user antenna at UE.
+For the two receive antennas at UE, four switches are used to pass
+the elements of the two receive signal vector and their corresponding
+conjugate of channel frequency response vector to each of the two complex
+multiplier. The additional eight switches are used to pass the results to the four
+additional adders to find the sum of
+r(0),r(0),r(0),r(0)
+and
+r(1),r(1),r(1),r(1)
+on
+1 2 3 4 1 2 3 4
+element by element basis and the results are given as inputs to CFI detector.
+Hence, in two receive antennas at UE, totally, twelve complex multipliers,
+twelve complex adders and twenty six switches are required.
+
+49
+Figure 2.13 Folding architecture for EBMT and RPB with transmit
+diversity
+
+50
+Comparing the resources with direct method for two antenna at the
+transmitter and single antenna at UE, the number of complex multipliers with
+direct method are 96 and complex adders are 90 completing the one set of
+operation in a single clock cycle. Using folding method the complex
+multipliers are reduced to 6 and 36 real adders and a set of operations are
+completed in 16 clock cycle. Hence, in direct method for two antenna at
+transmitter and two antennas at receiver there are are 128 complex multipliers
+and 108 complex adders are completing the one set of operation in a single
+clock cycle and through folding method it is reduced to 8 complex
+multiplications and 47 real adders for 16 clock cycle. The resource utilized is
+reduced though it takes more clock cycles and the speed of operation is well
+within LTE timing constraints.
+2.2.2.2.2 Superscalar method
+In the superscalar technique, parallel operation for the 16 pairs of
+hardware lines are arranged first for EB at the time T to multiply first channel
+1
+frequency response vector and received signal vector in element by element
+method. The result is stored in a register REG1 as shown in Figure 2.14.
+During the time T , multiplication of the second channel frequency response
+2
+vector and received signal vector in element by element method and is added
+with earlier register REG1 and the resultant is stored in the variable z to z
+0 15.
+During the time T T , pre-computed data vectors d(1), d(2), d(3) and d(4) are
+3 6
+multiplied with phase equalized results z to z using same set of 16 hardware
+0 15
+components. This setup requires more hardware resources than folding but the
+output is obtained at every 6th clock cycle. This circuit uses 16 complex
+multipliers, 16 complex adders and 2 switches for the single receive antenna.
+
+51
+Figure 2.14 Superscalar architecture for EBT and RPB with transmit
+diversity and single antenna at UE
+
+52
+For the transmit diversity of two transmit and a two receive antenna
+configurations, the folding and superscalar techniques are same as in two
+transmitting antenna case. Only the number of multipliers would increase. In
+the folding method, there would be additional increase of two complex
+multiplications and two complex additions for EBMT when compared with
+EBT. The process would work for 8 clock cycles.
+EBMT consumes the element by element multiplication with the
+four channel frequency response vectors are processed in four clock cycles
+and the time taken for RPB is another four clock cycles. In 8th clock cycle, the
+r , r , r , and r are compared to determine the maximum value by the CFI
+1 2 3 4
+detector shown Figure 2.5. The time taken to complete the process is 8
+clock cycles.
+2.3 RESULTS AND DISCUSSION
+In the receiver architecture for PCFICH with single antenna port
+transmission and PCFICH with transmit diversity using two antenna ports,
+complex multiplications are playing major role in the detection of CFI. Each
+complex multiplication requires 4 real multiplications and 2 real additions.
+However, the optimum rearrangement of the terms as shown in Figure 2.15
+requires only 3 real multiplications but 5 real additions since the intermediate
+products are reused in real and imaginary part calculation.
+Consider the multiplication of two complex numbers
+h = Re{h} + jIm{h}and y = Re{y} + jIm{y}. The real and imaginary parts
+of output complex number z = Re{z} + jIm{z}are given by
+Re{z} = Re{h}Re{y} Im{h}Im{y} (2.32)
+Im{z} = Re{h}Im{y} Im{h}Re{y} (2.33)
+
+53
+Thus, the direct multiplication requires 4 multiplications and 2
+additions. The Equation (2.32) and Equation (2.33) rearranged as
+Re{z}= 
+
+Re{y} Im{y} 
+
+Re{h} Im{h} 
+
+ Re{y}Im{h}+Im{y}Re{h}
+(2.34)
+Im{z} = Re{y}Im{h} +Im{y}Re{h} (2.35)
+It requires only three multiplications but five additions, because the
+terms Re{y}Im{h} and Im{y}Re{h} are repeated in both the equations.
+Figure 2.15 Multiplicands rearrangement for complex multiplication
+The proposed receiver architectures for PCFICH receiver for the
+configurations namely single antenna port at eNodeB and single receive
+antenna at UE, single antenna port at eNodeB and two receive antennas at UE,
+two antenna ports with transmit diversity at eNodeB and single antenna at UE,
+two antenna ports with transmit diversity at eNodeB and two receive antennas
+at UE are implemented using the Xilinx PlanAhead tool on the Virtex-6 FPGA
+xc6vlx240tff1156-1 device board. The target device Virtex-6 has only 768
+DSP elements. The requirements of computational resources, speed and power
+for the proposed architectures using direct, folding and superscalar methods
+are listed in Table 2.3. MR refers to multiplication rearranged method.
+
+54
+Table 2.3 Performance of direct, folding and superscalar methods in
+the implementation of PCFICH receiver
+No. of Resources
+Delay Dynamic
+Transmission Receive Implementation
+Real Real (ns) power
+Mode Antennas Method
+Multipliers Adders (mW)
+at UE
+Single Antenna Single Direct 320 220 - -
+Port Direct (MR) 240 460 - -
+Folding(16T) 20 14 23.504 88
+Folding MR(16T) 15 29 23.504 85
+Superscalar(5T) 64 47 7.105 96
+Superscalar 48 95 7.105 91
+MR(5T)
+Two Direct 640 444 - --
+Direct (MR) 480 924 - -
+Folding(16T) 40 32 23.808 159
+Folding MR(16T) 30 62 23.808 154
+Superscalar(5T) 128 96 7.105 173
+Superscalar 96 192 7.105 171
+MR(5T)
+Transmit Single Direct 384 268 - -
+Diversity with Direct (MR) 288 556 - -
+Two Antenna Folding(16T) 24 17 23.76 179
+Ports at eNodeB Folding MR(16T) 18 35 23.76 182
+Superscalar(6T) 64 48 8.526 209
+Superscalar 48 96 8.526 205
+MR(6T)
+Two Direct 512 364 - -
+Direct (MR) 384 748 - -
+Folding(16T) 32 25 23.52 371
+Folding MR(16T) 24 47 23.504 369
+Superscalar(8T) 64 48 11.368 387
+Superscalar 48 96 11.368 384
+MR(8T)
+Since more number of real multipliers are required in direct
+method, the implementation is not feasible and hence delay and power
+analysis cannot be done.
+
+55
+The simulation waveforms of direct implementation of PCFICH
+receiver architecture with single antenna at eNodeB and UE in fixed point
+number representation are shown in Figure 2.16. In this method, CFI is
+detected in a single clock cycle using the expression given in the
+Equation (2.9)
+Figure 2.16 Simulation waveforms PCFICH receiver with single antenna
+at at UE in direct method
+
+r r i i
+In this figure, and represent the real and imaginary
+1 16 1 16
+parts of 16x1 receive signal vector respectively. The simulation waveforms of
+direct implementation of PCFICH receiver architecture with single antenna
+port at eNodeB and two receive antennas at UE in fixed point number
+representation is shown in Figure 2.17. In this method, CFI is detected in a
+single clock cycle using the expression given in the Equation (2.9).
+
+56
+Figure 2.17 Simulation waveforms for single antenna at eNodeB and two
+antenna at UE in direct method
+The simulation waveforms of folding method based implementation of
+PCFICH receiver architecture with single antenna port at eNodeB and single
+receive antennas at UE in fixed point number representation is shown in
+Figure 2.18. The output is obtained at every 16th clock cycle initiated by the
+ tick variable. The output is obtained when the count becomes 15 and again
+the count is initialized.
+Figure 2.18 Simulation waveforms for single antenna at eNodeB and UE
+in folding method
+
+57
+The simulation waveforms of folding method based implementation
+of PCFICH receiver architecture with two antenna ports at eNodeB and single
+receive antennas at UE in fixed point number representation is shown in
+Figure 2.19.
+Figure 2.19 Simulation Waveforms for PCFICH with two antenna at
+eNodeB and single antenna at UE in folding method
+In the folding method based implementation, resource utilization is
+less compared to the direct and superscalar approach at the cost of reduced
+speed of operation but it is suitable for real-time frame timings. When the LTE
+system operates at 1.4 MHz bandwidth, maximum time available for detection
+at each subcarrier is 992.063ns since each slot of 0.5 ms duration in a frame
+(10 ms radio frame duration) consists of 7 OFDM symbols and there are 72
+subcarriers in one OFDM symbol. The total delay in the receiver architecture
+is within the LTE time constraint. The dynamic power consumption is less in
+the folding method compared to superscalar method due to decrease in block
+arithmetic. Direct method does not require sequential execution and clocking
+and hence total power consumption is due to static power. Hence, it is inferred
+that the proposed architecture based on folding method is more suitable for
+CFI detection. The simulation waveform of the proposed architecture based on
+folding method is shown in Figure 2.20 for single receive antenna and two
+antenna ports with transmit diversity.
+
+58
+Figure 2.20 Simulation waveforms for PCFICH receiver
+A general architecture based on folding method which operates at
+all the four configurations namely single antenna port at eNodeB and single
+receive antenna at UE (div0), single antenna port at eNodeB and two receive
+antennas at UE (div1), two antenna ports with transmit diversity at eNodeB
+and single antenna at UE (div2), two antenna ports with transmit diversity at
+eNodeB and two receive antennas at UE(div3) has also been developed. In this
+general architecture, a control variable e is used to enable or disable the sub-
+modules for different configurations according to the selection input
+ diversity . CFI is detected at every 16th clock cycle. The synthesis results of a
+folding based general architecture show that it utilizes minimum resources in
+XC6VLX240TFF1156-1 Virtex 6 device (768 DSPs). This is summarized in
+Table 2.4. The total dynamic power consumption is 1019mW (246 mW for
+internal switching, 670 mW for logical operations, 103 mW for block
+arithmetic).
+
+59
+Table 2.4 Resource requirements of proposed architecture using
+folding method
+Minimum clock Total delay Speed Total dynamic
+Parameter Multipliers Adders
+period (ns) (ns) (MHz) Power (mW)
+Value 40 82 1.53 24.38 41 1019
+Figure 2.21 shows the RTL schematic of 4 configurations div0 ,
+ div1 , div2 and div3 is controlled by wires named as e .
+Figure 2.21 RTL schematic for combined PCFICH architecture with
+diversity
+2.4 IMPLEMENTATION OF PCFICH IN FIXED AND
+FLOATING POINT NUMBER REPRESENTATIONS
+For the computations involved in the implementation of PCFICH
+receiver, data path can be designed based on either fixed point arithmetic units
+or floating point arithmetic units. Floating point based receiver has an edge
+over fixed point in terms of reduced developing time, reduced complexity,
+higher accuracy, higher precision and tolerance to error but at the cost of
+increased hardware. In Fixed point arithmetic, shown in Figure 2.22 the
+decimal part is truncated to 8 bits after multiplication operations, and the
+whole number of bits grows dynamically depending on the operations. It may
+
+60
+result in truncation/ round off which causes erroneous manipulations. In
+Floating point arithmetic, shown in Figure 2.23, 32 bits are used for the
+arithmetic operations and it is represented as, Floating point representation =
+ 1.M x 2e 127.
+Figure 2.22 Fixed point representation
+Figure 2.23 Floating point representation
+In the multiplication process, truncation of the mantissa and
+exponent normalization are performed. The expression for the floating point
+addition, subtraction and multiplication are given by
+X + Y = (X 2X E -Y E + Y ) 2Y E where X Y (2.36)
+M M E E
+X -Y = (X 2X E -Y E - Y ) 2Y E where X Y (2.37)
+M M E E
+XY = (X Y ) 2X E +Y E (2.38)
+M M
+
+61
+Figure 2.24 Simulation of the floating point hardware architecture of
+PCFICH
+ModelSim simulation waveform for the PCFICH receiver with
+diversity employing folding architecture is shown in Figure 2.24. clk and 2
+bit diversity td are the main inputs while y is the transmitted 32 bit CFI that
+reaches the receiver in the form of 16 complex modulated symbols after the
+effect of channel frequency response in the propagation channel. td takes
+values 00 for single antenna at eNodeB and UE, 01 for Single antenna at
+eNodeB and two antennas UE, 10 for two antenna at eNodeB and single
+antenna at UE and 11 for two antenna at eNodeB and UE.The wout ,
+ xout , yout and zout are the product of frequency domain equalized signals
+and the pre-computed values corresponding to CFI-1,2,3 and 4 respectively.
+The maximum among them is detected as the CFI indicated by the variable
+ out . Here, yout is the minimum mean square estimated value and CFI-2 is
+detected. CFI is detected at intervals of 16 clock cycles.
+2.5 SUMMARY
+The physical downlink control channel receiver architectures of
+PCFICH receiver are designed and implemented for single and two antenna
+configurations at eNodeB and UE. Novel architectures based on folding and
+
+62
+superscalar approach were proposed for single and multi antenna
+configuration at eNodeB and UE. They are compared with direct
+implementation in terms of resource elements and the number of clock cycles
+to complete the operation. from the Table 2.3, it has been found that the
+folding type utilizes 1/16 of the total hardware resource when compared with
+direct method.Though folding method consumes an incremental delay, it falls
+within the LTE timing constraints. Hence, folding method finds suitable for
+the implementation of PCFICH.The performance of the receiver hardware
+architectures for the PCFICH using fixed point arithmetic units and IEEE 754
+single precision floating point arithmetic units for single antenna at eNodeB
+and UE configuration are designed and implemented Floating point based
+receiver is advantageous over fixed point based receiver because of reduced
+developing time and complexity, higher accuracy, precision and tolerance to
+error.

@@ -1,0 +1,241 @@
+Chapter 1
+INTRODUCTION
+1.1 INTRODUCTION
+Garbage collection is the process of automatic memory management or automatic
+storage reclamation in which those objects which are no longer referenced from any
+live object or from program are collected. These objects are known as dead objects or
+garbage. The memory occupied by these objects is freed and added to the pool of free
+memory. This can now be allocated to the new objects. The program which
+accomplishes the task of garbage collection is known as Garbage Collector (GC). The
+situation is depicted in figure 1. It was first proposed McCarthy in 1960[1]. Other
+techniques for storage reclamation also exist and they are explicit programmer-
+controlled reuse of storage used in Pascal, C, and reference counting [2] and so on.
+Garbage collectors are becoming the essential part of compilers. Most of the
+high level languages like Java and C# have incorporated garbage collectors for
+automatic memory management. The Garbage Collection capable compilers are
+gaining importance because they are designed to solve the problems of memory
+management in complex systems as their prime goal [3].
+Figure 1.1 Garbage and non garbage objects
+Operating System (OS) is also responsible for memory management. Then
+what is the difference between memory management by GC and memory
+management by OS? Memory management is the function of an operating system
+
+Chapter 1 : Introduction 2
+responsible for managing the primary memory. Operating system keeps track of the
+status of each memory location either allocated to some process or free. It determines
+how much memory is to be allocated to processes and at what time. It updates the
+status whenever some memory is freed or unallocated. When the memory is allocated
+dynamically to an object, it may be possible that after some time some objects may
+become inactive after some. These inactive objects are known as dead objects and are
+not referenced by the application or any live object. This situation causes a problem
+known as memory leaks in which there is memory available but we cannot allocate it,
+because the memory is occupied by the inactive or dead objects. Garbage collector is
+a simple program thread that is responsible for collection of these inactive objects,
+also known as garbage, in an application. Thus operating system is not responsible for
+garbage collection. It is the garbage collector which manages the memory by
+collecting the garbage within an application.
+1.2 WHY GARBAGE COLLECTION?
+Garbage collection is necessary for proper running of all the applications especially
+real time applications and those application that are large in size. It may be noted that
+applications having small size (up to few mb) does not require any GC. The need for
+GC arises when the size of the application is large (in gigabytes, terabytes). There
+may be situations when exceptions like OutOfMemory occur. To avoid such
+exceptions and to efficiently manage the memory, garbage collection becomes
+necessary. To manage the memory manually is a very tedious job. Garbage collection
+relieves the programmer from the burden of manual memory management. Assigning
+this job to GC has several advantages. One of the advantages of garbage collection is
+that it helps to ensure program integrity. Garbage collection is an important part of
+Java's security strategy. Java programmers are unable to free memory either
+accidentally or purposely and cannot crash the Java virtual machine.
+1.3 GARBAGE COLLECTION ALGORITHMS
+There are number of garbage collection algorithms. Any garbage collection algorithm
+must do two basic things. First, it must detect garbage objects and second it must
+reclaim the heap space used by the garbage objects and make it available to the
+program. Different Garbage collection algorithms [4] available are:
+
+Chapter 1 : Introduction 3
+1.3.1 Reference Counting
+In reference counting a count of the reference to the object is maintained. This count
+shows the number of links to the objects. When a reference to the object is made its
+count is incremented by one and when the reference to the object is destroyed the
+count is decremented by one. When the count reaches zero there is no reference to the
+object and the object is considered as garbage. The object can be collected and
+memory occupied by it is freed.
+1.3.2 Mark and Sweep
+The mark and sweep collection algorithm is divided into two phases: the mark phase
+and the sweep phase. In mark phase starting from root node we traverse the entire tree
+and mark all reachable objects. In the sweep phase unmarked objects are collected and
+memory occupied by them is freed. An optional phase called compaction relocates the
+objects to one end resulting big chunk of memory at the other end.
+1.3.3 Copying Garbage Collection
+In 1969, Fenichel and Yochelson suggested the first copying collection algorithm
+[63]. In 1970, Cheney suggested a modification to their algorithm that avoided the
+need for an auxiliary stack [64]. In this algorithm the heap is divided into two separate
+regions active and inactive region. Initially objects are allocated to active region. The
+inactive region is unoccupied. When the active regions fills up garbage collection
+algorithm is invoked. At this point of time the application is suspended and all the live
+objects are copied to the inactive region. As objects are copied to new region their
+reference are updated reflecting the new location addressed by them. After the
+copying is complete the role of two regions is swapped.
+1.3.4 Mark and Compact Garbage Collection
+This algorithm consists of two phases namely mark phase and compact phase. In the
+first phase starting from the root it marks all the live objects. In the second phase the
+heap is compacted by moving all the live objects into contiguous memory locations at
+the bottom of the heap.
+
+Chapter 1 : Introduction 4
+1.3.5 Incremental Garbage Collection
+In this algorithm all the live objects are copied to the other region incrementally rather
+than at flip time. This results in decrease in pause time significantly.
+1.3.6 Generational Garbage Collection
+In this algorithm the heap is divided into multiple generations segregating the objects
+by age. Initially objects are allocated to the young generation. The objects that survive
+some collections are promoted to the old generation. This algorithm is based on the
+assumption that most of the objects die young.
+1.4 POSSIBLE WAYS OF MEMORY RECLAMATION
+There are two ways of memory reclamation. These are explicit memory reclamation
+and implicit memory reclamation.
+1.4.1 Explicit memory reclamation- In explicit memory management the
+reclamation of the storage is done by the programmer manually. It is job of the
+programmer to find the unreferenced objects and reclaim the memory occupied by
+these objects. This memory is added to free pool of memory, which may be further
+assigned to the any live object. There are certain disadvantages of explicit memory
+management: These are
+a) Memory leaks -This problem occurs if a program fails to free objects that are no
+longer in use. This can be a major problem if there is constraint on allocation of
+memory and it can lead to OutOfMemory exception. Memory leak can cause a long
+running application to consume the entire virtual address space and, therefore, fail.
+Even if the program does not fail due to the memory leak, the locality of reference can
+suffer greatly as the objects in use get spread across a large virtual address space.
+There are certain tools that detect memory leaks [52] [53], leaks are easy to create and
+difficult to locate. Programmers may have a hard time for correctly identifying an
+object no longer in use because such a decision requires global information about the
+data of the program. In large systems such global information may be unavailable.
+b) Duplicate Releases - This problem occurs when we reclaim memory from objects
+that are still in use and allocate this memory to another object. This can lead to
+unpredictable results. This happens if a programmer uses free carelessly. It occurs
+
+Chapter 1 : Introduction 5
+when an object that is still reachable from other program objects is released. Such a
+release causes an inconsistency when it is referred. This inconsistency is difficult to
+detect because the program may fail long after the inconsistency is created and the
+connection between the duplicate release and the program failure may not be obvious.
+1.4.2 Implicit memory reclamation
+In implicit memory management the reclamation of the storage is done by the
+compiler automatically. In this method programmer is relieved from doing the
+memory management and this task is entrusted with Garbage Collector (GC) of JDK.
+There are advantages of implicit memory reclamation.
+a) Reliability The programs developed in garbage collecting compilers are
+more reliable.
+b) Decoupling of Memory Management from class interface design- While
+designing the class in garbage collecting compilers, we do not have to
+include memory management techniques in it.
+c) Developer can freely concentrate on development rather than doing
+memory management.
+Disadvantages of implicit memory reclamation.
+a) Performance Impacts- The performance of the application is reduced.
+b) Pauses -Interruption of application by garbage collector, to perform full
+garbage collection, to reclaim memory.
+c) Non Deterministic Finalization- We doesn t know when the final method
+would be called to release resources.
+d) Garbage collection is often considered expensive, both in CPU time and in
+storage space.
+1.4.3 Ideal garbage collection
+a) Negligible/Low Garbage Collection pauses
+b) No loss of CPU time
+c) Garbage collector should execute within the heap occupancy of the
+application
+
+Chapter 1 : Introduction 6
+1.5 MOTIVATION
+Sunil Soman et. al. showed the overhead imposed by his system on application
+execution is 4% on an average. Earlier research [4] [5] [8] on automatic selection of
+GC considered only one metric that is application execution time to find the shortest
+execution time. This metrics is used to measure the performance of the application
+over different GC s. Other important metrics (e.g. Number of pauses, Average Pause
+time, Memory Reclaimed after each collection) were not considered. The four GC
+systems that they consider in their work were Semispace (SS), Mark-sweep (MS), a
+Generational Semispace Hybrid (GSS), and a Generational Mark-sweep Hybrid
+(GMS). These systems halt the application when the garbage collector is running and
+are executed in stop-the-world fashion. Their switching decisions were based on the
+available heap sizes [4] [5]. We [9] [10] performed experiments on benchmarks of
+SPECjvm2008 with four garbage collectors. These were Serial Collector, Parallel
+collector, Parallelold collector, and Concmarksweep collector. In case of serial
+collector the application is halted while the collection is taking place and works on
+stop the world fashion. In case of Parallel collector minor collections are performed in
+parallel with the execution of application but still in the stop the world fashion but
+major collections performed serially. In case of ParallelOld collector both minor as
+well as major collections are done in parallel with compaction but still in stop the
+world fashion. In concmarksweep collector minor collection are done serially in stop
+the world fashion with the application. But the major collection is performed
+concurrently with the execution of the application. The domain of the research of S.
+Soman and C. Krintz [8] [31] was for server systems where resources are suddenly
+constrained. Their main aim was to prevent OutOfMemory error. Their main task was
+to reduce the application execution time in the server systems. But our framework is
+designed mainly for client class. We included metrics such as number of pauses
+(minor/major), average pause time for each collection, memory reclaimed after each
+collection in addition to application execution time and throughput. These metrics are
+also important for the study of garbage collection, because in real time and interactive
+applications, prompt response is as important as application execution time. The
+pause time in these types of applications should be negligible.
+Their future work was to consider the metrics like frequency of collections,
+allocation rates, memory behaviour to guide selection of collection and allocation
+
+Chapter 1 : Introduction 7
+algorithms. These metrics are included in our research. We included all the important
+metrics in our study.
+1.6 RESEARCH OBJECTIVES
+Our objective is to develop a framework/model for automatic initialization of
+parameters, invocation and selection of a specific garbage collector for a specific
+application. Earlier research was confined to only two metrics that is application
+execution time and throughput and was done on SPECjvm98 benchmarks. We
+considered several metrics, such asnumber of pauses (minor/major), average pause
+time for each collection, memory reclaimed after each collection in addition to
+application execution time and throughput.We perform all our tests on real JVM for
+benchmarks of SPECjvm2008 which was not done earlier.
+1. To study the different Garbage Collectors available in JDK 1.7.0_04.
+2. Executing each Garbage Collector with each benchmark of SPECjvm2008
+suite to find the optimal value of the different garbage collectors in JDK
+1.7.0_04.
+3. Investigate the performance of garbage collectors in different sizes of heap.
+Total available memory is the most important factor affecting GC and its
+performances.
+4. To study which type of garbage collector is suitable for a specific application.
+5. Developing a framework/model for the automatic invocation of the garbage
+collectors to minimize the impact of the Garbage Collection by understanding
+the requirements of the application and Garbage Collection options.
+6. To automatically invoke a garbage collector depending upon the different
+requirements of the applications/programs/mutator.
+7. Programming and testing of the framework/model.
+1.7 THESIS OUTLINE
+The thesis comprises of six chapters. Chapter one is about introduction to
+garbage collection and their role in memory management. Different garbage
+collection algorithms with their advantage and disadvantage are also discussed in
+chapter one.
+
+Chapter 1 : Introduction 8
+In chapter two, the technique of implicit memory management is elaborated.
+The different generations that are present in java and how inactive objects are
+collected from each generation is also discussed in this chapter. The number of
+garbage collectors available in jdk1.7.0_04 and their working is also explained in this
+chapter. Review of literature is also done in chapter two.
+The need of intelligent selection of garbage collector is elaborated in chapter
+three. The need and issues of the switching between garbage collectors of the precious
+research are critically analyzed. The techniques which are incorporated in automatic
+selection are elaborated. Different techniques that were adopted for the selection of
+GC along with their merits and limitations are illustrated in chapter three.
+The benchmarks that are used in the current research are discussed and
+elaborated in chapter four. This chapter includes description of all the benchmarks
+from SPECjvm2008 with their sub group of benchmarks. The various metrics the
+affect the performance of the application is also discussed in chapter four.
+In chapter five, the results obtained after executing all the benchmarks of
+SPECjvm2008, with all the garbage collectors are analysed.
+In Chapter six the proposed model for automatic selection and activation of
+garbage collector is elaborated. Depending on the similar requirements four groups of
+the benchmarks are formed after analyzing the results in chapter five. Each of the
+benchmarks is executed with fixed heap size with a specific garbage collector. The
+proposed model gives best optimal performance of the application, for all the metrics,
+when compared with default approach of garbage collection.
+In chapter seven, the advantages of the proposed model over the default
+approach of garbage collection are discussed. This chapter also includes the future
+work that can be done on automatic selection using machine learning techniques.

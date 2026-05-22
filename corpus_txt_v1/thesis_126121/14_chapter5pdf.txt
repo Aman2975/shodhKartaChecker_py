@@ -1,0 +1,680 @@
+Chapter 5
+Algorithms to Measure Strength of Segmentation
+Resistant TBCs
+In this Chapter, we discuss algorithmic methods for implementing CAPTCHA
+Segmenter which is responsible to obtain the length, one of the strength measurement
+parameters and have been used for experiments described in subsequent chapters. The
+chapter presents new, faster and effective two segmentation algorithms as a
+functionality of CAPTCHA Segmenter to defeat the anti segmentation techniques
+such as variation in length, width and thickness of characters for various types of
+TBCs, especially segmentation resistant TBCs. The segmentation algorithm to
+measure strength of TBCs with variations in length is named as Particular style of
+touching algorithm (PSTA) and inherited from a Projection based segmentation
+algorithm, Snake based segmentation algorithm and typical pattern of characters
+touching. The segmentation algorithm to measure strength of TBCs with variations in
+length, width and thickness is given a name, Histogram pattern detection algorithm
+(HPDA) . In addition to segmentation algorithms, this chapter describes various
+thinning algorithms along with its performance to reduce the memory and time
+complexity of segmented characters for further character recognition.
+5.1 The Role of Character Segmentation in measuring Strength of TBC
+To make TBCs robust, Microsoft team has designed segmentation resistant TBCs
+which have variations in anti-segmentation techniques as shown in Figure 5.1. It is
+difficult to attack all TBCs by a single segmentation algorithm. For this reason, the
+CAPTCHA Segmenter is proposed. The CAPTCHA Segmenter has set of
+segmentation algorithms and selects one of the algorithms as per the type of TBCs.
+(a) (b) (c)
+Figure 5.1: TBCs with variations in anti-segmentation techniques
+94
+
+The problem of identifying character locations in the right order or segmentation is
+still a challenging problem in the fields such as handwriting recognition and computer
+vision [37] [40]. Thus, refinement in character segmentation process will aid
+CAPTCHA Segmenter to retrieve length of various types of TBCs.
+Character segmentation is an operation that decomposes an image of a sequence of
+characters into sub images of individual symbols. It is one of the decision processes in
+character recognition system [55]. A character is a pattern that resembles one of the
+symbols the system is designed to recognize. But to determine such a resemblance the
+pattern must be segmented from the document image. A review of literature shows
+different approaches for classification of segmentation methods. As reported in
+literature [59], the segmentation methods are classified as external, internal and no
+segmentation based on whether recognition is required in the process. Dunn and Wang
+[58] use "straight segmentation" and "segmentation- recognition" for external and
+internal segmentation. Richard G. Casey and Eric Lecolinet [55] have concluded that
+there are three "pure" strategies for segmentation such as the Classical approach,
+Recognition-based segmentation and Holistic methods based on how segmentation and
+classification interact in the overall process, plus numerous hybrid approaches that are
+weighted combinations of these three. The classical approach identifies segments
+based on "character-like" properties. The process of cutting up the image into
+meaningful components is given a special name, "dissection". The Recognition-based
+segmentation approach searches the image for components that match classes in its
+alphabet. In Holistic methods, the system seeks to recognize words as a whole, thus
+avoiding the need to segment into characters. These three approaches follow the
+similar conceptual flow as mentioned in [59]. Yi-Kai Chen and others [10] have
+classified the methods into three categories: foreground-based, background-based and
+recognition-based. The methods working with the foreground pixels (black pixels in a
+binary image) are categorized to the foreground-based approach. The methods working
+on background pixels (white pixels in a binary image) are categorized to the
+background-based approach. In the recognition-based approach, the correct rate of
+segmentation depends too much on the robustness of recognizer and it is time
+consuming. The difficulty of performing accurate segmentation is determined by the
+nature of the material to be read and by its quality. Generally, mis-segmentation rates
+for unconstrained material increase progressively from machine print to handprint to
+cursive writing [55]. In general, segmentation is computationally expensive and often a
+combinatorial hard problem. To be specific, segmentation rate decreases from
+95
+
+Disconnected TBCs to Connected TBCs with variations in length, width and thickness
+[40].
+5.2 Segmentation of Disconnected Type of TBCs
+5.2.1 Projection based segmentation algorithm
+Projection based segmentation algorithm [32] extracts the characters from given image
+in four steps as enumerated below where characters are segmented depending on static
+threshold value.
+1. The projection value of each column is calculated by summing the number of black
+pixels in each column of the image.
+2. The maximum projection value is equal to the maximum number of black pixels in
+any column.
+3. Calculate the threshold value depending on maximum projection value.
+4. Find those columns where the number of black pixels is less than the threshold
+value. Mark them as a segmentation line.
+5. Repeat step 4 till entire image is scanned.
+The diagrammatic representation of the algorithm is as shown in Figure 5.2. The
+projection value is minimum wherever characters is connected with thin arcs or is
+always zero for columns wherever there are gaps between characters as shown in
+Figure 5.3. The GUI representation of the algorithm is as shown in Figure 5.4.
+I/P image Projection value Set Threshold Segment Sub images
+Image Calculation Characters
+Figure 5.2: Projection based segmentation algorithm
+(a)
+(b)
+Figure 5.3: a) Original image b) Projection values of image
+96
+
+Figure 5.4: GUI representation of Projection based segmentation algorithm
+Due to this fact, the attack based on Projection based segmentation algorithm to defeat
+anti-segmentation techniques is significant only for the Disconnected type of TBCs
+with equal thickness. For Segmentation resistant TBCs/Connected type of TBCs and
+Disconnected un-aligned TBCs, it splits an image into several sub images which may
+contain one or more characters.
+5.2.2 Snake segmentation algorithm
+The Snake segmentation algorithm was inspired by the popular snake game, which
+is supported in most mobile phones [35]. In this game, a player moves a growing snake
+on the screen and tries to avoid collisions between the snake and dynamic blocks. In
+this algorithm, a line that separates the characters in an image is represented by a
+snake. It starts from the top line of the image and ends at the bottom line of the image.
+The snake can move in four directions: Up, Right, Left & Down and it can touch
+foreground pixels of the image, but never cuts through them. To implement attack
+based on Snake segmentation algorithm, consider an image represented as 2-
+dimensional matrix of pixels where maximum number of rows is equal to the height of
+an image and maximum number of columns is equal to the width of the image.
+1. Consider the coordinates of a pixel as i, j where X-coordinate i represents the
+row and Y-coordinate j represents the column.
+2. Obtain first and last segmentation line using vertical slicing process.
+97
+
+3. A snake moves in downward directions i.e. i+1 rows as much as possible from
+the first segmentation line.
+4. A snake keeps moving to i+1 row from its starting point until it finds a
+foreground pixel.
+5. When a snake can move j-1 column and i-1 row only, it moves to j-1 column
+and shifts to the left by one pixel and then moves to i+1 row as much as
+possible.
+6. When a snake can move j+1 column and i-1 row only, it moves to j+1 column
+and shifts to the right by one pixel and then moves to i+1 row as much as
+possible.
+7. When a snake can move j-1 column and j+1 column only, it goes to j+1 column
+and shifts its path to right by one pixel. The priority order for the snake to
+move is Down > Right > Left > Up.
+8. When a snake reaches the bottom line i.e. j = height, it is the legitimate
+segmentation line.
+9. If a snake cannot reach the bottom, it is aborted.
+10. No matter whether or not the previous snake succeeded in reaching the bottom,
+the next snake starts one pixel to the right of the previous starting point i.e.
+(i+1,0) and moves following the priority order of directions. Such step results
+in multiple snakes as shown in Figure 5.5b.
+11. Repeat steps 3 to 10 till the last segmentation line.
+12. The regions between two or more segmentation lines of the same start point
+and end point are searched for removing redundant snakes on the image after
+finding all of the possible segmentation lines. The redundant snakes are deleted
+so as to finalize the segments as shown in Figure 5.5c.
+Figure 5.5: Snake segmentation algorithm a) Original TBC image b) Before segment finalizing. (c)
+After segment finalizing.
+The GUI representation of algorithm is as shown in Figure 5.6. The attack based on
+Snake segmentation algorithm gives satisfactory results for all types of Disconnected
+98
+
+Figure 5.6: GUI representation of Snake segmentation algorithm
+TBCs with variation in length, width and thickness including type 1.4 unaligned
+TBCs; provided the priority of direction is maintained; however it fails for TBCs with
+connected characters due to the ability of snake to touch foreground pixels of the
+image but never cuts through them.
+5.2.3 Segmentation algorithm based on 8 neighbor connectivity
+The 8 neighbor connectivity algorithm [66] is used to find a continuous black pixel
+region of a character. The bounding box is formed to segment the character from the
+image, once the height and width of a character is determined as mentioned below:
+1. Set left most X and top most Y coordinates of the character to be segmented as
+Xmin = Ymin = 32000
+2. Set the right most X and bottom most Y coordinates of the character to be
+segmented as Xmax=Ymax= - 32000
+3. Scan the image.
+4. Push first black pixel on the stack.
+5. Pop a pixel from stack and make it green.
+6. If its x coordinate < Xmin, set Xmin = x_current.
+7. If its x coordinate > Xmax, set Xmax = x_current.
+99
+
+8. If its y coordinate < Ymin, set Ymin = y_current.
+9. If its y coordinate > Ymax, set Ymax = y_current.
+10. Look at adjacent 8 neighbor pixels and push the entire neighboring black pixels
+on stack.
+11. If stack is not empty, go to step 5. Otherwise go to step 12.
+12. Return Xmin, Xmax, Ymin, Ymax through an array which are the bounding
+box parameters for the character to segment.
+13. Search for next first black pixel from previously segmented character.
+14. If no black pixel is found, stop. Otherwise go to step 4.
+The algorithm gives satisfactory results for all sub types of Disconnected TBCs with
+variations in length, width and thickness of characters, thus overcoming the limitations
+of attack based on Projection based segmentation and Snake segmentation algorithm.
+5.3 Segmentation of Connected Type of TBCs
+5.3.1 Modified Projection based segmentation algorithm
+The algorithms discussed in above subsections fails to segment Connected type of
+TBCs/Segmentation resistant TBCs, designed by Google and Yahoo at the end of 2007
+and 2008 respectively. Yan and Ahmad [3] designed segmentation algorithm based on
+estimation of number of characters using text width however the success rate of the
+attack was low. Taking into consideration the fact that generally TBC images have
+more than four characters with equal width, the Projection based segmentation
+algorithm is modified based on the Estimation attack [3] as shown in Figure 5.7, where
+the threshold value depends on previous iteration value. The basic approach for the
+modified algorithm is as stated below:
+1. Calculate the projection value of each column by summing the number of black
+pixels.
+2. Initially consider threshold value as zero.
+3. Scan the image and make segments with respect to current threshold.
+4. If number of segments is greater than four, stop.
+5. Else find the next minimum count of the black pixels in a column and set threshold
+to that value.
+6. Repeat from step 3.
+7. Calculate the width of properly segmented characters.
+8. If the width of segmented characters is greater than the width of a single character,
+cut the segment in equal halves.
+100
+
+9. Repeat step 8 till the width of all segmented characters is equal.
+The disadvantage of this algorithm is it cuts the characters such as H, M, V, N due to
+its low projection values at particular points. It is restricted to only even number of
+connected characters with equal and known width due to its nature to cut into equal
+halves.
+I/p image Projection Value Update Threshold till Segment Sub images
+Image Calculation no. of segments = 4 Characters
+Figure 5.7: Modified Projection based segmentation algorithm
+5.3.2 Proposed Particular style of touching algorithm (PSTA algorithm)
+Modified Projection based segmentation algorithm measures strength of TBCs having
+fixed length, known width and even number of connected characters. It divides a sub
+image into two halves but unable to separate an odd number of characters. To
+overcome such limitation, we proposed the segmentation algorithm to measure
+strength of segmentation resistant TBCs named as, Particular style of touching
+algorithm (PSTA algorithm) . The basic approach of the PSTA algorithm depends on
+the window of an approximate size (the size of the average individual character plus a
+small fuzz factor for wrapping). In said window, it checks for continuous connectivity
+points at the same level at which the characters are connected at offsets from the edge
+of the window and then reduces, wherever possible. Then it segments the character
+depending on style of touching of characters as shown in Table 1 [51]. The flow chart
+of the PSTA algorithm is shown in Figure 5.8 and explained as follows:
+1) Divide the original image into sub images which may contain one or more than
+one character depending on the projection value of characters by applying
+algorithm as described in section 5.2.
+2) Estimate the width of character depending on black pixel density calculated as
+shown in Equation 5.1
+Black pixel density = (5.1)
+101
+
+Start
+Segment image into no. of
+sub images
+(segmentsubimage())
+Sub image has > 1
+character ?
+Sub image is
+connected from Top
+?
+Segment sub image from top
+(segmenttop())
+Sub image is connected
+from Bottom ?
+Segment sub image from
+bottom (segmentbottom())
+Take next sub image
+sub image = last
+character of image?
+Stop
+Figure 5.8: Flow chart for PSTA algorithm
+102
+
+Table 5.1: Style of touching of characters
+Category Type Style of Touching Example
+Single 1
+Touching
+2
+3
+4
+Multiple 5
+Touching
+3) Determine top most black pixel for each column from the edge of the window
+and then reducing, wherever possible, to find continuous connectivity points
+the characters are connected.
+4) If continuous connectivity points follow the style of touching of type 1, 2, 4,
+and 5 from top of the image as shown in table 1, segment sub image.
+5) Determine bottom most black pixel for each column from the edge of the
+window and then reducing, wherever possible, to find continuous connectivity
+points the characters are connected.
+6) If continuous connectivity points follow the style of touching of type 1, 2, 3,
+and 5 from bottom of the image as shown in table 5.1, segment sub image.
+7) Compare the width of segmented characters with an average size of individual
+segmented characters. If the width of segmented characters is equal to properly
+segmented characters, store the segment (now segmented sub image contains
+only one character). Else go to step 5.
+8) Accept next sub image. If next sub image is last character of the image, stop.
+Else repeat steps 2, 3 and 4.
+The criteria we use to set the threshold value to segment the original image into sub
+images without cutting any of the characters present in it, is based on practical results
+obtained from images of test setup. A small value (< 10-12%) is restrictive leading to
+under segmentation, in the sense that overlapped characters are not segmented. A
+103
+
+large value (> 17-20%) results in creation of sub images and breaking of characters
+such as H, U, V, M. We arrived at 15% of maximum projection value as a threshold
+for Yahoo TBCs, the one that gives the best results. The size of the window is decided
+by the size of individual characters which in turn depends on the percentage of total
+black pixel density in an image. The value of parameters like threshold and window is
+not derived from any theoretical expressions but it is supported by results obtained
+from hundreds of images. The functions segmentimage(), segmenttop() and
+segmentbottom() for the PSTA algorithm are described below:
+Segmentimage()
+The TBC image is divided into number of sub images which may contain one or more
+than one characters. The steps to implement this function are as follows:
+1. Calculate the no. of black pixels in each column of the image.
+2. Find the maximum no. of black pixels in any column.
+3. Calculate the threshold = 15% of maximum no. of black pixels of the column.
+4. Estimate the width of character depending on black pixel density which is
+calculated as mentioned in equation 5.1.
+5. Find those columns to be specific segmentation points where the no. of black
+pixels is less than threshold.
+6. If X-distance between the current segmentation point and the next
+segmentation point is less than estimated width, save this segment of the
+image.
+7. Else the segment contains a group of characters and needs to be segmented
+further. Send this segment to Segmenttop().
+Segmenttop()
+The function scans the segment which contains a group of characters connected from
+the top.
+1. Search for the 1st black pixel in the group segment.
+2. Select the window of size x% of the estimated width.
+3. Determine top most black pixel for each column from the edge of the window
+and then reducing, wherever possible, to find continuous connectivity points
+the characters are connected.
+4. If continuous connectivity points follow the style of touching of type 1, 2, 4,
+and 5 from the top of the image as shown in table 5.1, segment sub image at
+that pixel.
+104
+
+5. Calculate the X-distance between the 1st black pixel and this pixel. If X-
+distance is <estimated width, save this segment.
+6. Else this segment is a group of characters and needs to be segmented further.
+Send this segment to segmentbottom().
+Segmentbottom ()
+The function scans the entire segment which contains a group of characters connected
+from the bottom.
+1. Search for the 1st black pixel in the group segment.
+2. Select the window of size x% of the estimated width.
+3. Determine bottom most black pixel for each column from the edge of the
+window and then reducing, wherever possible, to find continuous connectivity
+points the characters are connected.
+4. Calculate the X-distance between the 1st black pixel and this pixel. If X-
+distance is <estimated width, then save this segment.
+5. Call segmenttop() for the remaining image.
+In Estimation based attack [40], the width of character is estimated with constraint of
+fixed length and width of characters. But in PSTA algorithm, the width is estimated
+depending on black pixel density, even if the length is variable. Such estimated width
+results into correct segmentation of image provided the width of all characters is same.
+The PSTA algorithm segments only those characters which follow particular style of
+touching. The GUI representation of the PSTA algorithm is as shown in Figure. 5.9.
+Figure 5.9: GUI representation of PSTA algorithm
+105
+
+5.3.3 Proposed algorithm based on combination of projection values and
+detection of closed loop patterns (HPDA algorithm)
+The past research in this field has proved that the Projection based segmentation
+algorithm gives satisfactory results for Disconnected type of TBCs. The Snake
+segmentation algorithm as well as segmentation algorithm based on 8 neighbor
+connectivity have feature to segment the unaligned type of Disconnected TBCs. The
+Modified Projection algorithm is effective for a fixed length and even number of
+connected characters. The Modified Projection based algorithm divides a segment of
+image into two halves but unable to separate odd number of connected characters. To
+overcome such limitation, the PSTA algorithm based on projection values, vertical
+slicing process and particular style of touching is proposed to segment Disconnected as
+well as Connected TBCs with assumption that thickness and width of characters are
+equal. To overcome such constraints of PSTA algorithm, we have proposed another
+algorithm termed as Histogram pattern detection algorithm (HPDA algorithm).
+The HPDA algorithm for measurement of strength of TBCs with variation in length,
+width and thickness of characters is described below:
+1) Crop the image to its actual size by obtaining first and last black pixel of an
+image. These pixels are by default start and end segmentation points.
+2) Calculate the projection value of each column by summing the number of black
+pixels.
+3) Based on projection values, sort the column number in ascending order and
+store it in an array as shown in Table 5.2.
+4) Let A be the set of segmentation points and B be the set of non-segmentation
+points.
+5) Scan the array. Check for next segmentation point.
+6) The current point can be segmentation point as shown in Figure 5.10, if it
+satisfies the following condition
+a. The distance between current segmentation point and previous
+segmentation point on either side should be greater than threshold.
+b. The distance between current segmentation point and start & end points on
+either side should not be less than threshold.
+Otherwise current point belongs to Set B.
+7) If the current point satisfies the segmentation point condition, check for loop at
+that point as shown in Figure 5.11.
+106
+
+8) If a loop exists at current point, add two new segmentation points at the
+extreme width ends of the loop. Now these two new points belong to Set A. If
+there exist a previous segmentation point at a distance less than threshold from
+newly added segmentation points, avoid the previous segmentation point. Else
+current point is a segmentation point and belongs to Set A.
+9) Repeat step 5, 6, 7 and 8 till end of array.
+We used a random value as threshold for segmenting the original image into sub-
+images without cutting any of characters present in it. With the selection of a larger
+value (> 12-15 pixels), it led to under segmentation of characters. On other hand lower
+value (< 5-7 pixels) resulted in creation of sub images and breaking of characters. The
+threshold value as 10 pixels has resulted into successful segmentation of characters for
+Ebay. Though this value is not supported by mathematical derivations, the said value
+gives satisfactory results based on 100 samples that we tested. Here we found that
+threshold value for a particular website is invariant but varies through different
+websites. Due to variant nature of TBCs of each website, modifying the parameters in
+one algorithm in isolation is not effective. As changing the behavior of one algorithm
+often requires re-adjusting parameters of algorithms used in later, we found the way to
+automatically optimize the parameters through CAPTCHA Classifier and Processor.
+Each type is assigned a unique value which is used as a key for selection of
+corresponding algorithms of CAPTCHA Segmenter to measure its strength.
+Table 5.2: Sorted array of projection values
+Sr. Column Projection Sr. No. Column No. Projection
+No. No. Value Value
+1 50 Min.value 6 45 Min.value+4
+2 101 Min.value+2 7 90 Min.value+5
+3 102 Min.value+2 8 70 Min.value+6
+4 103 Min.value+2 9 32 Min.value+8
+5 104 Min.value+2 10 15 Min.value+9
+107
+
+Start point10 9 6 1 8 7 2345End point
+(a)
+Start point1 1 2 End point
+(101)+15> End point, segmentation point avoided
+(b)
+Start point1 7 End point
+90-15 > 50 and 90 + 15<End point, segmentation point accepted
+(c)
+Start point10 9 1 8 7 End point
+(d)
+Figure 5.10: a) Sequencing as per projection values in ascending order b) Set of non-segmentation point
+c) Set of segmentation point d) Segmented Characters of Connected TBC
+1 2 3
+Avoid current segmentation points 1, 2 and 3 add new two points at the extreme ends of loop
+Figure 5.11: Detection of close loop
+108
+
+5.4 Results and observations
+The attacks based on simple and basic segmentation algorithms as described in
+previous section is implemented and evaluated for their performance with parameter
+like segmentation rate and time required for segmentation as shown in Table 5.3.
+The segmentation rate in these experimental results is based upon the numbers of
+characters in different images and is defined in equation 5.2 [32].
+Segmentation rate = ( ) x 100 (5.2)
+Table 5.3: Comparison of attacks based on various segmentation algorithms
+Attack Projection Snake Algorithm Modifi Pattern PSTA HPDA
+Based on Based[32] ed
+Based based on 8 based[7] algorithm Algorithm
+ project
+Types [35] neighbor ion
+TNI*=100 [3]
+connectivit
+
+y
+Type 1.1
+ST(s) 1.034 1.295 1.527 1.147 NA 2.104 2.405
+SR(%) ~ 100 99 ~ 100 99 NA ~ 100 100
+Type 1.2
+ST(s) 1.134 1.348 2.048 1.256 NA 1.056 1.114
+SR(%) ~ 100 99 ~ 100 99 NA ~ 100 ~ 100
+Type 1.3
+ST(s) 1.002 1.042 2.241 1.119 NA 1.746 1.102
+SR(%) ~ 100 99 ~ 100 99 NA ~ 100 ~ 100
+Type 1.4
+ST(ms) 1.346 1.241 2.361 1.398 NA 1.879 3.224
+SR(%) 57.67 76 ~ 100 56.54 NA 74 77
+Type 2.1
+ST(ms) 1.297 NA NA 1.312 634.012 11.785 13.948
+SR(%) 33.45 NA NA 43.23 41 82 59
+Type 2.2
+ST(ms) 1.234 NA NA 1.285 435.786 12.094 17.102
+SR(%) 13.98 NA NA 15.78 30 53 83
+Type 2.3
+ST(ms) 1.236 NA NA 1.312 426.145 14.254 18.074
+SR(%) 5.65 NA NA 6.06 9 11 61
+TNI* = Total number of images
+Figure 5.12 shows the sample images from database.
+109
+
+Type 1.1 TBCs (Year 2010-2013)
+Image 1 : I-Tax Image 2: Shiksha Image 3: Botdetect Image 4 : IBIBO
+Image 5: Snapshot Imgae 6: Snapshot Image 7: TCS Image 8: Cryptograph
+Type 1.2 and Type 1.3 TBCs (Year 2010-2013)
+Image 9: Gate Image 10: Indian Express Image 11a: Botdetect Image 11b: Botdetect
+Type 1.4 TBCs (Year 2011-13)
+Image12: CAPTCHA Creator Image 13: Aadhar card Image 14: 160by2
+Type 2.1 TBCs (Year 2010-11)
+Image 15: Botdect Image 16: Yahoo Image 17: Google
+Type 2.2 TBCs (Year 2012-2013)
+Image 18: Google Image 19: Ebay Image 20: Ebay
+Type 2.3 TBCs (Year 2012-2013)
+Image 21: Botdetect Image 22: Baidu Image 23: Yahoo Image 24: Yahoo
+Figure 5.12: Image database
+110
+
+The observations as shown in Table 5.3 are as follows:
+1) The attack based on Projection based segmentation algorithm segments
+Disconnected type of TBCs with higher segmentation rate, provided the
+characters are aligned. The use of projection value for removal of arc can result
+in mis- segmentation. This is due the fact that the projection value of a
+particular column depends on number of black pixels in a column.
+2) The attack based on Snake segmentation algorithm has 76% segmentation rate
+which is higher for un-aligned TBCs as compared to a Projection based
+segmentation algorithm due to its ability to segment the characters from image
+following vertical slicing process depending on the priority of directions. The
+priority of directions limits its segmentation rate.
+3) The segmentation rate is poor in case of Modified Projection based
+segmentation algorithm and Pattern based detection algorithm for Connected
+TBCs Type 2. This is due the fact that the undetected characters or sub images
+are evenly cut if their width is larger than estimated width.
+4) The Pattern based detection algorithm is a complex algorithm. Initially, the
+algorithm detects the characters containing dots, S histogram and closed
+loops and then segments detected and undetected characters with the estimation
+of number of characters and width of each sub image. This has resulted into
+highest segmentation time as compared to other algorithms.
+5) Table 5.3 clearly point out important issues, which prompt us to adopt
+segmentation algorithm based on 8 neighbor connectivity for Disconnected
+types of TBCs. It shows superior performance as compared to Projection based
+and Snake based segmentation algorithm in all subtypes of Disconnected
+TBCs.
+6) The PSTA algorithm is best suitable for Connected type 2.1 and HPDA
+algorithm for Connected type 2.2 and 2.3 TBCs due to highest segmentation
+rate respectively.
+Table 5.4 shows features of algorithms, the CAPTCHA Segmenter selects depending
+on type of TBCs. On adopting segmentation algorithm based on 8 neighbor
+connectivity for Disconnected types of TBCs, PSTA algorithm for Connected type of
+TBCs Type 2.1 and HPDA algorithm for Connected type of TBCs Type 2.2 and 2.3
+111
+
+for CAPTCHA Segmenter, the observations are made for various types of TBC
+images. Table 5.5 shows these results. In all the cases the algorithms works efficiently.
+Table 5.4: Segmentation algorithms of CAPTCHA Segmenter
+Name of 8 neighbor PSTA algorithm HPDA algorithm
+algorithm connectivity based
+Segmentation
+algorithm
+Working principle 8 neighbor Plotting of histogram + Rotation of characters
+connectivity vertical slicing process + + Histogram values +
+particular style of touching closed loop
+Type of TBCs Disconnected with Connected Characters as Connected characters
+variable length, width, well as disconnected as well as
+thickness and characters with variable Disconnected
+unaligned as well as length and width, fixed Characters with
+aligned characters thickness and aligned variable length, width
+with rotation. characters. and thickness and
+unaligned as well as
+aligned characters.
+Limitations Only for Particular style of touching Characters should be
+Disconnected types of connected in open loop
+TBC. form.
+Segmentation rate Approaches nearly to For Connected type 2.1 For Connected type
+100% in cased of 82% but deceases with 2.2 and 2.3, 83% and
+Disconnected types of variations in width and 61% respectively but
+TBCs. thickness and Connected deceases for TBCs
+type 2.3 where connected
+characters form
+connection loops.
+Table 5.5: Performance of CAPTCHA Segmenter
+Sr. No. Image # PT(ms) ST(ms) SR (%) Sr. No. Image # PT(ms) ST(ms) SR (%)
+1 1 0.090 0.002 100 13 13 0.007 0.003 100
+2 2 0.0173 0.0032 100 14 14 0.005 0.002 100
+3 3 0.0111 0.0024 100 15 15 0.091 0.006 100
+4 4 0.047 0.002 100 16 16 0.092 0.006 100
+5 5 0.007 0.004 100 17 17 0.098 0.019 100
+6 6 0.086 0.002 100 18 18 0.008 0.012 85
+7 7 0.039 0.002 100 19 19 0.008 0.010 66
+8 8 0.007 0.002 100 20 20 0.008 0.010 66
+9 9 0.004 0.003 100 21 21 0.039 0.015 60
+112
+
+10 10 0.004 0.003 100 22 22 0.042 0.017 75
+11a 11a 0.016 0.002 100 23 23 0.042 0.018 20
+11b 11b 0.010 0.031 100 24 24 0.041 0.021 66
+12 12 0.008 0.004 100
+5.5 Skeletonization
+The Skeletonization is a process in which the global properties of objects are
+described and the original image is reduced into a more compact representation. A
+basic method for skeletonization is Thinning. Character Thinning is used as a
+preprocessing stage in OCR to simplify subsequent recognition problem [61]. The
+skeleton represents the shape of the object in a relatively small number of pixels. We
+have implemented Thinning as an intermediate process to prepare the character for
+recognition. The various algorithms implemented are described below:
+5.5.1 Stentiford Thinning algorithm: The Stentiford Thinning algorithm [61] is an
+iterative algorithm that uses a set of four 3 x 3 templates to scan the image as shown in
+Figure 5.13. The Stentiford Thinning algorithm is as follows:
+1. Find a pixel location (i,j) where the pixels in the image match those in template
+T1.
+2. The central pixel (i,j) is marked for deletion if it is not an endpoint and has
+connectivity number = 1. The template T1 is scanned from left to right moving
+towards bottom.
+3. Repeat steps 1 and 2 for all pixel locations matching template T1.
+4. Repeat steps 1 to 3 for the rest of the templates: T2, T3 and T4. The matrix
+ordering and scan directions are as shown in Table 5.6. T2 is scanned from left
+to right moving towards top and T3 is scanned from right to left moving
+towards top. T4 is scanned from right to left moving towards bottom.
+5. Delete all marked pixels.
+6. Repeat steps 1 to 5 till no pixels are marked for deletion.
+Endpoint pixel - If a black pixel has only one black neighbor out of the eight possible
+neighbors, it is considered as an endpoint pixel.
+Connectivity number - It is a measure of how many objects are connected with a
+particular pixel as mentioned in equation 5.3 and illustrated with the help of Figure
+5.14.
+(5.3)
+
+where: is the color of the eight neighbors of the pixel to be analyzed.
+113
+
+is the center pixel. is the color value of the pixel to the right of the central
+pixel and the rest are numbered in counterclockwise order around the center.
+S = {1, 3, 5, 7}.
+Table 5.6: Matrix ordering and scan directions
+Order of application Direction of single line scan Direction of successive scan lines
+T1 Left to right Downwards
+T2 Upwards Left to Right
+T3 Right to Left Upwards
+T4 Downwards Right to Left
+X X X X X X X X X X
+X X X X
+X X X X X X X X X X
+T1 T2 T3 T4
+Figure 5.13: Templates for Thinning
+a) b) c) d) e)
+Figure 5.14: Illustrates the connectivity number a) connectivity number = 0. b) connectivity number = 1
+c) connectivity number = 2 d) connectivity number = 3 and e) connectivity number = 4
+5.5.2 Zhang-Suen Thinning algorithm: This algorithm is a parallel method that
+means the new value obtained depends on the previous iteration value [10]. It is fast
+and simple to implement. The algorithm is comprised of two sub iterations. In the first
+one, a pixel I(i,j) is deleted, if the following conditions are satisfied:
+1. Its connectivity number is one.
+2. It has at least two black neighbors and not more than six.
+3. At least one of I(i, j+1), I(i-1, j) and I(i, j-1) are white.
+4. At least one of I(i-1, j), I(i+1, j) and I(i, j-1) are white.
+In the second sub iteration, the conditions are as follows:
+1. Its connectivity number is one.
+114
+
+2. It has at least two black neighbors and not more than six.
+3. At least one of I(i-1, j), I(i,j+1), and I(i+1, j) are white.
+4. At least one of I(i, j+1), I(i+1, j), and I(i, j-1) are white.
+At the end, pixels satisfying these conditions will be deleted. If at the end of either sub
+iteration there are no pixels to be deleted, the algorithm stops.
+5.5.3 Reduced Process Thinning algorithm: The Zhang-Suen Thinning algorithm
+erodes straight line where there are only two black neighbors to a pixel. Due to such
+limitation, the step 2 in sub iteration 1 is modified in the algorithm such that Pixel
+I (i,j) is deleted if it has at least 3 and at most 5 black neighbors. The steps 3 and 4 do
+not have impact on thinning process after modification in step 2. We have eliminated
+steps 3 & 4 and termed the modified Zhang-Suen thinning algorithm as Reduced
+Process thinning algorithm. The algorithm is as follows: pixel I(i,j) is deleted if the
+following conditions are satisfied:
+1. Its connectivity number is one.
+2. It has at least 3 and at most 5 black pixel neighbors.
+Each segmented character is thinned with the Reduced process thinning algorithm and
+scaled to a uniform size of 20 x20.
+As reported in literature Zhang-Suen thinning algorithm is fast and simple [10]. The
+Reduced Process Thinning algorithm is faster and simpler. As shown in Table 5.7, the
+Reduced Process Thinning algorithm is most appropriate for segmented TBC images
+of proposed and developed system, CAPStrengthm v1.0 .
+Table 5.7: Comparison of Thinning algorithms
+Name of Algorithm Working Principle No. of images Avg. Time
+Thinned (TNI = 1500)
+Stentiford algorithm Template based 1084 0.0073
+Zhang-Suen Thinning algorithm Parallel method 1327 0.0056
+Reduced Process Thinning Parallel method 1453 0.00372
+algorithm
+TNI = Total number of images
+5.6 Summary:
+This chapter has implemented the algorithms reported in literature and evaluated the
+performance with respect to the parameters segmentation rate and segmentation time.
+The chapter has also presented a complete set of segmentation algorithms for variation
+115
+
+in TBCs applied as an input to proposed and developed system, CAPStrengthm v1.0 
+and demonstrated the effectiveness of our approach for variations in anti-segmentation
+techniques. That is in order to measure strength of segmentation resistant TBCs,
+CAPStrengthm v1.0 executes one of the segmentation algorithms of CAPTCHA
+Segmenter resulting into achieving length of TBC. Thus fulfilling the objectives set at
+the beginning. The segmentation algorithm based on 8 neighbor connectivity achieves
+approximately 100% segmentation rate for Disconnected types of TBCs. The
+segmentation time of the said algorithm varies from 1ms to 3ms due to use of stack
+operation, thus satisfies the requirements of CAPStrengthm v1.0.
+The CAPStrengthm v1.0 applies PSTA algorithm with segmentation rate of 82% to
+measure strength of segmentation resistant TBCs (deployed with variation in length),
+with assumption that thickness and width of characters are equal. The HPDA
+algorithm achieves segmentation rate of 83% with variation in length, width and
+thickness of characters of TBCs with the constraints that two connected characters
+should not form connection loops.
+The second section of the chapter implemented various thinning algorithms with
+modification in existing algorithm reported in literature [10]. The Reduced Process
+Thinning algorithm is faster and simpler as compared to the algorithms reported in
+literature.
+116

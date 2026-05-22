@@ -1,0 +1,577 @@
+70
+CHAPTER 4
+INTELLIGENT AND AUTOMATED APPROACHES TO
+SEGMENTATION
+4.1 OVERVIEW
+Algorithms for analysis of two-dimensional chest X-Ray
+radiography using computers were initially proposed in the 1960s (Becker
+et al 1964; Meyers et al 1964). Becker s group made use of computers which
+can perform automatic lung diagnosis. Later on, many approaches for
+automatic lung segmentation in 3D thorax CT images have been proposed.
+Lung segmentation algorithms can be based on several criteria, which
+includes intensity-based, statistical approach, registration-based method,
+anatomical knowledge based method and other innovative approaches.
+Lungs contain a large amount of air and hence these tissues appear
+dark in CT images. Thus, conventional lung segmentation algorithms which
+are based on the gray level will be the most suited methods for analysis of
+lungs (Armato & William 2004; Brown et al 1997; Hu et al 2001; Zheng
+2003). For instance, Hu et al, proposed a threshold-based region filling
+algorithm for lung segmentation (Hu et al 2001). Zheng et al presented a 3D
+threshold based method implementing histogram (Zheng et al 2003).
+Conventional lung segmentation algorithms are simple and fast, however they
+fail in cases like pathological lung diseases with cystic fibrosis.
+
+71
+The boundary of lungs can be identified using several statistical
+models. For instance, Li et al, with the help of data sets, created a 3D shape of
+lungs and keeping that as initial segmentation, the results are modified
+according to the fine details and variations in shape captured by snake
+(Rueckert et al 2003). Van et al (Van et al 2002) proposed a shape model
+followed by KNN classifier as refinement process. Statistical models require a
+large data set and are expensive at computational level. El-Ba et at (Ali et al
+2007, El-Ba et al 2008) proposed a stochastic framework for accurate
+pathological lung segmentation. There are two probabilistic models in
+stochastic framework. The first one is to predict the image density using a
+linear combined Gaussian model and the other is to model the interactions
+between neighbouring pixels using Markov Gibbs random field. The
+segmentation problem is divided into mini cut graph using the above two
+models. Thus the final segmentation result is an optimized solution which
+minimizes the energy function. This approach works better even with
+abnormal lung tissues when compared with intensity-based algorithms. Using
+the same above two models, El-Ba et al (2008) tried using expectation
+minimization algorithm followed by iterative refinement to identify lung
+region. This algorithm works better in low dose CT images than iterative
+threshold method. But there are still small errors in the boundary.
+Sluimer et al (2005) proposed a refined registration based
+segmentation approach. It initially finds the initial segmentation by registering
+a probabilistic atlas to target image and then refine the boundary based on
+image features using KNN classifier. This method has a greater accuracy
+when compared with standard segmentation by registration approach and it
+can handle many pathological cases. But this approach is time-consuming
+because of the CT image registration and classification process. An improved
+version of this approach was given by Van et al. They improved by adding an
+
+72
+error detection step so that this approach will be used only if the conventional
+method of lung segmentation fails (Van et al 2009).
+Anatomical knowledge based methods uses anatomical information
+to obtain segmentation result. In 1999, Brown et al proposed a knowledge
+based lung segmentation process (Brown et al 2000). Key components of the
+segmentation process are anatomical model, interference engine and image
+processing routines. Prasad et al (2008) proposed using rib curvature for lung
+segmentation. This method will be more accurate than iterative approaches
+for pathological lung cases but 2D rib curvature information cannot define
+lung apex and base regions.
+There are quite a large number of innovative methods for lung
+segmentation. Pu et al (2008) suggested an adaptive border marching
+approach for identifying missed juxtapleural nodes while minimizing under
+and over segmentation relative to true lung border. But this may fail inn
+identifying the interstitial disease affected areas because the area missed from
+segmentation initially is quite large that the convex shape information cannot
+be of any help with this. Wang et al proposed a texture based method for
+exactly matching the interstitial disease lung segmentation (Wang et al 2009).
+Other algorithms for segmentation are watershed (Kuhnigk et al 2003) and
+wavelet transform (Talakoub et al 2007).
+Graph based segmentation method is becoming popular in the
+recent days. Li et al (2001) proposed a graph based method to obtain globally
+optimal surface which was adapted to segment 3D objects in medical images,
+such as airway, vascular wall layer, bone and cartilage, bladder and prostate.
+Yin et al used electric field direction lines for graph column construction, and
+this was applied to bone and cartilage segmentation (Yin et al 2009). Garvin
+et al proposed a graph search method that merges region information into cost
+function, and it was applied to intra retinal layers segmentation of macular
+
+73
+optical coherence tomography images (Garvin et al 2008). Song et al
+suggested a method of merging the prior shape information into graph weight
+and the new graph search method was applied for segmentation of bladder
+and prostate (Song et al 2010).
+4.2 AUTOMATED LUNG SEGMENTATION
+Segmentation of lungs is the most critical process in various
+process involved in analyzing lungs using CT scan. One of the most common
+usage will be the computation of emphysema measures, like relative area
+below -950 HU (RA950) and 15th percentile density (PD15) (Dirksen et al
+2009). Lung segmentation is the pre-processor step for analyzing vessels
+(Agam et al 2005, Ochs et al 2007), fissures (Ochs et al 2007, Van et al 2006),
+lobules (Mori et al 2008) and nodules (Agam et al 2005). Various works have
+been done regarding lung segmentation (Sluimer et al 2006). Major works are
+concerned with region growing and assumes that lungs in CT scan are objects
+with low density with respect to its environment (Hu et al 2001; Sun et al
+2006; Weinheimer et al 2003; Zhou et al 2006). This will be sufficient for
+healthy patients but this will not be of good use for patients with dense
+anomalies in lungs due to pathologies like nodules, cystic fibrosis or
+mesothelioma. In order to segment lungs with dense anomalies, approaches
+with higher computation costs are proposed. Van et al (2009) proposed a
+hybrid method, in which lung segmentation is done using a region growing
+based method and if errors are found, expensive approaches can be used.
+A unique feature of the above proposed method is that separation of
+right and left lungs are done implicitly by region growing algorithm. This is
+entirely opposite to where dynamic programming based post processing is
+used which requires prior knowledge of lungs orientation. The proposed
+algorithm also provides oesophagus removal scheme which removes the
+unknowingly added regions of oesophagus by region growing process. It also
+
+74
+includes an optional hole filling and smoothening scheme, which can include
+high density regions within lungs such as vessels, fissures, and small nodules.
+4.3 ARTIFICIAL INTELLIGENCE BASED APPROACHES
+Segmentation method is classified into thresholding approaches,
+region growing approaches, classifiers, clustering approaches, Markov
+random field models, artificial neural networks, deformable models and atlas
+guided approaches. Of the many methods described above, pixel classification
+methods include thresholding, classifier, clustering and Markov random field
+approach. Commonly used clustering algorithms are k-means, fuzzy c-means
+algorithm and expectation maximisation (EM) algorithm. In the first method,
+cluster mean is calculated iteratively, and a mean intensity is calculated for
+each class. The image is segmented by assigning the pixel in the class with
+closest mean. The second method generalizes the first approach allowing soft
+segmentation based on fuzzy set theory. Unlike classifier methods, clustering
+algorithms are sensitive to noise and intensity homogeneties. This will be a
+greater advantage for fast computation (Pham et al 2001).
+K-means clustering algorithm is an unsupervised method for image
+segmentation. In a MR image of head, there will be many unwanted regions
+and these coarse areas are smoothened by k-means method. This method is
+used because it is simple and has low complexity. Also, it is useful for
+biomedical image segmentation as the number of clusters is usually known
+for images in particular regions of human anatomy (Ng et al 2006).
+Magnetic resonance imaging (MRI) is the preferred imaging
+modality for examining conditions where a shape is altered. Consistent
+measurement of these alterations can be implemented by using image
+segmentation. Several investigators have developed methods to automate such
+quantities by segmentation. Fuzzy c-means (FCM) clustering is an
+
+75
+unsupervised technique that has been successfully applied to clustering,
+feature analysis and classifier designs in fields such as medical imaging,
+image segmentation, astronomy, target recognition, and. There are various
+feature spaces in which an image can be represented, and the FCM algorithm
+categorizes the image by combination of similar data points in the feature
+space into clusters. This clustering is achieved by iteratively minimizing a
+cost function. This cost function is dependent on the distance of the pixels to
+the cluster centres in the feature domain. The pixels on an image are highly
+correlated, i.e. the pixels in the immediate neighbourhood possess nearly the
+same feature data. Therefore, the spatial relationship of neighbouring pixels is
+an important characteristic that can be of great help in imaging segmentation.
+However, the spatial relationship between pixels is seldom utilized in FCM
+(Chuang et al 2006).
+SOM is an unsupervised neural network mapping a n-dimensional
+vectors to 2D topographic map displaying in a way that similar items are
+located closer. But it cannot exhibit the hierarchical data structures. A quality
+measure based on the variance of the data together with threshold parameters
+are used to decide which granularity is appropriate for a specific SOM, and
+which areas of the SOM are promising candidates for further hierarchical
+expansion (Chuang et al 2006).
+4.4 3D SEGMENTATION
+The pulmonary nodule is a radiographic finding, which is of prime
+use in detection of lung cancer at earlier stages using CT. Pulmonary nodules
+may represent a variety of benign disease requiring little intervention for
+preventing mortality. The expeditious differential diagnosis of these lesions is
+critical, as the mortality of traditionally detected lung cancer is over 90%
+(Greenlee et al 2001). Computer vision methods for the analysis of pulmonary
+nodules in CT scans have, until recently, relied on two-dimensional (2-D)
+
+76
+measurements of the single image considered to best represent the lesion. One
+problem is the nature of tomographic images particularly where nodules are
+detected. In such scans, the resolution in the axial dimension is typically 10 
+20 times coarser than the in-plane resolution. Another reason for the use of 2-
+D metrics is that these lesions have traditionally been detected, measured, and
+characterized on chest radiographs. The extension of these 2-D methods to a
+newer imaging modality was more intuitive to most radiologists. 2D metrics
+are used for refining nodules as well as analysing the identified nodules for
+malignancy. Giger et al (1994) reported the early use of automated 2-D
+nodule metrics, including perimeter, area, compactness, and circularity.
+Toshioka et al (1997) later added mean density and variation measures.
+Texture measures were used by McNitt-Gray et al (1999). 2-D nodule
+segmentation and growth analysis has also been described (Zhao et al 1999;
+Yankelevitz et al 1999). The advent of multi detector scanners with high
+resolution and fast acquisition time have now enabled 3D analysis of modules
+from scanning a particular region to nodules detected in full-lung screening
+technique. Works are also undertaken in automatic localization of nodules on
+CT studies. Brown et al (2001) have described a system based on fuzzy
+matching of automatically segmented anatomic regions. In the paper by Ko &
+Betke (2001), following identification of the nodule location in the second
+scan, volumetric estimates are extrapolated from 2-D diameter measurements
+and ternary classification of size change (decrease, stable, increase) is
+determined. One of the best predictors of nodule malignancy is growth rate.
+Nodule size is more involved with malignancy. Larger nodules (3 cm in
+diameter) show lung cancer. Thus size of nodules has been used in
+classification studies. This motivates the use of size-invariant measures, those
+that are independent of overall size. The most notable of these is an estimate
+of the nodule growth rate or doubling time.
+
+77
+4.5 MULTISLICE CT
+CT is considered to be the most accurate imaging modality
+available for early detection and diagnosis of lung cancer (Kaneko et al 1996;
+Henschke et al 1999; Sone et al 2000; Yankelevitz et al 1999; Yankelevitz
+et al 2000; Ko et al 2001). Multislice CT (MSCT), utilizing multiple detector
+row technology, has increased scanning speed. As a consequence, volumetric
+CT chest images can be obtained with a single breath hold, with 1 3 mm axial
+collimation. These thin sections can facilitate the detection of small nodules
+that may include lung cancers at early stages. However, hundreds of CT
+images per examination are difficult to interpret in the traditional axial mode,
+leading to a high false-negative rate for detecting small nodules. The reasons
+are multiple and are related to the conspicuity of nodule itself size, density,
+and location, human error, and scanning technique e.g., radiation dose, slice
+thickness. Although CT may be capable of depicting lung nodules as small as
+1 mm, (Naidich et al 1991) a three-dimensional 3D computer simulated
+nodule study demonstrated the overall detection rate to be only 63% for
+nodules 1 7 mm in diameter. As the size of the nodule decreased, the
+sensitivity fell and only 48% of nodules less than 3 mm and 1% of nodules
+less than 1.5 mm were detected (Naidich et al 1993). In addition, retrospective
+analysis of CT scans constantly revealed undetected lung cancers on the
+initial scans (White et al 1996; Gurney 1996; Kakinuma et al 1999).
+Manipulation of volumetric CT data sets may improve a radiologist s ability
+to detect small lung nodules. With the fast advancement of computer software
+and hardware, there is an urgent need to develop computer-assisted tools for
+the optimized detection and quantitative evaluation of the large number of
+small nodules identified by volumetric chest CT in both diagnostic and
+screening studies.
+
+78
+A number of computer-aided methods and systems for the
+automated detection of small nodules from CT chest images have been
+developed over the years. Detection of small nodules can be categorized into
+two namely density-based and model-based approaches. Considering the fact
+that lung nodules have relatively higher densities than those of lung
+parenchyma, density-based detection methods employ techniques such as
+multiple thresholding (Giger et al 1994, Armato et al 2001) region-growing,
+(Fiebich et al 1999) locally adaptive thresholding in combination with region-
+growing, (Fan et al 2001) and fuzzy clustering (Satoh et al 1999) to identify
+nodule candidates in the lungs. False-positive results can then be reduced
+from the detected nodule candidates by employing a prior knowledge of small
+lung nodules. For the model-based detection approaches, the relatively
+compact shape of a small lung nodule is taken into account while establishing
+the models to identify nodules in the lungs.
+Techniques such as N-Quoit filter, (Okumura et al 1998)
+template-matching, (Lee et al 2001) object-based deformation,(Lou et al
+1999) and the anatomy-based generic model (Brown et al 2001) have been
+proposed to identify sphere-shaped small nodules in the lungs. Other attempts
+include automated detection of lung nodules by analysis of curved surface
+morphology (Taguchi et al 1999) and improvement of the nodule detection by
+subtracting broncho vascular structures from the lung images (Croisille et al
+1995). Due to the relatively small size of the existing CT lung nodule
+databases and the various CT imaging acquisition protocols, it is hard to
+compare the detection performance among the developed algorithms. In the
+paper by Croisille (1995), preliminary study on the development of an
+advanced multiple thresholding method for the automated detection of small
+lung nodules is presented. The method uses a three-step approach. The first
+step is to automatically extract the lungs from MSCT images by analyzing the
+volumetric density histogram, thresholding the original images, and
+
+79
+subsequently applying a morphological operation to the resultant images. The
+second step is to identify higher density structures e.g., nodules, vessels
+spread throughout the extracted lungs using a local density maximum LDM
+algorithm. The last step is to reduce false-positive results from the detected
+nodule candidates using a priori knowledge of the lung nodules. The detection
+method has been validated with computer simulated small lung nodules.
+4.6 FAST AND ROBUST SEGMENTATION ALGORITHMS
+4.6.1 Role of FCM in Segmentation
+Fuzzy c-mean (FCM) (Bezdek 1981) is one of the most used
+methods for image segmentation (Udupa & Samarasekera 1996, Yamany et al
+1999; Yang et al 2002; Karmakar & Dooley 2002) and its success chiefly
+attributes to the introduction of fuzziness for the belongingness of each image
+pixels. Compared with crisp or hard segmentation methods (Pham & Prince
+1999), FCM is able to retain more information from the original image.
+However, one disadvantage of standard FCM is not to consider any spatial
+information in image context, which makes it very sensitive to noise and other
+imaging artifacts.
+Recently, many researchers have incorporated local spatial
+information into the original FCM algorithm to improve the performance of
+image segmentation (Pham & Prince 1999; Tolias & Panas 1998a; Tolias &
+Panas 1998b). Tolias and Panas (1998b) developed a Sugeno-type rule-based
+system to enhance the results of fuzzy clustering by imposing spatial
+constraints. Pham (2002) modified the FCM objective function by including a
+spatial penalty on the membership functions. The penalty term leads to an
+iterative algorithm, which is very similar to the original FCM and allows the
+estimation of spatially smooth membership functions. Ahmed et al (2002)
+modified the objective function of FCM to compensate for the grey (intensity)
+
+80
+inhomogeneity and to allow the labeling of a pixel to be influenced by the
+labels in its immediate neighborhood, and they call the algorithm as FCM_S.
+One disadvantage of FCM_S is that it computes the neighborhood term in
+each iteration step, which is very time-consuming. In order to reduce the
+computational loads of FCM_S, Chen and Zhang (S.C. Chen and D.Q. Zhang
+in 2004) proposed two variants, FCM_S1 and FCM_S2, which simplified the
+neighborhood term of the objective function of FCM_S. These two algorithms
+introduce the extra mean-filtered image and median-filtered image
+respectively, which can be computed in advance, to replace the neighborhood
+term of FCM_S. Thus the execution times of both FCM_S1 and FCM_S2 are
+considerably reduced.
+Szil gyi et al (2003) proposed EnFCM algorithm to accelerate the
+image segmentation process. EnFCM is based on a simple fact about images,
+which is usually overlooked in many FCM-type algorithms. The number of
+grey levels in an image is generally less than the size N of the image. With the
+help of this information, complexity of EnFCM can be reduced from O(NcI1)
+to O(qcI2). The structure of EnFCM is different from that of FCM_S and its
+variants. Firstly, a linearly-weighted sum image is formed from both original
+image and its local neighbor average grey image , and then clustering for the
+summed image is performed on the basis of the grey level histogram instead
+of pixels in the image. As a result, the computational load of EnFCM is much
+reduced. Besides, the quality of image segmented by EnFCM is comparable
+to that of FCM_S (Szil gyi et al 2003). However, EnFCM still shares a
+common crucial parameter with FCM_S and its two variants. The parameter
+ is used to control the tradeoff between the original image and its
+corresponding mean- or median-filtered image. The value of has a crucial
+impact on the performance of those methods, but its selection is generally
+difficult because should keep a balance between insensitiveness to noise and
+effectiveness of preserving the details. In other words, the value of has to be
+
+81
+chosen large enough to tolerate the noise, on the other hand, it also has to be
+chosen small enough to prevent the image from losing much of its sharpness
+and details (Szil gyi et al 2003). Thus determination of is noise dependent
+at some degree. Moreover, the value of is fixed for all neighbor windows
+over the image and thus the local gray level or spatial information of the
+image may be overlooked.
+In order to mitigate these defects of the selection of and at the
+same time promote the image segmentation performance, the fast generalized
+fuzzy c-means algorithms (FGFCM) for fast and robust image segmentation is
+proposed. In FGFCM, a novel locality factor Sij is defined to replace the
+parameter in EnFCM and FCM_S and its variants. The new factor can not
+only mitigate the defects of but also possess several attractive characteristics
+as follows: Sij makes this algorithm relatively independent of the types of the
+noise, and thus in the absence of prior knowledge of the noise the proposed
+algorithm is a better choice for segmentation. Sij incorporates simultaneously
+both the local spatial relationship and the local gray level relationship and its
+value varies from pixel to pixel for the image, i.e., spatially and gray
+dependent. Sij can automatically be determined by local spatial and gray
+relationship rather than artificially or empirically selected like , so the
+determination of the Sij value is relatively easier than the value of .
+All these characteristics make the proposed algorithm more general
+and suitable for image clustering. From such a general framework, it is not
+difficult to find that it not only includes many existing algorithms such as fast
+versions of FCM and EnFCM as its special cases, but also derives many other
+new algorithms such as FGFCM_S1 and FGFCM_S2 proposed in the rest of
+the paper. In addition, inspired by fast clustering or segmentation as in
+EnFCM, the segmenting time of the new derived clustering algorithms from
+
+82
+the framework will be reduced from O(NcI1) to O(qcI2) compared with the
+standard FCM.
+4.6.2 Other Fuzzy Based Approaches
+Unfortunately, lung cancer is usually detected late due to the lack
+of symptoms in its early stages. This is the reason why lung screening
+programs have been investigated to detect pulmonary nodules: They are small
+lesions which can be calcified or not, almost spherical in shape or with
+irregular borders. The nodule definition for thoracic CT of the Fleischer s
+Society is a round opacity, at least moderately well margined and no greater
+than 3 cm in maximum diameter (Austin et al 1996). Approximately 40% of
+lung nodules are malignant, that is, are cancerous: The rest is usually
+associated with infections. Because malignancy depends on many factors,
+such as patient age, nodule shape, doubling time, presence of calcification,
+after the initial nodule detection further exams are necessary to obtain a
+diagnosis.
+Today, medical images are obtained by various processes which
+were discussed above. Multimodal volumes can be derived from a set of such
+different diagnostic volumes carrying complementary information (e.g. both
+structural and functional) provided by medical imaging technology. An
+efficient analysis of multimodal medical imaging volumes is an inherently
+complex task where each component of the data structure, that is, the spatial
+distribution of the values of a single feature, must be considered together with
+all the other components. For these reasons, the visual inspection of a large
+set of such volumetric images permits the physician to only partially exploit
+the whole global information.
+Computer-assisted approaches may be particularly helpful in the
+clinical oncological field as a support to diagnosis, in order to delineate
+
+83
+volumes that have to be treated with radiotherapy and surgery, and to assess
+quantitatively (in terms of tumor mass or detection of metastases) the effect of
+oncological treatments. The extraction of such volumes, or other entities of
+interest, from imaging data is called segmentation and it is usually performed,
+in the image space, defining sets of voxels with similar features within a
+whole multimodal volume. The segmentation can be described as the
+definition of clusters, in the multimodal feature space, whose points are
+associated to similar sets of intensity values in the different images. As a
+consequence, in this approach the clustering process is the main step in the
+segmentation procedure (Bezdek 1993; Schenone et al 1996; Schenone et al
+1997; Masulli et al 1997), and clustering-based techniques have been shown
+to be more robust to noise in discrimination of different tissues than
+techniques based on edge detection (Bezdek in 1993).
+Moreover, volumes of interest in medical imaging are not strictly
+bounded and the application of segmentation methods to multimodal data is
+difficult and often a lot expensive in terms of time because of complex
+geometries. Supervised methods have been largely employed in medical
+imaging segmentation studies but they require conditions difficult to satisfy in
+the clinical field. First of all, they require the labeling of a set of prototypical
+samples in order to apply the process of generalization. Even if the number of
+clusters is predefined, a careful labeling of voxels in the training set,
+belonging with certainty to the different clusters, is not trivial, especially
+when it concerns multimodal data sets. Moreover, users have to introduce bias
+in consequence of the large inter-user variability, generally observed when
+manual labeling is performed. On the contrary, unsupervised approaches self-
+organize the implicit structure of data and make clustering of the feature space
+with no need any user s definition of training regions (Bensaid et al 1991)
+and, finally, the multidimensionality of data is better exploited.
+
+84
+Some considerations about the possible solutions seem adequate.
+Physicians are hardly able, at least for low level steps in image analysis, to
+describe the rationale of their decisions. For higher levels, although rationales
+are more clearly defined, they strongly depend on the different clinical
+frameworks, on the different anatomical areas, on the different theoretical
+approaches, etc. As a consequence, it is often impossible to establish well-
+grounded rule based systems, and data driven approaches have been preferred
+in most cases.
+In such data driven systems, on one hand, a supervised approach
+has two major drawbacks: Very time-consuming (especially for large
+volumes) and heavy biases may be introduced by unskilled or fatigued
+physicians. On the other hand, in clinical practice there is a strong demand for
+physicians who control both the sequence of choices and of results of the
+analysis process in order to introduce their theoretical and heuristic
+knowledge.
+Moreover, uncertainty is largely present in medical images, because
+of the noise in acquisition and of the partial volume effects. This means that
+voxel values, especially at the borders between volumes of interest,
+correspond to mixtures of different anatomical tissues, because of the low
+resolution of sensors. As a consequence, borders between tissues are not
+exactly defined and memberships in boundary regions are intrinsically fuzzy.
+From all these considerations the choice used in the proposed
+method, has been a data driven system, whose computational core is grounded
+on fuzzy clustering, mostly unsupervised but with powerful interactive tools
+for knowledge based refinements.
+Cluster analysis is a tool for clustering a data set into groups of
+similar individuals. Thus, clustering algorithms would naturally be applied to
+
+85
+enhance images in using segmentation areas. The conventional (hard)
+clustering methods restrict each point of the data set to exactly one cluster.
+Since Zadeh (1965) proposed fuzzy sets which produced the idea of
+overlapping membership in two or more sets described by a membership
+function, fuzzy clustering has been widely studied and applied in various
+areas (Bezdek 1981; Yang 1993). Recently, this FCM algorithm has been
+more frequently used in segmenting MRI. However, most FCM segmentation
+techniques are usually used in segmenting brain MRIs (Phillips et al 1995;
+Lin et al 1996, Suckling et al 1999). In the proposed method, particular
+attention is given to the MRI segmentation in Ophthalmology.
+In the oncological field, physicians depend on different clinical
+frameworks, different anatomical evidences and different theoretical
+approaches, etc. to diagnose a patient. It is often impossible to establish rule-
+based systems (Masulli & Schenone 1999; Wu & Yang 2001). MRI or
+computer-assisted approaches may be particularly helpful in the clinical
+oncological field as support in the diagnosis of Retinoblastoma, an inborn
+oncological disease in Ophthalmology, which usually shows its symptoms in
+early childhood. For the purpose of early treatment with radiotherapy and
+surgery, the FCM clustering algorithm was introduced to the diagnosis of
+every Retinoblastoma patient. Recently, Wu and Yang (Wu & Yang 2001)
+proposed a new algorithm called alternative fuzzy c-means (AFCM) which
+provides more information available in medical images.
+Besides the classic c-means (CM) algorithm and a neural network
+based algorithm, called capture effect neural network (CENN), several
+experiments were made with a number of fuzzy approaches to clustering for
+medical image segmentation. These methods seem to adaptively perform an
+efficient unsupervised clustering, not affected by the dimensionality of the
+feature space. Moreover, fuzzy clustering methods produce a voxel
+
+86
+classification, related to the membership function of clusters, and can add
+some kind of smoothness to voxel classification. This helps to better define
+surfaces of the anatomical objects described by segmentation.
+The FCM algorithm needs an a priori definition of the number of
+classes and its results critically depend on this choice. The application of this
+algorithm to the segmentation of multimodal medical imaging has been
+described in Masulli et al (1997). The second one is the maximum entropy
+principle (Jaynes 1957) based fuzzy clustering (MEP-FC) method (Rose et al
+1990, Rose et al 1993). It avoids any a priori assumption on the number of
+classes. Methodology and results of the implementation of this algorithm,
+concerning the segmentation of multimodal medical imaging, have been
+shown in previous papers (Masulli et al 1997). At last, experiments are done
+with the two versions of the possibilistic c-means (PCM) algorithm
+(Krishnapuram & Keller 1996) relax the probabilistic constraint of the
+previous methods and give absolute values of membership, or typicality, for
+points in a fuzzy set (or cluster). Moreover, starting from an oversized number
+of clusters, the PCM algorithm, like MEP-FC algorithm, can find the natural
+number of clusters in a data set.
+The second version of the possibilistic c-means (PCM-II) algorithm
+(Krishnapuram & Keller 1996), used as a refinement step of the results of
+CENN, has produced the best results in segmentation. As a consequence, with
+the addition of a heuristic final step designed to merge redundant clusters, a
+possibilistic PNFCM algorithm has been defined. It has turned out to be the
+most suitable for the goals to be achieved.
+MR of brain tissues contain mostly grey matter, white matter and
+cerebrospinal fluid (CSF). This is the main requirement for morphometric
+analysis and many segmentation processes have been proposed (Bullmore
+et al 1995, Clarke et al 1995). In general, the problem of segmenting or
+
+87
+classifying dual echo MRI data are that of partitioning a two-dimensional
+feature space into three or more regions, each of which corresponds to a
+different tissue class. Partitioning of the feature space can be achieved using
+either discriminant functions or assumed distributions(Bullmore et al 1995,
+Clarke et al 1995) that are parameterized using training (exemplar) data. The
+collection of training data are usually performed manually by an expert
+human operator. This can lead to variability in the segmentation (Harris et al
+1997) and time-consuming inter, and intra, operator reliability testing must be
+maintained throughout a study. Training data may also be obtained
+automatically from normative brain atlases (Harris et al 1997) but these
+require accurate mapping of images into the coordinate system of the atlas,
+and this may preclude automated analysis of images representing
+pathologically distorted or atrophic neuro anatomy.
+An alternative to these techniques is cluster analysis or clustering.
+Clustering technologies have already been well discussed in the previous
+chapters. Multi-channel classification requires that each channel be exactly
+registered with its counterparts. Spin-echo or fast spin-echo sequences are a
+common method of acquiring two-channel MRI data. Since the proton density
+(short echo-time) and T2-weighted (longer echotime) images are acquired
+essentially simultaneously, the possible contribution of movement artifact
+may be neglected, and post-acquisition co-registration discounted. The
+resolution of these images is typically less than a millimeter in-plane and slice
+thickness is no more than a few millimeters. Contrast between tissues is
+generally excellent but is specifically determined by the local magnetic field a
+particular voxel experiences.
+Artifacts arising from inhomogeneity in the magnetic field and
+applied radio-frequency pulses are well documented in MR, and sophisticated
+hardware is employed to minimize their effect. Through simulation of the
+
+88
+magnetic field or acquisition of further data from which maps of the applied
+magnetic field can be derived,(Ericssion et al 1995, Jezzard P & Balaban
+1995) correction schemes can be applied. A review of these effects with
+regards to segmentation is given (Velthuizen et al 1998). The magnetic field
+also falls away at the edges of the transmitting/receiving coil such that image
+intensity at the extremes of the field-of-view (FOV) is much reduced. A
+simple adaptation of fuzzy k-means clustering on dual-echo MR data are
+suggested that accounts for this specific artifact along the axial FOV. The
+variation in contrast in this direction manifests itself as displacements of the
+cluster centers in feature space when different sub-regions of data are
+selected. By applying the clustering algorithm in a moving window the
+segmentation is achieved using locally prescribed data, and thus local
+variations in contrast are appropriately accounted for.
+In computer vision, segmentation refers to the process of
+partitioning a digital image into multiple regions or sets of pixels. Each of the
+pixels in a region is similar with respect to some characteristic or computed
+property, such as color, intensity, or texture. Adjacent regions are
+significantly different with respect to the same characteristics (Aristofanes et
+al 2004). Early diagnosis has an important prognostic values and has a huge
+impact on treatment planning. As nodules are the most common sign of lung
+cancer, nodule detection in CT scan images is a main diagnostic problem.
+Conventional projection radiography is a simple, cheap, and widely
+used clinical test. Unfortunately, its capability to detect lung cancer in its
+early stages is limited by several factors, both technical and observer-
+dependent. Lesions are relatively small and usually contrast poorly with
+respect to anatomical structure. This partially explains why radiologists are
+commonly credited with low sensitivity in nodule detection, ranging from 60
+to 70%. A thorough review of the drawbacks affecting conventional chest
+
+89
+radiography is given, for example, by Woodring (1990). However, several
+long-term studies carried out in the 1980s using large clinical data sets have
+shown that up to 90% of nodules may be correctly perceived retrospectively
+(Muhm et al 1983; Hayabuchi et al 1983).
+In addition, detection sensitivity can be increased to more than 80%
+in the case of a double radiograph reading by two radiologists. In addition,
+sensitivity is expected to increase with the widespread use of digital
+radiography systems which are characterized by an extended dynamic range
+and have a better contrast resolution than conventional film radiography. In
+view of this, the availability of efficient and effective computer-aided
+diagnosis (CAD) systems is highly desirable (Van Ginneken et al 2001), as
+such systems are usually conceived to provide the physician with a second
+opinion (Kobayashi et al 1996) so as to focus his/her attention on suspicious
+image zones, playing the role of a second reader. 
+Various intelligent and automated approaches to segmentation have
+already been discussed in this chapter (Chapter 4). The following chapter
+discusses the detection of lung nodules using various methods.

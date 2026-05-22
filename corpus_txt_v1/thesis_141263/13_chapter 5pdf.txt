@@ -1,0 +1,1963 @@
+152
+CHAPTER 5
+VISUAL FEATURE FUSION DESIGN FRAMEWORK
+5.1 INTRODUCTION
+The impressive performance of humans in processing visual
+information is a contrast source of inspiration for researchers, who are trying
+to understand, to model, and even to duplicate visual learning (Tourassi
+1999). Despite decades of intensive research in biological visual systems,
+CADx systems, and perception intelligence, there is only a limited
+understanding and an ongoing debate about the basic mechanism that
+underlies visual perception. In contrast, there is universal agreement that
+texture is a rich source of visual information, and is a key component in
+image analysis and understanding in humans (Kontos et al 2011; Al-Shamlan
+& El-Zaart 2010; Ribeiro et al 2009; Ribeiro et al 2008; Li & Shawe-Taylor
+2005; Mudigonda et al 2000). Texture is known to provide cues about scenic
+depth and surface orientation and as such, describes the content of both
+natural and artificial images. Also, there is evidence of perceptual learning in
+texture coding mechanisms and textural discrimination.
+In the light of this, researchers have focused their attention on
+developing algorithms that can quantify the textural properties of an image.
+Empirical evidence and researcher s inventiveness have led to numerous
+algorithms for texture analysis. The available algorithms typically differ in
+the type of image information that is captured, and in the diagnosis
+mechanism. For example, there are structural approaches that depict
+
+153
+deterministic texture as a hierarchy of spatial arrangements of well-defined
+primitives. There are statistical approaches that represent texture with non-
+deterministic properties of relationship between the gray-levels on the images.
+Others are model-based techniques that analyze texture by identifying an
+appropriate model that reflects the prior beliefs and knowledge about the type
+of images to be analyzed. There are textural features that describe local image
+statistics and others that describe global statistics. Also, there are more
+sophisticated textural features determined with Markov random field models
+that relate local image structures to specific global constraints.
+The idea to use texture analysis in medical imaging has been
+considered since the early 1970s (Harlow & Eisenbeis 1973). However, the
+exciting evaluation of both texture analysis algorithms and computer
+technology, revived the research interest in applications for medical imaging
+in recent years. During the past decade, results from numerous published
+research articles have shown the ability of texture analysis algorithms to
+extract diagnostically meaningful information from medical images obtained
+with various imaging modalities, such as mammography (Ribeiro et al 2008;
+Vittitoe et al 1997; Chan et al 1997; Petrick et al 1996; Wei et al 1995), chest
+radiography (Morishita et al 1995), Computed Tomography (CT) (Ito et al
+1995), and magnetic resonance imaging (Kjaer et al 1995).
+Feature selection is an important technique in the processing of
+data, and it has been an active area in statistical pattern recognition, machine
+learning, and data mining. Feature selection has also been applied in fields,
+like medical image diagnosis, image restoration, and gene expression
+analysis. An important drawback of the feature fusion design is the curse of
+dimensionality in the medical image analysis. The feature dimension
+reduction concept recognizes that there is a need for the reduction of feature
+space dimension to produce the maximum accuracy, given a finite number of
+
+154
+feature vectors for a particular class (Dash & Liu 1997). When the number of
+features exceeds a certain limit, the classification accuracy begins to decrease
+(Huang et al 2009). This is an important problem in medical image analysis
+(Liu & Yu 2005).
+In summary, the key contributions of this chapter for the proposed
+IMIDx framework are presented below:
+ The proposed VS3TFe fusion design framework that contains
+four feature extraction methods: (i) OrPTFe, (ii) S3OrPTFe,
+(iii) BDOrPTFe, and (iv) G2LCPTFe. The VS3TFe fusion
+method extracts 1037-dimensional texture features from each
+image.
+ The proposed OrPTFe is an efficient texture feature extraction
+algorithm and is based on the classical OPM (Bhattacharyya
+& Ganesan 1997; Krishnamoorthy & Sathiya Devi 2008). A
+set of orthogonal feature components, such as DC energy
+coefficiency, AC edge coefficients and AC texture
+coefficients is extracted from the ROIs image based on the
+polynomials operators of size n n . The algorithm OrPTFe
+considers only the AC texture coefficients and excludes the
+DC energy coefficiency and the AC edge coefficients. The
+extracted AC texture coefficients are then taken as an average
+in the (3 3) sub block of the region objects image. Based on
+this procedure, the OrPTFe algorithm extracts one AC texture
+coefficient as a texture feature per (3 3) mask and organizes it
+into feature vectors. This method produces a feature vector of
+113 elements per (16 16) image and organizes them into
+feature vectors. The resultant 113 texture features are
+
+155
+represented as an image for the classification of the medical
+image.
+ The proposed S3OrPTFe is an efficient subband statistical and
+spectral texture feature extraction algorithm, and is based on
+the classical OPM (Bhattacharyya & Ganesan 1997;
+Krishnamoorthy & Sathiya Devi 2008). The OPs coefficient
+of size n n based multiresolution representation is an
+effective method to extract statistical and spectral features
+from the ROIs image. The high coefficients of the orthogonal
+polynomial feature components are obtained from the
+ij
+region objects image, and reordered to provide image
+subbands in a multiresolution decomposition like structure.
+Based on the above procedure, the algorithm S3OrPTFe
+computes the statistical and spectral properties, such as the
+mean , variance 2 , standard deviation and
+k k k
+spectral energy E from the S ,S ,S , ,S subband
+k 0 1 2 6
+coefficients per (4 4) mask and organizes them into feature
+vectors. This method produces a feature vector of 448
+elements per (32 32) image and organizes them into feature
+vectors. The resultant 448 texture features are represented as
+an image for the diagnosis of the medical image.
+ The proposed BDOrPTFe is an efficient texture feature
+extraction method based on the classical Tchebichef
+(Mukundan et al 2001), Krawtchouk (Yap et al 2003), and
+Hahn polynomials (Zhou et al 2005; Yap et al 2003; Zhu et al
+2010). The BDOrPTFe method includes three feature
+extraction models, such as the TKOrPTFe, THOrPTFe, and
+
+156
+KHOrPTFe. A set of bivariate discrete orthogonal feature
+components, such as DC energy coefficiency, AC edge
+coefficients and AC texture coefficients are extracted from the
+ROIs image, based on the bivariate discrete orthogonal
+polynomials of size n n . The proposed BDOrPTFe method
+considers only the AC texture coefficients and excludes the
+DC energy coefficiency and the AC edge coefficients per
+ n n sub block of ROIs image. Based on this procedure the
+proposed BDOrPTFe method extracted four AC texture
+coefficients as texture features per (3 3) mask. For each
+matrix, the 3 features (TKOrPTFe, THOrPTFe, and
+KHOrPTFe) of 112 elements are calculated. This method
+produces a feature vector of 336 elements per (16 16) image
+and organizes them into feature vectors. The resultant 336
+texture features are represented as an image for the
+classification of the medical image.
+ The proposed G2LCPTFe is an efficient gradient texture
+feature extraction method, and is based on the GLCPs
+(Haralick et al 1973 and Felipe et al 2003). To perform the
+feature extraction, a co-occurrence matrix of the analyzed
+image is generated. A co-occurrence matrix M d, is a
+square matrix whose elements correspond to the relative
+frequency of occurrences of two gray-level pixel i and j
+values, separated by a certain distance of d pixels in the 
+orientation. First, the gray-levels of the images are reduced to
+16. Co-occurrence matrices are calculated for the directions of
+( = 0 , 45 , 90 and 135 ) and for the distances of ( = 1, 2,
+3, 4, and 5). Then the proposed G2LCPTFe method generates
+
+157
+one gradient vector from the co-occurrence matrix, whose
+indices represent the values of i j (i and jare also indices
+of the co-occurrence matrix), and whose content is the sum of
+the amount of occurrences in the elements with the same
+values of i j in the co-occurrence matrix. Twenty matrices
+of (16 16) integer elements are produced per image. For each
+matrix, the 7 features (Step, Contrast, Energy, Entropy,
+Homogeneity, 3rd Order Moment, and Inverse contrast) are
+calculated. This method produces a feature vector of 140
+elements per (16 16) image and organizes them into feature
+vectors. The resultant 140 texture features are represented as
+an image for the diagnosis of the medical image.
+ The extracted 1037-dimensional feature vectors and the class
+labels of the training images are submitted to the proposed
+NANO algorithm. In this research, a novel automatic
+supervised algorithm, called NANO is proposed. NANO is a
+filter based supervised feature selection and discretization
+algorithm. The algorithm NANO is employed to solve two
+problems: feature discretization and selection. An important
+reduction of the irrelevant items mined is achieved with the
+proposed NANO algorithm, to select the relevant features
+based on the AGI and AGCP measures, speeding up the entire
+framework. Since the number of inconsistencies of the
+features is the factor that contributes more to disturb the
+learning algorithm, discarding the most inconsistent attributes
+contributes to improve the accuracy and speed up the mining
+and learning algorithms.
+
+158
+ There are three sets of experiments that have been performed
+to validate the proposed IMIDx method. The first set of
+experiments aims at validating the VS3TFe fusion design
+method in the task of the extraction of visual feature in the
+ROI image. The proposed VS3TFe fusion design method has
+been tested with mammogram image, and compared with the
+existing FC24(Clausi & Deng 2005), and GLCPs (Haralick et
+G24
+al 1973) two classical texture feature extraction methods. The
+classification accuracy of the proposed VS3TFe fusion method
+tested and shows the higher values of sensitivity (up to
+97.3%), accuracy (up to 95.74%), specificity (up to 90%) and
+it also presents the smallest error rates: false positive (up to
+10%) and false negative (up to 2.7%) for the mini-MIAS
+dataset. The results testify that the proposed VS3TFe fusion
+design method is well suited in favor of the extraction of
+texture features in the ROIs image. The second set of
+experiments aims at validating the NANO algorithm in the
+task of feature selection and discretization of continuous
+features. The proposed NANO method is validated with real
+datasets and compared with ReliefF (Robnic-Sikonja &
+Kononenko 2003), StARMiner (Ribeiro et al 2009) and
+PreSAGe (Ribeiro et al 2008) feature selection techniques. To
+measure the accuracy of the feature selection task, we use the
+Na ve Bayes (John & Langley 1995), and C4.5 (Quinlan
+1993) classification algorithms, and IDEA (Ribeiro et al 2009)
+method. The classification accuracy of the proposed NANO
+algorithm tested and shows the higher values of sensitivity (up
+to 96.47%), accuracy (up to 95.6%), specificity (up to
+67.35%) and it also presents the smallest error rates: false
+
+159
+positive (up to 32.65%) and false negative (up to 3.53%) for
+the Client dataset. The results testify that the proposed
+framework is well suited in favor of data discretization and
+the selection of the most accurate features in the real datasets.
+The proposed method brings more confidence to the
+diagnosing process and improves the accuracy of the overall
+diagnosis process. The diagnosis results are encouraging.
+5.2 THE VS3TFe FUSION METHOD
+In this chapter, a novel and efficient VS3TFe fusion design
+framework, based on a class of OPM, BDOPM, subband statistical, and
+GLCPs is proposed. The proposed VS3TFe fusion design framework contains
+four phases: (i) OrPTFe, (ii) S3OrPTFe, (iii) BDOrPTFe, and (iv) G2LCPTFe.
+The proposed OrPTFe and S3OrPTFe feature extraction algorithms presented
+below. The detail of the BDOrPTFe and G2LCPTFe methods will be
+discussed in Section 5.3 and 5.4, respectively.
+5.2.1 The OrPTFe Algorithm
+The proposed OrPTFe is an efficient texture feature extraction
+algorithm, with the OPM. A set of orthogonal feature components such as DC
+energy coefficient, AC edge coefficients and AC texture coefficients are
+extracted from the region of interests in the medical image, based on the
+polynomials operators. The extracted AC texture coefficients represent the
+ROIs image for the diagnosis of the medical image. In order to apply the
+polynomials operators onto the regions of interest image for the extraction of
+the average AC texture coefficient, the algorithm OrPTFe works at four steps
+as follows:
+
+160
+In step 1, the algorithm OrPTFe applies the polynomials operators
+to the region of interests image of size N N . OrPTFe partitions the image
+into non-overlapping blocks of size (3 3) and obtains transformed blocks 
+ij
+as given in equation (5.1). The polynomials operators design method has
+been discussed in Chapter 4. The resultant transformed matrix is given by
+ij
+
+00 01 02
+
+ M I M 
+
+(5.1)
+ij 10 11 12 
+
+2
+
+0
+
+2
+
+1
+
+2
+
+2
+
+u t u t u t 1 1 1
+0 0 1 0 2 0
+where M u t u t u t 1 0 2 (5.2)
+0 1 1 1 2 1
+u t u t u t 1 1 1
+0 2 1 2 2 2
+Being unitary and complete, the averaging factor of the OPT,
+namely , is taken as the DC energy coefficient and the remaining s
+00 ij
+values are the AC edge coefficients and AC texture coefficients. The OrPTFe
+algorithm extracts 9 orthogonal feature components for each (3 3) sub-
+ij
+block of region of interests image, as represented in the equation (5.1). From
+each sub block, the first coefficient is a DC energy coefficient which
+00
+represents the average energy coefficiency or intensity of the block, and the
+remaining 8 AC coefficients represent different patterns of image variations
+as 4 AC edge coefficients , , , and 4 AC texture coefficients
+01 02 10 20 ,
+ , , , with directional information. Figure 4.1 shows the
+11 12 21 22
+pictorial representation of each (3 3) sub-block that contains one DC energy
+coefficiency, and the others are 8 AC edge coefficients and texture
+coefficients are discussed in Chapter 4. The image coefficients of (3 3)
+ij
+sub block of the most upper region , are represented in yellow color,
+01 02
+
+161
+and those of the most left region , are represented in red color in an
+10 20
+OPT domain, to represent some vertical and horizontal AC edge information,
+respectively. The remaining image 4 AC texture coefficients
+ , , , of (3 3) sub block are represented in brown color, and
+11 12 21 22
+shown in Figure 4.1(c). The detail of the pictorial representation of OPT
+based pattern basis are discussed in Chapter 4.
+In step 2, the algorithm OrPTFe considers all the n2 1
+polynomials basis operators excluding the local averaging operator O , with
+00
+the orthogonal texture components extraction criteria as
+ n 1 n 1 n 1 n 1 
+O 2 2 = 2 (5.3)
+EDC ij 00 ij
+ i 0 j 0 i 0 j 1 
+where O is the exclusion of DC energy coefficient 2 .
+EDC 00
+In step 3, the OrPTFe algorithm extracts 4 AC texture coefficients
+from the region of interests images by excluding O ,O ,O ,O as the AC
+01 02 10 20
+edge coefficients. The orthogonal texture components extraction procedure is
+described in the relation (5.4).
+ n 1 n 1 n 1 n 1 
+
+O 2 2 , 2 , 2 , 2 = 2 (5.4)
+EAC ij 01 02 10 20 ij
+ i 0 j 1 i 1 j 1 
+
+where O is the exclusion of AC edge coefficient 2 , 2 , 2 , 2 .
+EAC 01 02 10 20
+The (3 3) polynomial operators, except the DC local averaging
+operator and AC edge operators, namely, O3 and O3 ,O3 ,O3,O3 can be
+00 01 02 10 20
+considered O3,O3,O3 ,O3 as the AC texture coefficients.
+11 12 21 22
+
+162
+Finally, the algorithm OrPTFe calculates average of 4 AC texture
+coefficients per (3 3) sub block of region of the interest image. The average
+AC texture coefficient extraction procedure is described below.
+1 n 1 n 1 
+O 2 (5.5)
+ATF n ij
+ i 1 j 1 
+where O is an average AC texture coefficient based on the polynomials 
+ATF
+operators, and n is the size of the operators after excluding the DC local
+averaging operator O3 and AC edge operators O3 ,O3 ,O3,O3 . Based on
+00 01 02 10 20
+equation (5.5), the algorithm OrPTFe calculated an average AC texture
+feature O of the resulting feature vector of dimension one per (3 3) sub
+ATF
+block, which is represented as:
+
+F O ,O ,O , ,O (5.6)
+OPT ATF ATF ATF ATF
+1 2 3
+where is the total number of (3 3) sub blocks in the medical image of the
+size of N N . The proposed AC texture coefficiencies F are represented
+OPT
+as an image for the diagnosis of medical image. Table 5.1 shows the OrPTFe
+algorithm based fusion texture feature vectors and their positions (i.e., 1-113).
+As we show in the section on experiments, OrPTFe algorithm is well-suited
+to extract visual orthogonal texture components in the region of interests 
+image. Algorithm 5.1 summarizes the proposed OrPTFe Algorithm.
+
+163
+Algorithm-5.1 The OrPTFe Algorithm
+Input: (Training and test region of interests images). I (Training and test
+o
+ROIs images of size ROW COL ). (Denotes the matrix, and the suffix
+denotes the elements of the matrix). Let M be the (3 3) orthogonal
+polynomials operator as the basis, and I be a (3 3) sub block of the region
+of interests image .
+o
+Output: F (Orthogonal polynomials based texture feature).
+OPT
+1. Procedure OrPTFe M , I , .
+o
+2. Read input image of size is ROW COL .
+3. for i 0 to ROW 2 do
+4. for i 0 to COL 2 do
+5. Extract a small (3 3) sub block image region
+ I 
+from the region
+of interests image centred at i 1, j 1 .
+o
+ 1 1 1 
+
+6. Compute M I M , where M 1 0 2 and extract
+ ij 
+ 1 1 1 
+
+the orthogonal feature components such as DC energy
+ ij 
+coefficient, AC edge coefficiency and AC texture coefficiency, as
+described in equation (5.1).
+7. Compute W M t M .
+8. Compute M t M 1 M t I M M t M 1 =
+
+ W W , where W M t M .
+i,i j,j
+9. Compute 2 such that 2= 2 W * W = M t M 1
+ ij i,j i,i j,j
+ M t I M M t M 1 , where W M t M .
+
+164
+10. Let 2 be the energy coefficient, let E 2, 2 , 2, 2 be
+00 01 02 10 20
+the variances as AC edge coefficiency due to the main effects, and
+T 2, 2, 2, 2 be the variances as AC texture coefficiency due
+11 12 21 22
+to the interaction effects.
+11. Compute AC edge and texture coefficients O after excluding the
+EDC
+DC energy coefficient according to equation (5.3).
+12. Compute AC texture coefficients O after AC edge coefficients
+EAC
+according to equation (5.4).
+13. Compute the average AC texture coefficient O according to
+ATF
+equation (5.5).
+14. Compute the OPs based texture feature F according to equation
+OPT
+(5.6).
+15. end for
+16. end for
+17. Return F .
+OPT
+18. end procedure
+5.2.2 The S3OrPTFe Algorithm
+The proposed S3OrPTFe is a new texture feature extraction
+algorithm based on the orthogonal polynomial and multiresolution subband
+techniques.
+5.2.2.1 Multiresolution reordering method
+An OPM based multiresolution representation is an effective
+method, to extract statistical and spectral features from region of interests 
+medical image. The algorithm S3OrPTFe applies the polynomials operators
+to the region of interests image of size N N . S3OrPTFe partitions the
+image into non-overlapping blocks of size (4 4), and obtains the transformed
+
+165
+blocks as given by equation (5.7). The polynomial operator s design
+ij
+method was discussed in Chapter 4. The resultant transformed matrix is
+ij
+given by
+
+00 01 02 03
+
+ M I M 10 11 12 13 (5.7)
+ij 
+ 20 21 22 23 
+
+3
+
+0
+
+3
+
+1
+
+3
+
+2
+
+3
+
+3
+
+u t u t u t u t 1 3 1 1 
+0 0 1 0 2 0 3 0
+
+u t u t u t u t 1 1 1 3
+where M 0 1 1 1 2 1 3 1 (5.8)
+u t u t u t u t 1 1 1 3 
+0 2 1 2 2 2 3 2
+
+u t u t u t u t 1 3 1 1 
+0 3 1 3 2 3 3 3
+Being unitary and complete, the averaging factor of the OPT,
+namely , is taken as the DC energy coefficiency and the remaining s
+00 ij
+values are the AC edge coefficients and AC texture coefficients. The
+S3OrPTFe algorithm extracts 16 orthogonal feature components for each
+ij
+(4 4) sub-block of the region of interests image and is represented as in
+equation (5.7). From each sub block the first block is a DC energy
+00
+coefficiency, which represents the average energy coefficiency or intensity of
+the block, and the remaining 15 AC coefficients represent different patterns of
+image variations as 6 AC edge coefficients , , , , , 
+01 02 03 10 20 30
+and 9 AC texture coefficients , , , , , , , , .
+11 12 13 21 22 23 31 32 33
+The high coefficients of OPs feature components obtained
+ij
+from the region of interests images in the equation (5.7) and are reordered, to
+provide image subbands in a multiresolution decomposition like structure.
+The transformed coefficients are reordered into
+ 3logN 1 
+multiresolution
+ij 2
+
+166
+subbands for the N N block, where N is a power of 2. The following
+assumptions are made to reorder the coefficients into the required
+ij
+multiresolution form. For a coefficient , let 2a 1 i 2aand 2b 1 i 2b,
+ij
+where a and bare integers and i, j 0,1, ,N 1 then the coefficient 
+ij
+stored in a particular subbandS , with y computed as
+y
+ 0 m 0
+
+y a b (5.9)
+3 m 1 2 otherwise
+
+ m m 
+where m max a,b . A similar process is repeated for each N N block of
+the whole image of size R C , where the height is R and the width is C.
+Thus, the image has 7 multiresolution subbands, namely, S ,S ,S , ,S ,
+0 1 2 6
+similar to three levels of wavelet decomposition. Then, the reordered location
+R of the coefficient is determined by the function as in the equation
+ij
+(5.10) for the block B z,w , where z and w represent the row and column
+values of the blockB.
+R 
+ 2m 1z i 2a 1,2m 1w i 2b 1 
+(5.10)
+For example, consider that a (4 4) block transformed coefficients
+of the OPM are rearranged into 7 multiresolution subbands, similar to the
+structure of the wavelet subband; they are shown in Figure 5.1. In this
+reordered multiresolution structure, the subband S is modeled to contain the
+0
+frequency information, and the other six subbands are utilized to extract the
+subband statistical and spectral texture features.
+
+167
+x x S S
+0 1
+x S
+4
+x x S S
+2 3
+x x S S
+5 6
+(a) (b)
+Figure 5.1 Multiresolution subband structures. (a) Transformed
+coefficients of (4 4) block, (b) Reordered coefficients of
+(4 4) block
+5.2.2.2 Subband feature
+
+In this research, a new subband feature F extraction based on
+S3T
+the statistical and spectral properties, such as the mean, variance, standard
+deviation and spectral energy is computed from the S ,S ,S , ,S subband
+0 1 2 6
+coefficients, as described in equation (5.9). Let X and Y be the size of each
+subband and be the subband coefficients, where i and j represent the
+ij
+row and column values of the subband of the region of interests image
+respectively. The mean , variance 2, standard deviation and spectral
+k k k
+energy E for each subband are modeled respectively, as follows
+k
+1 X 1Y 1 
+ (5.11)
+k XY ij
+ i 0 j 0 
+1 X 1Y 1 
+ 2 (5.12)
+k XY ij k
+ i 0 j 0 
+1 X 1Y 1 
+ (5.13)
+k XY ij k
+ i 0 j 0 
+
+168
+X 1Y 1
+E (5.14)
+k ij
+i 0 j 0
+where k denotes the specific subband. Based on the above equations (5.11)-
+(5.14), the subband statistical and spectral texture features mean, variance,
+standard deviation and energy are calculated for the 7 subbands, resulting the
+feature vector of dimension (7 4=28) per (4 4) sub block, and is represented
+as:
+
+F , 2, ,E , , 2 ,E , , , 2 , ,E (5.15)
+S3T 0 0 0 0 1 1 1 1 3log
+2
+N 1 3log
+2
+N 1 3log
+2
+N 1 3log
+2
+N 1
+where N is the total number of (4 4) sub blocks in the medical image of the
+size of N N . Algorithm 5.2 summarizes the proposed S3OrPTFe
+Algorithm. Table 5.1 shows the S3OrPTFe algorithm based fusion texture
+feature vectors and their positions (i.e., 114-561). As shown in the section of
+experiments, S3OrPTFe algorithm is well-suited to extract the subband
+statistical and spectral texture features in the region of interests image.
+Algorithm-5.2 The S3OrPTFe Algorithm
+Input: (Training and test region of interests images). I (Training and
+o
+test ROIs images of size ROW COL ). (Denotes the matrix, and the
+suffix denotes the elements of the matrix). Let M be the (4 4) orthogonal
+polynomials operator as basis and I be a (4 4) sub block of region of
+interests image .
+o
+Output: F (Subband statistical and spectral texture feature).
+S3T
+1. Procedure S3OrPTFe M , I , 
+o
+2. Read input image of size is ROW COL .
+3. for i 0 to ROW 2 do
+
+169
+4. for i 0 to COL 2 do
+5. Extract a small (4 4) sub block image region I from the
+region of interests image centred at i 1, j 1 .
+o
+ 1 3 1 1 
+
+1 1 1 3
+6. Compute M I M , where M and
+ ij 
+ 1 1 1 3 
+
+ 1 3 1 1 
+extract the orthogonal feature components as DC energy
+ ij 
+coefficient, AC edge coefficiency and AC texture coefficiency,
+as described in equation (5.7).
+7. Compute W M t M .
+8. Compute M t M 1 M t I M M t M 1 =
+ W W , where W M t M .
+i,i j,j
+9. Compute 2 such that 2 2 W W =
+ ij ij ij i,i j,j
+ M t M 1 M t I M M t M 1 , where W M t M .
+10. Let 2 be the energy coefficient, let E 2, 2 , 2, 2 be
+00 01 02 10 20
+the variances as AC edge coefficiency due to the main effects,
+and T 
+ 2, 2, 2, 2 
+be the variances as AC texture
+11 12 21 22
+coefficiency due to the interaction effects.
+11. Compute reordered location R of the transform coefficients
+ according to equation (5.10).
+ij
+12. Compute subband statistical and spectral mean according to
+k
+equation (5.11).
+13. Compute subband statistical and spectral variance 2 according
+k
+to equation (5.12).
+14. Compute subband statistical and spectral standard deviation
+ according to equation (5.13).
+k
+
+170
+15. Compute subband statistical and spectral energy deviation E
+k
+according to equation (5.14).
+16. Compute subband statistical and spectral texture features F
+S3T
+according to equation (5.15).
+17. end for
+18. end for
+19. Return F .
+S3T
+20. end procedure
+5.3 THE BDOrPTFe METHOD
+The proposed BDOrPTFe is an efficient texture feature extraction
+method based on the classical Tchebichef (Mukundan et al 2001),
+Krawtchouk (Yap et al 2003), and Hahn polynomials (Zhou et al 2005; Yap et
+al 2003; Zhu et al 2010). The proposed BDOrPTFe method includes three
+bivariate discrete orthogonal polynomials-based feature extraction models,
+such as TKOrPTFe, THOrPTFe, and KHOrPTFe. A set of bivariate discrete
+orthogonal feature components, such as DC energy coefficiency, AC edge
+coefficients and AC texture coefficients are extracted from the ROIs image,
+based on the bivariate discrete orthogonal polynomials of size n n . The
+proposed BDOrPTFe method considers only AC texture coefficients and
+excludes the DC energy coefficiency and the AC edge coefficients per
+ n n sub block of ROIs image. Based on this procedure the proposed
+BDOrPTFe method extracted four AC texture coefficients as texture feature
+per (3 3) mask. For each matrix, the 3 features (TKOrPTFe, THOrPTFe, and
+KHOrPTFe) of 112 elements are calculated. This method produces a feature
+vector of 336 elements per (16 16) matrix, and organizes them into feature
+
+171
+vectors. The resultant 336 texture features are represented as an image for the
+diagnosis of the medical image.
+Xu (Xu 2004, Xu 2005) constructed and characterized bivariate
+polynomials by producing the classical discrete orthogonal polynomials of a
+single variable. According to the Xu (Xu 2004, Xu 2005), the proposed
+BDOrPTFe method produced three bivariate discrete orthogonal polynomials
+that are listed below.
+5.3.1 The TKOrPTFe Method
+The tensor products of the Tchebichef and Krawtchouk
+polynomials in one variable t x;N and k y;p,N are defined as
+1 1 m 2
+tk x,y;p,N t x;N k y;p,N , 0 1 N ,0 m N 1 (5.16)
+lm 1 1 m 2 1 2
+and are orthogonal on the set V 0,1, ,N 0,1, ,N 1 with respect to
+1 2
+the weight function:
+ N 
+w x,y;N ,N w y;N 2 py 1 p N 2 y (5.17)
+
+tk 1 2 k 2 y 
+Such tensor products may be regarded as bivariate discrete
+Tchebichef Krawtchouk orthogonal polynomials, which satisfy the following
+linear partial difference equation:
+x
+ N 1 2x 
+ N x u x,y 1 p y u x,y 1 
+n 1 1 1 1 2 2 n 1
+ u x,y p N y 1 p y u x,y nu x,y 0 (5.18)
+1 2 2
+where u x,y u x,y u x 1,y , u x,y u x,y u x,y 1 ,
+1 2
+
+172
+ u x,y u x 1,y u x,y , u x,y u x,y 1 u x,y 
+1 2
+For each n, the above equation has solution tk x,y;p,N 
+lm
+t x;N k y;p,N .
+1 1 m 2
+5.3.2 The THOrPTFe Method
+The tensor products of the Tchebichef and Hahn polynomials in
+one variable t x;N and h a,b y;N are defined as
+1 1 m 2
+th x,y;a,b,N t x;N h a,b y;N ,0 1 N 1, 0 m N 1 (5.19)
+l,m 1 1 m 2 1 2
+and are orthogonal on the set V 0,1, ,N 1 0,1, ,N 1 with respect
+1 2
+to the weight function:
+ N a y y b 1 
+w x,y;N ,N w y;N 2 (5.20)
+th 1 2 h 2 N y y 1 
+2
+Such tensor products may be regarded as bivariate discrete
+Tchebichef Hahn orthogonal polynomials, which satisfy the following linear
+partial difference equation:
+x N x y N a y N 1 2x 
+1 u x,y 2 u x,y 1 u x,y 
+n 1 1 1 a b n 1 2 2 n 1 1
+ b 1 N 1 a b 2 y 
+ 2 u x,y nu x,y 0 (5.21)
+a b n 1 2
+For each n, the above equation has solution
+th x,y;a,b,N h a,b y;N t x;N .
+l,m m 2 1 1
+
+173
+5.3.3 The KHOrPTFe Method
+The tensor products of the Krawtchouk and Hahn polynomials in
+one variable k x;p,N and h a,b y;N are defined as
+1 1 m 2
+kh x,y;p,a,b,N k x;p,N h a,b y;N , 0 1 N ,0 m N 1 (5.22)
+l,m l 1 m 2 1 2
+which are orthogonal on the set V 0,1, ,N 0,1, ,N 1 with respect
+1 2
+to the weight function:
+ N N a y y b 1 
+w x,y;N ,N 1 px 1 p N 1 x 2 (5.23)
+
+kh 1 2 x N y y 1 
+2
+Such tensor products may be regarded as bivariate discrete
+Krawtchouk Hahn orthogonal polynomials, which satisfy the following linear
+partial difference equation:
+1
+ 1 p x u x,y y N a y u x,y 
+1 1 a b n 1 2 2 2
+1
+ p N x 1 p x u x,y 
+ 1 1 a b n 1
+ b 1 N 1 a b 2 y u x,y nu x,y 0 (5.24)
+ 2 2
+For each n, the above equation has solution
+kh x,y;p,a,b,N h a,b x;N k y;p,N . The proposed BDOrPTFe
+l,m l 1 m 2
+method extracted 336 texture features from tk x,y;p,N , th x,y;a,b,N ,
+l,m l,m
+and kh x,y;p,a,b,N . Table 5.1 shows the BDOrPTFe method based fusion
+l,m
+texture feature vectors and their positions (i.e., 562-897). As we show in the
+section on experiments, BDOrPTFe method is well-suited to extract the
+bivariate discrete orthogonal polynomials based texture features in the region
+of interests image.
+
+174
+5.4 THE G2LCPTFe METHOD
+In this subsection, a new gradient gray-level co-occurrence based
+texture feature extraction method called, G2LCPTFe is presented. The
+G2LCPTFe method applies statistic techniques to the co-occurrence
+probabilities. Statistics that identify some structural aspect of the arrangement
+of the co-occurrence probabilities (which, in turn, reflect some qualitative
+characteristic of the local image texture, e.g., smoothness or roughness) are
+applied to generate the texture features. Each window generates a feature
+vector, which is associated with the center pixel of the window. As a result,
+each pixel in the local image has a feature vector associated with it.
+Co-occurrence matrix: Generally, the problem of texture
+discrimination based on the statistical approach consists of the analysis of a
+set of co-occurrence matrices. In this matrix, the indices of rows and columns
+represent the given range of the image gray-levels, and the value P i, j 
+stored at the position i, j is the frequency that gray-levels i and j occur
+with, at a given distance and in a given direction. For instance, suppose we
+have the image represented by its gray-level matrix, shown left in Figure 5.2.
+Regarding the 0 direction and the distance 1, we will have the co-occurrence
+matrix shown on the right. For instance, the value of the co-occurrence
+P 0,1 8 calculated by scanning the gray-level matrix and, for each pixel
+with value 0, its left and right nearest neighbors were checked, and P 0,1 
+was incremented whenever a value 1 was found.
+
+175
+Image
+Co-occurrence Matrix
+0 0 0 1 2
+1 1 0 1 1 8 8 2
+2 2 1 0 0 8 6 2
+1 1 0 2 0 2 2 2
+1 0 1 0 0
+Figure 5.2 Image quantified in 3 Gray-levels, sampled in (5 5) pixels
+and its co-occurrence matrix for direction 0 and
+distance 1
+After this calculation is done, the matrix is reduced by dividing
+each value by the normalization factors, rendering a matrix whose sum is
+equal to 1. One co-occurrence matrix is created for each pair direction-
+distance considered by the texture analysis. For a texture descriptor having a
+co-occurrence matrix, different properties of the pixel distribution can be
+obtained by applying mathematical operations on the matrix values. These
+operations are called descriptors. Each descriptor is related to a particular
+visual feature about texture. Haralick et al (1973) proposed a set of 10
+descriptors. Table 5.1 shows the most used ones. P i, j is the value at
+position i, j in the co-occurrence matrix.
+A new image texture depiction (descriptor) was developed, which
+is named as a Gradient. It consists of generating one gradient vector from the
+co-occurrence matrix, whose indices represent values of i j (i and j are
+also indices of the co-occurrence matrix), and whose content is the sum of the
+amount of occurrences in the elements with the same values of i j in the
+co-occurrence matrix.
+
+176
+In the example shown in Figure 5.3, the image presents 16 pixels
+having neighbors with the same gray-level, 20 pixels having neighbors with a
+difference of 1 gray-level, and 4 pixels have neighbors with a difference of 2
+gray-levels. Later on, these vectors are used to calculate the distances
+between images, weighing their values by the factor i j 2 , a variance-like 
+factor. The Gradient descriptor measures the suavity at transition across the
+image pixels.
+8 8 2
+0 1 2
+8 6 2 16 20 4
+2 2 2
+8+2+8+2=20
+Figure 5.3 Vector compositions for the gradient descriptor
+In order to apply the similarity search onto regions of interest in
+medical images based on the statistical approach using texture representation,
+the proposed G2LCPTFe method works in three steps as follows:
+In Step 1, the G2LCPTFe method obtains the co-occurrence
+matrices of each image. For ( = 0 , 45 , 90 and 135 ) directions, and
+distances ( = 1, 2, 3, 4 and 5), calculate the corresponding co-occurrence
+matrix. This produces 20 matrices of (16 16) elements per image. The
+proposed G2LCPTFe method has 7 visual features such as Step, Contrast,
+Energy, Entropy, Homogeneity, 3rd Order Moment, and Inverse contrast,
+which are computed to represent the breast images.
+
+177
+In Step 2, the G2LCPTFe method obtains the values for the chosen
+gradient descriptors. For each co-occurrence matrix, the value of the gradient
+descriptor (or descriptors) is calculated. For each image, the resulting
+descriptor values are stored in a matrix where the rows represent the directions
+( = 0 , 45 , 90 and 135 ), and the columns represent the distances ( = 1, 2,
+3, 4 and 5).
+In Step 3, the G2LCPTFe method calculates the image features. The
+image features are calculated from the gradient texture descriptor, by
+averaging the values obtained with different distances for each direction.
+Aiming at eliminating dependencies of image rotation, distances are
+calculated with different rotations on the elements of the signatures, and the
+smaller one is adopted. Table 5.1 shows the G2LCPTFe method based fusion
+texture feature vectors and their positions (i.e., 898-1037). As we show in the
+section on experiments, G2LCPTFe method is well-suited to extract the
+gradient gray- level texture features in the region of interest image. The
+extracted 1037-dimensional texture features from the ROIs images in the
+VS3TFe fusion method, are submitted to the feature selection and
+discretization algorithm.
+Table 5.1 Fusion Gray-level texture feature vectors and their positions
+Feature Equation Meaning Position
+
+F O ,O ,O
+OTC ATC ATC ATC
+OrPTFe 1 2 3 Texture 1 113
+
+, ,O
+ATC
+F , 2, ,E , , , 2 , Statistical
+S3OrPTFe S3T 0 0 0 0 3log 2 N 1 3log 2 N 1 Subband and 114 561
+ Spectral
+ , E
+3log 2 N 1 3log 2 N 1 Texture
+Tchebichef 
+TKOrPTFe tk x,y;p,N Krawtchouk 562 673
+l,m Orthogonal
+Polynomials
+Tchebichef 
+THOrPTFe th x,y;a,b,N Hahn 674 785
+l,m Orthogonal
+Polynomials
+
+178
+Table 5.1 (Continued)
+Feature Equation Meaning Position
+Krawtchouk
+Tchebichef 
+KHOrPTFe kh x,y;p,a,b,N Hahn 786 897
+l,m
+Orthogonal
+Polynomials
+N-1 N-1
+Step
+ P i, j 
+Distribution 898 917
+i 0 j 0
+N-1 N-1
+Contrast
+ i- j 2 P i, j 
+Variance 918 937
+i 0 j 0
+N-1 N-1
+Energy
+ P i- j 2
+Uniformity 938 957
+i 0 j 0
+N-1 N-1 Suavity (or)
+Entropy
+- P i, j log P i, j 
+Non 958 977
+i 0 j 0 uniformity
+N-1 N-1 P i, j 
+Homogeneity Homogeneity 978 997
+1 i- j
+i 0 j 0
+3rd Order N-1 N-1 i- j 3 P i, j Level of
+998 1017
+Moment distortion
+i 0 j 0
+N-1 N-1 P i, j 
+Inverse Inverse level
+1018 1037
+Contrast i- j 2 of Variance
+i 0 j 0
+5.5 THE NANO ALGORITHM
+In this subsection, a novel automatic supervised algorithm, called
+NANO is presented. The NANO algorithm performs simultaneously data
+discretization and feature selection of the continuous values of the features in
+a single step. A measure of inconsistence is employed to determine the final
+number of intervals, and to select the features. As the number of intervals gets
+smaller, the number of inconsistence increases. NANO aims at keeping the
+minimal number of intervals with minimal inconsistency, establishing a
+tradeoff between these measures. The following descriptions are necessary
+before detailing with the NANO algorithm.
+
+179
+Definition 5.1: Class is the most important keyword of a diagnosis given by a
+specialist.
+Definition 5.2: An interval is also called bin, and the most frequent class in a
+bin is called the majority class of the bin.
+NANO processes each feature separately. Let D be the set of
+training input transactions. Let f be a feature of the input visual feature
+vector F . Let f be the value of the feature f in a transaction i. NANO uses
+i
+a data structure that links f to the classC , for all i D, where C is the class
+i i i
+of transaction i. Let T be the interval determined by the NANO algorithm.
+r
+Let H be the cut point in the bin H, that is determined by the NANO
+p
+r
+algorithm. Each line in the data structure is called an instance.
+Definition 5.3: An instance I belongs to an interval T if its value f is
+i r i
+between two consecutive cut points h and h , That is, f T h ,h .
+p p 1 i r p p 1 
+Figure 5.4 shows the input of the continuous feature used by the NANO
+algorithm to perform the following steps.
+Figure 5.4 Input for the continuous feature process of the NANO
+algorithm
+In step 1, NANO first sorts the continuous value of the features
+f with class c from D. To perform an effective feature selection and
+i i
+discretization, the proposed NANO algorithm uses the Quick sort algorithm
+proposed by Hoare (1962). Figure 5.5 shows the input and sorted output of
+the continuous feature for the processes of the NANO algorithm.
+
+180
+Figure 5.5 Illustration of the input and output process of the NANO
+algorithm in Step1
+In step 2, NANO defines the initial cut points. Let M be the
+r
+majority class of interval T . Let M be the number of occurrences of M in
+r r r
+the interval T . When determining the data intervals, the algorithm NANO
+r
+defines cut points h based on the following condition 5.1.
+p
+Condition 5.1: The class label of the current instance I and i should be
+i
+greater than or equal to one. The current instance I is different from the class
+i
+label of the previous instance, i.e., c c .
+i i 1
+Condition 5.1 may generate too many cut points, especially when
+working with noisy data. The larger the number of cut points, the higher
+number of intervals. Each interval represents an item in the process of mining
+patterns, like decision tree classification, RARM or pattern clustering. The
+use of many items potentially generates a huge number of irrelevant rules,
+with low confidence. Hence, it is important to keep the number of cut points
+small, and as a result, generate a small number of items. In this step, NANO
+produces pure bins, which are the bins of the lowest possible entropy (zero).
+This step produces intervals that minimize the inconsistencies present in the
+discretization process. This procedure defines 8 cut points for the continuous
+feature. Figure 5.6 shows the cut point determined by condition 5.1 as an
+output for the processes of the proposed NANO algorithm.
+
+181
+Figure 5.6 Illustration of the output determined by the NANO
+algorithm in Condition 5.1
+In step 3, NANO restricts the minimum frequency that a bin must
+present, so as to avoid a huge number of cut points. NANO restricts the
+minimal number of occurrences of the majority class allowed in an interval;
+the algorithm NANO initiates an input parameter value, MRPerInt 2
+(Minimum Range PerInterval) for the following condition 5.2.
+Condition 5.2: The number of occurrences of the majority class in an interval
+T must be greater than or equal to the MRPerInt parameter,
+r
+i.e., M MRPerInt. If the input parameter MRPerInt is not satisfied by the
+r
+interval T h ,h , the right cut point h of the interval T is removed.
+r p p 1 p 1 r
+NANO produces fewer bins, for higher values of the MRPerInt parameter.
+However, some adjustment should be made before setting up the input
+parameterMRPerInt, as the higher the MRPerInt, the higher are the
+inconsistencies generated by the discretization process. Figure 5.7 shows the
+fused output determined by condition 5.2 with the input parameter
+MRPerInt 2 of the NANO algorithm. This procedure fuses 3 cut points for
+the continuous feature.
+Figure 5.7 Illustration of the output process of the NANO algorithm in
+Condition 5.2
+
+182
+In step 4, NANO fuses consecutive intervals, using the measure of
+the inconsistency rate, to determine which intervals should be merged. Let
+M be the majority class of an interval T . NANO fuses consecutive intervals
+r r
+T and T ; i.e., those that have the same majority class M M , and also
+r r 1 r r 1
+those that have inconsistency rates below or equal to an input parameter
+T
+r
+
+ 0 1 . This procedure fuses the remaining 2 cut points for the
+T T
+rmin rmin
+continuous feature. The inconsistency rate of an interval T is given by the
+T r
+r
+relation (5.27). Figure 5.8 shows the final cut point determined by the relation
+(5.25).
+T M
+M M and r T r (5.25)
+r r 1 T r T
+r
+Figure 5.8 Illustration of the final cut point determined by the relation
+(5.25)
+In step 5, the NANO algorithm calculates the Global Inconsistency
+
+(GI) measure. Let T be the total number of intervals T ,T , ,T in which
+r r r r
+1 2 n
+the features are discretized. For each feature f , the algorithm NANO
+computes the GI measure for the relation:
+T
+r
+
+ T M
+ T ri T r r i T ri (5.26)
+T r T 
+T ri T r r i
+
+183
+In step 6, NANO algorithm calculates the Global Cut Point (GCP)
+measure. Let H be the total number of cut points h ,h , ,h , in which
+p p p 1 p r
+r
+the feature selection and discretization is performed by the NANO algorithm.
+For each feature f , NANO computes the GCP measure from the given
+T
+r
+relation:
+
+ H (5.27)
+T r T ri T r p r
+where H is the total number of cut points in the feature f for an interval
+p
+r
+T .
+r
+Finally, the algorithm NANO introduces two measures, called, the
+AGI and the AGCP. The algorithm NANO uses the AGI measure and
+T
+r
+AGCP measure , based on the following relations (5.28) and (5.29), for the
+T
+r
+processes of automatic feature selection and discretization.
+1 k
+ (5.28)
+T r k T ri
+i 1
+and the AGCP as
+1 k
+ (5.29)
+T r k T ri
+i 1
+where k is the total number of GI and GCP measures. The feature selection
+criterion employed by the NANO algorithm removes from a set of attributes,
+every attribute with the AGI rate below or equal to an input
+T
+r
+
+parameter 0 1 , and the AGCP measure less than the input
+T T
+rmin rmin
+parameters .
+T
+r
+
+184
+The algorithm NANO solves two problems in a single step: feature
+discretization and selection. An important reduction of irrelevant items to be
+mined, is achieved with the proposed NANO algorithm. NANO selects the
+relevant features based on the AGI and AGCP measures, speeding up the
+mining and classification algorithms. Since the number of inconsistencies of
+the features is a factor that contributes more to disturb the learning algorithm,
+discarding the most inconsistent attributes contribute to improve the accuracy
+and speed up the learning algorithm. Algorithm 5.3 summarizes the steps
+involved in the proposed NANO. It is proved in the experimental section, that
+NANO is well-suited for feature selection and the discretization of numeric
+and ordinal attributes.
+Algorithm-5.3 The NANO Algorithm
+Input : F (Visual feature vectors), C(Image classes), Input parameters
+
+MRPerInt, .
+T
+rmin
+Output: V (Processed discrete feature vectors).
+1. Procedure NANO F,C 
+2. for each feature f F do
+3. Sort feature vectors with classes available in f .
+4. For each transaction i, create an instance I of the form c , f
+i i i
+where c C.
+i
+5. To create cut points h for the feature vector f , if the class label
+p
+of the current instance I , i 1 is different from the class label of
+i
+the previous instance, i.e., c c .
+i i 1
+6. end for
+7. for each h H do
+p p
+r
+
+185
+8. Remove h according to the number of occurrences of the
+p
+majority class in an interval T must be equal to or greater than
+r
+the MRPerInt parameter, i.e., M MRPerInt.
+r
+9. Remove h ; NANO fuses consecutive intervals T and T , that
+p r r 1
+have the same majority class M M and inconsistence rates
+r r 1
+
+ , below or equal to the input parameters
+T T
+r r 1
+
+ 0 1 according to equation (5.25).
+T T
+rmin rmin
+10. Calculate the GI measure for each feature f according to
+T
+r
+equation (5.26).
+11. Calculate the GCP measure for each feature f according to
+T
+r
+equation (5.27).
+12. end for
+13. for each and do
+T T T T
+ri r ri r
+14. Calculate AGI measure according to equation (5.28).
+T
+r
+15. Calculate AGCP measure according to equation (5.29).
+T
+r
+16. Select the consistent features based on the AGI and AGCP
+measures.
+17. end for
+18. Write the selected features discretized in V .
+19. Return V .
+20. end procedure
+
+186
+5.5.1 The Time Complexity Measure
+The time depends on the number of distinct values, their
+combination, and probabilistic distribution of measures. We now analyze the
+time complexity for the NANO algorithm, to compute both the AGI and the
+AGCP measures for the k training input samples with n features. For an n-
+feature system, the computational complexity of the proposed NANO
+algorithm, in terms of the number of times that the AGI and AGCP functions
+are called, is O n . However, the implementation of some simple
+optimization in the NANO algorithm, uses the Quick sort algorithm (Hoare
+1962) during the pre-processing phase with the complexity of O
+ nlogn 
+. One
+2
+source of increased speed is to be more aggressive about merging, when
+constructing the initial list of intervals. In addition, several pairs of intervals,
+not near each other could be merged with only one iteration. However, the
+lower bound of NANO is O
+ nlogn 
+-the complexity of sorting is introduced in
+2
+the initial step of the algorithm unless some means can be devised to
+eliminate this step.
+5.6 EXPERIMENTAL RESULTS
+5.6.1 Experiments on the VS3TFe Fusion Method
+5.6.1.1 The classification accuracy of the VS3TFE fusion method
+The diagnoses suggested by the texture feature extraction methods
+were compared to the real diagnoses of the images given by specialists and
+biopsy results. The proposed VS3TFe fusion design method extracts a total of
+1037 texture features from the ROIs images, based on the OrPTFe,
+o
+S3OrPTFe, BDOrPTFe, and G2LCPTFe feature extraction techniques. The
+
+187
+classification accuracy of the VS3TFe fusion design method tested using the
+Na ve Bayes (John & Langley 1995) and C4.5 (Quinlan 1993) classification
+algorithms, and IDEA (Ribeiro et al 2009) method.
+The proposed OrPTFe algorithm extracts a set of orthogonal feature
+components, such as DC energy coefficiency, AC edge coefficients and AC
+texture coefficients is extracted from the ROIs image based on the
+polynomials operators of size n n . The algorithm OrPTFe considers only
+the AC texture coefficients and excludes the DC energy coefficiency and the
+AC edge coefficients. The extracted AC texture coefficients are then taken as
+an average in the (3 3) sub block of the region of interests image. Based on
+this procedure, the OrPTFe algorithm extracts one AC texture coefficient as a
+texture feature per (3 3) mask and organizes it into feature vectors. This
+method produces a feature vector of 113 elements per (16 16) matrix and
+organizes them into feature vectors. The resultant 113 texture features are
+represented as an image for the diagnosis of the medical image. Table 5.1
+shows the OrPTFe algorithm based fusion texture feature vectors and their
+positions (i.e., 1-113).
+The proposed S3OrPTFe algorithm extracts a set of subband
+statistical and spectral texture feature from region objects image based on the
+OPM. The OPs coefficient of size n n based multiresolution representation
+is an effective method to extract statistical and spectral features from the
+region of interests image. The high coefficients of the orthogonal polynomial
+feature components are obtained from the ROIs image, and reordered to
+ij
+provide image subbands in a multiresolution decomposition like structure.
+Based on the above procedure, the algorithm S3OrPTFe computes the
+statistical and spectral properties, such as the mean , variance 2 ,
+k k
+
+188
+standard deviation and spectral energy E from the S ,S ,S , ,S
+k k 0 1 2 6
+subband coefficients per (4 4) mask and organizes them into feature vectors.
+This method produces a feature vector of 448 elements per (32 32) matrix
+and organizes them into feature vectors. The resultant 448 texture features are
+represented as an image for the diagnosis of the medical image. Table 5.1
+shows the S3OrPTFe algorithm based fusion texture feature vectors and their
+positions (i.e., 114-561).
+The proposed BDOrPTFe fusion design method extracts a total of
+336 texture features, based on the TKOrPTFe, THOrPTFe, and KHOrPTFe
+feature extraction techniques. A set of bivariate discrete orthogonal feature
+components, such as DC energy coefficiency, AC edge coefficients and AC
+texture coefficients are extracted from the ROIs image, based on the bivariate
+discrete orthogonal polynomials of size n n . The proposed BDOrPTFe
+method considers only the AC texture coefficients and excludes the DC
+energy coefficiency and the AC edge coefficients per n n sub block of
+ROIs image. Based on this procedure the proposed BDOrPTFe method
+extracted four AC texture coefficients as texture features per (3 3) mask. For
+each matrix, the 3 features (TKOrPTFe, THOrPTFe, and KHOrPTFe) of 112
+elements are calculated. This method produces a feature vector of 336
+elements per (16 16) image and organizes them into feature vectors. The
+resultant 336 texture features are represented as an image for the diagnosis of
+the medical image. Table 5.1 shows the BDOrPTFe method based fusion
+texture feature vectors and their positions (i.e., 562-897). The detail of the
+BDOrPTFe method has been discussed in Section 5.3.
+The G2LCPTFe is an efficient gradient texture feature extraction
+method, and is based on the GLCPs (Haralick et al 1973 and Felipe et al
+
+189
+2003). To perform the feature extraction, a co-occurrence matrix of the
+analyzed image is generated. A co-occurrence matrix M d, is a square
+matrix whose elements correspond to the relative frequency of occurrences of
+two gray-level pixel i and j values, separated by a certain distance of d
+pixels in the orientation. First, the gray-levels of the images are reduced to
+16. Co-occurrence matrices are calculated for the directions of ( = 0 , 45 ,
+90 , and 135 ) and for the distances of ( = 1, 2, 3, 4, and 5). Then the
+proposed G2LCPTFe method generates one gradient vector from the co-
+occurrence matrix, whose indices represent the values of i j (i and jare
+also indices of the co-occurrence matrix), and whose content is the sum of the
+amount of occurrences in the elements with the same values of i j in the co-
+occurrence matrix. Twenty matrices of (16 16) integer elements are produced
+per image. For each matrix, the 7 features (Step, Contrast, Energy, Entropy,
+Homogeneity, 3rd Order Moment, and Inverse contrast) are calculated. This
+method produces a feature vector of 140 elements per (16 16) image and
+organizes them into feature vectors. The resultant 140 texture features are
+represented as an image for the classification of the medical image. Table 5.1
+shows the G2LCPTFe method based fusion texture feature vectors and their
+positions (i.e., 898-1037). The detail of the G2LCPTFe method has been
+discussed in Section 5.4.
+Based on the above feature extraction procedure the proposed
+VS3TFe fusion method extracted 1037 texture feature from 140 mini-MIAS,
+472 BI-RADS and 4959 Client region object image datasets. Table 5.1
+o
+shows the fusion gray-level texture feature vectors and their positions,
+discussed in Section 5.4. Table 5.2 shows the classification accuracy of the
+proposed VS3TFe fusion method using mini-MIAS, BI-RADS and Client
+
+190
+datasets. The classification accuracy of the proposed VS3TFe fusion method
+tested and shows the higher values of sensitivity (up to 97.3%), accuracy (up
+to 95.74%), specificity (up to 90%) and it also presents the smallest error
+rates: false positive (up to 10%) and false negative (up to 2.7%) for the mini-
+MIAS dataset. Figure 5.9 shows the classification accuracy of the proposed
+VS3TFe fusion method with mini-MIAS, BI-RADS, and Client datasets.
+Table 5.3 shows the classification accuracy of the proposed VS3TFe fusion
+method with the mini-MIAS, BI-RADS and Client datasets, compared using
+140 texture features from the GLCPs (Haralick et al 1973) method, 48 texture
+features from the FC24(Clausi & Deng 2005) fusion method, and 1037 texture
+G24
+features from the proposed VS3TFe fusion method. The experimental result
+shows all the three mammogram image datasets, the proposed VS3TFe fusion
+method provides better classification results, compared to the GLCPs
+(Haralick et al 1973) method, and FC24 (Clausi & Deng 2005) fusion method.
+G24
+It is evident that the proposed VS3TFe fusion method based texture features
+support the IMIDx framework for the diagnosis of medical images, and
+produces better classification accuracy.
+
+191
+0 s A
+h t
+4
+1
+e
+y a B E D I A E D
+d
+o h t e . 4 9 5 9 5 . 5 4 5 . 1 6 4 . 8 2 4 . 4
+i w e d I M 9 6 3
+v n
+d a a t
+o h t e m N e h , s m h n e i l C 5 . 4 C 9 8 . 0 9 5 1 . 2 9 4 1 . 6 5 6 8 . 3 4 5 8 . 7
+t
+t
+n g i r
+o i s u f e n i s u d o g l a n e v a N s e y a B 2 1 . 9 8 2 4 . 0 9 4 2 . 4 5 6 7 . 5 4 8 5 . 9
+F e o
+3 d S V
+T r a
+p m o c
+i t
+a c i f i s s A E D I
+d
+o h t e M 3 2 . 4 9 5 . 6 9 3 2 . 9 6 7 7 . 0 3 5 . 3
+e a S
+s o
+p o p r
+, s t
+e s a t a
+l c
+) 3 9 9
+D
+A I R - 5 . 4 C 1 3 . 2 9 7 0 . 5 9 9 2 . 4 6 1 7 . 5 3 3 9 . 4
+e d 1 B
+f o )
+h
+t t n e i l C n a l n i u e v a N s e y a B 4 7 . 9 8 1 9 . 2 9 0 6 0 4 9 0 . 7
+e
+g Q
+a t n e c r e 9 5 9 4 d n ( 5 . 4 C A E D I d o h t e M 4 5 7 9 . 3 . 7 9 0 9 0 1 7 . 2
+p a d S
+(
+y c a r u S D A R
+n
+a ) 5 9 d o h t e
+A
+i I M - 5 . 4 C 6 3 . 9 8 7 6 . 1 9 2 8 . 1 8 8 1 . 8 1 3 3 . 8
+i t a c i
+f
+c c
+a
+n o
+I
+B
+2 7 4 , S
+- 9 1
+y e l g n a L
+m
+)
+9 0 0 2 l a
+t
+n i m
+e v a N s e y a B 3 2 . 7 8 3 4 . 1 9 5 7 5 2 7 5 . 8
+i
+s
+s
+A
+I &
+e
+o
+a l c e h T i n i M m - n h o J r i e b i R s t n e m y c y t i y t i e t a r e v e t a r e v
+( ( e r a r u v i t i c i f i i t i s i t a g
+. 5 e l 2 u s a e M c c A s n e S c e p S o p e s l a e n e s l a
+b F F
+a
+T
+
+192
+VS3TFe Fusion Method
+4
+100 9 5. 7 8 9. 3 6 7. 2 3 9 4. 2 3 9 2. 3 1 8 9. 7 4 9 4. 5 9 0. 8 9 8 9. 1 2 s e y a B
+90 8
+A5 e
+v
+80
+E
+D
+. 4ia
+CN
+I
+70
+60
+)%
+(
+y 50
+c
+a
+r
+u
+c 40
+c
+A
+30
+20
+10
+0
+mini-MIAS BI-RADS Client
+Datasets
+Figure 5.9 The classification accuracy (percentage) of the proposed
+VS3TFe fusion method with 140 mini-MIAS, 472 BI-RADS
+and 4959 Client datasets, compared using the Na ve Bayes
+(John & Langley 1995) and C4.5 (Quinlan 1993)
+classification algorithms, and IDEA (Ribeiro et al 2009)
+method
+
+193
+g s d e n
+3 S V d e s o p
+n i s u d o h
+t e
+m n o i
+s u f e F T
+e r u t a e f
+e r
+u t x e t
+0 4 1 h t i w s t e s a t a d
+e h t
+m
+o r f s e
+r u t a e f e r u t x e t 8 4
+e s o p o r p
+e
+h t m o
+r f s e r u t a e f e r u t x e
+h t g n i s u
+d
+e r a p m
+o c d o h t e m n o i s u
+o i t a c i f i s
+s a
+l c ) 3 9
+9 1 n a l n i u Q ( 5 . 4
+3
+e
+S
+F
+V T
+A
+A e v
+E
+E a
+D
+D N
+I
+I
+5 . 4 C
+d
+d
+o
+o s
+h
+h e
+t
+t y
+e
+e a
+M
+M B
+4
+6
+3
+7
+3
+2
+.
+.
+.
+5
+9
+7
+9
+8
+8 3 2 . 7 8
+3
+1
+4
+2
+3
+7
+.
+.
+.
+4
+2
+9
+9
+9
+8 7 6 . 1 9
+9
+2
+5
+8
+1
+.
+.
+.
+4
+0
+9
+9
+9
+8 3 7 . 9 8
+o r p e h t
+f o
+t n e i l C
+9
+, d o h t e
+m
+t 7 3 0 1
+d
+n
+3
+S
+V
+f e F T C d n a t e m
+)
+d o h 5 . 4 C 1 1 . 5
+8
+6 4 . 8
+8
+4 8 . 7
+8
+) e g a t n e c
+r e p
+5 9 4 d n a
+S D
+) 3 7 9 1 l a
+t e
+a , d o h t e m
+n
+d e s o p o r
+p
+) 5 9 9 1 y e
+l g n
+9 0 0 2 l a t e
+o r A
+e v
+E
+ a N d
+o
+s
+h
+e y a B 8
+1
+9
+1
+. 2 8 6
+3
+2
+0
+. 5 8 3
+8
+2
+7
+. 4 8
+( y A R k c o i s e h T a L i e b D I t e M . 5 8 . 1 9 . 7 8
+c a r u c c a I B 2 7 4 - i l a r a H ( 0 2 u f ) 5 0 . d o h t e & n h i R ( A E D s P C L G 5 . 4 C 8 9 . 8 2 9 . 5 8 7 4 . 4 8
+o i t a c i f i s n i , S A I M - s P C L G e g n e D & m n o i s u f o J ( s e y a B I d n a , s m e v a N s e y a B 5 8 . 0 8 3 3 . 3 8 8 5 . 2 8
+s a l c e h T n i m 0 4 1 h t m o r f i s u a l C ( 3 e S F V T e v a N h t i r o g l a s t e s a S A I M S D A t n e
+. 5 3
+t
+a D i n i m
+-
+I B
+R
+-
+i l
+C
+e
+l
+b
+a
+T
+
+194
+5.6.2 Experiments on the NANO Algorithm
+5.6.2.1 The performance of the NANO algorithm on BI-RADS dataset
+The 1037 features of the training images and the BI-RADS
+classifications (class labels) are submitted to the NANO algorithm. The input
+parameter MRPerInt=2 which is the tuning parameter is set by the user, and
+the remaining input parameters 0 1 , and are automatically
+Trmin Trmin Tr Tr
+computed by the NANO algorithm. The algorithm NANO automatically
+produces 135 selected features as the most relevant ones, obtaining a
+reduction of 87% in the feature vector size.
+We measure the effectiveness of NANO algorithm in the task of
+feature selection. For comparison of the proposed algorithm, we also apply
+the existing ReliefF (Robnic-Sikonja & Kononenko 2003), StARMiner
+(Ribeiro et al 2009), and PreSAGe (Ribeiro et al 2008), well-known feature
+selection algorithms. First, ReliefF, a well-known feature selection algorithm
+returns 342 most relevant features, obtaining a reduction of 67% in the feature
+vector size. The selected features by ReliefF were also taken to compose a
+feature vector. Second, StARMiner, a well-known feature selection algorithm
+in the image communities, returns 259 most relevant features, obtaining a
+reduction of 75% in the feature vector size. The selected features by
+StARMiner were also taken to compose a feature vector. Finally, the
+PreSAGe feature selection algorithm uses the following input parameters
+such as minperint=6, mintofuse=0.75, and valreduct=17%, which are
+the tuning parameters set by the user. The PreSAGe algorithm returns 176
+features as the most relevant ones, obtaining a reduction of 83% in the feature
+vector size. The selected features by PreSAGe were also taken to compose a
+feature vector.
+To build the precision versus recall graphs, we consider five cases
+of feature vectors to represent the images: a) using 1037 original features, b)
+using the 342 features selected by ReliefF algorithm, c) using the 259 features
+
+195
+selected by StARMiner algorithm, d) using the 176 features selected by
+PreSAGe algorithm, and e) using the 135 features selected by NANO
+algorithm. Similarity queries are executed and the Precision and Recall
+(P&R) graphs are constructed. Figure 5.10 shows the P&R graph obtained
+with the proposed technique.
+BI-RADS Dataset
+1.00
+All Features (1037 Features)
+0.95
+NANO (135 Features)
+0.90 PreSAGe (176 Features)
+StARMiner (259 Features)
+0.85 ReliefF (342 Features)
+)% 0.80
+(
+n
+o 0.75
+is
+ic
+e 0.70
+r
+P
+0.65
+0.60
+0.55
+0.50
+0.0 0.2 0.4 0.6 0.8 1.0
+Recall (%)
+Figure 5.10 Precision and Recall curves for the 472 BI-RADS dataset
+using the 1037 all features, 342 selected by ReliefF (Robnic-
+Sikonja & Kononenko 2003), 259 selected by StARMiner
+(Ribeiro et al 2009), 176 selected by PreSAGe (Ribeiro et al
+2008), and 135 selected by the proposed NANO feature
+selection algorithms
+The P&R graph shows that, even with a reduction of 87% of the
+feature vector size, the precision values are maintained. Moreover, NANO
+reaches higher values of precision than the ReliefF, StARMiner, and
+PreSAGe with regard to time consumption; Relief took 35.3s to select the
+features, and NANO took 23.8s (32.6% less time), StARMiner took 29.6s to
+
+196
+select the features and NANO took 23.8s (19.6% less time), and PreSAGe
+took 22.3s to select the features and NANO took 23.8s (6.3% more time).
+This represents a significant difference for larger datasets. The algorithm
+NANO executes each feature only once, and selects 135 features
+automatically. The detail of the datasets and performance measures are
+discussed in Chapter 3. Figure 5.11 shows the performance of the feature
+selection and discretization task performed by the proposed NANO algorithm
+using 140 mini-MIAS, 472 BI-RADS, and 4959 Client datasets.
+NANO Algorithm
+1100 3 7 3 7 3 7
+1 0 1 0 1 0 All Features
+1000 ReliefF
+StARMiner
+900
+PreSAGe
+800 NANO
+s e 700
+r
+u
+ta
+600
+e
+F
+fo 500
+r e b m u N 400 3 6 3 2 9 0 3 4 2 9 3 9 4 3 1 1
+300 2 5
+200 1 7 6 0 1 7 6 5 1 7 6
+3 3 4
+1 1 1
+1
+100
+0
+mini-MIAS BI-RADS Client
+Datasets
+Figure 5.11 The performance of the feature selection and discretization
+task performed by the proposed NANO algorithm with 140
+mini-MIAS, 472 BI-RADS, and 4959 Client datasets,
+compared using ReliefF (Robnic-Sikonja & Kononenko
+2003), StARMiner (Ribeiro et al 2009), and PreSAGe
+(Ribeiro et al 2008) feature selection algorithms
+
+197
+5.6.2.2 The classification accuracy of the NANO algorithm
+The classification accuracy of the consistent texture features from
+the NANO algorithm were compared to the real diagnoses of the 140 mini-
+MIAS, 472 BI-RADS, and 4959 Client datasets, and the biopsy results given
+by specialists. For classification of the NANO algorithm, the proposed
+VS3TFe fusion method extracted 1037 texture features from the region
+objects image. Table 5.1 shows the fusion gray-level texture feature
+o
+vectors and their positions, discussed in Section 5.4. The proposed NANO
+algorithm selected the most appropriate texture features from 1037. The
+proposed NANO algorithm tested using the Na ve Bayes (John & Langley
+1995) and C4.5 (Quinlan 1993) classification algorithms, and IDEA (Ribeiro
+et al 2009) method. Table 5.4 shows the classification accuracy of the
+proposed NANO algorithm using 140 mini-MIAS, 472 BI-RADS, and 4959
+Client datasets. The classification accuracy of the proposed NANO algorithm
+tested and shows the higher values of sensitivity (up to 97.93%), accuracy (up
+to 96.79%), specificity (up to 81.82%) and it also presents the smallest error
+rates: false positive (up to 18.18%) and false negative (up to 2.07%) for the
+BI-RADS dataset. Figure 5.12 shows the classification accuracy of the
+proposed NANO algorithm with mini-MIAS, BI-RADS and Client datasets.
+The experimental result shows all the three mammogram image datasets, the
+proposed NANO algorithm supports the IMIDx framework for the diagnosis
+of medical images, and produces better classification accuracy. The detail of
+the datasets and performance measures are discussed in Chapter 3.
+
+198
+i
+, S
+A I M -
+) 5
+9 9 1 y e d A E D I
+d
+o h t e M 6 . 5 9 7 4 . 6 9 5 3 . 7 6 5 6 . 2 3 3 5 . 3
+n i m l g n o h t
+1 0 4 a L & t e m ) n e i l C 5 . 4 C 1 1 . 2 9 3 . 3 9 8 1 . 8 5 2 8 . 1 4 7 . 6
+h 9
+n 0
+t i
+w
+h
+o
+0
+2 e s 8 8 8 2
+m
+h t i r
+J (
+s e y a
+l a
+t e o
+v a
+N
+e y a
+B
+9 . 9
+8
+0 . 1
+9
+1 . 8
+5
+8 . 1
+4
+2 9 .
+8
+o g l a O N B e v a N r i e b i R ( A E D I d o h t e M 9 7 . 6 9 3 9 . 7 9 2 8 . 1 8 8 1 . 8 1 7 0 . 2
+A A S
+N e h E D
+d e s o
+t
+g n i s I d n
+D A
+I R B -
+5
+. 4 C
+3
+2 . 4 9
+3
+8 . 5 9 5 7 5 2
+7
+1 . 4
+p u a
+o r d , s e s 9 3 7
+e p e r a m h v a e y a 5 . 3 8 . 5 2 . 9 7 . 0 2 . 4
+h p t N B 9 9 6 3
+t m i r
+f o
+) e g a t n , s t e s a
+o
+c
+o g
+l a n o i t S A E D I
+d
+o h t e M 2 6 . 3 9 9 5 . 4 9 0 9 0 1 1 4 . 5
+e t a A
+c r d a c i f I M 5 9 4 2 8 6
+e p ( t n e i s s a i n - . 4 C 4 . 1 9 4 . 4 9 8 . 1 8 1 . 8 1 5 . 5
+y c
+a
+r u c c a
+i l C
+9 5 9 4
+d
+l c
+)
+3 9 9 1
+n
+i m
+e v a N s e y a B 6 3 . 9 8 7 6 . 1 9 2 8 . 1 8 8 1 . 8 1 3 3 . 8
+n n a
+o l
+i a n
+t a S i u
+c D Q
+i f i s s
+. 5
+a l c
+e h T
+4
+I B
+2
+A
+7
+R
+4
+- ( 5 . 4 C
+d n a
+s t n e m
+e r u s a
+e M
+y c
+a r u c c A
+y t i
+v i t i s n e
+S
+y t i
+c i f i c e p
+S
+e t a r e v
+i t i s o p
+e s l a F
+e v
+i t a g e n
+e s
+e
+l
+t
+a
+a
+F
+r
+e
+l
+b
+a
+T
+
+199
+NANO Algorithm
+9
+100 9 3. 6 9 9 1. 4 9 8 9. 3 6 9 6. 7 9 4. 2 3 9 3. 5 9 9 5. 6 9 2. 1 1 8 9. 9 8 s e y a B
+90
+A5 e
+v
+80
+E
+D
+. 4ia
+CN
+I
+70
+60
+)%
+(
+y 50
+c
+a
+r
+u
+c 40
+c
+A
+30
+20
+10
+0
+mini-MIAS BI-RADS Client
+Datasets
+Figure 5.12 The classification accuracy (percentage) of the proposed
+NANO algorithm with 140 mini-MIAS, 472 BI-RADS and
+4959 Client datasets, compared using the Na ve Bayes (John
+& Langley 1995) and C4.5 (Quinlan 1993) classification
+algorithms, and IDEA (Ribeiro et al 2009) method
+5.7 CONCLUSION
+In this chapter, the visual feature extraction and feature
+dimensional reduction algorithms are discussed. Three new approaches have
+been introduced based on OPs, for the extraction and selection of consistent
+features from the ROIs in the mammogram image. The computational results
+are obtained and compared with those of the existing feature selection
+methods.

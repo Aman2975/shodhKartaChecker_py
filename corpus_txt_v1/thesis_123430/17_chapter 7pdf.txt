@@ -1,0 +1,156 @@
+CHAPTER 7
+SYSTEM ARCHITECTURE AND RESULT ANALYSIS
+7.1 System Architecture
+In this chapter, we develop a system framework for assignment of batch of tasks on to
+resources in cloud computing environments. The system architecture is shown in Figure 7.1
+Figure 7.1: System architecture for Meta-Scheduler framework
+The Global node runs the Meta-heuristic based scheduler and Migration Manager. On
+arrival, set of jobs are delivered to the scheduler. The scheduler will generate a resource mapping
+scheme composed of a series of migration and insertion operations if required and then send this
+resource mapping scheme to Migration Manager. This Migration Manager aligns the placement
+scheme to a set of migration and insertion commands, and then distributed them to die Virtual
+Machine Controller. The Performance Monitor and Virtual Machine Controller are deployed in
+each resource node. The Migration Manager sends commands to Virtual Machine Controller, and
+invoke the Virtual Machine management interface of the hypervisor to execute the commands
+delivered from Migration Manager such as VM start, insert, migrate, and stop. The Performance
+116
+
+Monitor can get real-time performance information of each VM, which includes Memory usage
+and CPU.
+7.2 Experimental Setup
+Users can create and manage different kinds of virtual resources such as Virtual Networks,
+Virtual Clusters, Virtual Machines, and dynamically using XenCenter API. The Meta-Scheduler
+framework has been implemented with Python in XenCenter. The meta heuristics based
+scheduling algorithms GA, ACO, PSO are implemented in the Meta-Scheduler. The
+communication between the global node and resource nodes is via Simple Object Access
+Protocol (SOAP) message. We prefer Xen as the hypervisor, and execute the Virtual Machine
+Controller using Xen s Python management API to insert, start, migrate, and stop the Virtual
+Machine. By querying xentop, the Performance Monitor can obtain real-time performance
+statistics of each Virtual Machine. Our environment consists of Xen virtual machine monitor,
+gigabit ethemet connection, 20 servers with Core2 Duo 3.0 GHz, 4G RAM configuration, and
+Linux operating System. We execute the Meta-Scheduler and Migration Manager in Pentium-D
+PC.
+7.2.1 Parameter Setting
+Genetic Algorithm: The crossover rate specifies the probability that the crossover varies
+generally varies from 0 to 1. The crossover rate calculated in Genetic Algorithm by finding out
+the ratio of the no. of pairs to be crossed to some fixed population. Typically for a population
+size of 30 to 200 cross over rates are ranged from 0.5 to 1. Typically for a population range of 30
+to 200 uses mutation rate changeable from 0.001 to 0.5. Critical parameter in Mutation operator
+is a high rate could destroy the strength of the genetic algorithm, and a low rate could end up in
+being trapped in a local minimum. In Genetic Algorithm, the mutation rate is chosen as .001 to
+mutate the bits. Genetic Algorithm is terminated depending on the rate of progress observed in
+every consecutive 100 generations.
+Ant Colony Optimization: In Ant Colony Optimization (ACO), 20 new ants are created in
+each iteration. The minimum iteration times are set as 100 and the maximum iteration times are
+117
+
+500. a and /?are parameters which describe about the importance in relative manner between
+both heuristic information and pheromone information which are set to l.The probability of
+selecting the implementation with the biggest value of By is set to 0.8. Local pheromone
+changing rate is 0.1 and the global pheromone changing rate is also 0.1. Pheromone evaporation
+value p is set to 0.5. Initial pheromone deposit value (to) is set to 0.01. For feimess, the
+stopping condition and the fitness value are the same as defined in Genetic Algorithm.
+Particle Swarm Optimization: The core of PSO is represented by position and velocity
+functions to update a particle within the domain of the fitness function at time ( t+1) as
+explained in chapter 6. In these functions the learning factors, and r2 are random numbers
+and Ci and Cz are non-negative constants consistently distributed in the interval [0, 1]. Here
+,one more parameter w is the inertia weight used to balance the native search skills which is a
+constant within the interval [0,1]. Vu G [-Vmax,Vmax] where Fmax is the parameter that controls
+the union rate of the PSO and may stop the strategy from growing too quick. The parameters
+used in this study are set as following: ri= 0.99, r2 = 0.99, Ci = 1, c2 = 1, w = 0.7 and Vmax = 4.
+7.2.2 Problem Instance
+The task and resource specifications are randomly generated for different task-resource
+combinations. The same specification instance is given as input for GA, ACO, and PSO based
+Meta-Schedulers.
+7.3 Experimental Results
+We have compared the performance of Ant Colony Optimization Algorithm, Genetic Algorithm,
+and Particle Swarm Optimization Algorithm in terms of
+a) Total cost based allocation of tasks on to resources and 
+b) Number of resources required to assign tasks.
+118
+
+7.3.1 Total cost based allocation of tasks on to resources
+GA, ACO and PSO Algorithms are executed for 100, 300 and 500 iterations. The total cost
+output values are tabulated as shown in Table 7.1, -7.2 and 7.3 respectively.
+(T ask,Resource) GA ACO PSO
+(10,5) 1605 1512 1465
+(20,5) 2256 2065 1863
+(30,10) 3671 2248 2216
+(40,10) 5028 3765 2961
+(50,15) 5426 4966 3689
+(60,15) 6855 6140 4629
+(70,20) 7523 6678 5987
+(80,20) 8642 7395 6713
+(90,20) 9315 8432 7391
+(100,20) 10800 9744 8465
+Table 7.1: The total cost output values for 100 iterations ofGA, ACO and PSO Algorithms
+(Task,Resource) GA ACO PSO
+(10,5) 1567 1512 1480
+(20,5) 2290 2065 1567
+(30,10) 3521 2248 2167
+(40,10) 5267 3765 3514
+(50,15) 5843 4966 4289
+(60,15) 6972 6356 5213
+(70,20) 7523 6678 5987
+(80,20) 8642 7395 6734
+(90,20) 9315 8432 7624
+(100,20) 10800 9744 8324
+Table 7.2: The total cost output values for 200 iterations of GA, ACO and PSO Algorithms
+119
+
+(Task,Resource) GA ACO PSO
+(10,5) 1563 1506 1472
+(20,5) 2198 2068 1541
+(30,10) 3562 2210 2012
+(40,10) 5289 3690 2827
+(50,15) 6072 4870 4012
+(60,15) 6954 6295 5225
+(70,20) 7651 6672 5980
+(80,20) 8610 7390 6682
+(90,20) 9541 8393 7620
+(100,20) 10794 9712 8135
+Table 7.3: The total cost output values for 300 iterations of GA, ACO and PSO Algorithms
+Pictographic analysis of GA, ACO and PSO Algorithms are for 100, 300 and 500 iterations
+based on total cost output values are shown in Figure 7.2,7.3 and 7.4 respectively.
+ 4 GA
+ ACO
+ = f-PSO
+^ ^ vT ^
+(Task,Resource)
+Figure 7.2: Pictographic analysis of GA, ACO and PSO Algorithms for 100 iterations
+120
+tsoC
+latoT
+
+tsoC
+latoT
+12000
+- -GA
+- -ACO
+ Tftr-PSO
+(Task, Resource)
+Figure 7.3: Pictographic analysis of GA, ACO and PSO Algorithms for 300 iterations
+-GA
+-ACO
+"^s PSO
+<? o ^ ^ ^ ^ <r <r <r<f'
+(Task, Resource)
+Figure 7.4: Pictographic analysis of GA, ACO and PSO Algorithms for 500 iterations
+tsoC
+atoT
+121
+
+7.3.2 Comparison based on number of resources required to assign tasks
+When GA, ACO and PSO algorithms are executed for 100 iterations the number of resources
+used to assign tasks are shown in Figure 7.5
+Tasks
+Figure 7.5: Comparison based on number of resources required
+7.4 Chapter Summary
+We have compared the performance of Ant Colony Optimization Algorithm, Genetic Algorithm,
+and Particle Swarm Optimization Algorithm in terms of total cost based allocation and number
+of resources required to assign tasks. Based on the experimental results obtained, the Particle
+Swarm Optimization algorithm is producing 10-20% better performance over Genetic Algorithm
+and Ant Colony Optimization Algorithm. It also observed that the tasks are tightly aggregated on
+to minimum number of resources and subsequently leading to better resource utilization and
+minimum energy consumption.
+122

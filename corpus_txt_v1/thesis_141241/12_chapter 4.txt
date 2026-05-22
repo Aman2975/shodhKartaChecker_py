@@ -1,0 +1,513 @@
+117
+CHAPTER 4
+IMAGE DENOISING USING COMBINED TRILATERAL
+FILTER AND MULTIRESOLUTION TRANSFORMS
+4.1 INTRODUCTION
+In this image denoising scheme, a combined method for reducing
+mixed noise from digital images has been proposed. The proposed method
+combines the advantages of spatial filtering like trilateral filter, and
+multiresolution techniques such as wavelet transform or nonsubsampled
+contourlet transform. The mixture of Gaussian noise and impulse noise can be
+powerfully decreased by the proposed scheme. In the transformed domain,
+Bayes shrink is applied on the detail subbands, while trilateral filter is applied
+as the pre-filter and post-filter. The standard test images, such as Lena,
+Peppers, House and Boat are used for testing. The performance is assessed in
+terms of peak signal to noise ratio, image quality index and edge keeping
+index. Experimental and comparison results proved that the proposed
+combined image denoising scheme outperforms the existing schemes in terms
+of the performance parameters and visual quality. The salient features of the
+proposed scheme are listed below:
+(cid:61623) The strengths of MRA filter and spatial filter are taken for
+efficient noise reduction.
+(cid:61623) The trilateral filter parameters ( , and ) are chosen to
+d R, I J
+provide optimum denoising results.
+(cid:61623) The need for iterated trilateral filter for the images with impulse
+noise of noise density 25% is eliminated.
+
+118
+(cid:61623) To evaluate the performance, three different measures (PSNR,
+IQI and EKI) are used.
+4.2 TRILATERAL FILTER
+The trilateral filter is a non-lilinear spatial domain filter, capable of
+reducing Gaussian noise, uniform impulse noise and the mixture of Gaussian
+noise and uniform impulse noise (Garnett et al 2005). It has been specially
+designed for the removal of mixture of Gaussian noise and uniform impulse
+noise. The trilateral filter is the combination of domain filter, range filter and
+impulsive weighting functions. It is the modification of the bilateral filter with
+incorporated rank ordered absolute difference statistics for identifying noise
+pixels in images corrupted with impulse noise of random values. The domain
+and range filters are designed using geometric closeness and photometric
+similarity, respectively as in the case of bilateral filter. The impulsivity of a
+neighboring pixel with respect to the center pixel is measured based on
+ROAD statistic.
+The bilateral filter is a non-linear filter to remove Gaussian noise
+while retaining the sharpness of edges. Each pixel is replaced by a weighted
+average of the intensities in a (2M+1) (2M+1) neighborhood. The weighting
+function is designed to smooth in regions of similar intensity while keeping
+edges intact, by heavily weighting those pixels that are both near the central
+pixel spatially and similar to the central pixel radiometrically. The design
+concepts of bilateral filter are explained in Chapter 2.
+4.2.1 Impulsive Weight
+The bilateral filter can be extended into trilateral filter by adding a
+third weight called impulsive weight. The procedure for calculating the
+impulsive weight is explained in this section. Let g be the pixel under
+i,j
+consideration and g be the set of neighboring pixels centered at g in a
+i+s, j+t i,j
+
+119
+(2M+1) (2M+1) window, where (i, j) and (i+s, j+t) be the locations of g
+i, j
+and g respectively. In this proposed work, M is chosen as 1 and the same
+i+s, j+t
+procedure can be extended to any M > 1. Let d be the absolute difference in
+intensity of the pixels between g and g as given in Equation (4.1).
+i,j i+s, j+t
+d (cid:61501)| g (cid:61485)g | (4.1)
+i,j i(cid:61483)s,j(cid:61483)t
+and sort the d values in increasing order, and the ROAD value is defined by
+Equation (4.2).
+m
+ROAD (g ) (cid:61501) (cid:61669)r (g ) (4.2)
+m i,j k i,j
+k(cid:61501)1
+where 2 m 5 and r (g ) be the kth smallest d for the particular window.
+k i,j
+The m value is chosen as 4 in this work and set ROAD (g ) = ROAD (g ).
+i,j 4 i,j
+The ROAD statistic provides a measure of how close a pixel value is to its
+four most similar neighbors. The logic underlying the statistic is that
+unwanted impulses will vary greatly in intensity from most or all of their
+neighboring pixels, whereas most pixels composing the actual image should
+have at least half of their neighboring pixels of similar intensity, even pixels
+on an edge. The ROAD statistic is a good indicator of impulse noise. Ideally,
+it is very high for impulse noise pixels and much lower for uncorrupted
+pixels. The noise pixels consistently have much higher mean ROAD values
+than the uncorrupted pixels, whose mean ROAD values remain nearly
+constant even with very large amounts of noise.
+The ROAD statistic can be incorporated into traditional bilateral
+filter to construct trilateral filter, which is capable of removing impulse noise,
+additive Gaussian noise and the mixture of the two from the images. The
+ROAD statistic can be included into bilateral filtering by introducing a third
+weighting function labeled as impulsive weight W. The impulsive weight is
+I
+
+120
+based on the degree of influence of impulse noise on the image. The
+impulsive weight for the pixel g is given as Equation (4.3).
+i,j
+W (g ) (cid:61501)e(cid:61485)ROAD(g i,j )2 /2 2 (4.3)
+I i,j I
+The parameter determines the approximate threshold above
+I
+which to penalize high ROAD values.
+4.2.2 Trilateral Weight
+The constraint with the impulsive weight is that it is not
+compatible with the range filter existing in the bilateral filter. The radiometric
+weight works contrary to impulse reduction because it is not designed to
+remove impulse noise. To overcome this constraint, a switch is used for
+making the range filter to reduce the impulse noise. This switch makes the
+range filter to remove the impulses with smaller values and the impulsive
+weight to reduce the higher valued impulses. This switch is named as joint
+impulsivity, which is defined by Equation (4.4).
+(ROAD(g )(cid:61483)ROAD(g ))2 (4.4)
+(cid:61485) i,j i(cid:61483)s,j(cid:61483)t /2 2
+J(s,t)(cid:61501)1(cid:61485)e 2 j
+where, is the parameter used to control the shape of the function. The value
+J
+of J(s,t) is assumed to be [0, 1]. If either g or g is a impulse corrupted
+i,j i+s, j+t
+pixel, ROAD value will be high with respect to then J(s,t) 1. For the other
+J,
+case ROAD value is low and J(s,t) 0. When the pixel is corrupted by
+impulse noise, ROAD value is high, J(x,y) is high, thus, impulsive weight acts
+more effectively on that pixel and the opposite is the case for Gaussian noise.
+Thus the ability of bilateral filter in removing the Gaussian noise is preserved
+with the additional ability of impulse reduction. When the trilateral filter is
+acting on images corrupted only with Gaussian noise, impulsive weight is
+
+121
+equal to unity, and the filter shrinks simply to bilateral filter. The domain
+filter or Gaussian filter W and the range filter W of trilateral filter are
+G R
+designed using Equations (2.2) and (2.3). Based on these concepts, trilateral
+weight is calculated and each pixel is estimated using Equation (4.5).
+M M
+(cid:61669) (cid:61669)W (s,t). W1(cid:61485)J(s,t)(s,t). WJ(s,t)(g ). g
+G
+(cid:61481) R I i(cid:61483)s,j(cid:61483)t i(cid:61483)s, j(cid:61483)t
+g (cid:61501) s(cid:61501)(cid:61485)Mt(cid:61501)(cid:61485)M (4.5)
+i, j M M
+(cid:61669) (cid:61669)W (s,t).W (s,t).WJ(s,t)(g )
+G R
+I i(cid:61483)s,j(cid:61483)t
+s(cid:61501)(cid:61485)Mt(cid:61501)(cid:61485)M
+4.2.3 Competence in Noise Removal
+In general, the trilateral weighting function works well to remove
+impulse noise without compromising the bilateral filter s ability to remove
+Gaussian noise. For images with no impulse noise and thus having few points
+with high ROAD values, the J(s,t) term in Equation (4.5) effectively shuts
+off the impulsive component of the weight and only uses the spatial and
+intensity weights. Essentially, the trilateral filter reverts to the bilateral filter
+when processing images without impulse noise. For low and moderate levels
+of noise (ND 25%), one iteration of trilateral filter is sufficient and usually
+provides the best results. It is also found that the trilateral filter can restore
+images corrupted with low to moderate levels of impulse noise (ND 25%)
+with almost perfect results. Figure 4.1 shows the Peppers image corrupted
+with 20% impulse noise and the result after trilateral filtering. Compared with
+the original, it is clear that the trilateral filter can eliminate a fair amount of
+noise while preserving edge boundaries and fine details.
+It is found that even for very high levels of impulse noise, one pass
+of the trilateral filter will remove almost all of the noise. However for ND >
+25%, a few spots of unremoved impulses often remain. This happens because
+impulses sometimes cluster together in the original noisy image to form
+regions of similar intensity so that they are mistaken as meaningful features.
+
+122
+To remove such remaining spots, it is often helpful to process the image with
+an iterative version of the filter. The image will be passed through the
+trilateral filter several times, using the output of the previous iteration as the
+input of the next. For high levels of noise (ND > 25%), applying two to five
+iterations provides better results. Figure 4.2 shows the Peppers image with
+40% impulse noise and compares the outputs of the trilateral filter with the
+noisy image. The trilateral filter s output has fewer spots and other artifacts
+and is generally more pleasing.
+(a) (b) (c)
+Figure 4.1 Impulse noise reduction by Trilateral Filter (a) Noise free
+Peppers image ; (b) Peppers image corrupted by 20%
+uniform impulse noise; (c) Denoised Peppers image by using
+Trilateral Filter.
+(a) (b)
+Figure 4.2 Highly corrupted impulse noise reduction by Trilateral
+Filter (a) Peppers image corrupted by 40% uniform impulse
+noise; (b) Denoised Peppers image by Trilateral Filter.
+
+123
+Trilateral filter also removes Gaussian noise, and Figure 4.3 shows
+the ability of removing Gaussian noise using the Peppers image corrupted
+with Gaussian noise with =20. The trilateral filter continues to adequately
+n
+suppress Gaussian noise, even after the introduction of the impulsive weight
+and the joint impulsivity function. Figure 4.4 shows the result of mixed noise
+reduction using trilateral filter. The outputs for both types of noise are
+generally more visually pleasing, and some fine details are lost in the process.
+(a) (b)
+Figure 4.3 Gaussian noise reduction by Trilateral Filter (a) Peppers
+image corrupted by Gaussian noise with = 20; (b)
+n
+Denoised Peppers image by Trilateral Filter.
+(a) (b)
+Figure 4.4 Mixed noise reduction by Trilateral Filter (a) Peppers image
+corrupted by impulse noise with ND = 20% and Gaussian
+noise with = 20; (b) Denoised Peppers image by Trilateral
+n
+Filter.
+
+124
+4.3 THE PROPOSED IMAGE DENOISING METHOD USING
+COMBINED TRILATERAL FILTER AND
+MULTIRESOLUTION TRANSFORMS FOR MIXED NOISE
+REDUCTION
+Let {x , i, j = 1, 2 ..N} be the N N image, where N is some
+i, j
+integer power of two. If the image is degraded by noise, the relation between
+the original image x and noisy image y and the noise n is given by Equation
+(1.1). In this combined image denoising scheme, the image corrupted by the
+combination of Gaussian noise and the uniform impulse noise is taken for
+image denoising. Recovering the image from the noisy observation is the
+objective with the minimized MSE. Multiresolution filters can resolve
+different frequencies with different resolutions and spatial filter such as
+trilateral filters can preserve edges. These features are combined in the
+proposed hybrid image denoising scheme. By combining these two filters, the
+denoising performance can be improved a lot.
+In wavelet domain, the noisy image is represented as W=X+N,
+where W=DWT (Y), F=DWT (X) and N=DWT (n). Figure 4.5 shows the
+pictorial representation of the proposed combined image denoising scheme.
+The proposed image denoising scheme is realized by the following steps.
+(cid:61623) Application of trilateral filter to the noisy image.
+(cid:61623) Decomposition using wavelet transform / nonsubsampled
+contourlet transform.
+(cid:61623) Application of Bayes shrink with soft thresholding on detail
+subbands of the decomposed image.
+(cid:61623) Reconstruction of the image using inverse wavelet transform /
+nonsubsampled contourlet transform.
+
+125
+(cid:61623) Application of trilateral filter on the reconstructed image.
+(cid:61623) Performance evaluation in terms of PSNR, IQI and EKI.
+Denoised
+Image
+Noisy (cid:61481)
+x
+Image WT/NSCT i,j
+Trilateral Trilateral
+y i,j Filtering Thresholding Filtering
+Figure 4.5 Block diagram of combined Trilateral Filter and
+Multiresolution Transforms-based image denoising scheme
+The trilateral filter is designed as explained in Section 4.2 and
+applied to mixed noise-affected image. The and values are chosen as 1.8
+d R
+and 2 ,where is standard deviation of Gaussian noise, as suggested in
+n n
+multiresolution bilateral filtering (Zang et al 2008), and the and are
+I J
+selected as 40 and 50 respectively based on the work of Kao et al (2007). The
+optimum window size chosen is 3 3. To overcome the border effects, mirror
+extension of border pixels is employed. One level decomposition is performed
+on the trilateral-filtered image using Daubachies 4 (DB4) wavelet analysis
+filter. Threshold value is calculated using Bayes shrink (Chang et al 2000) the
+subband adaptive thresholding technique as explained in Chapter 2.
+The wavelet and NSCT thresholding are applied as explained in
+Chapter 2 (Section 2.7). After applying the WT/ NSCT thresholding, image is
+reconstructed using inverse WT / NSCT transforms. Then once again trilateral
+filter is applied on the reconstructed image to improve the denoising
+performance. As in the case of Chapter 1, the image denoising performance is
+evaluated in terms of PSNR, IQI and EKI using Equations from (2.21)
+through (2.24).
+
+126
+4.4 RESULTS
+To verify the denoising capacity of the proposed scheme, i.e.
+combined trilateral and multiresolution filtering, experiments are conducted
+on four standard gray scale test images such as Lena, House, Peppers and
+Boats. Gaussian noise with standard deviation varying from 10 to 50 and
+uniform impulse noise with ND varying from 10% to 30% are simulated on
+the test images. Tables 4.1 - 4.3 show the PSNR, IQI and EKI values,
+respectively obtained for different methods, such as Median Filter (MF),
+Trilateral Filter (TF) and combination of TF and WT / NSCT on different
+images with different noise combinations. Since noise is generated in a
+random manner, the PSNR, IQI and EKI values are different for each run.
+Thus the results tabulated are the average values of five runs.
+Of MF and TF, the TF gives the nice denoising result in terms of
+PSNR, IQI and EKI, since it incorporates impulsive weight and BF to
+eliminate both the Gaussian noise and impulse noise. To get better image
+denoising performance, the image denoised by the TF is taken as the input
+image for WT or NSCT thresholding. The performance parameters are
+calculated for the reconstructed images. To improve the denoising
+performance further, the TF is applied again on the reconstructed image.
+From the values it is evident that TF-NSCT / TF-NSCT-TF combinations give
+better results in terms of all the three parameters. However, comparable
+results are obtained with TF-WT / TF-WT-TF combinations also.
+From the results it is evident that for images with less Gaussian
+noise ( 20) TF-NSCT combination works well, and for >20, the TF-
+n n
+NSCT-TF combination provides better performance. Also, it is evident that
+the combined denoising method using NSCT performs better in all the cases,
+though the comparable results are produced by WT. Moreover in TF, if the
+density of impulse noise is greater than 25%, few spots of impulses are not
+
+127
+getting removed after filtering. To remove those spots several iterations of TF
+need to be used. Since TF is a spatial domain filter, computation time of
+iterated TF is more. This weakness has been overcome by the proposed
+combined denoising scheme. The image with 30% impulse noise is denoised
+effectively using the proposed combined image denoising framework. Thus in
+terms of noise suppression and edge preservation performance, it can be
+concluded that the proposed combined denoising scheme can be used with
+NSCT. Figure 4.6 shows the denoising results obtained with Lena image
+using different methods. Figure 4.7 shows the graphical illustration of image
+denoising results of Lena image with mixed noise.
+
+128
+(a)
+(b) PSNR=15.98 dB (c) PSNR=28.24 dB (d) PSNR=31.02 dB
+(b) PSNR=15.98dB
+(e) PSNR=29.68 dB (f) PSNR=31.53 dB (g) PSNR=31.15 dB
+(b) PSNR=15.98dB
+(h) PSNR=31.37 dB (i) PSNR=31.92 dB (j) PSNR=31.53 dB
+Figure 4.6 Comparison of image denoised results using combined
+Trilateral Filter and Multiresolution Transforms methods
+for the test image Lena with the existing methods
+(a) Original Lena image ; (b) Noisy image with mixed
+(Impulse+Gaussian) noise with ND = 20%, =10; (c) MF;
+n
+(d) TF; (e) SBF; (f) ROR-NLM; (g) TF-WT; (h) TF-WT-TF;
+(i) TF-NSCT; (j) TF-NSCT-TF.
+
+129
+Table 4.1Comparison of PSNR (dB) values of image denoising using
+combined Trilateral Filter and Multiresolution Transforms
+methods
+Existing Existing
+Proposed Methods Proposed Methods
+Methods Methods
+ND 
+n
+TF- TF- TF- TF- TF- TF-
+% TF TF- MF TF-
+MF WT WT- NSCT- TF WT WT- NSCT-
+NSCT NSCT
+TF TF TF TF
+Images Lena House
+10 30.11 32.33 32.50 32.25 33.25 32.33 29.07 31.34 31.46 31.12 32.05 31.25
+20 27.04 28.40 28.49 29.34 29.93 29.83 26.27 28.01 28.08 28.85 29.39 29.27
+10 30 24.55 25.13 25.20 26.45 27.10 27.48 24.11 24.76 24.83 26.17 26.57 26.96
+40 22.54 22.35 22.44 24.13 24.68 25.36 22.19 22.16 22.24 23.81 24.26 24.90
+50 20.93 20.04 20.15 21.93 22.59 23.41 20.66 19.85 19.95 21.68 22.12 23.12
+10 28.24 31.02 31.15 31.37 31.92 31.53 27.02 30.47 30.58 30.51 31.21 30.68
+20 25.61 27.61 27.70 28.71 29.16 29.26 25.07 27.14 27.22 28.20 28.53 28.67
+20 30 23.41 24.37 24.46 26.00 26.45 26.99 23.08 24.16 24.23 25.67 26.05 26.53
+40 21.64 21.67 21.76 23.52 24.00 24.77 21.25 21.45 21.54 23.26 23.73 24.48
+50 20.13 19.40 19.52 21.33 21.92 22.82 19.83 19.29 19.40 21.19 21.85 22.71
+10 25.84 26.38 26.46 27.81 30.15 30.64 25.06 28.74 28.84 29.51 29.55 29.75
+20 2389 23.31 23.40 25.13 27.96 28.46 23.34 26.06 26.13 27.34 27.46 27.90
+30 30 22.04 20.76 20.87 22.77 25.41 26.17 21.51 23.15 23.23 24.80 25.08 25.71
+40 20.46 18.62 18.75 20.68 23.21 24.12 20.04 20.44 20.54 22.33 22.73 23.58
+50 19.11 26.38 26.46 27.81 21.23 22.24 18.78 18.44 18.57 20.44 20.96 21.97
+Images Peppers Boat
+10 29.77 31.60 31.70 31.63 32.28 31.75 28.34 30.35 30.45 29.82 30.69 29.70
+20 26.89 28.04 28.10 28.94 29.50 29.50 26.06 27.14 27.20 27.60 27.93 27.67
+10 30 23.11 24.97 25.03 26.33 26.86 27.22 23.93 24.28 24.34 25.33 25.62 25.79
+40 22.46 22.34 22.42 24.02 24.53 25.19 22.13 21.92 22.00 23.35 23.69 24.15
+50 20.88 20.10 20.20 21.93 22.43 23.29 20.66 19.77 19.86 21.45 21.89 22.60
+10 27.74 30.20 30.29 30.58 30.91 30.76 26.76 29.20 29.30 29.10 29.62 29.07
+20 25.36 27.17 27.24 28.18 28.63 28.77 24.81 26.39 26.46 27.03 27.30 27.21
+20 30 23.20 24.23 24.30 25.74 26.16 26.68 22.83 25.59 23.66 24.81 25.07 25.37
+40 21.46 21.58 21.67 23.39 23.80 24.59 21.19 21.27 21.36 22.86 23.17 23.75
+50 20.04 19.43 19.53 21.32 21.86 22.79 19.86 19.24 19.35 20.97 21.43 22.18
+10 25,23 28.18 28.26 29.21 28.91 29.46 24.65 28.74 28.84 29.51 29.55 29.75
+20 23,50 25.97 26.04 27.31 27.42 27.95 23.14 26.06 26.13 27.34 27.46 27.90
+30 30 21.73 23.16 23.24 24.88 25.12 25.86 21.43 23.15 23.23 24.80 25.08 25.71
+40 20.22 20.69 20.79 22.63 22.96 23.88 20.02 20.44 20.54 22.33 22.73 23.58
+50 18.94 18.67 18.78 20.69 21.08 22.12 18.82 18.44 18.57 20.44 20.96 21.97
+
+130
+Table 4.2Comparison of IQI values of image denoising using combined
+Trilateral Filter and Multiresolution Transforms methods
+Existing Existing
+Proposed Methods Proposed Methods
+Methods Methods
+ND 
+n
+TF- TF- TF- TF-
+% TF TF- TF-WT- TF- MF TF-
+MF NSCT- TF WT WT- NSCT-
+WT TF NSCT NSCT
+TF TF TF
+Images Lena House
+10 0.22540.5476 0.6512 0.6580 0.6858 0.6993 0.3907 0.4940 0.4948 0.4761 0.46170.4445
+20 0.18700.4277 0.4777 0.4808 0.5176 0.5432 0.3270 0.3679 0.3690 0.3772 0.37850.3721
+10 30 0.15160.3483 0.3687 0.3712 0.4133 0.4367 0.2851 0.2969 0.2960 0.3126 0.31660.3170
+40 0.12470.2856 0.2867 0.2894 0.3331 0.3556 0.2485 0.2499 0.2516 0.2745 0.27970.2854
+50 0.10120.2431 0.2289 0.2317 0.2743 0.2955 0.2224 0.2082 0.2100 0.2331 0.24210.2503
+10 0.14740.4949 0.6232 0.6292 0.6629 0.6747 0.3590 0.4670 0.4681 0.4564 0.44510.4313
+20 0.13100.3895 0.4572 0.4604 0.4999 0.5225 0.3072 0.3510 0.3525 0.3653 0.36530.3626
+20 30 0.11380.3144 0.3424 0.3451 0.3889 0.4103 0.2654 0.2787 0.2800 0.3004 0.30540.3092
+40 0.09710.2611 0.2641 0.2670 0.3105 0.3290 0.2295 0.2308 0.2325 0.2558 0.26190.2688
+50 0.08160.2198 0.2105 0.2135 0.2557 0.2750 0.2027 0.1970 0.1991 0.2240 0.23220.2409
+10 0.10470.4226 0.5797 0.5853 0.6330 0.6335 0.3230 0.4302 0.4321 0.4372 0.42290.4180
+20 0.09760,3382 0.4171 0.4203 0.4664 0.4849 0.2765 0.3265 0.3278 0.3436 0.34130.3417
+30 30 0.08680.2764 0.3109 0.3138 0.3624 0.3792 0.2380 0.2623 0.2639 0.2863 0.29040.2954
+40 0.07570.2301 0.2383 0.2413 0.2859 0.3023 0.2067 0.2148 0.2168 0.2124 0.24830.2566
+50 0.06510.1924 0.1896 0.1928 0.2359 0.2532 0.1801 0.1784 0.1806 0.2079 0.21530.2282
+Images Peppers Boat
+10 0.22670.5188 0.6322 0.6293 0.6278 0.6238 0.5140 0.6037 0.6079 0.6098 0.63120.6032
+20 0.18710.4076 0.4632 0.4640 0.4998 0.5177 0.43i5 0.4675 0.4693 0.4764 0.48390.4707
+10 30 0.15190.3219 0.3563 0.3580 0.4024 0.4236 0.3638 0.3718 0.3733 0.3899 0.39200.3886
+40 0.12310.2760 0.2797 0.2818 0.3274 0.3484 0.3163 0.3050 0.3070 0.3309 0.33380.3367
+50 0.10190.2360 0.2284 0.2309 0.2756 0.2941 0.2751 0.2540 0.2566 0.2868 0.29370.3036
+10 0.14600.4663 0.6007 0.5995 0.6087 0.6049 0.4753 0.5789 0.5829 0.5897 0.60450.5829
+20 0.13100.3681 0.4393 0.4408 0.4808 0.4964 0.3953 0.4429 0.4447 0.4554 0.46230.4527
+20 30 0.11270.2993 0.3339 0.3358 0.3820 0.4014 0.3373 0.3523 0.3542 0.3752 0.37800.3784
+40 0.09550.2481 0.2608 0.2634 0.3114 0.3296 0.2874 0.2837 0.2860 0.3137 0.31630.3234
+50 0.08290.2126 0.2104 0.2131 0.2564 0.2757 0.2517 0.2345 0.2373 0.2661 0.27330.2830
+10 0.10490.4003 0.5537 0.5545 0.5822 0.5744 0.4169 0.5341 0.5376 0.5548 0.55570.5479
+20 0.09660.3206 0.4080 0.4099 0.4579 0.4720 0.3562 0.4144 0.4163 0.4338 0.43470.4312
+30 30 0.08750.2603 0.3055 0.3080 0.3584 0.3751 0.2986 0.3240 0.3262 0.3513 0.35120.3551
+40 0.07490.2180 0.2364 0.2393 0.2866 0.3019 0,2576 0.2611 0.2639 0.2944 0.29790.3070
+50 0.06530.1884 0.1927 0.1956 0.2400 0.2554 0.2233 0.2175 0.2208 0.2529 0.25920.2714
+
+131
+Table 4.3Comparison of EKI values of image denoising using combined
+Trilateral Filter and Multiresolution Transforms methods
+Existing Existing
+Proposed Methods Proposed Methods
+Methods Methods
+ND 
+n
+TF- TF- TF-
+% TF- TF-WT- TF- MF TF- TF-
+MF TF NSCT- TF WT- NSCT-
+WT TF NSCT WT NSCT
+TF TF TF
+Images Lena House
+10 0.5106 0.62660.6311 0.6033 0.6435 0.60700.5878 0.73020.7315 0.69800.7344 0.7048
+20 0.4153 0.46160.4623 0.4586 0.4862 0.46970.4896 0.56820.5664 0.55980.5814 0.5653
+10 30 0.3000 0.30990.3110 0.3309 0.3508 0.34860.3764 0.44550.4462 0.46990.4710 0.4820
+40 0.2263 0.21810.2217 0.2586 0.2630 0.28800.3071 0.28750.2869 0.32560.3249 0.3485
+50 0.1804 0.15720.1570 0.1800 0.2001 0.22890.2399 0.22600.2292 0.25760.2710 0.2945
+10 0.4276 0.57660.5765 0.5573 0.5768 0.57090.4940 0.68470.6833 0.65900.6887 0.6559
+20 0.3402 0.40590.4075 0.4096 0.4289 0.41380.4229 0.49280.4919 0.50520.5101 0.5095
+20 30 0.2555 0.26430.2678 0.2947 0.3071 0.31620.3342 0.38580.3852 0.41830.4107 0.4220
+40 0.1873 0.17410.1756 0.2155 0.2196 0.24780.2599 0.26160.2627 0.29800.3133 0.3271
+50 0.1358 0.13320.1334 0.1530 0.1689 0.18390.1891 0.20740.2107 0.24060.2506 0.2775
+10 0.3171 0.49790.5001 0.5092 0.5141 0.51450.3761 0.58430.5850 0.59250.5924 0.5979
+20 0.2470 0.33510.3382 0.3582 0.3598 0.36290.3026 0.44450.4441 0.46240.4632 0.4704
+30 30 0.1856 0.22020.2226 0.2582 0.2652 0.28990.2300 0.32140.3243 0.34510.3524 0.3657
+40 0.1385 0.14890.1504 0.1795 0.1907 0.21590.1908 0.20580.2071 0.23750.2469 0.2841
+50 0.0974 0.11180.1128 0.1346 0.1392 0.16080.1196 0.17290.1735 0.20610.2157 0.2378
+Images Peppers Boat
+10 0.5640 0.67260.6757 0.6577 0.6834 0.66080.5274 0.66470.6653 0.63110.6687 0.6313
+20 0.4801 0.52550.5263 0.5308 0.5433 0.53090.4496 0.51000.5108 0.50220.5221 0.5014
+10 30 0.4001 0.39720.3996 0.4250 0.4295 0.44500.3515 0.36480.3661 0.37730.3884 0.3894
+40 0.3092 0.28030.2857 0.3248 0.3340 0.33460.2843 0.25850.2611 0.28640.2966 0.3069
+50 0.2430 0.20310.2062 0.2408 0.2465 0.28360.2158 0.19930.1995 0.22180.2321 0.2496
+10 0.4829 0.61220.6140 0.6115 0.6158 0.61280.4513 0.61390.6134 0.58990.6170 0.5881
+20 0.4063 0.47350.4735 0.4946 0.4938 0.50260.3824 0.45560.4580 0.46120.4687 0.4654
+20 30 0.3281 0.35020.3538 0.3936 0.3954 0.40990.2885 0.31590.3179 0.33830.3455 0.3539
+40 0.2684 0.24640.2480 0.2897 0.3006 0.32820.2247 0.22720.2285 0.25400.2604 0.2782
+50 0.2104 0.18430.1851 0.2129 0.2305 0.25680.1670 0.15180.1552 0.17600.1940 0.2166
+10 0.3440 0.51950.5216 0.5512 0.5324 0.55370.3454 0.52660.5259 0.53220.5344 0.5323
+20 0.3165 0.42900.4310 0.4626 0.4492 0.46980.2939 0.40150.4014 0.41100.4189 0.4169
+30 30 0.2535 0.2986 03010 0.3489 0.3418 0.37710.2336 0.26920.2695 0.30090.2972 0.3153
+40 0.1985 0.19840.2007 0.2441 0.2372 0.28420.1571 0.18640.1874 0.21410.2274 0.2436
+50 0.1601 0.15370.1543 0.1842 0.1843 0.22010.1191 0.13020.1323 0.14970.1691 0.1899
+
+132
+(a)
+(b)
+(c)
+Figure 4.7 Graphical representation of comparison of image-denoised
+results using combined Trilateral Filter and Multiresolution
+Transforms methods for the test image Lena (with mixed
+noise - Uniform impulse noise with ND = 20% and Gaussian
+noise with varying from 10 to 50) with the existing
+n
+methods (a) PSNR; (b) IQI; (c) EKI.
+
+133
+Table 4.4Comparison of PSNR (dB) values of image denoising using
+combined Trilateral Filter and Multiresolution Transforms
+methods with the existing methods for images with mixed noise
+(ND = 20% and =10)
+n
+Existing Methods Proposed Methods
+TF-
+Images MF ROR- TF- TF- TF-NSCT-
+TF SBF WT -
+3 3 NLM WT NSCT TF
+TF
+Lena 28.24 31.02 29.68 31.53 31.15 31.37 31.92 31.53
+Peppers 27.74 30.20 28.55 30.09 30.29 30.58 30.91 30.76
+Boat 26.76 29.20 28.58 - 29.30 29.10 29.62 29.07
+For the purpose of comparing the proposed methods with the
+recently developed methods for mixed noise reduction such as, SBF (Lin et al
+2010) and ROR-NLM (Xiong & Zhouping 2012) the obtained values of
+PSNR of Lena, Peppers and Boat images with ND = 20% and = 10 are
+n
+tabulated in Table 4.4. When the simulated results are compared with the
+existing methods, it is observed that the proposed methods are superior to the
+existing methods in terms of quantitative measure and visual quality. From
+Table 4.4 it is evident that the PSNR value for the TF-NSCT method is higher
+than the existing methods and the other proposed methods. Also, from
+Figure 4.6, the visual quality of the output images of the proposed methods is
+comparatively more pleasing than the existing methods.
+4.5 CONCLUSION
+In this combined image denoising scheme, an efficient method for
+reducing mixed noise by incorporating spatial and multiresolution techniques
+is proposed. This method exploits the edge preserving property of TF and the
+multiresolution property of WT and NSCT. The merit of the proposed work is
+edge preservation of images. The proposed method offers good visual
+perception along with the evaluation metrics. Further, the work can be
+extended to a recently developed transform named shearlets.

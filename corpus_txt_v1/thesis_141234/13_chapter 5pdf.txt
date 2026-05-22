@@ -1,0 +1,982 @@
+97
+CHAPTER 5
+IMPLEMENTATION OF PROPOSED TECHNIQUES FOR
+REACTIVE POWER OPTIMIZATION BASED ON
+BEE COLONIZATION
+5.1 INTRODUCTION
+In this chapter, the implementation of Artificial Bee Colonization
+(ABC) and Interactive Artificial Bee Colonization (IABC) are in solving the
+Reactive Power Optimization (RPO) problem. In Artificial Bee Colonization
+the objective function taken into consideration is made as the sources of
+nectar. A bee colony can be thought of as a swarm whose individual agents
+are bees and the information are being communicated between the agents and
+the information on the best sources are updated periodically from which the
+optimized solution is obtained. The initial load flow analysis where performed
+by using PSAT (2.1.6) that integrated with that of the MATLAB. The output
+from the initial analysis is provided as the input data for the ABC program
+and the results obtained where found promising when compared to that of
+previously implemented algorithms like PSO, IPSO and QPSO.
+The purpose of RPO and Voltage Control focuses to improve the
+voltage stability and to optimize system losses. Keeping the voltage security
+in concern, power systems are provided with a lot of voltage controlling
+devices such as generators, tap changing transformers, shunt capacitors/
+reactors and static VAR compensators etc. Either by the variation of load or
+by the variation of network configuration, a real time control employing those
+controlling devices is required to alleviate the problems that cannot be solved
+exactly (Arvinder Kaur et al 2011).
+
+98
+5.2 ARTIFICIAL BEE COLONIZATION
+The ABC algorithm is proposed by Karaboga in 2005, and the
+performance of ABC is analysed in 2007. The ABC algorithm is developed
+by inspecting the behaviours of the real bees on finding food source, which is
+called the nectar, and sharing the information of food sources to the bees in
+the nest (Karaboga et al 2007). In the ABC, the artificial agents are defined
+and classified into three types, namely, the employed bee, the onlooker bee,
+and the scout (Karaboga et al 2008).
+Each of them plays different role in the process, the employed bee
+stays on a food source and provides the neighbourhood of the source in its
+memory; the onlooker gets the information of food sources from the
+employed bees in the hive and select one of the food source to gather the
+nectar and the scout is responsible for finding new food, the new nectar,
+sources (Dervis Karaboga et al 2007).
+5.2.1 Behaviour of Forger Scenario
+The bees in the colony closely follow the scout to learn these directions,
+and also learn the odour of the flower on scout bee, so they can find the flower
+when they arrive at the source location. Because the sun is moving in the sky, the
+bees should use an accurate clock sense to adjust for the changing sun position
+with reference to the food source and the colony exit. Even more remarkable, if a
+trained bee is removed from the colony to another location where the flower is
+not visible, but the colony is, the bee does not return to the colony to get its
+bearing, but reads sun position, and triangulates, and flies directly to the flower.
+Subsequently, the forager bees take a load of nectar from the source and return to
+the colony and unload the nectar to the store of food. Figure 5.1 shows the
+Decoding of Bee waggling dance.
+
+99
+Figure 5.1 Decoding of Bee waggling dance
+Foraging requires energy and the honeybees evaluation as to where,
+what, and how long to forage are all related to the economics of energy
+consumption and the net gain of food to the colony (Karaboga et al 2009).
+Generally bees fly only as far as necessary to secure an acceptable food
+source from which there is a net gain. Therefore, these are the factors that
+influence foraging behaviour and determine profitability. The net rate of
+energy intake is defined as the energy gained while foraging minus the energy
+spent on foraging, divided by time spent foraging (Gozde et al 2010).
+
+100
+5.2.2 Architecture of Bee Colony
+A modeling of artificial bee colony system has been proposed. Figure 5.2
+proposes a new optimization algorithm that uses the bee behaviour in food
+forging as the functions to be used by the processing engine. Figure 5.3
+illustrates a simple example of Bees-Colony area with four orbits and six food
+sources: FS , FS , FS , FS ,FS and FS .
+1,1 3,1 3,2 3,3 4,1 4,2
+Interacting with
+Environment
+Process ing Short term
+Functions
+Engine Memory
+Long Term
+Memory
+Figure 5.2 Architecture of Artificial Bees Colony System
+The following notations are used in the proposed algorithm:
+1. X: number of scouts. Sx: the xth scout bee.
+2. Y: number of foragers. where FRy means the yth forager bee.
+3. N: number of bees in the colony population. where, N = X + Y.
+4. I: number of orbits. where i stands for the ith orbit. CM: colony moral.
+5. FSij: which means the jth food source at the ith orbit
+6. FSQij: Means the quality of the jth food source at the ith orbit.
+7. Dij: the direct distance between colony and FSij.
+8. FSGij: net gain of energy from food source, FSij. It is calculated based
+on the distance, Dij and the food source quality, FSQij.
+
+101
+9. FSQTij: food source total quality is calculated based on food source
+net gain, FSGij, and the scout's rank SRx which find this food source in
+this case the scout with a better food source will be rewarded. where
+FSQTij = FSGij + SRx. FSVij: number of visits by the forgers for FSij.
+10. SRx: the rank of the xth scout and this value will be updated every
+time forger chooses the source found by this scout.
+Figure 5.3 Bees Colony Area
+The ABC algorithm is developed by inspecting the behaviours of the
+real bees on finding food source, which is called the nectar, and sharing the
+information of food sources to the bees in the nest. In the ABC, the artificial
+agents are defined and classified into three types, namely, the employed bee,
+the onlooker bee and the scout Each of them plays different role in the
+process: the employed bee stays on a food source and provides the
+neighbourhood of the source in its memory; the onlooker gets the information
+of food sources from the employed bees in the hive and select one of the food
+source to gather the nectar; and the scout is responsible for finding new food,
+the new nectar and sources (Dervis Karaboga et al 2009). Figure 5.4 shows
+flowchart for Bee Colonization algorithm.
+
+102
+Start
+Set Initial solutions from PSAT Outputs
+Calculate the solution for the ith source (nectar amount)
+No
+Is solu tion
+is same Get new solution
+from all
+from scout bee
+onlookers
+Yes
+Memorize the new position
+Produce new posit ion for the possible
+solution
+Change the best value if obtained value is better
+No
+Is the final
+value is best
+Yes
+Print the solution
+Stop
+Figure 5.4 Flowchart for Bee Colonization algorithm
+
+103
+5.2.3 Bee Colony Actions
+The action of an ABC can be broken down into many steps according
+to its practical extensions, realizations and ABC theories.
+Initialization and termination
+Initialization consists of choosing swarm size, choosing positions
+randomly in the search space, where appropriate, and choosing random
+velocities. Even at this stage of the algorithm there are unresolved issues.
+There is controversy concerning an alleged origin seeking bias in ABC
+whereby problems with a global optimum near the origin would be easier and
+concerning the tendency of ABC to converge to optima lying within the
+initialization region if this is smaller than the search space.
+Although the termination criteria are part of the problem definition,
+ABC can suffer, in some circumstances, from premature convergence and a
+slow-down of the swarm as it approaches optima. This situation arises when
+the swarm is to one side of the optimum and is moving as a coordinated body
+down the function gradient.
+Scout selection, movement and evaluation
+In standard ABC, each scout is selected for updating in turn.
+A complete iteration corresponds to a single position update of each scout.
+However, in a more general swarm model, particles could be chosen at
+random or according to a selection scheme perhaps similar to parent selection
+in evolutionary computation. For example, better performing scouts could be
+updated more frequently than others. Also, a particle might be given a number
+of iterations in which to adapt to a new attractor configuration. Or, perhaps,
+resources could be concentrated on badly performing scouts, in order to
+improve the population as a whole.
+
+104
+Both in the classical ABCs and other ABCs, a distinction is made
+between the memory of the best source in the neighbourhood and the scout s
+own memory. However, clearly there are many opportunities for
+generalization. For example, the weighting given to each informer could be
+proportional to its fitness, or a ranking scheme could be employed.
+There has been much exploration of source dynamics, with many ABC
+variants borrowing from the rich range of scout interactions in physical
+systems. However, many other types of physical interactions remain
+unexplored. Also, whilst it does seem that the inclusion of randomness in the
+form of random force parameters, or sampling from a distribution, is useful, it
+is not known if stochasticity is strictly necessary for good performance.
+However, so far a completely deterministic algorithm has eluded researchers.
+Finally, occasionally scouts may move to regions at very large
+distances from the main swarm or even outside the search space. There are
+alternative actions to deal with outliers, one of which is not evaluating the
+scout. There are other alternatives (e.g., moving the scout to the edge of the
+space or re-initialization), but there is controversy as to which method is best,
+and much more research is needed on this topic.
+Memory selection and update
+In ABC, each agent has an associated private memory its own personal
+best. However, there is no need to require that each agents owns a specific
+portion of the ABC s memory. It is possible to imagine schemes where the
+size of ABC s memory is different from the population size. Also, each agent,
+in standard ABC, is informed by the same set of agents (its neighbourhood).
+Since this neighbourhood is fixed, the ABC memories themselves are part of
+a permanent social network. Once more this idea can be generalized.
+
+105
+The memory network might adapt to take into account the performance
+of a particular memory, a subset of scouts, and/or the swarm as a whole.
+Some of these dynamic adaptations of the memory population and of the
+sub-population as seen by a particle have been explored in Clerc s Tribes
+(Clerc 2006). Other adaptations have been explored in a multi-swarm
+formulation (Blackwell 2007). However, far too little is known about the
+behaviour of these adaptations.
+Another deep issue in ABC concerns the very importance of scout
+movement. Perhaps the important aspect of ABC is the information flow into
+and out from the memories, rather than the details of how scouts actually
+move to new positions. This issue will need to be clarified in future research.
+Adaptation
+Current forms of swarm adaptations include addition and removal of
+agents and tuning of any of the ABC s parameters. A worthy goal of ABC
+research is to find the completely adapting, parameter-free optimizer. For
+example, a multitude of swarms could run on a given problem, each one with
+different parameters, numbers of agents, informer topologies etc. The swarms
+could breed and produce progeny, as in an evolutionary algorithm, with
+survival of the better optimizers for the current problem. Alternatively one
+could use a series of sequential trials with parameter tuning between each
+trial. However, the number of function evaluations of such schemes would be
+very high. More research is needed to establish if ABC self-adaptation can be
+obtained with efficiency, ease of use, and simplicity of implementation.
+In the initial proposals, agents update its velocity and position only
+according to its own best position (pbest) and the best of the groups (gbest).
+During the searching process, most scouts contract quickly to a certain
+
+106
+specific position. If it is a local minima, then it is not easy for the scout to
+escape from it. Research shows that, in the initial stages the scouts converge
+very quickly, however, as the iteration goes on; scouts become very similar
+and almost have no ability to explore new areas. The reason for this
+phenomenon is that agents don t consider the information of other agents
+except its own and the best one. The algorithm can only explore areas near the
+best particle in detail, but cannot explore other areas adequately.
+In the proposed ABC, the agent learns not only from the best position
+of its own and best position of the group, but also from the neighbouring
+agents with the help of the forager whose fitness is greater than the fitness of
+the current agent. The random scout movement is not independent of the local
+and global best particles, but its movement is related to the best scout
+movement in order to reach the global best solution quickly.
+The process of the ABC algorithm is presented as follows:
+Step 1:
+Spray percentage of the populations into the solution space
+randomly, and then calculate their fitness values, which are called the nectar
+amounts, where represents the ratio of employed bees to the total
+population. Once these populations are positioned into the solution space,
+they are called the employed bees.
+Step 2:
+Calculate the probability of selecting a food source by the Equation
+(5.1), select a food source to move to by roulette wheel selection for every
+onlooker bees and then determine the nectar amounts of them. The movement
+of the onlookers follows the Equation (5.2).
+
+107
+Step 3:
+If the fitness values of the employed bees do not be improved by a
+continuous predetermined number of iterations, which is called , those
+food sources are abandoned and these employed bees become the scouts.
+The scouts are moved by the Equation (5.3).
+Step 4:
+Memorize the best fitness value and the position, which are found by
+the bees.
+Step 5:
+Check if the amount of the iterations satisfies the termination
+condition. If the termination condition is satisfied, terminate the program and
+output the results; otherwise go back to the Step 2.
+
+where denotes the position of the ith employed bee, S represents the number
+i
+of employed bees, and P is the probability of selecting the ith employed bee.
+i
+[ ]
+where denotes the position of the onlooker bee, denotes the iteration
+
+number, is the randomly chosen employed bee, represents the dimension
+
+of the solution and produces a series of random variable in range [ 1, 1].
+[ ]
+where is a random number and [0, 1].
+5.3 INTERACTIVE ARTIFICIAL BEE COLONIZATION
+In general, the ABC algorithm works well on finding the better
+solution of the object function. However, the original design of the onlooker
+
+108
+bee s movement only considers the relation between the employed bee, which
+is selected by the roulette wheel selection, and the one selected randomly.
+Therefore, it is not strong enough to maximize the exploitation capacity.
+The Interactive Artificial Bee Colony algorithm is proposed based on the
+structure of ABC algorithm. By employing the Newtonian law of universal
+gravitation described in the equation below, the universal gravitations
+between the onlooker bee and the selected employed bees are exploited.
+
+In the equation, denotes the gravitational force heads from the
+object 1 to the object 2, G is the universal gravitational constant, and
+are the masses of the objects, represents the separation between the
+objects, and denotes the unit vector in the equation.
+
+| |
+In the IABC algorithm, the mass is substituted by the parameter,
+1
+( ), which is the fitness value of the employed bee that picked by applying
+
+the roulette wheel selection. The mass, , is substituted by the fitness value
+2
+of the randomly selected employed bee and is denoted by the symbol, ( ).
+
+The universal gravitation in the Equation (5.4) is formed using the vector
+format. Hence, the quantities of it on different dimensions can be considered
+independently. Therefore, is calculated by taking the difference between
+21
+the objects only on the concerned dimension currently and the universal
+gravitation on each dimension is calculated independently (Nakajiina et al
+2007 & Pan et al 1996).
+
+109
+In other words, the intensity of the gravitation is calculated one by one
+on different dimensions (Pei-Wei Tsai et al 2009). Thus, the gravitation on the
+ th dimensions between and can be formed in the Equation (5.6).
+
+Consequently, the probability of selecting equation can be reformed in the
+Equation (5.7).
+( ) | |
+[ ]
+Since the universal gravitation is considered, extending the consideration
+between the employed bee, which is picked by the onlooker bee, and more
+than one employed bees is achievable by adding different [ ] into
+
+the Equation (5.7). Accordingly, the gravitation plays the role of a weight
+factor which controls the specific weight of [ ].
+
+The process of the IABC can be described in 5 steps:
+Step 1: Initialization
+Spread the populations into the solution space randomly, and then
+calculate their fitness values, which are called the nectar amounts, and
+calculate the ratio of employed bees to the total population. Once these
+populations are positioned into the solution space, they are called the
+employed bees.
+Step 2: Move the Onlookers
+Calculate the probability of selecting a food source, select a food
+source to move to by random program for every onlooker bees and then
+determine the nectar amounts of them.
+
+110
+Step 3: Moving the Scouts
+If the fitness values of the employed bees do not be improved by a
+continuous predetermined number of iterations, those food sources are
+abandoned, and these employed bees become the scouts.
+Step 4: Update the Best Food Source Obtained So Far
+Memorize the best fitness value and the position, which are found by
+the bees.
+Step 5: Termination Checking
+Check if the amount of the iterations satisfies the termination
+condition. If the termination condition is satisfied, terminate the program and
+output the results; otherwise go back to the Step 2.
+5.4 FORMULATION OF RPO USING ABCO AND IABCO
+The problem is formulated as nonlinear optimization involving both
+the integer and real values (Ayan et al 2011 & Ching-Tzong et al 200).
+The selection of the solution involves selection from all the possible
+configurations, and finally the one that incurs the lowest power loss satisfying
+all the constraints like voltage profile and power requirements is found
+(Ozturk et al 2010 & Bhagat Singh Prajapati et al 2012). Figure 5.5 shows the
+flowchart for ABC algorithm. The algorithm for the objective function is as
+follows:
+Step 1: Random solutions are produced from the given input from the initial
+data from the PSAT output.
+Step 2: Each scout is made to explore the new sources whose count is equal to
+the half of the total sources.
+
+111
+where k be the random function.
+Step 3: The scout determines the best local minimum.
+
+Step 4: Finding of new source by the scout. The number of coming and going
+is determined by the Limit parameter.
+Step 5: The forager, from the obtained explored results of the scout begins
+with its exploitation in finding the best among the explored values.
+Step 6: The local minimum and the global minimum are modified as per the
+cycles best obtained by the forager.
+Step 7: From the final values in the memory of the forager memory the
+voltage profile is determined.
+The proposed model has been applied to Ward-Hale 6 bus system,
+IEEE 14 bus system and IEEE 30 bus system. The results obtained using
+ABCO and IABCO. The IABCO gives optimized loss and controls with better
+convergence characteristic. The input to the program is given by the load flow
+analysis performed from the PSAT using the Matlab function. The bus
+voltage and power loss comparison between various algorithms are depicted
+graphically which evidently shows that IABCO produces better results.
+
+112
+Start
+Initialization of scouts & solution space
+Initialization of pbest and gbest
+The evaluation of scout
+A
+Velocity updating
+Place updating
+Yes
+If Fitness value is
+better than pbest
+Select a scout from a scout No
+reserve to substitute the scout
+Set it as the new pbest
+If Fit the condition of
+substitution
+No
+Yes
+If Fitness value is better
+than gbest
+Yes
+No
+Set it as the new gbest
+No
+Stop? A
+Yes
+Stop
+Figure 5.5 Flowchart for ABC algorithm
+
+113
+5.5 EXPERIMENTAL RESULTS
+Reactive power optimization is a complex combinational optimization
+problem. A new method based on ABCO and IABCO are presented to solve
+this RPO problem. The optimization objective is to minimize the real power
+loss in the network and maintain the voltage profile, while satisfying all
+power system operation constraints. The proposed method has been applied to
+Ward-Hale 6 bus system, IEEE 14 bus system and IEEE 30 bus system.
+The results obtained using ABCO and IABCO and compared with other
+optimization methods.
+Ward-Hale 6 Bus System
+The basic idea for the RPO method is demonstrated using the Ward-Hale
+6-bus system the sample system. The following control variables have been
+considered for the studies on the 6 bus system. The tap settings are on both
+transformers, Voltages of generators at Buses 1 and 2, Shunt capacitors at Buses 6
+and 4. The reactive power controlling devices are set to minimize the system real
+power losses and maintain the dependent variables within their limits.
+1.2
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 2 3 4 5 6
+Figure 5.6 Voltage Profile Comparison of ABCO and IABCO for 6 Bus
+System
+)u.p(
+eliforP
+egatloV
+ABCO
+IABCO
+Bus Number
+
+114
+Table 5.1 Comparison of Power Loss (MW) of ABCO and IABCO for
+6 Bus System
+Iteration ABCO IABCO Iteration ABCO IABCO
+1 8.19928 7.73809 26 7.91601 7.40791
+2 8.19007 7.72304 27 7.90098 7.40791
+3 8.18346 7.71002 28 7.88124 7.40791
+4 8.17495 7.69576 29 7.86487 7.40791
+5 8.16753 7.68117 30 7.85945 7.40791
+6 8.15034 7.66980 31 7.85001 7.40791
+7 8.14789 7.63886 32 7.84215 7.40791
+8 8.13688 7.61539 33 7.83640 7.40791
+9 8.12507 7.60011 34 7.83640 7.40791
+10 8.11701 7.58912 35 7.83640 7.40791
+11 8.10557 7.56594 36 7.83640 7.40791
+12 8.09154 7.54101 37 7.83640 7.40791
+13 8.07621 7.52897 38 7.83640 7.40791
+14 8.06300 7.51564 39 7.83640 7.40791
+15 8.04825 7.50233 40 7.83640 7.40791
+16 8.03096 7.49471 41 7.83640 7.40791
+17 8.02122 7.48415 42 7.83640 7.40791
+18 8.01397 7.47687 43 7.83640 7.40791
+19 8.00250 7.46819 44 7.83640 7.40791
+20 7.99225 7.45733 45 7.83640 7.40791
+21 7.97864 7.44402 46 7.83640 7.40791
+22 7.96041 7.43966 47 7.83640 7.40791
+23 7.94753 7.42804 48 7.83640 7.40791
+24 7.93199 7.41925 49 7.83640 7.40791
+25 7.92084 7.41007 50 7.83640 7.40791
+
+115
+The system is solved for the minimization of objective functions.
+The solution steps stated in the ABCO and IABCO algorithms are applied.
+Figure 5.6 shows the voltage profile comparison for ABCO and IABCO of 6
+bus system. The Comparison of Power Loss (MW) of ABCO and IABCO for
+6 bus system are postulated in Table 5.1. Figure 5.7 shows the comparison of
+convergence characteristics of proposed ABCO and IABCO.
+8.5
+8
+7.5
+7
+1 5 9 13172125293337414549535761656973778185
+Figure 5.7 Power Loss Convergence Characteristics of ABCO and
+IABCO for 6 Bus System
+IEEE 14 Bus System
+The IEEE 14 bus system consists of 20 branches, five generators, three
+transformers, and a parallel capacitor compensator. Specific variable is set as
+follows, Bus 1 is selected as slack bus, bus 2, 4, 6, 8 are Generator buses, and
+the remaining buses of the test system are load buses. Branch 4-7, 4-9, 5-6 are
+the transformer. The voltage profile comparison for IEEE 14 bus system is
+postulated in Table 5.2. Figure 5.8 shows voltage comparison graph of
+proposed ABCO and IABCO.
+)WM(
+ssolP ABCO
+IABCO
+Iterations
+
+116
+Table 5.2 Comparison of Voltage Profile of ABCO and IABCO for
+IEEE 14 Bus System
+Variable ABCO IABCO Variable ABCO IABCO
+V 1.06 1.05 V 1.00 1.04
+1 8
+V 1.03 1.05 V 0.99 1.04
+2 9
+V 0.98 1.03 V 0.99 1.04
+3 10
+V 0.98 1.05 V 0.97 1.03
+4 11
+V 1.03 1.04 V 0.98 1.02
+5 12
+V 1.05 1.05 V 1.00 1.03
+6 13
+V 1.00 1.03 V 1.00 1.03
+7 14
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+Figure 5.8 Voltage Profile Comparison Graph of ABCO and IABCO
+for IEEE 14 Bus System
+)u.p(
+eliforP
+egatloV
+ABCO
+IABCO
+Bus Number
+
+117
+Table 5.3 Comparison of Power Loss (MW) of ABCO and IABCO for
+IEEE 14 Bus System
+Iteration ABCO IABCO Iteration IPSO QPSO
+1 7.29835 6.84222 21 6.70004 5.96789
+2 7.27650 6.82167 22 6.69422 5.900592
+3 7.24008 6.80701 23 6.67755 5.83069
+4 7.23955 6.77720 24 6.65491 5.76500
+5 7.23008 6.75248 25 6.59309 5.68851
+6 7.22994 6.71654 26 6.48062 5.61080
+7 7.22645 6.68641 27 6.46222 5.57404
+8 7.19212 6.64008 28 6.38444 5.53995
+9 7.16810 6.61200 29 6.30650 5.50031
+10 7.15401 6.57355 30 6.27256 5.50031
+11 7.14977 6.52019 31 6.25376 5.50031
+12 7.12978 6.48017 32 6.13500 5.50031
+13 7.11411 6.40080 33 6.10206 5.50031
+14 7.10620 6.39922 34 6.08742 5.50031
+15 7.09679 6.36837 35 5.98090 5.50031
+16 6.97455 6.28475 36 5.94191 5.50031
+17 6.91990 6.20000 37 5.92892 5.50031
+18 6.82957 6.19114 38 5.92892 5.50031
+19 6.80044 6.15007 39 5.92892 5.50031
+20 6.70121 6.02937 40 5.92892 5.50031
+7.5
+7
+6.5
+6
+5.5
+5
+1 5 9 13172125293337414549535761656973778185
+Figure 5.9 Power Loss Convergence Characteristics of ABCO and
+IABCO for IEEE 14 Bus System
+)WM(
+ssolP ABCO
+IABCO
+Iterations
+
+118
+The power loss comparison for IEEE 14 bus system is postulated in
+Table 5.3. Figure 5.9 shows Power Loss Convergence Characteristics of
+ABCO and IABCO for IEEE 14 bus system.
+IEEE 30 Bus System
+IEEE 30 bus system consists of 41 branches, 6 generator buses and 21
+load buses. The line and bus data and the minimum and maximum limits on
+control variables and dependent variables have been adapted from (Lee et al
+1985). The system has six generators at buses and four transformers with
+off-nominal tap ratio. In addition, shunt VAR compensating devices are
+connected at bus bars for reactive power control as in (Mahadevan et al 2010).
+The voltage profile and power losses comparison for IEEE 30 bus
+system are postulated in Table 5.4 and Table 5.5. Figure 5.10 and Figure 5.11
+shows voltage profile comparisons and power loss Convergence Characteristics of
+proposed ABCO and IABCO.
+Table 5.4 Comparison of Voltage Profile of ABCO and IABCO for
+IEEE 30 Bus System
+Variable ABCO IABCO Variable ABCO IABCO
+V 1.08 1.13 V 1.09 1.14
+1 16
+V 1.07 1.13 V 1.09 1.14
+2 17
+V 1.06 1.14 V 1.10 1.15
+3 18
+V 1.07 1.13 V 1.11 1.15
+4 19
+V 1.06 1.13 V 1.11 1.14
+5 20
+V 1.08 1.13 V 1.09 1.15
+6 21
+V 1.08 1.13 V 1.11 1.14
+7 22
+V 1.08 1.13 V 1.09 1.15
+8 23
+V 1.08 1.13 V 1.11 1.14
+9 24
+V 1.09 1.14 V 1.09 1.14
+10 25
+V 1.10 1.14 V 1.10 1.14
+11 26
+V 1.09 1.13 V 1.09 1.14
+12 27
+V 1.08 1.13 V 1.10 1.14
+13 28
+V 1.08 1.13 V 1.09 1.13
+14 29
+V 1.05 1.13 V 1.07 1.13
+15 30
+
+119
+1.2
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 5 9 13 17 21 25 29
+Figure 5.10 Voltage Profile Comparison Graph of ABCO and IABCO
+for IEEE 30 Bus System
+Table 5.5 Comparison of Power Loss (MW) of ABCO and IABCO for
+IEEE 30 Bus System
+Iteration ABCO IABCO Iteration ABCO IABCO
+1 4.98428 4.60016 21 4.52557 4.18619
+2 4.97834 4.58947 22 4.51200 4.1722
+3 4.95147 4.56003 23 4.47644 4.15943
+4 4.92864 4.53218 24 4.43789 4.14205
+5 4.90581 4.503 25 4.41632 4.12746
+6 4.88112 4.48657 26 4.39006 4.11399
+7 4.85184 4.45828 27 4.38294 4.10455
+8 4.83652 4.4203 28 4.37225 4.06241
+9 4.82000 4.3922 29 4.36202 4.01899
+10 4.80633 4.37548 30 4.35860 4.01399
+11 4.78202 4.35567 31 4.34967 4.01399
+12 4.76900 4.33912 32 4.33184 4.01399
+13 4.74433 4.31054 33 4.32670 4.01399
+14 4.71010 4.29441 34 4.31880 4.01399
+15 4.67854 4.28867 35 4.29581 4.01399
+16 4.64009 4.25077 36 4.28047 4.01399
+17 4.61874 4.239 37 4.26950 4.01399
+18 4.59582 4.21544 38 4.26950 4.01399
+19 4.57661 4.20063 39 4.26950 4.01399
+20 4.55093 4.19074 40 4.26950 4.01399
+)u.p(
+eliforP
+egatloV
+ABCO
+IABCO
+Bus Number
+
+120
+5.5
+5
+4.5
+4
+3.5
+1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85
+Figure 5.11 Power Loss Convergence Characteristics of ABCO and
+IABCO for IEEE 30 Bus System
+The IABC leads in the concept of universal gravitation to the
+movement of onlooker bees in the ABC, and it successfully increases the
+exploration ability of the ABC. The performance of the IABC has been
+compared with the original ABC and the PSO in series of well known
+numerical functions. The results got from the simulations indicate that the
+IABC performs better than the original ABC and PSO by introducing the
+essence of the universal gravitation into the movement of the onlooker bees.
+RPO Problem Solved Using Optimization Techniques for 6, 14 and 30
+Bus Systems
+In order to validate the proposed optimization techniques for RPO
+problem, it is tested with 6, 14 and 30 bus systems. The performance of
+accuracy is compared using the measures namely Control Variable Data,
+Voltage Profile, Real Power Loss, Number of Iterations and CPU Time.
+)WM(
+ssolP ABCO
+IABCO
+Iterations
+
+121
+Finally the results produced by the proposed IABCO are compared
+with the results of other optimization methods. Table 5.6, Table 5.7 and Table
+5.8 gives the control variables comparison of RPO problem for different
+approaches also show that the minimum real power loss achieved by IABCO
+is the least of all other methods, emphasizing its superior quality of solution.
+In Figure 5.12, Figure 5.13 and Figure 5.14 the voltage profile compared
+among the different proposed approaches namely IPSO, QPSO, ABCO and
+IABCO are shown using the bar charts for every measure individually.
+Table 5.6 Comparison among different methods for 6 Bus System
+Control Classical Improved Quantum
+ABCO IABCO
+Variable PSO PSO PSO
+V 1.07 1.02 0.97 1.05 1.07
+1
+V 1.12 1.05 1.00 1.07 1.10
+2
+V 0.97 1.00 1.00 1.02 1.05
+3
+V 1.01 1.02 0.95 1.05 1.07
+4
+V 1.00 1.00 0.97 1.02 1.05
+5
+V 0.95 0.97 0.95 1.01 1.05
+6
+Q 0.192 0.934 0.916 0.895 0.872
+1
+Q 0.601 0.598 0.523 0.510 0.504
+2
+Q 0.05 0.05 0.05 0.05 0.05
+4
+Q 0.055 0.055 0.055 0.055 0.055
+6
+T 0.9 0.9 0.95 0.9 0.9
+65
+T 0.9 0.9 0.8 0.8 0.8
+43
+8.17452 8.10955 8.02703 7.83640 7.40791
+Ploss
+(Mahadevan (Proposed (Proposed (Proposed (Proposed
+(MW)
+et al 2010) method 1) method 2) method 3) method 4)
+
+122
+1.2
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 2 3 4 5 6
+Figure 5.12 Voltage Profile Comparison Chart of Proposed Techniques
+for 6 Bus System
+Table 5.7 Comparison among different methods for 14 Bus System
+Control Classical Improved Quantum
+ABCO IABCO
+Variables PSO PSO PSO
+V 1.100 0.96 0.95 1.06 1.05
+1
+V 1.087 0.96 0.96 1.03 1.05
+2
+V 1.056 0.96 0.96 0.98 1.03
+3
+V 1.046 0.94 0.94 1.05 1.05
+6
+V 1.002 0.96 0.95 1.00 1.04
+8
+Q 0.172 0.151 0.148 0.139 0.132
+9
+T 0.957 1.013 0.985 0.979 0.960
+56
+T 0.918 0.996 0.955 0.950 0.950
+47
+T 1.027 1.033 1.020 1.014 1.007
+49
+8.10706 7.05077 6.83213 5.92892 5.50031
+Ploss
+(Mahadevan (Proposed (Proposed (Proposed (Proposed
+(MW)
+et al 2010) method 1) method 2) method 3) method 4)
+)u.p(
+eliforP
+egatloV
+IPSO
+QPSO
+ABCO
+IABCO
+Bus Number
+
+123
+1.1
+1
+0.9
+0.8
+0.7
+0.6
+0.5
+1 2 3 4 5 6 7 8 9 10 11 12 13 14
+Figure 5.13 Voltage Profile Comparison Chart of Proposed Techniques
+for14 Bus System
+Table 5.8 Comparison among different methods for 30 Bus System
+Control Classical Improved Quantum
+ABCO IABCO
+Variables PSO PSO PSO
+V 1.03 1.01 1.01 1.08 1.13
+1
+V 1.04 1.01 1.01 1.07 1.13
+2
+V 1.05 1.03 1.03 1.06 1.13
+5
+V 1.04 1.04 1.04 1.08 1.13
+8
+V 1.06 1.07 1.07 1.10 1.14
+11
+V 1.01 1.06 1.06 1.08 1.13
+13
+Q 0.0428 0.0425 0.0406 0.0391 0.0385
+10
+Q 0.0500 0.0500 0.0500 0.0500 0.0500
+24
+T 0.9587 0.9514 0.9409 0.9397 0.9465
+11
+T 1.0543 0.9758 0.9681 0.9624 0.9580
+12
+T 1.0024 1.0006 1.0000 0.9831 0.9762
+15
+T 0.9755 0.9809 0.9614 0.9509 0.9433
+36
+5.09894 4.83205 4.66748 4.26950 4.01399
+Ploss
+(Mahadevan (Proposed (Proposed (Proposed (Proposed
+(MW)
+et al 2010) Method 1) Method 2) Method 3) Method 4)
+)u.p(
+eliforP
+egatloV
+IPSO
+QPSO
+ABCO
+IABCO
+Bus Number
+
+124
+1.2
+1
+0.8
+0.6
+0.4
+0.2
+0
+1 2 3 4 5 6 7 8 9101112131415161718192021222324252627282930
+Figure 5.14 Voltage Profile Comparison Chart of Proposed Techniques
+for 30 Bus System
+According to the results obtained by IABCO, ABCO, QPSO, IPSO, PSO,
+MOEA, BBO, DE, GA and Fuzzy system the performance of the IABCO method
+used in the case study of 6 bus, 14 bus and 30 bus systems proved superior to
+conventional and non-conventional numerical methods, because this method
+provides global solution, satisfying the constraints with very high probability in an
+acceptable computation time and to improve the quality of solution and
+convergence speed. From the Table 5.6, Table 5.7 and Table 5.8 it is clear that the
+IABCO method has better optimal loss than ABCO, QPSO, IPSO, PSO, MOEA,
+BBO, DE, Fuzzy system and GA methods. Computational results reveal that the
+proposed method is superior to the ABCO, QPSO, IPSO, PSO, MOEA, BBO, DE,
+Fuzzy system and GA methods in computational requirement. Considering the
+quality of the solutions and convergence speed obtained, this method seems to be a
+promising alternative approach for solving the RPO problem in practical
+power systems.
+)u.p(
+eliforP
+egatloV
+IPSO
+QPSO
+ABCO
+IABCO
+Bus Number
+
+125
+The average number of iterations to reach the optimum solutions is
+30-40 in all the 50 trial runs The convergence characteristic of proposed
+IPSO, QPSO, ABCO and IABCO methods for 6 bus, 14 bus and 30 bus
+systems are shown in Figure 5.15, Figure 5.16 and Figure 5.17 respectively.
+Table 5.9, Table 5.10 and Table 5.11 shows the final state of 6 bus, 14 bus
+and 30 bus systems respectively.
+9
+8.5
+8
+7.5
+7
+1 5 9 13172125293337414549535761656973778185
+Figure 5.15 Power Loss Convergence Characteristics of Proposed
+Techniques for 6 Bus System
+Table 5.9 Final State of Ward-Hale 6 Bus System
+Variable IPSO QPSO ABCO IABCO
+Voltage (p.u) 0.97 0.95 1.01 1.05
+No. of Iteration 63 40 33 26
+Time taken (Sec) 8.76 4.17 3.77 3.25
+Power loss (MW) 8.10955 8.02703 7.83640 7.40791
+)WM(
+ssolP
+IPSO
+QPSO
+ABCO
+IABCO
+Iterations
+
+126
+8.5
+8
+7.5
+7
+6.5
+6
+5.5
+5
+1 5 9 13172125293337414549535761656973778185
+Figure 5.16 Power Loss Convergence Characteristics of Proposed
+Techniques for 14 Bus System
+Table 5.10 Final State of IEEE 14 Bus System
+Variable IPSO QPSO ABCO IABCO
+Voltage (p.u) 0.97 0.97 1.04 1.05
+No. of Iteration 71 48 37 29
+Time taken (Sec) 9.02 4.52 3.97 3.46
+Power loss (MW) 7.05077 6.83213 5.92892 5.50031
+)WM(
+ssolP
+IPSO
+QPSO
+ABCO
+IABCO
+Iterations
+
+127
+6
+5.5
+5
+4.5
+4
+3.5
+1 5 9 13172125293337414549535761656973778185
+Figure 5.17 Power Loss Convergence Characteristics of Proposed
+Techniques for 30 Bus System
+Table 5.11 Final State of IEEE 30 Bus System
+Variable IPSO QPSO ABCO IABCO
+Voltage (p.u) 1.02 0.97 1.11 1.15
+No. of Iteration 73 49 37 30
+Time taken (Sec) 21.79 18.25 14.33 12.54
+Power loss (MW) 4.83205 4.66748 4.26950 4.01399
+Table 5.9 shows that the IABCO method for 6 bus system converges to
+7.40791 MW against 7.83640 MW for ABCO, 8.02703 MW for QPSO,
+8.10955 MW for IPSO, 8.17452 MW for classical PSO (Jiang et al 2005),
+8.77004 MW for GA (Esmin et al 2005) respectively.
+Table 5.10 shows that the IABCO method for 14 bus system converges
+to 5.50031 MW against 5.92892 MW for ABCO, 6.83213 MW for QPSO,
+)WM(
+ssolP
+IPSO
+QPSO
+ABCO
+IABCO
+Iterations
+
+128
+7.05077 MW for IPSO, 8.10706 MW for classical PSO (Jiang et al 2005),
+9.65820 MW for DE (Wang et al 1991) respectively. It is also seen from
+Table 5.11 that the IABCO method for 30 bus system converges to
+4.01399 MW against 4.26950 MW for ABCO, 4.66748 MW for QPSO,
+4.83205 MW for IPSO, 5.09894 MW for classical PSO (Jiang et al 2005),
+4.96500 MW for BBO (Kwang et al 1998), 5.32142 MW for GA (Lenin
+et al 2006) respectively. Nevertheless, the result of 4.01399 MW reported
+here is comparatively lower than the recent studies presented in literature.
+Computational results reveal that the IABCO method is superior to the
+conventional and non-conventional methods in computational requirement.
+5.6 SUMMARY
+In this chapter ABCO and IABCO methods for RPO problem have
+been explored. This chapter illustrates the implementation of the proposed
+ABCO and IABCO methods based approach for solving the RPO problem.
+The proposed ABCO and IABCO methods have been applied to solve RPO
+problem in three different power system networks like Ward-Hale 6 bus
+system, IEEE 14 bus system and IEEE 30 bus system. The results obtained
+from proposed ABCO and IABCO methods have been compared with GA,
+BBO, NN, EP, LP, PSO, IPSO and QPSO. It has been observed that the
+IABCO has the ability to converge to a better quality solution and possesses
+better convergence characteristics and robustness than other methods. It is
+also clear from the results obtained by different trials that the proposed
+IABCO method can avoid the shortcoming of premature convergence
+exhibited by other optimization techniques.

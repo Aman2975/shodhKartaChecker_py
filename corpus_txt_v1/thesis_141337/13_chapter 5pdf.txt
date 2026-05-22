@@ -1,0 +1,702 @@
+84
+CHAPTER 5
+MULTI OBJECTIVE OPTIMIZATION FOR
+CONTROLLER DESIGN
+5.1 INTRODUCTION
+In the previous chapters, it is discussed that the unbalanced condition
+between the power generation and the demand due to the load disturbance in
+an interconnected power system was controlled by the secondary controller.
+The conventional secondary controller is designed by ZN method. Then to
+improve the transient response of the system, PSO algorithm was proposed to
+select the optimum gain values of the PID controller in a single source multi
+area interconnected power system. But the practical power system has the
+combinations of hydro and thermal units in a single area, which makes the
+structure of the system more complex. In such systems, the performance of the
+optimum gain controller has sustained oscillations in frequency and tie-line
+power for a long duration. This shows that the system requires an effective
+damping. FACTS devices have been suggested by Song & Johns1999;
+Hingorani & Gyugyi (2000) to improve the system damping, power flow
+transfer capability and enhancing continuous control over the voltage. FACTS
+devices are capable of improving the system stability of an interconnected
+power system suggested by many authors namely Chun-Feng et al 1995;
+Tripathy & Juengst 1997; Xiao et al 2002 and Praghnesh et al 2012.
+A Thyristor Controlled Phase Shifter (TCPS) is one of the FACTS
+devices and is suggested as an effective apparatus for the tie-line power flow
+control of an interconnected power system (Abraham et al 2007). The impact
+of TCPS in tie-line power flow control has been analyzed by Shayeghi et al
+
+85
+2009; Desire & Sohail 2011. The system under study is composed of multi
+source multi area interconnected power system as mentioned in Section 2.5.1.
+In this work, TCPS is placed in tie-line to improve the power flow control by
+controlling its phase angle. To improve the design procedure, multi objective
+optimization algorithm is proposed. A multi objective design of PID and TCPS
+controllers using Global Ranking Multi Objective Genetic algorithm
+(GRMOGA)is discussed in this chapter.
+5.1.1 TCPS in Hydrothermal System
+Thyristor Controlled Phase Shifter (TCPS) is a device that changes
+the relative phase angle between system voltages. Therefore, the real power
+flow can be regulated to mitigate the low frequency oscillations and enhance
+power system transient stability. The schematic arrangement of two-area
+interconnected power system with TCPS is placed near area1 and is connected
+in series with the tie-line as shown in Figure 5.1. (Praghnesh et al 2011). The
+TCPS has voltage ratio of 1:1 . The resistance of the tie-line is neglected.
+1:1 
+11
+2
+1
+jX i
+12 12
+Area 1 Area 2
+|V 1 | ( 1 ) TCPS |V 1 | ( 1 + ) |V 2 | ( 2 )
+Figure 5.1 Schematic diagram of two-area interconnected power system
+with TCPS
+As shown in Figure 5.1, the voltage at the end bus of TCPS is phase
+shifted with respect to the input voltage V by an angle .
+1
+
+86
+Consider area1, which has surplus power and transfer this to area 2
+through tie-line which is expressed by Elgerd (1983) as follows.
+P
+|V1 ||V2 |
+sin( ) (5.1)
+tie1,2= 1 2
+X12
+where and are the angles of end voltages V and V respectively. X is the
+1 2 1 2 12
+reactance of tie-line. For small deviations of load, the angles and tie-line power
+flow are changed by a small amount. The incremental tie-line power flow from
+area 1 to area 2 can be expressed as
+
+| 1 || 2 |
+cos( )( ) MW (5.2)
+ 1,2 1 2 1 2
+ 12
+The synchroninzing coefficient of tie-line (T )is defined by
+12
+ =
+| 1 || 2 |
+cos( ) MW/rad (5.3)
+12 1 2
+ 12
+The change in tie-line power flow Equation (5.2) can be written as
+follows.
+ = ( ) MW (5.4)
+ 1,2 12 1 2
+The deviation of frequency ( F) is related to the reference angle ( )
+by the following formula.
+1 
+ = ( ) Hz (5.5)
+2 
+The change in angle ( ) is given by
+
+ = 2 rad (5.6)
+0
+
+87
+The change in tie-line power flow Equation (5.4) is expressed in terms
+of ( F) as follows.
+
+ = 2 ( ) MW (5.7)
+ 1,2 12 0 1 0 2
+By taking the Laplace transform of Equation (5.7), it becomes
+ P (s) =
+2 T12
+( F (s) F (s)) (5.8)
+tie1,2 1 2
+S
+Now, the tie-line power changes to the value of P + P .
+tie1,2 tie1,2
+When a TCPS is placed in series with the tie-line near area 1, the tie-
+line power flow expressed in Equation (5.8) can be changed into the following
+form mentioned by Abraham et al (2007).
+ P (s) =
+2 T12[ F
+(s) F (s) ]+ T (s) (5.9)
+tie1,2 1 2 12
+s
+If the frequency deviation in area 1 ( F ) is sensed, it can be used as
+1
+input signal (i.e. Error1 = F ) to the TCPS unit to control the TCPS phase
+1
+shift angle ( ) , which in turn controls the tie-line power flow. Thus the phase
+shift angle (s) can be represented as
+ (s) =
+KTCPS
+ F (s) (5.10)
+1
+1+s TTCPS
+where K is the gain of the TCPS unit; T is the time constant of TCPS
+TCPS TCPS
+unit; F (s) is the input signal. Tie-line power flow Equation (5.9) becomes:
+1
+ P (s) =
+2 T12[ F
+(s) F (s) ]+ T
+KTCPS
+ F (s) (5.11)
+tie1,2 1 2 12 1
+s 1+sTTCPS
+There are two parameters such as stabilization gain K and time
+TCPS
+constant T to be optimized for the optimal design of the TCPS controller.
+TCPS
+
+88
+Due to the presence of TCPS in tie-line the mechanical power developed
+expressed by Equation (2.44) (vide Section 2.5.3)can be changed as follows.
+ ( ) = ( ( )+ ( ) ( ) 
+2 T12[ F
+(s) 
+ 1 1 1 1 1
+s
+ F (s) ]+ T
+KTCPS
+ F (s)) (5.12)
+2 12 1
+1+sTTCPS
+5.2 MULTIOBJECTIVE OPTIMIZATION
+The practical power system is characterized by several objectives
+such as minimum overshoot, undershoot, settling time in area frequencies and
+power exchange over the tie-line and also it has to provide economical control
+action. The objectives are conflicting with each other, which must be satisfied
+simultaneously. Hence in this work, the parameter selection of controller in
+LFC problem in multi area power system can be considered as multi objective
+optimization problem. In multi objective optimization problems, generally
+there is no single solution that is the best for all objectives, but several trade-
+off solutions known as the Pareto optimal trade-off solutions representing the
+best possible compromises among all objectives have been found (Zhao et al
+2011). Further in this work, a new algorithm such as Multi Objective Global
+Ranking Genetic Algorithm (MOGRGA) is proposed to generate Pareto
+optimal solutions for the PID and TCPS controller gain values.
+There are two conflict objective functions which are to be minimized
+to find the best optimum gain values of the PID and TCPS controllers. The
+objective functions are as follows:
+1. Performance index function (J )
+1
+2. Minimum overshoot function (J )
+2
+
+89
+5.2.1 Performance Index Function (J )
+1
+Fast transient response means to provide minimum undershoot,
+minimum overshoot and minimum settling time of F F and P for area1
+1, 2 tie
+and area 2 respectively. This is achieved through optimization of PID and TCPS
+controller parameters based on the performance index values. A performance
+index can be defined by the integral of squared error value (ISE) of the
+frequency deviation of both areas and tie-line power flow. These two signals
+are combined in the form of ACE and expressed by Equation (3.1). Hence, the
+objective function J is set to be
+1
+J (K K ,K ,K ,T ) = t sim(ACE 2) dt (5.13)
+1 Pi , Ii Di TCPS TCPS 0 i
+It is clear that the gain values of the controller which provide the
+lowest value of ISE (J ) is treated as the optimal values. The controller design
+1
+problem can be formulated as the following constrained optimization problem,
+where the constraints are the controller parameter boundaries values.
+Minimize J Subject to the following constraints:
+1
+Limits on PID controller parameters
+Kmin K Kmax ; Kmin K Kmax; Kmin K Kmax
+Pi Pi Pi Ii Ii Ii Di Di Di
+(5.14)
+Limits on TCPS gain values
+ ; (5.15)
+
+The limits on PID controller parameters are:
+K = -10 to 10; K = -5 to 5 ; K = -3 to 3;
+Pi Ii Di
+The limits on TCPS controller gain values are:
+K = -2 to 2; T = 0.1 to 2.
+TCPS TCPS
+
+90
+5.2.2 Minimum Overshoot Function (J )
+2
+The objective of minimum overshoot can be achieved by maximizing
+the damping ratio (Sidhartha & Narendra 2013b). Based on this, the second
+objective function J is set to be
+2
+1
+ ( ) = (5.16)
+2 n min(1 )
+i=1 i
+where is the damping ratio and n is the total number of dominant eigen values.
+i
+The limit on damping ratio is as follows.
+ (5.17)
+
+High order control systems usually have a pair of complex conjugate
+poles with damping less than one (Nagrath & Gopal 2005). Based on this, the
+lower and upper limits of are taken as 0.4 and 0.7 respectively. In this work,
+i
+J and J are contradictory objectives since to reduce the steady state error or to
+1 2
+obtain fast settled value (i.e., to minimize J ), the controller must exert more
+1
+effort to maximize damping ratio, and hence the value of J would increase and
+2
+vice versa. By considering the objectives (J , J ) and their constraints, the
+1 2
+optimization problem can be formulated as follows:
+Minimize J = [J , J ] subject to the constraints mentioned in Equations
+1 2
+(5.14) to (5.17). The solution which satisfies the above - mentioned condition
+will be treated as the optimal solution.
+5.3 GLOBAL RANKING MULTI OBJECTIVE GENETIC
+ALGORITHM
+By maintaining a population of solutions, genetic algorithms can
+search for many non-inferior solutions in parallel. This characteristic makes
+GA very suitable for solving multi objective optimization problems. Unlike
+
+91
+single objective optimization, the solution to the problem is not a single
+solution, but a family of solutions known as the Pareto-optimal set is developed
+(Coello 1999). A Pareto optimal set is a set of solutions that are non-dominated
+with respect to each other (Abdullah et al 2006). Pareto-based fitness
+assignment suggested by Goldberg (1989), in this technique assigns rank 1 to
+the non-dominated individuals and removes them from competition, then finds
+a new set of non-dominated individuals, assigns ranks 2, and so on. In this work,
+GRMOGA algorithm is employed to solve the LFC problem of two-area
+interconnected hydrothermal power system. The main components involved in
+GRGA algorithm are as follows.
+(i) Global ranking fitness assignment
+(ii) Dominance rank
+(iii) Crowding distance
+5.3.1 Global Ranking Fitness Assignment
+For each individual solution (X) the objective function (J ) is
+i 1
+evaluated and the solutions who have the least value will assign a sub-rank 1 as
+r (X) =1. The solutions who have the next higher value will assign sub-rank 2
+1 i
+and so on. Similarly, the second objective function (J ) is evaluated for each
+2
+solution and sub ranks are assigned as per values. Then by using the sub rank
+of each individual, the global rank value is assigned. The rank of a solution is
+given by the vector R (X) as
+i
+ ( ) = [ ( ) ( ) ( )] (5.18)
+ 1 2 
+where r (X) is the sub-rank of (X) for mth objective function in this case
+m i i
+m = 2. The vector R(X) is calculated for each solution (X) then its global rank
+i i
+is found by using the following expression ( Mohd Rahairi et al 2012).
+
+92
+G(i) = m r (X ) (5.19)
+j=1 j i
+where m is the total number of objectives and G(i) is the global rank of the
+solution (X).
+i
+5.3.2 Dominance Rank
+Consider an individual X at generation t which is dominated by p
+i i
+individuals in the current population. The rank for the individual X is given by
+i
+Mohd Rahairi et al (2012) as follows.
+Rank (X) = 1 + p (5.20)
+i i
+If there is no solution to dominate a non-dominated solution in a
+population, then the non-dominated solution is assigned as rank 1. Once the
+ranking is done, a dominance rank fitness is assigned to each solution based on
+its rank. The dominance rank fitness assignment is employed in elitism
+mechanism, where the current population and offspring produced from the
+genetic operation of the parents are combined to form a population C , with
+p
+size 2N, where N is the population size. In order to select N individuals from
+C to form a new generation, all the individuals in C will be ranked based on
+p p
+dominance rank fitness method and the best N individuals are chosen.
+However, in certain cases, the number of individuals with the rank 1 (Non-
+dominated solutions) may exceed N. In such cases, a second sorting procedure
+based on crowding distance among the non-dominated solutions is applied.
+5.3.3 Crowding Distance
+The crowding distance is a measure of how close an individual is to
+its neighbours. The aim of evaluating crowding distance is to obtain a uniform
+spread of solutions along the best-known Pareto optimal without using a fitness
+
+93
+sharing parameter. The procedure for evaluating crowding distance mentioned
+by Abdullah et al (2006) is as follows:
+Step 1: Rank the population and identify non-dominated frontsF ,F F.
+1 2, -- r
+For each front j = 1, .., r repeat Steps 2.
+Step 2: For each objective function, sort the solutions in F in the ascending
+j
+order.
+Let L = |F |and f (i, m) represent the ith solution in the sorted list
+j
+with respect to the objective function m. Assign cd f(1,m) = and cd f
+m m
+(L, m) = and for i = 2, L -1
+cd f(i,m) = m f(i+1 ,m) f (i 1,m) (5.21)
+m i=1 fmax fmin
+i i
+where m is the number of objectives, fmax and fmin are the maximum and
+i i
+minimum values of ith objective function respectively.
+5.3.4 Structure of GRMOGA
+A random population of N size is generated. The objective function
+values for each individual are evaluated and then the fitness functions are
+calculated based on the global fitness assignment. By using the tournament
+selection, the parents are selected based on their global rank values. In this
+study, the size of the selected parents is chosen as N/2 (half of original
+population size). The selected population generates offspring (N size) by
+crossover and mutation operations. In this work, a simple arithmetic crossover
+scheme and a uniform mutation are used. This new population (offspring) along
+with parents are combined and sorted according to the dominance rank and the
+crowding distance in elitism. By the application of these two sorting
+
+94
+mechanisms, a population of N size is produced as a new generation. Now, the
+initial population is replaced with this new population, then the above -
+mentioned procedure is repeated until the termination condition is met. The
+structure of GRMOGA is shown in Figure 5.2.
+START
+Specify the
+parameters
+Initialize the
+Crowding
+Distance populations
+No
+Evaluate the fitness
+of individual
+No. of non-
+Yes
+dominated No. of
+> Pop. Global Ranking Gen 
+Yes
+Size Max.
+Fitness Assignment
+Gen
+END
+Tournament Selection
+Select the Parents
+No
+Elitism
+(Dominance Ranking) P erform cross over
+and mutation
+New Population
+Combined Population
+Figure 5.2 Flow chart of Global Ranking Genetic Algorithm
+
+95
+5.4 IMPLEMENTATION OF GRMOGA
+The proposed algorithm is implemented based on random selection
+of the variables for the given multi objective functions (J , J ). The searching
+1 2
+ranges of variables are as follows:
+K = -10 to 10; K = -5 to 5; K = -5 to 5
+Pi Ii Di
+As mentioned in section 4.3.4, the cross over and mutation probability
+are selected and the parameters of GA used in this work are:
+No of generation = 100; Population size = 50; Cross over probability
+= 0.6; Mutation probability = 0.03.
+The Pareto optimal solutions of PID controller parameters, TCPS
+gain values, damping ratio and the corresponding fitness functions are
+evaluated using the proposed MOGRGA algorithm. After the implementation
+of GRGA operators, the objective functions (J , J ) are evaluated for each
+1 2
+generation, and the convergence condition is verified. If maximum number of
+generations is reached and also there are no changes in the performance index
+values, then the algorithm is terminated.
+5.4.1 Pareto Optimal Set Solutions
+The Pareto optimal solutions obtained using the proposed multi
+objective optimization algorithm is presented in Table 5.1. Among those
+solutions, the best compromise solution (s12) has been selected using global
+ranking approach. The controller parameters and the performance measures of
+area 1 are reported in Table 5.1.
+
+Table 5.1 Pareto optimal solutions
+Performance
+Controller Parameters TCPS Gain Settling Time(s) % Overshoot
+Solutions Indices
+K K K K T J J F F P F F P
+P1 I1 D1 TCPS TCPS 1 2 1 2 tie 1 2 tie
+s1 8.762 1.314 1.843 1.324 1.745 0.082 0.655 24.5 26.4 26.7 5.6 10.2 -1.4
+s2 8.951 1.523 1.887 1.377 1.761 0.074 0.764 22.6 24.2 23.5 3.4 4.7 -2.6
+s3 8.924 1.616 1.929 1.413 1.773 0.067 0.792 20.4 22.6 22.7 2.8 5.5 -1.7
+s4 9.122 1.623 1.945 1.445 1.752 0.112 0.134 26.3 28.2 26.5 5.1 6.6 -1.5
+s5 9.423 1.656 1.937 1.482 1.781 0.083 0.795 25.7 26.4 25.8 4.6 7.4 -1.4
+s6 9.651 1.714 1.982 1.491 1.785 0.086 0.625 25.6 25.3 25.6 4.8 6.7 -1.2
+s7 9.764 1.747 2.261 1.418 1.603 0.097 0.488 26.8 28.3 26.8 6.2 1.4 -1.5
+s8 9.537 1.453 2.014 1.442 1.612 o.092 0.503 25.4 26.3 25.6 4.6 5.2 -1.1
+s9 9.752 1.761 2.255 1.554 0.784 0.096 0.493 24.7 26.3 26.4 3.8 8.5 -0.8
+s10 9.643 1.781 2.129 1.556 0.756 0.154 0.113 24.3 26.7 26.1 3.5 8.2 -0.4
+s11 9.523 1.654 2.042 1.531 1.751 0.087 0.791 21.5 23.3 22.7 1.6 0.8 0.2
+s12 9.341 1.623 1.985 1.485 1.747 0.056 0.447 18.2 21.5 21.2 1.2 0.4 0.2
+s13 9.651 1.682 1.954 1.497 1.772 0.062 0.582 18.7 22.5 22.1 1.7 0.7 0.2
+s14 9.457 1.661 1.874 1.452 1.755 0.075 0.528 17.3 22.7 22.4 2.2 3.3 -0.2
+s15 9.513 1.642 1.951 1.471 1.762 0.065 0.732 22.6 21.2 21.8 1.5 4.2 -0.4
+s16 9.872 1.721 1.943 1.484 1.779 0.085 0.451 24.4 22.6 22.4 2.7 4.2 -1.2
+s17 9.125 1.514 1.793 1.463 1.758 0.042 0.585 17.5 24.1 22.7 0.8 1.5 -0.6
+s18 9.042 1.113 1.552 1.412 1.735 0.145 0.438 19.6 23.1 24.8 1.0 0.6 -0.5
+s19 8.961 1.065 1.372 1.358 1.694 0.076 0.594 17.8 22.8 23.5 1.4 0.8 0
+s20 9.144 1.231 1.482 1.392 1.730 0.051 0.671 18.7 21.2 20.6 0.8 1.2 -0.4
+9
+6
+
+97
+The performance index and damping ratio of the Pareto optimal
+solutions is shown in Figure 5.3. From this it is found that the solution s1 has
+less overshoot and long settling time and solution s3 has more overshoot and
+fast settling time and solution s2 has a compromise value as compared to the
+other solutions. Thus it implies that any result which improves one objective
+function will have a poor performance measure with respect to the other
+(conflict) objective functions. The proposed multi objective controller
+parameters are imposed under load disturbance conditions which provide better
+performance. This is because the multi objective optimization produces a set of
+non-dominated solutions (Srinivas & Deb 1994).
+Figure 5.3 Pareto optimal solutions
+The obtained Pareto optimal solutions and the corresponding PID
+controller and TCPS gain values are reported in Table 5.2.
+
+98
+Table 5.2 Optimal parameters and performance indices
+Performance PID Controller Parameters TCPS
+Solutions Indices Area 1 Area 2 Parameters
+J J K K K K K K K T 
+1 2 P1 I1 D1 P2 I2 D2 TCPS TCPS
+s1 0.006 0.671 6.675 1.956 1.645 6.525 1.536 1.443 1.435 1.007 3 
+s2 0.051 0.097 6.117 1.987 1.434 4.876 1.004 1.023 1.056 1.011 6 
+s3 0.152 0.022 8.890 1.112 1.056 5.110 1.767 0.987 1.166 1.055 -4 
+From the Pareto optimal solutions set, the solution which provides the
+minimum value of objective function J and the solution which provides the
+1
+minimum overshoot (J ) can be chosen as the best Pareto optimal solution. But
+2
+the objectives are in conflict with each other, hence a compromise has been
+made and solution s2 is chosen as the optimal solution for the proposed system.
+5.5 ROBUSTNESS ANALYSIS
+The simulation model of the multi source multi area power system as
+mentioned in Chapter 3has been developed using Matlab/Simulink 7.1. Let the
+participation factor of kth generator unit in ith area be . The system parameter
+ki
+values are given in Appendix. The nominal loading of area 1 is considered as
+1250 MW. The power generation schedule and generator participation factors
+are given in Table 5.3.
+Table 5.3 Power generation schedule of area1
+Nominal Load (MW) Thermal Unit (MW) Hydro Unit (MW)
+1250 900 350
+Participation Factor 0.6746 0.3254
+
+99
+The nominal loading of area2 is considered as 1500 MW. The power
+generation schedule and generator participation factors are given in Table 5.4.
+Table 5.4 Power generation schedule of area 2
+Nominal Load (MW) Thermal Unit (MW) Hydro Unit (MW)
+1500 1000 500
+Participation Factor 0.6746 0.3254
+The power generated by thermal unit is increased by
+ P = P = P ( ) = P ( ) = 0.1 (0.6746) = 0.0674
+g11ss g12ss D1 11 D1 12
+pu.MW.
+Similarly, the power generated by hydro unit is increased by
+ P = P = P ( ) = P ( ) = 0.1 (0.3254) = 0.0354
+g21ss g22ss D2 21 D2 22
+pu.MW.
+In this work, the conventional secondary PID controller parameters
+are tuned by the well-known Ziegler-Nichols method as mentioned in Chapter
+3. The optimal gain values of PID controller parameters were selected by GA
+and GRMOGA which are presented in Table 5.5.
+Table 5.5 Optimal PID controller parameter values
+Controller K K K K K K ISE
+P1 P2 I1 I2 D1 D2
+CONV 11.496 11.496 3.415 3.415 0.856 0.856 1.6235
+GA 7.654 5.006 1.224 1.765 1.175 1.737 0.1746
+GRMOGA 6.117 4.876 1.987 1.004 1.434 1.023 0.0511
+
+100
+The performance of Conventional, GA and GRMOGA PID
+controllers is tested on a multi source multi area hydrothermal power system.
+The main objective of this work is to establish that the GRMOGA algorithm
+improves the dynamic performance of the complex system when there are
+system parameters and load changes. For robustness analysis purpose, the
+system performance under different loading conditions such as 10% increased
+load demand is applied in area 1 (Test case I ) and 10% increased load demand
+is applied in area 2 (Test case II) and 10% increased load demand applied in
+area 1and area2 simultaneously (Test case III) are considered.
+5.5.1 Effect of Load Disturbance Applied in Area 1
+A load disturbance of 10% of increased nominal load is applied in
+area 1 at t =0 sec and it is observed that the system becomes highly oscillatory.
+The load frequency variations in control area ( F , F ) and tie-line power flow
+1 2
+deviations ( P ) are shown in Figure 5.4. It is found that the oscillations are
+tie
+greatly reduced and the system reached the steady state in a short period by the
+proposed controller. It can also be seen that the TCPS phase angle is more
+effectively modulated to damp the power system oscillations when frequency
+deviation signal is employed. Further, it is observed that the performance of the
+proposed GRMOGA PID controller is superior to the performance of
+conventional and GA PID controller in terms of small overshoot and fast
+settling time. The ISE value is decreased by 69.28%, damping ratio is improved
+by 98.89% and the settling times in F , F and P are reduced by 34.1%,
+1 2 tie
+45.3% and 35.11% respectively as compared to conventional controller. Hence
+it is concluded that the proposed controller enhances the system stability and
+also improves the dynamic performance of the complex power system.
+
+101
+Figure 5.4 Variations of F F and P (Test Case I)
+1, 2 tie
+5.5.2 Effect of Load Disturbance Applied in Area 2
+A load disturbance of 10% of increased nominal load is applied in
+area 2 at t =0 sec with a nominal load applied in area 1. The transient response
+of the system is shown in Figure 5.5.
+
+102
+Figure 5.5 Variations of F F and P (Test Case II)
+1, 2 tie
+It is found that the system becomes unstable and more oscillatory.
+The frequency deviation in area 2 has more overshoot and long settling time as
+compared to area1. This is due to the effect of severe disturbance applied in
+area 2. The stability of the system is maintained by the application of the
+controller. It concludes that the stability of the system is improved by the
+proposed GRMOGA controller during disturbance condition. The change in
+tie-line power flow to meet the demand is also verified. The proposed controller
+has a small change in power flow and quickly reaches the steady state as
+compared to conventional and GA PID controllers. The ISE value is decreased
+by 74.8%, damping ratio is improved by 91.23 % and the settling times in F ,
+1
+
+103
+ F and P are reduced by 58.2 %, 66.4% and 59.3% respectively as
+2 tie
+compared to conventional controller.
+5.5.3 Effect of Load Disturbance Applied in Both Areas
+The effective performance of the proposed controller is verified by
+applying load perturbations at both areas simultaneously. A load disturbance of
+10% of increased nominal load is applied in area 1 and area 2 simultaneously
+at time t = 0 sec. The response of the system under the above disturbance
+condition is shown in Figure 5.6. The frequency variations in both areas have
+almost similar overshoot and settling time due to the presence of disturbances
+simultaneously. The heavy disturbances lead to more oscillations in
+conventional and GA PID controllers as compared to the proposed controller.
+The system frequency variations of the conventional controller does not reach
+the steady state within the simulation time of 100sec, thus for this case the
+simulation run time has extended up to 120sec to get the steady state response.
+Tie-line power flow variations are also verified that the proposed controller has
+small variations and reaches the steady state quickly as compared to the
+conventional and GA PID controllers.
+
+104
+Figure 5.6 Variations of F F and P (Test Case III)
+1, 2 tie
+The ISE value is decreased by 83.2%, damping ratio is improved by
+85.1 % and the settling times in F , F and P are reduced by 96.4 %,
+1 2 tie
+94.2% and 97.5% respectively as compared to the conventional controller. The
+ISE value is decreased by 58.4%, damping ratio is improved by 36.1 % and the
+settling times in F , F and P are reduced by 28.7 %, 34.5% and 38.5%
+1 2 tie
+respectively as compared to GA PID controller. Further it can be seen that, the
+proposed GRMOGA controller exhibits a better performance under heavy load
+conditions (load perturbations in both areas) as compared to the other two test
+cases.
+
+105
+5.5.4 Effect of System Parameter Changes
+The controller parameters have been selected based on nominal
+operating conditions. However, it is expected that the designed controller
+should perform well for the other operating conditions (disturbance) also. The
+practical controller must be robust when system parameter changes occur due
+to load disturbances. Whenever the demand has been changed, the mechanical
+input to the generator is also changed accordingly. Hence the generator transfer
+function has been varied due to varying load condition.
+This in effect will change the system parameters such as the gain
+constant and time constant of generator, which occur frequently in the system,
+and the controller must be capable of handling these circumstances. Similarly,
+in order to meet the changes in demand, the tie-line power flow has been
+changed, thus the synchronizing coefficient (T ) has also been changed. Hence
+12
+in the present study, only those variations (K, T and T ) are considered for
+i i 12
+robustness analysis. The effect of varying the system parameters by 20% and
+50% from the nominal value on the best compromise solution of Test Case II
+and the frequency set point tracking in both areas are shown in Figures 5.7 and
+5.8.
+It is observed that the proposed controller provides effective
+robustness when system parameter changes occur under disturbance condition.
+For comparative study, the same parameter changes are also applied to the
+systems which are controlled by GA - based optimized PID controller and
+conventional PID controller and their tracking performance are also mentioned
+in Table 5.6.
+
+106
+Figure 5.7 Frequency set point tracking of area 1
+Figure 5.8 Frequency set point tracking of area 2
+
+Table 5.6 Robustness Analysis
+System Performance Settling Damping
+% Overshoot
+Parameter Loading condition Controller Indices Time (s) Ratio 
+changes J J F1 F2 F1 F2 
+1 2
+10% load increased C onventional 0.303 --- 92 84 42 48 0.2523 5 
+in area 1 GA 0.074 --- 30 38 15 25 0.3122 2 
+(20% changes) GRMOGA 0.055 0.234 22 20 4.5 3 0.4624 -2 
+10% load increased C onventional 0.787 --- 55 108 40 52 0.3233 7 
+T 12 = 0.0848 in area 2 GA 0.115 --- 26 28 12 25 0.3878 5 
+B i = 0.654 GRMOGA 0.058 0.153 16 15 3 3 0.5803 -2 
+Ri= 2.88 10% load increased Conventional 0.664 --- 126 132 54 53 0.3554 8 
+in both areas GA 0.202 --- 54 58 27 36 0.3821 -2 
+GRMOGA 0.077 0.132 26 28 12 3.5 0.5412 6 
+10% load increased C onventional 0.778 --- 95 92 44 54 0.2656 7 
+in area 1 GA 0.141 --- 32 36 18 33 0.3151 3 
+(50% changes) GRMOGA 0.064 0.272 23 25 5.6 4.7 0.5414 2 
+10% load increased C onventional 0.857 --- 94 112 44 52 0.3045 -7 
+T 12 = 0.112 in area 2 GA 0.322 --- 35 35 14 27 0.4112 5 
+B i = 0.8175 GRMOGA 0.048 0.142 14 12 3.6 4.2 0.5879 -3 
+Ri= 3.6 10% load increased Conventional 0.844 --- 134 135 54 54 0.3223 -9 
+in both areas GA 0.225 --- 57 55 32 31 0.3622 -5 
+GRMOGA 0.014 0.182 28 24 12 7.2 0.6423 -6 
+1
+0
+717
+0
+
+108
+From the time domain performance measures, it is concluded that
+both the optimized controllers provide sufficient robustness when system
+parameters changes occur as compared to the conventional PID controller, even
+though the proposed multi objective GA controller offered much more
+improved time domain performance than the single objective GA controller.
+Hence the proposed GRMOGA PID controller is more suitable to handle
+system parameter changes under varying load conditions than the conventional
+and GA PID controllers.
+5.6 CONCLUSION
+In this chapter, PID controller has been used as a secondary controller
+in a multi source multi area hydrothermal power system and tie-line power flow
+control is improved by TCPS connected in series with the tie-line. GRMOGA
+was proposed to tune the parameters of the PID and TCPS controllers. The
+conventional PID controller parameters are tuned by ZN method. The optimal
+gain values of the PID and TCPS controllers are obtained by the
+implementation of Genetic Algorithm while considering the ISE as
+performance index. The optimal gain values are also obtained by solving the
+multi objective functions such as ISE and maximum damping ratio using the
+proposed Global Ranking Genetic Algorithm. The simulation model of the
+system has been developed in Matlab/Simulink 7.1. The PID controller
+parameter values were obtained by various methods and are adopted in the
+Simulink model of the system. The performances measures such as the settling
+time, maximum overshoot and undershoot are being observed from the
+simulation result. To show the robust performance of the proposed GRMOGA
+PID controller, the system parameters are changed by 20% and 50% from their
+normal value, and load disturbances are applied in different test conditions.
+The simulation results show that the proposed method is robust when
+changes in the parameters of the system occur. To show the effective
+
+109
+performance of the proposed controller a comparative study has been made
+with conventional and GA PID controllers. From the comparative study it is
+concluded that the proposed GRMOGA PID controller provides improved
+dynamic performance over the conventional and GA PID controllers. But due
+to the complexity of the system, the fixed gain controller cannot respond
+immediately to the changes. This results in large amplitude in oscillations and
+takes long time to reach the steady state value. To overcome this problem, a
+variable gain controller is proposed for LFC and will be discussed in the next
+chapter.

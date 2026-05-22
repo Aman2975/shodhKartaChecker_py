@@ -1,0 +1,522 @@
+C h a p t e r 4
+USING WEIGHTED CLUSTERING COEFFICIENT AND SENTENCE ABSTRACTION TO
+ENHANCE THE TRADITIONAL MULTI-DOCUMENT SUMMARIZATION
+Similar to single document summarization, multi-document summarization is also very useful. However,
+summary obtained from multi-document summarization, allows individual users to quickly familiarize
+themselves with the information contained in a large cluster of documents. This is the major difference
+between single and multi-document summarization.
+Thus, different from single document summarization, in multi-document summarization, we need to
+handle multiple documents. The high volume of text data results in high volume of noisy and/or less
+important terms. Similarly, the variation of size of documents in the collection is another issue, while
+working with multi-document summarization. This creates the requirement of a new technique, which can
+effectively handle these issues.
+4.1 Problem Statements and Motivation
+In this section we present some basic issues and problems related to traditional multi-document
+summarization and basic motivation behind the techniques used to solve it.
+4.1.1 Handling Terms having Different Levels of Importance and Noisy Terms
+Motivation: As, discussed earlier, handling terms having different levels of information and noisy terms
+is an important problem for multi-document summarization. To solve these problems, we use bigram
+based model (instead of using Bag of words BoW based model) and word graph, populated with
+semantic and statistical importance of words of bigrams. The setup is same as discussed in single
+document summarization (see chapter-3, sub-section 3.2.1). This representation preserves the semantic
+relation at some extent.
+Word graph populated with local and semantic importance of bigrams: We use the word graph
+populated with semantic and local co-occurrence frequency of bigrams in the text collection.
+51
+
+To effectively reduce the chance of getting high importance by such frequent noisy or less important
+bigrams, we use the product of semantic relatedness score and co-occurrence frequency of bigrams. Thus
+the product of both score automatically boosts the strength of useful bigrams in the document (i.e.
+bigrams, which are both, slightly frequent and semantically important). The combined weight of bigrams
+is further used in the calculation of the importance of the topics covered in document and in the
+calculation of weighted clustering coefficients.
+Using the modified page rank score on reverse directed word graph of sentences to rank the
+sentence clusters: Use of sentence clusters in multi-document summarization is not new. We use GAAC
+(group average agglomerative clustering algorithm) to cluster the sentences. To rank the identified
+sentence clusters, we use modified page rank score of words, calculated on weighted reverse directed
+word graph of sentences. This scheme helps in effective ranking of words through voting. In general,
+writing behavior, we describe the term after writing it. The page rank score on reverse directed word
+graph of sentences effectively captures it.According to the results obtained by Mihalcea and
+Tarau,(2010/10/05/),(2005), the directed weighted graph with the orientation of edges set from a sentence
+to previous sentences in the text (directed backward) performs comparatively better with the variants of
+the page rank algorithm. We have just extended this notion at word level.
+Use of Weighted Clustering Coefficient: use of weighted clustering coefficient helps us in identifying
+the strength of ties with strong nodes. Before going into detail, we first describe the clustering coefficient
+and then describe the requirement of weighted clustering coefficient.
+The clustering coefficient is a measure of the degree to which nodes in a graph tends to cluster. There are
+two types of clustering coefficients:
+a) Global Clustering coefficient: It is designed to give an overall indication of the clustering in the
+network.
+b) Local Clustering Coefficient: It gives the indication of embeddedness of a single node.
+We use the notion of local clustering coefficient. It can be defined as:
+a) In undirected network the local clustering coefficient C V of a node V can be defined as:
+i i
+2e V 
+C V i
+i K V K V 1 
+i i (4.1)
+Where,K V =number of neighbors / degree of V ande V =number of connected pairs between
+i i i
+all neighbors of V
+i
+b) In directed network the local clustering coefficient C V of a node V can be defined as:
+i i
+52
+
+e V 
+C V i
+i K V K V 1 
+i i (4.2)
+The main aim behind the use of weighted clustering coefficients: We believe that each word in a
+document may have different levels of importance (beyond what is captured by the degree of node in the
+graph) and therefore we cannot ignore this fact.
+The unweighted clustering coefficient obtained by using the word graph of sentences, helps us in
+identifying the embeddedness strength of words with other words, in the graph; however, the use of
+importance of words in the clustering coefficients (i.e., weighted clustering coefficient) helps us in
+identifying the embeddedness strength of words with other important words in the graph. This is a general
+social networking behavior, where the strength or status of any node or person depends upon (1) strength
+of that person / node and (2) strength of tie ups with strong friends.By using of the page rank of words in
+the calculation of weighted clustering coefficient we tried to achieve both levels of strength.
+Our system uses the weighted clustering coefficient score of words to calculate the importance of
+sentences in sentence cluster. The effective improvements in quality of results also support our view (see
+sub-section 4.4.2., for results).
+4.2. Framework and Algorithm
+4.2.1. Input Cleaning
+Our input cleaning task includes: (1) removal of noisy entries from the entire document collection and (2)
+sentence filtration. Finally, we stem the entire text by using a porter stemming algorithm.
+4.2.2. Calculation of Importance of Words
+The calculation of the importance of words is very important, as, we use it to calculate the importance of
+the identified sentence clusters in the next step. To calculate the importance of all distinct words of the
+given collection, we concatenate all the documents of the given collection and prepare a single file.
+Next, we calculate the modified page rank score of every word on weighted reverse directed word graph
+of sentences. The way to calculate the semantic relatedness score of bigrams and use it preparing
+weighted reverse directed word graph of sentences is given below:
+53
+
+Calculating the semantic relatedness score of bigrams. For this, we use the contextually similar
+DBpedia extended abstracts for the given set of the documents. We apply the same process, as given in
+section 3.3 (see Chapter 3).
+.
+Figure 4.1: reverse directed word graph of sentences, Here S1, S2 and S3 represents the sentences of
+document and a , b , c , d , e , f , g , h and i represents the distinct words.
+Preparing reverse directed word graph of sentences: Let, we have a set of sentences, i.e. S = {S1, S2,
+...Sn} from the given collection. Next, to prepare the reverse directed word graph of sentences, we add
+reverse directed link for every adjacent word pair of every sentence in the set. See Figure-4.1. We denote
+G V,E as a directed graph, Where, V V ,V ,...,V denotes the vertex set and the link set V ,V E if
+1 2 n j i
+there is a link from Vj to Vi .
+
+Calculating Link weight: Link weight of a link from V to V , i.e., L V ,V can be calculated as:
+i j wt i j
+
+L V ,V FreqV ,V NPMIV ,V (4.4)
+wt i j i j i j
+
+Where, FreqV ,V = frequency of occurrence of V and V in text collection. NPMIV,V =
+i j i j i j
+Normalize pointwise mutual information score for node (represents words) V and V (see section 3.3).
+i j
+Calculating Page Rank Score: For any given vertexV , let IN V be the set of vertices that point to it
+i i
+(predecessors), and let OUT V
+i
+ be the set of vertices that vertex Vi points to (successors). Then the page
+rank score of vertex V can be defined as (Page et al. 1999):
+i
+54
+
+ L wt V i ,V j 
+SV i SV j (4.5)
+N Vj IN Vi V j ,V k
+Vk OUTVj
+Where:S V
+i
+ Rank / score of word / vertexVi .S Vj =rank/score of word/vertexVj , from which incoming
+link comes to word / vertexVi .N Count of number of words/vertex in word graph of sentences. 
+Damping factor (we use a fixed score for damping factor, i.e., 0.85 as used in (Mihalcea and Tarau,
+2004). In this equation the 2nd part of the equation includes the importance of words in calculation of page
+rank score of words. We normalize the page rank score in the range of [0, 10].
+4.2.3. Preparing Sentence Clusters and Ranking
+To identify the topics covered in the document we use Group average agglomerative clustering scheme
+(GAAC). By using this technique, we identify all sentence clusters in the given text collection. We
+consider each of the identified sentence cluster as a topic of the given text. This scheme is same as
+applied in section 3.5 (See Chapter 3). In the entire evaluation, we use the threshold 0.4 .
+Calculating importance of sentence clusters or topics: To calculate the weighted importance of any
+
+sentence cluster or topicC ,, i.e., W C , we calculate the sum of weighted importance of all words in
+j j
+the given sentence cluster. The calculation of the weighted importance of any sentence cluster can be
+given as:
+W C S V (4.7)
+j i
+Vi Cj
+Where, S V , represents the weight of all words in the given sentence clusterC . (See sub-section
+i j
+Vi Cj
+4.2.2., eq-4.5 to calculate the weight of words).
+Next, we calculate the percentage of weighted information of every identified sentence cluster. The
+percentage-weighted importance of any identified sentence cluster can be calculated as:
+
+ W C j 
+%W C
+j
+
+nc 
+ 100 (4.8)
+ W C 
+ j 
+ j 1 
+55
+
+ nc 
+Where, %W C , represents the percentage weight of given sentence clusterC . W C =Sum of the
+j j j
+j 1
+
+weight of all identified sentence cluster.W C = Weight of given sentence clusterC .
+j j
+4.2.4. Calculating Weighted Clustering Coefficient
+At this phase, we use weighted clustering coefficient to identify the thematic or topically important terms
+from each identified sentence cluster. We use these identified terms in the generation of the extract and
+abstract summary of the given set of document. For this we use same word graph construction scheme
+and the link weight calculation scheme, as used in sub-section-4.2.2. However, instead of using reverse
+directed word graph of sentences, we use a simple directed word graph of sentences. This can be
+explained simply through a simple example. Suppose we have an ordered word pair W1 W2 . In reverse
+directed word graph of texts we add directed link from W2 to W1 , but in simple directed graph, we
+add the directed link from W1 to W2 .
+Calculating weighted clustering coefficient:We use the weighted directed graph to calculate the
+weighted clustering coefficient. In this vein, we maintain the properties of weighted clustering
+coefficients on directed graph (as described in (Saramaki et al. 2005)).
+~
+ The value of the weighted clustering coefficient of any node i i.e. C V 0,1 .
+i
+ In this case, the number of triangles at its node determines its clustering property. In the weighted
+case, clustering should be determined by some weighted characteristic of triangles.
+ For each triangle all three edges should be taken into account.
+ For each triangle, the weighted characteristic should be invariant to permutation of weight.
+ When any of the triangle approaches zero, the weighted characteristic of that triangle should
+likewise approaches zero. When vertex Vi participates in the maximum number 1 K V
+i
+ K V
+i
+ 1 of
+2
+triangles, where each edge weight is maximal, the weighted clustering coefficient should also be
+~
+maximal i.e. C V 1. To achieve the weighted clustering coefficient (Saramaki et al. 2005),
+i
+replaces e V (See equation-4.1) by the sum of triangle intensities.
+i
+Now weighted clustering coefficient of any node Vi can be defined as:
+1
+C ~ V 2 W ~ V,V W ~ V ,V W ~ V ,V 3
+i K V
+i
+ K V
+i
+ 1 
+Vj,Vk
+
+i j j k k i 
+
+(4.9)
+56
+
+Where,
+
+W ~ V,V WV i ,V j (4.10)
+i j W
+
+WV,V Link weight of link from nodes V to nodeV (see equation-3.4).
+i j i j
+In these equations W is the maximum of all edge s weight in the given graph. The normalization
+used in above equation and use of sum of triangle intensities fulfil the conditions given in(Saramaki et al.
+2005).
+4.2.5. Ranking Sentences inside Every Sentence Cluster
+To rank the sentences in every sentence cluster, we use the weighted clustering coefficient of words in
+sentences. We add the weighted clustering coefficient score of words to calculate the weight of the
+sentence. We finally rank the sentences in descending order of their weight. The scheme to calculate the
+weight of sentences can be given as:
+~
+Wt S C V (4.11)
+r i
+Vi Sr
+~
+Where, Wt S
+r
+ =weight of rth sentence Sr in the given sentence cluster. C V
+i
+ = Sum of weight of all
+Vi Sr
+words (node / vertex) which exist in the given sentenceSr and obtained by using a weighted clustering
+coefficient (see sub-section 4.2.4., equation-4.9).
+Next, we rank the sentences of the given sentence cluster in descending order of their weight.
+4.2.6. Generating Extract Summary
+To generate the extract summary, we select single top ranked sentence(s) from every identified sentence
+cluster and arrange them according to the rank of their parent sentence cluster (see sub-section 4.2.3.,to
+rank the identified sentence clusters).
+If, numbers of sentence clusters are few, then we use the percentage weight of every sentence cluster
+to fix the number of required top sentences, which are to be extracted from every sentence cluster.
+
+#sentC %W C #Req_Sent (4.12)
+j j
+57
+
+Where, #sent C represent the number of sentences to be selected from the sentence cluster C %W C
+j j j
+= percentage weight of the given sentence clusterC . (See sub-section 4.2.3., to calculate the percentage
+j
+
+weight of any given sentence clusters).#sent C is the nearest higher integer value obtained by the right
+j
+side of the equation.
+NOTE: if the length of the sentence is more than 40 words, then we discard it and pick the next highest
+ranked sentence from the same sentence cluster.
+4.2.7. Generating abstract summary
+The process of generation of abstract summary is nearly same as applied by the single document
+summarization system (see, chapter-3). The only difference is:, we use weighted clustering coefficient of
+words as vertex constraints in the vertex constraint shortest path. The entire procedure is given below:
+Generating abstract summary: We use vertex constrained shortest path based technique to extract top
+abstract sentence(s) from every identified sentence cluster. The detailed steps are given below:
+1. FOR every identified sentence cluster (See sub-section 4.2.3), we apply the following procedures:
+i. Preparing directed word graph of text: We use a weighted directed word graph of text to
+calculate the vertex constraint shortest paths. The main aim behind such a graph is to maintain the
+flow of information similar to that in main (parent) document.
+ii. Calculating path length: we believe that similar nodes (tightly joined or node pairs having a
+higher importance score), will have less path length. Thus, to calculate the path length we take the
+
+inverse of edge weight. To calculate the link weight, i.e., L V ,V , we apply the same
+wt i j
+procedure as used in equation-4.4. We use this path length in the calculation of vertex constrained
+
+shortest paths. The path length of the path from V to V i.e., Path_lenV,V can be given as:
+i j i j
+ 1
+Path_lenV i ,V j (4.13)
+L V ,V
+wt i j
+iii. Applying vertex constrained shortest path based scheme: We store all weighted clustering
+coefficient score of nodes/vertices and sort them in descending order of their score. Finally, we
+select top 30% of highest score nodes and consider them as set of specified vertices . Next, we
+apply vertex constraint shortest paths based scheme and calculate the vertex constrained shortest
+58
+
+paths, which pass through at least 20% of top ranked vertices present in the set of specified
+vertices . These identified paths are served as abstract sentences.
+iv. Ranking paths: We rank all identified paths in descending order of the score, calculated by
+adding all weighted clustering coefficient score , present in the path (abstract sentence).
+v. Sentence correctness: To maintain the sentence correctness, we remove the abstract sentences
+from a ranked list of sentences, which ends with any stopwords. We also remove abstract
+sentences whose sizes are more than 40 words.
+2. End FOR.
+3. Rank all identified sentence clusters in descending order of their weight (See sub-section 4.2.3). Next,
+select top ranked abstract sentence from each sentence cluster and put them according to the order of
+related ranked sentence clusters.
+4. Finally to get the summary of n words, we select first n words from collection of sentences.
+4.3 Algorithmic Steps for Generating Extract and Abstract Multi-document
+Summarization
+INPUT: ASCII text document.
+OUTPUT: Required number of extracted sentences as summary. We truncate the final output to meet the
+required number of words.
+ALGORITHMIC STEPS:
+Step 1. Apply input cleaning (see sub-section-4.2.1.).
+Step 2. Calculate the importance/weight of every distinct word of the entire text collection (See sub-section-
+4.2.2.).
+Step 3. Identify all sentence clusters from the given collection and rank every identified sentence cluster in
+descending order of their importance / score (see sub-section 4.2.3.).
+Step 4. For each identified sentence cluster, If the number of sentences in the given cluster is more than two,
+then do the following:
+a. Calculate the weighted clustering coefficients of informative words of every identified sentence
+cluster (See sub-section 4.2.4.).
+Step 5. Generating Extract Summary: Apply sentence extraction scheme, to produce the required number
+of sentences (See sub-section4.2.6.).
+59
+
+Step 6. Generate abstract summary: Use directed word graph of text and vertex constrained shortest path
+based technique to generate abstract sentences in every identified topic. Next, rank the sentences in
+every identified topic and remove incorrect sentences. Finally, extract top abstract sentence(s) from
+every identified sentence cluster and order them according to the importance of the identified
+sentence cluster in descending order. Select top n words and present it as extract summary. (See
+sub-section 4.2.7 for detail).
+4.4. Evaluation
+We have done two different experiments. In the first experiment we compare our devised system (i.e.,
+extract and abstract summarizer) with state-of-the-art supervised and unsupervised systems. In the second
+experiment, we test the effect of weighted clustering coefficient. The details of dataset, evaluation metrics
+and results are given below.
+Details of dataset: We use DUC2002 and DUC2004 data sets to evaluate our devised system. DUC
+dataset is an open benchmark data sets from Document Understanding Conference (DUC) for generic
+automatic summarization. Table 4.1 gives a brief description of the dataset.
+Table 4.1: Details of DUC 2002, DUC-2004 dataset
+DUC2002 DUC2004
+number of document collections 59 50
+number of documents in each collection 10 10
+data source TREC TDT
+summary length 200 words 665bytes
+Evaluation metric: We use ROUGE toolkit (version 1.5.5) to measure the summarization performance.
+To properly evaluate the summary we use ROUGE-1, ROUGE-2, ROUGE-SU and ROUGE-L based
+measures. The rest of the details and package are available at (Lin and Hovy, 2003).
+4.4.1. Experiment-1
+In this experiment we empirically compare our devised system s (i.e., extract summarizer and abstract
+summarizer s) performance with the published results of (Wang et al. 2009). The details of system
+description used in experimental evaluation of (Wang et al. 2009), is described below:
+60
+
+Systems used in evaluation. We use the published results of the following most widely used document
+summarization methods as the baseline systems to compare with our devised system. (1) Random: The
+method selects sentences randomly for each document collection (2) Centroid: The method applies
+MEAD algorithm (Radev et al. 2004) to extract sentences according to the following three parameters:
+centroid value, positional value, and first-sentence overlap. (3) LexPageRank: The method first constructs
+a sentence connectivity graph based on cosine similarity and then selects important sentences based on
+the concept of eigenvector centrality (Erkan and Radev, 2004). (4) LSA: The method performs latent
+semantic analysis on terms by sentences matrix to select sentences having the greatest combined weights
+across all important topics (Gong and Liu, 2001). (5) NMF: The method performs non-negative matrix
+factorization (NMF) on terms by sentences matrix and then ranks the sentences by their weighted scores
+(Lee and Seung, 2001). (6) KM: The method performs K-means algorithm on terms by sentences matrix
+to cluster the sentences and then chooses the centroids for each sentence cluster. (7) FGB: The FGB
+method is proposed in (Liu et al. 2009). (8) The published results of BSTM method (Wang et al. 2009).
+Results: Results are given in Table 4.2 and Table 4.3. Table 4.2 contains the evaluation results on the
+DUC-2002 dataset.Table 4.3 contains the evaluation results on the DUC-2004 dataset. The highest
+evaluation score related to every ROUGE evaluation metric is presented by using a bold font. From
+experimental results (as, given in Table 4.2 and Table 4.3), it is clear that our devised system performs
+better than all unsupervised systems and better/comparable with a supervised system like BSTM (Wang et
+al. 2009).
+Table 4.2: Evaluation results on DUC-2002 dataset
+Systems ROUGE-1 ROUGE-2 ROUGE-L ROUGE-SU
+DUC Best 0.49869 0.25229 0.46803 0.28406
+Random 0.38475 0.11692 0.37218 0.18057
+Centroid 0.45379 0.19181 0.43237 0.23629
+LexPageRank 0.47963 0.22949 0.44332 0.26198
+LSA 0.43078 0.15022 0.40507 0.20226
+NMF 0.44587 0.16280 0.41513 0.21687
+KM 0.43156 0.15135 0.40376 0.20144
+FGB 0.48507 0.24103 0.45080 0.26860
+BSTM 0.48812 0.24571 0.45516 0.27018
+Our System (extract) 0.52726 0.25215 0.47472 0.29042
+Our system(Abstract) 0.55190 0.25621 0.49751 0.30246
+61
+
+Table 4.3: Evaluation results on DUC-2004 dataset
+Systems ROUGE-1 ROUGE-2 ROUGE-L ROUGE-SU
+DUC Best 0.38224 0.09216 0.38687 0.13233
+Random 0.31865 0.06377 0.34521 0.11779
+Centroid 0.36728 0.07379 0.36182 0.12511
+LexPageRank 0.37842 0.08572 0.37531 0.13097
+LSA 0.34145 0.06538 0.34973 0.11946
+NMF 0.36747 0.07261 0.36749 0.12918
+KM 0.34872 0.06937 0.35882 0.12115
+FGB 0.38724 0.08115 0.38423 0.12957
+BSTM 0.39065 0.09010 0.38799 0.13218
+Our System (Extract) 0.41563 0.093017 0.39032 0.13846
+Our system (Abstract) 0.43757 0.098097 0.40990 0.14719
+Extract Vs Abstract summarizer:From the above result, it is clear that abstract summarizer performs
+better than Extract summarization.
+4.4.2 Experiment-2
+In addition to the overall comparison of the devised system with other systems, we also investigate the
+effect of the weighted clustering coefficient and Effect of Selection of count of important vertices for
+abstract Summarization.
+4.4.2.1 Justifying the use of weighted clustering coefficient
+We use this experiment to justify the use of weighted clustering coefficient for ranking the sentences in
+every identified sentence cluster. For this we make simple changes and use unweighted clustering
+coefficient as given in equation 4.1 in place of equation 4.9 (see sub-section 4.2.4.) and run the entire
+system. The comparative results (i.e., with a weighted clustering coefficient and with unweighted
+clustering coefficient) with DUC-2002 and DUC-2004 dataset are given in Table 4.4 and in Table 4.5
+respectively. The results given in Table 4.4 and Table 4.5, clearly indicates the benefits of using weighted
+clustering coefficient.
+Table 4.4:Testing Features of Devised System by Using DUC-2002 dataset
+Systems ROUGE-1 ROUGE-2 ROUGE-L ROUGE-SU
+Unweighted Clustering 0.4368 0.1523 0.4107 0.2051
+coefficient +Extract Summary
+Unweighted Clustering 0.4604 0.1605 0.4329 0.2161
+coefficient +Abstarct Summary
+62
+
+Table 4.5:Testing Features of Devised System by Using DUC-2004 dataset
+Systems ROUGE-1 ROUGE-2 ROUGE-L ROUGE-SU
+Unweighted Clustering 0.3448 0.0659 0.3532 0.1206
+coefficient +Extract Summary
+Unweighted Clustering 0.3655 0.0698 0.3744 0.1278
+coefficient +Abstract Summary
+4.4.2.2 Effect of Selection of count of important vertices for abstract Summarization
+The selection of a large number of vertices as a constraint in the vertex constrained shortest path based
+scheme, badly affects the performance of the system. Similarly, the selection of very low number of
+vertices for vertex constrained shortest path based scheme, results in the poor performance of the system.
+To test the effect of selection of number of vertices for vertex constrained shortest path based scheme, we
+have designed few experimental settings, named as: Case-1 , Case-2 , Case-3 , Case-4 and Case-
+5 . For example, in the Case-1 : we select top 10% of highest score nodes / vertices as a constraint in
+the vertex constrained shortest path based scheme (See Sub-section 4.2.7). Similarly, in Case-2, we select
+top 20% of highest score nodes / vertices, in Case-3, we select top 30% of highest score nodes / vertices
+(ideal case, as used in the devised system), in Case-4, we select top 40% of highest score nodes / vertices
+and in (5) in Case-5, we select top 50% of highest score nodes / vertices. The rest of the calculation
+process is same as used in the Sub-section 4.2.7. The results are given in Table 4.6
+Table 4.6: Effect of Selection of count of important vertices for abstract Summarization (DUC-2002
+dataset)
+Systems ROUGE-1 ROUGE-2 ROUGE-L ROUGE-SU
+Case-1 0.46001 0.22097 0.43102 0.26001
+Case-2 0.51032 0.23618 0.46170 0.28001
+Case-3 0.55190 0.25621 0.49751 0.30246
+Case-4 0.50032 0.23009 0.46981 0.28819
+Case-5 0.46012 0.22871 0.43429 0.25981
+Table 4.7:Effect of Selection of count of important vertices for abstract Summarization (DUC-2004
+dataset)
+Systems ROUGE-1 ROUGE-2 ROUGE-L ROUGE-SU
+Case-1 0.36001 0.07781 0.36810 0.13309
+Case-2 0.39091 0.08701 0.37901 0.13612
+Case-3 0.43757 0.09809 0.40990 0.14719
+Case-4 0.38901 0.08012 0.37081 0.13305
+Case-5 0.36120 0.07653 0.36528 0.13007
+63
+
+Analysis: From the results given in, Table 4.6 and Table 4.7, it is clear that, at Case-3 , when we select
+top 30% of highest score nodes / vertices in the vertex constrained shortest path based scheme, the system
+shows the best performance. However, with the increase and decrease in the percentage of nodes /
+vertices in the vertex constrained shortest path based scheme, decreases the performance of the system.
+4.4.3 Time complexity and related issue
+The running time of the devised system depends upon the running time of the following key techniques:
+1. GAAC (Similar to the used in section 3.5, and in sub-section 4.2.3): We use the binary heap to
+
+On2logn
+implement the GAAC algorithm, and the time complexity of the system is , where, n 
+is the total number of nodes/words. (However, it is possible to improve it). We use the Weka
+based class implementation for GAAC4with a slight change for node re-use, to get the node
+overlapping based GAAC.
+2. Calculating normalized pointwise mutual information score (used in sub-section-4.2.2):As
+discussed earlier, in a traditional system having 2GB RAM and 2.2 GHz dual core processor, the
+devised system calculates the normalized pointwise mutual information score of 7000 distinct
+bigrams.
+3. Weighted clustering coefficient (used in section 4.2.4): After finalizing the weight of nodes and
+
+edges in the graph the time complexity of the system is: Ov d2 , where, v is the total number
+of nodes/unique-words (after removal of stopwords) in the graph and d is the maximum degree
+of nodes.
+4. Vertex constrained shortest path (used in section 4.2.7): Similar to discussed in sub-section
+3.10.4, we use directed word graph of text, Dijkstra'sshortest path algorithm and integer linear
+programming (ILP) with given set of vertex as vertex constraints . The time complexity of the
+
+system is: Okv2logv , where, v is the total number of nodes/unique-words (after removal of
+stopwords) in the given sentence cluster and k is the number of nodes, used as set of vertex
+constraints .
+4http://grepcode.com/file/repo1.maven.org/maven2/nz.ac.waikato.cms.weka/weka-
+dev/3.7.5/weka/clusterers/HierarchicalClusterer.java
+64
+
+Note: From the above discussion and the overall algorithm (used for extract and abstract summarization),
+it is clear that, the devised system can be used for both online and offline applications. Even, offline
+computation of some parts of the LUCENE based indexing also a plus point for the system, using
+DBpedia like huge document collection.
+4.5 Chapter Conclusion and Future Work
+In this chapter, we present an effective way to handle the terms having different level of importance and
+noisy terms. We also introduce the use of weighted clustering coefficient of terms in the identification of
+topically and thematically important terms in a given document. Finally, we use the topically and
+thematically important terms in extract and abstract summarization. Additionally, we limit the use of
+linguistic resources to include only stopwords, stemmers and punctuation marks. We also use vertex
+constrained shortest path based sentence abstraction for abstract summarization (same as used in Chapter
+3, single document summarization).The experimental results show that our devised system performs
+better than unsupervised systems and better/comparable with supervised systems of this area.
+Techniques Applied: In this application we, basically integrate the importance of words (see sub-section-
+1.1.4, for requirement of integration of the importance of the words with text mining technique) with
+clustering coefficients and introduced the use of weighted clustering coefficients in multi-document
+summarization and sentence abstraction for abstract multi-document summarization (see sub-section
+1.1.6).
+65
+
+66

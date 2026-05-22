@@ -1,0 +1,543 @@
+65
+CHAPTER 5
+SERVICE ORIENTED ONTOLOGY BASED DATA
+FEDERATION WITH QUALITY OF SERVICE
+(SOODF-QoS)
+5.1 INTRODUCTION AND BACKGROUND
+In the context of data integration especially while providing access
+to large amounts of data from alternative sources and conveying alternative
+query answers to users, data quality is an important property increasingly
+required by end-users with the enormous growth of data, the users are more
+concerned about the quality of data. In the case of data integration, which
+becomes more complex due to the integration of data from multiple sources
+with different qualities, this problem looms large. Owing to the great number
+and high diversity of data sources and autonomy, it is important to have a fine
+knowledge of their quality to be taken into account during data integration.
+Assuring the quality of the data conveyed to users, which is closely related to
+the success of data integration system, is an important problem.
+Quality of data (QoD) is a multidimensional, complex concept.
+Some of the significant quality dimensions are given below.
+
+66
+i) Data Completeness
+Data completeness concerns the degree to which all the data
+relevant to an application domain are recorded in an information system
+(Scannapieco et al 2004, Madnick et al 2009). It expresses that every fact of
+the real world is represented in the information system.
+ii) Data Uniqueness
+Data uniqueness states that two or more values which are coming
+from two different data sources do not conflict with each other (Scannapieco
+et al 2004, Madnick et al 2009).
+iii) Data Consistency
+Data consistency expresses the degree to which a set of data
+satisfies a set of integrity constraints. Data is said to be consistent if it satisfies
+certain constraints (Scannapieco et al 2004, Madnick et al 2009). The most
+common constraints check for null values, key uniqueness and functional
+dependencies.
+v) Data Freshness
+Data Freshness introduces the idea of how old the data is and
+addresses the following concerns: Is it fresh enough with respect to the user
+expectations? Has a given data source the more recent data? Is the extracted
+data stale? (Scannapieco et al 2004, Madnick et al 2009)
+
+67
+v) Data Accuracy
+Data accuracy is concerned with the correctness and precision with
+which real world data of interest to an application domain is represented in an
+information system (Scannapieco 2004). It introduces the idea of how precise,
+valid and error free data is.
+The existing methods tend to improve the quality of the end users 
+data by selecting best quality data sources at the time of federation and by
+choosing best query plan (Naumann et al 2004) and by using quality metadata
+of data sources (Motro &Anokhin 2006). However, the problem of data
+quality in data federation environment is complex. The data quality of each
+data source is not rich since they are autonomously developed and also
+because they have a varying data quality. The data sources do not provide
+metadata with quality to the integration system for making decision during
+data conflict. The extension of existing data model is expensive and also not
+measurable. Hence, in order to ensure data quality of data sources, benchmark
+data set is required. The bench mark data is not available for all domains.
+Therefore, additional approaches are needed to ensure the quality of the data
+provided to the users. In order to mitigate above issues, Service Oriented
+Ontology Based Data Federation with Quality of Service (SOODF-QoS)
+approach has been proposed in this Chapter. The main objective of SOODF-
+QoS is to improve the precision and completeness of the end users data.
+The key contributions of this study are explicitly stated below:
+1. SOODF-QoS approach has been proposed and implemented
+for e-Shopping application
+
+68
+2. In ontology based data federation, the duplicate record of
+resultant data set has been detected and removed using two
+methods namely, the Record linkage and the Markov Logic
+Networks (MLNs)
+3. T h e incompleteness of end users data is detected and
+resolved, which in turn, end to improve the precision of the
+end users data in data federation.
+4. T he precision of traditional data federation, Record linkage
+and MLNs for duplicate detection have been calculated and
+compared.
+5. The precision of traditional data federation and SOODF-QOS
+approach have also been calculated and compared.
+5.2 SOODF-QoS APPROACH
+The output of the SOODF-C in Chapter three is taken as the input
+for this Chapter. The SOODF-QoS approach is shown in Figure 5.1.
+The duplicates are detected for the output data set of the ontology
+based data federation using records linkage method and Markov Logic
+Networks (MLNs). The exact duplicates are removed and distinct records and
+incomplete records are taken as input. The incompleteness is detected and
+resolved using different types of completeness such as source completeness,
+tuple completeness and attributes completeness. The complete output data set
+is displayed to the end users. If there is any incompleteness, then it is notified
+to the respective data sources for better quality data in futuristic data
+federation.
+
+69
+Output from Query
+processing
+Duplicate Detection
+Incompleteness detection and
+resolution
+Decision making and
+Notification
+Output Data Set with
+QoS
+Figure 5.1 SOODF-QoS Approach
+5.2.1 Standardization
+The standardization process is essential for data integrating from
+heterogeneous data sources. The same data from different data sources have a
+different format. For instance, consider a database with attribute name
+represented as first_name, middle_name and last_name and another database
+name attribute represented as first_name and last_name. In such cases, the
+standardization is important to retrieve the data. First_name, Last_name in
+name attribute in source database1 should be merged as first_name in the
+target database.
+
+70
+5.2.2 Duplicate Detection Using Record Linkage Method
+After standardization, the record linkage method has been used to
+find the duplicate records from various heterogeneous databases. The
+probabilistic record linkage method has been used to find duplicate records
+from different data sources. It involves the calculations of linkage weights
+estimated, given all the observed agreements and disagreements of the data
+values of the matched variables. This approach takes into account a wider
+range of potential identifiers, computing weights for each identifier based on
+its estimated ability to correctly identify a matched or a non-matched records
+and using these weights to calculate the probability that two given records
+refer to the same entity. The Jaro-Winkler distance (Cohen et al 2003,
+Winkler 2004) is a measure to find similarity between two strings. The Jaro
+distance dj of two given strings S1 and S2 is calculated using Equation (5.1).
+(5.1)
+where m is the number of matching characters and t is half the number of
+transpositions.
+Two characters from S1 and S2 are considered to match only when
+they are the same and not farther than is calculated using the following
+Equation (5.2).
+(5.2)
+
+71
+Jaro Winkler distance uses a prefix scale P which gives more
+favorable ratings to strings that match from the beginning for a set prefix
+length (cid:400). Given two strings S2 and S1, their Jaro Winkle distance dw is
+calculated by using Equation (5.3).
+dw = dj + ((cid:400) P (1 - dj)) (5.3)
+where: dj is the Jaro distance for strings S1 and S2;(cid:400) is the length of common
+prefix at the start of the string up to a maximum of 4 characters P is a constant
+scaling factor for how much the score is adjusted upwards for having common
+prefixes. P should not exceed 0.25, else the distance becomes larger than
+1.The standard value for this constant in Winkler's work is P=0.1. The record
+linkage method is used and duplicate records are identified and grouped. The
+exact duplicates are eliminated. The unique and incomplete records are passed
+to incompleteness detection and resolution.
+5.2.3 Duplicate Detection Using Markov Logic Networks (MLNs)
+a) Introduction to Markov Logic Networks
+A Markov network (Singla & Domingos 2006) is a model for the
+joint distribution of a set of variables X = (X , X , , X ) (cid:559) X. The joint
+1 2 n
+distribution consists of an undirected graph G and a set of potential functions
+The joint distribution represented by a markov network is given in
+k.
+Equation (5.4).
+(cid:4510)
+(5.4)
+(cid:2869)
+(cid:1842)((cid:1850) (cid:3404) (cid:1876)) = (cid:3027)(cid:962)(cid:3038)(cid:1486)(cid:3038)(cid:3435)(cid:1876) {(cid:3038)} (cid:3439)
+Where x is the state of the kth of different groups. Z is the partition function.
+{k}
+The Z is defined in Equation (5.5).
+Z= (5.5)
+(cid:963)(cid:3051)(cid:2880)(cid:3025)(cid:962)(cid:3051)(cid:2880)(cid:3025)(cid:1486)(cid:3038)(cid:4666)(cid:1876) {(cid:3038)} )
+
+72
+Markov networks are represented as log-linear models that are each
+different group are replaced by an exponential weighted sum of features of the
+state. It is represented in Equation (5.6).
+1
+(cid:1842)((cid:1850) (cid:3404) (cid:1876)) = (cid:1857)(cid:1876)(cid:1868)(cid:3438)(cid:3)(cid:3533)(cid:1875)(cid:3037) (cid:1858)(cid:3037)((cid:1876))(cid:3442)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(5.6)
+(cid:1852) (cid:3037)
+where w is the weight of the binary features that is and f(x) is the
+j j
+real-valued function of the state, f
+j
+(x) (cid:559) {0, 1}.The f
+(cid:1486)
+ir(cid:3038)st
+(cid:4666) (cid:1876)
+o{r(cid:3038)d}e
+)
+r logic contains
+knowledge base, which consists of set of sentences or formula in first order
+logic. First order logic has a set of hard constraints and MLN is used to soften
+these hard constraints.
+A Markov logic network (MLN) S is a set of pairs(F, w), where F
+i i i
+is a formula in first order logic and w is a real number(Singla & Domingos
+i
+2006) Finite set of constants C = { c , c , c } together with S, it defines
+1 2 |C|
+a Markov network M as follows:
+S,C
+1. M consist of one binary node for each possible groundings
+S,C
+of each predicate appearing in S. If the ground predicate is
+true then the value of the node is 1 and 0 otherwise.
+2. M contains one feature for each possible grounding of each
+S,C
+formula F in S. If the ground formula is true then the weight
+i
+of the feature is the w associated with F in S.
+i i
+From definition 1 and Equation (5.3) and (5.6), the probability
+distribution over possible worlds x specified by the Markov network M is
+S,C
+shown in Equation (5.7).
+
+73
+(cid:3007)
+1
+(cid:1842)((cid:1850) (cid:3404) (cid:1876)) = (cid:1857)(cid:1876)(cid:1868)(cid:4684)(cid:3)(cid:3533)(cid:1875)(cid:3036) (cid:1866)(cid:3036)((cid:1876))(cid:4685)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(5.7)
+(cid:1852) (cid:3036)(cid:2880)(cid:2869)
+where F is the number formulas in the MLN and n(x) is the number of true
+i
+groundings of F in x. As the formula weight increases, an MLN increasingly
+i
+resembles a purely logical knowledge base.
+In the SOODF-DF, the MLN formulas are function free and domain
+closed. The groundings of a formula are formed by replacing its variable with
+constants. Let x be the vector of truth values of the evidence atoms, and y the
+truth values of the query atoms. From Equation (5.4), the partial derivative of
+the conditional log-likelihood with respect to the weight of the ith clause is
+shown in Equation (5.8).
+(cid:2034) (cid:1877)
+log(cid:1842)(cid:3050)(cid:3)( (cid:3415) (cid:1876)) = (cid:1866)(cid:3036)(cid:3)((cid:1876)(cid:481)(cid:1877)) (cid:3398)(cid:3)(cid:1831)(cid:3050)[(cid:1866)(cid:3036)((cid:1876)(cid:481)(cid:1877))](cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(5.8)
+(cid:2034)(cid:1875)(cid:3036)(cid:1876)
+Where n(x,y) is the number of true groundings of the ith clause in the data and
+i
+E [n(x,y)] is the clause s expected true groundings.
+w i
+b. Duplicate Detection using MLN
+The MLNs are used to find records in a data set that refer to the
+same entity across different data sources and to group the similar records as a
+single group (Singla & Domingos 2006). The duplicate detection process
+consist of three steps, namely i)Conversion to binary relation ii) Field
+comparison and iii) weight learning and inference
+i) Conversion to Binary Relation
+In this conversion process, the resultant records from different data
+sources are converted to binary relations. For instance, consider
+
+74
+CUSTOMER (name, phoneno, email, addr) relation that is converted into
+binary relations as Hasname(addr, name), Hasphone(addr, phone) and
+Hasemail(addr,email).
+ii) Field Comparison
+The next step in duplicate detection is field comparison where
+binary relations are used. Considering a binary relation HasWord (field,
+word), this is set as true if the fields of all binary relation of retrieved results
+have the same word. The predicate and reverse predicate equivalence are
+represented in Equation (5.9).
+(5.9)
+(cid:3910)x1,x2,y1,y2(cid:3)HasWord(x1,y1)(cid:3)(cid:5065)(cid:3)HasWord(cid:3)x2,y2)(cid:3)(cid:5065)(cid:3)(cid:3)y1(cid:3) (cid:3404) (cid:3)y2(cid:3) (cid:1436) (cid:3)(cid:3)(cid:3)x1(cid:3) (cid:3404) (cid:3)x2
+A subset of field comparison using binary relation is shown below
+Hasname(name,address) Hasname1(cust_name,cust_addr)
+addr=cust_addr name=cust_name1
+(cid:1512) (cid:1512)(cid:3)
+(cid:1436)
+This implies that, if the word customer address is the same, then the
+name of the customer is also most likely to be same.
+iii) Weight Learning and Inference
+The algorithm for duplicate detection is as follows:
+Algorithm for duplicate detection using MLNs
+Input : Binary relations of the records from different databases.
+Output : Record groups based on similarities
+
+75
+Begin
+Step 1 : Initialize binary relations weights as zero for all records.
+Step 2 : Repeat steps 3 to 7 for all records of binary relations
+Step 3 : If the respective binary relations of different data sources match,
+then set flag as true else mark false
+Step 4 : If the flag is true, then assign weight, otherwise assign zero.
+Step 5 : Sum up all the binary relations weight for a particular entity.
+Step 6 : If the sum is equal to one, then it is a duplicate record. Go to step 9
+Step 7 : If sum is greater than or equal to the threshold value then it is a
+duplicate record with conflict values. Go to step 9
+Step 8 : If the sum is less than the threshold value, then it is a distinct
+record. Go to step 9
+Step 9 : If it is duplicate records or duplicate records with conflicts, then
+group those records into one group, otherwise form separate
+groups for each distinct record.
+End.
+Generally, the threshold value is fixed as 0.7.The exact duplicates
+within the group are eliminated. The unique records and records with conflict
+values are passed to incompleteness detection and resolution service.
+
+76
+5.2.4 Incompleteness Detection and Resolution
+Completeness concerns the degree to which all data relevant to an
+application domain are recorded in the data source. The incompleteness is
+resolved using different types of completeness measures such as source
+completeness, tuple completeness and attribute completeness. The source
+completeness is measured using the Equation (5.10).
+Number(cid:3)of(cid:3)Records(cid:3)Retrieved(cid:3)from(cid:3)(cid:3)Source
+Source(cid:3)Completeness =(cid:3)
+T otal(cid:3)Nu mber (cid:3)of(cid:3)Rec ords(cid:3)R etrieve d (5.10)
+Tuple completeness is measured by using the Equation (5.11).
+(cid:3)(cid:3)Number(cid:3)of(cid:3)Attributes(cid:3)Available(cid:3)in(cid:3)Tuple(cid:3)
+Tuple(cid:3)Completeness =
+To tal(cid:3)Num ber(cid:3)o f(cid:3)Attrib utes(cid:3)R equire d (5.11)
+Attribute completeness is measured using the Equation (5.12).
+Number(cid:3)of(cid:3)Non(cid:3)Null(cid:3)Values(cid:3)in(cid:3)Attribute(cid:3)
+Attribute(cid:3)Completeness =
+To tal(cid:3)Nu mber(cid:3)o f(cid:3)Value s(cid:3)in(cid:3)th e (cid:3) A t t r i b u (t5e.12)
+The matched records are analyzed and completeness measures are
+obtained. The following resolutions have been made to achieve completeness.
+Resolution 1 : If the values of the attribute within the cluster match
+exactly, then they are copied to the resultant set without
+any modification.
+
+77
+Resolution 2 : If a single or few values among the compared records have
+same attribute values within the cluster, then the record
+with the highest tuple completeness value is chosen and
+copied to the resultant set.
+Resolution 3 : If a single or few values among the compared records have
+same attribute values and same tuple completeness within
+the cluster, the record with highest attribute completeness
+is chosen and copied to the resultant set.
+Resolution 4 : If two attributes with contradicting values and the same
+tuple completeness and attribute completeness within the
+cluster, then the record with highest source completeness
+values is chosen and copied to resultant set.
+The resolutions are passed to the decision making and notification
+service.
+5.2.5 Notification Service
+The notification service periodically notifies about incompleteness
+to the respective data sources through messages in order to improve the data
+quality in the data sources.
+5.3 RESULTS AND DISCUSSION
+E-shopping application has been selected for experimentation that
+was described in Chapter two. The accuracy, completeness checking,
+resolution module, decision and notification services have been implemented
+by using JSP.
+
+78
+5.3.1 Resultant Set
+For instance, consider an example query, select model_name,
+product_desc, brand, price from the products table. The result is obtained
+from the e-shopping data sources for laptop store. The result as nine records
+and each record is given a record identifier to identify it uniquely. Each record
+has a model name, the processor description, the brand name and the price of
+the laptop as shown in Table 5.1.
+Table 5.1 Resultant data set retrieved from three data source
+RID MODEL PROCESSOR BRAND PRICE
+Pavilion G6-2313AX APU Quad Core A10,6GB Hewlet
+1 35200
+Packard
+2 Pavilion G6-2005AX APU Quad Core A8,4GB,500GB,Win7 HP 31990
+3 Pavilion G5-2300BT APU Quad Core A10,6GB,1TB,DOS HP 32000
+4 Pavilion G6-2301AX APU Quad Core A8,4GB,400GB HP 33000
+5 Pavilion G6-2103TU APU Quad Core A10,6GB,1TB,DOS HP 38990
+6 Pavilion G6-2005AX APU Quad Core A8,4GB,500GB,Win7 hp 31990
+7 Pavilion G6-2313AX APU Quad Core A10,6GB,1TB,DOS HP 38200
+8 Pavilion G6-2301AX APU Quad Core A8,4GB,500GB,Win8 hp 33000
+9 Pavilion G6-2103TU i5,4GB,500GB,Win7 hp 38990
+5.3.2 Duplicate Detection using Record Linkage Method
+The records in Table 5.1 are clustered using record linkage method
+shown in Table 5.2. For example, records 1 and 7 are the same but are
+retrieved from different data sources.
+
+79
+Table 5.2 Record clustering using Record Linkage Method
+Cluster Cluster Cluster Cluster Cluster
+Name of the cluster
+1 2 3 4 5
+Record Grouping 1,7 2,6 3 4,8 5,9
+5.3.3 Duplicate Detection using MLN Method
+Based on the duplicated detection algorithm using MLN method,
+the records are grouped and as shown in Table 5.3.
+Table 5.3 Record Clustering using MLN method
+Name of the cluster C1 C2 C3 C4 C5 C6 C7
+Record Grouping 1,7 2 6 3 4,8 5 9
+After deduplication and incompleteness resolution, the resultant
+data set is displayed to the user as shown in Table 5.4
+Table 5.4 Resultant data set with QoS
+MODEL PROCESSOR BRAND PRICE
+Pavilion G6-2313AX APU Quad Core A10,6GB1TB,DOS Hewlet 35200
+Packard
+Pavilion G6-2005AX APU Quad Core A8,4GB,500GB,Win7 HP 31990
+Pavilion G5-2300BT APU Quad Core A10,6GB,1TB,DOS HP 32000
+Pavilion G6-2301AX APU Quad Core A8,4GB,500GB,Win8 HP 33000
+Pavilion G6-2103TU APU Quad Core A10,6GB,1TB,DOS HP 38990
+
+80
+5.3.4 Precision of Duplicate Detection
+The performance of duplicate detection is measured via precision,
+which is calculated using formula shown in Equation (5.13). The precision of
+Record Linkage method and SOODF-QoS approach for duplicate detection
+have also been calculated and are shown in Table 5.5. The SOODF-QoS
+approach uses both record linkage and MLN for duplicate detection.
+Number(cid:3)of(cid:3)Correctly(cid:3)Identi(cid:976)ied(cid:3)Duplicate(cid:3)Records
+Precision =(cid:3)
+Numb er(cid:3)of(cid:3)I denti(cid:976)i ed(cid:3)Dup licate (cid:3)Record s (5.13)
+Table 5.5 Precision of Duplicate Detection
+Number of Duplicates detected by Duplicates detected
+Number of correctly SOODF-QoS by Record linkage
+Records Identified
+No of identified % of No of identified % of
+Retrieved Duplicate
+Records Duplicate Records precision Duplicate Records precision
+100 023 023 100 030 76.66
+352 065 067 97.01 089 73.03
+460 080 089 91.01 120 66.66
+570 110 123 89.43 170 64.70
+656 146 165 88.48 240 58.33
+730 198 234 84.61 343 57.72
+889 260 324 80.24 503 51.68
+The precision of SOODF-QoS and Record linkage (Cohen et al
+2003) is compared. It shows that the SOODF-QoS approach out performs the
+Record linkage method. Table 5.5 concludes that the recall of SOODF-QoS
+approach has been improved by 26% when compared to the Record linkage
+approach as SOODF-QoS resolves the duplicate values and NULL values
+effectively when compared to the Record linkage method.
+
+81
+5.3.5 Recall of Duplicate Detection
+The performance of duplicate detection is measured via recall. The
+recall is calculated using formula shown in Equation (5.14). The recall
+comparison for the proposed SOODF-QoS and Record Linkage approach
+(Cohen et al 2003) for duplicate detection is shown in Table 5.6.
+Recall
+Number(cid:3)of(cid:3)Identi(cid:976)ied(cid:3)Duplicate(cid:3)Records
+= (cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(5.14)
+Number(cid:3)of(cid:3)True(cid:3)Duplicate(cid:3)records
+Table 5.6 Recall of Duplicate Detection
+Total Number of Duplicates detected by Duplicates detected
+Number of True SOODF-QoS by Record linkage
+Records Duplicate Number of identified % of No of identified % of
+records Duplicate Records Recall Duplicate Records Recall
+1500 023 19 82.60 15 65.21
+3000 065 55 84.61 43 66.15
+4500 080 71 88.75 56 70.00
+6000 110 101 91.81 81 73.63
+9500 146 138 94.52 111 76.02
+11000 198 190 95.95 166 83.83
+12000 260 251 96.53 220 84.61
+Table 5.6 concludes that the recall of duplicate detection in
+SOODF-QoS has been improved by 16% when compared to the recall
+obtained in the Record Linkage method. Thus, the Record linkage resolves
+only the typographical mistakes. On the other hand, the MLNs check the
+values of the field.
+5.3.6 F-Measure for Duplicate Detection
+The F-measure is calculated using the formula shown in Equation
+(5.15). The F-measure comparison for the proposed SOODF-QoS and the
+Record Linkage approach for duplicate detection are shown in Table 5.7.
+
+82
+(cid:884)(cid:3)(cid:3400)(cid:3)Precision(cid:3)(cid:3400)(cid:3)Recall(cid:3)
+(cid:9)(cid:3398) Measure =(cid:3) (cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(5.15)
+Precision(cid:3)(cid:3397)(cid:3)Recall
+Table 5.7 F-measure of Duplicate Detection
+F-measure for SOODF- F-measure for Record
+S.No
+QoS Linkage method
+1 90.47 70.47
+2 90.38 69.41
+3 89.86 68.28
+4 90.60 68.87
+5 91.40 66.01
+6 89.92 68.36
+7 87.63 64.16
+From Table 5.7, it can be concluded that there is an intrinsic
+tradeoff between precision and recall.
+5.3.7 Precision of Data Federation
+The precision has been calculated for the proposed SOODF-QoS,
+and Fusionplex: resolution of data inconsistencies in the integration of
+heterogeneous information sources approach (Motro & Anokhin 2006). The
+combination of 20 simple query sets, aggregated function query: 20 query sets
+and sub query: 20 query sets are taken for calculation. The experiment results
+indicate that the precision of SOODF-QoS has been improved by 12% when
+compared to the Fusionplex approache. This is due to deduplication and
+completeness measures, as shown in Figure 5.2.
+
+83
+100
+90
+80
+70
+60
+50
+0 200 400 600 800 1000
+Figure 5.2 Precision of Data Federation
+5.3.8 Recall of Data Federation
+The proposed experimental setup involves a comparison of two
+different systems namely, the proposed SOODF-QoS and the Fusionplex
+approach. The recall of the above-said approaches are calculated and
+compared in Figure 5.3.
+Figure 5.3 Recall of Data Federation
+)%(
+noisicerP
+Fusionplex Approach
+SOODF-QoS Approach
+Number of tuples retrieved
+100
+90
+80
+70
+60
+50
+40
+0 2000 4000 6000 8000 10000
+)%
+(
+llaceR
+Fusionplex
+Approach
+SOODF-QoS
+Approach
+Number of Records
+
+84
+The result shows that the quality improvement for end users data
+has not affected the performance of the data federation system.
+5.4 CONCLUSION
+The SOODF-QoS approach has been successfully implemented and
+demonstrated for ontology based data integration with quality of service. The
+following conclusions can be derived by using SOODF-QoS approach.
+1. The SOODF-QoS approach has been proposed and
+implemented.
+2. It addresses well known and important, yet frequently ignored
+aspect of data quality such as completeness in data federation.
+3. The duplicate detection has been implemented using Jaro
+Winkler and MLNs approach.
+4. The incompleteness has been detected and resolved
+effectively.
+5. The results offer a solution to the problem by ensuring the
+quality of the results before providing it to the user of the
+federation. Further, this method notifies the data source
+owners about the inadequate quality of the data in the case of
+poor data quality, which serve to enhance the quality of the
+data source.
+In this Chapter, the precision of the end users data has been
+improved by removing duplicates and incompleteness of the data. Further, the
+data precision has been improved by resolving data conflicts among the
+records from different heterogeneous data sources as described in Chapter six.

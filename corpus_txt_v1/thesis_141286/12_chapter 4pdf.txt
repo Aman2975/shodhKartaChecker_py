@@ -1,0 +1,346 @@
+46
+CHAPTER 4
+REMOTE MONITORING CONCEPTS IN LabVIEW
+4.1 MERITS OF LabVIEW SOFTWARE
+Programmers develop software applications every day in order to
+increase efficiency and productivity in various situations. LabVIEW (Laboratory
+Virtual Instrument Engineering Workbench), as a programming language, is a
+powerful tool that can be used to help achieve these goals. LabVIEW is a
+graphically-based programming language developed by National Instruments. Its
+graphical nature makes it ideal for test and measurement (T&M), automation,
+instrument control, data acquisition, and data analysis applications (Swain et al
+2003; Teng et al 2000). This results in significant productivity improvements
+over conventional programming languages.
+LabVIEW is a programming environment in which one can create
+programs with graphics. Other programming languages such as C++, Pascal,
+and Basic all use text in order to program while LabVIEW uses a graphical
+language called G. LabVIEW works on PCs running Microsoft Windows,
+Mac OS, Sun SPARCstations, and HP 9000/700 series workstations running
+HP-UX.
+A major reason for choosing LabVIEW for the automation and
+control is its ease of use as well as its connectivity. LabVIEW has built in
+functions that simplify communication over a network (Fang et al 2011).
+
+47
+Communication VIs allow for use of programs in networked applications
+using TCP/IP which has the following advantages over other protocols:
+ Connection of computers from multiple platforms (Windows,
+Mac, Sun, HP).
+ Communication with multiple computers simultaneously.
+ Great geographical distances can separate networks.
+These advantages can facilitate a situation where a person at the
+remote location can have a VI running on a PC passing results to an analysis
+VI in another PC, while someone observes the whole process in real time on
+some other PC.
+4.2 FRONT PANEL IN LabVIEW
+The three main parts of a LabVIEW VI are the front panel, the
+block diagram, and the sub-VI . Users can input data using the mouse and
+the keyboard as well as view results such as error warnings on the same
+screen. A main goal is to directly simulate the front panel of the instrument
+using knob, buttons, graphs, and various other controls. An icon and a
+connector can represent each individual VI. Any VI that is used within
+another VI is called a sub-VI. When a VI is used as a sub-VI, the connector is
+the mechanism used to wire data into it. The icon is used as an object in the
+block diagram of another VI.
+Figure 4.1 illustrates the front panel of a LabVIEW VI. It contains a
+knob for selecting the number of measurements per average, a control for
+selecting the measurement type, a digital indicator to display the output value,
+and a stop button. An elaborate front panel can be created without much effort
+to serve as the user interface for an application.
+
+48
+Figure 4.1 A typical front panel of LabVIEW VI
+The front panel is used to display controls and indicators for the
+user, and the block diagram contains the code for the VI. The icon, which is a
+visual representation of the VI, has connectors for program inputs and
+outputs. Programming languages such as C and BASIC use functions and
+subroutines as programming elements. LabVIEW uses the VI. The front panel
+of a VI handles the function inputs and outputs, and the code diagram
+performs the work of the VI. Multiple VIs can be used to create large scale
+applications, in fact, large scale applications may have several hundred VIs.
+A VI may be used as the user interface or as a subroutine in an application.
+User interface elements such as graphs are easily accessed, as drag-and-drop
+units in LabVIEW.
+4.3 BLOCK DIAGRAM OF LabVIEW
+Figure 4.2 depicts the block diagram, or source code, that
+accompanies the front panel in Figure 4.1. The outer rectangular structure
+represents a While loop, and the inner one is a case structure. The icon in the
+
+49
+center is a VI, or subroutine, that takes the number of measurements per
+average as input and returns the frequency value as the output. The orange
+line, or wire, represents the data being passed from the control into the VI.
+The selection for the measurement type is connected, or wired to the case
+statement to determine which case is executed. When the stop button is
+pressed, the While loop stops execution. This example demonstrates the
+graphical nature of LabVIEW and gives you the first look at the front panel,
+block diagram, and icon that make up a virtual instrument.
+Figure 4.2 Block diagram of the front panel
+LabVIEW is not an interpreted language; it is compiled behind the
+scenes by LabVIEW s execution engine. Similar to Java, the VIs are
+compiled into an executable code that LabVIEW s execution engine
+processes during runtime. Every time a change is made to a VI, LabVIEW
+constructs a wire table for the VI. This wire table identifies elements in the
+block diagram that have inputs needed for that element to run. Elements can
+be primitive operators such as addition, or more complex such as a subVI. If
+LabVIEW successfully constructs all the wire tables, you are presented a
+solid arrow indicating that the VIs can be executed. If the wire table cannot be
+created, then a broken arrow is presented for the VIs with a problem, and also
+
+50
+for each VI loaded in memory that requires that VI for execution. LabVIEW
+runs in several subsystems, which will be described throughout this book. All
+that we need to understand now is that the main execution subsystem
+compiles diagrams while you write them. This allows programmers to write
+code and test it without needing to wait for a compiling process, and
+programmers do not need to worry about execution speed because the
+language is not interpreted.
+The wire diagrams that are constructed do not define an order in
+which elements are executed. This is an important concept for advanced
+programmers to understand. LabVIEW is a dataflow-based language, which
+means that elements will be executed in a somewhat arbitrary order.
+LabVIEW does not guarantee which order a series of elements is executed in
+if they are not dependent on each other. A process called arbitrary
+interleaving is used to determine the order elements are executed in. You may
+force an order of execution by requiring that elements require output from
+another element before execution. This is a fairly common practice, and most
+programmers do not recognize that they are forcing the order of execution.
+When programming, it will become obvious that some operations must take
+place before others can. It is the programmer s responsibility to provide a
+mechanism to force the order of execution in the code design.
+4.4 REMOTE MONITORING TOOLS IN LabVIEW
+Remote area experiment and instrument control over the internet
+become very common in education. One of the emerging uses of the internet
+in engineering and education is to make the laboratory facilities available to
+the wider community (Kho et al 2002; Lita et al 2006). The internet
+developer's toolkit of LabVIEW provides access to Internet from within the
+graphical environment by using VIs and servers. This toolkit has four major
+components:
+
+51
+1. File Transfer Protocol (FTP) VIs : to store and retrieve files
+from FTP servers.
+2. E-mail VIs : to send messages with attached data files over the
+Internet.
+3. Telnet VIs : to send and receive data over the Telnet protocol.
+4. G-Web Server : to publish VIs on the WWW and to control
+VIs from any Web Browser.
+LabVIEW can be combined with the web to provide remote control
+of instruments over the Internet. It is a software tool that uses graphical
+programming to produce virtual instruments on the PC. LabVIEW has its own
+web server with built in software for internet connectivity such as TCP/IP and
+UDP functions. By opening the web browser, a Java applet interface is used
+to remotely connect to an instrument running LabVIEW at another location,
+Using PC remote software, the instrument can be controlled over the Internet.
+A client program can communicate remotely with a distant computer to
+remote control and monitor instruments and devices. LabVIEW has a
+graphical user interface that saves time and effort in programming. The
+protocol needed to transmit LabVIEW data through the Internet is called the
+TCP/IP (Transmission Control Protocol/Internet Protocol).
+The graphical user interface window controls experimental
+parameters and monitors data. To control a remote device over the Internet,
+LabVIEW uses the TCP/IP protocol. LabVIEW has TCP and UDP VIs, and
+also functions that can be used to create client and server VIs. TCP/IP is uses
+to communicate over single networks or interconnected networks. Large
+geographical distances can separate individual networks. TCP/IP routes data
+from one network to another and is available on most computers.
+
+52
+4.5 TRANSMISSION CONTROL PROTOCOL (TCP)
+TCP allows the developer to setup data communication between
+virtual instruments on a network using internet protocol addresses and port
+numbers. TCP sets up an end to end connection between the two
+communicating parties over which the data is sent. For each message sent, the
+receiver has to know the length of the package sent in order to use the correct
+number of bytes in determining the message that was sent. With the ability to
+send and receive messages of varying lengths, one can develop various
+complicated methods for the transfer of data with the use of state machines.
+TCP can be used with any protocol that is built with TCP as its base like http,
+ftp etc. It enables the developer to set up communications between clients
+where the clients can negotiate on the data to be transferred and how it will
+be transferred.
+Advantages:
+1. Variable length messages allows clients to negotiate the
+transfer of information
+2. Data that is transferred is buffered by receiver
+3. Servers can be built where desired
+Disadvantage:
+1. Can be complicated to setup
+This method of data transfer can be used for most kinds of data.
+With a little extra knowledge one can be able to set up interesting
+communication models between applications.
+
+53
+TCP ensures reliable transmission across the Internet. The
+datagram is retransmitted until there is an acknowledgement received. TCP/IP
+is built into Windows and UNIX and LabVIEW requires no additional set-up.
+With the Apple Mac operating system, LabVIEW requires that .Open
+Transport. is included in Mac OS 7.5 or later. TCP is a connection based
+protocol. Sites must establish a connection before transferring data. Multiple
+and simultaneous connections can be made using TCP. A connection is made
+by seeking a specified address to establish a connection or to wait for an
+incoming connection. The address and port number at that address must be
+specified.
+A number between 0 and 65,535 represents the port. Where there is
+more than one port at a given address with different numbers, this represents
+more than one service. UNIX reserves port numbers up to 1024 for privileged
+applications. In LabVIEW, the .TCP open Connection. function established a
+connection with a specified address and port. When the connection is
+successful, the function returns a network connection .refnum. that uniquely
+identifies the connection. Subsequent VI calls can use this .refnum. as a
+reference to this address and port.
+4.5.1 Waiting for an Incoming Connection in TCP
+The .TCP Listen. function creates a .listener. and .wait. for an
+accepted TCP connection at a specified port. If the connection is successful,
+the VI returns a connection .refnum. which references the address and the port
+number of the remote TCP client. The .TCP Create Listener. function creates
+a listener and uses .TCP Wait on Listener. function to listen for and accept
+new connections. The .TCP Close Connection. function closes the listener to
+finish waiting on a new connection. It is not possible to read or write to a
+listener. When a connection is established the .TCP Write. function or .TCP
+Read. function is used to read and write data to the remote application. The
+
+54
+.TCP Close Connection. function terminates the connection to the remote
+application. TCP is used for reliable data transmission. UDP is used for
+higher performance but this does not ensure reliable data transmission.
+4.5.2 Creating a TCP Client
+The .TCP Open Connection. function opens a connection to the
+server where the Internet address of the server and the port number for the
+server are specified. The address identifies the computer on the network. The
+remote port identifies a communication channel on the computer that the
+server uses to listen for communication requests. The port must be specified
+so that the server can use this port for communication. The .TCP Write.
+Function is used to send a message to the server. The .TCP Read. function
+reads a message from the server but the number of bytes to be read must be
+specified. The .TCP Close. function closes the connection to the server.
+4.5.3 Creating a TCP Server
+The .TCP Listen. function is used to wait for a connection. The
+port, which is the same port as that of the client is attempting to access, must
+be specified. Once a connection is established a .TCP Read. function is used
+to read from that port to retrieve the message. The .TCP Write. function is
+used to return data in a form that the client accepts which is the number of
+bytes specified by the client to read. The .TCP Close. function is used to close
+the connection. If there is a server or client crash, the network application
+must be able to handle time outs and errors. To allow for this each client VI
+function has a timeout. When there is a failure, the client continues to try and
+establish a connection and eventually reports an error. The client can shut
+down the application.
+
+55
+4.5.4 Implementation of TCP/IP
+A typical model of a sender-receiver implementation of TCP/IP in
+LabVIEW is shown in the Figure 4.3 and Figure 4.4.
+Figure 4.3 VI writes to a port of a specified IP
+Figure 4.4 VI reads to a port of a specified IP
+
+56
+4.6 LabVIEW REMOTE PANELS
+A standard feature of LabVIEW is its remote panels. A user can
+quickly and easily publish the front panel of a LabVIEW program for use on a
+standard web browser. Once published, any user on the web with the proper
+permissions can access and control an application from a PC with LabVIEW
+installed. An application to control a device in the household such as a
+washing machine can be run locally using LabVIEW were the device is
+connected to the computer through a standard interface. LabVIEW can be
+interfaced with devices in the outside world using the Universal Serial Bus
+(USB), the General Purpose Interface Bus (GPIB) or Data Acquisition
+Hardware (DAQ) which is a serial or parallel interface board connecting
+external devices to the host computer (Reske et al 2002).
+The client can be any computer running a web browser and
+connected to the Internet. Once connected, the client computer can log onto
+the remote computer, which is the server and observe the LabVIEW front
+panel on the local PC. An application of LabVIEW remote monitoring is set
+up at the Swiss Federal Institute of Technology. Mechanical engineering
+students are able to watch in a classroom as the professor uses a laptop
+computer to control a remote mechanical system. Visual feedback is provided
+using video conferencing software. Both video and LabVIEW servers run in
+parallel, independent of the local host computer.
+4.6.1 Enabling Remote Panels
+To set up an application to work remotely with LabVIEW, a VI
+must be loaded into LabVIEW memory and the web publishing tool option in
+the tools menu is used to setup a window for interactively creating and
+publishing the remote application. Selecting Start Web Server Button
+activates the built in LabVIEW webserver. The front panel images can then
+
+57
+be published and controlled from the Internet. When the web server is
+activated, the html document has to be created and saved so that it can be
+accessed remotely. Document Title.htm is saved into a LabVIEW folder
+called .www.. This is done using a .SAVE to DISK. option. .Remote Panels.
+Html documents are saved in this folder so that the server can find them.
+Once saved a new panel called .Document.html. pops up with a message box
+containing the URL address of the enabled LabVIEW application. By clicking
+.OK. in the document URL window and then .DONE. in the web .Publishing
+Tool. window, the application is ready to be accessed by remote clients. The
+remote client types in the http address in URL box to show the route to the
+remote computer .www. folder. The remote panel will pop up right away once
+the address of the remote panel is accessed.
+4.6.2 Client Operation
+The free LabVIEW run-time engine must be installed on the client
+computer to operate a LabVIEW program using remote panels. The
+LabVIEW front panel appears in the browser when the viewer logs in with the
+appropriate URL address. To request control of the site the user must .right
+click. on the panel and select .Request Control.. When another user has
+control, the message displayed is .Waiting for Control. otherwise the message
+displayed is .Control Granted.. Once the user has been granted control, all
+icons and controls will be active and running the LabVIEW program as if the
+application is running on the local client desktop. By right clicking and
+selecting .Release Control., the client can relinquishes control of the remote
+system.
+4.6.3 Remote Panel Connection Manager
+Remote Panel Connection Manager is a tool to manage client traffic
+to a specific front panel. This window logs all network traffic and displays a
+
+58
+graph with the network throughput for visible VIs and specific VIs. Clients
+can also be disconnected using this tool.
+4.6.4 Web Server Configuration
+The NI License Information window is accessed by the .Remote
+Panel Connection. manager and displays a list of clients denied by the server.
+This depends on the maximum number of clients allowed by the licence. The
+window displays the time, date, computer name and IP address of every
+connection denied by the LabVIEW web server. There is a configuration tool
+called .webserver. within .tools: options. Menu in LabVIEW. This tool can be
+used to enable or disable the LabVIEW webserver.
+The tool can specify a port to use for http normally port 80 and
+enable or disable the log file. The tool can also set the webserver time-out,
+which has a default of 60secs, and specify the LabVIEW webserver root
+directory. The .Web server: Visible VIs. tool is accessed from the tools menu
+in LabVIEW. This specifies the VIs that will be visible for remote viewing
+and the control time limit for each VI. The control time limit is defaulted to
+300secs and this is the time limit the client has to continue to monitor and
+access the remote site.
+Figures 4.5 and 4.6 explains the configuration of web publishing
+tool from the front panel of the LabVIEW software. The various steps
+involved in the development of web pages for the client operation from any
+remote location using the www is explained the figures.
+
+59
+Figure 4.5 Configuration of web publishing tool in front panel
+Figure 4.6 Selecting the title of web page in web publishing tool from
+front panel of LabVIEW
+
+60
+4.6.5 Application Security
+The "Web Server Browser Access" tool is located in the "Tools:
+Options" menu in LabVIEW. This configures the browser to allow viewing
+and controlling, allow viewing only or to deny the client access completely.
+These options can be applied to a specific computer name or IP address.
+A VI can prompt for a user name and password and look up access times in a
+database to determine whether to allow access to the remote panel. For visual
+feedback, an IP Camera can be used to monitor the appliance or application
+system. The remote panel is only a visual model of a theoretical system. An
+IP camera can send back video or images, which can be published on the
+server. Live images can be embedded into an actual front panel. The image
+can be placed on a webpage using LabVIEW or a separate webpage can be set
+up to display the image. By embedding live images into a LabVIEW front
+panel, the computer can be an .image hosting server., but this will slow down
+program execution. Live webcam or IP camera images can be embedded on a
+webpage with the LabVIEW program front panel and image side by side.
+LabVIEW remote panels are used exclusively in the academia. In engineering
+and science, remote laboratories are set up to bring the classroom to the home.
+Students can access a remote laboratory over a broadband connection.
+4.7 CONCLUSION
+In this chapter, the remote monitoring concepts in LabVIEW
+software are discussed.

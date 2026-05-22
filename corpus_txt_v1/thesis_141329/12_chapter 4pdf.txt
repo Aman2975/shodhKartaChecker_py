@@ -1,0 +1,631 @@
+57
+CHAPTER 4
+FILTER-BASED ADDRESS AUTOCONFIGURATION
+PROTOCOL (FAACP)
+4.1 INTRODUCTION
+An efficient stateful autoconfiguration method with minimum
+resource consumption was discussed in the previous chapter. The namely
+SAACP, is a stateful scheme, especially applicable in resource constrained
+environments. This scheme was designed for multi-interface node
+architectures and hence had undergone mutation for its adaptability with
+current technologies. The allocator selection algorithm selected the allocator
+based on weightage that depends on its performance parameters. Even though
+SAACP scheme assures service availability and continuity, the address
+acquisition delay and control overhead caused during autoconfiguration are
+not satisfactory.
+Generally a hybrid autoconfiguration scheme outperforms stateful
+schemes by allocating addresses in less time. Moreover, the DAD using
+selected agents generate less overhead compared with the synchronization
+overhead of stateful schemes. But the complexity in agent selection and the
+resource consumption of storing the stateful information for DAD process in
+existing schemes make it inconvenient for integration with in the network.
+A hierarchical agent selection and DAD proposed by Syed et al (2011) called
+SAAMAN was proved beneficial in overcoming the complexity of agent
+
+58
+selection and another appreciable scheme FAP (Natalia et al 2013) addresses
+the issues with compact stateful information. But these schemes were not able
+to fulfill the complete requirements of the autoconfiguration protocols and
+often compromised on its performance. The FAP scheme has not utilized any
+technique to verify the uniqueness of an address that is assigned to a node.
+This scheme faces the address leakage issue as it does not have any address
+recovery mechanism. Hence, when the address space range reaches high, the
+performance of the scheme is decreased dramatically. The SAAMAN scheme
+uses the DDS servers to check the duplication of the allocated addresses. This
+scheme consumes high memory space for storing stateful information and has
+complex structures for the functioning of the protocol. Addressing the
+problems in the existing schemes, the Filter-based Address Autoconfiguration
+Protocol (FAACP) for duplicate address detection and recovery scheme is
+presented in this chapter.
+4.2 PROPOSED WORK
+The FAACP is a hybrid autoconfiguration scheme. It uses a
+hierarchical grid structured architecture and an instantaneous agent selection
+algorithm for DAD. It assumes that each node knows its geographic position
+and uses geographic forwarding scheme to route the packets. The FAACP
+scheme is a distributed solution as it does not use any centralized database to
+store IP addresses of the nodes. This technique exploits sequence filters to
+represent IP addresses in a compact manner. Initially, temporary addresses are
+allocated to the nodes with which the permanent address chosen is checked
+for duplicates. The technique uses three simple rules to designate a few nodes
+as Unique Address Verification (UAV) agents. These nodes are responsible
+for allocating and maintaining conflict-free, permanent IP addresses in the
+network. Every node chooses a random IP address and forwards it to the UAV
+agents. The UAV agents verify the constructed UAV-Table and then allocate
+
+59
+a conflict-free IP address to the node. The proposed address retrieval scheme
+recovers both lost IP addresses and memory spaces simultaneously. Network
+merging and partitioning are well handled with the grid architecture. The
+working of FAACP is explained through a flowchart given in Figure 4.1.
+Start
+Define the grid architecture in network
+Retrieve information on geographic positions
+and communicate using geographic forwarding
+technique
+Temporary address assignment
+Tentative address selection
+UAV Agent selections for DAD
+Conflict Choose alternate address
+detected?
+Yes
+No
+Assigning unique permanent address
+Employ memory management scheme
+Stop
+Figure 4.1 Flowchart of FAACP scheme
+
+60
+4.3 SYSTEM DESIGN
+The FAACP scheme makes use of a geographic forwarding scheme
+to employ routing of packets among nodes. It uses Global Positioning System
+(GPS) to obtain a node s position such as altitude, latitude, and longitude.
+According to this scheme, the network topology is divided into many
+hierarchical grid structures. The structure of the network is organized as a grid
+and represented as sectors labelled S1, S2 S64 as shown in Figure 4.2. The
+Sector-1 square is the smallest unit of the grid. Four Sector-1 squares form
+Sector-2 squares and again four Sector-2 squares form Sector-3 squares and
+so on. The procedure for constructing the grid (Syed et al 2010) is given
+below:
+Figure 4.2 System design
+
+61
+Every Sector-x square (where x(cid:149)1) comprises of four sectors of (x-1)
+squares, and each Sector-x square is a basic part of incredible sector of (x+i)
+squares, (where, i=1, 2, 3 n). If the grid is constructed according to the
+procedure stated above, then a Sector-x square (ie., lower left coordinates)
+will take the form of p.2x-1, q.2x-1 (Where p and q are integers). The S1, S2,
+S3 S64 represents the Sector-1 squares. S1, S2, S9, and S10 jointly form
+Sector-2 squares and so on. The hierarchical sectors and its components are
+represented in Table 4.1 to Table 4.4.
+Table 4.1 Sector-1 square components
+Sector-1 Square Components
+S1 Nil
+S2 Nil
+S3 Nil
+: :
+S64 Nil
+Table 4.2 Sector-2 square components
+Sector-2 Sector-2
+Components Components
+Square Square
+A S1, S2, S9, S10 I S33, S34, S41, S42
+B S3, S4, S11, S12 J S35, S36, S43, S44
+C S5, S6, S13, S14 K S37, S38, S45, S46
+D S7, S8, S15, S16 L S39, S40, S47, S48
+E S17, S18, S25, S26 M S49, S50, S57, S58
+F S19, S20, S27, S28 N S51, S52, S59, S60
+G S21, S22, S29, S30 O S53, S54, S61, S62
+H S23, S24, S31, S32 P S55, S56, S63, S64
+
+62
+Table 4.3 Sector-3 square components
+Sector-3 Square Components
+(cid:75) A, B, E, F
+(cid:80) C, D, G, H
+(cid:86) I, J, M, N
+(cid:90) K, L, O, P
+Table 4.4 Sector-4 square components
+Sector-4 Square Components
+(cid:92) (cid:75) , (cid:80) ,(cid:86),(cid:90)
+Every node maintains a Position Information Table (PIT) shown in
+Figure 4.3 that contains the neighbor node s IP address, position, velocity,
+and timestamp of the recently received HELLO packet. Every node
+periodically forwards HELLO packets to their neighbors to intimate their
+existence with essential information like IP address and position details. On
+receiving HELLO packets from neighbors, each node enters corresponding
+node information in its PIT.
+Velocity of
+Neighboring Neighboring Timestamp of
+neighboring node s
+node s IP address node s position HELLO packet
+movement
+Figure 4.3 Format of PIT
+
+63
+4.4 FILTER-BASED ADDRESS SPACE MANAGEMENT
+The Sequence filters compress stateful information based on the
+address sequence. The address spaces of nodes are represented in a compact
+manner in the form of sequence filters as shown in Figure 4.4. The sequence
+filters are deterministic and it does not construct any false-positives or false-
+negatives. Hence the address space representation using sequence filters is
+reliable and effectively handles DAD. The size of the sequence filter depends
+on the size of address space and address size. The sequence filter employed
+for IPv4 and IPv6 varies in size because of the variation in address size.
+2001:d b8::1 to 2001:db8::ffff
+Network Prefix Available addresses
+Figure 4.4 Sequence filter
+In a sequence filter, the suffix of every address is represented by a
+single bit. It is determined by the position of the bit in the filter. If the bit
+value is set to 0, it represents that the address being unassigned and if the bit
+is set to 1, it represents the address being assigned. So if the bit value is set to
+1, the request for the particular IP address allocation will be negatively
+acknowledged. Figure 4.5 shows an example of inserting the assigned address
+2001:db8::2 in the sequence filter by setting the value of the host s bit
+concerned as 1.
+
+64
+Figure 4.5 Address insertion in sequence filter
+Before allocating an address to a node, the availability of addresses
+can be obtained by using sequence filters. By using filters, a node can become
+aware of partitions by verifying the hash value of its filter with other
+neighboring node filters. Hence partitioning and merging can also be detected
+accurately by filters with low control overhead.
+4.5 DUPLICATE ADDRESS DETECTION (DAD) USING UAV
+AGENTS
+The UAV agents are responsible for detecting the duplicate IP
+addresses in the network. UAV agents are selected based on two parameters,
+namely selected IP address and predetermined grid hierarchy. Consider n1
+and n2 representing two nodes in the network. To select UAV agents, the
+FAACP employs three rules as follows:
+Rule-1: For a sector square, n1 can be elected as a UAV agent whose IP
+address is the smallest but higher than the IP address, of n2 for which a UAV
+agent is elected.
+Rule-2: For a sector square, n2 can be elected as a UAV agent whose IP
+address is the absolutely smallest in that sector.
+
+65
+Rule-3: For a sector square, n1 can be elected as its own UAV agent.
+In Figure 4.6 illustrates the above mentioned rules. In Figure 4.6 (a)
+the UAV agent is to be selected for the duplication detection of node IP
+address 2001:db8::4. It has three neighbors, namely 2001:db8::8,
+2001:db8::5, 2001:db8::2. So initially, Rule-1 is applied in this scenario and
+node with IP address 2001:db8::5 is elected as a UAV agent as the node has
+smaller IP address compared to 2001:db8::8, and higher compared to the node
+IP address (2001:db8::4). Though IP address 2001:db8::2 is small, it cannot
+be elected as UAV agent, since it is less than node IP address, which violates
+Rule-1. In Figure 4.6 (b), UAV agent is selected for duplication detection of
+node IP address 2001:db8::22. At first, Rule-1 applies in this scenario, but it
+will not be satisfied for the UAV agent selection. Therefore, Rule-2 is applied
+and the IP address 2001:db8::12 is elected as UAV agent, which is the
+absolute smallest IP address. In Figure 4.6 (c), the sector contains only one
+node hence Rule-3 is applied and the node itself is selected as UAV agent.
+A.( aR) ule 1 B.( bR)u le 2 (c)
+Figure 4.6 Rules for selecting UAV agent
+Assigning a node as UAV agent does not require any
+pre-agreement. To offer a distributed IP address management service, every
+node maintains a UAV-Table. The UAV-table contains the IP address and
+
+66
+sector position of the nodes for which it acts as a UAV agent. In this scheme,
+HELLO packets and Notification messages (Notify) are used for selecting
+UAV agents. As the technique uses geographic forwarding scheme, every
+node in the sector forwards its information to other neighboring nodes. So,
+while triggering Sector-x UAV algorithm, the network has the capability to
+set up Sector-(x+1) UAVs. As Sector-1 is the smallest Sector square in the
+grid structure and nodes within it have the mutual transmission range, and
+each node knows the other ones with periodic HELLO packets.
+Figure 4.7 shows the Sector-2 square-D which constitutes S7, S8,
+S15 and S16 Sector-1 squares. The S8 has only node A present in it, therefore
+it will not receive any HELLO packets. So after the time interval T , node A is
+n
+elected as UAV agent for itself. Similarly, based on the rules explained in the
+above section, nodes B, C, and D are selected as UAV agents in S7, S15, and
+S16 respectively. The HELLO packets from its neighbors are used for the
+selection of UAVs and subsequently the IP addresses of the nodes are updated
+in the corresponding UAV-Tables.
+Figure 4.7 Example for UAV agent selection and updation
+The format of UAV-Table for node M is shown in Figure 4.8. The
+first field represents the Node ID, the second field represents the IP address of
+
+67
+the node, the third field records the IP addresses of the UAV agents in the
+network and the fourth field indicates the position of the UAVs in the sector.
+Node s IP UAV- IP
+Node-ID Position
+Address Addresses
+2001:db8::5 S15,
+2001:db8::19 S16,
+M 2001:db8::12
+2001:db8::15 S8
+2001:db8::47 S7
+Figure 4.8 Example of a UAV-table
+After time interval t, every node in Sector-2 square forwards Notify
+messages to all its neighbors. It includes the IP address, position and time of
+the last received Notify message. Based on received Notify messages, each
+UAV agent modifies the UAV-Table. For example, consider Notify messages
+of node A. When node A forwards Notify message to node C, it compares its
+IP address with its neighbor node M and finds that the suitable node to
+become UAV agent is node C. Then, it forwards Notify message to node C.
+On receiving Notify message, it updates its UAV-Table with the changes.
+Now, node A transmits Notify message to node C. While receiving the Notify
+message, the node checks the IP addresses of its neighbors and finds itself to
+be suitable to act as UAV agent. Therefore, it drops the Notify message and
+updates its UAV-table. Since, there is no node other than node A in S7, node
+A remains as the UAV agent even after receiving Notify message. A similar
+operation was performed in each and every sector and UAV agents were
+selected and updated.
+
+68
+4.6 IP ADDRESS ALLOCATION
+There are two types of addresses allocated in the scheme. Initially,
+a temporary address is allocated and used for configuring the permanent
+address of the node. Both of the address allocations are explained in the
+section given below:
+4.6.1 Temporary IP Address Allocation
+The temporary IP addresses are used as the source address by the
+nodes for transmitting Probe packets in the network. These packets are useful
+to allocate successful conflict-free address in the node. Generally the
+temporary IP addresses are in the range between 1 and 2048, then temporary
+addresses of the Sector-1 square are defined to have addresses from 1 to 32
+and Sector-2 square from 33 to 64 and so on. Thus, this temporary address
+allocation strategy lessens the IP address conflicts to a great extent. Different
+Sectors have different ranges of IP address, but sometimes two or more new
+nodes may select the same IP address, that results in IP address conflicts,
+every node runs a DAD algorithm in order to avoid these address conflicts.
+The temporary IP address allocation is done as follows:
+(cid:120) When a node enters the network, it first recognizes its position
+through GPS, and then measures the Sector-1 square in which
+it resides.
+(cid:120) Every node collects the information about the neighboring
+nodes within its Sector-1 square using HELLO packets
+(cid:120) The node chooses a random temporary IP address from the
+temporary IP address range reserved for its Sector-1 squares
+and monitors the conflicts.
+
+69
+(cid:120) For assuring a conflict-free temporary IP address, the node
+runs DAD algorithm. If it receives a Positive
+Acknowledgement (PACK), it configures the IP address as its
+temporary IP address and starts the permanent IP address
+allocation strategy.
+(cid:120) If the node receives Negative Acknowledgement (NACK), it
+gives up the selected IP address and chooses another random
+IP address from the temporary IP address group and repeat the
+DAD algorithm. This process is repeated until the node
+obtains a conflict-free temporary IP address.
+4.6.2 Permanent IP Address Allocation
+In this scheme, the permanent IP address allocation strategy is well
+designed for achieving scalability. Even though a disjoint IP address range is
+assigned for every sector, after a long time there can be an issue as the
+number of the newly joining node may exceed predefined IP addresses in
+Sector squares. In that case the newly joining nodes may have to use the IP
+addresses that are already in use. To overcome this situation, the permanent IP
+address allocation strategy is designed. According to this strategy, once a
+node obtains a temporary IP address, it immediately selects a permanent IP
+address. Then, it transmits a Probe packet to all its UAV agents.
+The Probe packet comprises of selected permanent IP address,
+temporary IP address and position in a grid structure. After transmitting a
+Probe packet, the node starts timer T . By receiving the Probe packet,
+ACK
+UAV agents observe the address space for address conflicts. If any UAV
+agent discovers an IP address conflict, it immediately transmits NACK
+message to the corresponding node. On receiving NACK message, the node
+selects another permanent IP address and repeats the same process. If a node
+
+70
+does not receive any response from the UAV agents even after the expiration
+of T , then it is considered as a positive response and it chooses the same IP
+ACK
+address as the permanent IP address. Initially, the node transmits Probe
+packet only to UAV agents in neighboring Sector-1 squares and then it is
+transmitted to other higher sector squares. When an address conflict is
+identified at Sector-1 squares, there is no need for retransmitting the Probe
+packets to other Sector (x+1) squares.
+4.7 ADDRESS RETRIEVAL SCHEME
+Every UAV agent is assigned with sufficient addressing space
+based on the type of application and network. The allocated addressing spaces
+are disjoint to one another. Though the address blocks are separated, it
+becomes more space restricted after many address configurations. Consider
+UAV1 and UAV2 as the two UAV agents. Each UAV agent upholds four
+parameters, namely initial lower limit of the addressing space (L), present
+I
+lower limit of the addressing space (L ), initial upper limit of the addressing
+P
+space (U), and present upper limit of the addressing space (U ). When the
+I P
+UAV1 present lower limit reaches present upper limit (L = U ), the UAV
+P P
+agent will not have enough addressing space to offer and maintain new
+addresses. Therefore, UAV1 immediately disseminates recovery request (Re-
+REQ) packet in the network. Re-REQ comprises of parameters like L, L , U,
+I P I
+and U .
+P
+UAV agents that receive a Re-REQ packet will trigger their
+recovery process. Thus, the recovery processes of UAV agents are
+accomplished at the same time. At the end of dissemination of Re-REQ
+packets, every node receives many Re-REQ packets. However, a node does
+not have to reply to all the recovery packets it has received, rather, it has to
+reply only to the Re-REQ packet that follows the following rule:
+
+71
+Rule-4: If the node s own address belongs to the range [L, L ] of the
+I P
+parameters in Re-REQ packet, then it should reply to that corresponding Re-
+REQ packet.
+If a node satisfies Rule-4, then it sends a reply (Re-REP) to the
+UAV1 agent indicating that the node is still alive. Based on the received
+Re-REP packets, UAV1agent constructs a list of non-existent nodes. In some
+cases, the UAV agents may leave the network and the address spaces utilized
+by them is no longer used by any other agents. These lost address spaces can
+be recovered with the recovery process. According to this, every node
+examines each Re-REQ packet that it has received for identifying the ultimate
+recovery address spaces. Whenever UAV1 agent receives Re-REQ packet
+from UAV2 agent, it evaluates the area of intersection between UAV1 s
+ultimate recovery memory spaces [min, L (UAV1) -1] and [U (UAV1) +1,
+I P
+max], and the memory space maintained by UAV2[L (UAV2), U (UAV2)].
+I P
+After the evaluation of area of memory space intersection between two UAV
+agents (UAV1 and UAV2), the technique allows UAV1 to resume the
+recovered memory spaces.
+4.8 PERFORMANCE EVALUATION
+The performance of FAACP scheme is evaluated using
+mathematical formulations and simulations. FAACP is an extension of
+SAAMAN (Syed et al 2010) for enhanced duplicate detection and address
+recovery. FAACP is a hybrid autoconfiguration scheme implemented in a
+hierarchical network topology, which is similar to that used in SAAMAN.
+Similarly DAACP (Sonia et al 2010) is the only recent scheme which handles
+address recovery and losses. Hence the performance of the FAACP is
+compared with SAAMAN and DAACP.
+
+72
+The cost of the schemes is analyzed based on the memory used for
+storing the stateful autoconfiguration information such as allocated addresses
+and free addresses. The memory usage of the schemes (C ) for storing
+mem
+information about n node addresses (Mohammad et al 2006) is given by
+(4.1)
+The Equation (4.1) states that the memory usage of the scheme is
+dependent on the representation of stateful information. The stateful
+information stored in the existing schemes uses a 128 bit representation of
+IPv6 addresses, whereas the FAACP scheme uses 1 bit representation of the
+IP addresses using sequence filter (explained using Figure 4.3). The memory
+usage of the schemes is compared and tabulated in Table 4.5.
+Table 4.5 Memory usage of the autoconfiguration schemes
+Memory usage DAACP SAAMAN FAACP
+(n addresses) 128 x n bits 128 x n bits 128+ n bits
+4.8.1 Simulation Environment
+The FAACP scheme and two of the existing schemes such as
+DAACP and SAAMAN were implemented in the simulator for comparison
+and analysis. The AODV protocol was used as the underlying routing
+protocol. The message format used in the scheme supported the Generalized
+MANET Packet/Message Format (Clausen et al 2009) and the additional
+information (location, neighbor list, etc.) were added into the packet header
+through its type - length - value (TLV) block.
+The nodes are deployed in a coverage area of 1250 m x 1250 m,
+and the size of a Sector-1 square is assumed to be 156.25 m x 156.25 m. The
+
+73
+simulation results of the schemes were plotted with an average of 20 runs.
+The packet exchanged in the scheme such as: HELLO, Notify, Probe, PACK,
+NACK, Re-REQ and Re-REP were analyzed in the simulation. Table 4.6 lists
+the simulation parameters used in simulation.
+Table 4.6 Simulation parameters
+Simulation area 1250 m x 1250 m
+Number of nodes 50-250 (variable)
+Mobility Model Random way point
+MAC Model 802.11
+Transmission Range 250 m
+Node mobility 10 m/s -50 m/s (variable)
+Protocol FAACP, SAAMAN, DAACP
+The simulation used the same arrival and departure patterns. The
+time interval between the successive node arrivals was set as 0.2 seconds. The
+time interval between the node departures was set as 0.25 seconds. The
+arrivals and departures were simulated as independent procedures. The time
+interval between the HELLO packets was set as 3 seconds. The
+acknowledgement timer T was set to 0.15 seconds. The threshold of DAD
+ACK
+trials was set to three.
+4.8.2 Performance Metrics
+The simulation focused on the following five metrics to analyze the
+performance of the schemes.
+(cid:120) Protocol Overhead: It is defined as the total number of control
+packets flooded in the network.
+
+74
+(cid:120) Address Acquisition Delay: Address Acquisition Delay is the
+time taken for a successful address configuration and
+allocation.
+(cid:120) Successful Allocation Ratio: It is defined as the ratio of the
+number of successful addresses allocated after the duplicate
+detection to the total number of addresses requested.
+(cid:120) Packet Loss: It is the total number of control and maintenance
+packets lost during the execution of the scheme.
+(cid:120) Address reclamation: Address reclamation is the total number
+of addresses reclaimed during address space management.
+4.8.3 Simulation Results and Analysis
+The performance of the FAACP scheme was evaluated by using the
+performance metrics discussed in the previous section. The evaluations were
+done with respect to two factors: node population (from 50 to 250) and node
+mobility (from 10m/s to 50m/s).
+4.8.3.1 Impact of Node Population
+The performance metrics were compared to evaluate the
+performance of the scheme by varying the node population. The nodes were
+assumed to move with a constant speed of 10m/s.
+Protocol Overhead: The control packet exchanged for duplication detection
+and topology updates were compared and the results were plotted as shown in
+Figure 4.9. The results show that the packet exchanges of FAACP are 70.16%
+lower when compared with the DAACP. This is because of the hierarchical
+flooding method used for DAD. Moreover, since FAACP uses a hastier
+searching technique using filters, it avoids the retransmission of packets due
+
+75
+to T timeouts. In SAAMAN the retransmitted packets due to T
+ACK ACK
+timeouts incur 11.08% high overhead when the node population is between 50
+and 150. The overhead in FAACP scheme is similar to SAAMAN after 150
+nodes. This is because of the address retrieval packets used in FAACP
+scheme. From the results obtained, it can be concluded that the number of
+overhead packets exchanged by FAACP is considerably low when compared
+with the other schemes.
+Figure 4.9 Protocol overhead as a function of node population
+Address Acquisition Delay: The address acquisition delay is highly
+dependent on the number of packets exchanged, the hop limit for packet
+exchanges, the number of address entries stored in information and the
+efficiency of duplicate detection. Figure 4.10 shows that the impacts of the
+node population on address acquisition delay of the schemes. The results
+show that the DAACP scheme incurs 90.47% more address acquisition delay,
+as it uses a conditional allocator selection (even in higher hop counts) and
+numerous control packets. The DAACP scheme chooses nodes with threshold
+address buffer level, as address allocating agents. If there are no neighbor
+
+76
+nodes with threshold address buffer level, the address reclamation mechanism
+is revoked before allocation. The number of nodes undergoing address
+reclamations with 200 nodes scenario is more when compared with 250
+nodes. So the address acquisition delay is also less in 250 nodes for both the
+schemes. The SAAMAN scheme shows a 67.63% increase in address
+allocation delay when compared with FAACP scheme. This is because of the
+linear search for all the 128 bit in an address for detecting duplicates. FAACP
+scheme uses filters for enhanced duplication search by checking the single bit
+representing the address. Moreover, FAACP uses only a few control packets
+for the working of the scheme and hence the address acquisition delay is very
+less compared with DAACP and SAAMAN.
+Figure 4.10 Address acquisition delay as a function of node population
+Successful allocation ratio: The average duplicate address detection and
+successful allocations, increases with the increase in node population.
+Figure 4.11 shows the comparison of the successful allocation ratio of
+FAACP with SAAMAN and DAACP. The filter used in the FAACP performs
+efficient updating of the UAVs, thereby improving the efficiency of duplicate
+
+77
+address detection. The hierarchical duplicate detection method used in
+FAACP also improves the reliability of the searching technique, thereby
+assuring more successful allocations. Overall, FAACP scheme shows 60.77%
+and 45.85% high successful allocation ratio when compared with DAACP
+and SAAMAN respectively.
+Figure 4.11 Successful allocation ratio as a function of node population
+Packet Loss: The packet losses of the schemes were analyzed and plotted in
+Figure 4.12. The results show that the DAACP scheme suffers high packet
+loss when compared with the SAAMAN and FAACP. DAACP scheme
+incurs more address acquisition delay (Figure 4.11) because of the additional
+packets for address reclamations followed by address allocation. With 200
+nodes, the packet exchange in DAACP scheme are high and hence causes
+more packet drops when compared with 250 nodes scenario. The filters in
+FAACP scheme increase the speed of duplication detection; and therefore
+avoid the packet loss and retransmission due to T timeouts. Moreover,
+ACK
+FAACP uses a less number of control and maintenance packets, and hence the
+packet loss in FAACP scheme is 64.62% less when compared with
+
+78
+SAAMAN. To conclude, the increase in node population does not have a
+significant impact on packet loss in FAACP.
+Figure 4.12 Packet loss as a function of node population
+Address reclamations: Figure 4.13 shows the number of addresses reclaimed
+by the schemes with the increase in node population. The filter based scheme
+used in FAACP uses an efficient and simple address space management
+technique for retrieving lost address and address space memory. The DAACP
+uses an address reclaim process using specialized nodes called agent or
+ configuration nodes . In both the schemes, address recovery mechanism is
+invoked when the address space in the nodes reaches a threshold level. The
+simulation at 250 nodes show the less number of addresses being reclaimed,
+as the scenario has only a few nodes reaching the threshold level of address
+space. The address reclamation process in DAACP scheme causes more
+protocol overhead, packet losses, and address acquisition delay. The results
+show that the performance of the DAACP scheme is 56.49% lower when
+compared with the FAACP. The address reclamation process in FAACP
+scheme does not affect any other characteristic features of the protocol. The
+SAAMAN does not support address reclamation.
+
+79
+Figure 4.13 Address reclamation as a function of node population
+4.8.3.2 Impact of Node Mobility
+The simulations were conducted by varying node speed from 10m/s
+to 50m/s. The results were analyzed to study the performance of the schemes
+and assure its applicability in Vehicular Networks (VANETs), in which the
+node speed varies from 10m/s to 38.89m/s (IEEE Trial-Use standards 2006).
+The simulations were done with a node population of 50 nodes.
+Protocol Overhead: The overhead of the scheme increases as node mobility
+increases. The overhead is due to the packet losses caused by unsuccessful
+packet deliveries and retransmissions. As FAACP exchanges less control
+packets, the overhead of the scheme is low compared with DAACP and
+SAAMAN schemes. The results of the impact of node mobility on the
+overhead packets of the schemes were plotted as shown in Figure 4.14. The
+FAACP scheme induces 55.07% and 26.88% less overhead packets when
+compared with DAACP and SAAMAN schemes respectively. From the
+results obtained, it can be concluded that the increase in the node mobility
+causes a slight increase in the number of overhead packets in FAACP scheme.
+
+80
+Figure 4.14 Protocol overhead as a function of node mobility
+Address Acquisition Delay: The average address allocation delays of the
+schemes were plotted with varying node mobility as shown in Figure 4.15.
+The results show that the delay increases with increase in node speed. The
+increase in delay is due to the packet losses caused by multi-hop
+transmissions, dynamic topological changes and congestion of routing control
+packets. Even at high node mobility, the filters used in FAACP scheme
+reduce the response time taken for duplication detection and hence the
+address acquisition delay is 80.04% and 69.82% less when compared with
+DAACP and SAAMAN schemes.
+Figure 4.15 Address acquisition delay as a function of node mobility
+
+81
+Successful Allocation Ratio: The duplicate address detection and successful
+allocation decrease with the increase in the node mobility speed. The
+transmission range issues, network merging and partitioning, etc., imposed by
+node mobility result in link instability and unsuccessful packet deliveries.
+Figure 4.16 shows the comparison of the average successful allocation ratio of
+the schemes at varying node mobility speed. The hierarchical flooding and the
+filter used in FAACP scheme handle uncertainties by improving the
+efficiency of the search. So successful allocations are 64.04% and 21.43%
+higher in FAACP when compared with the DAACP and SAAMAN schemes.
+Figure 4.16 Successful allocation ratio as a function of node mobility
+Packet Loss: The hierarchical packet flooding method with the help of UAV
+agents eased handling unsuccessful packet deliveries in FAACP. The filters
+used in FAACP reduce the search and updating time during mobility. Hence
+the total packet exchanges in FAACP were comparatively less, which resulted
+in minimal packet losses. The packet losses of the schemes at varying node
+mobility were analyzed and plotted as shown in Figure 4.17. The packet
+losses in FAACP scheme were 81.89% and 1.49% less when compared with
+DAACP and SAAMAN schemes respectively. The results also indicated that
+
+82
+the packet loss in DAACP scheme was very high when compared with
+FAACP and SAAMAN. This was because of the extra control and
+maintenance packets exchanged in the scheme for initializing new agent or
+configuring node for address allocation.
+Figure 4.17 Packet Loss as a function of node mobility
+4.9 SUMMARY
+In this chapter, a filter based autoconfiguration scheme using a
+protocol called FAACP for duplicate address detection and recovery in
+MANETs was discussed. The FAACP is a hybrid autoconfiguration scheme
+that uses hierarchical grid architecture. The nodes use a geographic
+forwarding scheme to collect information about its position in the network.
+By using three rules, the scheme specialize few nodes as UAV agents. These
+nodes are responsible for allocating and maintaining conflict-free IP addresses
+in the network. The technique employs sequence filter to represent IP
+addresses in a compact manner which saves the memory for address space
+allocation and improves the efficiency of DAD. Further, the address retrieval
+mechanism used in the scheme recovers the IP addresses and memory spaces
+
+83
+simultaneously. The address retrieval mechanism for acquiring unused
+address space management reduces the address leakage issues and ensures
+scalability.
+Two existing schemes DAACP and SAAMAN were compared to
+study the performance of FAACP scheme. The mathematical formulation for
+memory usage led to the conclusion that FAACP scheme consumed very less
+memory compared with other schemes. Based on simulation the FAACP had
+proved to outperform the existing schemes. The results showed that the packet
+exchanges of FAACP were 70.16% and 10.05% lower than those of the
+DAACP and SAAMAN respectively. Hence the packet losses were also
+significantly lower in FAACP. An incredible reduction of 90.47% and
+67.63% less address allocation delay was incurred while using FAACP
+compared with the DAACP and SAAMAN schemes. The FAACP scheme
+had 60.77% and 45.85% appreciable improvement of successful allocation
+ratio compared with the other schemes. The address reclamation in FAACP
+was 56.49% better compared with DAACP schemes. The results also showed
+that FAACP scheme performed well in high node mobility; hence the scheme
+could also be used in VANET applications.

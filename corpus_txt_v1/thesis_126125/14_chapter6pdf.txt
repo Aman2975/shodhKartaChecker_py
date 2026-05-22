@@ -1,0 +1,1025 @@
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+Chapter 6
+Call Admission and Handoff Control in
+Wireless Mobile Networks
+6.1 Introduction:
+This chapter is an extension of the optimization accomplished by using
+PSO. It presents modified distributed dynamic channel allocation
+(MDDCA) algorithm with adaptive reservation scheme considering both
+originating calls and handoff calls in call admission handoff control
+scheme (CAHO). It also illustrates about the design, mechanism and
+results accomplished using MDDCA
+6.2 Call Admission Control:
+Call admission control (CAC) plays an important role in wireless
+communication networks and the development of such algorithm is
+challenging because of limited, highly variable resources and the
+mobility of users associated in such networks. CAC is a technique to
+provide QoS in a network by utilizing an effective access to the
+network resources. An admission control mechanism accepts a new
+call request provided adequate free resources are available to meet
+the requirements of the new call request without violating the QoS of
+already accepted calls. There is a tradeoff between the quality level
+137
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+perceived by the user (in terms of the call dropping probability) and
+the utilization of scarce wireless resources [174]. CAC can thus be
+termed as an optimization problem. The available spectrum in each
+cell is channelized and focuses on QoS measures. Therefore, the call
+blocking probability and the call dropping probability are the relevant
+parameters. Three CAC related problems can be identified based on
+these parameters namely MINO: Minimizing a linear objective function
+of the two probabilities, MINB: For a given number of channels,
+minimizing the new call blocking probability subject to a hard
+constraint on the handoff dropping probability and MINC: Minimizing
+the number of channels subject to hard constraints on the new and
+handoff calls blocking/dropping probabilities [174]. Channels could be
+frequencies, time slots or codes depending on the radio technology
+used. Each base station is assigned a set of channels and this
+assignment can be static or dynamic. MINO tries to minimize penalties
+associated with blocking new and handoff calls. Thus, it appeals to the
+network provider since minimizing penalties results in maximizing the
+net utility. MINB places a hard constraint on handoff call blocking
+thereby guaranteeing a particular level of QoS to already admitted
+users while trying to maximize the net utility. MINC is more of a
+network design problem where resources need to be allocated a
+priority based on traffic and mobility characteristics.
+Since dropping a call in progress is more annoying than blocking a new
+call request, handoff calls are typically given higher priority than new
+calls in access to the wireless resources. This preferential treatment of
+handoffs increases the blocking of new calls and hence degrades the
+bandwidth utilization. The most popular approach to prioritize handoff
+calls over new calls is by reserving a portion of available bandwidth in
+each cell to be used exclusively for handoffs. In general, the CAC
+138
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+schemes are categorized as deterministic and stochastic explained as
+under:
+Deterministic Call Admission Control: In this technique, the QoS
+parameters are guaranteed with almost full confidence. Typically,
+these schemes require extensive knowledge of the system parameters
+such as user mobility which is not practical, or sacrifice the scarce
+radio resources to satisfy the deterministic QoS bounds.
+Stochastic Call Admission Control: In this technique, the QoS
+parameters are guaranteed with some probabilistic confidence. By
+relaxing few of the quality measures, these schemes can achieve a
+higher utilization than deterministic approaches [175].
+Most of the CAC schemes fall in the stochastic category. The QoS of
+cellular service can be improved by making handoff successful. The
+main cause for forced call termination is the unsuccessful handoff
+request. Thus the network operator prefers the scheme that reduces
+the probability of forced call termination at the cost of an increase in
+the blocking probability of new calls. The performance of a channel
+allocation scheme is governed by the blocking probability of a new call
+request, probability of forced termination of an ongoing call, the
+number of handoff requests, delay in channel acquisition and the
+traffic pattern.
+In literature review, we observed that the researchers have used the
+channel reservation schemes to provide QoS in the wireless cellular
+networks. The channels are reserved for handoff call in the congested
+cell to achieve the low dropping rate. In some of the approaches reuse
+partitioning technique to increase the capacity of a cellular system.
+Reuse partitioning is a technique to obtain higher capacity by reducing
+the overall reuse distance. In this technique, few of the channels are
+139
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+permanently allocated to each partitioned region. However the number
+of channels allocated to each region may not be optimum owing to an
+uneven and time varying traffic. The approaches used in large scale
+cellular networks comprises of decomposing the network into many
+subnets. Energy function is used to avoid interferences and assign
+required number of channels to the cell so as to improve the spectrum
+utilization. To reduce the call dropping, various techniques are used at
+the cost of blocking probability which in turn will affect call admission
+adversely. Though a balance between the two is tried, optimized
+distributions of channels amongst the cells are not duly considered.
+Thus the algorithm which we developed is based on the mutual
+exclusion paradigm. To achieve better QoS, the scheme adjusts
+dynamically the number of reserved channels based on the traffic
+involved in the network at the given time instance. Each base station
+periodically calculates its average call dropping and call blocking rate.
+This value is compared with the threshold value and accordingly the
+reservations are made to obtain the optimized tradeoff between the
+call blocking and dropping probabilities.
+6.3: Modified Distributed Dynamic Channel Allocation (MDDCA):
+For frequency reuse scheme, the total number of available channels in
+a cellular system is divided in three groups. The numbers of groups
+are decided based on the avoidance of co-channel interference with
+the frequency reuse distance between the cells. The distribution of
+groups among the base station will be as per the mutual exclusion
+paradigm, i.e. no two neighboring base station will have the same
+group of channels. The algorithm is applied to the two benchmark
+problems, mentioned in Chapter 5, namely HEX 1 and KUNZ 1. The
+140
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+cellular network for HEX 1 and KUNZ 1 is shown respectively in Fig.
+6.1 and Fig. 6.2.
+Fig. 6.1: Cellular Network of HEX 1
+Fig. 6.2: Cellular Network of KUNZ 1
+6.3.1 The System Model:
+The N channels in the cellular network are divided in three groups
+namely G , G and G . Each group is further partitioned in two
+a b c
+categories, C and R. The C partition is used for originating calls
+141
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+whereas R partition is used for handoff calls. The number of channels
+in these partitions can be varied dynamically based on the traffic
+intensity at that instance. Therefore each base station has three
+groups and two partitions. The system model is shown in Fig. 6.3.
+N Channels
+Originating Calls
+Handoff Calls
+Fig. 6.3: The System Model
+where S is the channels from G used for originating calls, S is the
+Oa a Ob
+channels from G used for originating calls, S is the channels from G
+b Oc c
+used for originating calls, S is the channels reserved for handoff calls
+Ra
+in G , S is the channels reserved for handoff calls in G and S is
+a Rb b Rc
+the channels reserved for handoff calls in G .
+c
+For an N channel cellular network, due to frequency reuse, the number
+
+of virtual available channels can be calculated as, = , where S is
+
+the number of virtual channels in the network, N is the total number of
+channels in a system, M is the number of cells in the cellular network
+and G is the number of groups into which total channels M are divided.
+From these virtual channels, S channels are reserved for the handoff
+R
+calls and the remaining channels are used by the originating calls. The
+142
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+number of reserved channels depends on the traffic of the handoff
+calls. To decide on the number of channels to be reserved, the
+parameter is used. The channels are equally divided into three
+groups, (G = G = G ).The reservation of channels in each cell is will
+a b c
+depend on the traffic of the handoff calls in each cell, the two cases
+considered are as under:
+Case I: The reservation parameter is same in all cell, then the
+channels reserved for handoff calls is given by,
+N N N
+S = R + 3R +3 R + x R + 3 x R +3 x R
+R a b c a b c
+G G G
+(6.1)
+In this equation, R R R are the reserved channels in groups G , G ,
+a , b, c a b
+G , Initially G , G are allocated to three base station and G is
+c b c a
+allocated to one base station, therefore in equation (6.1), the second
+and third term is multiplied with three.
+Case II: The reservation parameter is unequal in each cell, then the
+channels reserved for handoff calls is given by,
+S = R +3R +3 R + x N R + 3 x N R + 3 x N R
+R a b c i a =1 i b =1 i c
+G G G
+(6.2)
+where is the reservation parameter in the cell. Thus from these
+
+equations, the two different cases can be summarized as the
+reservation parameter is uniform and non-uniform respectively.
+143
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+6.3.2: Group Allocation to Base Station:
+In order to allocate the groups, the base station communicates with
+each other by sending the messages to the neighboring base stations.
+The communications between any two base stations are assumed to
+be First-In-First-Out (FIFO). The types of messages used in the
+algorithm are REQUEST for the channel and the groups, AGREE,
+REJECT, channel BLOCK, channel RELEASE, and channel FREE. In
+order to acquire a group and a channel, each base station maintains a
+group usage table (GUT) and storage information table (SIT) as shown
+in Table 6.1. Whenever a channel is required in particular base station
+BS, then that base station checks its group usage table GUT. The table
+i
+contains the information about group visited by that base station. The
+base station can pick up the group which it did not visited so far and
+will have to send a REQUEST message to all its neighboring base
+station to verify whether any other base stations are holding the same
+group. If neighboring base station is not using that particular group
+then it will send AGREE message to the requesting base station and if
+any of the neighboring base station is using that particular group then
+that neighboring base station will send REJECT message to requesting
+base station. If requesting base station gets at least one REJECT 
+message from the base station then BS cannot pick that group and
+i
+will try for the another group, otherwise if it receives AGREE message
+from all the neighboring base station then it will acquire that group.
+When two base stations BS and BS request the same group
+i j
+simultaneously then base station with highest competition number will
+get that group. Each base station is assigned a competition number. It
+is a number which indicates that how many times each base station
+has requested the same group and how many times base station has
+got rejection. Each and every cell has id given and competition is set
+144
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+to 0 initially. When cell is requesting and is not succeeding in
+acquiring, the competition number is increased by 1. That means it
+has to again request for group so that cell will get the group if the
+competition number is higher. After getting the group, competition is
+again set to 0. Figure 6.4 shows the process of group allocation to the
+base station.
+6.3.3: Channel Allocation to Mobile Stations:
+In the developed algorithm, co-channel interference is avoided by
+assigning the channel groups to base station provided that no
+neighboring base stations acquire the same channel group. After
+acquiring the channel group, each base station acquires the channel.
+In order to acquire the channel each base station has to maintain the
+storage information table as in Table 6.1. This table is a two
+dimensional table that contains the information about channel usage
+for itself and its neighboring base station. The size of the table is
+determined by the number of channels in the cellular network and
+number of cells in the system. The size of the table is given by L = N X
+M, where N is the number of channels and M is the number of cells in
+the cellular network. Base station will access only the partition of the
+table. For example, if base station 3 acquires group (G ), then BS has
+a 3
+to search the channel from group (G ), it need not have to search all
+a
+the channels in the storage information table. Because of this search
+within a group, the time required for allocating a channel is less. In
+order to avoid co-site interference, each group consists of channels
+having spacing. For example, if total number of channels are 37 (as in
+HEX 1 problem), then G consist of channel number 1, 5, 7, 11, 13,
+a
+17, 19, 22, 25, 28, 31, 34, 37. G consist of channel number 2, 4, 8,
+b
+10, 12, 15, 21, 24, 26, 29, 32, and G consist of channel number 3, 6,
+c
+145
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+9, 14, 16, 18, 20, 23, 27, 30, 33, 36. Now whenever base station 0
+(BS ) wants a channel and if G is allocated, then BS will directly
+0 b 0
+search a channel from group and will pick a free channel. For example,
+BS acquires G and allocated channel number is 4 and if another call
+0 b
+is coming, then it will pick next channel number G , that is channel
+b
+number 8. If in case no free channel is available then base station will
+increase its competition number and try again for getting the channel.
+Thus in MDDCA algorithm co-site as well as co-channel interference is
+avoided. The storage information table at base station 3 is 7 37 for
+HEX 1 is as shown in Table 6.1. The content of the storage information
+table is updated by collecting channel occupancy information from all
+interfering cells as, after occupying a channel each base station will
+send BLOCK message to all neighboring cells, and when releasing a
+channel, sends Channel RELEASE to all its neighboring cells. A base
+station updates its own entry in the respective column as a result of its
+neighboring base station releasing channels.
+The difference between DDCA and MDDCA: In DDCA, the group is
+acquired each time when the call request is made by a base station
+and the group of channel for base station is not fixed whereas in
+MDDCA, the group is allocated to base station initially based on mutual
+exclusion paradigm, so upon call request from a mobile station, the
+base station can directly check for the free channel available in its
+allotted group. In DDCA, the reservation of channel is based only on
+dropping probability whereas in MDDCA, the reservation is based on
+dropping as well as blocking probability and hence a balance between
+the two probabilities is achieved optimally compared to DDCA.
+146
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+BS Receives request from MS for
+the Channel
+BSinitializes its GUT
+Competition (BS) = 0
+Select G from GUT
+i i
+No
+Is Yes Are all G s
+i
+Visited? visited ?
+No
+Yes
+(G) = visited
+i
+Yes
+Competition (B
+i
+) = Competition (B
+i
+) + 1
+Any Neighboring
+BS is using G
+i
+No
+Any Neighboring No
+BS is requesting G
+i
+simultaneously
+Yes
+Competition (B j ) > No
+Allocate Gi to B
+i
+Competition of (B)
+i
+Yes
+Allocate G
+i
+to B
+j
+Fig. 6.4: Allocation of Groups to the Base Stations
+147
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+Base Group and Channel Numbers Number of
+Station G G G Assignable
+a b c
+Number 1 5 37 2 4 35 3 6 36 Channels
+BS 1 1 3
+3
+BS 1 1 2
+0
+BS 1
+1
+BS 0
+2
+BS 1 1 3
+4
+BS 0
+5
+BS 1 1 1 6
+6
+Table 6.1: Storage Information Table of Base Station 3
+6.3.4: Adaptive Reservation of Channels:
+The channel reservation is based on the traffic of the handoff calls. If
+the traffic of handoff calls in particular cell is high, then number of
+channels reserved will be more and vice versa. If the traffic of handoff
+is more than the traffic of new calls, then more channels are reserved
+from the group. But with more reserved channels the blocking
+probability of the originating calls will be increased, so in order to
+reduce the blocking probability parameter is used. The numbers of
+reserved channels are decided by given as the ratio of number of
+handoff call requests to that of number of new call requests. If more
+number of handoffs is occurring in the cell, the blocking probability
+increases as less number of channels are available to the new calls.
+Therefore in order to reduce call blocking probability, is varied from
+0 to 0.5, which means maximum half the numbers of total channels
+can be reserved for handoff calls and are reserved adaptively. This
+148
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+reservation parameter is identified in each cell and when the
+parameter is multiplied by the number of channels in each group, it
+gives the number of reserved channels for the handoff calls as given
+by,
+
+ = + (6.3)
+
+where S is the new reserved channels from G and R is initially
+Ra a a
+reserved channels. The channel reservation procedure is shown in Fig.
+6.5.
+Reservation Procedure
+No No
+Avg < Drop Avg < Block
+Drop th Block th
+Yes Yes
+ cannot be increased Increase value of Decrease value of 
+k
+Fig. 6.5: Flow Chart of Reservation Procedure
+Two threshold values are used todecide the variation in , one
+threshold Block for the blocking probability and second threshold
+th,
+Drop , for the dropping probability. If the dropping probability is below
+th
+Drop the reserved channels are not increased but if the dropping
+th,
+probability is above Drop then the value is increased. If modified 
+th,
+149
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+value increases the blocking probability above the Block then value
+th,
+cannot be increased and if modified value of is not affecting blocking
+probability then is increased, so the reserved channels are increased.
+With this adaptive reservation scheme, an optimum balance between
+the dropping probability and the blocking probability is achieved which
+phenomenally reduces both the probabilities ensuring better QoS.
+6.3.5: Performance Measurement:
+The performance of MDDCA algorithm is measured by dropping
+probability, blocking probability and acquisition time. The Dropping
+probability is a ratio of number of handoff call dropped to total number
+of handoff calls coming in the system. It is an important parameter
+since it will measure the QoS. The QoS is improving if the dropping
+probability is less. The Blocking probability is ratio of number of new
+calls blocked to the total number of new calls. The Acquisition time is
+the time required for the base station to allocate the channel to the
+mobile station. In MDDCA, as groups are allocated to the base station
+based on mutual exclusion paradigm, so when the mobile station
+requests a channel, the base station directly searches for the free
+channel from the allocated group, hence the time required for
+allocating a channel is reduced as compared to DDCA.
+6.3.6: System Parameters:
+The cellular network consists of HEX 1 and KUNZ 1 benchmark
+problems and is tested under uniform and non-uniform traffic
+distributions. With uniform call distribution, each cell has the same
+channel demand which means call arrival rate is equal and the
+service time per call is assumed to be exponentially distributed with
+a mean of 120 second. In non-uniform call distribution some of the
+150
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+cells are heavily loaded and some are lightly loaded means call arrival
+rate is more in one cell and is less in another. In order to improve
+QoS we chose the dropping threshold value to be 0.05 and to reduce
+the blocking probability, we chose blocking threshold value to be 0.3.
+The range of reservation parameter is 0 to 0.5. The minimum
+number of reserved channel is 0 from each group and maximum
+numbers of reserved channels from each group varies depending upon
+the channels available in a system. The list of parameters is shown in
+Table 6.2.
+Benchmark Problem
+Parameters
+HEX 1 KUNZ 1
+Number of cells 21 10
+Number of channels 37 30
+Number of groups 3 3
+Number of channels in each group (G , G , G ) 12,12,13 10
+a b c
+Call arrival rate 
+Service time 120 second 120 second
+Threshold of dropping rate Drop 0.05 0.05
+th
+Threshold of blocking rate Block 0.3 0.3
+th
+Number of channels for voice connection 1 1
+The maximum number of reserved channels in
+6 5
+each group
+The amount of increased/decreased reserved
+1 1
+channels
+Table 6.2: System Parameters of HEX 1 and KUNZ 1
+151
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+6.4: Results and Discussion:
+The performance of the developed algorithm is observed for two cases,
+uniform and nonuniform traffic distribution, for uniform and
+nonuniform reservation parameter . Uniform traffic distribution means
+users are equally distributed in each cell whereas nonuniform traffic
+distribution means users are unequally distributed within each cell.
+Similarly, uniform reservation means that channels are reserved
+equally in all cells irrespective of the originating calls and handoff calls
+in a cell whereas nonuniform reservation mean that the number of
+channels reserved in a cell varies up to its maximum and minimum
+based on the volume of the originating and handoff calls. The results
+are obtained for blocking probability, dropping probability, acquisition
+time and are compared with the results obtained for DDCA system and
+related published results.
+6.4.1 Call Blocking Probability:
+For uniform traffic distribution: The results obtained are shown in Fig.
+6.6 for HEX 1 and in Fig. 6.7 for KUNZ 1.
+Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+k
+c
+o
+l
+B
+Number of Calls
+Fig. 6.6: Call Blocking Probability for HEX 1
+152
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+k
+c
+o
+l
+B
+Number of Calls
+Fig. 6.7: Call Blocking Probability for KUNZ 1
+The results shows that for initial few calls the performance of the
+system under uniform traffic distribution remains same with uniform
+and nonuniform reservation but as the calls goes on increasing the
+blocking probability with nonuniform reservation factor is
+comparatively less. This is due to more channels being made available
+by variation in in case the originating calls are more than the handoff
+calls.
+For nonuniform traffic distribution: Figure 6.8 shows the results
+obtained for HEX 1 and Fig. 6.9 the results for KUNZ 1.
+Non-Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+k
+c
+o
+l
+B
+Number of Calls
+Fig. 6.8: Call Blocking Probability for HEX 1
+153
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+Non-Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+k
+c
+o
+l
+B
+Number of Calls
+Fig. 6.9: Call Blocking Probability for KUNZ 1
+It is seen that the calls admitted without blocking are more with
+nonuniform reservation parameter. The blocking probability is zero for
+additional 25 calls over uniform reservation parameter. This indicates
+that system performance will improve for originating calls under
+nonuniform reservation factor.
+Comparison between DDCA and MDDCA is as shown in Fig. 6.10 for
+HEX 1 and in Fig. 6.11 for KUNZ 1.
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+k
+c
+o
+l
+B
+Number of Calls
+Fig. 6.10: Blocking Probability in DDCA and MDDCA for HEX 1
+154
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+k
+c
+o
+l
+B
+Number of Calls
+Fig. 6.11: Blocking Probability in DDCA and MDDCA for KUNZ 1
+The blocking probability is observed for nonuniform traffic distribution
+with uniform reservation parameter. The result indicates that blocking
+probability in MDDCA is less compared to DDCA. This is due to the fact
+that in DDCA the channels reserved for handoff cannot be used for
+originating calls though are lying ideal. Hence in practice use of
+MDDCA will prove to be efficient than the DDCA.
+The obtained results in both cases indicate that the system with
+nonuniform achieves less blocking probability compared to the
+system with uniform . The system with nonuniform distribution and
+nonuniform performs better compared to the system with any other
+combination of reservation parameter and traffic distribution.
+6.4.2 Call Dropping Probability:
+For uniform traffic distribution: The results are shown in Fig. 6.12 for
+HEX 1 whereas in Fig. 6.13 for KUNZ 1.
+155
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+p
+p
+o
+r
+D
+Number of Calls
+Fig. 6.12: Call Dropping Probability for HEX 1
+Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+p
+p
+o
+r
+D
+Number of Calls
+Fig. 6.13: Call Dropping Probability for KUNZ 1
+The obtained results indicates that the dropping probability initially is
+zero with both kind of reservation but as number of call increases the
+dropping probability is less with nonuniform reservation parameter
+compared to uniform reservation parameter. Thus the system with
+156
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+nonuniform reservation parameter will have better QoS than the
+system operated with uniform reservation parameter.
+For nonuniform traffic distribution: The call dropping probability for
+HEX 1 is shown in Fig.6.14 for HEX 1 whereas in Fig. 6.15 for KUNZ 1.
+Non-Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+p
+p
+o
+r
+D
+Number of Calls
+Fig. 6.14: Call Dropping Probability for HEX 1
+Non-Uniform Traffic Distribution
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+p
+p
+o
+r
+D
+Number of Calls
+Fig. 6.15: Call Dropping Probability for KUNZ 1
+157
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+The results show that the performance with nonuniform reservation
+parameter is better than uniform reservation parameter with
+nonuniform traffic distribution. Hence the QoS of the system will be
+better under nonuniform reservation compared to uniform reservation.
+Comparison between DDCA and MDDCA for nonuniform traffic is
+shown in Fig.6.16 for HEX 1 and in Fig. 6.17 for KUNZ 1.
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+p
+p
+o
+r
+D
+Number of Calls
+Fig. 6.16: Call Dropping Probability in DDCA and MDDCA for HEX 1
+y
+t
+i
+l
+i
+b
+a
+b
+o
+r
+P
+g
+n
+i
+p
+p
+o
+r
+D
+Number of Calls
+Fig. 6.17: Call Dropping Probability in DDCA and MDDCA for KUNZ 1
+158
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+The comparative dropping probability between DDCA and MDDCA
+under uniform traffic distribution and nonuniform reservation
+parameter shows that MDDCA has much lower probability than DDCA.
+This is due to variation in based upon threshold value whereby
+channels are made available for handoff calls from the reservoir of
+originating calls. This will improve the QoS of the system in MDDCA
+compared to DDCA.
+The obtained results for both benchmark problems indicate that the
+system with nonuniform achieves less dropping probability compared
+to the system with uniform . The system with nonuniform distribution
+and nonuniform performs better compared to the system with any
+other combination of reservation parameter and traffic distribution.
+The comparison of call blocking and dropping probability for DDCA and
+MDDCA is shown in Fig. 6.18 and Fig. 6.19 for HEX 1 and KUNZ 1
+respectively.
+y
+tilib
+a
+b
+o
+r
+P
+g
+n
+ip
+p
+o
+r
+D
+d
+n
+a
+g
+n
+ik
+c
+o
+lB
+Number of Calls
+Fig. 6.18: Call Blocking and Dropping Probability in DDCA and MDDCA for HEX 1
+159
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+y
+tilib
+a
+b
+o
+r
+P
+g
+n
+ip
+p
+o
+r
+D
+d
+n
+a
+g
+n
+ik
+c
+o
+lB
+Number of Calls
+Fig. 6.19: Call Blocking and Dropping Probability in DDCA and MDDCA for KUNZ 1
+From the obtained results it can be concluded that the blocking as well
+as dropping probability in MDDCA is lower than DDCA. Hence the
+system capacity will be better if operated with MDDCA. Moreover QoS
+of the system will be better because of lower dropping probability
+compared with blocking probability.
+6.4.3 Acquisition Time:
+The acquisition time for DDCA and MDDCA is shown in Fig.6.20 for
+HEX 1 whereas in Fig. 6.21 for KUNZ1.
+160
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+)
+s
+d
+n
+o
+c
+e
+s
+(
+e
+m
+i
+T
+n
+o
+i
+t
+i
+s
+i
+u
+q
+c
+A
+Number of Calls
+Fig. 6.20: Acquisition Time for DDCA and MDDCA in HEX 1
+)
+s
+d
+n
+o
+c
+e
+s
+(
+e
+m
+i
+T
+n
+o
+i
+t
+i
+s
+i
+u
+q
+c
+A
+Number of Calls
+Fig. 6.21: Acquisition Time for DDCA and MDDCA in KUNZ 1
+From the results, it is seen that time required to acquire a channel is
+less in MDDCA as compared to DDCA. This will result in fast allocation
+of channel to the call and will ultimately increase the system capacity
+161
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+by serving more calls. Hence nonuniform traffic distribution and
+nonuniform helps system to improve the channel allocation and
+thereby making effective utilization of the spectrum.
+Comparison of MDDCA Results with Published Results:
+Chengzhi Zhao et al. [27] have presented dynamic channel
+assignment for large scale cellular networks using chaotic neural
+network wherein the large cellular network is decomposed into many
+subnets. Energy function is used to avoid interferences and to assign
+required number of channels to the cell in order to improve the
+spectrum utilization. The blocking probability for uniform and hotspot
+traffic pattern is obtained for FCA and DCA. The blocking probability
+varies from 0 to 0.3 in general for all schemes and for DCA, it varies
+from 0 to 0.2 for a call load variation of 0 to 100. The developed
+MDDCA scheme is applied to benchmark problems for uniform/
+nonuniform traffic pattern under uniform/ nonuniform reservation
+parameter and the blocking probability is observed. The blocking
+probability for a call load variation of 0 to 100 varies from 0 to 0.2
+under uniform reservation parameter and between 0 to 0.15 under
+nonuniform reservation parameter (Refer Fig. 6.7 and Fig. 6.9). Thus
+MDDCA scheme will perform better to improve system capacity.
+Omneya Issa et al. [28] has developed low complexity call
+management scheme for cellular network. The study states that the
+basis of QoS provisioning is the admission control of new and handoff
+calls. A service admission and adaption mechanism is proposed to
+improve the call management system. The call blocking probability for
+indoor environment varies from 0 to 0.4 whereas for outdoor
+environment it varies from 0 to 0.5. The dropping probability for
+indoor environment varies from 0 to 0.08 whereas for outdoor
+environment it varies from 0 to 0.07. In MDDCA scheme applied to
+162
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+benchmark problems, the call blocking and dropping probability is
+observed based on adaptive reservation parameter. The blocking
+probability varies from 0 to 0.2 and call dropping probability varies
+from 0 to 0.045 under uniform/ nonuniform traffic pattern (Refer Fig.
+6.19). Thus MDDCA system will have better QoS provisioning and call
+management system. The acquisition time observed in [176] with 57
+cells, 400 channels ranges from 0.02 secs to 0.033 secs whereas in
+HEX 1 it ranges from 0.01 to 0.025 secs and in KUNZ 1 it ranges from
+0.01 to 0.015 secs (Refer Fig. 6.20 for HEX 1 and Fig. 6.21 for KUNZ 1).
+The results obtained for MDDCA are summarized as under:
+ Due to adaptive reservation of channels, an optimum balance
+between blocking and dropping probabilities is achieved.
+ Quality of Service (QoS) of cellular network is enhanced.
+ Call admission is improved by setting a threshold value for
+reservation of channels, thus reducing blocking probability while
+maintaining the priority of dropping probability.
+ Lower acquisition time will improve the channel utilization.
+6.5: Conclusion:
+In this chapter, we have studied the modified distributed dynamic
+channel allocation (MDDCA) scheme with adaptive bandwidth
+reservation based on user mobility and the type of cell user is entering
+in. The channel for originating call and hand off calls are reserved
+dynamically based on the current traffic load on the wireless mobile
+network at that instance. The MDDCA algorithm works on globally
+optimized channels which are further categorized in groups and are
+distributed locally on mutual exclusive paradigm. The obtained results
+indicate that MDDCA performs better with these consideration of cell
+statistics than the channel allocation schemes which does not consider
+163
+
+Studies and Investigations on Channel Allocation Schemes for Wireless Mobile Networks
+these cell statistics at the given instance. The result also indicate
+better optimum performance between the call blocking and call
+dropping probability to improve the system performance based on the
+QoS. An effective algorithm obtaining optimum balance amongst
+quality of service parameters will be required as users and user
+applications are increasing exponentially from generation to
+generations whereas the available bandwidth to cater these
+requirements remains the same. To enhance call admission capabilities
+in wireless cellular networks the pricing based DCA is discussed in next
+chapter.
+164

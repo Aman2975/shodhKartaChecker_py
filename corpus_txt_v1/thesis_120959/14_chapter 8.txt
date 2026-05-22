@@ -1,0 +1,661 @@
+C h a p t e r 8
+IDENTIFYING GROUP SEMANTICS OR LOGICAL RELATEDNESS FOR WHY BASED
+QUESTION ANSWERING
+8.1 Introduction
+Why-questions have been less explored when compared to factoid-based question answering tasks.
+Answers to these questions contain a reason or a cause and in the majority of the cases, answers do not
+have a high lexical similarity with the question (Kumar et al, 2013a). Even linguistic features fail to
+identify the answers correctly. The task of answering why-questions has been treated as a difficult task
+due to the low performance of various systems suggested in the past (Verberne et al, 2010).
+Actually, (1) the appropriateness and (2) optimal length of answers are two key research issues for
+open-ended/descriptive or non-factoid question answering system. Paragraph(s) or set of fixed number of
+consecutive sentences may not always give a quality answer for every question. Similarly, the high
+density of overlapping terms or terms which are common to the given question and candidate answers
+may not always guarantee the quality answer for Why based questions (Kumar et al,2013a). We explore
+the following operational and technical issues to improve the performance of Why based question
+answering system.
+Table 8.1: A sample Why question and answer.
+Question: Why does a snake flick-out its tongue??
+Answer: A snake smells by using its forked tongue to collect airborne particles then
+passing them to the Jacobson's organ or the Vomeronasal organ in the mouth for
+examination. The fork in the tongue gives the snake a sort of directional sense of smell.
+The part of the body which is in direct contact with the surface of the ground is very sensitive
+to vibration, thus a snake is able to sense other animals approaching. 
+8.1.1 Problem Definition
+The following contains important issues/problems, which should be given high attention in the process of
+getting the answer for any given Why question.
+121
+
+ Problem-1: Can we give equal weight/importance to all non-stopword terms of the given
+question?
+Observation: We believe that the majority of the times, non-stopword terms in the given
+question may have different topical depth/strength. E.g., from the question given in Table 8.1,
+it is clear that snake shows high topical strength than non-stopword terms flick-out and
+ tongue . While, both terms (i.e., flick-out and tongue ) seem to have nearly similar topical
+strength. Considering such facts in the automatic identification of the most suitable answer
+may be very important.
+ Problem-2:Can we neglect the role of terms (in answer), which do not have a direct match with
+terms in the given question?
+Observation: From the answer given in Table 8.1, it is clear that a lot of important bold faced
+words play a very important role in the answer of the given question. Some of them have no
+exact match with non-stopword terms given in the question. For example, the bold faced terms
+like: airborne particles , Jacobson's organ , directional sense and smell etc., have
+no exact/direct match with terms in the given question like: snake , flick out or tongue .
+Without using the knowledge resources and deep semantic-logical analysis, it is tough to
+identify such relations.
+ Problem-3:It is clear from the above discussion that some terms play a very important role in
+answering the question. Even, some of them do not have a match with the terms in the given
+question. Now, the questions are: (1) What type of relations exists between such terms? and (2)
+ What is the usefulness of such relations in answering the question? 
+Observation: From the example given in Table 8.1, it is clear that, there exist two types of
+relations between the terms of the given question and terms in the answer. The first one has
+been discussed earlier, i.e., in the observation section of Problem-2 . The second one is the
+semantic-logical relation between the terms of the annotated answer. For example, the relation
+between terms, like: airborne particles , Jacobson's organ , directional sense and
+ smell , etc. This second relation helps us in identifying all terms, which do not have a direct
+match with the terms of the given question, but directly/indirectly plays a very important role
+in answering the question. We can exploit both types of relations to identify and validate the
+suitable answer of the question.
+ Problem-4:Can we identify the required amount of information content for a good answer?
+122
+
+Observation: It is possible to collect all keywords, which covers the complete information
+about any valid/quality answer. For example, bold faced terms in the answer, given in Table
+8.1, represent a good set of useful terms and cover all the important information required for
+the answer. Identifying such terms will be very useful in the effective identification of the
+answer of any given question.
+From the above discussion, it is clear that, a fine-grained analysis of role of terms in the answers and
+utilizing the importance of terms in the given question can give some better insight towards the solution
+of this problem.
+8.1.2 Motivation
+Based on the above discussed facts and observations, we concentrate on (1) the development of a
+novel way to represent the text, (2) improvement in the ranking scheme and (3) finally, development of a
+novel approach for answering Why question. The following contains the important steps to solve the
+problem and motivation behind them.
+(1) First of all, we develop a proper text representation system. The main goal is to effectively
+represent the semantic correlation and relatedness between (a) terms of the given question and
+answer and (b) terms of the answer (if any). To achieve this, we introduce the use of semantic
+correlation graph.
+(2) Second, we give high ranks to all the terms which have sufficient semantic and logical
+importance and very useful in answering the question. To achieve this goal, we introduce the use
+of an improved version of personalized page rank using random walk with restarts.
+(3) Finally, we collect a set of all terms which capture the complete information required to answer
+the given question. To achieve this goal, we introduce the use of node overlapping based group
+average agglomerative clustering algorithm.
+Thus, the devised system uses the three major techniques to achieve the desired goal, i.e.,: (1) semantic
+correlation graph, (2) an improved version of personalized page rank using random walk with restart and
+(3) node overlapping based group average agglomerative clustering algorithm. The following contains the
+background technical discussions and the motivation behind the use of the proposed techniques.
+Semantic correlation graph. The way to construct the graph for any given text plays a very important
+role in information extraction. For example, when we prepare the word graph of text by using the adjacent
+123
+
+word pairs (As used in Kumar et al. 2013 and 2013a), then it gives the semantic and information flow
+related information about the adjacent words of the given text. Thus, it captures the limited information
+about the text (w.r.t., the requirement of the question-answering task). For example, a traditional bigram
+graph based representation of the example given in Table 8.1 can be represented as:
+Figure 8.1: Traditional Bigram graph representation of text
+The above example shows the graph based representation of the text A snake smells by using its forked
+tongue to collect airborne particles . Here some relations are missing, i.e., the relation between
+ snake & airborne particles , and snake & tongue , etc. To effectively answer any question, we require a
+more elaborate relation between the terms of answers and questions. This is possible, if we extract a
+sufficient amount of domain specific nearest neighbor documents from Wikipedia and use it to extract
+semantic correlations between (1) important terms in the answer and (2) non-stopword terms in the given
+question and answer. We use this intuition in preparing the graph and named it as a semantic correlation
+graph.
+Modified version of personalized page rank, using random walk with restarts. This algorithm is
+based on the random walk with restarts process, so the random surfer will uniformly choose random
+nodes for restarting with a possibility P during the random walk process.
+U
+RR U 1 
+
+RR V 
+
+ P (8.1)
+
+ V adj U 
+L V 
+
+U
+Here, RR U represents the personalized page rank of node U using random walk with restarts. 
+Represents the restart probability 0 1 , which determines how often it restarts at the set of root nodes
+
+in R . We define a vector P R of prior probabilities P R p 1 ,....,p V such that the probabilities sum to 1
+and where p denotes the relative importance (or prior bias ) we attach to node V . If we give equal
+V
+124
+
+importance to each page/node of the set related to the set of prior nodes, then, P (relative importance or
+U
+ prior bias , we attach to node to the given set of nodes, and represented as R ) can be calculated as:
+ 1 For'U' R
+P
+U
+ R (8.2)
+ 0 Otherwise
+Among various proximity measures, random walk with restart is widely adopted because of its ability to
+consider the global structure of the whole network. Other merits of a random walk with restart are that it
+can model the multifaceted relationship between two nodes (Gori and Pucci, 2007). The personalized
+page rank using random walk with restart makes each node get a higher ranking score, if the node is more
+closely related to the nodes, which exist in the query (i.e., non-stopword question-terms in the current
+scenario). Actually, Lee et al. (2011), uses the personalized page rank using random walk with restarts for
+ multi-dimensional recommendation .
+However, to meet our requirements, we have made some improvements in the personalized page rank .
+The main reasons are: (1) we cannot treat each non-stopword terms in the given question equally and (2)
+non-stopword terms of the given candidate answer will have different semantic correlation strength with
+the terms of the given question. So, we add both facts in the personalized page rank, using random walk
+with restarts. This scheme gives high rank to terms, which have high role in the answer of the given
+question (whether it matches with the terms in the given question or not).
+Node overlapping based group average agglomerative clustering algorithm: Among three major
+agglomerative clustering algorithms, i.e., single-link, complete-link, and average-link clustering. Single-
+link clustering can lead to elongated clusters. Complete-link clustering is highly affected by outliers.
+Average-link clustering is a compromise between the two extremes, which generally avoids both
+problems. This is the main reason of use of group average agglomerative clustering algorithm (GAAC)
+for clustering the graph.
+GAAC, uses average similarity across all pairs within the merged cluster to measure the similarity
+between the clusters. However, to get the overlapping clusters, we have made a change in assigning nodes
+to the clusters. If the distances/similarities from node P to cluster C1 and to cluster C2 are close
+enough then put P in both clusters. The cluster formation scheme is same as given in 2-Phase algorithm
+discussed by Dash and Liu (2001) . The average similarity between two clusters (say: c i and c j ) can be
+computed as:
+125
+
+1 
+sim(c ,c ) sim(x,y) (8.3)
+i j c i c j (c i c j 1)x (ci cj)y (ci cj):y x 
+Where,
+
+sim(x,y)= count of co-occurring words in x and y
+. We use 0.4 as the similarity threshold. This is the
+best performing threshold used in all experimental evaluations.
+Justifying the use of GAAC: In any given candidate text, most of the important terms, responsible to
+answer the question, contain very high level of topical and semantic closeness. We can exploit their
+semantic and sometimes direct connections to cluster them. As discussed earlier, with the help of
+semantic correlation graph and modified version of personalized page rank using random walk with
+restarts we can give high scores to all such terms. Now, by using the GAAC, we cluster all such terms,
+which have nearly similar score and may have some connectivity between them (if represented as a
+semantic correlation graph of text). We believe that, term cluster obtained by using appropriate
+overlapping based clustering algorithms can easily capture all the required information to answer the
+given question.
+8.1.3 Our Contribution
+Based on the above discussion, our contribution towards the development of the entire system can be
+summarized as follows:
+ Preparing semantic correlation graph: We introduce a novel semantic correlation graph based
+representation of text for automatic identification of answer any given Why based question. The
+proposed representation helps us in the identification of topical and semantic relation between terms at a
+fine grain level and very useful in identification of correct answer for any given Why based questions.
+To achieve this we use the nearest neighbor Wikipedia documents.
+ Improved version of personalize page rank algorithm, calculated by using a random walk with
+restarts: We introduce the modified version of personalize page rank algorithm, calculated by using a
+random walk with restarts. The proposed scheme exploits (1) the importance of non-stopword question
+terms and (2) semantic correlation of terms obtained by using semantic correlation graph . It gives
+high rank to the terms, which plays a very important role in answering the given question.
+ Extracting the Answer: To identify the set of terms, which captures all important information for the
+answer of the given question, we introduce the use of partially overlapping based group average
+126
+
+agglomerative clustering (GAAC) algorithm. The proposed scheme clusters and gives high rank to all
+the terms, which have an important role in answering the given question. With the help of the highest
+ranked term cluster, we can easily extract the most appropriate answer (answer) for the given Why
+based question.
+8.1.4 Framework of the Devised System
+Figure 8.2: Framework of the Why-based question answering system
+We divide the entire system into three operational phases.
+The first phase (i.e., extracting Candidate Documents Preprocessing and Text Representation), is
+divided into two parts. The first part of this system is responsible for the extraction of the candidate
+documents (i.e., uses LUCENE package to extract 50 documents, which may contain the answer of the
+given question) the second part is: preprocessing and text representation . In this part we append all
+127
+
+candidate documents into a single file (represented as: candidate answer text) and use the graph based
+representation (i.e., introduced the semantic correlation graph) to represent the candidate answer text.
+In the second phase, we explore the role of non-stopword terms in the candidate answer text to identify
+the answer for the given Why question. See, exploring the role of terms , Figure 8.2.
+Finally, in the third phase, we extract the answer for the given question. See: extracting answer ,
+Figure 8.2.
+8.1.5 Chapter Overview
+First of all, we extract top 50 candidate documents from the given corpus. Next, we prepare a word graph
+of text populated with statistical and semantic information for the candidate text (section 8.2). Next, we
+apply an improved version of personalized page rank algorithm based on random walk with restart to
+calculate the biased rank of all words in a given document (section 8.3). Next, we extract optimal length
+candidate answer(s) from each candidate document and calculate their rank (section 8.4). The algorithmic
+flow of the entire scheme is given in section 8.5. Section 8.6 contains experimental evaluations of the
+devised system.
+8.2 Extracting Candidate Documents Preprocessing and Text Representation
+At this phase, we extract top-50 documents by passing the given question as a query to LUCENE
+package. We append all text documents into a single file. Next, we apply a simple preprocessing step,
+which includes the removal of all noisy symbols, stopwords and punctuation marks. We use porter
+stemming algorithm to stem the text. Next, we filter all sentences. See Figure 8.3, for sample question and
+candidate answer text.
+Our text representation system uses a semantic correlation graph to represent the text. For this, we use
+the (1) NPMI score between the terms of the given question and the terms of the candidate text and (2)
+NPMI score between the terms of the candidate answer text. (See: Section 3.3, Chapter-3, for calculation
+on NPMI score of word pairs).
+128
+
+Figure 8.3: Question and candidate answer text, Q represents a question, S1 , S2 and S3 represents
+the candidate answer text. Wa , Wb , Wc , Wd ..and so on represent distinct words.
+Identifying the semantic correlation: To identify the semantic correlation between word pairs, we
+represent the given question and candidate answer text in the form of a bipartite graph. Where, the left
+side of the node contains the question terms and right side of the nodes contain the distinct terms from the
+candidate answer text. Formally, we can define it as bipartite graph G L,R,E , where, L represent the
+left set of nodes, R represent the right set of nodes, and E represents the edge of the graph.
+We add the link between nodes of L and R (i.e., bipartite edge), (1) if they match with each other
+(See the bipartite edge WbWb in Figure 8.4) or (2) if they show some semantic strength (if they do not
+match, see the bipartite edge WaWb in Figure 8.4). In the second case, we check the semantic strength
+between them. For this, first of all we calculate the NPMI score obtained by using the nearest neighbor
+documents. We add an edge E between any two such nodes, which belong to L and R , if its NPMI
+score is greater than zero (see Analysis , Sub-section 3.3, Chapter 3). For example, the bipartite graph
+given in Figure 8.4. The edge WaWb , WbWc shows that NPMI(Wa, Wb) and NPMI(Wb, Wc) is
+greater than zero. In the first case (i.e., nodes between L and R match with each other), we take NPMI
+score as one (highest score).
+We use a sample question and candidate answer text (As given in Figure 8.3) to demonstrate the
+identification of the semantic correlation and finally the formation of the semantic correlation graph of the
+text.
+Preparing semantic correlation word graph of text: By using the bipartite graph based on the semantic
+relation between non-stopword terms, we extract all semantic co-relation pairs, i.e., all pairs of nodes (i.e.,
+distinct non-stopwords terms from candidate answer) which share the common node from the other side
+of bipartite graph (i.e., contains non-stopwords question terms). For example, in Figure 8.4, nodes Wa 
+and Wb are connected to the common node Wb through bipartite edges. So, we consider Wa and
+ Wb as semantic correlation pairs. Similarly, ( Wa , Wc ) and ( Wb , Wc ), etc., are semantic
+correlation pairs. We extract all such semantic correlation pairs and prepare the semantic correlation
+graph.
+129
+
+Formally, the semantic correlation graph can be given as G V,E , where the distinct non-stopwords
+terms from the given candidate text are considered as vertices, i.e., V V ,V ,V ,....,V , where, V , V ,
+a b c n a b
+etc., are distinct terms from the given candidate text.
+We add the edge between any two vertices V i and V j , if there exist bipartite edges, "V i V k "and
+
+"V
+j
+V
+k
+", where V
+i
+,V
+j
+ R and V
+k
+ L andNPMIV
+i
+,V
+j
+ 0. Here, L represents the left set of nodes and
+ R represents the right set of nodes. For example, Figure 8.5, represents the semantic correlation graph,
+constructed by using the bipartite graph given in Figure 8.4.
+
+Now, to calculate the edge weight between V i and V j , i.e., EdgeWtV i ,V j , we use the semantic
+strength between V i &V j , and cardinality of V i &V j .
+
+EdgeWtV ,V NPMIV ,V mincount V ,countV (8.4)
+i j i j i j
+Where, count V = Count of occurrences of term (node) V in the candidate document,
+i i
+min count V ,count V = Minimum of the count of occurrences of V and V in the candidate text. This
+i j i j
+minimum count gives the maximum possible co-occurrences of nodes V and V (i.e., the main reason
+i j
+behind the selection of minimum count). We use this graph in the calculation of role of terms in the actual
+answer of the given question.
+Figure 8.5: Semantic correlation graph, for
+Figure 8.4: Bipartite graph, based on the
+candidate answer text (Constructed by using
+semantic relation between non-stopwords terms
+the bipartite graph given in Figure 8.4).
+of the given question and candidate answer (See
+Figure 8.3, for question and candidate text/
+130
+
+candidate answer text).
+8.3 Exploring Role/Importance of Terms
+We use a modified version of personalized page rank using random walk with restart, on the semantic
+word graph of text. This technique gives high rank to all those terms, which plays a very important role in
+answering the question.
+8.3.1 Modified Version of Personalize Page Rank using Random Walk with Restarts
+For this, we use an adjacency matrix to represent the semantic correlation word graph of text. We convert
+it into a row stochastic matrix, by normalizing the row sums of the corresponding transition matrix to one.
+Finally, we calculate the prior/bias probability P of every non-stopword term in the given question.
+U
+The algorithm is based on a random walk with restart process, so the random surfer will choose a random
+node for restarting with a possibility P during the random walk process. Let R represents the set of
+U
+non-stopword terms in the given question and P denotes the prior probability, we attach to node U .
+U
+
+TfIdf U 
+ For'U' R
+P U TfIdf _Sum (8.5)
+ 0 Otherwise
+Where, TfIdf U = Tf-Idf score of term U w.r.t., nearest neighbor Wikipedia articles (See section 3, for
+calculating the nearest neighbor Wikipedia articles for any given question). TfIdf _Sum = Represents the
+sum of Tf-Idf score of all non-stopword terms in the given question (i.e., present in the set R ).
+The following contains a modified version of the personalize page rank (Haveliwala et al., 2003) by using
+random walk with restarts:
+
+ EdgeWt U,V 
+RR U 1 RR V P (8.6)
+
+V adj U 
+W a
+
+dj
+E
+ V
+d
+
+geWt W,V 
+
+U
+Where, RR U = Personalize page rank score of node U , obtained by using random walk with restarts.
+EdgeWt U,V = Edge weight of the edge between U and V .adj U = The set of nodes, which are
+131
+
+adjacent to node U . adj V = The set of nodes, which are adjacent to node V . Represents the restart
+probability 0 1 , which determines how often it restarts at the set of root nodes in R . We use 
+=0.70 (best performing setup, used in all experiments).
+Actually, Eq-8.7 adjusts the score with a personalize bias. By using this equation, we calculate the rank
+of all words in the given text file.
+8.3.2 Advantages of Adapting Personalized PageRank using Random Walk with Restart
+There are several advantages of adapting the Personalized PageRank by using random walk with restart.
+First, we can take advantage of propagation and attenuation properties (Haveliwala et al., 2003). The
+propagation property is that the relatedness of the nodes propagates through following the links, and the
+attenuation property is that the propagation strength decreases as the propagation goes further from the
+starting node (Page et al. 1998).
+The personalize page rank algorithm calculates the node authority value, but it adjusts the score with a
+personalize bias. It provides a proper control in the preference flow, in order to transfer high score values
+to the terms that are related to the query terms. We consider the non-stopwords terms given in question as
+query terms or as a user s preference and spread the user preferences through semantic graph.
+By using these properties, we can also measure the relatedness between nodes which are not directly
+linked and nodes which are directly linked both. Thus the use of personalized page rank using random
+walk with restart on a semantic correlation graph gives higher rank to all the terms which are directly or
+indirectly play a very important role in the answer of the given question.
+8.4 Extracting Answer
+We use personalize page rank score of nodes to re-calculate the edge weight of the semantic correlation
+based word graph of text (see Figure 8.5). This re-calculated edge weight is used to identify the similarity
+score of each adjacent connected node pair. We use these similarity scores to identify all graph
+communities by using node overlapping based GAAC. Finally, we use the top ranked community to
+extract the most suitable answer. The top ranked node overlapping based GAAC contains the set of
+important terms for the most suitable answer. For this we go through the following steps.
+132
+
+8.4.1 Recalculating Edge Weight and Node Similarity
+To recalculate the edge weight, we use the personalized page rank score of nodes (see Section 8.3). The
+
+link weight of any edge E V ,V can be given as:
+i j
+
+W V i ,V j D S e c g o r r e e e V V i i D S e c g o r r e e e V V j j L c V i ,V j 2 (8.7)
+Where,
+W V i ,V j = Link weight of link between nodes V i and V j . Score V i = Personalized page rank score of
+node (word) V i . Score V j = Personalized page rank score of node (word) V j Degree V i =degree of node
+
+(word) V i . DegreeV j =degree of node (word) V j . L c V i ,V j = count of number of links between nodes
+V i and V j
+
+L V ,V
+Note: We use the same link frequency, i.e., c i j as used in previous graph construction step (See
+By using this scheme, we calculate the link weight of every edge of the graph.
+section 8.2).
+The similarity between two nodes: To calculate the similarity between two nodes, we take the inverse of
+link weight (see Eq-8.8 for calculation of link weight). As, we believe that higher link weight will show
+more similarity between the adjacent nodes.
+
+SimV ,V 1 (8.8)
+i j WV ,V
+i j
+
+Where, SimV i ,V j = Similarity between nodes V i and V j
+8.4.2 Using Graph Clusters to Identify the Final Answer
+We use node overlapping based GAAC to extract all word-clusters (node-clusters). We, rank the identifi-
+ed word clusters by using the personalized page rank score and use the highest ranked word cluster as the
+set of representative terms for the answer of the given question. However, to reduce the chances of
+lengthy candidate answers from getting higher rank, we use the score of words whose personalize page
+rank score is greater than average score. Now, the word cluster importance score can be calculated as:
+Score C Score W (8.9)
+i
+W Ci
+133
+
+Where, C i represents the i thword-cluster.Score C i = Score of word-cluster C i . Score W = Personalize
+PageRank score of word W in the given word clusterC . In this calculation, we consider the score of
+i
+only those words, whose score is above average. For the rest of the words, we take the score as zero.
+NOTE: We sort all the identified word clusters in descending order of the calculated score.
+Extracting the ranked list of answers: Now, for each of the identified word clusters, we extract the set
+of consecutive sentences, which shows the highest cosine similarity. We consider the set of sentences as
+answers. We order all candidate answers according to the rank of the parent word clusters.
+8.5 Algorithmic Flow of The System
+Input: (1) Wikipedia document collection, (2) Why based questions.
+Output:Ranked list of answers for Why based question.
+Algorithmic flow of the system:
+St1. For each of the give Why question we do the following.
+St2. We use LUCENE based package to identify top-50 Wikipedia candidate documents, which may
+contain the answer of the given question. (Section 8.2).
+St3. We append all candidate answers into a single file (call as candidate text/ candidate answer text).
+Next, we prepare a semantic correlation word graph of the given candidate text (Section 8.2).
+St4. We apply the improved version of personalize page rank algorithm using random walk with restart on
+a word graph of text to calculate the rank of all words in the candidate text with respect to non-
+stopword terms of the given question (Section 8.3).
+St5. We use the personalize page rank score of words to re-calculate the link weight of the graph. Next,
+we use a node-overlapping version of the GAAC algorithm to cluster the graph nodes. We rank the
+extracted node (word) clusters in descending order of their weight (Sub-section8.4.1 to 8.4.3).
+St6. We use the highest ranked term cluster to extract the answer text for the given question.
+St7. End For (Step St1).
+134
+
+8.6 Evaluation
+To evaluate our devised system, we use the dataset prepared by Verberne et al. (2007a); (Verberne et al.
+2007b), and the Wikipedia INEX corpus11. We compare the results of our devised system with published
+results of (Verberne et al. 2010) and other baseline systems. The details of the dataset and the evaluation
+metrics are given below:
+Dataset: We used the Wikipedia INEX corpus (Denoyer and Gallinari, 2007) as our dataset (contains
+more than 600,000 XML documents in English). To evaluate the accuracy of the system, we used the gold
+standard dataset, manually prepared by Verberne. (2007a); (Verberne et al. 2007b). This dataset contains
+216 questions for which there exists an answer in the Wikipedia collection. These answers are in 206
+different documents. This dataset contains 210 answer fragments and manually annotated RST structures
+(Verberne et al. 2007b), in the rs312 file format. This dataset contains a wide variety of why- questions
+like: (1) Questions having no direct match with the title or the main theme of the documents, (2)
+Questions for which the correct answer passage does not contain phrases that match the phrases in the
+question, (3) Long questions like: Why do Americans cut their meat then put the knife down and change
+hands with their fork in contrast to most Europeans who work their fork with the opposite hand from their
+knife? and (4) very short questions like: Why does it snow? and Why do we laugh? 
+Evaluation Metrics: We use the following two evaluation metrics (same as used in (Verberne et al,
+2010).
+Success@n: the number questions that have at least one answer in the top-n results.
+MRR (Mean Reciprocal Rank): It is the average of the reciprocal ranks of the results for a sample of
+queries:
+1 Q 1
+MRR (8.10)
+Q rank
+i 1 i
+Where, Q = Number of queries and rank i is the rank of the answer of the i thquery.
+Note: If the system does not retrieve any answers in the list of given top-n answers, the system get an
+RR=0 for the given question. (This approach is same as applied in (Verberne et al, 2010)).
+11http://www-connex.lip6.fr/~denoyer/wikipediaXML/
+12http://www.sfu.ca/rst/06tools/
+135
+
+8.6.1 Comparing our devised systems with state-of-the-art systems
+We use the following systems to compare the results of our devised system.
+1. LUCENE based system: For this, we extract top-50 documents by passing the given question as
+a query to LUCENE package. Next, we separate all paragraphs form all the extracted documents
+and consider them as separate texts. We again use LUCENE based indexing to index these texts.
+Finally, we again pass the given question as a query and extract the ranked list of paragraphs. We
+repeat the same process with all given questions.
+2. Lemur / Tf_IDF-sliding: Verberne et al, (2010) has used this as a baseline to compare the
+performance of their system. We also used it as a baseline (applied the same experimentation
+strategy, as used by (Verberne et al, 2010)) .
+3. Published results of (Verberne et al, 2010): We use the published results of (Verberne et al,
+2010) to compare the results generated by our devised system.
+4. A system with the semantic graph based concept: The unsupervised system described by
+Kumar et al. (2013a), uses the traditional semantic graph and apply page rank with prior based
+scheme to rank the answer passages. We consider it as a basic system. The details of the system is
+given below:
+Pre-processing: We apply a simple pre-processing step, which includes the removal of noisy
+terms, stemming and sentence boundary detection. We identify the top-50 candidate documents
+(used the same process as applied in (Section 8.2), append all documents in a single file.
+Graph construction: Kumar et al. (2013a), constructs a word graph of sentences for the given
+text. It adds links between two words, if they co-occur together within a window of size two
+words (i.e., bigram) in the sentences of the candidate document. It also boosts the multi-word
+overlapping phrases in the word graph of sentences, which appear both in the given question and
+in the source document. For this it adds new links on word graph of sentences based on the
+number of times the matching bigram appeared in the question.To calculate the weight of any
+edge, it takes the product of their co-occurrence frequency and Pointwise Mutual Information
+score calculated by using Wikipedia extended abstracts collection.
+Ranking: Kumar et al. (2013a) applies ranking with prior to calculate the ranks of all words in
+the candidate document. For this it considers all non-stopword terms of the given question as
+prior or root for the ranking with prior. Similar to, Kumar et al. (2013a), we use back propagation
+136
+
+probability 0.7 in the entire experimental evaluations (This is also the best performing setup in the
+current case).
+Answer extraction: To calculate the scores of candidate answer, Kumar et al. (2013a), uses only
+top ranked terms, i.e., 25% of the top ranked words. To calculate the scores of a candidate
+answer, it adds the Page rank with prior scores of top ranked words, present in the answer.
+Finally, it ranks the candidate answers in descending order of their weight.
+The results are given in Table-8.2.
+Table 8.2: Evaluation results
+System Success@1 Success@10 Success@20 MRR@10
+Our Devised System 39.72% 72.05% 78.87 54.00
+LUCENE 26.57% 53.06% 70.72 35.19
+Lemur / Tf_IDF-sliding 24.08% 48.93% 62.56 32.04%
+(Verberne et al., (2010)) N/A 57.0% N/A N/A
+A system with the semantic graph based concept 34.33% 68.87% 72.79% 42.18%
+Analyses of result: based on the results given in Table 8.2:
+ Our devised system shows effective improvements over the baseline systems in this area. However,
+the performance of this system is comparable with the supervised technique of answering why
+question on Japanese text (Oh Jong-Hoon et al. 2012), where they achieved the (P@1=37.3%, where,
+P@1 represents the precision at one). The difference in performance may be due to the difficulty level
+between Japanese text corpus and English text corpus (used in this experiment). It is important to note
+that, the corpus used in this experiment contains variation in answer lengths, i.e., (1) some answers
+contain only single paragraph, (2) some answers contain a less number of sentences than a paragraph
+and (3) some answers show expansion in more than one paragraph (even partially captures the other
+paragraph). The devised system can effectively capture the answers of variable length.
+ The technique for automatic identification of the length of the answer is a plus point over the other
+baseline techniques.
+Some issues with questions contain only one root word: For some questions like:
+ Why does it snow? (Source: Snow.htm).
+ Why do we laugh? (Source: Laughter.htm)
+Our devised systems show poor performance, such types of questions, i.e., average MRR@10 = 20%.The
+poor performance could be attributed to the fact that the personalize page rank score based system is
+required to rank the words in the word-graph with respect to a single root word. Hence, it affects the
+137
+
+document retrieval. There are total 4 such questions are given in the dataset. However, with the increase
+in non-stopword question words or root words (>=2) performance of system shows stability (i.e., in
+quality of result).
+8.6.2 Effectiveness of our devised system to detect the length of answers
+Our devised system generates the optimal length answers for any given why based question. Thus, the
+length (number of sentences) of the extracted answers remains closely related to the nature of the given
+questions. To evaluate the effect of extraction of optimal length answer, we check the performance of the
+devised system in the three different cases, (1) When paragraph is taken as an answer, (2) when the length
+of answer is less than the size of the paragraph and (3) when the length of the answer is more than the size
+of paragraph (i.e., spread in two paragraphs). For this we divide the given corpus into three different
+sections and calculated (1) success@1, (2) success@10, (3) success@20 and (4) MRR@10.
+Table 8.3: evaluating the effectiveness of our devised system to detect the length of answers
+Evaluation Cases Success@1 Success@10 Success@20 MRR@10
+Single paragraph is taken as complete answer 39.94% 72.77% 79.24% 54.75%
+Length of answer is less than a single paragraph 38.87% 70.19% 78.15% 53.90%
+Length of the answer is more than a single 35.55% 69.98% 78.00% 50.80%
+paragraph
+Performance analysis: From the result given in Table-8.3, it is clear that, our devised system effectively
+identified the optimal length of the answer. However, it shows a slight decrease in performance when we
+change the length of the answer, i.e., in the case of answers, having length is less than a single paragraph
+and having length more than the length of a single paragraph.
+8.6.3 Analysis of the individual contribution of the main components
+In this section, we test the individual contributions of three major components of the devised system, i.e.,:
+(a) Semantic correlation graph , (b) Modified version of personalized page rank, using random walk
+with restarts , and (c) Node overlapping based group average agglomerative clustering algorithm for
+answer extraction . For this, we use the system, i.e., A system with the semantic graph based concept 
+(discussed in sub-section 8.1.2) as a basic system and replace the discussed modules with our proposed
+contributions and finally check the impact of these changes in the quality of the system. The results are
+given in Table 8.4. The following contains the experimental settings for the analysis of the individual
+contribution of the main components.
+138
+
+(a) Semantic correlation graph : To analyze the impact of semantic correlation graph, we only
+replace the graph construction part of the system (as discussed in sub-section 8.1.2)by our
+semantic correlation graph (as discussed in section 4). We denote it as Experimental setting-1 .
+This replacement helps us in evaluating the effect on the performance of the system having
+current semantic correlation graph over the traditional semantic graph (Kumar et al., 2013a).
+(b) Modified version of personalized page rank, using random walk with restarts : We replace
+the Ranking part of the system discussed in sub-section 8.1.2, by our Modified version of
+personalized page rank, using random walk with restarts (Section 5). We denote it as
+ Experimental setting-2 . This replacement helps us in identifying the effect of current Modified
+version of personalized page rank, using random walk with restarts over the ranking with prior
+scheme used in Kumar et al., (2013a).
+(c) Node overlapping based group average agglomerative clustering algorithm for answer
+extraction : We replace the Answer extraction part of the system discussed in sub-section
+8.1.2, by our proposed technique (i.e., Node overlapping based group average agglomerative
+clustering algorithm for answer extraction , see Sub-section 6.1 to 6.3). We denote it as
+ Experimental setting-3 . This replacement helps us in evaluating the effect on the performance
+of the system having current Node overlapping based group average agglomerative clustering
+algorithm for answer extraction over the traditional direct threshold based system (Kumar et
+al.,2013a).
+Table-8.4: Analyzing the impact of different features in the quality of the devised system
+Technique Success@1 Success@10 Success@20 MRR@10
+ Experimental setting-1 35.61 71.60 74.55 46.02
+ Experimental setting-2 34.88 68.50 73.12 44.98
+ Experimental setting-3 35.01 69.01 72.22 43.61
+Analysis: The results (given in Table 8.4), indicate that the use of the component, i.e., (a) Semantic
+correlation graph in Experimental setting-1 , has made the highest positive impact on the system. The
+low standard deviation in the result also indicates the robustness of this component. While, the other two
+components, i.e., (b) Modified version of personalized page rank, using random walk with restarts , and
+(c) Node overlapping based group average agglomerative clustering algorithm for answer extraction ,
+have shown the nearly similar improvements in the system (see the results under the heading,
+ Experimental setting-2 and Experimental setting-3 ). The role of each of these three core contributions
+139
+
+is already discussed in sub-section 8.2.2. The effective improvements in the performance of the basic
+system, i.e., A system with the semantic graph based concept (discussed in sub-section 8.7.1), after
+adding the proposed components also justifies the use of the discussed techniques in designing the
+system. Here, the individual performances of all the core contributions are lower than the highest
+performance (see the performance of our devised system , Table 8.3, Table 8.4). Thus, we can justify
+our approach of developing the devised system by effectively utilizing the above discussed
+techniques/core components.
+8.6.4 Complexity analysis
+The running time of the devised system depends upon the running time of the following key steps and
+techniques:
+Calculating NPMI score (used in Sub-section8.2): We consider the LUCENE-based indexing part as
+the offline process. Thus, we only concentrate on the calculation of NPMI score. In a traditional system
+having 2GB RAM and 2.2 GHz dual core processor, the devised system calculates the NPMI score of
+7000 distinct bigrams.
+GAAC: We use the binary heap to implement the GAAC algorithm, and the time complexity of the system
+
+is On2logn , where, n is the total number of nodes/words. (However, it is possible to improve it). We
+use the Weka based class implementation for GAAC13 with a slight change for node re-use, to get the node
+overlapping based GAAC.
+Random Walk with restart: By using the algorithm, as discussed in (Fujiwara et al. 2012), etc., we
+reduce the time complexity near to linear time in the terms of nodes of the graph. We add a bias factor to
+the random walk with restart class (source code) given in apache library14, to convert it into a
+personalized page rank using random walk with restarts.
+From the above discussion, It is clear that, our system can easily work as an online system to identify
+the answer from the Why based question.
+13http://grepcode.com/file/repo1.maven.org/maven2/nz.ac.waikato.cms.weka/weka-
+dev/3.7.5/weka/clusterers/HierarchicalClusterer.java
+14https://apache.googlesource.com/giraph/+/3d4f31343c3686435696e75ce88a75c9bffb024e/giraph-
+examples/src/main/java/org/apache/giraph/examples
+140
+
+8.7 Chapter Conclusions and Future Work
+In this chapter, we present the task of why based question answering as a two-step process. First of all, we
+use LUCENE package to extract top 50 candidate documents for given question and then append them
+into a single file. Next, we present a novel semantic correlation graph based representation of text for
+automatic identification of answers for Why question. We use this information to identify the most
+suitable group of terms, which contains all information, required to answer the given question. To identify
+the role of terms in answering the given question, we use the semantic correlation graph and improved
+version of personalized page rank (using random walk with restart). Finally, with the help of node
+overlapping based group average agglomerative clustering algorithm and semantic ranking, we identify
+the most suitable answer for the given Why-question.
+We are planning to explore this technique for: (1) guided summarization task (where prior information
+is supplied to extract the most suitable summary sentences) and (2) Why-based question answering
+systems, etc.
+Similarly, the technique used in Why-based questions can be explored towards the automatic
+identification of the appropriate\optimal length guided summaries, descriptive answers and essays etc.
+Similarly, the technique used in identification of optimal length answer can be explored towards the
+identification of the appropriate\optimal length of guided summaries and essays etc.
+141
+
+142

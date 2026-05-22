@@ -1,0 +1,816 @@
+141
+CHAPTER 5
+SEMANTIC SEGMENTATION AND CATEGORIZATION
+OF BRAIN MRI IMAGES FOR GLIOMA GRADING (SCG)
+5.1 INTRODUCTION
+Brain tumor is the abnormal tissue enlargements in brain cells that
+can probably be cancerous or non-cancerous tumor. Segmenting such tumors
+is found to be a challenging process. Efficient segmentation of normal and
+abnormal images by various methods was discussed in Chapter 4. Among
+various tumor types, Glioma varies in shape, size, location and internal
+texture and hence it can be said as more challenging. Its infiltrating habit
+differentiates this from many other solid tumors. Smooth gradient of the
+tumor cell density characterizes Glioma, instead of creating a solid mass of
+tumor with finite boundary. The knowledge of infiltrating behavior of the
+tumor cells and its development of about many centimeters even beyond the
+growing tumor mass, can be visualized in MRI. For various reasons, it is
+crucial to perform computerized analysis on Glioma images.
+Neuro-surgical interventions insights segmenting multi channel
+MR Glioma images into different tissues, because, resecting the tumors
+require least risk on damaging healthy neighbor tissues. However, errors
+occur in border delineation process resulting in inaccurate tracing of Glioma
+tumors, which make the process very complex. This work introduces
+semantic based Glioma segmentation to provide efficient segmentation in
+Glioma MRI images. As semantic segmentation performs pixel wise
+
+142
+classification, it is found to be significant for medical image processing. The
+objective is to label the image regions automatically based on analysis of
+pixel values.
+Generally, Glioma can be classified based on the type of cells,
+intensity and location. This chapter discusses the method, which is dealt with
+grading the Glioma, to aid in finding the seriousness of the diseases in human
+brain. Nevertheless, segmenting and grading the glioma tissue in semantic
+way is found to be essential. As a whole, this research work is entitled as
+ Semantic Segmentation and Categorization for Grading of MRI Brain
+Glioma Images . The entire processes of SCG of Glioma images are
+described in detail with required illustrations.
+5.2 OVERVIEW OF SCG METHODOLOGY
+In the medical field, segmenting the image of human brain is found
+to be tedious process. This process takes normal and abnormal MRI brain
+Glioma images as inputs. At the initial stage, two statistical features, three
+wavelet features and a semantic feature are extracted from the MRI brain
+images directly. Subsequently, the features are fed to neural network with
+feed forward back propagation training algorithm to classify whether the
+subjected MRI images belong to normal or abnormal class. The Glioma tissue
+is segmented from the abnormal images by exploiting marker controlled
+watershed algorithm and semantic segmentation in sequence. Efficient
+segmentation of Glioma tissue can be done by three dissimilar segments after
+semantic segmentation is applied on the abnormal images. The aggressiveness
+of the tumor tissue is determined and based on that, four dissimilar grades are
+given. Further, Glioma grading is performed by using semantic categorization
+approach that extracts knowledge from reference ontology of brain tumor 
+Glioma structure
+
+143
+Stages of SCG methodology
+They following are the stages of SCG methodology to grade the
+Glioma from the input MRI images. The illustration of its mechanism is
+depicted in Figure 5.1.
+Figure 5.1 Phases of SCG methodology
+
+144
+(i) Feature Extraction
+(ii) Classification
+(iii) Glioma Segmentation
+(iv) Glioma Grading
+Stage (i) and (ii) determines whether the input brain MRI image is
+normal or abnormal, whereas stage (iii) segments the Glioma part in semantic
+manner from the abnormal image. Stage (iv) gives grade for the segmented
+glioma part based on an ontology structure with semantic based
+categorization.
+5.3 FEATURE EXTRACTION
+Prior segmentation, it is necessary to extract the features from the
+input images. Feature extraction also emphasizes effective segmentation of
+Glioma part from the MRI brain image.
+The feature is an important attribute for object classification. The
+attributes have to be chosen carefully such that they represent maximum
+related information that are essential for entire characterization. The
+following features are extracted as the discriminating details for classification.
+(cid:120) Statistical Features
+(cid:120) Wavelet Transform Features
+(cid:120) Semantic Feature
+
+145
+Hence from the input MRI brain image, a semantic feature, three
+wavelet features such as horizontal, vertical and diagonal components from
+wavelet transformed image and two statistical features such as contrast and
+correlation, and hence totally six features are extracted. The three feature
+extraction procedures are detailed below.
+5.3.1 Extraction of Statistical Features
+Contrast and correlation values of the MRI image are essential
+features as they show the difference in luminance of objects within the image.
+They also elucidate the variance in gray level of the image. With respect to
+MRI contrast terms for the relative difference of signal intensities in two
+adjacent regions of the image.
+Correlation in neurology, refers to the union of afferent impulses
+within a nerve center to bring about an appropriate response. It is the degree
+to which statistical variables vary together. Hence for grading the Glioma the
+contrast and correlation values are highly essential. Moreover these are in
+addition fed as input for classification. The exclusive extraction of two
+statistical features, contrast and correlation, of an input MRI brain image is
+done using the equations tabulated in Table 5.1.
+
+146
+Table 5.1 Statistical feature extraction
+Statistical
+S.No Definitions Equations
+Features
+The intensity contrast of a
+pixel and its neighbor pixels
+of the entire image is C (cid:32)(cid:166) i(cid:16) j 2 p(i, j)
+1 Contrast n
+described by this Contrast
+i,j
+measure. For a stable image,
+the contrast is set as 0.
+It informs us regarding the
+correlation between a pixel
+and its neighbor over the
+whole Brain MRI image. Its
+variety is [-1, 1]. If an
+image has a correlation
+(i(cid:16)(cid:80) ) (j(cid:16)(cid:80) ) p(i, j)
+value as 1, then it perfectly i j
+2 Correlation C r (cid:32)(cid:166)
+specifies positively (cid:86) (cid:86)
+i,j i j
+correlated image, but if it is
+-1, then it perfectly proves
+the image as negatively
+correlated. The correlation
+of a constant image is not a
+number.
+M N
+1
+(cid:80)= Mean (cid:80)(cid:32) (cid:166) (cid:166) p(i, j) 2
+MN
+i(cid:32)1j(cid:32)1
+M N
+1
+(cid:86)= Standard Deviation (cid:86) (cid:32) (cid:166) (cid:166)(p(i, j) (cid:16)(cid:80)) 2
+MN
+i(cid:32)1j(cid:32)1
+p(i, j) is the pixel value at the point i, j of the Brain MRI image of size M (cid:117) N .
+5.3.2 Extraction of Wavelet Transform Features
+The wavelet transform features are extracted by firstly applying
+Haar wavelet to the images. This 2D wavelet transformation on the subjected
+
+147
+images lead to produce horizontal, vertical and diagonal bands of wavelet
+transform as the features need to be extracted. Such direct extraction of these
+three wavelet features from the subjected MRI brain images can be
+accomplished using the equations tabulated in Table 5.2.
+Table 5.2 Wavelet transform feature extraction
+S. No. Wavelet Transform Features Equations
+1 m
+H (cid:32) (cid:166)h
+1 Horizontal Band
+b r r
+r(cid:32)1
+1 m
+2 Vertical Band V (cid:32) (cid:166)v
+b r r
+r(cid:32)1
+1 m
+3 Diagonal Band D (cid:32) (cid:166)d
+b r r
+r(cid:32)1
+m
+- The pixel co-efficient
+h
+r- Co-efficient of the horizontal band
+v
+r- Co-efficient of the vertical band
+d
+r- Co-efficient of the diagonal band
+Each feature has four pixel coefficients. Totally, four pixel
+coefficients constitute each feature. Hence, the direct extraction of three
+wavelet features H , V and D from the MRI brain images is done.
+b b b
+5.3.3 Extraction of Semantic Features
+Semantic features play a major role in SCG methodology, since it
+reduces the semantic gap between user cognition and recognition. Role of
+
+148
+semantic features and their extraction are explained in detail in
+section 4.3.1.1. However the same steps are included here for reference.
+(i) Shape as Low-level Feature
+The Shape, low level feature is used to map with the semantic
+information of the image. Here, slope magnitude is used to detect the edge
+followed by reproducing the boundaries of objects in the image. Extracting
+the shape feature needs the ends of the extracted shape to be related. Hence,
+Sobel gradient operator is deployed to extract the shape features from the
+MRI brain image as various boundary links.
+Sobel Gradient Operator
+This is an individual discrimination operator estimates the gradient
+of the image intensity function. It also performs convolution on the image
+using a small, divisible and integer filter both in horizontal and vertical
+direction. This involves the application of slope magnitude method.
+Steps to apply Slope Magnitude method
+Step 1: The original image is convolved with the with the Sobel mask S
+x
+and S y . S x and S y masks aids to determine the x gradient and y
+gradient, respectively.
+(cid:170)(cid:14)1 0 (cid:16)1(cid:186)
+(cid:171) (cid:187)
+S (cid:32) (cid:14)2 0 (cid:16)2
+x (cid:171) (cid:187)
+(cid:171)(cid:14)1 0 (cid:16)1(cid:187)
+(cid:172) (cid:188)
+(cid:170)(cid:14)1 (cid:14) 2 (cid:14)1(cid:186)
+(cid:171) (cid:187)
+S (cid:32) 0 0 0
+y (cid:171) (cid:187)
+(cid:171)(cid:16)1 (cid:16)1 (cid:16)1(cid:187)
+(cid:172) (cid:188)
+
+149
+Step 2 : S andS given in eqn. (1) and eqn. (2) are individually squared to
+x y
+obtain S 2 and S 2
+x y
+Step 3 : The sum of the two squared terms S 2 and S 2(S 2(cid:14) S 2) is
+x y x y
+obtained.
+Step 4 : Square root of the sum as given in the following eqn. is performed
+S (cid:32) S 2(cid:14) S 2 (5.1)
+x y
+Hence, the slope magnitude method is used to extract the low level
+shape feature.
+(ii) Keyword as High-level Feature
+In order to explain the high level domain ideas, keywords play
+crucial role. Certain ambiguities, subjectivities and many more present in the
+attributes of semantics. Edge detection can be used to extract the edge
+property of the shape directly. High level semantic property can be extracted
+as the keyword on the source of low level visual feature shape. The shape
+edge is extracted and accorded to the clearance of the shape edge in the MRI
+brain image.
+The semantic terms, which are associated with the clearance of the
+shape edge can be represented as follows
+ST (cid:32){"low, medium, high"}. (5.2)
+
+150
+(iii) Interpretation of low-level and high-level features
+At the initial stage, the bounds of the semantic class and clearance
+have to be found out.
+(i. e.) {"low(cid:32)(cid:68), medium(cid:32)(cid:68) ,high (cid:32)(cid:68) "} (5.3)
+1 2 3
+The inference rules or degree of clearance that are used to map the
+shape feature edge S into semantic term ST are given as follows
+(cid:173)low, if S(cid:31)inf
+(cid:176)
+I (cid:16) (cid:33) (cid:174)medium, if inf (cid:31)S(cid:31)sup (5.4)
+(cid:176)
+high, otherwise
+(cid:175)
+The shape feature edge is represented by upper bound and
+sup
+lower bound inf that are related with (cid:68) and(cid:68) , respectively.
+1 2
+Hence for an input image, either of an equivalent high level
+semantic features from (cid:68) , (cid:68) and (cid:68) is extracted. Therefore, the direct
+1 2 3
+extraction of two statistical features, three wavelet features and a semantic
+feature from the subjected MRI brain image is performed. The extracted
+feature sets can be represented as follows
+(cid:94) (cid:96)
+Features(cid:32) C ,C ,H ,V ,D ,(cid:68)
+n r b b bi i (5.5)
+Further details and explanation about the feature extraction stage is
+given in Chapter 4 Section 4.3.
+5.4 CLASSIFICATION
+Among various classification methods, feed forward back
+propagation neural network (FFBNN) is used to classify the brain MRI
+
+151
+images. The detailed explanation of FFBPNN is already discussed in 4.4.In
+the SCG methodology ,six input layer units are used to represent the six
+features from brain MRI image (cid:94)C ,C,H ,V,D ,(cid:68)(cid:96) , along with HU hidden
+n r b b bi i a
+Units and one output unit, f . The architecture diagram of the FFBNN
+classifier is portrayed in Figure 5.2.
+1
+w
+11
+1
+C
+n w
+12
+w w
+1HUa 11
+C 2 w 21
+r w
+22
+w
+2HUa
+H 3 w 31
+b 2
+w 1
+32
+w
+w 21
+w 3HUa
+4 41 f
+V b w 42
+w
+4HUa
+w
+D 5 51
+b w
+52
+w w
+5HUa HUa1
+6 w 61 w
+(cid:68) 62
+i
+w
+6HUa
+HU
+a
+Input layer
+Hidden layer Output layer
+Figure 5.2 Structure of FFBNN classifier for the SCG method
+With reference to the section 4.4.2 FFBNN is trained to get the
+minimized error value.
+
+152
+Based on the output of the trained classifier, the subjected MRI
+image is categorized whether it belongs to normal or abnormal class using
+statistical, semantic and wavelet features.
+5.5 GLIOMA SEGMENTATION
+Glioma is one of tumor types that grows from the supportive or
+glial tissue of the brain. It is because of the glial cells, the neurons perform
+well. The abnormal images identified by the above discussed classification
+scheme is subjected to identify, segment and grade the glioma tissues.
+Glioma tissue
+Tumors can be either benign or malignant that can grow in various
+parts of the brain, which may be primary tumors or may not be. It has been
+observed that 42% of the brain tumors including benign tumors are gliomas.
+On the other hand, 77% of the malignant brain tumors are found as gliomas.
+Symptoms for having tumor may or may not arise. Few tumor patients had
+experienced symptoms, whereas many others had an incidence of image scan
+or autopsy to find the tumors. Glioma is one among the various primary
+tumors that grows more commonly. It originates in the glial cells of the brain,
+which are tissues that encapsulates and supports brain neurons. Glioma occur
+in any types of normally availing glial cells such as astrocytes,
+oligodendroctyes and epenymal cells. As glioma grows inside the brain
+substance and frequently intermix with normal brain tissue, it is called
+intrinsic brain tumors.
+Two stages of segmentation are performed in SCG method of
+glioma segmentation. They are
+(cid:120) Marker Controlled Watershed Segmentation
+(cid:120) Semantic Segmentation
+
+153
+Watershed segmentation performs the basic level of segmentation
+on each and every region, whereas the semantic segmentation is the main
+segmentation process of SCG method that precisely defines each region by its
+semantics.
+Watershed Algorithm
+Watershed algorithm is preferred for its ability in identifying the
+foreground and background of the input MRI. It is also used for incarcerating
+the weak edges. In watershed technique, the image segmentation is carried
+when it is given a way of topography as source. Water drains from the
+landscape and converges into reservoir and river body and hence forms
+ catchment basin . When the water keeps on draining into the catchment
+basin, then the intensity of water gets increased. Watershed lines, which are
+high altitude regions or dams are separated adjacent catchment basins for
+differentiating the water bodies with different catchments. Despite water
+drains towards a target reservoir, it is completely uncertain about the water s
+catchment basin. This leads to classification of each point because it may be
+from catchment basin or from watershed. Until all the maximum points are
+immersed the draining of water is sustained. The idea is depicted in the
+Figure 5.3.
+The concept of watershed approach to be entertained theoretically
+and practically as well in the image segmentation process is that each pixel of
+an image belongs to either watershed or to catchment basin. Further, the
+pixels from catchment basins are given similar labels whereas the pixels from
+watershed are given differentiating labels from the labels of catchment basins.
+
+154
+Figure 5.3 Watershed algorithm (a) Initial stage (b) Construction of
+watersheds (c) Draining of water
+5.5.1 Marker Controlled Watershed Algorithm
+In order to avoid over-segmentation challenges that prevail in the
+watershed algorithm, marker controlled watershed algorithm is used. As the
+name indicates, the usage of markers play significant role here. Markers in an
+image are nothing but the linked components. They are of two types namely,
+internal markers and external markers. Internal markers represent the object
+of interest, while the external markers represent background. The
+segmentation regions with less number of markers can be combined as one
+region that can be produced by every maker. The representation of markers
+are shown in the fig 5.4.Water is conceded initially only on the marked
+catchment basins. If pouring water connects two adjacent catchment basins,
+then a dam is launched among them. Markers need not be located only the
+local minimal point of catchment basins. In an image, a binary image in
+
+155
+which the linked components correspond to markers, represents a marker
+image.
+Figure 5.4 Marker Controlled watershed segmentation (a) Marked
+catchment basins (b) Dam construction (c) Final
+segmentation
+(iii) Steps to segment an image using marker controlled watershed
+segmentation
+(cid:120) The abnormal MRI brain image, obtained from the
+classification stage, is given as input to this segmentation
+stage
+(cid:120) Gray scale conversion is performed for the input images that
+are in RGB color space
+(cid:120) Sobel edge mask is used to determine the magnitude of an
+image gradient, which exhibits low values at inside of the
+objects and high values at object borders
+
+156
+(cid:120) Foreground objects are determined by marking the dark
+regions of the image. Linked blobs of pixels in every object
+represent foreground markers. Later maxima inside every
+object are created using morphological techniques such as
+ opening-by-reconstruction and closing-by-construction .
+ Opening-by-reconstruction enables erosion operation
+followed by morphological reconstruction. The closing
+operation is used to remove dark spots and the stem marks
+from the image. By using these operations, the shapes are
+objects are not disturbed. Then, foreground markers are
+obtained by calculating regional maxima.
+(cid:120) Background markers that are not the element of objects are
+determined. Dark pixels of the image are considered to mark
+as object background.
+(cid:120) The watershed transformation of the segmentation process is
+carried out by modifying the gradient magnitude of the image.
+In order to segment based on watershed, the regional
+minimum of the image is provided only at foreground and
+background marker pixels. Dilation is used to superimpose the
+object boundaries, foreground and background markers.
+Watershed algorithm segments MRI abnormal brain images into
+small regions, which can be termed as marker controlled watershed based
+segmented imageS(x,y).
+5.5.2 Semantic Segmentation
+As watershed algorithm segments the image, the obtained images
+are segmented with small regions. This issue in watershed segmentation can
+
+157
+be resolved by applying the process of semantic segmentation in order to
+segment the glioma region from the abnormal brain MRI image. Hence, the
+entire image can be segmented into semantic regions.
+Semantic segmentation has attracted significant attention in recent
+days. In contrast to the conventional image segmentation, semantic
+segmentation segments an image to non-overlapping parts and also labels the
+pixels meaningfully. Due to diversified nature and variability in object
+classes, semantic segmentation experiences implementation issues. It is
+important to find discriminative representations of object classes by using low
+level image features . Hence, both local and global features of low level types
+are estimated to apply simultaneously to extract discriminative
+representations.
+For efficient semantic segmentation different types of high level
+contextual cues that include the knowledge of wide interactions between the
+object classes are needed (Chongbo Zhou & Chuancai Liu 2013). Mining
+proper semantic objects from the given image without prior knowledge ,is the
+primary complexity when working with image processing. Visually semantic
+coherent segments have no sufficient mathematic depiction fitting well
+with individual image system. Hence, most of the works conclude that the
+semantic coherence of regions can be achieved using the perception of their
+image discernment and decision method (Navaneetham & Pannirselvam
+2012).
+Oriented pattern analysis of Glioma
+In contrast with the conventional semantic segmentation methods
+that rely on database training, The proposed method is simple and effective in
+which oriented pattern is employed as class discriminative feature. At the
+position of every pixel, orientation coherence is measured to generate a map
+
+158
+called as oriented pattern map. The working of the semantic segmentation
+scheme is depicted in Figure 5.5.
+Figure 5.5 Semantic segmentation using oriented pattern analysis
+On the basis of this map, mean coherence values within the patch
+are determined to obtain the region coherence of each over-segmented patch.
+The computed coherence value against three typical thresholds, which are
+based on orientation coherence value (minimum, median and maximum), is
+evaluated to assign semantic class labels to the patch.
+Figure 5.6 Classes of Glioma image in semantic segmentation
+
+159
+In an image, homogeneous parts and incoherent orientation pattern
+represent non-brain part and non-glioma part, respectively. Glioma parts are
+represented by orientation coherent pattern. Generating oriented pattern map
+has the intention to identify if each pixel corresponds to a homogeneous
+region. If non-homogenous regions cover glioma and non-glioma part, the
+labels can be differentiated by calculating the degree of orientation coherence.
+As mentioned in Figure 5.6. the three classes of semantic
+segmentation parts are identified as below.
+(cid:120) Non-Brain part
+(cid:120) Non-Glioma part
+(cid:120) Glioma part.
+Initially, marker controlled watershed algorithm based on Gaussian
+filter is applied to obtain segmented regions. For each pixel (x,y), gradient
+g(x,y) y
+in the directionsxand axis can be determined as follows
+(cid:119)S(x,y)
+g (x,y) (cid:32)
+x (cid:119)x (5.6)
+(cid:119)S(x,y)
+g (x,y)(cid:32)
+y (cid:119)y
+(5.7)
+As gradient is vector, it can be represented as
+g(x,y)(cid:32)g (x,y)(cid:14) jg (x,y)
+x y (5.8)
+where, j (cid:32) (cid:16)1 is a complicated imaginary. In SCG method, it is necessary to
+perform semantic segmentation of regions based on oriented pattern. Hence,
+
+160
+orientation coherence at every pixel (x,y) has to be produced based on the
+squared gradient vectors, instead of gradient vectors inside a local region,
+which is represented by window W. The squared gradient vector can be
+determined as follows
+g (cid:32)(g (cid:14) jg )2
+s x y
+(cid:11) (cid:12) (cid:11) (cid:12)
+(cid:32) g2(cid:16)g2 (cid:14) j 2g g
+x y x y
+(cid:32) g (cid:14) jg
+sx sy (5.9)
+Based on Equation (5.9) The orientation coherence of the squared
+gradient for each pixel within window can be calculated as follows
+(cid:11)(cid:166)
+(cid:74)g
+(cid:12)2(cid:14) (cid:11)(cid:166)
+(cid:74)g
+(cid:12)2
+OC(cid:32) W i sx W i sy (5.10)
+(cid:166) (cid:74) g2 (cid:14)g2
+W i sx sy
+In this methodology, 16(cid:117)16 size is set for the window W , (cid:74) is
+i
+the weighting factor that is fixed by considering mean window value W .
+Hence, Equation (5.10) is calculated for the entire imageS(x,y). Then, every
+window is segmented into one out of the three semantic segments on the basis
+of orientation coherence value.
+(cid:173)non(cid:16)brain part, if min (cid:31)OC (cid:31)median
+(cid:176)
+(i.e.) W (cid:32)(cid:174)non(cid:16)glioma part, if median(cid:31)OC (cid:31)(cid:11)median(cid:117)2(cid:12) (5.11)
+(cid:176)
+glioma part, if (cid:11)median(cid:117)2(cid:12)(cid:31)OC (cid:31)max
+(cid:175)
+SCG method fills three colors in the segmented portions to
+differentiate the three segmented regions. For instance, blue color represents
+non-brain portions, green color represents non-Glioma parts and yellow
+
+161
+represents Glioma parts. The Glioma region extracted through semantic
+segmentation is further imposed for grading.
+5.6 GLIOMA GRADING
+There are many variations in the segmented Glioma regions such as
+growth, size and weight, type of the cell and tumor aggressiveness. Based on
+the aggressiveness of the tumor, world health organization has categorized
+Glioma tissue into four grades namely, Grade I, Grade II, Grade III and Grade
+IV. Grade I and Grade II belongs to low grade Glioma and hence they can be
+categorized under benign tumors. Grade III and Grade IV are of high grade
+Glioma, yet they are not categorized under malignant tumors.
+5.6.1 Semantic Categorization - Overview
+Due to high range of visual variability in the natural objects,
+labeling with semantic description poses serious challenges, this becomes
+even more complex when dealing with MRI images. More specifically, image
+perspective, illumination, scale variation and occlusions increase the
+complexity of identifying a meaningful representation for objects. Hence, the
+recent computer vision community draws high attention on semantic
+classification (Stefan Kluckner et al 2009).
+As there is a semantic gap between the high level and low level
+concepts, matching the semantic similarity with visual similarity is found as
+one of the serious problems in all the current methodologies. Hence, methods
+to determine the semantic features precisely have achieved a great position
+because of such difficulties in recognizing and classifying the images.
+Numerous researchers have worked on developing automatic techniques to
+generate semantic descriptors for multimedia information.
+
+162
+Two basic directions for such methods can be:
+(cid:120) Machine learning based methods: In these methods, training
+dataset is manually annotated to generate graphs, statistical
+models or other indexing techniques for acquiring big data
+(cid:120) Ontology for multimedia data: In these methods, new
+information is acquired based on the relationships that are
+described by the ontology or thesaurus for allowing semantic
+queries on annotated multimedia data.
+Evaluation for Semantic Categorization
+A set of images are given to the neurologist opinion to obtain the
+ground truth data and evaluation. Clustering of the images and labeling is
+performed. Such classification is helpful to evaluate the number of classes in
+the dataset by matching each other. Hence, a cognitive evaluation can be
+accomplished by comparing manually grouped data and pre-assigned class
+labels. It also reveals the contradictions between certain existing classes of
+images in ground truth (Zia Ul-Qayyum et al 2010).
+5.6.2 Semantics Extraction
+The grading part of the SCG methodology uses the semantic
+extraction procedure to identify the semantic descriptors that are essential to
+interpret and grade the Glioma in human point of view. Semantics extraction
+can be done through two different approaches as detailed below
+A. Knowledge driven approach
+B. Data driven approach
+
+163
+A. Knowledge driven approach
+This approach uses a well-defined model such as ontology for
+analysis and semantics extraction. Ontology can be defined as a formal
+conceptualization of specified information about World Wide Web. It uses
+direct representation of the fundamental concepts, associationship and
+inference rules (Oliviu Matei 2008). There are two main components in image
+ontology. They are class hierarchy and descriptions hierarchy. It can also be
+defined with the relationship between various concepts or features between
+the two parts (Pyrros Koletsis & Euripides Petrakis 2010).
+Class Hierarchy
+Domain ontologies are helpful in offering adequate knowledge
+support in underlying cognitive processes and inter-relationships. They also
+act as a methodology to interconnect databases and to assist for professional
+communication. This can be done by providing added-value information
+about structural and logical properties of the modeled conceptual network
+(Oliviu-Matei 2008). In an ontology, the various types of semantic class
+labels are represented by leaf classes in the hierarchy, whereas a leaf class is
+presented by different instances of image in order to handle variations in
+scaling and posing.
+Descriptions hierarchy
+Two types are descriptions, called as low level description and high
+level description, are considered. High level descriptions can be further
+segregated into concept descriptions and visual text descriptions, termed as
+high level narrative information. The visual text descriptions are the
+descriptions given by humans for an image. They can be further labeled as
+small, medium and big based on the shape and size of the object. The
+
+164
+relationship between image instances and low level features can also be
+defined that the features prevail.
+In the SCG method, Glioma grading phase is performed by taking
+an ontology structure for the brain tumor as reference. Ontologies such as
+Human Disease Ontology and Brain anatomy are refered. From the structure
+of the ontology, the grading of Glioma can be recognized. The grading can be
+categorized as benign or malignant according to the level of tumor in the
+brain. However, estimating the aggressiveness of tumor from real world
+databases is a complex process. Hence, this methodology evaluates each
+feature of input image to determine the aggressiveness of the tumor. Grades
+can be thus be offered to the Glioma images based on the variations of the
+feature values.
+B. Data driven approach
+These are the implicit knowledge acquired from the input data
+itself. This phase involves the analysis of pixels based on the visual
+similarities and identifies semantic descriptors .High level semantic concepts
+play significant role in estimating the image similarity. Despite visual
+features, such as color, texture, shape, dimension, position, etc., are not
+directly associated with semantic concepts, they acquire adequate knowledge
+about the semantic sense. Tests are conducted with numerous low level image
+features to establish the relationship with semantic classes. As a result, each
+semantic label can be transformed to a low level feature (Anca Loredana Ion
+2011).
+An untrained subject of different imaging modalities can even
+produce contradictory results because of varying visual features with respect
+to the image modalities. In order to support with such knowledge, global
+features are required in the first stage of semantics. However, the need of
+
+165
+using medical information such as anatomy and physiological model gets
+increased in the later stages. Hence, semantic queries are supported by
+regional features in the second stage of semantics. For instance, regional
+features can differentiate organs and parts of the human body. Such features
+can also be utilized for finding tumors in MRI images, very often called as
+diagnostic usages. This work aims at designing a feature set, which has to be
+linked with human perception of image content. The subsequent stage links
+the feature set with the semantic descriptors to represent image appearance.
+Hence, a set of semantically related local and global features are extracted
+from every image. The processing steps are discussed below. Then, the global
+descriptors are obtained by combining all the regional features. Under most of
+the circumstances, these descriptors have the ability to acquire image
+semantics (Aleksandra Mojsilovic & Jose Gomes 2002).
+The SCG method utilizes both the knowledge and data driven
+approach to identify meaningful features that lead to visual similarity. The
+features identified are termed as semantic descriptors as they are identified by
+the application of additional knowledge to the low level features.
+5.6.3 Semantic Grading
+The segmented Glioma MRI images using SCG methodology
+exhibit different kinds of texture and color features such as darkness,
+brightness, saturated values, gray-overtones, low, medium and high energy
+levels and aggressiveness of the tumor levels, etc. Hence, each image is
+considered as a group. The proposed methodology considers the entire feature
+set as semantic descriptors for the identification and categorization of the four
+categories C , i(cid:32)1,2,3,4. (i.e. grades I, II, III and IV) of Glioma.
+i
+The semantic descriptors are further classified into two features
+based on their role for grading purpose. They are
+
+166
+(cid:120) Required features (RF)
+(cid:120) Frequently occurring features(FO)
+Required Features : Certain features that represent all grades are glioma
+does not vary with every image. Hence, these features are named as
+ Required Features , RF(C). The Required Features (RF)identified for SCG
+i
+method are:
+(cid:120) Horizontal of DWT feature,
+(cid:120) Vertical of DWT feature
+(cid:120) Semantic feature.
+Frequently Occurring Features:- Some features in MRI images have high
+frequency in correlating with the image. Such features are named as
+ Frequently occurring Features , FO(C). Frequently Occurred Features
+i
+(FO) that are used are
+(cid:120) Diagonal of DWT feature
+(cid:120) Contrast
+(cid:120) Correlation.
+The procedure for semantic grading is detailed below.
+Particular set of features F(C ) are specified for each C that are
+i i
+represented as follows
+(cid:62)(cid:94) (cid:96)(cid:94) (cid:96)(cid:64)
+F(C ) (cid:32) RF (C ) , FO (C )
+i j i k i (5.12)
+F(C )(cid:32)(cid:170)(cid:94)RF(C ),RF (C ),...RF (C )(cid:96),(cid:94)FO(C ),FO (C ),...FO (C )(cid:96)(cid:186) (5.13)
+(cid:172) (cid:188)
+i 1 i 2 i m i 1 i 2 i n i
+
+167
+Only the features occurring for a particular category C is essential to
+i
+recognize an image I for the category. This can be represented as follows
+(cid:62)(cid:94) (cid:96)(cid:94) (cid:96)(cid:64)
+F(I |C )(cid:32) RF(I |C ),RF (I |C ),...RF (I |C ) , FO (I |C ),FO (I |C ),..FO (I |C )
+i 1 i 2 i m i 1 i 2 i n i
+(5.14)
+As a whole, six features, which are further categorized into
+required features and frequently occurred features, are exploited to categorize
+Glioma tissues.
+The input image can be compared with the category C using the
+I
+i
+following formulation
+Similarity(I,C )(cid:32) 1 (cid:150) m (cid:79) (cid:62) RF (I |C ), RF (C ) (cid:64) . (cid:150) n (cid:79) (cid:62) FO (I |C ), FO (C ) (cid:64)
+i n j i j i k i k i
+j(cid:32)1 k(cid:32)1
+(5.15)
+(cid:173)1, ((cid:7)a)x(cid:32) y ,
+where, (cid:79)(x,Y)(cid:32)(cid:174) l where, (cid:94)Y (cid:32) y(cid:96) (5.16)
+0, ((cid:5)a)x(cid:122) y , l l(cid:32)1,2,3,...,L
+(cid:175)
+l
+A Required Feature RF(C) is also comprised of more values
+i
+(l(cid:32)1,2,3,....L), where RF(I|C) is compared with each possible value to
+i
+determine the similarity. When an image fulfills all the required features and
+any one of the frequently occurring features of particular category, then the
+image is classified as that category.
+In other words, an input image can be said as it follows the
+I
+category C , when the following criterion is met by the image.
+i
+Similarity (I,C ) (cid:33) 0
+i (5.17)
+
+168
+Hence, Glioma classification is accomplished with respect to the
+brain ontology structure and ranking is performed based semantic
+categorization technique. As per the SCG methodology, separating the
+Glioma images from the group of databases is performed followed by
+segmenting Glioma part from the image. Eventually, Grades for the Glioma
+are determined using semantic categorizations.
+5.7 RESULTS
+The MRI Brain Glioma Segmentation and Grading technique
+(SCG) is executed in the working platform MATLAB. The Figure 5.7. Shows
+the sample input MRI brain images utilized for the MRI brain tumor - Glioma
+image segmentation and grading procedure.
+Figure 5.7 Sample MRI brain tumor - Glioma images
+Classification of normal and abnormal images are required as the
+initial phase. Initially features from these input images as explained in
+section are identified and extracted for classification and further
+categorization. The categorization of the input images into normal and
+abnormal are performed with the help of Feed Forward Back Propagation
+Neural Network (FFBNN) as in Figure 5.8. In the semantic segmentation
+
+169
+phase Marker-controlled watershed algorithm is utilized later followed by
+oriented pattern analysis. The output of marker controlled watershed
+algorithm is shown in Figure 5.9.
+Figure 5.8 Classification results for the sample MRI brain tumor 
+glioma images (a) Normal (b) Abnormal
+Figure 5.9 Output results of marker-controlled watershed segmentation
+The major role of the SCG methodology is based on semantics of
+the images. Therefore semantic segmentation (Section 5.5.2) is performed on
+the watershed segmented images to obtain the semantics related segments of
+the images, as in Figure 5.10. Totally 3 regions are segmented from the
+watershed segmented images with semantic segmentation. These regions are
+distinguished with three different colors such as blue, green and yellow. Blue
+color denotes the non-brain part, Green denotes the non-glioma part and
+Yellow denotes the glioma part.
+
+170
+Figure 5.10 Results of semantic segmentation
+Next, the grading of the images is performed utilizing semantic
+categorization technique. Earlier than this, the ontology structure for the brain
+tumor glioma is produced for reference using Protege tool. The produced
+ontology structure is specified in the Figure 5.11. Which clearly demonstrates
+the structure of brain tumor - glioma categorizations.
+Figure 5.11 Ontology structure generated for Glioma inference
+Later, according to the ontology structure the grading of glioma
+images is recognized based on the semantic classifications. The procedure of
+grading stage is clarified in the Section 5.6. The features of the extracted
+images are useful to offer grades to each image. A few of the glioma images
+with its grades are specified in the following Figure 5.12.
+
+171
+Figure 5.12 Results of grading of Glioma images-(a) Grade-I
+(b) Grade-II (c) Grade-III (d) Grade-IV
+5.8 CONCLUSION
+The SCG methodology as described above makes use of both the
+data driven and knowledge driven approach for the effective segmentation
+categorization and grading of Glioma. The performance and comparative
+analysis of the SCG methodology with state of at works are analyzed and
+discussed in section 6.2. Entirely, this method gives a lot of helpful semantic
+related information from the input MRI for better analysis and interpretation.

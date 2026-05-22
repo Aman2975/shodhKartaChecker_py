@@ -1,0 +1,430 @@
+89
+CHAPTER 3
+SWARM INTELLIGENCE BASED SERVICE DISCOVERY
+ARCHITECTURE FOR MANETS
+3.1 PREAMBLE
+Service discovery in Mobile Ad hoc Networks (MANETs) is much
+more challenging, because of the reasons: First, frequent node mobility,
+Second, nodes tend to have limited power supply and computational resources
+and third, clients join and leave networks more frequently. Hence it is
+necessary to develop a service discovery protocol such that it should take into
+account the Quality of Service (QoS) metrics and the service selection should
+be based on the client applications QoS requirements. In this section,
+swarm intelligence based service discovery architecture for mobile ad hoc
+networks is developed. It is based on AntNet, an adaptive agent-based routing
+algorithm that has outperformed the best-known routing algorithms and also
+provides the service requestor (SR) to specify the operating context. As per
+the requirements of a mobile host mentioned in the context definition, for a
+set of mobile hosts which are parts of the context defined, a cost effective
+routing tree is constructed and maintained dynamically. For a client s service
+request, the service discovery component (SDC) lookup for the service
+providers with most relevant QoS entries matching the QoS request of the
+service requester. By simulation results, we prove that our proposed
+Swarm Intelligence based Service Discovery Architecture (SISDA)
+protocol for MANET is more efficient.
+
+90
+3.2 SWARM BASED SERVICE DISCOVERY ARCHITECTURE
+In setting up a common architecture for service discovery and
+service selection, several aspects is been taken into account. The corrective
+measures are taken into account by the architecture by passing service
+information across the network, matching service discovery requirements with
+advertisements, offering the application with correct information for the
+selection of the service provider among those accessible and tracking network
+topology variation and notifying the application. At the end, the architecture
+must offer efficient service discovery and selection.
+There are two components in the architecture as follows.
+1) A Service Discovery Component (SDC), which is
+independent of the routing protocol
+2) A Swarm Routing Component (SRC), which is responsible
+for routing activities to propagate service discovery
+messages and trace topology changes.
+3.2.1 Service Discovery Component (SDC)
+The regular view of the service discovery mechanism to the service
+requester application and service providers is applied by SDC. The
+information about the services is saved in a table termed as SerVTable.
+The following fields are contained in the table:
+(cid:120) Service description,
+(cid:120) Service location,
+(cid:120) Minimum hop count from the source to the provider
+
+91
+Maintenance of the QoS details of all providers in a Server
+table, also contained in the following fields:
+(cid:120) CPU speed of the service provider
+(cid:120) Capacity of the service provider
+(cid:120) Application service provider
+(cid:120) Available Power of the service provider
+(cid:120) Work load of the service provider
+SDC concentrate in controlling the service discovery requests of
+the service requester and service advertisements of the service provider. It
+utilizes the swarm routing component (SRC) to advertise the service
+discovery requests and transmits the service discovery reply. The matched
+entries obtained from the SerVtable and Server Table is stored in a matching
+table contained in the architecture.
+3.2.2 Format of Packet Headers
+We used swarm based routing protocol by adding fields to the
+standard route request and reply packet headers.
+We have added the following fields to the Route Request (RREQ)
+packet:
+(cid:120) Service description, which contains a description of the service
+to be discovered,
+(cid:120) Service discovery flag, which is set when the service description
+field is nonempty.
+
+92
+(cid:127) CPU speed of the service requester
+(cid:127) Capacity of the service requester
+(cid:127) Application specifications
+(cid:127) Power of the service requester
+(cid:127) Work load of the service requester
+(cid:127) We have added the following fields to the Route Reply (RREP)
+packet
+(cid:127) Service description, which contains a description of the
+service as advertised by the service provider.
+(cid:127) Service discovery flag.
+(cid:127) Service location, which contains the location of the service.
+(cid:127) Service metric which contains additional fields as advertised by
+a service provider.
+3.3 CONSTRUCTION OF CONTEXT TREE
+As per the requirements of a specific mobile host mentioned in
+the context definition, for a set of mobile hosts which are parts of the
+context defined, a cost effective routing tree is constructed and maintained
+dynamically
+3.3.1 Protocol Fundamentals
+In Swarm Intelligence Based Service Discovery Architecture
+(SISDA), the service requestor (SR) specifies the operating context. The
+details of the hosts in the context are not necessary to be known earlier.
+Hence, the computation of the context can operate in a purely distributed
+
+93
+fashion. In which the requests are responded by sending the reply in the same
+path in which it came. It is also on-demand process in which, when a SR send
+a request then only a shortest path tree is built. Along with this message, the
+context specification and the information necessary for its computation are
+embedded.
+The Components of a request
+Request, req
+Req_SR_id service requestor id
+Req_seq_num application sequence number of req
+Req_forwarder sender of this copy of req
+Req_SR_dist distance from the SR to Req_forwarder
+Req_servreq_dist distance from the SR to the requesting host
+Req_cost_bound cost function bound
+Req_cost_fn cost function
+Req_data application level data associated with this request
+3.3.2 Protocol State Information
+servreq_id host s unique identifier
+App_seq_num application sequence number
+SR_Dist distance from SR
+Parent host s parent in the tree
+SR_Parent_dist parent s distance (or cost) from SR
+Cost_bound cost function bound
+Cost_fn cost function
+
+94
+CP set of connected neighbors
+CPs a subset of CP containing the connected neighbors
+The list of all connected neighbors of a service requester is
+included in set P. From the service requester, each neighbor has a link to it
+and the weight of that link is stored in P. It is referred to as Wp for some p (cid:559)
+P. If a service requester receives a request from any nodes in p then it would
+give it a cost distp < bound. Thus it does not use as its shortest path and it
+also remembers p s cost in P. In finding a new shortest path quickly and to
+replace an invalid path, this information is much useful.
+3.3.3 Context Building
+The protocol does not maintain global state in the request;
+instead all the information which is necessary arrives in it for manipulating
+a context. From the application, the context specification and request are
+bundled in a request and forwarded to all its neighbors. The context is defined
+by both request bound (Req_bound) and request cost (Req_cost). When the
+request arrives at the service provider, the cost to service provider and the
+above aspects are included.
+Before sending the request to a node, the sending node calculates
+the destination nodes cost in such a way that it is within context s bound.
+The messages are passed to the neighbor that comes within that bound.
+Other than request that offer a lower cost path, consecutive copies of the same
+request are discarded.
+The following algorithm is used by a service provider to build the
+context tree, when a request is received.
+
+95
+3.3.4 Proposed SISDA Algorithm
+1. If a request req is received then
+1.1 if req. app_seq_num = app_seq_num + 1 then
+1.1.1 Cost _fn= Req_cost_fn, cost_bound = Req_cost_bound
+1.1.2 remove
+1.1.3 SR_dist = Req_servreq_dist, Parent = Req_forwarder,
+SR_ Parent_dist = Req_SR_dist
+1.1.4 for each p
+1.1.4.1 if Cost_fn (dist,wp) < cost_bound then send the
+request to CPReq_servreq_dist = Cost_fn (dist,
+wp) Req_forwarder = servreq_id UpdateCPs
+1.1.4.2 End if
+1.1.5 End for
+1.1.6 process the data message of the request
+1.1.7 app_seq_num = app_req_seq_num
+1.2 else if Req_servreq_dist < dist then
+1.2.1 SR_dist := Req_servreq_dist, Parent = Req_forwarder,
+SR_Parent_dist := Req_SR_dist)
+1.2.2 repeat from 1.1.4 to 1.1.5
+1.3 end if
+2. Req_forwarder:= Req_SR_dist
+3. End.
+
+96
+In SISDA, when a shorter cost path is found, the cost of the new
+path, the new parent, and the new parent s cost are all stored in SR. The
+request is broadcasted to non-parent neighbors also. The distance of these
+non-parent neighbors will maintain them inside the context.
+Let np be the non-parent neighbor. SR provides the cost function to
+its own distance and weight of the link is sent to np. If the cost of np is than
+the bound, then SR broadcast the request to np. A node should send a request
+with a lower cost even its application has already processed from previous
+parent since shorter path may permit additional downstream. After receiving
+any request, SR adds the information about the parent to the set P.
+When SR receives a request which is not viewed before, the
+application automatically processes it without even considering whether it
+has arrived in currently stored shortest path or not. It is not necessary for the
+SR to wait for additional copies of a request to arrive only from its parents
+since it is possible that path through parent may not exists. This further causes
+the cost updating and effects passing to the children. The host of the SR
+sends the data portion of the request to the application for processing.
+3.4 SERVICE REQUESTER BASED SERVICE DISCOVERY
+Consider a tree with different levels H1, H2 .Hn having bounded
+degree D1, D2 .Dn .Each service provider Si, i=1, 2 .M, contains services
+Srj, j=1, 2 ..K. Each node from the level Hn, contains the service table
+SerVTablek and Servertable k, k=1, 2 n
+
+97
+1. When SR wants a service, it sends the service request to the
+parent node P1 at level H
+1
+.
+2. T he SDC at H1 first searches the local service table
+SerTable1, for the matching description.
+3. If it is found, the matching entries of SerTable1 and
+ServerTable1 will be added in the Matching Table.
+4. SDC then calls the SRC to forward the service discovery
+request (SDREQ) packet to all other parent and non-parent
+nodes Hj, j (cid:143) 1.
+5. O n receiving the SDREQ packet, the parent node Hj will
+check their SerTablej
+6. If their corresponding SDC matches the service description
+in the packet with the data found in SerTablej, the
+corresponding server entries from ServprovTablej are
+also matched.
+7. SRC generates a service discovery reply SDREP, which is a
+modified route reply packet, populates all the required
+matching entries and unicast the packet back to SR.
+8. SR collects all the matching entries from the SDREP packets
+send by the parent node Hj.
+9. H 1 then appends these matching entries into the
+MatchingTable.
+10. The MatchingTable is then sorted in the ascending
+order of the fields hopcount, avail_power and wload.
+
+98
+11. From the top of the sorted table, the SDC then lookup for
+those service provider with most relevant QoS fields matching
+the QoS request of the service requester.
+12. If the QoS aware service provider is found, SDC asks SRC to
+transmit the service response back to the service requester.
+3.5 SIMULATION RESULTS
+3.5.1 Simulation Model and Parameters
+We use Network Simulator Version-2 (NS2) to simulate our
+proposed architecture. In our simulation, the channel capacity of mobile hosts
+is set to the same value: 2 Mbps. We use the distributed coordination function
+(DCF) of IEEE 802.11 for wireless LANs as the MAC layer protocol.
+In our simulation, 40 mobile nodes move in a 1000 meter x 1000
+meter region for 100 seconds simulation time. Among the total 40 nodes, we
+treat 20 nodes as clients and 20 nodes as service providers.
+We assume each node moves independently with the same average
+speed. All nodes have the same transmission range of 250 meters. In our
+simulation, the speed is 10 m/s. We have taken the Service Location Protocol
+(SLP) for service discovery. A SLP service agent is attached to the servers
+for providing the services and SLP user agent is attached to the clients for
+requesting the service. We have used the network abstraction model for the
+routing process. In our simulation, multiple clients send service requests to
+the server. The number of clients is varied as 2,4,6,8 and 10.
+The simulation settings and parameters are summarized in
+Table 3.1
+
+99
+Table 3.1 Simulation Parameters of SISDA
+Parameters Value
+No of Clients 20
+No of Servers 20
+Base Stations 4
+Terrain Size 1000x1000
+Mac 802.11
+Radio Range 250m
+Simulation Time 100 Sec
+Clients 2,4,6,8,10
+Routing Protocol NETABS
+3.5.2 Performance Metrics
+We compare the Swarm Intelligence based Service Discovery
+Architecture (SISDA) with a non-QoS aware Ad hoc On Demand Distance
+Vector (AODV) (Perkins & Royer 1999) protocol. We evaluate mainly the
+performance according to the following metrics.
+Average Delay: It is measured as the average delay occurred for each client
+while getting the requested service.
+Drop: It refers to the average number of packets dropped during the
+transmission.
+Packet Delivery Ratio: It is the ratio between the number of packets
+received to the number of packets sent.
+
+100
+3.6 SIMULATION RESULTS
+3.6.1 For Non Real-time Service
+In our first experiment, we consider the requested service for a non
+real-time traffic. We vary the client requests as 2 to 10 and measure the drop,
+delivery ratio and delay for each request.
+Clients Vs Delay
+8
+7
+6
+5
+4
+3
+2
+1
+0
+2 3 4 5 6
+Clients
+yaleD AODV
+SISDA
+Figure 3.1 Clients Vs Delay
+(cid:120) SISDA shows a phenomenal decrease of 23 % in packet delay
+than AODV.
+(cid:120) SISDA mitigates malicious nodes efficiently and in an average
+reduces the packet drop by 24%.
+Clients Vs Delivery Ratio
+1.2
+1
+0.8
+0.6
+0.4
+0.2
+0
+2 3 4 5 6
+Clients
+oitaR
+yrevileD
+AODV
+SISDA
+Figure 3. 2 Clients Vs Delivery ratio
+
+101
+(cid:120) SISDA shows a phenomenal decrease of 27 % in packet
+delivery ratio than AODV.
+(cid:120) SISDA mitigates malicious nodes efficiently and in an average
+improves the packet delivery ratio by 24%.
+Clients Vs Packet Drop
+1400
+1200
+1000
+800
+600
+400
+200
+0
+2 3 4 5 6
+Clients
+porD
+tekcaP
+AODV
+SISDA
+Figure 3.3 Clients Vs Drop
+As we can see from the figure 3.1 to 3.3, the delay, drop is
+significantly less and delivery ratio is high for SISDA when compared with
+AODV.
+(cid:120) SISDA shows a phenomenal decrease of 39 % in packet drop
+than AODV.
+(cid:120) SISDA mitigates malicious nodes in an efficient manner and
+in an average decreases the packet drop rate by 33 %.
+3.6.2 For Real-Time Service
+In our second experiment, we consider the requested service for a
+real-time traffic. We vary the Client requests as 2 to 10 and measure the drop,
+delivery ratio and delay for each request
+
+102
+Clients Vs Delay
+10
+8
+6
+4
+2
+0
+2 3 4 5 6
+Clients
+yaleD AODV
+SISDA
+Figure 3.4 Clients Vs Delay
+(cid:120) SISDA shows a phenomenal decrease of 19 % in packet delay
+than AODV.
+(cid:120) SISDA mitigates malicious nodes efficiently and in an average
+reduces the packet drop by 16 %.
+Clients Vs Delivery Ratio
+1
+0.8
+0.6
+0.4
+0.2
+0
+2 3 4 5 6
+Clients
+oitaR
+yrevileD
+AODV
+SISDA
+Figure 3.5 Clients Vs Delivery ratio
+(cid:120) SISDA shows a phenomenal decrease of 22 % in packet
+delivery ratio than AODV.
+
+103
+(cid:120) SISDA mitigates malicious nodes efficiently and in an average
+the packet delivery ratio by 20%
+Clients Vs Packet Drop
+1600
+1400
+1200
+1000
+800
+600
+400
+200
+0
+2 3 4 5 6
+Clients
+porD
+tekcaP
+AODV
+SISDA
+Fig 3.6 Clients Vs Drop
+As we can see from the Figure 3.4 to 3.6, the delay, drop is
+significantly less and delivery ratio is high for SISDA when compared with
+AODV.
+(cid:120) SISDA shows a phenomenal decrease of 29 % in packet drop
+than AODV.
+(cid:120) SISDA mitigates malicious nodes in an efficient manner and
+in an average decreases the packet drop rate by 25 %.
+3.7 SUMMARY
+A swarm intelligence based service discovery protocol for mobile
+ad hoc networks is proposed. It is based on AntNet, an adaptive agent-based
+routing algorithm that has outperformed the best-known existing routing
+algorithms and also provides the service requestor to specify the operating
+context. As per the needs of a mobile host mentioned in the context definition,
+for a set of mobile hosts which are parts of the context defined, a cost
+
+104
+effective routing tree is constructed and maintained dynamically. In the client
+service request, the service discovery component lookup for the service
+providers with most relevant QoS fields matching the QoS request of the
+service requester. Swarm routing component (SRC) generates a service
+discovery reply (SDREP), which is a modified route reply packet, populates
+all the required matching entries and unicast the packet back to SR.
+Simulation results have shown that our proposed SISDA protocol for
+MANET is more efficient. As a future work, we can extend this work to
+include a suitable technique for resource allocation. In order to maintain the
+consistency, an effective service updating strategy is also required.

@@ -1,0 +1,515 @@
+CHAPTER 3
+DIFFERENTIAL EVOLUTION ALGORITHM
+The design of a suitable algorithm requires the identification of most
+appropriate solution strategy for the given scheduling problem. This chapter provides
+an overview of the existing solution strategies which have already been employed
+effectively in job shop environment. The suitability of optimal solution strategy is
+highly dependent on the complexity of the problem. Research from 1970 s clearly
+highlights the importance of Evolutionary algorithms as solution strategies to address
+JSSP and F-JSSP
+3.1 Evolutionary algorithms
+Evolutionary algorithms (EA) are stochastic search methods that mimic the
+metaphor of natural biological evolution. Evolution is the series of slow changes that
+occur as populations of organisms adapt to the changes in the surroundings. Darwin
+explained that when resources are limited or the environment changes, organisms
+undergo a struggle for existence and subsequently natural selection a "survival of the
+fittest" struggle occurs. Organisms that survive such selection are allowed to procreate
+and pass on their special survival capabilities to their offspring. Thus, according to
+Darwin, a "better fitted" generation evolves [94]. In 1960 s the idea of solving
+optimization problems using notions of evolution of organisms occurring by natural
+adaptation was first conceived. Evolutionary algorithms operate on a population of
+potential solutions applying the principle of survival of the fittest to produce better
+and better approximations to a solution. At each generation, a new set of
+approximations are created by the process of selecting individuals according to their
+level of fitness in the problem domain and breeding them together using operators
+borrowed from natural genetics which leads to the evolution of population of
+individuals that are better suited to the environment[95-100].
+3.1.1 Advantages of EAs
+Evolutionary algorithms search a population of points in parallel, not just a single
+point.
+Evolutionary algorithms do not require derivative information or other auxiliary
+knowledge; only the objective function and corresponding fitness levels influence
+the directions of search.
+28
+
+Evolutionary algorithms use probabilistic transition rules, not deterministic ones.
+Evolutionary algorithms are generally more straightforward to apply, because no
+restrictions for the definition of the objective function exist.
+Evolutionary algorithms can provide a number of potential solutions to a given
+problem. The final choice is left to the user. (In cases where a particular problem
+does not have one individual solution, for example pareto-optimal solutions in
+case of multi-objective optimization and scheduling problems).
+3.1.2 Concept of Evolution
+To understand the basic idea of EAs, it is necessary to become familiar with
+the original terms and concepts of the theory of evolution. A gene is part of a
+chromosome, which is the smallest unit of genetic information. Every gene is able to
+assume different values, each called allele. All genes of an organism form a genome,
+which affects the appearance of an organism, also called phenotype. The genome and
+the phenotype combined describe an individual. A set of individuals is called
+population. The population of the evolution at a point in time is called generation.
+New individuals can be created by a recombination mechanism. Thereby two
+individuals are combined by permutation of their alleles to produce one or two new
+individuals. Additionally to the recombination, mutations can occur, these are caused
+by a failure during the reproduction of the genotype. Thereby a few alleles of an
+individual get slightly modified. In principle only those organisms are able to survive,
+whose characteristics are the most advantageous to organize food, to exploit their
+habitat and to find mating partners. The weaker organisms get replaced and become
+extinct, according to the principle of: survival of the fittest . Assigning the principles
+of the biological evolution to an optimization problem, a solution candidate is
+considered as individual, whose genes are the parameters to be optimized. A set of
+possible solution candidates compose a population, which is subject to a simulated
+evolutionary cycle. Therefore each individual is reproduced, varied, and evaluated
+through the usage of evolutionary operators. By the use of evolutionary operators like
+recombination and mutation combined with selection, as site-directed evolutionary
+operator, an evolutionary interplay can be received.
+3.1.3 Types of Algorithms
+Since the middle of the 60s emerged three types of algorithms of EAs
+independent of each other: Genetic algorithms (GAs), Evolutionary strategies (ESs)
+29
+
+and Evolutionary programming (EP). At the beginning of the 90s a further type of
+algorithm, Genetic programming (GP) was established [97]. Although all methods are
+orientated on the biological evolution, there exists big differences in the realization of
+the principles of evolution. The difference lies especially in the functioning of the
+evolutionary operators, whereas the initialization, the evaluation and the abort criteria
+are the same in all methods. The genetic algorithms are based on the work of J.H.
+Holland and D. Jong [100]. In the foreground of these algorithms stands the
+recombination operator, whereas the mutation operator is inferior. This can be seen
+like in the biological evolution where mutations also do appear with minor
+probability. Genetic programming was developed in combination with genetic
+algorithms mainly by Koza [97].
+3.1.4 Memetic Algorithms
+The meme are regarded as units of cultural evolution and have the ability of
+local improvement unlike the genes in the genetic evolution. Through this concept
+further evolutionary parameters like learning for lifetime, learning through imitation
+and cultural transmission of knowledge are taken into account. The evolutionary cycle
+of memetic algorithm is shown in Fig. 3.1 [96, 98]. At the beginning of the
+optimization a start population with solution candidates is generated through an
+appropriate initialization. The individuals are evaluated by fitness function which
+assigns every individual a particular quality. It is necessary that the fitness function is
+reasonable and well defined. Therewith, we are able to compare two individuals and
+to decide if an individual is better than another one.
+Fig.3.1 : Evolutionary cycle of Memetic Algorithms
+30
+
+During parent selection the search for an optimum gets a definite direction,
+whereby the optimization is gradually focused on the relevant areas of the search
+space. In the course of parent selection some individuals are selected from the current
+population for recombination. The selection probability of each individual should
+depend on their fitness. Well-known methods for parent selection are roulette wheel
+selection, stochastic universal sampling and tournament selection. The recombination
+is the primary operator, its task is to cross the search space efficiently. By adequate
+methods regions of the search space with upper average quality will be reached faster
+than by random search. All recombination methods is common that at least two parent
+individuals are crossed with a certain probability, they produce at least one child
+individual. Well-known methods are multipoint crossover, uniform crossover and
+arithmetic crossover. In addition to the recombination method, the recombination
+probability is of significance with frequent used values between 0.7 and 1.0. By the
+mutation, as secondary operator, the alleles of the produced child individuals are
+modified slightly, which enables further exploration of the search space. An often
+used mutation probability is 1/n, with n as amount of the genes of an individual. The
+most popular mutation methods are: shuffle mutation, uniform mutation and non
+uniform mutation. By introducing local search a faster convergence of the EAs is
+reached in most cases. The local search is based on the concept of learning for
+lifetime. With local search the best child individuals are selected and locally
+optimized. For the selected individuals optimization steps are accomplished by usage
+of Hill Climbing or Simulated Annealing[96]. Thereby the alleles of the individuals
+become slightly modified by a new usage of the mutation operator, whereas an
+improvement of the quality of the individual shall be gained.
+After the creation of the children, it has to be decided which individuals
+should be taken into the next generation. The methods of child selection are not based
+on random numbers, but exclusively on the fitness of the individuals, in contrast to the
+parent selection. According to this, individuals with good quality will be preferable
+taken to the next generation. The most popular methods are: generational replacement
+and steady-state. At the end of the evolutionary cycle an abort criteria decides if the
+evolution process should be stopped. Typical abort criteria are the achievement of a
+certain quality value or of a fixed number of generations.
+31
+
+3.1.5 Design of Algorithms
+In case of an optimization problem, the use of Eas for finding a global
+optimum is a good choice, if a traditional optimization method only deliver a local
+solution or if a specialized method doesn t exist at all. Prior to the use of an EA, an
+adaption to the optimization problem has to be done. Therefore it is necessary to set
+up a pilot survey with serial tests to find the optimal settings for the specific problem
+like population size or evolutionary operators. By ascertaining adequate and
+inadequate methods the effort of pilot surveys could be reduced [98][100]. The
+design of an EA requires the following steps:
+1) Classification of the optimization problem
+2) Assignment of an algorithm type
+3) Pilot survey
+a) Creation of a test model
+b) Finding constraints of the search space
+c) Creation of the evaluation function (the objective function of the
+optimization problem)
+d) Creation of an adequate initialization of the start population
+e) Choice of an adequate fitness function for the parent selection
+f) Choice of adequate mutation operators (e.g. physical or topological)
+g) Exclusion of inadequate methods for variation and selection
+4) Parameter detection through setting up of serial tests.
+3.2 Differential Evolution Algorithm
+Differential Evolution (DE) is an exceptionally simple evolution strategy that
+is significantly fast and robust for numerical optimization and can be classified as a
+class of floating point encoded evolutionary algorithm [6]. The major differences
+between DE and GA are in GA, all off springs are accepted and their parent strings
+are abandoned at the end of every generation regardless of their fitness values. This
+gives rise to a risk that a good parent string may be replaced with its deteriorated child
+string. Thus the improvement of the average performance of child population over
+parent population cannot be always guaranteed. This does not occur in DE as a child
+string has to compete with its parent to get place to participate in the next generation.
+Moreover in GA only good parent strings are given chance to produce off springs
+32
+
+without any consideration of the possibilities of generating better off spring by others.
+In DE, all solutions get the same chance of being selected without depending on their
+fitness values. Unlike other Eas, where perturbation occurs in accordance with a
+random quantity, DE uses a weighted difference between solution vectors (target
+vectors) to produce population at each generation. These characteristics make DE
+perform better than other evolutionary algorithms.[101,102]
+3.2.1 Comparison of Genetic Algorithms and Differential Evolution
+The strength of a genetic algorithm lies in its ability to find a good solution to
+a problem where the iterative solution is too prohibitive in time and the mathematical
+solution is not attainable. [27] The way that the Genetic Algorithm works allows it to
+find this solution in a fast manner. Another value of the genetic algorithm s approach
+is that there can be many different constraints to the problem based on the specifics of
+the solution for which one is searching. One of the most noteworthy facets of the
+genetic algorithm is the Schema Theorem [14] which explains the relationship
+between groups of similar chromosomes and their fitness. The theorem shows that a
+group with above average fitness should continue to increase it s fitness over
+successive generations. Another strength of genetic algorithm s approach is that there
+exists a proof of convergence for an elitist version of the genetic algorithm. While the
+concept of the genetic algorithm is not overly complicated, the individual parameters
+and implementation of the genetic algorithm usually require a large amount of
+tuning[102].
+The strength of differential evolution s approach is that it often displays better
+results than a genetic algorithm and other evolutionary algorithms [98] and can be
+easily applied to a wide variety of real valued problems despite noisy, multi-modal,
+multi-dimensional spaces, which usually make the problems very difficult for
+optimization. Another impressive trait of differential evolution is that the parameters
+CR and F do not require the same fine tuning which is necessary in many other
+evolutionary algorithms [99]. Differential evolution has been used effectively in many
+applications on various domains such as neural network learning, digital signal
+processing, and image processing
+33
+
+3.2.2 Meta-heuristic Algorithms
+The inabilities of heuristic methods to escape local optima have resulted in the
+development of Meta-heuristics. The DE is one of the intelligent meta-heuristic
+algorithms and classified as a class of floating point encoded evolutionary algorithm.
+The various population based meta-heuristic algorithms [98] are shown in Fig.3.2.
+Fig.3.2: Meta-heuristic Algorithms [98]
+The DE algorithm begins with a population of randomly generated strings that
+represent the problem's possible solutions. Thereafter, each of these strings is
+evaluated to find its fitness. If a satisfactory solution (based on the acceptability or
+search stoppage criterion) already at hand is found the search is stopped. If not, the
+initial population is subjected to genetic evolution to procreate the next generation of
+candidate solutions. The genetic process of procreation uses the initial population as
+the input
+The members of the population are "processed by the three main DE operators-
+mutation, crossover, and selection to create the progenies for the next generation of
+candidate-solutions. A child string has to compete with its parent to get place to
+participate in the next generation. All solutions of the population get the same chance
+34
+
+of being selected without depending on their fitness values. DE uses a mutation
+strategy based on a weighted difference between solution vectors to produce mutant
+vector. The mutant vectors undergo crossover operation to generate child vectors, the
+child vectors thus obtained is compared with their corresponding parent vectors and
+the better are passed to next generation. The procedure is continued till the
+termination criterion is met. Fig. 3.3 shows the structure of a DE algorithm.
+Fig. 3.3: Structure of a DE algorithm
+3.2.3 DE Strategies
+The most crucial and important factor in any heuristic is its internal
+manipulation routines. DE is highly effective due to its novel and robust internal
+mutation schema. Price and Storn [6] described ten different working strategies of
+DE, which are usually dependent on the problem to be solved. Each strategy is
+dependent on three factors; the solution to be perturbed, number of different solutions
+considered for perturbation and the type of crossover used. The different strategies are
+given as:
+1. DE/best/1/(exp/bin): v = x + F. (x - x ) ( 3.1)
+i best r1 r2
+2. DE/rand/1/(exp/bin): v = x + F. (x - x ) ( 3.2)
+i r1 r2 r3
+3. DE/rand-to-best/1/(exp/bin): v = x + F.(x - x ) + F. (x -x ) (3.3)
+i i best i r1 r2
+4. DE/best/2/(exp/bin): v = x + F. ( x - x - x - x ) (3.4)
+i best r1 r2 r3 r4
+5. DE/rand/2/(exp/bin): v = x + F. ( x - x - x - x ) (3.5)
+i r5 r1 r2 r3 r4
+35
+
+The convention shown is of form DE/x/y/z, where DE stands for Differential
+Evolution, x represents the string denoting the solution to be perturbed, y is the
+number of different solutions to be perturbed and z is the type of crossover used. Two
+different types of crossover schemas are described; binomial (bin) and exponential
+(exp) crossover. Binomial crossover stipulates that crossover will occur on each of the
+D values in a solution whenever a randomly generated number between 0 and 1 is
+within the specified crossover (CR) range. Exponential crossover is performed on the
+solution until the random value generated between 0 and 1 goes beyond the CR
+range.
+3.2.4 Suitable trial vector generation strategies
+DE realizations employing different trial vector generation strategies usually
+performs differently when solving different optimization problems. Instead of
+employing the computationally expensive trial-and-error search for the most suitable
+strategy and its associated parameter values, we maintain a strategy candidate pool
+including several effective trial vector generation strategies with effective yet diverse
+characteristics. During evolution, with respect to each target vector in the current
+population, one strategy will be chosen from the candidate pool according to a
+probability learned from its previous experience of generating promising solutions
+and applied to perform the mutation operation. The more successfully one strategy
+behaved in previous generations to generate promising solutions, the more probably it
+will be chosen in the current generation to generate solutions.
+Several effective trial vector generation strategies are investigated, available in
+DE literatures and found that the DE/rand/1/bin strategy is best among them[101].
+The DE/rand/1/bin strategy usually demonstrates slow convergence speed and bears
+stronger exploration capability. Therefore, it is usually more suitable for solving
+multimodal problems than the strategies relying on the best solution found so far. The
+other strategies such as DE/rand-to-best/1/bin, DE/best/1/bin, and DE/best/2/
+bin, usually have the fast convergence speed and perform well when solving
+unimodal problems. However, they are more likely to get stuck at a local optimum
+and thereby lead to a premature convergence when solving multimodal problems
+[102-105].
+Two-difference-vectors-based strategies may result in better perturbation than
+one-difference-vector-based strategies. Storn [6] claimed that according to the central
+36
+
+limit theorem, the random variation of the summation of difference vectors of all
+target vector pairs in the current population was shifted slightly towards the Gaussian
+direction, which is the most commonly used mutation operator in EAs. The statistical
+distribution shall be a bell shape, which has good perturbation. The summation of two
+difference vectors has bell shape while the summation of one-difference vectors has a
+triangle shape. Hence, for better perturbation the summation of two difference vectors
+was preferred [102].
+3.3 DE Procedure
+Differential Evolution uses a greedy selection scheme where the new
+candidate solutions are generated by combining the selected parent individual and
+several other randomly selected individuals of the same population [107]. The new
+candidate thus obtained replaces the parent only if it has better fitness value.
+3.3.1 Initial population
+An initial population of target vectors (X ) is randomly generated using
+i.g
+random numbers between (0-1). Each target vector consists of D dimensional float
+numbers where D value depends on the type of problem. In scheduling problems the
+size of the target vector is equal to the total number of operations required and each
+vector is considered as one feasible solution. The population improves over
+generations by the mutation, crossover and selection operations.
+x = { x , x , x }, i =1,2, NP
+i.g, i,1.g i,2.g i, D.g
+ g denotes the generation number.
+3.3.2 Mutation
+In mutation operation a mutant vector (V ) is generated using one of the DE
+i.g+1
+strategies proposed by Price and Storn [6]. In the proposed work the strategy
+DE/rand/1/bin is used to generate mutant vector where three distinct random vectors
+are drawn from the population and a suitable amplification factor (F) is chosen to
+generate the mutant vector using the following equation 3.2.
+For each population member, i, a mutant vector is formed:
+x => V = {v , v , v } i =1,2, NP
+i.g i.g i,1.g i,2.g i, D.g
+37
+
+3.3.3 Crossover
+Crossover controls the amount of diversity of mutant vectors and is used to
+generate a trial vector (U ). A random number is generated between 0-1 and if the
+i.g+1
+random number is less than the crossover constant (CR) specified, copy the target
+vector value otherwise copy mutant vector value.
+If Randj < Cr then U . =V
+ij g+1 ij.g+1
+else U =X . where i =1,2, NP and j=1,2, ..D
+ij.g+1 ij
+3.3.4 Selection
+. If the objective value f(U ) is lower than f(X ), then U replaces X
+i.g+1 i.g i.g+1 i.g
+Otherwise, consider X. . Thus, the fittest vector passed to the next generation.
+i g
+3.3.5 Termination criteria
+The termination criteria can either have the current best objective function
+value smaller than a specified value or the number of generations equal to a
+predetermined maximum value. The DE step by step procedure can be described
+using a flowchart and the same is shown in Fig.3.4.
+Initial population
+(Target vector) gen=1
+Evaluation
+Mutant Vector
+gen = gen +1 Trial Vector
+Selection
+New Population
+NO
+gen< ngen
+YES
+Print best solution
+Fig.3.4: Flow chart of Differential Evolution
+38
+
+3.3.6 Elitism
+Elitism mechanism is used to retain some of the best individuals from each
+generation into the next generation as such individuals can be lost during the crossover
+and mutation operations [7]. This significantly helps in improving the DE performance
+and preserves the best individuals. In order to produce and use the previously found
+best solutions in subsequent generations an elite preserving mechanism is used, which
+increases the overall performance of the algorithm. The best 5 % of the population
+from the current population is directly copied to the next generation. The rest of the
+new population is created by the usual genetic operations applied on the entire current
+population using the chosen 5 % of elite members. The best solution of the current
+population not only passed from one generation to the other but also participate in the
+reproduction process.
+3.4 Multi-Objective Optimization
+Optimization deals with the problem of seeking a feasible solution over a set
+of possible choices for the given objective criteria. If there is only one criterion to be
+considered it is single-objective optimization problem and if there are more than one
+criterion and must be treated simultaneously, then it becomes a multi-objective
+optimization problem [7]. Almost all the real world decision problem involves
+multiple and conflicting objectives that need to be tackled while respecting the
+various constraints [92]. Multi-objective optimization problems have been of interest
+to researchers of various backgrounds since 1960 and a number of scholars have made
+significant contributions to the problem. Genetic Algorithms have received a
+considerable attention as a novel approach to the multi-objective optimization
+problems, resulting in a fresh body of research and applications known as genetic
+multi-objective optimizations [7, 28].
+3.4.1 Multi-Objective Optimization Using EA
+Conventional multi criteria decision making essentially convert a multi
+objective optimization problem into a single objective problem by one method or
+another. Different classical methods that address multi objective optimization
+problems include weighted sum method, value function method, minimum deviation
+and goal programming method and no classical method takes care of optimizing all
+the objectives simultaneously.
+39
+
+3.4.1(a) Weighted sum method
+The weighted sum method as the name suggests scalarizes a set of objectives
+into a single objective by pre-multiply each objective with a user-supplied weight.
+This method is simplest and most widely used classical approach [26].
+3.4.1(b) Value function method
+This method is also known as utility method. The user provides a
+mathematical value function relating to all objectives, Converts the multi objective
+optimization problem into a single objective problem. The value function provides
+interactions among different objectives[29].
+3.4.1(c) Minimum Deviation method
+This method is applicable when the analyst has information about the optimal
+values of the objectives but relative importance is not known. The method aims at
+finding the best compromise solution, which minimizes the sum of individual
+objectives fractional; deviations obtained from individual optimum values. Fractional
+deviations of an objective is ratio of deviations of a value of that objective from its
+individual optimal solution and its maximum deviation. The maximum deviation is
+obtained from the difference between its individual optimal solution and its least
+desirable solution, which would correspond to the individual optimal solution of one
+of the other objectives [26].
+3.4.1(d) Goal programming
+Goal programming is a widely used multi criteria method. Deviation variables
+(from goal) with assigned priorities and weights are minimized instead of optimizing
+a single objective criterion directly as done in linear programming. The main idea is
+to find solutions, which attain a predefined target for one or more objective function.
+If there exists no solutions, which achieves pre-specified targets, the task is to find
+solutions, which minimize deviations from the targets. Recently heuristic search
+methods are propsed to address the multi objective problems simultaneously and
+among them Non-dominated sorting algorithm and Strength Pareto evolutionary
+algorithms are widely used. The evolutionary algorithms consider all the objectives
+simultaneously and identify all the solutions that are better in at least one objective.
+The two major problems of muti-objective evolutionary algorithms are population
+diversity, fitness assignment and selection are to be taken care [7].
+40
+
+3.4.2 Population Diversity
+In order to approximate the Pareto-optimal set in a single optimization run,
+evolutionary optimizers have to perform a multi-modal search where multiple, widely
+different solutions are to be found. Therefore, maintaining a diverse population is
+crucial for the efficacy of a MOEA. Unfortunately, a simple (elitist) EA tends to
+converge towards a single solution and often loses solutions due to three effects:
+selection pressure, selection noise, and operator disruption. The selection pressure is
+often defined in terms of the takeover time, i.e., the time required till the population is
+completely filled by the best individuals. Selection noise refers to the variance of a
+selection scheme, while operator disruption relates to the destructive effects, which
+recombination and mutation may have (e.g., high-quality individuals may be
+disrupted)[28]. To overcome these problems, several methods have been developed
+and the most frequently used are briefly discussed below.
+3.4.2(a) Fitness Sharing
+Fitness sharing, the most frequently used technique, aims at promoting the
+formulation and maintenance of stable subpopulations (niches). It is based on the idea
+that individuals in a particular niche have to share the available resources. The more
+individuals are located in the neighborhood of a certain individual, the more its fitness
+value is degraded [31,32]
+3.4.2(b) Fitness Assignment and Selection
+In contrast to single-objective optimization, where objective function and
+fitness function are often identical, both fitness assignment and selection must allow
+for several objectives in multi-objective problems. In general, one can distinguish
+MOEAs where the objectives are considered separately. Approaches that are based on
+the classical aggregation techniques, and methods, which make direct use of the
+concept of Pareto dominance [7].
+3.4.3 Selection by Switching Objectives
+Instead of combining the objectives into a single scalar fitness value, this
+class of MOEAs switches between the objectives during the selection phase. Each
+time an individual is chosen for reproduction, potentially a different objective will
+decide which member of the population will be copied into the mating pool.
+41
+
+3.4.3(a) Aggregation Selection with Parameter Variation
+The objectives are aggregated into a single parameterized objective function,
+however, the parameter of this function are not changed for different optimization
+runs, but instead systematically varied during the same run. Some approaches use the
+weighting method. Since each individual is assessed using a particular weight
+combination (either encoded in the individual or chosen at random), all members of
+the population are evaluated by a different objective function. Hence, optimization is
+done in multiple directions simultaneously.
+3.4.3(b) Pareto-based Selection
+First all non-dominated individuals are assigned rank one and temporarily
+removed from the population. Then, the next non-dominated individuals are assigned
+rank two and so forth. Finally, the rank of an individual determines its fitness value.
+Fitness is related to the whole population, while with other aggregation techniques an
+individual s raw fitness value is calculated independently of other individuals [31].
+3.5 Dominance Criteria
+Solutions to a multi-objective optimization problem are mathematically
+expressed in terms of non-dominated or superior points. In a minimization problem, a
+vector x(1) is partially less than another vector x(2),(x(1)< x(2)), when no value of x(2) is
+less than x(1) and at least one value of x(2) is strictly greater than x(1) . If x(1) is
+partially less than x(2) , we say that the solution x(1) dominates x(2) or the solution x(2)
+is inferior to x(1). Any member of such vectors which is not dominated by any other
+member is said to be non-dominated or non-inferior. Similarly if the objective is to
+maximize a function we define a dominated point if the corresponding component is
+not greater than that of a non-dominated point. The optimal solutions to a multi-
+objective optimization problem are non-dominated solutions and are also known as
+Pareto optimal solutions [34]. The dominance of a solution over the other is shown in
+Fig. 3.5.
+42
+
+Fig.3.5: Dominance criteria
+3.5.1 Non Dominated Sorting of A Population
+Most evolutionary multi-objective optimization algorithms try to find the best
+non-dominated front in a population. These algorithms classify the population into
+two sets, dominated and non-dominated set. The population is sorted in the ascending
+level of non-domination. The best non-dominated solutions are called non-dominated
+solution s of level 1. In order to find solutions of the next level of non-domination, the
+best non-dominated set identified is temporarily discarded from the population and
+the non-dominated solutions of the remaining population are then found and are called
+non-dominated solutions of level 2. In order to find the non-dominated solutions of
+level 3, all non-dominated solutions of levels 1 and 2 are neglected and new non-
+dominated solutions are found. This procedure is repeated till all the population
+members are classified into different non-dominated levels as shown in Fig. 3.6.
+f (Minimize)
+2
+Level 3
+Level 2
+Level 1
+f (Maximize)
+1
+Fig.3.6: Non-dominated Levels
+3.5.2 Multi-Objective Differential Evolution
+In the DE for single-objective problem, the differential vector is defined as the
+vector between the best individual and the individual under operation. This best
+43
+
+individual is usually the individual with highest fitness value in the population.
+However, in a multi-objective domain, the purpose of evolutionary algorithm is to
+identify a set of solutions, the so called Pareto optimal solutions. Thus, the efforts to
+adapt individuals toward a single solution is contradictive to the original desire of
+finding the whole set of Pareto solutions. In the proposed methodology, a Pareto-
+based approach is introduced to implement the selection of the best individual for the
+mutation operation of an individual. As a by-product of the evaluation and selection
+operation, the non-dominated solutions (Pareto optimal solutions) in the population
+are identified at each generation of the evolutionary process. The proposed approach
+uses a selection strategy just similar to NSGA-II, that is, both parents and offspring
+are put together to compete for entering into the next generation. In the selection
+procedure, this approach incorporates an elite preserving strategy. The individuals are
+first compared using their Pareto ranks. The individuals with higher rank are selected
+into the next population.
+44

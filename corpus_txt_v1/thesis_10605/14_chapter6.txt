@@ -1,0 +1,484 @@
+CHAPTER 6
+SECURE AND ADAPTIVE
+ROUTING PROTOCOL
+This chapter presents a Secure and Energy Efficient Adaptive Routing
+(SEEAR) protocol for WSNs, which is energy efficient and secure. To reduce
+energy, SEEAR protocol establishes communication link between two SNs,
+only if the distance between these SNs is less than some threshold valueand
+they satisfied the key criteria of Q-composite keys. To incorporate the
+security, we are using three keys out of which one is static (i.e., ID) and
+remaining two are dynamic, which computed on fly and keep on changing
+each time when the network is synchronized. In SEEAR protocol, the
+synchronization time is less than the time required by an adversary to
+compromise any node, so that even if some SNs gets compromised, the keying
+materials of the node has already been changed.
+Rest of the Chapter is organized as follows. Issues in secure routing are
+presented in Section 6.1. Section 6.2 present System model and Network setup
+is given in Section 6.3. In Section 6.4 implementation of SEEAR protocol is
+presented and it is analyzed in respect to energy, security and life of the
+network in Section 6.5. Simulation of SEEAR protocol is given in Section 6.6,
+followed by results and discussions in Section 6.7 and finally the work done in
+this chapter is summarized in Section 6.8.
+6.1 Issues
+The main emphasis while designing and developing protocols for WSNs is
+uniform load distribution among SNs, in order to increase the network life.
+Many protocols existing in the literature [6, 13] minimize energy consumption
+on routing paths. Even though these approaches increase energy efficiency,
+but technique such as; dynamic routing where, data is forwarded to SNs with
+the highest residual energy, may cause problem such as, unbounded delays.
+Security is another big issue, when WSNs are deployed in a hostile
+environment. Security protocols based on asymmetric cryptography, such as;
+RSA or Elliptic Curve Cryptography (ECC) are not applicable in WSNs, due
+73
+
+to the high computational complexity, high-energy consumption and increased
+code storage requirements. Furthermore, due to unpredictable network
+topology and lack of infrastructure support, trusted-server based key
+distribution protocols are not suitable for WSNs either.
+6.2 System Model
+In SEEAR network is deployed with an assumption that it is free from
+adversarial attacks during the setup phase. During the setup phase, the BS
+generates key sets from the key pool, for each node. In SEEAR SNs needs to
+have at least Q number of keys in common to establish a communication link
+rather than only one key like Q-composite, which enhances the security level
+of SEEAR.
+6.3 Network Setup Under SEEAR
+In SEEAR protocol the network setup is divided in to two phases, i.e., Setup
+Phase and Steady State Phase.
+6.3.1 Setup Phase
+In SEEAR, SNs are deployed randomly in the deployment area from BS. After
+deployment each SN sends a Hello packet to the BS. On the basis of
+received signal strength BS compute location of SNs as in [56] which is used
+as Localization ID of SNs. After computing node Localization ID (LID), the
+BS generates N key sets of K keys in each from a large key pool, for SNs
+deployed in the deployment area and maintains a list containing node ID, node
+Localization ID (LID) and key sets assigned to the node, as shown in Figure
+6.1. In SEEAR, SNs having Q keys in common, are known as logical
+neighbors, SNs having distance less than or equal to D between them, are
+0
+known as physical neighbors and SNs satisfying both criteria, are known as
+actual neighbors.
+(cid:120) Finding Logical Neighbor (LN)
+The method of finding Logical neighbors is straightforward. To find the
+Logical neighbors of any node, BS compare all the keys in the key set,
+assign to the node under consideration, with all the keys in the key sets
+assign to other SNs one by one and whenever BS find any node having Q
+74
+
+keys in common with the node under consideration, it store the ID of that
+node in the LNbr list. The BS finds all logical neighbors for each node
+and stores them in list LNbr , as shown in Figure 6.2(a). If any entry in
+the list LNbr remains empty then BS assign new key set to the
+corresponding SNs and repeat the process.
+ID LID K K K K
+1 12 11, 12, 13, ., 1K
+ID LID K K K K
+2 22 21, 22, 23, ., 2K
+ID LID K K K K
+3 35 31, 32, 33, ., 3K
+.. .. 
+.. .. .
+ID LID K K K K
+N N9 N1, N2, N3, , NK
+Sensor ID Location ID Sensor Key Sets
+Figure 6.1 Data structure representing node information.
+(cid:120) Finding Physical Neighbor (PN)
+To find the physical neighbors of any node, BS compute the distance
+of the node under consideration with all remaining SNs and store the
+ID of all those node, which distance is less than or equal to D in
+0
+ PNbr list as shown in Figure 6.2(b).
+(cid:120) Finding Actual Neighbor (AN)
+With the help of lists LNbr and PNbr , BS finds all those SNs,
+which falls within distance D and having at least Q keys in common
+0
+and store them in Nbr list, as shown in Figure 6.2(c). Any empty
+location in list Nbr indicate that the corresponding node falls far
+away from the remaining node, which chance is very rare, because of
+dense deployment and even if it happened, we can ignore it, because
+such SNs are very few in numbers.
+75
+
+ID1 ID36 ID94 ID78 ID11 ID56 ID1 ID11 ID45 ID78
+ID2 ID2
+ID3
+ID44 ID56 ID69
+ID3
+ID44
+- ID15 ID39 - ID15 ID64 ID91
+- && -
+- -
+- -
+IDN
+ID9 ID93 ID88 ID90
+IDN
+ID53 ID88 ID24 ID90
+(a) List of Logical neighbors (b) List of Physical neighbors
+ID1 ID11 ID78
+ID2
+ID3
+ID44
+- ID15
+-
+-
+-
+IDN
+ID88 ID90
+(c) List of Actual neighbors
+Figure 6.2 Representing List of neighbors.
+Once the BS obtains the actual neighbors for all SNs, it constructs a
+network graph where, edges represents secure link and vertices represents SNs
+in the network.
+From the above network graph, BS obtain minimum spanning tree of the
+graph, as shown in Figure 6.3 and designate one node as root node and set it to
+communicate with BS. This delegation must be on rotation basis, otherwise
+the energy of the node communicating with BS depleted soon and the whole
+network will be disconnected. To rotate the delegation, BS can choose any
+scheduling scheme; SEEAR using the scheduling scheme as in GANM,
+presented in Chapter 4. BS computes link keys between a node and all of its
+neighbors by applying some hash function and also computes a timer value to
+synchronize the network.
+Once the link keys and timer value are computed, BS constructs N packets,
+one for each node, containing node ID, set of link keys for that node and timer
+value, as shown below:
+Node ID Neighbors Link Keys Timer Value
+Synchronization Packet
+76
+
+BS broadcast these packets in the network. SNs in the area receive only the
+packet meant for them, store this information within its memory and ignore
+other packets. On receiving the above packet, timer within the node is
+triggered and the whole network gets synchronized. Once the network is
+synchronized the network enters in to steady phase.
+BS
+Node communicating with BS
+Sensor node sensing and relaying the data
+Traversing the tree to rotate the delegation
+Communication Link between neighbors
+Figure 6.3 Communication network of SEEAR.
+6.3.2 Steady State Phase
+In this phase SNs within the network start sensing the surrounding and send
+the sensed data, in the following format to its parents, where, these data are
+aggregated and this aggregated data is forwarded to their parent; this process is
+continued and finally aggregated data reaches to the node communicating with
+BS through which data is reached to the BS.
+Source ID Neighbors Link Keys Timer Value Data
+Data Packet
+This whole process of resynchronization is repeated after the regular interval
+of time in order to enhance the security level of the network, by generating
+unpredictable key values, in the least possible interval. To enhance the
+77
+
+security level further, link keys and timer values may be encrypted before their
+transmission in the data packet.
+6.4 SEEAR Protocol
+In SEEAR protocol it is assumed that all SNs are distributed in an evenly
+randomized manner in a polygon region and the network has the following
+properties:
+(cid:120) There exists a unique BS, located far away from the network.
+(cid:120) Each SN has a unique identity.
+(cid:120) All SNs cannot move after being deployed.
+(cid:120) Network is homogeneous, i.e., all SNs are equivalent, having the same
+energy computing and communication capacity.
+(cid:120) Location of SNs is obtained using virtual co-ordinate system as in [56].
+(cid:120) The transmitter can adjust its amplifier power based on the
+transmission distance.
+6.4.1 Algorithm
+List LNbr is an array of pointer, in which locations are pointing to the link
+list of ID of logical neighbors of the node under consideration (i.e., SNs with
+Q keys in common, can be represented as CKeys for SNs I and J), PNbr is
+I,J
+an array of pointer, in which locations are pointing to the link list of ID of
+those SNs whose physical distance is less than D , Nbr is an array of pointer,
+o
+in which locations are pointing to the SNs allowed to communicate with each
+other, according to SEEAR as well as node under consideration and Iso is
+list of all those SNs, which are isolated from the network. The function
+SECURE_LINK(Iso[I]) is used to establish a secure link among the isolated
+SNs present in the list Iso[] . However, the function RESYNCHRONIZE ( )
+is used to resynchronize the entire network in the synchronization time, T 
+sync
+so that, each delegate node, Dlgt in the list communicates with the BS on
+round robin basis. The synchronization time, T must be less than the
+sync
+threshold time, T (by some tolerance value (cid:304)), which is the time taken by an
+0
+adversary to capture any node in the network. Moreover, T and timer [I] are
+BS
+78
+
+the timers maintained at the BS and at each node in the network; acting as
+their respective dynamic keys.
+1. While ((Nbr[1])||( Nbr[2])||( Nbr[3])|| ||(N br[N]) = NULL) repeat thru
+Step 5
+2. Initialize C :=1.
+3. For I:=1 to N
+If (Nbr[I] = NULL) add its ID to Iso[C]; C:=C+1.
+4. For I:=1 to C
+Generate new key set and replace the key set in KSets[I] corresponding
+to node Iso[I] by new set.
+5. Call SECURE_LINK (Iso[I]).
+6. Establish two way communication links by the link key as:
+K:= HASH {k ||k || ||k }.
+1 2 k
+7. Call MINIMUM_SPANNING_TREE for the graph obtained in Step 6.
+8. Traverse the Tree constructed in Step 7 and store the SNs in Dlgt[I].
+9. Initialize I:=1.
+10. while (I>0) repeat thru Step 15
+11. Temp:= T := T - (cid:304)
+sync 0
+12. while(Temp > 0 )
+i) Delegate node Dlgt[I] to communicate with BS.
+ii)Temp: = Temp -1.
+13. Call RESYNCHRONIZE ( ).
+14. I:=I+1; Temp:= T
+sync
+15. If I==N then Set I:=1.
+RESYNCHRONIZE ( )
+1. Temp:= T
+sync
+2. while (Temp >= 0) repeat thru Step 6
+3. If (Temp == T )
+sync
+i) Generate two way communication links between each pair of
+SNs by the link key as:
+K:= ((HASH {k ||k || ||k }+
+1 2 k
+LID[Dlgt[I]])*T )
+BS
+79
+
+ii) x:= (int | (T -HASH{n||LID[Dlgt[I]]})/2| ).
+0
+iii) Set T := x.
+BS
+iv) for I:=1 to N
+Set timer[I]:= x.
+4. T := T + 1.
+BS BS
+5. timer[I]:= timer[I] + 1.
+6. Temp:= Temp-1.
+SECURE_LINK (Iso[I])
+1. for I:=1 to N repeat thru step 3
+2. for J:=1 to N repeat step 3
+3. If (I!=J)
+If ((CKeys >= Q) && (|LID -LID | <= D ))
+I,J I J 0
+Add the IDs of the SNs in the neighbor list (Nbr[I]).
+6.4.2 Analysis of Algorithm
+Most of the execution times of any algorithm containing loops, are spent in the
+loop itself. Since, the algorithm presented in above section contains number of
+loops so, to find the time complexity of presented algorithm, we consider only
+looping statements. Initially, neighbor list Nbr[] for each node is empty so, the
+for loop in Step 3 executes N+1 times, hence, the complexity of Step 3 is
+O(N). In Step 4, key set is assigned to each SNs in the isolated list Iso[], with
+time complexity O(C). The function SECURE_LINK( ) with time complexity
+O(N2), as discussed ahead, is called in Step 5. The total time complexity of
+presented algorithm will be O((cid:302) x N2), where factor (cid:302) depends on the size of
+key pool, size of key set assigned to each SNs and number of SNs (N)
+deployed in the deployment area. We obtained Minimum Spanning Tree in
+Step 7 with complexity O (N x lgN) from the network graph so obtained in
+Step 6. This tree is then traversed in Step 8 with complexity O(N + L) where,
+L is communication link obtained in Step 6. The network has now been
+established with a total time complexity O((cid:302) x N2).
+In SECURE_LINK( ), there is a loop inside the loop, where, the outer loop
+is executed N+1 times and for each value in the outer loop, the inner loop is
+executed N times, so, the time complexity of this function will be O(N2 ).
+80
+
+After the establishment of the network, the algorithm proceeds from Step 9.
+Now, the while loop in Step 10 contains another while loop in Step 12 and the
+function RESYNCHRONIZE( ) with time complexity O(N x T ) is called in
+sync
+Step 13. This nested while loop will be executed throughout the life time ((cid:533))
+of the SNs deployed in the deployment area. The while loop in Step 12, is be
+executed T +1 times for each SN in the network. So, the time complexity of
+sync
+the network after its establishment in the deployment area, will be the time
+complexity of the while loop in Step 10 that depend on the life time ((cid:533)) of the
+SNs, the time complexity of the function RESYNCHRONIZE( ), as discussed
+ahead and the time complexity of the while loop in Step 12, which comes out
+to be O((cid:533) x N x T ). In RESYNCHRONIZE( ), the while loop in Step 2 is
+sync
+executed T +1 times. Initially the condition in Step 3 is true and for loop in
+sync
+Step 3(iv) executes N+1 times. Hence, the time complexity of Step 2 will be
+O(N x T ). Since, the function RESYNCHRONIZE( ) is entirely dependent
+sync
+on this loop only. Hence, we can conclude the time complexity of this function
+to be O(N x T ).
+sync
+6.5 Simulation
+SEEAR is simulated for energy consumed by SNs with the increasing
+threshold value of distance D , required to identify the physical neighbors, the
+0
+effect of key set size on the time taken to establish a secure link and finally,
+we compare SEEAR with Q-Composite random key pre distribution.
+The following are the simulation parameters considered for the
+implementation of the developed scheme:
+(cid:120) The distance between the BS and the network is taken as 125m.
+(cid:120) Size of message is 80 bytes.
+(cid:120) Free space attenuation coefficient (E ) is 10 pJ/bit/m2.
+fs
+(cid:120) Multi-path attenuation coefficient (E ) is 0.0013 pJ/bit/m4.
+mp
+(cid:120) Electronic power (E ) is 50 nJ/bit.
+elec
+(cid:120) Size of node ID 4 bytes.
+(cid:120) Deployment area is 100m x 100m
+81
+
+For realistic, our simulation uses the first order radio model as the
+communication model. Equation (6.1) and (6.2) represent the energy
+dissipation, when a SN sends or receives an l -bit message.
+E (cid:32) l (cid:117) E (6.1)
+recieve elec
+(cid:173) E fa
+(cid:176) l(cid:117) (E elec (cid:14) E fs (cid:117) d 2 ), ifd (cid:100) E mp
+(cid:176)
+E trans (cid:32) (cid:174) (6.2)
+(cid:176) 4 E fs
+(cid:176) l(cid:117) (E elec (cid:14) E mp (cid:117) d ), ifd (cid:33)
+(cid:175) E mp
+6.6 Results
+Figure 6.4 show that the times taken for the establishment of secure link
+decreases with the increasing key set size assigned to the SNs. It is observed
+that the number of neighbores of a SN increases as the threshold distance (D )
+0
+increases as shown in Figure 6.5. and finally, Figure 6.6. Show the comparison
+between the traditional Q- composite random key pre-distribution technique
+and SEEAR.
+It can be observed that the energy consumption for the secure link
+establishment in Q- composite random key pre-distribution scheme gets
+increased with the increasing size of Q. However, in SEEAR, the energy
+consumption remains constant since all the exhaustive tasks are managed by
+the BS rather than SN itself.
+80
+70
+60
+50
+40
+30
+20
+10
+0
+1 2 3 4 5 6 7 8 9 10
+)sm(cid:3)ni((cid:3)nekat(cid:3)emiT
+(Q=2)
+(Q=3)
+(Q=4)
+Key(cid:3)set(cid:3)size
+Figure 6.4 Effect of Key Set Size on Time taken to establish secure link.
+82
+
+25
+20
+15
+10
+5
+0
+10 20 30 40 50 60 70 80 90 100
+serobhgien(cid:3)fo(cid:3)rebmuN
+D0=5
+D0=10
+D0=15
+Key(cid:3)set(cid:3)size
+Figure 6.5Effect of Key set size on number of neighbors with different
+threshold distance (D ) value.
+0
+120
+100
+80
+60
+40
+20
+0
+1 2 3 4 5 6 7 8 9 10
+(cid:3)eruces(cid:3)hsilbatse(cid:3)ot(cid:3)demusnoc(cid:3)ygrenE
+)(cid:3)Jm(cid:3)ni((cid:3)knil
+SEEAR
+Q(cid:882)Composite
+Q(cid:882)Composite(cid:3)value
+Figure 6.6 Comparison of Q-Composite Scheme with SEEAR.
+In Table 6.1 SEER is compared with Q-Composite and Peer-to-Peer schemes
+against various parameters. From Table 6.1 we can see that SEEAR
+outperform Q-Composite and Peer-to-Peer, on all parameter except network
+setup time.
+83
+
+Table 6.1 Comparisons of SEEAR, Q-Composite and Peer-to-Peer
+Sr. Attributes SEEAR Q-Composite Peer-to-Peer
+No.
+1. Feasible Key Set High Small Single Key is
+Size that can be involved
+Achieved
+2. Feasible Value of Q Very High High Not Applicable
+3. Security Level Very High High High
+4. Number of Keys 3 Keys(1 1 Key 1Key
+Required to static key in (composition of
+Establish composition Q keys)
+Communication of Q keys and
+Among SNs 2 dynamic
+keys)
+5. Suitable Network Very Large Small Large
+Size
+6. Energy Low High Low
+Consumption at SN
+7. Dynamic Keys Yes No No
+8. Network Scalability Yes No No
+9. Key Refreshment Yes No No
+10. Hot Sink Problem Hot sink Hot sink Hot sink
+problem can problem may problem may
+never exist as exist here, as exist here, as in
+the data the upstream peer to peer
+aggregating communication communication
+node/sink path remains also the
+node gets constant. upstream path
+changed remains
+dynamically constant.
+after short
+spans.
+11. Network Setup time Very High High Less
+6.7 Discussion about SEEAR
+In WSN efficient routing, security and network life are the three primary
+factors that should be kept in mind, before designing any protocol. It is a
+general myth that efficient routing, security and networks lifetime are seemed
+to be incompatible, but all these aspects are considered in development of
+SEEAR.
+We are using three keys for communication; out of which one is static (i.e.,
+ID of node) and remaining two are dynamic, which are computed by applying
+hash function; as given in the algorithm. These two dynamic keys are changed
+every time, when the network gets resynchronized. So, in SEEAR, if some
+84
+
+node gets compromised, it will be identified after resynchronization. SEEAR
+resynchronize entire network in the time less than T , where, T is the time
+0 0
+required to compromise any node by an adversary.
+In some protocols, highest residual energy SNs are identified within the
+network and all data to the BS are routed through that node, which may causes
+problem, such as, unbounded delays. However, rather than checking SNs with
+highest residual energy, SEEAR delegate a node to communicate with BS on
+rotation basis, which is selected based on GANM presented in Chapter 4 and
+we kept this rotation time less than T , so that, even if somehow an adversary
+0
+is able to capture it, its effect could be minimized.
+Energy is considered to be most important factor to enhance the life of the
+network. In SEEAR, communication link between two SNs is established only
+if the distance between these two SNs is less than D and they satisfied the key
+0
+criteria of Q composite keys. In SEEAR, algorithms to set up the network are
+running at the BS, which saves energy of SNs a lot. In Q-composite scheme,
+there is no restriction of distance between two SNs and if communication link
+is established between two SNs, which are far away with each other, then
+much more energy is required to communicate with each other, as compared
+to SEEAR.
+6.8 Summary
+This chapter presents SEEAR protocol for WSNs. The design of SEEAR
+protocol is motivated by the observation that, in Q-composite scheme, the
+algorithm to establish secure link between SNs was executed in SNs due to
+which, huge amount of SNs energy was consumed during setup phase. To
+enhance the security, SEEAR keeps on changing keying materials every time
+network gets resynchronized. Next chapter presents a protocol, which provides
+unlimited power to the BS and to the SNs deployed in the deployment area.
+85

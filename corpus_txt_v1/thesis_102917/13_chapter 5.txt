@@ -1,0 +1,643 @@
+Segmentation and Clustering
+
+Chapter 5
+
+SEGMENTATION AND CLUSTERING
+
+The whole is equal to the sum of its parts.
+Euclid
+
+5.1 Introduction
+
+In the field of OCR technology, researchers have noted that a large number of
+recognition errors in OCR system are due to the character segmentation. It has long
+been a critical area of the OCR process. Segmentation is an operation that seeks to
+decompose an image of a sequence of characters into sub images of individual
+
+symbols. It is one of the decision processes in a system for OCR.
+
+Casey and Lecolinet [1] describes three strategies for segmentation namely, (i)
+Classical approach, (ii) recognition based segmentation approaches, and (iii) holistic
+method. Out of these in (i) image portion having character like properties are
+separated. In (ii) the system searches for components that match classes in the
+alphabet. In holistic method, an entire component is considered for recognition. All
+
+other methods are combination of the above three.
+
+78
+
+Segmentation and Clustering
+
+ eee
+
+Handwritten Devanagari character segmentation has been a challenging problem
+since characters of handwritten words do not have a fixed size and shapes. So they are
+quite different from the printed characters. In the case of printed words, header line
+and vertical bar of a character occupies a single column whereas that of handwritten
+words might occupy more than one column. For segmentation of printed words,
+statistical information is used in the literature [2, 3, 4]. The statistical information is
+also used for classifying the printed conjunct characters into consonants and half
+consonants [5]. The methods of printed words fail to work on the handwritten words.
+We are therefore inclined to develop method that can work both on the typed based
+and handwritten words. We also propose a method to categorize end-bar and no-bar
+characters in two small groups of each. This makes character classification and
+
+recognition easier to handle bulky database.
+
+5.2 Line Segmentation
+
+Devanagari Script is written from left to right, top to bottom. We consider rolled page
+for handwriting text. A text line is separated from the previous and following text
+lines by white space. There are situations when one or more top modifiers of a text
+line overlap with lower modifiers of the previous line. As a result, white space no
+
+longer separates a text line from its neighbors.
+
+A two pass mechanism [2] has been employed to segment a uniform text zone into
+constituent text lines. In the first pass, lines are separated assuming that no line fusion
+or break exists. This segmentation is based on horizontal histograms of the document.
+A horizontal histogram of the uniform text zone is made. A zero value in the
+histogram corresponds to a horizontal gap. the horizontal gaps are assumed to be the
+line boundaries. Heights of all text lines obtained in first pass are divided into three
+bins. The maximum height of a segmented line is referred to as MaxLineHt. The first
+bin contains the text lines whose height is 80% or more of the MaxLineHt. The
+Second bin contains the text lines whose height is less than 80% of MaxLineHt and
+
+more than 64% of MaxLineHt. The remaining text lines go in the third bin. The
+
+79
+
+Segmentation and Clustering
+
+number of text lines in each bin is counted. The bin which contains maximum text
+lines becomes the representative bin for properly segmented text lines. the average
+height of a text line in this bin is used as threshold height. A text line whose height is
+more than the threshold height is suspected to be the fusion of more than one text
+
+line. The suspected fused lines are further segmented in the second pass.
+
+Second pass makes an attempt to break a suspected fused line into constituent lines
+using threshold height. The image is scanned from top to threshold height and the
+header line is located which is the most dominating horizontal line. In the region near
+threshold height, the minimum pixel strength position is used for breaking the fused
+
+lines.
+
+5.2.1 Segmentation of a Text Line into Words
+
+In Devanagari script all characters and symbols of a word are joined together by a
+
+header line. As a result, word boundaries are rarely ambiguous. However, the header
+
+line has a gap if any of the following characters are present in the word: 4, 4, 4, 4,
+
+&. The gap in header line creates no problem for word boundary identification
+
+process as the gap in header line does not create a vertical gap in the word. A vertical
+histogram of a text line is made and every gap of two or more pixels in the histogram
+is taken to be the word delimiter. Segmentation of a text line into words is almost
+
+self-explanatory. Figure 5.1 shows a text line and its segmentation into words.
+
+Wael Teal Teal aaa FE.
+
+(a) Input Text Line
+
+Wi) lida ud aad aa
+
+(b)Vertical Histogram corresponding to the Input Text Line
+
+Figure 5.1 Word boundary identification in a text line with the help of vertical histogram; (a) Image of
+input text line; (b) The vertical histogram of the input text line
+
+80
+
+Segmentation and Clustering
+ie eee
+
+5.3 Segmentation of Devanagari Words
+
+we use a structure approach [6] for segmentation of handwritten words depending
+upon the structural information obtained from the binarized word images without
+using any extra conceptual effort for the shadow characters and conjunct characters
+[4]. The text line is separated from the previous and following lines by white space
+with horizontal projection. Segmentation of handwritten Devanagari text involves the
+following steps: (i) scanning of text, (ii) Lines and words segmentation [7], (iii)
+Binarization of word images ( iv) Thinning of segmented binary word images and (v)
+Segmentation of words into characters and modifiers. Segmentation process involves
+separation of a word into characters, lower modifiers, upper modifiers and separation
+of conjunct characters into consonants and half consonants. Before segmentation, the
+whole word is divided into three parts: top, core and bottom strip [3, 4]. Bottom strip
+can t be identified straightforwardly in the case of handwritten words (Figure 5.2 for
+a set of sample words considered in this paper) because the characters of such words
+do not have constant height. The core-bottom and top strips are separated in two
+steps: (i) Identification of header line position, (ii) Removal of header line. Top strip
+contains the top modifiers which are above the header line and the core-bottom strip
+contains the characters (simple / conjunct characters) as well as the lower modifiers
+
+which lie below the header line.
+
+5.3.1 Header Line Identification and Removal
+
+The header line is the most visible and distinguishing part of a word. By separating
+the header line, we can obtain the top and core-bottom part of a word. For separation
+of header line, the horizontal density (i.e. the number of pixels in each row) of the
+word is calculated and the region with maximum density lying within the top 3/4" of
+the word is identified. We have considered the top 3/4" of a word because of two
+reasons: (i) a word, like & has a high horizontal density in some parts (lower 1/4" of
+word), hence by considering the top 3/4" of the word such areas are isolated, (ii) At
+times, the upper modifiers lie within the top half of the word. Taking the top 3/4"
+
+area will allow us account for such samples.
+
+81
+
+Segmentation and Clustering
+
+Since the header line covers the entire word, the region with the highest pixel density
+will give us the position of the line. In the handwritten characters the header line
+covers multiple rows in contrast to printed characters whereas it covers a single row.
+Once the position of the header line is determined, we remove it by changing the gray
+level of 3 rows (header line, and one row above and one row below it) into the
+
+background gray level as shown in figure 5.2
+(a)
+
+aoe ish atta
+(b) (c) wttll
+
+)
+Figure 5.2 (a) Handwritten Devanagari Text Samples, (b) Original word image with its horizontal
+projection (c) Without header line word image (d) vertical projection of word image without top
+modifier.
+
+5.3.2 Segmentation of Top Modifier
+
+The header line separates the top modifiers and core characters with the help of
+horizontal projection of the word. To segment and identify the top modifiers, there
+exists a need of coordinates of an image pixel that lies in the range of core character
+
+above the header line. Figure 5.3 shows samples of top modifiers.
+
+ONO oa NL
+
+Figure 5.3 Top modifiers
+
+82
+
+Segmentation and Clustering
+ee
+
+5.3.3 Identification Whether the Segmented Character Contains a
+Lower Modifier
+
+Before identification of lower modifiers, Devanagari characters can be divided into
+
+three groups based on the presence of the vertical bar, namely, the end-bar characters:
+
+FG, 49,4, 9,4, 9, 4,7,5, 5, 49,9, 5, 4, 9, 9, &, &, a 4, 7 mid-
+bar characters: %, , W and no-bar characters: %, 3, H, U, 7, B, Sg, 6G 7,
+
+% % %, B, @. To determine the presence and position of a vertical bar the
+
+segmented character image is divided into 3X3 windows, as shown in figure 5.4 (a).
+Figure 5.4 (b, c, d) shows the characters that have a vertical bar in the end, or in the
+middle, or do not have a vertical bar. to detect a middle vertical bar, we examine
+boxes 2 and 5 and check whether they contain more than 90% of the rows that are
+black. If so, it confirms the presence of a bar. for detecting the presence of an end bar,
+
+we similarly examine boxes 3, 6, 9.
+
+1 {213
+4 | 5 | 6
+7 [819
+(a)
+(b) (c) (a)
+
+Figure 5.4 (a) 3X3 window (b) End-bar character (c) Mid-Bar Character & (d) No-bar Character S.
+
+5.3.3.1 Detecting and Subsequently Segmenting Lower Modifiers from
+Characters Containing a Bar
+
+To detect if a character has a lower modifier shown in figure 5.5(a), we examine the
+
+lower half of the image. We start scanning row-wise from the top and after detecting
+
+a single black pixel per row, we look for more than one pixel in a row. If so, this
+
+indicates the presence of a lower modifier, else the character is either a simple
+
+character or a conjunct character. The row at which we encounter multiple pixels is
+
+83
+
+Segmentation and Clustering
+
+taken as a part of the lower modifier and the position of the black pixel is then
+recorded. In the row above this, the pixels are cleared (made white). The character
+devoid of the modifier is shown in figure 5.5(b) and the modifier can be separated
+
+from the character as in figure 5.5 (c)
+
+jg FA
+(a) (b) )
+
+Figure 5.5 (a) Handwritten End-bar Character (@) with lower modifier (,, ), (b) Segmented Character
+(@), ( ) Segmented lower modifier (,. ).
+
+5.3.3.2 Segmentation Lower Modifiers from Characters Without a Bar
+
+To detect the lower modifiers, we start scanning row-wise from (rows/2) to (rows-3)
+in the word image and check for a case where we get more than one pixel in a row
+after having encountered a single black pixel per row. This situation indicates the
+
+presence of the lower modifiers as shown in figure 5.6(a). Otherwise the character is
+
+either simple or conjunct. But in some of the characters like 8, 8, 3, { we may
+
+encounter problems, so to solve these problems in the characters like 4, we take
+
+recourse to the different concept. If the sum of pixels in the last row of such character
+image is less than 3 and if the box 9 of figure 5.4(a) has more than 90% of the row
+
+pixels, this indicates that the character S* does not have any lower modifier
+
+otherwise it has lower modifier as shown in figure 5.6. But characters such as (8, 3)
+
+face some problems. For separation of the lower modifiers from the characters, we
+consider the top half part of the lower half image having lower modifier and start
+scanning from top to bottom to find the most horizontal dominating line in this
+window. Then we check one row below this most dominating row and record. If
+pixels in this row (which is below that dominating row) are connected then the pixels
+of that most dominating row are cleared. Remaining portion (after separation of lower
+
+modifiers) of the character image having lower modifier is either a simple or conjunct
+
+84
+
+Segmentation and Clustering
+
+character. If the row below the most dominating row is not connected, then the pixels
+
+of the row, which is most dominating row, is taken and cleared. The position of the
+
+pixels of the most dominating row is recorded. Following figure shows segmentation
+
+ad A]
+
+(a) (b) 
+
+Figure 5.6 (a) Handwritten character without bar (@) with lower modifier ( , ), (b) Segmented
+
+of lower modifier with no-bar character.
+
+character (@) (c) Segmented lower modifier (, ).
+
+5.3.4 Ligature Processing
+
+Marathi Characters, Like other characters from other scripts, can be combined or
+change shape depending on their context. A character s appearance is affected by its
+relation to other characters, the font used to render the character, and the application
+
+or system environment.
+
+Additionally, a few Marathi characters may result in a change in the order of the
+
+displayed characters. This re-ordering is not commonly seen in non-Indic scripts. One
+such character is f which is always displayed one consonant left of its position.
+
+When exporting the codes of one Marathi word with such a character, the codes of
+
+characters must be reordered.
+
+The Devanagari script is noted for a large number of consonant conjunct from that
+serve as orthographical abbreviations (ligatures) of two or more adjacent letter forms.
+
+This abbreviation takes place only in the context of a consonant cluster.
+Some independent characters such a z, t, at, , at, a ; } and } have a top strip
+which is segmented and classified as top modifiers, when exporting the encoding of
+
+these characters, the top modifier should be put back to the corresponding core
+
+character to generate a correct code.
+
+85
+
+Segmentation and Clustering
+
+Independent characters such as ST, at at will be segmented into 2 plus T, }, in
+
+When exporting the encoding of these characters, the separated parts should be put
+
+back to generate one correct single code.
+
+5.4 Clustering of End-Bar and No-Bar Characters
+
+Devanagari characters can be categorized in three groups: (i) End-Bar, (ii) No-Bar
+and (iii) Mid-Bar as discussed in section 5.3.3. This can be done by 3X3 window as
+shown in figure 5.4 (a). End-bar group has 23 characters, No-bar group has 16
+characters whereas Mid-bar group has only 3 characters. Mid-bar characters are quite
+easy for classification as there are only 3 classes. But it was found that there was the
+problem in classification and recognition of the end-bar and no-bar character as there
+was more number of characters in the groups. Therefore, we divide each group into
+
+two subgroups.
+
+To divide each group, we use the features drawn by invariants moment technique
+which is used to evaluate seven distributed parameter of a character image. The
+moment invariants (MIs) are well known to be invariant under translation, scaling,
+rotation and reflection [8, 9]. They are measures of the pixel distribution around the
+centre of gravity of the character and allow to capture the global character shape
+
+information, which are discussed in chapter 3.
+
+In this work each segmented character is resized as 40 X 40 pixel image. The image
+matrix f(x,y) is processed to obtain the character with white color on black
+background. The features are evaluated by 7 central invariants moment i.e. (0; :).
+In experiment, the invariant moments are evaluated by taking log of the absolute
+
+value of the moment of each of the sample image of the numerals [9].
+
+A database has been prepared for 23 characters of end-bar and 16 characters of no-bar
+group. Each database then proceeds for finding two clusters with the help of fuzzy C-
+
+means theorem.
+
+86
+
+Segmentation and Clustering
+
+5.4.1 Fuzzy C-Means Algorithm
+
+The Fuzzy c-means algorithm [10] partitions a collection of K data points specified
+by m-dimensional vectors ux (k=1, 2, ..., K) into fuzzy clusters, and finds a cluster
+centre in each, minimizing an objective function. To accommodate the fuzzy
+partitioning, the membership matrix M is allowed to have elements in the range [0,1].
+A point s total membership of all clusters, however, must always be equal to unity to
+
+maintain the properties of the M Matrix. The objective function is
+
+c cK
+JMC CosSC= Y= Dy Pie a)
+i=l
+
+i=l kl
+Where m, is a membership between 0 and 1, Cj is the centre of fuzzy cluster i,
+d,, =|, c,|| is the Euclidean distance between the i cluster centre and k"" data point,
+
+and qe[l,o]is a weighting exponent.
+
+K
+q
+_ x bet ie Me
+
+a (2)
+> pein 
+
+Cy is the centre, following are the steps of finding two clusters based on the centers.
+
+1. Calculated mean of each character of each group.
+2. Find the centre of each group as follows
+
+3. Centres are compared with original mean and found the maximum of two. The
+character lies in the corresponding subgroup (i.e. End-bar Subgroup 1,(EB-grp1)
+End-bar Subgroup 2(EB-grp2), No-bar Subgroup 1(NB-grp1), No-bar Subgroup
+2(NB-grp2)).
+
+4. Calculate mean and standard deviation of each character of each group.
+
+5. Applied Gaussian distribution function to find the classification success rate of
+the clustering.
+
+Two centers of each group are shown in following table
+
+87
+
+Segmentation and Clustering
+
+Table 5.1
+Two centers for end-bar and no-bar
+$1 $2 $3 $4 $5 $6 $7
+
+End-bar | 0.5938 | 3.6618 | 3.6293 [5.7923 _| 10.9828 | 8.0624 __| 11.1490
+
+group 0.7433 | 4.6443 | 5.2150 | 6.6053 _| 14.6056 | 10.5644 | 14.6517
+No-bar | 0.5685 | 3.9741 | 3.4046 | 4.1256 | 11.0268 | 8.6802 _| 11.1880
+
+group 0.6754 | 4.4137 | 4.3465 | 6.0054 | 13.4266 | 10.0186 | 13.4459
+
+5.4.2 Classification
+
+A database of characters has been required to extract the features, which form a
+template (Trained Database). The mean and standard deviation are computed for each
+type of features corresponding to each value of the characters. The unknown
+character features are matched with all reference character features available in the
+each group and found the maximum membership value (0-1) of the character with the
+reference character in the corresponding group. The template consists of means Mi
+
+and standard deviation oi for each feature and are computed as:
+
+1
+Mean M, = whe) (3)
+
+Std-Dev %=y IC -My
+
+Where N; is the number of samples in i class and $; (k) stands for the k" feature
+
+(4)
+
+value of reference character in the i" class.
+
+For an unknown input numeral X, the corresponding features are extracted. The
+Gaussian distribution Function is used to get the maximum membership value, which
+is discussed in chapter 6, After comparison, we found two subgroups of each group as
+
+follows
+
+End-Bar Group
+EB-grpl 4, 3,4, 4,4, 9,4,90,7,9,5
+EB-grp2 9, 4, 4, F, 9, F, 4,9, 4, 4,9, 7,
+
+No-Bar Group
+NB-gpl U, 33 G25, 5
+NB-grp2 , 3, H, 7, 3, 7, %
+
+Segmentation and Clustering
+
+SS
+
+We applied our scheme on 7800 character images obtained from different individuals.
+
+The data set was containing varieties of writing styles. Following tables shows the
+classification rate of clustering of two groups.
+Table 5.2
+Classification of End-Bar group
+EB-Grp1|Ciassified | % [EB-Grp2JClassified | %
+Ri 156 78 g 200 100
+Z 156 | 78 | 4 | 160 | 80
+Oo 178 89 gq 114 57
+L Fel 200 | 100 a 178 89
+a 190 95 180 90
+7 200 | 100 Ei 179__| 89.5
+El 164 82 a 200 100
+isi 180 90 q 196 98
+Za 182 91 a 200 100
+q 118 | 59 | @ 72 36
+qa 190 95 q 161 80.5
+Bi 415 57.5
+87 81.46
+
+Total Classification rate = 84.23%
+
+Table 5.3
+Classification of No-Bar group
+
+NB-Grp1[Classified[ _% [NB-Grp2[Classified[ %
+v 200 | 100 | wb 200 | 100
+z 200 | 100 =s_| 200 | 100
+red 191 [| 95.5 | 7 112_| 56
+Ea 198 | 99 Fa 200 | 100
+[a 200 | 100 = | 198 | 99
+isi 200 | 100 o 200 | 100
+3 200 | 100 U 197_| 98.5
+
+zg 178_| 89
+w_| 200 | 100
+99.21 93.61
+
+Total Classification rate = 96.41%
+
+For printed characters, we have collected 9 samples form 9 fonts of ISM fonts. The
+total characters were 342 for the clustering and classification. Tables 5.4 and 5.5
+shows the clustering success rate for End-bar and No-bar characters. We found two
+
+subgroups of each group as follows
+
+89
+
+Segmentation and Clustering
+
+End-Bar Group
+
+EB-grpl 4, 4, 9, 4, 4, 4, 4,5, 9,9, 4
+EB-grp2 4,4, 4, H, A, G, 4, 4, 9, 7,4
+
+No-Bar Group
+NB-grpl U3, 7,7, G23
+
+NB-grp2 8, 5, &, %, %, DH, ,s.
+
+Table 5.4
+Classification of End-Bar group for printed characters
+EB-Grp1 |Classified % |EB-Grp2 [Classified %
+qq 7 78 F 7 78
+Z 7 78 a 9 100 |
+Z 8 89 gq 5 56
+O 8 89 I 8 89
+a 8 so | 3 | 8 89
+q 9 100 | 9 100
+il 9 100 al 9 100
+q 9 | 100| a 6 67
+8 89 q 7 78
+gq 5 56 3 7 78
+Bi 8 | 89 a 5 56
+ _ 87 81
+
+Total Classification rate = 84%
+
+Table 5.5
+Classification of No-Bar group for printed characters
+
+= 1 |Classified % _|NB-Grp2 |Classified %
+9 100 | 9 100
+
+LC = 9 100 z= 9 100
+7 5 56 Fi 8 89
+
+uv 9 100 z 9 100
+
+9 100 = 9 100
+
+9 100 | 3 9 100
+
+= 9 100 EA 7 78
+zg 8 89
+
+Fl 9 100
+
+[93:74 95.11
+
+Total Classification rate = 94.41%
+
+90
+
+Segmentation and Clustering
+
+5.5 Summary
+
+Segmentation of Handwritten Devanagari text is a complex task as matras and the
+header line are responsible for the complexity. A structural approach for segmentation
+has been used to find out similarities in the structure of different characters, like the
+location of vertical bar and the joint characters that are made up of half consonant and
+full character etc. Some characters are very difficult to be segmented as whether the
+
+character is simple or joint. For example, 1 is treated as a joint character though it
+
+is not. Another problem is of header line, which is not a straight line as it occupies 2
+to 3 lines as compare to printed text. We have given more stress on the general
+
+conditions and not conjunct and shadow characters.
+
+A major thrust of future work will be to perform OCR correction. An attempt will be
+made to fine new techniques for the segmentation of conjunct and shadow characters.
+Dealing with special characters can also be extended for the recognition of the some
+
+symbols in cases which are difficult to segment correctly.
+
+91
+
+Segmentation and Clustering
+
+References:
+
+Ls
+
+10.
+
+Richard G. Casey, Eric Lecolinet, A Survey of Methods and Strategies in
+Character Segmentation , IEEE Trans. on Pattern Analysis and Machine
+Intelligence. Vol. 18, No.7, pp.690-706, July 1996.
+
+Veena Bansal, Integrating Knowledge Sources in Devanagari Text
+Recognition , Ph.D. Thesis, Indian Institute of Technology, Kanpur, India,
+1999.
+
+Veena Bansal, R.M.K.Sinha, A complete OCR for Printed Hindi Text in
+Devanagari Script , Proc. of 6" Int. Conf. on Document Analysis and
+Recognition, pp. 800-804, 2001.
+
+H. Ma, D. Doermann, Adaptive Hindi OCR Using Generalized Hausdorff
+Image Comparison , ACM Trans. on Asian Information Processing, 2(3),
+pp.193-218, 2003.
+
+Veena Bansal, R.M.K.Sinha, Segmentation of Touching and Fused
+Devanagari Characters , Pattern Recognition, 35, pp.875-893, 2002.
+
+M. Hanmandlu, Pooja Agrawal, A Structural Approach for Segmentation of
+Handwritten Hindi Text , Proc. of Int. Conf. on Cognition and Recognition
+(ICCR-05), pp. 589-597, Mysore, Dec. 2005.
+
+U. Pal, Sagrika Datta, Segmentation of Bangla Unconstrained Text ,
+Computer Vision and Pattern Recognition Unit.
+
+R. J. Ramteke, S. C. Mehrotra, Feature Extraction Based on Invariants
+Moment for Handwriting Recognition , Proc. of 2 IEEE Int. Conf. on
+Cybernetics Intelligent System (CIS2006), Bangkok, June 2006.
+
+R.C. Gonzalez, R.E. Woods, Digital Image Processing, Pearson Education,
+2002.
+
+J. Yen, R. Langari, Fuzzy Logic, Intelligence, Control, and Information ,
+Pearson Education, 2003.
+
+92

@@ -1,0 +1,307 @@
+54
+CHAPTER 4
+SERVICE ORIENTED ONTOLOGY BASED DATA
+FEDERATION USING OBJECT RELATIONAL DATABASE
+(SOODF-ORDB)
+4.1 INTRODUCTION AND BACKGROUND
+In data federation, the semantic heterogeneities among various data
+sources are generally resolved using ontology. The ontology is stored in two
+ways, namely flat files and database. If the ontology is stored in flat files, it is
+difficult to maintain and retrieve when the ontology file size increases. The
+ontology is stored in a database facilitate easy maintenance and retrieval
+(Konstantinou et al 2006, Vysniauskas et al 2011). If the ontology is stored in
+a relational database (Harrison & Chan 2005), it eases storage, maintenance
+and retrieval. However, it has certain limitations. The limitations are listed as
+follows:
+1. There is no direct relationship between relational database and
+real world objects.
+2. There is no provision for storing methods internally.
+3. If ontology is stored in a relational database, it may lose some
+of the relationship among attributes and tables.
+In order to address these shortcomings, a Service Oriented
+Ontology Based Data federation using Object Relational Database (SOODF-
+ORDB) approach has been proposed and implemented in this Chapter. The
+
+55
+SOODF-ORDB is an enhancement of SOODF-C that is described in chapter
+three. In SOODF-ORDB, the ontology is stored in object relational database.
+The objective SOODF-ORDB approach is to improve the response time of the
+data federation. The contribution of SOODF-ORDB is described in this
+Chapter, is as follows:
+1. The SOODF-ORDB approach has been proposed and
+implemented.
+2. The response time has been improved by storing ontology in
+ORDB in SOODF-ORDB approach.
+3. The response time of the SOODF-ORDB has been compared
+with traditional data federation.
+4.2 SOODF-ORDB APPROACH
+The SOODF-ORDB approach is shown in Figure 4.1 and this
+approach consists of three layers with mutually exclusive tasks. The data
+source layer is the bottom most layer that contains heterogeneous data
+sources. The wrapper mediator layer, which is the middle layer creates local
+and global ontology and maps local and global ontology in the semantic layer.
+The semantic layer ensures semantic richness by resolving heterogeneities
+like semantic, schematic, schema isomorphism, structural discrepancies using
+ontology. This layer further is subdivided into local ontology service,
+mapping service and global ontology service, which are discussed in Chapter
+three.
+The transformation and querying layer converts OWL ontologies
+stored in flat files into ORDB relations using mapping rules, map local ORDB
+relations with global ORDB relation and store all records as instances in the
+local ontology ORDB. This layer improves data retrieval time using ORDB.
+
+56
+The top layer accepts user request in SQL3 for result extraction.
+Result Integration &
+Query Service
+Display Service
+Global Global
+Ontology ORDB
+Service Service
+Transfor
+Semantic
+Mapping mation Mapping Transformation &
+Service rule Service Querying Layer
+Layer
+Local Local
+Ontology ORDB with
+Service Instances
+ORDB ORDB ORDB
+DB XML SQL
+Figure 4.1 SOODF-ORDB Approach
+The SQL3 query is posted against the global ORDB and the query
+is decomposed based on the mapping rules. The decomposed query is directed
+to local ORDB. The resultant data is retrieved from the local ORDB and
+integrated. The integrated results are then sent to the user for decision support
+and analysis.
+
+57
+4.2.1 Transformation Rule Engine
+Rule1 : Ontology class in OWL file maps to an object type in ORDB,
+with a column for each property in the class and an additional
+column ID to represent identity.
+Rule2 : Class inheritances in OWL file maps to object type inheritance
+in ORDB.
+Rule3 : A property is defined with cardinality greater than one, then it
+maps to a varying array in ORDB.
+Rule4 : An object property maps to a reference. This reference is named
+with the name of the object property.
+Rule5 : Value restriction on a property maps to a CHECK constraint on
+the column.
+Rule6 : Inverse functional property maps to a UNIQUE constraint on
+the column.
+Rule7 : Required property in OWL file maps to a NOT NULL
+constraint on the corresponding column in ORDB.
+4.2.2 Local ORDB, Global ORDB and Mapping
+The local ORDB and global ORDB are created from the local
+ontology OWL file and global ontology OWL file respectively by using
+transformation rule defined in section 4.2.1. The records of the native data
+sources are converted into ORDB format and are attached as instances of the
+respective local ORDB. Whenever the native databases change, the local
+ontology instances also change automatically. The mapping between the local
+ORDB and the global ORDB is defined using the LAV approach.
+
+58
+4.2.3 Query Processing
+Query processing is undertaken by transformation and querying
+layer. In this layer, query is received from the user interface layer. The
+received query is posted against the global ORDB.
+The Algorithm for query processing is as follows:
+Input : Query (Q) in the form of SQL3
+Output : The results (r , r , r , .., rn) from the respective Local ORDB.
+1 2 3
+Where r , r , . r is the resultant data set retrieved from heterogeneous data
+1 2 n
+sources
+Algorithm
+Step1 : The query (Q) is posted against the global ORDB.
+Step 2 : The query (Q) is decomposed in to in sub queries (q ,q ,q ,
+1 2 3
+ ..,q ) based on the mapping rules. (Q= q ,q , .q )
+n 1 2 n
+Step 3 : The sub queries (q , q , ..q ) are passed to respective local
+1 2 n
+ORDB(LORDB ,LORDB , ..LORDB ) for result extraction.
+1 2 n
+Step 4 : The results (r , r , r , , r ) are extracted from the respective
+1 2 3 n
+local ORDB and passed to result integration service in the user
+interface layer.
+
+59
+4.2.4 Result Integration and Display
+The results are integrated from the transformation and query layer.
+The integration is performed using union operation and this automatically
+eliminates duplicate data and is represented in following Equation (4.1)
+R=r Ur Ur U Ur . (4.1)
+1 2 3 n
+R=integrated result
+r , r , r r = results from the different local ORDB.
+1 2 3 n
+4.3 RESULTS AND DISCUSSION
+The e- shopping database selected for the present study is explained
+in Chapter two. To experiment the proposed system, the following web
+services, namely a) Transformation rule engine service, b) Global ORDB
+service, c) Local ORDB service, d) Query decomposition service, e) Query
+execution service, f) Result integration service have been implemented using
+JSP
+4.3.1 Transformation and Storage of OWL Files to ORDB
+The extraction of classes, properties from local OWL ontology file
+and OWL global ontology file are performed using java, OWL-API, Jena. The
+java wrapper class datum method is used for mapping between ontology class
+and Object-Relational objects in ORDB. Figure 4.2 shows the example for
+information extracted from product OWL file and Figure 4.3 shows the
+example for creation of relation from the information extracted from OWL
+file.
+
+60
+Class=products
+Object property=product_id
+Data property=brand
+Data property=product_description
+Data property=category_id
+Data property=price
+Figure 4.2 Mapping between OWL and ORDB
+CREATE TYPE product_id AS VARRAY (12) OF REF order_items.
+CREATE TYPE products AS OBJECT (Id ref (products), product_id product_id, brand
+VARCHAR, product_description VARCHAR, category_id NUMBER, price
+NUMBER).
+CREATE TABLE products_table OF products
+Figure 4.3 Examples for Information Extraction from Product OWL File
+Figure 4.4 show the code describes importing the records from the
+native data sources to respective local ORDB as an instance of product
+relation.
+ResultSet rs1=st.executeQuery("select * from products where product_id");
+while(rs1.next())
+{
+int id=rs1.getInt(1);
+String cna=rs1.getString(2);
+String cdes=rs1.getString(3);
+int categid=rs1.getInt(4);
+Double pric=rs1.getDouble(5);
+stmt.execute ("INSERT INTO products_table" +" VALUES
+(products("+id+",'"+cna+"','"+cdes+"',+"+categid+","+pric+"))"); }
+Figure 4.4 Code for importing the records from the native data sources
+to local ORDB
+
+61
+4.3.2 Recall
+The ontology based data federation and MOMIS methodology
+(Beneventano & Bergamaschi 2004) recall have been calculated for
+combination of simple: 20 query sets, aggregated function: 20 query sets and
+sub query: 20 query sets. The recall has been calculated using Equation (4.2)
+(cid:3)
+(cid:3435)(Total(cid:3)No.of(cid:3)(cid:3)records) (cid:1514)(No.(cid:3)(cid:3)of(cid:3)records(cid:3)retrieved)(cid:3439)
+Recall =
+(Total(cid:3)No.of(cid:3)records(cid:3))
+(4.2)
+The recall of the above two methodologies are compared and
+depicted in Figure 4.5.
+100
+90
+80
+70
+60
+50
+2000 4000 6000 8000 10000
+.
+Figure 4.5 Recall Rate
+)%(llaceR
+SOODF-ORDB
+Approach
+MOMIS Approach
+Number of Records
+
+62
+Further, this ontology based data federation also resolves all
+semantic heterogeneities and tend to improve recall by 20.8% when compared
+to MOMIS methodology. The results show that the semantic conflicts have
+been resolved efficiently.
+4.3.3 Execution Time
+The response time of the query has been calculated for MOMIS
+data federation and SOODF-ORDB approach. While the ontology is stored in
+the flat files in the former, in the later, it is stored in ORDB. The query
+response time has been measured with the help of java function
+System.currentTimeMillis().
+1400
+1200
+1000
+800
+600
+400
+200
+0
+0 2000 4000 6000 8000 10000
+Figure 4.6 Average response time for simple query sets
+The comparisons for simple queries, aggregated queries and sub
+queries are shown in Figures 4.6, 4.7 and 4.8 respectively.
+)sm(
+emiT
+esnopseR
+SOODF-ORDB approach
+MOMIS Approach
+Number of Records
+
+63
+1400
+1200
+1000
+800
+600
+400
+200
+0
+0 2000 4000 6000 8000 10000
+Figure 4.7 Average response time for aggregate query sets
+Figure 4.8 Average Response Time for Sub Query Sets
+From the experimental results, it can be concluded that the response
+time for simple query, aggregate query and sub query have been improved in
+)sm(
+emit
+esnopseR
+SOODF-ORDB Approach
+MOMIS Approach
+Number of Records
+1000
+900
+800
+700
+600
+500
+400
+300
+200
+100
+0
+0 2000 4000 6000 8000 10000
+)sm(
+emiT
+esnopseR
+SOODF-ORDB
+Approach
+MOMIS
+Approach
+Number of Records
+
+64
+SOODF-ORDB approach by 20 %, 10% and 10% respectively when
+compared to MOMIS approach. This is because the local and global ontology
+are stored in the ORDB storage and the records are stored along with local
+ORDB.
+4.4 CONCLUSION
+The SOODF-ORDB approach have been successfully implemented
+and demonstrated in this Chapter. The local ontology has been created from
+the respective local schemas of the data sources and global ontology uses
+hybrid ontology approach for e-shopping application in Chapter 3. The
+ontology OWL flat file has been transformed and stored in ORDB as
+described in this Chapter. The experimental results concluded that the
+proposed system has significantly improved response time. Chapters from 2 
+4 described the quality of the schema and response time of the query.
+Different types of heterogeneities are resolved to improve recall. The service
+oriented implementation and cache have been used to improve the response
+time of the data federation. The ORDB has been used to store the domain
+ontology to further improve the response time of the data federation. The
+quality of the resultant data set is also important for success of data
+federation. Chapters 5 and 6 show how the data quality has been improved to
+satisfy the end users need through deduplication and data conflicts resolution
+respectively.

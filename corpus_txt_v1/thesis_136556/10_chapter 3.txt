@@ -1,0 +1,2045 @@
+Chapter -3
+Comparative Evaluation of Major Search Engines
+Search engines are basically designed to help the user to search information on World
+Wide Web. Search engines are the most popular implementation of information
+retrieval techniques system used by millions of people every day [Lew05]. It displays
+the search results which best matches with user query in the form of URL s of the
+website. This chapter discuss about working of search engine and comparative
+evaluation of search engines.
+This chapter starts with a description about the history of search engines in section
+3.1. The working of the search engine is elaborated in section 3.2. Basic search
+strategies are explained in short in section 3.3. Study of major crawler-based search
+engines with their crawling, indexing, ranking methods is given in section 3.4. Section
+3.5 present our proposed algorithm for comparative evaluation of major search
+engines and shows result analysis. Different website promotion techniques are
+described in section 3.6. Finally, summary of a chapter is given in section 3.7.
+3.1 History of Search Engines
+Continuous growth on the internet makes it essential to classify the contents of the
+Internet. To satisfy this need in early 1990 s search engines and web directories raise
+which started to organize web pages. The search engine is a software program which
+helps in locating the information stored on a computer system, specifically on the
+WWW. In 1990, a student at McGill University in Montreal had created the first tool
+for searching data on Internet called Archie. This tool downloaded the directory
+listings of all the files located on public FTP sites and created database of filenames
+for further search. Archie index the filenames but it did not index the plain text
+documents. In 1991, Gopher was invented by a team led by Mark McCahill at
+University of Minnesota which indexed contents of files also. In 1993, Mathew Gray
+at Massachusetts Institute of Technology (MIT) developed software tool or a web
+crawler called World Web Wanderer. It is the first web crawler to look at the entire
+text of the document. In 1993, another crawler-based search engine came called
+21
+
+Aliweb. The full-text crawler-based search engine called WebCrawler appeared in
+1994. It allowed the users to search any word in any page. All major search engines
+used it as a standard. It was the first search engine which was widely known to the
+public. In same year Lycos (created at Carnegie Mellon University) was introduced. It
+was a search engine and a web portal that provided email, news, entertainment in
+addition to web search. Soon after, many search engines like Magellan, Excite,
+Infoseek, Inktomi, Northern Light, Altavista were launched and became popular.
+After that directories were launched to improve the functionality of search engine
+technology. Yahoo! is one of the popular directories among all. Users had the ability
+to browse the directory in the web portal instead of doing a keyword-based search
+[SFK11]. This became widely popular and web portals became the starting point of
+the user s web browser experience. Since many web portals provided additional
+services such as email, news and entertainment in addition to search people found
+themselves spending a lot of time there. As the Internet continued to grow at a fast
+pace, the popularity of these early web portals and search engines started to decrease;
+people were looking for other pages of interest that existed away from these portals.
+New approaches to search and find information began to develop. Around 2000,
+Google arrived and it focused on the concept of link popularity and page rank. Google
+had dramatically changed the concept of search and became the most popular and
+successful search engine. Year-wise development of search engines is shown in table
+3.1.
+Table 3.1: Development of search engines
+Year Search Engines
+1990 Archie
+1991 Gopher
+1992 Veronica, Jughead
+1993 WWW Wanderer, Aliweb
+1994 Webcrawler, Lycos
+1995-1999 Magellan, Excite, Infoseek, Inktomi, Northern Light, Altavista and
+Yahoo
+2000 Google
+3.2 Working of Search Engines
+Information retrieval is the foundation of the modern search engine. Web search
+engines such as Google, Yahoo, Bing, and others are by far the most popular and
+heavily used IR services. Information retrieval system process starts by entering a
+22
+
+query into the system. The query match with the database, Information retrieval
+systems find the best match and compute a numeric score, and then according to score
+the pages are rank. The top ranking pages are then displayed to the user. If the user
+wants to refine the query then the process may be iterated. An IR system is accepted if
+it had high recall means it should retrieve as many relevant documents as possible and
+it have high precision if it should retrieve very few non-relevant documents. We first
+discuss how the search engine works to get well accepted. Working of search engines
+is shown in fig. 3.1.
+Figure 3.1: Working of Search Engine (Source: [Gre02])
+Working of search engine includes following main modules.
+ The Crawler Module.
+ The Database Module.
+ The Indexer Module.
+ The Ranking Module.
+3.2.1 The Crawler Module
+The crawler is a software program. The basic purpose of crawler is to gather first
+textual data and then other data to generate indices. Initially crawler loads the URL
+and then connects to the remote server where the page is stored. It sends the request to
+23
+
+the server and then retrieves the page and its text content. After that it collects all the
+links contained in the page and places them in a queue for further crawling. Basically
+crawler jumps at very high speed from one page to the next through the links it has
+already contained in the queue. When the crawler reaches to the page where no
+further links to follow, it moves back and jumps to the links it missed earlier or to the
+links which are waiting in the queue for future crawling. This process is iterated from
+one server to another until there are no more pages to download or some resources are
+exhausted. Traditional graph algorithms Breadth First Search (BFS) or Depth First
+Search (DFS) are used by the crawlers to traverse the web. The graph represents
+nodes and edges where each node represents URL s and the edges are the links within
+the pages. Outgoing links from a page point to other pages called Out-edges and
+back links which point back to a page from some other pages called in-edges .
+Crawlers collect text, metadata, HTML components, alternative file formats and
+URL s for analysis and further crawling. The process of crawling is repeated
+recursively according to set of policies like
+a) Selection policy: A selection policy indicates which pages to download as search
+engine do not cover all the websites available on the web [VT04]. A previous study
+by Dr. S. Lawrence and L. Giles showed that no search engine indexed more than
+16% of the Web [LG99]. So to select which pages to download from the large
+database is a difficult task for crawler. S. Mali and B. B. Meshram proposed the
+architecture focused more over page selection policy and page revisit policy [MM11].
+b) Re-visit policy: A re-visit policy states when to check for changes to the pages.
+Sometimes it required weeks or even months to crawl only very small portion of the
+web. As web changes dynamically the websites which are crawled just before may get
+modified or deleted later. There are number of pages in the web which change at very
+high frequencies [CG00]. So they need re-visiting. But crawler cannot refresh all its
+data constantly. To re-visit all pages in bunches with the same period of time
+irrespective their rate of change is called uniform policy. Some pages are changed
+more frequently. Re-visiting such pages over and over again is called proportional
+policy. But proportional policy performs very poor when pages change very often
+[CG03].
+24
+
+c) Politeness policy: A politeness policy states how to avoid overloading websites. If
+a single crawler is handling multiple requests per second and downloading large files,
+it becomes difficult for the server to keep request from multiple crawlers. Here
+politeness policy applied where an efficient web crawler logically split the request
+queue into a single queue per web server. Suppose a web crawler can fetch 100 pages
+per second, and the politeness policy have the rule that crawler cannot fetch more than
+1 page every 20 seconds from a server. At that time efficient web crawler should use
+only a tiny portion of the bandwidth of a website server so that it can fetch only one
+page at a time.
+d) Parallelization policy: A parallelization policy states how to manage web crawlers
+which are spread. A parallel crawler is a crawler that runs multiple processes in
+parallel [CG02]. The main purpose of the parallel crawler is to maximize the
+download rate with minimizing the overhead from parallelization.
+3.2.2 The Database Module
+At first, crawler downloads the pages from the web and stored in a database. After the
+first crawling cycle, crawler searches the database to take decision for next crawling
+and retrieved the links from those pages for future crawling. The pages are
+downloaded and then compressed and stored in the database with the information
+URL and size of the page having some unique identification. The main indexes
+created on the content of a page are text index and link index. The full text of the page
+is passed to the indexer concurrently. For future crawling back-links plays a major
+role in identifying important pages in the database. Back-links can be explained as
+page P is considered as more important to crawl than page Q if page P has more links
+pointing to it from pages, not on the same server. There are a number of different
+terms like Page Rank , hubs and authorities , citation and co-citation and
+ neighborhood graphs used by search engines for linkage.
+3.2.3 The Indexer Module
+Each search engine maintains its own dictionary which includes every new word
+discovered after a crawl. Once the index becomes very big, some terms are considered
+more important than other. The indexer gives more weight to the words which appear
+in specific places and number of times in the document. A full-text index is an
+inverted structure which maps words to the list of documents containing them and the
+25
+
+relative importance to the documents. After this, term frequency and inverse
+document frequency are computed which reflect how important a word is to
+a document in a collection or corpus. The term frequency (tf) of the word in the
+document is a number of times a term occurs in a document. The inverse document
+frequency (idf) is the logarithm of the ratio of a number of documents in the
+collection to a number of the document containing the given word. It gives weight to
+the terms which frequently occur in relevant documents but infrequent in collection as
+a whole. idf provides high values for rare words and low values for common words.
+Each document can be viewed as a vector of tf x idf values. So the goal is to assigned
+tf x idf weight to each term in each document. In indexer module, cosine similarity
+score is computed for query vector and each document vector to find document close
+together to query and to rank the document with respect to a query.
+3.2.4 The Ranking Module
+Indexer gives more weight to the words which appear in specific places and number
+of times in the document. So it becomes easy for optimizers to fool search engine by
+manipulating the web pages. Search engine optimizer simply adds a specific word to
+specific places and number of times to the page so that page gets top position in the
+result. At the same time, search engines spend millions to re-tune their algorithms to
+return relevant results to users. These ranking algorithms are kept secret by search
+engines. But according to the study of results return by search engines, the researcher
+identified ranking factors which affect the result of search engines. Search engines use
+two different kinds of ranking factors: query-dependent factors and query-
+independent factors [Lew05]. Ranking factors which are specific to given query are
+called Query-dependent while the factors which are attached to the document
+irrespective of given query are called Query-independent factors. Table 3.2 shows the
+query-dependent and query independent factors. Query-dependent factors are used to
+measure the search keyword frequency in a document or in the different tags, the
+position of search keyword within content or in different tags and distance of query
+terms within document. Query-independent factors are used to determine the quality
+of documents regardless of what the query contains. The most popular among Query-
+independent factors is Page Rank [PBMW98], used by the search engine Google.
+Other query-independent factors are documents present at directory higher level in the
+26
+
+hierarchical structure, short length of the document, the large size of website hosting
+the document, up-to-dateness of document etc. Each search engine had their own
+ranking terms using which they choose the pages having best matches for given
+query. Ranking algorithm using these ranking terms decides in what order the pages
+should be rank. Still, the method of ranking pages changes over time as new
+techniques and usage evolve continuously.
+Table 3.2: List of Query dependent and independent factors
+Query- dependent Ranking Query independent Ranking
+Factors Factors
+Word document frequency Number of incoming links
+Distance of search term Link popularity
+Order of search term Click popularity
+Position of query terms within tags Directory hierarchy
+Position of search terms within the document Current documents
+Emphasis on terms within the document Document length
+Inverted document frequency File format
+Search term appears in meta keyword/ descri. tag Size of website
+Search term appears in anchor text Quality of document
+3.3 Basic Search Strategies
+As the size of information on the web has increased it become difficult for the user to
+retrieve information efficiently. Search tools like search engines are developed to
+access the information from the web in an efficient manner. Now, a lot of search
+engines are operating on the World Wide Web. Several major search engines on the
+web, for example, Google, Bing, Yahoo have a challenging task to index the entire
+web and provide a search capability for all the web pages. However, these centralized
+search engines suffer from a number of limitations [HT99]. Web search engines, such
+as Google and Bing, provide access to indexable web documents, but because of the
+web's huge size only a portion of the entire indexable web is access by these search
+engines[Cas04]. Even the coverage of the web by each of them is very small in
+percentage[LG98] [LG99][SP03] due to various reasons like web pages are stored
+behind password protected sites, lack of appropriate links, pages are dynamically
+created and the site information is in various formats which are not used by many
+27
+
+search engines. These search engines are again classified into two main types, which
+are crawler-based search engines and human powered search engines. Both the search
+engines work fundamentally in different manner.
+The crawler-based search engines typically works in three steps. Firstly, search engine
+crawl the website; secondly, website information for a targeted URL or keywords are
+identified, the correspondence between web page and search criteria is evaluated, then
+this information is stored in index database in specific format; Finally, the web pages
+containing most relevant information with exact match to query are extracted from
+index database. Finally, result with hyperlinks and specific summaries of
+corresponding websites are returned to user.
+The human powered search engines generally use human editors. The human editors
+take decision to place the website in particular categories in the database. The human
+editors use pre-defined set of rules to rank the website based on the information they
+find. Examples of human powered directories are: Yahoo directory, Open Directory,
+LookSmart etc.
+3.4 Study of Major Crawler-based Search Engines
+We have studied some major crawler-based search engines namely Google, Yahoo,
+Ask, Bing, Gigablast, Cuil and About. Web search engine differ from one another in
+multiple aspects such as the searching strategy, crawling method, relevance of the
+search results according to search query and ranking the search results[PP13]. Most of
+the search engines kept secret their crawling process, ranking algorithm, indexing
+process. Here we describe information about working of major search engines from
+the data available from research papers and the internet.
+3.4.1 Google
+Google is the most outstanding search engine. It is the most popular search engine
+around today and largest search engine on the web. In 2012, Google has indexed over
+30 trillion web pages and received 100 billion queries per month [Wik15]. Sites are
+listed through site submit or site discover by robots or crawlers. To update the index,
+Google's spiders regularly crawls the web. To collect the web pages, Google crawlers
+focus on many factors such as Page Rank, back-links, and number of parameters. A
+computer program is developed by Google who determines which sites to crawl, how
+28
+
+often, and how many pages to fetch from each site. Working of Google mainly
+includes crawling, indexing and query processing.
+a) Google s Crawling Process: Googlebot is a Google s web crawler that finds and
+retrieves the web pages, compress the pages and put them to Google s index.
+Googlebot consists of many computers used for requesting and fetching pages from
+web servers. Google keep the page in its index if the number of other pages in index
+linking to this page and the linking pages should have good page rank.
+Simultaneously, Googlebot requests thousands of different pages to different servers.
+To avoid overloading, Googlebot intentionally makes requests to each of individual
+web server more slowly than its capability. Unfortunately, automated bots are also
+designed by spammers which frequently send add URL form with millions of URL s
+pointing to the commercial sites. The aim of spammers is to redirect users to other
+pages than expectation of user. For redirection, spammers uses tactics such as they
+add text or links in a page which are easily seen by user, add irrelevant words in a
+page at different places, use sneaky redirects, doorway pages, cloaking, generate
+domains or sub-domains with similar content, send automated queries to Google, and
+linking to bad neighbors. Now Google uses eye-chart test to the Add URL form to
+stop spam bots.
+When Googlebot retrieve a page, all links on the page are collected and keeps them in
+a queue for future crawling. Using these collected links from every pages, Googlebot
+builds a list of links to crawl the further web called deep crawling. To keep the index
+up-to-date, Google continuously re-crawl the pages which are popular and frequently
+changing. Crawlers which keep their index current are known as fresh crawls.
+b) Google s Indexing Process: Search engine collects the data using its crawlers,
+stored it and maintain database. Search engine index provides results for each query
+by searching it in database. The indexer first scans each word from every page. All
+these words are stored in a database with sorted manner and index is maintained. Two
+types of the index are maintained by Google - the short index and the long index.
+The short index is used to store the words which appear in anchor texts to link to
+another page, the words occur in page's title and words appear in other tags. The long
+29
+
+index is used to store all the words appear in its actual content. When Google
+processes a search query, it searches short index and return results. If the appropriate
+results are not found in the short index then search is performed in the long index. The
+most powerful ranking factor is link text. Link text is the text that you click. When a
+page is indexed, not only is its content indexed but also link texts that points to it are
+indexed as part of the page itself. So when links that points to a page are indexed,
+even the page has not yet spider it was partially gets indexed.
+c) Google s Ranking Process: Search term is given to search engine and the query
+processor compares it within the index, finds the best match and recommends the
+relevant documents accordingly. A lot of pages in index match with query then
+ranking algorithm makes rank based on the sum of content score & popularity score
+of the Web page [LM06].
+Google uses a page ranking algorithm to rank the pages with best matches with the
+search query. Search engine gives more preference to a page having higher PageRank.
+Such page has more chances to be listed above a page having lower PageRank.
+PageRank is a vote given to a page by all other pages on the web about how important
+a page is. A web page is considered more important if many pages with high ranking
+link to it. A document ranks a high in terms of PageRank if other high ranking
+documents link to it means back-links from important pages is more important than
+back links from average pages [PBMW98]
+So, within the PageRank concept, we can determine the rank of a document by
+measuring the rank of those documents which link to it. Again the rank of those
+linking document is measured by the rank of documents which link to them and it
+continues. Hence, the PageRank of a document is determined recursively by the
+PageRank of other documents. This concept seems to be very broad and complex, but
+L. Page and S. Brin has explained it as follows. Page A has pages T ...T which point
+1 n
+to it. The parameter d is a damping factor which can be set between 0 and 1. Usually
+d is set to 0.85. Also C(A) is defined as the number of links going out of page A.
+The PageRank of page A is given as follows [PB98]
+PR(A) = (1-d) + d (PR(T )/C(T ) + ... + PR(T )/C(T ))
+1 1 n n
+30
+
+If the links pointing to a page have high rank, contain quality contents and contents of
+it are regularly updated then only the current page gets a high ranking. It there is no
+link on a page from other page means there is no support and such page may not get
+good rank in search result. Each page is assigned an initial starting value and the
+PageRank of all pages is then calculated in several computation circles based on the
+equations determined by the Page Rank algorithm [STKK14]. According to research
+work conducted by L. Page and S. Brin, about 100 iterations are necessary to get a
+good approximation of the PageRank values of the whole web [PB98].
+Google evaluated many factors when computing the rank of a page. Page rank
+computation depends upon the factors like popularity of page, position and size of
+search terms within a page and how the search terms are close on one another on the
+page. As the web evolves, new ranking factors will continue to be added. Although it
+has been known that Google uses more than 200 factors in their search engine
+ranking algorithm, some major ranking factors influence web position in search
+results are shown in table 3.3.
+Table 3.3 Ranking terms in Google
+Sr. No. Terms which influence ranking
+1 PageRank, Back-links
+2 First position of keyword in title tag
+3 Keyword in title tag
+4 Keyword in meta description tag
+5 Keyword in anchor text
+6 Link text for outgoing links
+7 Keyword in Head tag H1, H2
+8 Keyword at beginning in paragraph
+9 Number of outgoing links
+10 Keyword in URL
+3.4.2 Yahoo
+Yahoo is one of complete directories on the web. So, it has thousands of back-links
+or citations pointing to it. Many of the web search engines have used back-link count
+31
+
+as a way to try to bias their databases in favor of higher quality or more important
+pages [PBMW98]. There is also Yahoo! Search which list result similar to other
+crawler-based search engines. Yahoo is using its own database. The Yahoo! Slurp
+crawler collects documents from web and stores them in Yahoo s database. Yahoo
+search index is maintained. Yahoo crawl the documents to which other web pages
+contain links, directing to those documents. It takes several factors into consideration.
+Yahoo! search gives more importance to the pages which include the search term in
+the page title and description tag within page content.
+a) Yahoo s Crawling and Indexing Process: Yahoo! Slurp is Yahoo s web crawler
+which crawls a website, scans their contents, meta-tags and goes through the links
+contained on page. Yahoo! slurp is the only search engine crawler among all which
+stores the full text of the page in its memory after crawling and then returns to
+Yahoo s searchable database. If a page is disallowed to be crawled by robot.txt
+command, Yahoo! does not read or use the contents of that page. This allows web
+designers to protect sensitive pages to keep secure, safe from backers or secure the
+pages which web designer don t want to index at all for whatever reasons. Yahoo
+crawler daily updates its database. Yahoo! slurp crawl s and index dynamic pages
+(.php, .asp, .jsp). Yahoo crawler adds the pages in its index from the links on a site
+which rank well on Yahoo. If a site is submitted to directories which Yahoo! Slurp
+regularly crawls then the site have more chances to be add in its index. If Yahoo!
+Slurp deep crawl s the site regularly, then the website has a high chance of getting a
+good ranking for related search keyword. So it is easier to rank well on Yahoo as the
+own internal link on the site are more important and links don t need to be relevant on
+Yahoo. Also, there is paid inclusion program called site match. It gives a guarantee
+that site will be added to index but does not give any assurance of website ranking in
+search engine result. Yahoo provides information to more than 350 million users a
+month, it is more than Google.
+b) Yahoo s Ranking Process: Yahoo considered its web directory as a main part in
+its ranking. If the site is not in Yahoo s web directory then it has to wait a long time
+before to appear in Yahoo s search engine ranking. Crawler-based search engine like
+Google often like to use directories as a source to locate new pages. As a result,
+search engine optimizers submit web pages to such directory sites and so
+automatically pages found by other search engines. Table 3.4 shows the main
+important ranking factors consider by Yahoo.
+32
+
+Table 3.4: Ranking terms in Yahoo
+Sr. No. Terms which influence ranking
+1 Keyword in domain name
+2 Keyword in link anchor text
+3 Keyword in title tag
+4 Keyword in alt attribute of image tag
+5 Keyword in URL
+6 Keyword in Head tag H1 to H6
+7 Keyword in body
+8 Keyword in meta description tag
+9 Click Popularity
+10 Site wide linking
+3.4.3 Bing(formerly Live Search, Windows Live Search, and MSN Search)
+MSN search was first launched in 1998 and used search results of Inktomi. The
+Microsoft upgraded MSN search and now it returns search engine results built by
+their own. The index of MSN search updated regularly. Afterward in 2006, MSN
+search was replaced by Windows Live search which include the web, news, image,
+music, desktop and local. Live search was officially replaced by Bing. Bing is a new
+search engine from Microsoft that was launched on May 28, 2009. Microsoft calls it a
+ Decision Engine because it is designed to return search results in a format that
+display the results to satisfy user queries.
+a) Bing s Crawling and Indexing Process: MSNbot is a web search crawler. Many
+factors affect the crawling of a site like the total number of pages, size of contents,
+freshness of contents, bandwidth of site and relevant content. MSN generally indexes
+every page that it can find anyway. Directory submissions are run through Looksmart
+and have a fee.
+b) Bing s Ranking Process: In MSN search, Neural Network has inoculated into
+search engine called RankNet. RankNet is a learning machine . It takes the patterns
+of human searches and learns from them. It predicts the search results from previous
+patterns of human results. RankNet is simple to train and gives excellent performance
+on a real-world ranking problem with large amounts of data [BSRLDHH05].
+Microsoft Researchers P. Li, C. Burges, and Q. Wu wrote a technical paper where
+33
+
+RankNet apparently made it live into the MSN search engine. Automatically learning
+makes a good relevance rank for web search [LBW07].
+Table 3.5: Ranking terms in Bing
+Sr. No. Terms which influence ranking
+1 Keyword in domain name
+2 Keyword in URL
+3 Keyword in title tag
+4 Keyword position in title tag
+5 Keyword in paragraph
+6 Keyword in Head tag H1 to H3 tag
+7 Number of outgoing links
+8 Number of links
+9 Keyword in strong, bold, span tag
+10 Contents of page and site
+MSN filter out duplicates but also has the technological ability to determine the
+content origin and source. Microsoft Research, Asia (MSRA) develop the tool MSRA
+SRC for searching the web. SRC stands for Search Result Clustering. It clusters
+search engine s results into different groups and meaningful and readable names are
+given to these groups.
+Bing mostly returns wikipedia sites to first or second rank. It gives priority to
+Bing.com sites. It prefers sites of the free dictionary, Yahoo finance, youtube,
+encyclopedia, dictionary reference etc. Table 3.5 shows terms which influence
+ranking in Bing.
+3.4.4 Ask
+Ask.com was called Ask Jeeves and was designed to enable users to provide direct
+answers to questions, but also support keyword searching. Ask Jeeves acquired
+Teoma algorithmic search technologies in 2001. Teoma provides search results in
+three categories: results, suggestions for refinement, and link collections compiled by
+experts and enthusiasts. The results section is like authorities while the link
+collections are like hubs. The suggestions for refinement correspond to terms
+describing the naturally occurring linked web communities related to the search
+34
+
+[Rob04]. Ask search engine responds to queries containing questions, phrases or
+single word search. Related searches provide related topics or suggestions for your
+search. Ask search technology is unique to any other search technology because it
+analyzes the web as it exists.
+a) Ask Crawling and Indexing Process: Ask Jeeves is a crawler which initially
+starts from a URL and download home page. Then the crawler follows the hyperlinks,
+source links and redirects, included in a page of the same site or a different site.
+Crawler then adds new URL to the list of URL s to be crawled. It continuously
+repeats the process, finding new URL s, following links and downloading them. The
+crawler omits the duplicate web pages. The files of crawled URL s are then built into
+search catalog. These URL s are displayed as part of search results on the site when a
+relevant match is found. Ask doesn t provide add URL service page. Also, it doesn t
+offer paid site submission service.
+Ask search results are generated from Teoma search index. It focused on interlinking
+with related sites. Ask crawler collects information and that information is used to
+build a search index. As Ask search spider find a site through links from other
+existing sites, a new site listed or updated pages to be added to the index is a slow
+process. It nearly requires four months or more. So it is slowest search engine among
+all the main search engines.
+b) Ask Ranking Process: Expert Rank is an algorithm for ranking pages in search
+result provided by Ask. Expert Rank algorithm identifies the most authority sites on
+the web and then return relevant search results for given query. Expert Rank
+algorithm determined popularity among million of web pages. These pages are
+considered as an expert on the topic of search keyword given. This is known as
+subject specific popularity. This algorithm identifies topics, finds the expert on those
+topics and the popularity of millions of pages among those experts. Besides that, it
+performs many additional calculations that other search engine do not perform. Expert
+rank relies on a clustering concept of subject-specific popularity , which ranks hits
+based on the number of pages which link to a site, weighting which of those pointer
+pages are more authoritative. Expert Rank is an evolution of International Business
+Machine (IBM) CLEVER project. The aim of CLEVER is to identify the best hubs
+and the best authorities. Hub sites are those which have links to many other sites and
+have a good reference. Sites to which many other sites have links called as authority.
+35
+
+Like Google, it produces a ranking of authorities, but it also generates a list of 'hubs',
+pages that have many links to authorities [But00]. The difference between Page Rank
+and Expert Rank is that for Expert Rank the quality of the page is important and that
+quality is not absolute, but it is relative to a subject. Initially, keyword is given to
+search engine and top 200 pages are selected. CLEVER then finds links in those
+pages and adds all pages that link to or link by. Initially CLEVER starts with
+assigning hub score and authority score of one to each page. Hub score is computed
+by summing all the authority scores and page s authority score is computed by adding
+all hub scores. This process is repeated a number of times until system have identified
+the hubs that link to top scoring authorities and authorities that are linked to by the top
+scoring hubs.
+Ask gives more preference to sites containing the keyword in anchor text, keyword
+position in the title, meta description, meta keyword tag over keyword in domain
+name. If keyword appeared in all three tags title, meta-description and meta-keyword
+tag simultaneously then that page gets more preference. Table 3.6 shows the terms
+considered important for good ranking in Ask.
+Table 3.6: Ranking terms in Ask
+Sr. No. Terms which influence ranking
+1 Keyword in domain name
+2 Keyword in link anchor text
+3 Keyword density in title tag
+4 Keyword in meta description tag
+5 Relevant links
+6 First Keyword position in title tag
+7 Keyword in title
+8 Relevant themes and topic
+9 Inbound links from relevant and quality websites
+10 Keyword inH1,H2,H3 tag
+3.4.5 Gigablast
+Gigablast is a new search engine launched on July 21, 2002. Gigablast has one single
+database of indexed web pages including Portable Document Format(PDF), Microsoft
+Word, Power point, PostScript, and Excel files. Gigablast has a very small index of
+36
+
+the web as compared to Google, Yahoo or even Teoma. By default, results are sorted
+in order of relevance score. Gigablast serves millions of queries per day and returns
+search results in summaries where they contain query terms. It sorts search results by
+date very fast and with 100% accuracy. Gigablast have additional features like the
+ability to give a short answer to questions, URL s are indexed in real-time, link
+analysis is done and comprehensive web-based Graphical User Interface(GUI)
+controls make it easy to administer. Gigablast updated less frequently than other
+engines. Gigablast match exact phrase terms, this makes it quirky and somewhat
+unpredictable. When web page contains a link to Gigablast.com it will receive a boost
+in the search results. Gigaboost gives the pages an advantage in the search engine
+result ranking.
+a) Gigablast Crawling and Indexing Process: Gigabot is the spider of Gigablast
+which moves from page to page and index the content it finds. Gigablast has a
+powerful and completely distributed web spider. Gigabot detect duplicate web
+pages and discard them. Gigabot spider is fast and feature-rich. It gives priority to the
+websites with dynamic, user-generated content, frequently updated page. Gigabot will
+follow some rules like it will not index a page that has noindex tag, will not cache a
+page that has noarchive tag and will not follow links on a page that has nofollow tag.
+b) Gigablast Ranking process: Gigablast scoring algorithms does not give more
+priority to links as other engines. So new sites are also get an advantage over more
+established sites that have a large number of incoming links. Site Rank based on
+number of incoming links to a site from other sites. The ranking algorithm now treats
+phrase weights much better. Some of ranking terms preferred by Gigablast are shown
+in table 3.7.
+37
+
+Table 3.7: Ranking terms in Gigablast
+Sr. No. Terms which influence ranking
+1 Keyword in title tag
+2 Keyword density in title tag
+3 Quality content
+4 Keyword position in paragraph
+5 Keyword in H1 header tag
+6 Keyword in anchor text
+7 Keyword in meta description tag
+8 Keyword density in meta description tag
+9 Keyword in title tag
+10 Keyword position in title tag
+3.4.6 Cuil
+Cuil is a new search engine, launched on 28th July 2008 with 120 billion pages or
+ thrice of Google s index. They claimed that it is biggest internet search engine that
+can index web pages significantly faster and cheaper than Google. They also claim
+that their indexing costs will be 1/10th of Google s, based on new search architectures
+and relevance methods.
+a) Cuil Crawling and Indexing Process: Twiceler is the name of Cuil s robot web
+crawler. The search quality of Cuil was very poor. The Twiceler bot downloads
+everything it can find. According to expert Twiceler was really harmful and can cost
+both money and downtime. Twiceler randomly hits a site and continue to guess and
+generate pseudo-random URL s in an attempt to find pages that are not accessible by
+links. By doing this, they completely bring a site down to where it s not functional.
+b) Cuil Ranking Process: The Cuil system was able to index a large number of
+documents using web ranking and automatic spam detection. Cuil provides organized
+and relevant results based on the web page content analysis. Most of the search engines
+rank popular pages based on link analysis and traffic ranking, but Cuil finds the pages
+which match with search keyword, analyze the context of each page and the concepts
+38
+
+behind each query. During this analysis, keywords have different meanings in
+different contexts. It organizes similar search results with same meaning into groups
+and sorts them by category. Cuil analyzes the content of the web pages, find out pages
+which are most relevant to user query and then according to relevancy pages are
+ranked. The results are presented to the user grouped under different categories
+corresponding to the different contexts in which the keyword appears on the various
+pages [RGS09]. Cuil search engine was shut down in Sept. 2010 with later
+confirmations, the service has been ended. But before that we collected the results for
+our research work. Ranking terms preferred by Cuil are shown in table 3.8.
+Table 3.8: Ranking terms in Cuil
+Sr. No. Terms which influence ranking
+1 Keyword in domain
+2 Keyword in URL
+3 Number of outgoing links
+4 Number of advertisement on page
+5 Keyword in H , H and H header tag
+1 2 3
+6 Keyword in Title tag
+7 Keyword in meta description tag
+8 Keyword in Anchor text
+9 Page containing Ads by Google
+10 Keyword in body or paragraph
+3.5 Comparative Evaluation of Major Search Engines
+Web search engines are the most popular search tools among all on the internet.
+Millions of user accesses search engines to find information for various spheres of life
+such as current affairs, research, education, entertainment, sports and many more.
+The web has grown in such a way that it is not possible for a single search engine to
+crawl the entire web. Hence, many search engines are available over the internet such
+as Google, Yahoo, Ask, Bing, Gigablast etc. These search engines cover different
+39
+
+portions of the web to find the results in a database which are matched to the search
+query. These results are further filtered and rank according to relevancy and then
+return to the user. Each search engines offers a different set of results to the user. The
+differences in search results may be because of certain features of search engines like
+their crawling method, indexing process, ranking algorithms. It has become crucial
+that user should be aware about the reason behind the differences between the search
+engines in order to achieve a higher satisfaction. Thus, it is important to evaluate and
+compare search engine result in order to find out overlap and difference among the
+results. To evaluate it we need to find the answers of following questions.
+ Are the results between search engines common or not?
+ Does a ranking position for the same result differ?
+ What are reasons for difference in ranking positions?
+We find the answer of these questions by comparing the result of web search engines.
+Here we find the overlap between search engines. To initiate this task we have
+designed and developed the new interesting algorithm. This algorithm effectively
+finds the overlapping between search results and measure difference in ranking
+position between the common results. This algorithm will be extremely helpful for
+the search engine developers to develop effective search engine.
+We have applied this algorithm to the results of selected major 7 search engines for
+random 10 queries. More than 40,000 search results were collected. Selected seven
+major search engines are Google, Yahoo, Bing, Ask, Gigablast, About & Cuil.
+3.5.1 Methodology
+Major search engines which use their own database are selected for this work. Ten
+keyword queries from different areas are selected. These queries are submitted to the
+selected search engines. We collected all the search results and pass these results to
+our proposed algorithm for finding overlap and the ranking position of overlapping
+results. The goal of our research is to measure the overlapping and differences among
+ranking results across seven major web search engines.
+40
+
+3.5.1.1 Web Search Engines
+Major underlying search engines (Table 3.9) which use their own database were
+selected for study.
+Table 3.9: Selected Crawler-Based Search Engines
+Abbreviation Search Engine Search Engine Web URL
+SE-1 About http://www.About.com
+SE-2 Ask http://www.Ask.com
+SE-3 Bing http://www.msn.com
+SE-4 Cuil http://www.Cuil.com
+SE-5 Gigablast http://www.Gigablast.com
+SE-6 Google http://www.google.co.in
+SE-7 Yahoo http://www.Yahoo.com
+3.5.1.2 Queries or Keywords Search
+Ten keyword queries (table 3.10) from different areas are submitted to the selected
+seven most popular search engines (table 3.9) to see the comparative results obtained
+from the search engines for various types of web resources.
+Table 3.10: Selected queries from various regions
+Query Search Keyword Query Search Keyword
+Q1 Beauty Q6 Insurance
+Q2 3d tv Q7 iPod
+Q3 Deluxe room Q8 Pasta Pizza
+Q4 Graphic design Q9 PSP
+Q5 House plan Q10 Search engine optimization
+3.5.2 Data Collection
+To meet the purpose of this study, we have executed the set of queries in sequence on
+various search engines and a collected set of URL s from all the result pages. These
+URL s and their related web pages are stored in the database. A results page is the
+chuck of results presented by the search engine. The Web page is the web document
+located at the uniform resource locator presented by the web search engine in the
+41
+
+results page. Total seven files were created for each search engines for each query.
+The file contains the name of Search engine, the name of the query, ranking position
+of the search result and address of search result. Table 3.11 shows the total number of
+results collected for each query on each search engine.
+Table 3.11: Total number of search results found for each query
+Query(results in number)
+Search
+Engine
+Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Total
+SE-1 785 984 24 982 703 974 885 766 807 804 7714
+SE-2 199 200 198 197 200 201 198 202 198 196 1989
+SE-3 938 998 914 105 576 965 724 800 758 899 8577
+SE-4 231 246 167 239 240 204 235 244 240 239 2285
+SE-5 676 945 483 931 557 1000 657 556 641 923 7369
+SE-6 750 953 945 990 1002 706 806 786 823 619 8380
+SE-7 684 651 963 600 480 767 950 804 713 959 7571
+3.5.3 Proposed Algorithm to find overlap among retrieved results of major
+search engines
+We have designed and developed an algorithm which is used to verify if a particular
+URL from the result set of one search engine is overlapped with the URL from result
+set of other search engines for given query. When a URL for a query on a search
+engine matched with the URL for the same query on one or more other search engines
+result, a duplicate match is recorded for that query and overlap count increases. A
+statistical analysis is then performed on the overlapped result of all result search
+pages. For comparing results and finding overlap we have implemented our own
+developed algorithm in C language.
+42
+
+Proposed Algorithm to find overlap among search results with ranking position
+STEP 1 START
+STEP 2 READ NAME OF SEARCH_ENGINE1
+STEP 3 READ NAME OF SEARCH_ENGINE2
+STEP 4 OPEN FILE1 FOR SEARCH_ENGINE1
+STEP 5 OPEN FILE2 FOR SEARCH_ENGINE2
+STEP 6 REPEAT STEP 7 TO 19 WHILE( NOT END OF FILE1)
+STEP 7 DO
+STEP 8 READ QUERY1, RANK1, URL1
+STEP 9 OPEN FILE FOR SEARCH_ENGINE2
+STEP 10 REPEAT STEP 11 TO 18 WHILE( NOT END OF FILE2)
+STEP 11 DO
+STEP 12 READ QUERY2, RANK2, URL2
+STEP 13 IF (QUERY1=QUERY2)
+STEP 14 IF (URL1=URL2)
+STEP 15 BEGIN
+STEP 16 WRITE QUERY1, URL1, RANK1, RANK2
+STEP 17 END
+STEP 18 DONE
+STEP 19 DONE
+STEP 20 STOP
+3.5.4 Results and Discussion
+We implemented the algorithm in C language and collect the results. Table 3.12
+shows the number of overlap count between the search engines.
+43
+
+Table 3.12: Overlap between the search engine results
+Sr. Search No. of Sr. Search engines No. of Sr. Search engines No. of
+engines overlap No. overlap overlap
+No. No.
+1 G & Y 1045 37 Y & B & Gi 245 73 Y & B & A & Ab 0
+2 G & B 1182 38 Y & B & C 166 74 Y & A & Gi & C 62
+3 G & A 523 39 Y & B & Ab 0 75 Y & A & Gi & Ab 0
+4 G & Gi 991 40 Y & A & Gi 158 76 Y & A & C & Ab 0
+5 G & C 424 41 Y & A & C 96 77 Y & Gi & C & Ab 0
+6 G &Ab 15 42 Y & A & Ab 0 78 Y & B & Gi & C 92
+7 Y & B 831 43 Y & Gi & C 167 79 Y & B & Gi & Ab 0
+8 Y & A 346 44 Y & Gi & Ab 1 80 Y & B & C & Ab 0
+9 Y & Gi 691 45 Y & C & Ab 0 81 B & A & Gi & C 90
+10 Y & C 326 46 B & Gi & C 140 82 B & A & Gi & Ab 0
+11 Y & Ab 5 47 B & Gi & Ab 0 83 B & A & C & Ab 0
+12 B & A 383 48 B & C & Ab 0 84 B & Gi & C & Ab 0
+13 B & Gi 577 49 A & Gi & C 129 85 A & Gi & C & Ab 0
+14 B & C 300 50 A & Gi & Ab 1 86 G&Y&B&A&Gi 64
+15 B & Ab 0 51 A & C & Ab 0 87 G&Y&B&A&C 49
+16 A & Gi 475 52 Gi & C & Ab 0 88 G&Y&B&A&Ab 0
+17 A & C 213 53 G & Y & B & A 84 89 G&Y&B&Gi&C 87
+18 A & Ab 5 54 G & Y & B & Gi 167 90 G&Y&B&Gi&Ab 0
+19 Gi & C 417 55 G & Y & B & C 127 91 G&Y&B&C&Ab 0
+20 Gi &Ab 5 56 G & Y & B & Ab 0 92 G&Y&A&Gi&C 51
+21 C & Ab 0 57 G & Y & A & Gi 101 93 G&Y&A&Gi&Ab 0
+22 G & Y & B 453 58 G & Y & A & C 72 94 G&Y&A&C&Ab 0
+23 G & Y & A 200 59 G & Y & Gi & C 119 95 G&B&A&Gi&C 79
+24 G & Y & Gi 324 60 G & Y & Gi & Ab 1 96 G&B&A&Gi&Ab 0
+25 G & Y & C 189 61 G & Y & C & Ab 0 97 G&B&A&C&Ab 0
+26 G & Y & Ab 2 62 G & B & A & Gi 166 98 G&A&Gi&C&Ab 0
+27 G & B & A 252 63 G & B & A & C 105 99 Y&B&A&Gi&C 45
+28 G & B & Gi 437 64 G & B & A & Ab 0 100 Y&B&A&Gi&Ab 0
+29 G & B & C 229 65 G & B & Gi & C 156 101 Y&A&Gi&C&Ab 0
+30 G & B & Ab 0 66 G & B & C & Ab 0 102 B&A&Gi&C&Ab 0
+31 G & A & Gi 246 67 G & A & Gi & C 99 103 G&Y&B&A&Gi&C 33
+32 G & A & C 163 68 G & A & Gi & Ab 1 104 G&Y&B&A&Gi&Ab 0
+33 G & Gi &C 231 69 G & A & C & Ab 0 105 G&Y&B&A&C&Ab 0
+34 G & Gi&Ab 2 70 G & Gi & C & Ab 0 106 G&Y&B&Gi&C&Ab 0
+35 G & C & Ab 0 71 Y & B & A & Gi 89 107 G&Y&A&Gi&C&Ab 0
+36 Y & B & A 174 72 Y & B & A & C 67 108 G&B&A&Gi&C&Ab 0
+109 G&Y&B&A&Gi&C&Ab 0
+44
+
+In table 3.12 , G represents Google, Y represent Yahoo, B represent Bing, A 
+represent Ask, C represent Cuil, Gi represent Gigablast and Ab represent About
+search engine. From table 3.12 we observed that overlap between the web searching
+results of search engines decreases with increase in a number of the search engine.
+We see the graphical representation of sample results which shows overlap between
+each search engines in fig. 3.2.
+Overlap among search engines
+1400
+s 1200
+t
+lu
+1000
+s
+e
+r
+f
+800
+o
+r 600
+e
+b
+m 400
+u
+N 200
+0
+Y
+& G
+iG
+& G
+B
+& Y
+C
+& Y
+iG
+& B
+C
+& A
+b
+A & iG
+iG
+& Y & G
+A
+& B & G
+iG
+& A & G
+b
+A & iG & G
+iG
+& A & Y
+b
+A & iG & Y
+b
+A & C & Y
+b
+A & iG & A
+C
+& iG & B &
+G
+A
+& B & Y &
+G
+b
+A & B & Y &
+G
+C
+& iG & Y &
+G
+C
+& A & B &
+Y
+C
+& iG & A &
+B
+C
+& iG & B & Y &
+G
+C
+& iG & A & B &
+Y &
+G
+Search Engines
+Fig. 3.2 : Overlap between search engines
+Fig. 3.2 shows that the overlapping results between search engine Google and Bing
+are highest. The second highest match between the results of search engines is
+between Google and Yahoo. It also shows that there is very low overlapping between
+the results of About search engine with any other search engine. We observed that
+overlapping results decreases with increase in number of search engines.
+Summary of overlapping results is shown in table 3.13 and from fig. 3.3 we observed
+that overlap between two search engine is 2.82%, overlap between three search
+engines is 0.57%, overlap between four search engines is 0.16%, overlap between five
+search engines is very low 0.06%, overlap between six search engines is very much
+low 0.0013% and there is no common result between selected seven search engines.
+45
+
+Table 3.13 : Overlap among search engines
+Number of Engines % of overlap
+3.00%
+Two Engines
+Two Engines 2.82%
+2.50%
+Three Engines 0.5726% 2.00% Three
+Engines
+1.50%
+Four Engines 0.1666% Four Engines
+1.00%
+Five Engines 0.06% 0.50% Five Engines
+0.00%
+Six Engines 0.0013%
+% of overlap
+Seven Engines 0% Figure 3.3: Overlap among search engines in
+percentage
+Fig. 3.4 shows the number of results overlap in different six search engines and
+overlap among all seven search engines. Overlap among seven search engines is zero.
+Means there is not a single website common among all search engines result. Even
+only 33 results are common among Google, Yahoo, Bing, Ask, Gigablast and Cuil.
+But not a single result appeared common between search engine About and all other
+search engine. About search engine returns all results of About domain name only.
+35
+30 G&Y&B&A&Gi&C
+G&Y&B&A&Gi&Ab
+25
+G&Y&B&A&C&Ab
+20
+G&Y&B&Gi&C&Ab
+15
+G&Y&A&Gi&C&Ab
+10
+G&B&A&Gi&C&Ab
+5 G&Y&B&A&Gi&C&Ab
+0
+Figure 3.4: Overlap among six search engines
+Fig. 3.5 shows the number of results overlapped among any four search engines. 167
+sites overlapped between search engines Google, Yahoo, Bing and Gigablast. It is a
+maximum number of sites overlapped. The second highest overlap between search
+engines Google, Yahoo, Ask and Gigablast with 166 sites. While no common results
+between search engines Google, Yahoo, Bing and About. Same for Google, Yahoo,
+46
+
+Cuil and About and again not a single website common between results of Google,
+Bing Ask and About.
+G & Y & B & A
+180
+G & Y & B & Gi
+160
+G & Y & B & C
+140
+G & Y & B & Ab
+120
+G & Y & A & Gi
+100
+G & Y & A & C
+80
+G & Y & Gi & C
+60
+G & Y & Gi & Ab
+40
+G & Y & C & Ab
+20
+G & B & A & Gi
+0
+G & B & A & C
+Figure 3.5: Overlap among four search engines
+Fig. 3.6 shows the number of results overlapped among selected three search engines.
+Google , Yahoo and Bing returns maximum common results with number 453. Also
+there are 437 results are common between Google , Bing and Gigablast. But no results
+are common between About and other search engines.
+500 G & Y & B
+450 G & Y & A
+400 G & Y & Gi
+350
+G & Y & C
+300
+G & Y & Ab
+250
+G & B & A
+200
+G & B & Gi
+150
+100 G & B & C
+50 G & B & Ab
+0 G & A & Gi
+Figure 3.6: Overlap among three search engines
+Fig. 3.7 shows the number of results overlapped among two search engines. Highest
+number of results common between Google and Bing are 1182. The number of
+47
+
+results common between Google and Yahoo are 1045. Very few results are common
+between search engine About and any other search engine.
+G & Y
+1400
+G & B
+G & A
+G & Gi
+1200
+G & C
+G & Ab
+1000 Y & B
+Y & A
+Y & Gi
+800
+Y & C
+Y & Ab
+B & A
+600
+B & Gi
+B & C
+400 B & Ab
+A & Gi
+A & C
+200 A & Ab
+Gi & C
+Gi & Ab
+0
+C & Ab
+Figure 3.7: Overlap among two search engines
+We match the results of each search engine with results of selected other search
+engines. Google is the most popular search engine among all. So we considered
+Google as representative and here we show some sample results of Google. Table
+3.14 shows some sample overlapped results of Google search engine with results of
+other search engine for query beauty . As an example, the site www.bwcindia.org
+appeared at top location 14 in Google search result while it occurs far below at
+position 563 in search results of Yahoo. Also, site www.sephora.com appeared far
+below at location 680 in Google while the same site appeared at location 11 in Ask
+search result.
+From table 3.14 it is clear that there is wide variation in the ranking position of same
+website in results of different search engines. This shows ranking criteria for the
+website is different for a different search engine.
+48
+
+Table 3.14: Comparative Evaluation of ranking of search results for query beauty 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+en.wikipedia.org
+1 - - 1 2 2 47
+www.webindia123.com
+2 - - 37 - - 22
+www.indiaparenting.com
+3 - - 17 134 - 2
+www.youtube.com
+4 - 15 191 - 8 248
+www.beautytipshub.com
+5 - - 85 106 - -
+beauty.ivillage.com
+8 - - 4 98 29 11
+www.mag4you.com
+12 - - - - 754 752
+www.cssbeauty.com
+13 - - 22 61 - 443
+www.bwcindia.org
+14 - - - - - 563
+www.sURLalunefairytales.com
+213 - 46 694 8 - -
+health-
+220 - - - - - 16 beauty.exportersindia.com
+www.blogcatalog.com
+237 - 17 - - - -
+beauty.glam.com
+240 - - 18 - 600 53
+www.teenvogue.com
+342 - - 19 198 242 118
+vimeo.com
+412 - - - - 19 -
+www.globalbeauties.com
+480 - - - 11 - -
+beauty.tips.net
+489 - - 11 - - -
+www.tmz.com
+552 - 12 710 - - 238
+www.metacafe.com
+572 - - - - - 10
+www.gardendigest.com
+601 - 33 16 - - -
+www.idiva.com
+644 - - - - - 68
+www.stylelist.com
+652 - - 28 55 383 350
+www.ivillage.com
+670 - 185 - 28 141 480
+www.sephora.com
+680 - 11 - 40 533 77
+www.handbag.com
+684 - - 23 22 613 251
+www.chanel.com
+686 - - 16 - - -
+thebeautybrains.com
+807 - - 551 13 - 885
+www.beautybrands.com
+808 - 144 113 19 - 465
+www.pitt.edu
+901 - - - 10 - -
+49
+
+Table 3.15 shows some sample results of Google search engine for query 3d tv .
+Table contains results of overlapping in different search engines. As an example, the
+site www.3dtv-research.org appeared at top location 2nd in Google search result while
+it occurred far below at position 763th in search results of Gigablast. Also, site
+www.variety.com appeared far below at location 614th in Google while the same site
+appeared at location 4th in Bing search result. This shows that ranking criteria for the
+different search engine are different.
+Table 3.15: Comparative Evaluation of ranking of search results for query 3d tv 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+en.wikipedia.org
+1 - - 1 97 517 1
+www.3dtv-research.org
+2 - 26 - - 763 243
+www.3dmagic.com
+3 - 460 - - 44 169
+www.televisionbroadcast.com
+4 - - 801 - 641 619
+www.youtube.com
+5 - 2 23 231 2 129
+tech2.in.com
+8 - - - - - 229
+www.thinkdigit.com
+9 -- - 16 - 184 5
+news.cnet.com
+11 - - - 228 - 15
+www.pcworld.com
+12 - 12 500 204 500 65
+www.3dtvscreen.com
+14 - 157 - 19 28 118
+www.wired.com
+15 - 10 57 - - 155
+www.digitaltrends.com
+16 - - 81 - - 608
+www.merl.com
+22 - 25 18 24 10 59
+gizmodo.com
+23 - - 253 77 31 19
+mashable.com
+24 - - 205 - - 7
+www.engadget.com
+26 - 5 140 1 24 -
+www.tv.com
+547 - 17 - - 127 -
+www.t3.com
+603 - - 40 10 22 115
+www.variety.com
+614 - - 4 - 542 150
+www.bbcfocusmagazine.com
+635 - - 620 65 9 289
+www.tv.About.com
+658 1 - - - - 85
+www.reghardware.co.uk
+693 - 100 509 9 98 87
+www.lcdtvreviews.org.uk
+709 - - 7 - 101 -
+www.hometheater.About.com
+774 2 - - - - -
+50
+
+Table 3.16 shows some sample results of Google search engine for query deluxe
+room . The table contains results of overlapping in different search engines. As an
+example, the site www.indiamart.com appeared at top location 3rd in Google search
+result while it occurred far below at position 320 in search results of Yahoo. Also, site
+www.ehotel.de appeared far below at location 706 in Google while the same site
+appeared at location 4th in Cuil search result. This shows that ranking criteria for the
+different search engine are different.
+Table 3.16: Comparative Evaluation of ranking of search results for query deluxe room 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+www.sunvalley.com
+2 - - 32 - - -
+www.indiamart.com
+3 - - - - - 320
+www.europehotelstart.com
+4 - 4 - 62 - -
+www.keioplaza.com
+5 - 9 123 - - 4
+www.mumbaimirchi.com
+7 - - - 112 - -
+www.hotelclassicholidays.com
+8 - - - 20 - -
+www.alibaba.com
+9 - 3 - - 768 235
+bpservis.net
+10 - 1 - - - -
+www.hotelvajra.com
+11 - 12 - - 416 239
+hotels.justdial.com
+14 - - - 60 - -
+www.imperialhotels.com
+16 - 13 880 - - 159
+travel.groovenet.ph
+18 - - - - 251 -
+wiki.answers.com
+19 - 10 - - - -
+www.silkhotel.com
+20 - - - - - 16
+www.roomsdeluxe.com
+21 - - 374 - - -
+www.travelmasti.com
+23 - 46 - 183 - 217
+www.motoroads.com
+24 - - - 177 - 949
+www.jupiterinternationalhotel.com
+25 - - - 121 - 685
+www.indiahotelreview.com
+148 - 26 - 2 - 45
+www.hotelclarkindia.com
+181 - - 4 - - 143
+www.lekvilla.com
+335 - - - - - 11
+www.villa-grande.com
+358 - - - - 9 -
+www.wotif.com
+363 175 - - - 3 262
+www.fujiguesthouse.com
+449 - 124 - 17 310 -
+www.kotiresort.net
+695 - - - - - 9
+www.ehotel.de
+706 - - - 4 21 -
+51
+
+Table 3.17 shows some sample results of Google search engine for query graphic
+design . The table contained results of overlapping in different search engines. As an
+example, the site www.designpresentation.net appeared at top location 3, site
+www.krishnadasan.com at location 6 and www.designinindia.net at location 7th in
+Google search result while these occurred far below at position 649, 895 and 903 in
+search results of Bing resp. This shows that ranking positions of search results for
+same query is different in the different search engine.
+Table 3.17: Comparative Evaluation of ranking of search results for query graphic design 
+URL
+Google About Ask Bing Cuil Gigablast Yahoo
+www.designpresentation.net
+3 - - 649 - - -
+www.youtube.com
+4 - - 11 - - -
+www.krishnadasan.com
+6 - - 895 - - -
+www.designinindia.net
+7 - - 903 - - -
+www.graphic-design.com
+10 - 2 9 2 892 -
+www.design2kill.com
+11 - - - - 86 -
+www.freewarefiles.com
+12 - 4 18 - - -
+www.graphicdesignforum.com
+13 - 15 95 - - -
+www.graphicdesignblog.co.uk
+16 - - 134 - - -
+www.cyphondesign.com
+18 - - - - 716 -
+www.graphicdesign.com
+23 - - 969 - - -
+www.visualsindia.com
+26 - - - - 263 -
+www.designscopia.com
+42 - - - - - 422
+www.corel.com
+47 - - - - - 463
+www.southjerseygraphics.com
+162 - 122 - - 6 -
+www.kare.com
+167 - - - 10 362 -
+www.freelancedesigners.com
+254 - 14 173 - - -
+www.gatewaymultimedia.net
+255 - - - - 14 -
+www.sessions.edu
+317 - - 423 16 92 -
+www.softpro.com
+668 - - - - 21 -
+From table 3.17 it is clear that there is wide variation in the ranking position of same
+website in results of different search engines. This shows ranking criteria for the
+website is different for a different search engine.
+52
+
+Table 3.18 shows some sample results of Google search engine for query house
+plan . Table contains results of overlapping in different search engines. As an
+example, the site www.houseplanstop.com appeared at top location 4th but same site
+appeared at location 230 in Bing and www.houseplanarchitect.com at location 7th in
+Google search result while it occurred far below at position 883 in search results of
+Gigablast. Also, site www.reuters.com appeared far below at location 463 in search
+results of Google while the same site appeared at location 12th in Cuil search result.
+Site www.architecture.about.com appeared at location 166 in Google while same site
+found at location 1st in About. This shows that ranking positions of search results for
+same query is different in the different search engine.
+Table 3.18: Comparative Evaluation of ranking of search results for query house plan 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+1 - 1 1 2 42 - www.houseplans.com
+2 - 2 4 50 12 - www.globalhouseplans.com
+3 - 8 10 115 2 - www.architecturaldesigns.com
+4 - - 230 - 98 - www.houseplanstop.com
+5 - 5 - 51 1 - www.designconnection.com
+7 - - 72 - 883 - www.houseplanarchitect.com
+8 - - 113 - - - www.dreamhousearchitecture.com
+9 - - 48 59 96 - www.houseplangallery.com
+10 - 189 3 - 32 - www.planhouse.com
+11 - 20 11 93 7 - www.homeplaninfo.com
+12 - 4 12 65 4 - www.theplancollection.com
+13 - 41 63 - 9 - www.houseplansconnection.com
+15 - 27 49 167 449 - www.ahmanndesign.com
+16 - 34 - - 10 - www.houseplanz.com
+18 - - 46 - 5 - www.houseplansbylarryjames.com
+20 - - 291 - 835 - www.ultimateplans.com
+22 - 25 103 - 433 - www.drummondhouseplans.com
+153 - - - 9 - - www.jpelaarchitect.com
+166 1 - - - - - www.architecture.About.com
+192 - - 9 - 40 - www.builderhouseplans.com
+230 - - 259 - 16 - www.archivaldesigns.com
+231 - 91 - - 8 - www.hpadesign.com
+290 - - - - 15 - www.planethouseplans.com
+423 - - 19 - 72 - www.esmallhouseplans.com
+463 - - - 12 - - www.reuters.com
+53
+
+Table 3.19 shows some sample results of Google search engine for query insurance .
+The table contains results of overlapping in different search engines. As an example,
+the site www.licindia.com appeared at top location 2nd in Google search result while it
+occurs far below at position 249 in search results of Bing. Also, site
+www.statefarm.com appeared far below at location 283 in Google while the same site
+appeared at location 6th in Cuil and at location 5th in Bing search result. Website
+www.insurance.lawyers.com appeared at location 956 while same site found at top
+location 4th in Bing. This shows that ranking positions of search results for same
+query is different in the different search engine. Website
+www.businessinsure.About.com appeared at location 203 and Website
+www.careerplanning. About.com at location 821 in Google search result while these
+site get ranking at 1st position and 8th position resp. in results of About search engine.
+This shows that About gives preference to the sites containing domain name About.
+Table 3.19: Comparative Evaluation of ranking of search results for query insurance 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+www.licindia.com
+2 - - 249 - - -
+en.wikipedia.org
+4 - - 1 1 2 6
+www.uiic.co.in
+11 - - 47 - - -
+www.reliancelife.com
+28 - - 293 - - -
+www.wikinvest.com
+32 - - 114 - 405 -
+in.finance.Yahoo.com
+34 - - 173 - - -
+www.tata-aig-life.com
+53 - - - 156 - -
+esic.nic.in
+56 - - - - - 675
+wealth.moneycontrol.com
+63 - - 981 - - -
+finance.Yahoo.com
+67 - - 5 219 48 59
+sify.com
+145 - - 20 - - -
+www.businessinsure.About.com
+203 1 - - - - -
+www.statefarm.com
+283 - - 157 6 5 -
+legal-
+597 - - 3 - - 852 dictionary.thefreedictionary.com
+www.progressive.com
+675 - - 136 25 8 -
+www.thehartford.com
+762 - - 564 - 18 -
+www.careerplanning.About.com
+821 8 - - - - -
+www.theaa.com
+948 - 253 597 47 127 -
+insurance.lawyers.com
+956 - - 4 - - -
+54
+
+Table 3.20 shows some sample results of Google for query iPod . The table contains
+results of overlapping in different search engines. The site www.twitter.com appeared
+at top location 8th in Google search result while it found far below at position 440 in
+search results of Bing. Also, site www.amazon.com appeared far below at location
+332 in Google while the same site appeared at location 9th in Ask search result. Also
+site store.apple.com appeared at location 409 in Google while same site appear far
+above at location 7th in Yahoo. This shows that ranking positions of search results for
+same query is different in the different search engine.
+Table 3.20: Comparative Evaluation of ranking of search results for query iPod 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+5 - 1 1 2 2 2 www.apple.com
+8 - - 440 - - - twitter.com
+10 - - - - - 3 www.apple.co.in
+11 - 3 2 1 4 10 en.wikipedia.org
+19 - 6 4 - 17 13 www.cnet.com
+20 - - 13 68 11 6 www.ilounge.com
+23 - - 381 341 909 - www.reganam.com
+50 - 10 38 22 111 203 www.macworld.com
+52 - - 134 16 - 600 www.ipodhistory.com
+55 - - 723 - - 17 www.infibeam.com
+58 - - 7 141 131 5 www.answers.com
+63 - - 851 - 8 - technorati.com
+65 - - 6 - - 672 uncyclopedia.wikia.com
+95 - 13 250 - 28 - ipodlinux.org
+102 - - 175 7 470 211 www.iskin.com
+105 - - 385 17 460 172 www.xilisoft.com
+122 - 56 - 18 31 - www.ephpod.com
+176 - 8 43 41 339 - gizmodo.com
+199 1 - 15 81 8 - ipod.About.com
+207 - - - 12 - 799 www.bootstrapdevelopment.com
+278 - - 273 - - 15 www.techshout.com
+298 - 60 233 11 35 417 www.ipodbatteryfaq.com
+307 - 27 470 14 - - ipodlinux.sourceforge.net
+314 - - - - 9 - www.macrumors.com
+332 - 9 18 - 113 25 www.amazon.com
+brainstormtech.blogs.fortune.
+354 - - 19 - 239 738 cnn.com
+409 - 11 22 74 37 7 store.apple.com
+55
+
+Table 3.21 shows some sample results of Google for query pasta pizza . The table
+contains results of overlapping in different search engines. As an example, the site
+www.youtube.com appeared at top location 4th in Google search result while it found
+far below at position 270 in search results of Bing. Also, site www.pizzahut.com
+appeared far below at location 276 in Google while the same site appeared at location
+11th in Yahoo search result. This shows that ranking positions of search results for
+same query is different in the different search engine.
+Table 3.21: Comparative Evaluation of ranking of search results for query pasta pizza 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+2 - - - - - 129 hindustantimes.com
+4 - - 270 - 196 50 www.youtube.com
+5 - - - - - 513 in.movies.Yahoo.com
+6 - 98 19 - - 454 www.pastarecipespizzarecipes.com
+13 - 30 13 - - 40 www.ilovepasta.org
+16 - - - - 846 - www.movietalkies.com
+17 - - 102 - - - www.brickhousepizzandpasta.com
+21 - - - - - 158 www.maspizzapasta.com
+23 - - - - 588 - www.phoenix.About.com
+29 - - 465 - - 980 www.dublintourist.com
+54 - 2 450 16 - 543 www.bigoven.com
+57 - 13 506 147 - - www.foodnetwork.com
+92 - 16 690 230 2 26 www.anthonyspizzaandpasta.com
+111 - 17 - 135 - 4 www.pizzapastanj.com
+120 - - - - 15 - www.freeessays123.com
+124 - - 654 - 13 45 www.romiospizza.com
+149 - 3 93 - 4 8 www.amecipizzaandpasta.com
+157 - 4 6 128 353 2 www.pizzanpasta.com
+165 - 9 128 125 - - www.mammamiapastapizza.com
+172 - 5 98 - 167 15 www.melospizzapasta.com
+178 - - - - - 10 pugspasta.com
+191 - 8 5 157 325 198 www.pomodoropastapizza.com
+208 - - - 15 - 14 www.sonnys.com
+211 - - 89 - - 5 www.romapizzaandpasta.com
+260 - 50 57 13 28 67 www.yelp.com
+276 - - 252 163 339 11 www.pizzahut.com
+354 - 15 - 46 338 - www.amantepizzaandpasta.com
+56
+
+Table 3.22 shows some sample results of Google for query PSP . Table contains
+results of overlapping in different search engines. As an example, the site
+www.sony.co.in appeared at top location 5th in Google search result while it occurred
+far below at position 195 in search results of Bing. Site www.sei.cmu.edu appeared at
+position 14th in Google and found at far below location 758 in Bing and 438 in Yahoo.
+Also site pspgametrailers.com appeared far below at location 248 in Google while the
+same site appeared at location 5th in Bing search result. This shows that ranking
+positions of search results for same query is different in the different search engine.
+Table 3.22: Comparative Evaluation of ranking of search results for query PSP 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+1 - - 3 1 8 1 en.wikipedia.org
+2 - 1 1 34 3 3 www.us.playstation.com
+4 - 11 6 2 12 9 www.gamespot.com
+5 - - 195 - - 93 www.sony.co.in
+6 - - - - - 65 www.gameguru.in
+7 - - 194 - - 10 in.playstation.com
+9 - 14 4 26 23 7 psp.ign.com
+11 - - 11 167 78 147 www.youtube.com
+12 - 16 - - - - www.pspupdates.qj.net
+13 - 2 24 3 21 8 www.psp-hacks.com
+14 - - 758 - 11 438 www.sei.cmu.edu
+16 - 41 211 - 24 44 www.mininova.org
+17 - 116 96 - 594 - playstation.joystiq.com
+18 - - 344 - - 14 www.qj.net
+19 - - - - - 966 www.dynamicpsp.com
+20 - 15 34 - 934 55 reviews.cnet.com
+22 - 9 7 39 434 4 uk.playstation.com
+23 - - 855 - - - gallery.mobile9.com
+115 - - 18 5 480 155 www.gamepro.com
+118 - 8 - - - 456 www.jumbo-psp.com
+153 - 3 875 4 133 - www.pspevents.com
+167 - 26 494 7 289 17 www.cheatcc.com
+170 - - 521 - 5 159 www.1up.com
+178 - 20 51 97 104 - gizmodo.com
+208 - 97 423 19 - 166 www.maxconsole.net
+228 1 - - - - - www.psp.About.com
+232 - 18 386 - - 189 finance.Yahoo.com
+248 - - 5 - - 75 psp.gametrailers.com
+57
+
+Table 3.23 shows some sample results of Google search engine for query Search
+Engine Optimization . The table contains results of overlapping in different search
+engines. As an example, the site www.softsolutionsindia.net appeared at top location
+3rd in Google search result while it occurred far below at position 344 in Bing and 396
+in search results of Gigablast. Also, site www.forums.digitalpoint.com appeared far
+below at location 640 in Google while the same site appeared at location 8th in Cuil
+search result. This shows that ranking criteria for the different search engine are
+different.
+Table 3.23: Comparative Evaluation of ranking of search results for query Search Engine
+Optimization 
+Google About Ask Bing Cuil Gigablast Yahoo URL
+1 - - 1 1 3 65 en.wikipedia.org
+2 - 8 5 2 1 - www.google.com
+3 - - 344 - 396 6 www.softsolutionsindia.net
+4 - - - 188 100 21 www.clearpathtechnology.com
+5 - 30 - 366 - - www.internetmarketingwebsites.com
+6 - 1 3 40 5 25 www.seochat.com
+7 - 9 59 15 - 238 www.addme.com
+8 - - - - 63 23 www.ebrandz.com
+9 - 97 772 - 465 - www.addpro.com
+11 - 2 149 72 7 177 www.bruceclay.com
+14 - 16 107 11 - 184 www.submitawebsite.com
+17 - - 21 3 479 2 www.searchengine-optimization.net
+18 - - 977 - - - www.webpublicitee.com
+20 - - 4 - 192 313 www.topranker.in
+114 - - 10 - - - www.toprankmarketing.com
+119 - - - - 12 - www.iis.net
+125 - - - 6 310 - www.submitcorner.com
+www.searchengine-optimization-
+148 - - - - - 14 guru.com
+160 - 28 - 5 - - www.seoconsultants.com
+189 - 55 846 - 17 - www.problogger.net
+192 - 6 - - 215 290 www.scrubtheweb.com
+213 1 18 - - 195 - www.websearch.About.com
+215 - 3 - 206 191 - www.searchengineguide.com
+317 - 14 19 48 4 208 www.submitexpress.com
+431 2 - - - - 244 www.webdesign.About.com
+541 - - - 20 - - www.cre8asiteforums.com
+591 - - 13 - 65 - www.abalone.ca
+640 - - 325 8 - - forums.digitalpoint.com
+58
+
+From the all results we conclude the following:
+ Very few websites are common among all search engines.
+ Overlapping among different search engines is very low[PP11].
+ The ranking positions of results overlapping among search engines differ a
+lot from each other.
+ Pages which are appeared on top position in results of one search engine
+occur far below in result of other search engine.
+The results of study highlight the following facts:
+ The Major search engines rarely agree on which results to return on top
+position for any given query.
+ Different web search engines may use different methods to find and rank
+web information on top results.
+ Each search engine measures relevancy using its own algorithm. Therefore,
+given the same set of resources and the same input search criteria, each
+search engine will produce a different set of results. This is because the
+results are ordered by relevancy, and each search engine calculates relevancy
+differently.
+From these we have to study in more detail and find out answers to following
+questions:
+ Why the top ranking results ranking varies a lot in different search engines?
+ Why some results get top 10 ranking in one search engine and appeared far
+below in some other search engine?
+ Are the results with top 10-20 ranking deserving?
+ Are the results relevant to given query?
+We find the answer of these questions by studying the top twenty search results of
+each search engine because average users are interested in first 20 search engine result
+page. We also study website promotion techniques. Today search engine optimizer
+promise website owner to place website on top position. To place the website on top
+position web optimizers use different website promotion techniques. Our next work is
+to study different website promotion techniques in detail.
+59
+
+3.6 Website Promotion Techniques
+In today s era, mostly the business work is based on internet environment instead of
+traditional selling. The internet has become a new approach of the business area. The
+explosion in the designing of websites to reach maximum people by business sectors
+has been tremendously increased in last few years. Companies try to reach fast and
+efficiently with direct marketing method [Kav01]. They try to introduce and sell their
+products by introducing the products on websites. Such websites may belong to the
+business, educational institutions, entertainment, or even individuals who wish to
+reach the largest possible audience or to have hits or traffic . If a website developer
+designs a website and would like to draw more traffic to this established site, he may
+hire advertisers. The advertiser will need to promote it in order to draw visitors and
+generate revenue. Website promotion is one of the keys for creating a profit producing
+website. Promoting a website is a major task in website development. There are a
+number of ways to promote the website and increase traffic. Website developers and
+bloggers can make links that point to their site to increase the page rank. Links are the
+currency of the web, affiliate programs and banner ads could be seen as establishing
+an exchange market [Wal05]. Business sites could use spamming links to their
+website in guest books, web logs, or online discussion board or have affiliate sites to
+direct traffic on a pay per sale (or pay per click) rate. Besides this people use search
+engines as much as surfing the web to search information on the internet [LG99]. So
+promoting the website in search engine result through search engine optimization
+techniques is the most effective way. SEO is least costly and most effective way to
+reach many people. The following section discusses few of various such website
+promotion activities.
+3.6.1 Banner Advertisements
+Most of the companies make online business by designing their website. Banner
+advertising is a popular method to drive traffic to the website. It s a good way to reach
+potential customers and bring them directly to visit the website with very low
+investment. Advertising banners are displayed on a web page with a rectangular
+shape. By clicking the banner, advertiser s web page or other web page displays
+where the user can purchase product or service. Website owners get revenue every
+time somebody clicks on the advertisement. The effectiveness of banner
+60
+
+advertisement has been measured with its click-through-rate. Some form of paid ads
+is important sometimes to grow business since paid ads motivate others to spread their
+marketing message to their own networks of visitors and customers. Out of all tested
+group static square (SqS) banner ad outperformed the others. It showed the best click-
+through-rate 0.47%, which would drive the most traffic to the website and engage the
+users viewing the ads most [Kun13].
+3.6.2 Affiliate Marketing
+In online or offline business, marketing and sales are keys to the success of any
+business. In the offline world, business just can't make money without a good sales
+team. In online business, an affiliate is a website that presents links to its visitors. For
+example, when posting a book to a blog or discussion forum, an affiliate could offer a
+link Amazon to facilitate readers purchases [GEB14]. Basically, business affiliates
+send visitors to their website by placing a banner advertisement, small graphic or
+ordinary text at their site, which links to owner site. If someone clicks on the link and
+buys a product or service from owner site or signs up for something, the affiliates get
+paid a commission. Three types of affiliate programs are:
+Pay-Per-Click(PPC) program is if someone clicks a link, advertiser pay their affiliate
+a small fee. They pay commissions even if visitors never make any purchases. PPC
+Marketing is an internet advertising activity. Here relevant ads linking to web relevant
+pages are served to searchers who have keyed in specific keywords in an effort to find
+relevant and useful information [Mae09].
+Pay-Per-Action (PPA) is if specified action performed like an impression, click, sale
+or submit a form for contact request, newsletter sign up or registration then the
+advertiser pays for each action.
+Pay-Per-Call is if viewer performed an action like made a telephone call then rate
+paid by advertiser for a number of telephone calls. Among several online advertising
+models, such as pay-per-action, pay-per-call, pay-per-click, etc, the pay-per-click
+model is the most popular one. Online advertisers bid on keywords of search engines
+or ad links of online publishers such that their target links can have more chance to be
+visited by end users [ZG08].
+61
+
+Pay-Per-Lead program is advertiser ask visitors to do something, sign up for their
+newsletters, download a trial version of software, a request for a quote, advertisers
+affiliates are paid for each lead they send to business.
+The Pay-per-sale program is by far the most popular type of affiliate program.
+Basically, advertiser offer affiliates a portion of the profits on everything that is sold.
+3.6.3 Opt-in list
+Inviting members to join the list creates a regular Opt-In List. Members sign up using
+web-forms and other means and enter their email address during the signup process.
+Websites do not make many sales. Email follow-up makes sales. So to make money
+on the Internet business, advertisers build their own opt-in list. Opt-in e-mails are only
+sent to people who specifically request them.Inviting members to join the list creates
+a regular Opt-In List. Members sign up using web-forms and other means, and enter
+their email address during the signup process. Opt-in list is targeted and carry
+information about specific topics or promotions through analysis of user interest.
+Typical opt-in list contains newsletters, product information or special offers. This
+way advertiser can build relationship and creditability with thousands of potential
+customers all over the world and promote website
+3.6.4 Search Engine Optimization
+Surfing using a search engine is a daily activity of people when they use the internet.
+Promoting a website through a search engine is very profitable. To rank high in
+popular search engine result become crucial. There are some reasons like
+ Users rarely see after the first or second page of search results [SJ04].
+ There is the tendency of the user that they look at search result which can be
+seen without scrolling [Sin04].
+ Even users were likely to trust and click top results return by Google,
+regardless of relevance to information they are looking for [Mic10].
+ According to the statistical survey in 2013, 99% of user share only tried the
+first page of search engine result page [Sta15].
+ Even only the first three to five links are clicked by the user [JGPHG05].
+ Driving traffic to a website make the difference between commercial success
+and failure.
+62
+
+If website gets a place in top search results it should have high chances of visited
+more. More visitors mean more business gain because websites contain
+advertisements, if visitor clicks on advertise, they charge advertiser and earn money.
+Sometimes website designer aim is to distribute malicious software on visitor s
+computer. They hack visitor s password, financial information, net banking details
+etc. To attract more visitors to website and generate revenue, the website owners find
+out ways to promote their website in top search result pages. High placement of the
+website in search engine result is one of the strongest contributions to website's
+success. Search Engine Optimization is to complete this task.
+SEO is the process which improves the number of visitors to a website from search
+engines via natural search results by improving ranking [RK13]. SEO is more
+beneficial for website design to improve search engine ranking [CL13]. Search engine
+optimizers use some techniques called search engine optimization techniques for
+manipulating the ranking of search results. Business information can be published
+quickly on search engine result with high ranking by using SEO technologies
+[Yun10]. SEO is very important for web-based companies. They improve results
+ranking in search engines natural listing and attract more online visitors to the website
+and finally improve marketing capability of the website. Use of right strategies, right
+tools, and powerful techniques enhance the number of visitors to the website by
+placing the website in top search results. Search engine optimizers use different SEO
+techniques at the time of designing the website to improve the ranking position.
+Without SEO, many websites remains invisible to search engines [INf15].
+Search engine optimizers promise to help commercial websites to achieve a high
+ranking in the result pages to queries relevant to a website business and thus get high
+traffic by web surfers [FMN04]. SEO techniques help the web designer to promote
+their site and improve the position in search engine natural listing [KV10]. The main
+objective of SEO engineers is to make their websites appear preferentially in the
+results and attract more visitors [WLZ11]. SEO is cost -effective process and effective
+website promotion technique among all [PP15a] SEO can be preferred rather than
+Internet advertisement because of its lower cost [NU10].
+Therefore, inclusion in the first search engine result page has a clear economic
+incentive due to an increase in website traffic. To achieve this goal the website
+63
+
+owners try to manipulate the ranking of search engine. This manipulation can be done
+with the addition of irrelevant content on a page, excessive and undeserved addition
+of links, redirection, cloaking, click fraud, and manipulating contents of tags.
+Due to all these reasons, SEO engineers finding creative ways to influence search
+rankings, either by using unethical (black hat SEO) or ethical (white hat SEO) tactics.
+Ethical techniques or white-hat SEO techniques improve the ranking of a deserving
+site and provide benefit to the user. But unethical or black-hat SEO techniques
+mislead search engine and push the undeserving site to top search engine result page.
+Such sites do not benefit the user but lead to the problem of web spam. The following
+section explains white-hat SEO and black-hat SEO techniques in detail.
+3.6.4.1 White-hat SEO
+White hat SEO techniques are ethical which follows search engine s rules and
+policies. White hat SEO search engine ranking results in such a way that search
+engine don t punish the website like blocking the site from their search results. Using
+white hat SEO techniques, search engine returns quality content. These techniques are
+beneficial to both users as well as search engines. Use of White hat SEO tools and
+techniques can greatly increase traffic to web pages, and improve cost-benefit analysis
+for maintaining a web presence [Dav06].
+White hat SEO includes major two factors On-site optimization and Off-site
+optimization [SCZ10]. Both have their own ways to promote the website in top search
+engine result list.
+3.6.4.1.1 On-site SEO Techniques
+On-site SEO is the set of techniques that search engine optimizer applies to the source
+code of the page. The most common methods of SEO include On-page optimization
+or utilizing keywords and meta-tags and link strategies [Ena07]. Basically, on-page
+SEO s emphasis is on text and the website content. On-page SEO factors have direct
+control over the website. On-page SEO is what the web developer does on the website
+to improve rankings on search engine results. It makes the page as relevant as possible
+to given search keyword.
+When a search is performed, the search engine matches the keyword in a page with
+the search keyword. Keyword represents the relationship between the search term and
+64
+
+several billion of web pages [Yun10]. So to find pages best match with search
+keyword, search engine discover the ways keywords are used on pages to help to
+determine the relevance of a particular document to query. One of the best way is to
+optimize a page ranking is to ensure that keywords are prominently used in titles,
+anchor texts, meta data etc.[Inf15].
+This is accomplished with On-site optimization. Search engine optimizers help in
+building a website such that it can be found easily to search engine crawler with
+relevant keywords. SEO help the website designer to get a top ranking position in
+search result list, attract more online visitors and finally improve the marketing
+capability of the site. It includes website design elements such as keyword formatting,
+keyword frequency, keyword in meta-keyword tag, keyword in meta-description tag,
+keyword in title tag, position of keywords, external link, keyword density etc., which
+are controlled by site itself.
+Keyword formatting includes properly placed relevant keywords in a web page. It is
+the most important factor in optimizing a website. Keyword frequency is also important
+on-site factor. If more search keywords appear within the web page then the more search
+engines likely considered that the web page is more relevant for given keyword.
+However, if excessive use of keywords appeared in the web page then search engines
+might penalize the web page by not ranking it at all [Cha05]. A web page containing
+right amount of search keyword at the right places increase the possibility to appear in
+top search results. Following are some keyword formatting tags :
+i) Keyword in Title tag: Title tag is a significant ranking factor. Most search engines
+uses the website s title tag as the main factor of sites listing in search result pages
+[GG05]. Mostly search engines display the title tag in search engine result list to
+describe to the user as well as to engine what a page is about. Most search engine uses
+the website title tag as the main SEO term for sites listing in search result pages. The
+page title should be relevant, unique, brief, descriptive and appropriate. The title tag
+has the highest density with regards to making a website more visible to search engines
+[Cra03]. Search keyword appears at the start of title tag help the page to get better
+ranking. Spammers to overstuff the keywords in Title tag so as to achieve higher
+overall ranking. Different researchers have different opinions on length of title tag.
+65
+
+The title tag, in general, should consist of no more than 50 characters [RC04]. A title
+tag should be no more than 80 characters in total [Geo05].
+ii) Keyword in Head tag: Page headings are sections of text used to describe main
+points and sub-points of page content. They are usually larger in size than regular text
+within the document. They are usually mentioned using <Hx> tags in HTML, where
+ x is a number between 1 and 6. They describe the main heading and subheading.
+They are important page factor and help the user to navigate a page. The H1 header is
+very important on the web page and generally contains descriptive information about
+the web page. Search engines, therefore, give more importance and prominence on the
+word occurred in H1 headings [RC04][HMS02].
+iii) Keyword in Description-meta tag: Meta description tag gives a short and unique
+description about a web page which reflects the content of the page. The occurrence
+of the keyword in meta-description tag is one of the important SEO factors. The
+website will be indexed if related keywords are found in meta-description tag
+[Thu03]. Keyword in meta-description tags can help web pages in becoming more
+visible according to relevancy. Keyword tags should still be incorporated into web
+pages for the purpose of enhancing website visibility for those search engines that still
+utilize them[Thu03].
+iv) Keyword in Keyword-meta tag: Meta-tags are HTML meta-data that provide
+information about the content of the webpage [Thu03]. It specifies the search engine
+about content of web page with keywords which are central to the topic of the web
+page. It contains related keywords appear in the body of the page. Web developers
+sometimes may include irrelevant keywords in meta-tags to manipulate search results
+without affecting visible content of the webpage in the web browser [Thu03] [Ali05].
+Mostly how the website should be indexed by search engine is control by web developers
+using meta-tags. In fact, South Africa s largest search engine, Ananzi, stated that a
+website not containing any meta-tags will not be indexed by them at all [Ana06].
+v) Keyword in URL: If URL contains relevant words, then it provides users and
+search engines with more information about the page. If the structure of URL is
+effective then it helps search engine to easily understand that the webpage is relevant
+or useful for given keyword. URL to a document is displayed as a part of a search
+result so the website will be searched more easily if keyword occurs in URL. Shorter
+66
+
+length URL s are preferred by search engines [ZW11]. URL should be simple and
+understandable. URL containing hyphens for separation of keywords are easily
+readable. The website will be found more easily by search engine crawlers if keyword
+is included in URL. Search engine pays priorities to different domain name suffixes
+like edu or gov. To get good ranking position spammers create a URL for a page from
+words included in a targeted set of queries.
+vi) Keyword in Anchor text: Anchor text is often considered as a text user can click
+in a hyperlink It typically consists of words underlined by the web browser and user
+can click it to access another web page location [HMS02][Row01]. Anchor text is the
+clickable text that users will see as a result of a link. Text is placed within the anchor
+tag <a href="..."></a>. It is one of the strongest factors used by search engines in
+ranking. A hyperlink often reflects some degree of similarity [Dav00][Zha06] among
+pages. Search keywords in anchor text represent what is linking. Pages using link text
+based search keyword often rank high. Anchor text with ambiguity return more
+focused result for the query. It is more useful feature even than title tag [EM03]. The
+better anchor text makes it easier for users to navigate and for search engines to
+understand what the page linking to is about. To make top position in search result,
+spammers create link with desired anchor text. Anchor text is unrelated to the page
+content it links.
+vii) Keyword in Alt text: The alt text or tag specifies the alternative text for the
+image if it cannot display for some reason. This specifies the alternative text of what
+the image is about. This short description is helpful to search engine. Descriptive text
+associated with an alt tag that serve the same purpose and convey same essential
+information as the image. Some search engines consider alt tags as a crucial
+component in their ranking algorithms as most web pages make use of images
+[MH05]. If an image is used as a link then this alt text is treated as the anchor text of
+text link. Keyword in image alt improves ranking in the search result. Alt text tags
+are short and descriptive which reflect the body text that describes the image. Some
+optimizers may add a lot of unrelated keywords inside the Alt tag in order to make the
+page be hit for more queries [Wu07].
+viii) Title Length: The most important on-page factor is an appropriate use of the
+keyword in title tag[Ken03]. Website title should be such that it reflects the subject of
+67
+
+the website. Using title name user understands brief information within website at
+first glance. Title length within limit returns good result [WLZ11].
+ix) URL(Uniform Resource Locator) Length : URL represents the address of the
+website on the internet. Search keywords are included in URL so that crawler will
+find it easily. Short length URL s are preferable by search engines [ZW11].
+x) The density of keyword in the body tag: Density of Keyword means frequency of
+keyword present on web page compares to a total number of words on the page.
+Keyword Density = (No. of occurrences / Total number of word) x 100
+In actual calculation stop words are skipped. Frequency of keyword in title tag and
+frequency of keyword in body tag are considered as strong optimization factor. The
+density of keyword within 2%-8% considered as a better estimate for improving
+website ranking [WLZ11].
+xi) Outgoing links: Webpage contains links to other pages. Outgoing links related to
+search keyword or reputed sites improves ranking of a website. Related outgoing
+links provide useful information to the user. Number of unique outbound links
+improves the ranking of a website. Outgoing links to reputed directories like
+Directory Mozilla(DMOZ) or Yahoo! Directory improves the ranking of website and
+therefore quickly create a large set of authoritative links.
+xii) Relevant content: Site containing useful and relevant content influence ranking
+of a website more than any of the other factors. Most important text and most relevant
+keywords appear in the beginning of the first paragraph of page raise the probability
+of site to get rank high in search engine result pages.
+xiii) Robots.txt: Search engine crawlers often rely on Robots.txt. Robots.txt is placed
+in root directory. The robots.txt file gives instructions to automated web crawlers
+which pages to visit and not to visit. If Robots.txt is missing the site may not be
+indexed or indexed properly.
+xiv) Sitemap: Sitemap is mainly designed for visitors. Search engine crawlers may
+also use it to crawl all pages in the site and increase the possibility of most of the
+pages indexed.
+xv) Directory Structure: Directory is basically a series of web pages linking to other
+web pages. The navigation of a website is important because it helps the visitors to
+68
+
+quickly find the content they want. Directory structure organizes the content of
+website well and makes it easy for visitors to navigate. A layer of web directory up to
+four and for large website up to five often easily indexes by search engine robots.
+xvi) Location of keyword : Search engine crawler often finds position of search
+keyword in <title> tag; <header> tag; <alt> tag; <meta> tag; <body> tag, in anchor
+text, in URL etc. Each search engine applies its own rules for the location of keyword
+[CR07]. Search keyword appeared near the top of the page, first or second positions in
+the title tag, header tag or in meta-description tag increases the ranking of the page.
+3.6.4.1.2 Off-site SEO Techniques
+Off-page SEO includes tricks to acquire relevant back links from reputable sites to
+improve sites ranking. Search engine optimizer will have less control and so
+executing these techniques become more challenging. Off-site optimization revolves
+around the links that point to the site from other web pages. These links back to the
+site are called back-links. Site with most back links in most cases will come out on
+top. Off-page SEO is the process to reach and make relation with another website
+through the attractive web content and reach to maximum people which have related
+websites for getting back-links. This link building process takes time.
+Offsite optimization includes the following techniques:
+i) Link Reputation: The maximum amount of back links to a site is a signal of
+popularity or importance of that website. But quality of external links is also very
+important. Links from sites within a topic-specific community considered more
+important than links from general or off-topic sites. External links with good
+reputation, relevancy or similar content, key phrases similar to search term have
+probability to rank website in top search engine result list. Web pages and websites
+with more number of quality back links improve ranking in search engine result.
+ii) Click Popularity: More number of clicks to the site is known as click popularity
+which increases traffic and ultimately promotes the website in search engine result
+list. It is also significant factor to lift website top in ranking result. If visitor clicks
+websites, search engine provides certain value to that site. But Search Engine keeps
+track of who is clicking by tracking their Internet Protocol (IP) address. So no one
+69
+
+click to his site hundreds of times to improve click popularity as clicks from single IP
+address will be consider as only once.
+iii) Inbound Link: High quality external links pointing to a website are called
+inbound links. Maximum number of inbound links to a site is called as link
+popularity. In Google, page rank of website is determined according to quantity and
+quality of inbound links. To promote site in top ranking list, the quantity and quality
+of external links are still recognized as the major ranking factor [KS11]. A search
+engine gives importance to a page containing link from a semantically related web
+page than a link from a random unrelated one. Web page must contain more number
+of relevant inbound links to rank high in search engine result. Inbound links in textual
+form are preferred while inbound link in graphic form like banners, advertisements
+and images are not preferred by search engines.
+iv) Social Networking sites: Sites sign up for most popular social networking sites
+such as facebook, Linkedln, Twitter, Google+. Such sites have large impact on search
+results. Social sites allow website to connect, interact with other peoples and promote
+site and build online reputation.
+v) Blog Commenting: Search engine optimizer creates back links by commenting on
+different blogs and websites. The blog comment is most effective way to promote
+website. It also helps search engines to crawl site very frequently as they have to
+update latest blog post entries which directly help to rank higher in search engine
+result pages. Using good writing skills, important contribution to conversation
+improve possibility of achieving a link and directing traffic from that blog to website.
+Using a blog, advertiser can talk about their subject from different point of view using
+non advertising language and point out solutions which can be found in their website.
+vi) Article Submission: Articles are submitted to popular article directory sites like
+Ezine, Go Articles, News Public etc. It is one of the best technique for making back
+links and drive traffic to website. The articles are written daily and submitted to
+popular article directories with title, body, author introduction, website link. Search
+engine crawl the article if it is approved by article directories.
+vii) Forum marketing: Forum is a place where discussion about all appears. Many
+people interact with each other by sharing information, doubts, advices, feedbacks,
+70
+
+services, products etc. When website owner go to forum he puts links inside to their
+signature. When website owner post some comments or answer to people questions
+through signature then the site get back links for each comment. This helps to raise
+search engine ranking and raise website traffic.
+viii) Search engine submission: Submission of website to major search engines like
+Google, Yahoo, Bing etc. By this way search engine crawl the site but not give
+assurance rank well.
+ix) Social Bookmarking: Blogs or pages are posted to most popular bookmarking
+sites like StumbleUpon, Digg, Delicious, Redditt etc. Search engine optimizer looks
+for related social bookmarking site and post contents there. Sites updated frequently
+with information like how many times it has been saved by different users. The site
+show continually updated list of popular web pages which increases traffic based on
+how effectively participated.
+x) Directory submission: Directory submission means submission of website links
+into reputed web directories and internet directories which are SEO friendly. The
+directory submission procedure involves submitting website URL with basic details of
+website to improve link popularity of a website. The more amount of time a search
+engine visit website from external references the website have chances of getting high
+ranking.
+xi) Video Marketing: Submitting videos to video sharing websites like youtube,
+vimeo etc. This allows the people to find content of website and increase web traffic.
+xii) Photo Sharing: Submitting photos, images to major photo sharing websites like
+Flickr, Picasa, Photo Bucket etc. This help in following a link to website and increase
+web traffic.
+xiii) Web Content for mobile users: In today s era user will be browsing from iPad
+and mobile devices. If websites posted content which take too long to satisfy need,
+user will lose patience and move to next site. Quality content helps business in
+converting browsing into paying clients.
+3.6.4.2 Black hat SEO
+To develop a website is a marketing strategy which is more effective and least costly
+to reach many people. Promoting a website in search engine result list is one of the
+71
+
+key of creating a profit producing website. Sometime to get higher ranking in search
+engine result listing, SEO techniques are used in an unethical manner called
+spamming. Most of search engine optimizers define spamming as increasing
+relevance for queries not related to the topic(s) of the page. Web spam techniques are
+classified into two categories namely boosting techniques and hiding techniques.
+Methods through which one seeks to achieve high relevance and/or importance for
+some pages called boosting technique. Hiding techniques includes methods that by
+themselves do not influence the search engine s ranking algorithms, but that are used
+to hide the adopted boosting techniques from the eyes of human web users [GM05].
+Web spam pages generated due to black hat SEO techniques to achieve higher than
+deserving rankings in search engine results[GGP04]. Such black hat SEO techniques
+break search engine s rules and regulations and achieve the undeserving rank to bad
+sites and place on top position. These techniques aim is to achieve undeserved
+rankings in search results. Frequently used techniques include keyword stuffing,
+cloaking, link farms, etc. The presence of spam sites in top results of queries not only
+degrades the retrieval quality of engines, but also harms other websites that should be
+highly ranked. Such technique not only misleads the search engine algorithms but also
+lowers the quality of search results and increase traffic. Also these techniques will not
+have any benefit to user. Therefore, websites utilizing such techniques should be
+detected.
+Some black hat SEO techniques used by search engine optimizers are:
+i) Invisible text: To raise keyword density SEO optimizers insert text in website
+which is not related to that website content. Inserted text includes the words which are
+popular or frequently search. Such unrelated text is invisible to user but visible to
+search engine. Spammers add the text to page with similar background color or white
+color, with very small font, located in an area that is defined as hidden or invisible
+through Cascaded Style Sheet(CSS)[Hah12], text placed behind an image, text located
+so far right, far left or very below. Adding such popular keywords promote the site in
+search results.
+ii) Keyword Stuffing: Spammers repeat the keywords in various HTML tags like
+title, meta, body, anchor etc. Also keywords are stuffed by spammers in URL. Instead
+of consecutively repeating the key terms they are placed in between different
+72
+
+sentences. Also spammers dump large number of unrelated popular keywords so that
+certain page becomes relevant to many different queries.
+iii) Link Farm: Search engine give importance to website having links from other
+websites. Search engine optimizers dumps hundreds of links to different sites within
+different categories that are unrelated to site content [SS11][SMBR04]. Groups of
+heavily interconnected pages referred to as link farms. Using this they increase link
+popularity by including site into link exchange program. Spammers make a group in
+which their sites point to each other. One site contain link to other site and that other
+site have link to back to site. In this way link count of each in a group increases and
+hence link popularity increases. Main intension of spammer is to increase the
+PageRank of spam pages by increasing back links pointing to them. Such web link
+spam pages appear to be difficult to catch [BCSU05]. The competition for high
+ranking in search engines has made PageRank a direct target for manipulation. The
+specific technique was used to create many URLs that all link to a single page and
+increase the ranking of page by manipulating back links [EMT04].
+iv) Link Hiding: Spammers hide the sentences, text and links so the users are not
+able to see them but search engine does. To hide a hyperlink, spammers use small
+image or black image and the link redirecting from that invisible image. Also
+spammers use link color same as background color to hide link from user.
+v) URL Redirection: URL redirection means URL forwarding. Spammers hide the
+spam pages by redirecting the browser to another URL as soon as page is loaded. So
+in search engine index spam page is return but through redirection the target page is
+return to user.
+vi) Doorway pages: Doorway pages are primarily designed for search engines and
+not for human beings. Users who access doorway pages are redirected to fake
+scanning or video streaming pages that then lead to download of different malware
+binaries. Before user reach the target page, series of redirection takes place which
+hide the actual URLs and of the pages that host the fake scanning results [VI10].
+vii) Cloaking: It is a technique by which spam web servers returns different web page
+to user and different web page to crawler [SS11]. When user enters a query sites
+normal page is returned but when search engine request for same URL the page that
+73
+
+has been created for search engine is returned and normal page is hidden from search
+engine. So such websites may lead to user to some other domain. Spammers
+implement cloaking with scripts that are not read by search engines. Cloaking is used
+to misguide search engine users so that user visiting the site which is different from
+search engine description like pornographic content cloaked within non-pornographic
+search results [Wik15].
+viii) Content Scraping: Spammers copy the content from high ranking websites and
+paste that content in their website to boost their site s ranking position in search
+engine result. It is a violation of copyright law.
+3.7 Summary
+As the importance of web increases, search engine plays a major role to find web
+resources. As the information on WWW is growing exponentially, it is not possible
+for single search engine to search the information in the whole web. There are many
+search engines available over the internet. These search engines cover different
+portions of the web to return best-matched results to search query. These results are
+returned to the user with some ordered ranking. Many search engines are available
+these days such as Google, Yahoo, Ask, Bing, Gigablast etc. Each search engine has
+their own web database and the search results displayed to the user is a subset of the
+URL s contained in the database. The results differ because of certain features like
+their crawling method, indexing process, ranking algorithm etc. Section 3.4 described
+in detailed the major search engines differs with their crawling, indexing, and ranking
+process. We had performed the study in detail regarding how the ranking of different
+search engine works. We have performed an experiment to find out overlap among
+results of major search engines. We have developed an algorithm to measure ranking
+position return by common search results of different search engines.
+After studying the overlapping results of different search engines we discovered the
+fact that major search engines overlapping results is very low. Even the ranking
+position of common search results is far away from each other. The major search
+engines not agree on which results return to top position for same query. The results
+occur in top search ranking of one search engine occur far below in other search
+engine.
+From these results we study in detail that why the results appear far above in one
+search engine and why other search engine does not think that same result so
+74
+
+deserving and placed far below in their search result. One of the reasons behind this is
+optimization of websites. Most of the users are interested in only top 10 to 20 results
+and maximum visitors means maximum profit to website So, website owner wish to
+appear their site in top search result even it is not that much deserving. There are
+commercial search engine optimizers which help website owner. They fool the search
+engine by using website promotion techniques so that the non deserving sites may get
+higher rank than they deserve. This degrades the performance of search engine. To
+resolve this problem first we study different website promotion techniques in detail.
+There are various techniques for website promotion as described in section 3.6
+In this chapter study of major search engines with their crawling method, indexing
+process, ranking criteria and the terms which influence ranking position has been
+described. In addition to this, we developed an algorithm and discuss the overlapping
+results. The chapter also briefed different website promotion techniques, search
+engine optimization techniques, on-site optimization techniques and off-site
+optimization techniques and black hat SEO techniques are explained. Next chapter
+presents our proposed architecture for identification of ranking terms in search results.
+It also describes an algorithm to find out the optimization techniques used in search
+result to promote the page in search engine result and make analysis of the results.
+75

@@ -1,0 +1,1080 @@
+63
+CHAPTER 3
+DESIGN AND IMPLEMENTATION OF OPTIMAL RECEIVER
+STRUCTURES FOR PHYSICAL HYBRID ARQ CHANNEL
+3.1 PREAMBLE
+The Physical Hybrid ARQ (Automatic Repeat ReQuest) Indicator
+Channel (PHICH) is used to report the Hybrid ARQ (HARQ) status to each
+UE whether the uplink user data is correctly received or not. If the one bit
+HARQ Indicator (HI) is binary 1, it indicates positive ACKnowledgement
+(ACK) and binary 0 indicates Negative ACK (NACK). In PHICH, information
+for multiple UEs is mapped to the same set of Resource Elements (REs). This
+set of REs constitutes a PHICH group. Typically, a PHICH group has 8 UEs,
+by assigning each UE a different orthogonal sequence index. Together the
+PHICH group number and orthogonal sequence index are known as a PHICH
+resource.
+The block diagram for the PHICH transmit and receive processing at
+the first User Equipment (UE) is shown in Figure 3.1. Initially, (3,1) repetition
+coding is applied on the single bit ACK/NACK. The elements of
+3 1repetition
+coded sequence are mapped as BPSK modulation symbols. Each element of
+3 1modulated symbols is multiplied with 4 1orthogonal spreading sequence.
+In LTE, 2M spreading sequences are used in a PHICH group which has 8 UEs,
+where M = 4 for normal cyclic prefix (CP). The first set of M spreading
+sequences is formed by M M Hadamard matrix, and the second set of M
+spreading sequences are in quadrature to the first set as shown in Table.3.1. The
+channel carries information of 8 users in 12 subcarriers. The 12 subcarriers
+
+64
+gggeeennneeerrraaattteeeddd fffooorrr eeeaaaccchhh uuussseeerrr aaarrreee aaaddddddeeeddd wwwiiittthhh sssyyymmmbbbooolllsss ooofff ttthhheee ooottthhheeerrr 777 UUUEEEsss aaannnddd
+ttrraannssmmiitttteedd aafftteerr LLTTEE pphhyyssiiccaall cchhaannnel processing. TThhee oobbjjeeccttiivvee ooff tthhiiss cchhaapptteerr
+iiisss tttooo dddeeesssiiigggnnn aaannnddd dddeeevvveeellloooppp ttthhheee rrreeeccceeeiiivvveeerrr aaarrrccchhhiiittteeeccctttuuurrreeesss fffooorrr PPPHHHIIICCCHHH iiinnnvvvooolllvvviiinnnggg ttthhheee
+tttrrraaadddeeeoooffffff aaannnaaalllyyysssiiisss bbbeeetttwwweeeeeennn ttthhheee rrreeesssooouuurrrccceee rrreeeqqquuuiiirrreeemmmeeennntttsss aaannnddd tttiiimmmiiinnnggg cccooonnnssstttrrraaaiiinnntttsss...
+Figure 3.1 BBlloocckk ddiiaaggrraamm ooff ttrraannssmmiitt pprroocceessssiinngg aanndd rreecceeiivvee pprroocceessssiinngg
+ffoorr PPHHIICCHH
+TTTaaabbbllleee 333...111 OOOrrrttthhhooogggooonnnaaalll ssseeeqqquuueeennnccceee fffooorrr PPPHHHIIICCCHHH
+SSeeqquueennccee iinnddeexx UUsseerr OOrrtthhooggoonnaall sseeqquueennccee ffoorr NNoorrmmaall ccyycclliicc pprreeffiixx
+0 [+1 +1 +1 +1]
+1 [+1 -1 +1 -1]
+2 [+1 +1 -1 -1]
+3 [+1 -1 -1 +1]
+4 [+j +j +j +j]
+5 [+j -j +j -j]
+6 [+j +j -j -j]
+7 [+j -j -j +j]
+
+65
+3.2 DESIGN OF OPTIMAL RECEIVERS FOR PHICH
+In this section, optimal receiver structures are derived using
+Maximum Likelihood (ML) principle for PHICH with single antenna port
+transmission and PHICH with transmit diversity.
+3.2.1 Design of Optimal Receiver with Single Antenna Port
+Transmission
+After removing cyclic prefix, computing Discrete Fourier
+Transform (DFT), demapping resource elements and unscrambling, the
+expression for the (12 x1) receive signal vector in the m-th UE of PHICH
+group is given by
+ M 
+y = h (cid:1) w x + w x +u (3.1)
+m m m m n n m
+ n=1,n m 
+where h =[hT , hT , hT ]T is a 12 1 channel gain frequency response vector
+m m1 m2 m3
+with h =[h , h, h ,h]T, h =[h , h, h,h ]T andh =[h , h , h ,h ]T .The
+m1 0 1 2 3 m2 4 5 6 7 m3 8 9 10 11
+(cid:1)
+element by element multiplication is represented by symbol. The elements
+of u are independent Gaussian random variables with zero mean and unit
+m
+variance. w is a 4 1spreading sequence vector of nth UE in a PHICH group,
+n
+obtained from the orthogonal set of codes in Table.3.1. x is BPSK symbol
+n
+for nth UE and M represents the number of users in PHICH group. In this
+work, it is assumed that 8 users are in a PHICH group.
+The objective is to detect x using 12 1 receive signal vector y
+m m
+with the assumption that 12 1 channel frequency vector h is known at the
+m
+mth UE. Without loss of generality, it is assumed that the desired HI
+w
+channel to be decoded uses the m th orthogonal code denoted as . As the
+m
+
+66
+length of the spreading sequence is 4, the receive signal vector is
+written as y =[yT , yT , yT ]T withy =[y , y , y ,y ]T ,y =[y , y , y ,y ]T and
+m m1 m2 m3 m1 0 1 2 3 m2 4 5 6 7
+y =[y , y , y ,y ]T . In scalar form, the pth block of the receive signal vector
+m3 8 9 10 11
+y in Equation (3.1) is written as
+m
+8
+y (i) = h (i)w (i)x +h (i) w (i)x +u (i),i =1,2,3,4 p =1,2,3.
+mp mp m m mp n n mp
+n=1,n m
+(3.2)
+As the spreading sequences are orthonormal, inner product between
+the each block of the receive signal vector and the spreading sequence vector
+w is computed to detect the HI value in the m th UE. It is given by
+m
+(cid:1) 4
+y (p) = y (i)w*(i), p =1,2,3 (3.3)
+m mp m
+i=1
+Substituting the expression for y (i) from the Equation (3.2), is
+(cid:1) mp
+y (p)written as
+m
+(cid:1) 4 4 8 4
+y (p) = h (i)x + w (i)w*(i)x + u (i)w (i), p =1,2,3 (3.4)
+m mp m n m n mp m
+i=1 i=1 n=1,n m i=1
+The second term of this expression becomes zero as the spreading
+sequences are orthonormal. Hence, it can be simplified as
+(cid:1) 4 4
+y (p)= h (i)x + u (i)w*(i), p =1,2,3 (3.5)
+m mp m mp m
+i=1 i=1
+(cid:1)
+The Probability Density Function (PDF) of y (p) is Gaussian with
+1
+4
+the mean h (i)x and variance4 2 . It is written as
+mp m u
+i=1
+ 3 (cid:1) 4 2 
+ y (p) h (i)x
+(cid:1) 1 m mp m 
+f(cid:1) (y (p)) = exp p=1 i=1 , p =1,2,3
+y m (p) m 8 2 8 2
+
+u u
+
+(3.6)
+
+67
+(cid:1) (cid:1) (cid:1)
+Since y (1),y (2),y (3) are independent and identically
+m m m
+(cid:1) (cid:1) (cid:1) (cid:1)
+distributed, the joint PDF of y =[y (1), y (2), y (3)] T can be written as
+m m m
+(cid:1) 3 (cid:1)
+f(cid:1)(y ) = f(cid:1) (y (p))
+(3.7)
+y y (p) m
+m
+p=1
+Substituting Equation (3.6), the joint PDF is written as
+ 3 (cid:1) 4 2 
+3 y (p) h (i)x
+(cid:1) 1 m mp m 
+f(cid:1)(y )= exp p=1 i=1 (3.8)
+y 8 2 8 2
+
+u u
+
+x
+Removing the terms that are independent of in the Equation
+m
+(3.8), the expression for the detection of HI value is derived as
+(cid:1) 3 (cid:1) 4 
+HI = arg max Re y (p) h (i)x (3.9)
+m mp m
+x m 1 2 +j 1 2 , 1 2 j 1 2 p=1 i=1 
+y (p)
+Substituting the expression for from the Equation (3.3), the
+m
+expression for detection of HI value is given by
+(cid:1) 3 4 
+HI = argmax Re y (i)w*(i)h* (i) x* (3.10)
+mp m mp m
+x m 1 2 +j 1 2 , 2 1 j 1 2 p=1 i=1 
+3.2.1.1 Receiver structure with single antenna port transmission
+Based on the expression for HI detection in Equation (3.10), the
+basic architecture for estimating HI with single receive antenna at UE is
+shown in Figure 3.2. It consists of 3 Receiver Processing Blocks (RPB) RPB ,
+1
+RPB , RPB and a HI detector.
+2 3
+
+68
+Figure 3.2 Basic architecture for PHICH with single antenna at UE
+
+The 4 1 receive signal vectors y ,y ,y and 4 1channel
+m1 m2 m3
+frequency response vectors h ,h ,h are provided as inputs to RPB , RPB
+m1 m2 m3 1 2
+and RPB respectively. In pth RPB, the conjugate of the 4 1 channel
+3
+
+frequency response vector h are multiplied element by element with 4 1
+mp
+
+receive signal vector y . The resultant vector is multiplied with the 4 1
+mp
+spreading sequence vector w of mth UE. Since an element of the spreading
+m
+sequence is 1, 1, jor j , the element by element multiplication with the
+spreading sequence is carried using spread sequence assignment (SSA) block
+instead of complex multipliers. This reduces the number of complex
+multiplications by four in each RPB. The internal architecture of RPB is
+shown in Figure 3.3.
+
+69
+Figure 3.3 Internal blocks of receiver processing block (RPB )
+1
+
+Based on the spreading sequence bit[1, 1, j, j], control bits of the
+SSA block are assigned as [00,01,10,11]respectively. The description of the
+SSA based on the control bits are listed in Table 3.2. The sum of the outputs
+of the four SSA is denoted as r. It is the output of RPB1 also. The outputs of
+1
+RPB1, RPB2 and RPB3 r,randr respectively are summed up and is given as
+1 2 3
+input to HI Detection (HID) block.
+Table 3.2 Description of SSA in RPBs
+Spread Control
+Description
+Sequence bit Bits
++1 00 No change
+-1 01 The signs of real and imaginary parts are changed
+Real and Imaginary parts are exchanged and the
++j 10
+sign of real part is changed
+Real and Imaginary parts are exchanged and the
+-j 11
+sign of imaginary part is changed
+
+70
+In the HID block, the sum of r,randr is multiplied with the
+1 2 3
+ 1 1 1 1 
+conjugate of the BPSK modulated symbols + j , j of
+ 2 2 2 2 
+binary 0 and binary 1 respectively. The real parts of the multiplied
+complex values are denoted asrandr respectively. Then, randr are
+4 5 4 5
+represented as 16 bit numbers and the complement of randr are added using
+4 5
+16 bit binary adder. If carry is generated in the binary adder, then HI is
+detected as 1 (ACK), else HI is detected as 0 (NACK). The basic architecture
+requires 12 complex multipliers, 9 complex adders and a 16-bit binary adder.
+If K antenna ports at UE, the (12x1) receive signal vector at kth
+receive antenna of mth UE is given by
+ 8 
+y(k) =h(k) (cid:1) w x + w x +u(k),k =0,1...K 1 (3.11)
+m m m m n n m
+ n=1,n m 
+where h(k)is (12 1) complex channel frequency response, and the elements of
+m
+u(k)are white Gaussian random variable with zero mean and unit variance.
+m
+Without loss of generality, it is assumed that the desired HI channel to be
+decoded uses the m th orthogonal code denoted as w . Using ML principle,
+m
+the expression for the detection of HI is derived as
+(cid:1) K 1 3 4 
+HI = argmax Re y(k)(i)h(k)*(i)w*(i) x* (3.12)
+mp mp m m
+x m 1 2 +j 1 2 , 1 2 j 1 2 k=0 p=1 i=1 
+Based on the expression for HI detection in Equation (3.12), the
+basic architecture for estimating HI detection with two receive antenna
+(K = 2) at UE is shown in Figure 3.4. The 4 1 receive signal vectors y(k) and
+mp
+the 4 1channel frequency response vector h(k) are provided as input to p-th
+mp
+RPB of k-th receive antenna. In RPB(k), the elements of the vector y(k) and
+p mp
+
+71
+ccoonnjjuuggaattee ooff tthhee vveeccttoorr h(k)aarree mmuullttiipplliieedd eelleemmeenntt bbyy eelleemmeenntt aanndd tthhee oouuttppuutt
+mp
+iiisss aaappppppllliiieeeddd aaasss iiinnnpppuuuttt tttooo fffooouuurrr SSSSSSAAAsss... TTThhheee iiinnnttteeerrrnnnaaalll ssstttrrruuuccctttuuurrreee ooofff rrreeeccceeeiiivvveeerrr ppprrroooccceeessssssiiinnnggg
+bblloocckkss iiss sshhoowwnn iinn FFiigguurree 33..33.. TThhee oouuttppuuttssr(0),r(0), r(0)ooff RPB(0), p =1,2,3
+1 2 3 p
+and r(1),r(1), r((11)) of RPB(1), p =1,2,3aarree aaddddeedd aanndd tthhee rreessuullttaanntt ssuumm iiss
+1 2 3 p
+x
+ggiivveenn aass iinnppuutt ttoo HHIIDD bblloocckk ttoo ddeetteecctt .
+m
+Figure 333...444 BBBaaasssiiiccc aaarrrccchhhiiittteeeccctttuuurrreee fffooorrr tttwwwooo aaannnttteeennnnnnaaasss aaattt UUUEEE
+3.2.1.2 PPPrrrooopppooossseeeddd rrreeeccceeeiiivvveeerrr aaarrrccchhhiiittteeeccctttuuurrreeesss fffooorrr sssiiinnngggllleee aaannnttteeennnnnnaaa pppooorrrttt
+3.2.1.2.1 Folding method
+TTThhheee fffooollldddiiinnnggg mmmeeettthhhoooddd bbbaaassseeeddd PPPHHHIIICCCHHH rrreeeccceeeiiivvveeerrr aaarrrccchhhiiittteeeccctttuuurrreee fffooorrr sssiiinnngggllleee
+aanntteennnnaa ppoorrtt aatt eeNNooddeeBB aanndd ssiinnggllee rreecceeiivvee aanntteennnnaa aatt UUEE iiss sshhoowwnn iinn FFiigguurree
+
+3.5. Eight sswwiittcchheess aarree uusseedd ttoo ppaassss tthhee eelleemmeennttss ooff tthhee 1122 11receive signal
+
+vector y(0)aanndd iittss ccoorrrreessppoonnddiinngg ccoonnjjuuggaattee ooff 12 1cchhaannnneell ffrreeqquueennccyy rreessppoonnssee
+m
+vector h(0)ttoo aa ccoommpplleexx mmuullttiipplliieerr aatt tthhrreeee cclloocckk ccyycclleess TT -TT . During the first
+m 1 3
+
+clock cycle T , 44 11 receive signal vector y(0)and the 44 11cchhaannnneell ffrreeqquueennccyy
+1 m1
+response vector hh((00))are multiplied element aanndd tthhee rreessuullttss aarree aapppplliieedd ttoo
+mm11
+
+72
+corresponding SSAs. The outputs of SSAs are added to obtain the outputr.
+1
+The same resource is utilized for the second and third clock cycle to get the
+values of RPB2 and RPB3 as r and r respectively. During the fourth clock
+2 3
+cycle, the results are given to HID block to detect whether the bit is 0 or 1 .
+In total, 4 complex multipliers, 3 complex adders and 9 switches are required
+for RPB structure and 2 complex multipliers and 1 real adder for HID. The
+process is completed in four clock cycles.
+Figure 3.5 Folding architecture for PHICH with single receive antenna
+The folding method based PHICH receiver architecture with single
+antenna port at eNodeB and two receive antennas at UE is shown in Figure
+3.6. In total, 8 complex multipliers, 7 complex adders and 9 switches are
+required for RPB structure and 2 complex multipliers and 1 real adder for HID
+to complete HI detection process in four clock cycles. The resource elements
+can further be reduced, but at the cost more clock cycles for completing the HI
+detection process. This trade off between the resources and clock cycles are
+listed in Table 3.3. Considering the LTE timing constraints, 4 clock cycles
+configuration is chosen for the implementation.
+
+73
+Figure 3.6 Folding architecture for PHICH with two antennas at UE
+
+74
+Table 3.3 Resource Timing Trade-off in Folding Method
+Number of Real Multipliers
+S. Total Number
+Single Antenna at Single Antenna at eNodeB
+No of Clock Cycles
+eNodeB and UE and Two Antennas at UE
+1. 12 24 4
+2. 6 12 7
+3. 3 6 13
+3.2.1.2.2 Parallel folding Method
+Considering the limited availability of multipliers in Virtex FPGA
+device, the PHICH architectures are restructured into several levels of logic
+using folding. The functional units are time multiplexed over multiple clock
+cycles. Figure3.7 shows the Parallel folding method based architecture, for
+
+single antenna port at eNodeB and single antenna at UE. The 4 1 receive
+signal vector y(0) , 4 1channel frequency response vector h(0) and 4 1spread
+mp mp
+sequence vector of mth UE are provided as input to pth RPB. In each RPB, the
+elements of the input signal vector and conjugate of the channel frequency
+response h(k)are multiplied element by element and the output is applied as
+mp
+input to SSA in 4 clock cycles. Each RPB requires one complex multiplier,
+3 switches and one SSA compared to 4 complex multipliers and 4 SSAs in
+direct method of implementation. In each RPB, during the first clock cycle,
+
+first element of 4 1 received signal vector and conjugate value of first
+
+element of 4 1channel frequency response vector are multiplied and the
+output is given to SSA block and added. At fifth clock cycle, sum of all the
+outputs in the first four clock cycles are applied to HID block .This
+architecture takes only 3 complex multipliers, 2 complex adders and
+9 switches for all RPBs structures and 2 complex multipliers and 1 real adder
+for HID. This method requires 5 clock cycles to complete a set of operation.
+
+75
+Figure 3.7 Parallel folding architecture for single receive antenna
+The folding method based PHICH receiver architecture with single
+antenna port at eNodeB and two receive antennas at UE is shown in Figure
+3.8. This architecture takes only 6 complex multipliers , 5 complex adders and
+19 switches totally for RPBs and 2 complex multipliers and 1 real adder for
+HID. This method requires 5 clock cycles to complete a set of operation.
+
+76
+Figure 3.8 Parallel processing with folding architecture for two antennas at eNodeB and Single antenna
+at UE
+
+77
+3.2.2 Design of Optimal Receiver for PHICH with Transmit Diversity
+In LTE, transmit diversity with two transmit antennas or four
+transmit antennas is achieved using Space Frequency Block Code (SFBC) in
+combination with layer mapping. Assume that there are two transmit antennas
+at eNodeB and K receiver antennas at the UE. The received signal is
+processed as follows. The cyclic prefix is removed, then the DFT is taken,
+
+followed by resource element demapping and unscrambling, the 4 1 receive
+signal vector at mth UE on the kth receive antenna in pth block is given by
+8
+y(k) =G(k)w x + G(k)w x +u(k) , k =0,1,2...K 1,p=1,2,3 (3.13)
+m,p m,p m m n,p n n m,p
+n=1,n m
+where the channel frequency response matrix G(k) is defined as
+m,p
+ H(k) O 
+G(k) = m,p,1 2 ,k =0,1,2...K 1,p=1,2,3
+m,p O H(k) 
+2 m,p,2 (3.14)
+where H(k) is 2x2channel frequency response matrix. Based on the
+m,p,1
+precoding operation at eNodeB, it is defined as
+ h(k),0 h(k),1 
+H(k) = m,p,n m,p,n ,k =0,1,2...K 1,p=1,2,3
+m,p,n
+
+ h(k),1* h(k),0*
+
+m,p,n m,p,n (3.15)
+where h(k),1 is complex channel frequency response between first transmit
+m,p,n
+antenna port and kth receive antenna of mth UE during the nth symbol
+transmission in pth block. O is a 2x2null matrix. The received signal vector
+2
+y(k) , k =1,2...K,p=1,2,3is multiplied with the transpose conjugate of the
+m,p
+channel frequency response matrix G(k), k=1,2...K,p=1,2,3for maximal ratio
+m,p
+combining and the output is given by
+(cid:1)
+y(k)(p) = (G(k)Hy(k) )(cid:2)w* , k = 0,1,2...K 1, p =1,2,3 (3.16)
+m m,p m,p m
+
+78
+(cid:1)
+Substituting the expression for y(k) from the Equation (3.13), y(k) is
+m,p m,p
+written as
+(cid:1) 8 
+y(k) = (G(k)HG(k)w x ) (cid:2)w* + G(k)H G(k)w x (cid:2)w* +(G(k)Hu(k) ) (cid:2)w*,
+m,p m,p m,p m m m m,p n,p n n m m,p m,p m
+ n=1,n m 
+k = 0,...K 1, p =1,2,3.
+(3.17)
+As the spreading sequences are orthonormal, inner product between
+the each block of the receive signal vector and the spreading sequence vector
+w is computed to detect the HI value in the mth UE. It is given by
+m
+(cid:1) 4 (cid:1)
+y(k) (p)= y(k) (i),k =0,...K 1,p =1,2,3 (3.18)
+m,p m,p
+i=1
+In the Equation (3.17), G(k)HG(k) is diagonal matrix which is
+m,p m,p
+determined as
+(cid:1)
+G = G(k)HG(k)
+m,p m,p
+= diag( h(k),1 2 + h(k),2 2 , h(k),1 2 + h(k),2 2 , h(k),1 2 + h(k),2 2 , h(k),1 2 + h(k),2 2)
+m,p,1 m,p,1 m,p,1 m,p,1 m,p,2 m,p,2 m,p,2 m,p,2
+(3.19)
+Substituting the Equation (3.18), Equation (3.19) is written as
+(cid:1)
+(cid:1) 4 4 (cid:1)
+y(k) (i)= G(i,i)x + u(k) (i),k =0,1,2..K 1,p =1,2,3
+m,p m m,p
+i=1 i=1
+(3.20)
+(cid:1)
+In this y(k) (p) is Gaussian with mean 2 2 h(k),1 2 + 2 h(k),2 2 and
+m,p m,p,1 m,p,2 
+l=1 l=1
+variance is 2 2 h(k),1 2 + 2 h(k),2 2 . Let z = 2 h(k),1 2 + 2 h(k),2 2 . Then, the
+u 
+l=1
+m,p,1
+l=1
+m,p,2 
+l=1
+m,p,1
+l=1
+m,p,2
+(cid:1)
+PDF of y(k) (p) is given defined as
+m,p
+
+79
+ 2 
+(cid:1) 1 y(k)(p) 2zx 
+f y (cid:1) (
+m
+k
+,
+)
+p
+(p) (y m (k)(p)) = 
+
+2 z 
+
+exp 
+
+m 2 2z n 
+
+,k =0,...K 1, p =1,2,3
+u u 
+(3.21)
+(cid:1)
+The joint PDF of
+y(k) = [y(k)(1),y(k)(2),y(k)(3)]T
+is written as
+m m m
+(cid:1) (cid:1)
+3
+f (y(k)) = f (y(k)(p)),k = 0,...K 1 (3.22)
+(cid:1) (cid:1)
+y(k)
+p=1
+y(
+m
+k)(p) m
+Substituting Equation (3.21), the joint PDF is written as
+ 3 2 
+3 y(k)(p) 2zx
+(cid:1) 1 m n 
+f (cid:1) (y(k)) = exp p=1 ,k =0,...K 1 (3.23)
+y(k) 2 z 2 2z
+
+u u
+
+x
+Removing the terms that are independent of in the Equation
+m
+(3.23), the expression for the detection of HI value is derived as
+(cid:1) 3 (cid:1)
+HI = argmax Re{y(k)(p)zx*} (3.24)
+m m
+x m 1 2 +j 1 2 , 2 1 j 1 2 p=1
+By combining the outputs at each receive antenna, it is expressed as
+(cid:1) K 1 3 2 (cid:1) 
+HI= argmax Re y(k)(p)( h(k),1 2 + h(k),2 2)x* (3.25)
+m m,p,1 m,p,1 m
+x m 1 2 +j 1 2 , 2 1 j 1 2 k=0 p=1 l=1 
+(cid:1)
+Substituting for y(k)(p), it is written as
+m
+(cid:1) K 3 2 4 (cid:1) 
+HI= argmax Re y(k) (i)( h(k),1 2 + h(k),2 2)x* 
+m,p m,p,1 m,p,1 m (3.26)
+x m 1 2 +j 1 2 , 2 1 j 1 2 k=1 p=1 l=1 i=1 
+3.2.2.1 Receiver structure with transmit diversity
+Based on the expression for HI detection in Equation (3.11), the basic
+architecture for two antennas with transmit diversity at eNodeB and single
+receive antenna at m-th UE is shown in Figure 3.9. It consists of 3 Receiver
+
+80
+Processing Blocks for Transmit Diversity (RPB-TD) RPB-TD , RPB-TD , RPB-
+1 2
+TD and a HI detector. The 12 1 receive signal vector y =[yT , yT , yT ]T and
+3 m m1 m2 m3
+the 12 1 channel frequency response vectors h(0)=[h(0)T, h(0)T, h(0)T]T and
+m m1 m2 m3
+h(1)=[h(1)T, h(1)T, h(1)T]T are provided as inputs to RPB-TDs. In pth RPB-TD, the
+m m1 m2 m3
+
+transpose and conjugate of the 4 4 channel frequency response matrix is
+
+multiplied with its respective 4 1 receive signal vector and the output is applied
+as input to four SSAs. The internal structure of RPB-TD is shown in Figure 3.10.
+r r r
+The outputs , and of RPB-TD , p=1,2,3 are added and the resultant sum
+1 2 3 p
+x
+is given as input to HID block to detect .
+m
+Figure 3.9 Architecture for PHICH with transmit diversity and single
+antenna at UE
+
+81
+Figure 3.10 Internal architecture RPB-TD
+1
+Each RPB-TD requires 8 complex multipliers and 7 complex
+adders. Hence, in total, 26 complex multipliers (24 for RPB-TDs and 2 for
+HID block) and 24 complex adders are required.
+Figure 3.11 shows the PHICH receiver architecture for receive
+antennas at UE. The architecture has three Receiver Processing Blocks for
+Transmit Diversity and Multiple antennas at UE (RPB-TDM), RPB-TDM ,
+1
+RPB-TDM and RPB-TDM . Assuming the HI detection for the mth UE, the
+2 3
+4 1receive signal vectors y(0) and y(1) are input to the block RPB-TDM
+m1 m1 1
+along with the four 4 1channel frequency response vector h(0) , h(1) ,h(2) ,h(3)
+m1 m1 m1 m1
+computes r . The input to RPB-TDM are the 4 1receive signal vector y(0)
+1 2 m2
+and y(1) along with the four 4 1channel frequency response vector h(0) ,
+m2 m2
+h(1) ,h(2) ,h(3) computes r .The input to RPB-TDM are the4 1 receive
+m2 m2 m2 2 3
+signal vector y(0) and y(1) along with the four 4 1channel frequency
+m3 m3
+response vector
+h(0)
+,
+h(1) ,h(2) ,h(3)
+computes
+r
+.The internal structure of
+m3 m3 m3 m3 3
+RPB-TDM is as shown in Figure 3.12. The received signal from two antennas
+1
+is multiplied with the transpose conjugate of the channel matrix. The result is
+
+82
+r
+fed to SSA and added together to get the decoded output . There are 16
+1
+complex multipliers and 15 complex additions for one RPB-TDM. Similar
+operations are carried in RPB-TDM and RPB-TDM to get the decoded
+2 3
+r r r r r
+outputs and . The sum of , and is given to HID block to detect
+2 3 1 2 3
+x
+. Hence, for the total structure 50 complex multipliers (48 for MI RPBs and
+m
+2 for HID block) and 48 complex adders are required.
+Figure 3.11 Receiver block for two transmitting and receiving antennas
+
+83
+Figure 3.12 Internal architecture RPB-TDM
+1
+3.2.3 Proposed Receiver Architectures for Transmit diversity
+3.2.3.1 Folding method
+The folding method based PHICH receiver architecture for two
+antenna port at eNodeB and single receive antenna at UE is shown in Figure
+
+3.13 sixteen switches are used to pass the elements of the 12 1receive signal
+vector y(0) and its two corresponding conjugate of 12 1channel frequency
+m
+response vector h(0)and h(1) at three clock cycles T -T . During the first clock
+m m 1 3
+cycle T , 4 1 receive signal vector y(0) and the 4 1channel frequency response
+1 m1
+vector
+h(0)
+and
+h(1)
+are multiplied element and the results are applied to
+m1 m1
+corresponding SSAs. The outputs of SSAs are added after alternate conjugate
+r
+values to obtain the output . The same resource is utilized for the second and
+1
+r r
+third clock cycle to get the values of RPB2 and RPB3 as and
+2 3
+respectively.
+
+84
+During the fourth clock cycle, the results are given to HID block to
+detect whether the bit is 0 or 1 . In total, 8 complex multipliers, 7 complex
+adders and 17 switches for RPB structure and 2 complex multipliers and 1 real
+adder for HID are required to complete this process in four clock cycles.
+The folding method based PHICH receiver architecture for two
+antenna port at eNodeB and at UE is shown in Figure 3.14. 32 switches are
+used to pass the elements of the 12 1receive signal vector y(0) and y(1)its
+m m
+two corresponding conjugate of 12 1channel frequency response vector h(0),
+m
+h(1) and h(2), h(3)respectively at three clock cycles T -T . During the first
+m m m 1 3
+clock cycle T , 4 1 receive signal vector y(0) , y(1) and the 4 1channel
+1 m1 m1
+frequency response vector
+h(0)
+and
+h(1)
+are multiplied element and the results
+m1 m1
+are added. At the same time , 4 1 receive signal vector y(2) , y(3) and the 4 1
+m1 m1
+channel frequency response vector
+h(2)
+and
+h(3)
+are multiplied element and the
+m1 m1
+results are added with previous first set of values and applied to corresponding
+SSAs. The outputs of SSAs are added after alternate conjugate values to
+r
+obtain the output . The same resource is utilized for the second and third
+1
+r r
+clock cycle to get the values of RPB2 and RPB3 as and respectively.
+2 3
+During the fourth clock cycle, the results are given to HID block to detect
+whether the bit is 0 or 1 . In total, 16 complex multipliers, 19 complex
+adders and 33 switches are required for RPB structure and 2 complex
+multipliers and 1 real adder for HID to complete this process in four clock
+cycles.
+
+85
+Figure 3.13 Folding architecture for PHICH with two antenna at eNodeB and one antenna at UE
+
+86
+Figure 3.14 Folding architecture for RPB for two antennas at eNodeB and UE
+
+87
+Further variation of resource utilisation in this architecture, varies
+the timing for the completion of the operation as shown in Table 3.4. As the
+resource elements per clock cycle are reduced, the total number of clock
+cycles to complete the entire operation would increase and also lead to
+increase in complexity as it requires more registers to store and accumulate the
+values before final decisional step. There is a trade off between time units,
+operational resources and the register requirements. Hence 4 clock cycle
+configuration is considered as a better option
+Table 3.4 Reduced multiplications and increase in delay for folding method
+Number of Normal Multipliers
+S. Total Number of
+Two antennas at eNodeB and Two antennas at
+No Clock Cycles
+single antenna at UE eNodeB and UE
+1. 24 48 4
+2. 12 24 7
+3. 6 12 13
+3.2.3.2 Parallel folding method
+Figure3.15 shows the Parallel folding method based architecture,
+
+for two antenna port at eNodeB and single antenna at UE. The two 4 1
+receive signal vector y(0) and y(1) , two 4 1channel frequency response vector
+mp mp
+h(0) and h(1) and 4 1spread sequence vector of mth UE are provided as
+mp mp
+input to
+pth
+RPB. In each RPB, the elements of the input signal vector and
+conjugate of the channel frequency response h(k)are multiplied element by
+mp
+element and the output is applied as input to SSA in 4 clock cycles. Each RPB
+requires one complex multiplier, 3 switches and one SSA compared to 4
+complex multipliers and 4 SSAs in direct method of implementation. In each
+
+RPB, during the first clock cycle, first element of 4 1 received signal vector
+
+88
+
+and conjugate value of first element of 4 1channel frequency response vector
+are multiplied and the output is given to SSA block and added. At fifth clock
+cycle, sum of all the outputs in the first four clock cycles are applied to HID
+block .This architecture takes only 6 complex multipliers , 5 complex adders
+and 19 switches for RPB structure and 2 complex multipliers and 1 real adder
+for HID. This method requires 5 clock cycles to complete a set of operation.
+
+89 Figure 3.15 Parallel folding architecture for RPB for two antennas at eNodeB and two antenna at UE
+
+90
+3.3 RESULTS AND DISCUSSION
+The receiver architecture is synthesised using the Xilinx PlanAhead
+tool on the Virtex-5 FPGA-xc5vlx50tff1136-1 device. Table 3.5 shows the
+performance of direct multiplication rearranged (MR) method, folding
+method, parallel folding (4 clock cycles) in terms of resource utilisation, speed
+and power for configurations namely single antenna port transmission at
+eNodeB and single antenna at UE, single antenna port transmission at eNodeB
+and two antennas at UE, two antenna ports with transmit diversity at eNodeB
+and single antenna at UE, two antenna ports with transmit diversity at eNodeB
+and two antennas at UE.
+Table 3.5 Performance of direct and folding methods in the
+implementation of PHICH receiver
+No. of
+Method With Real Max. Delay
+Transmission receive Real Power
+MR Multipli (ns) in one
+Mode antennas Adders (mW)
+(clock cycles) ers clock cycle
+at UE
+Direct 38 106 2.247 443
+Folding (4T) 24 7 2.500 529
+Single
+Parallel folding
+15 7 2.247 560
+Single Antenna (5T)
+Port Direct MR 74 211 2.505 443
+Folding (4T) 30 19 1.987 625
+Two
+Parallel folding
+24 13 2.247 684
+(5T)
+Direct 74 202 2.527 443
+Folding (4T) 30 15 2.527 640
+Transmit Two
+Parallel folding
+Diversity with 15 11 2.527 696
+(5T)
+Two Antenna
+Direct 146 478 2.527 443
+Ports at
+Folding (4T) 54 39 2.527 1022
+eNodeB Two
+Parallel folding
+30 15 2.527 1156
+(5T)
+In all these methods, multiplication rearrangement is employed. The
+power consumption is less in direct method compared to folding and parallel
+folding methods since these methods include dynamic power and static power.
+
+91
+In transmit diversity at eNodeB, the frequency of operation is same for both
+single and two antennas at UE for all the methods. Parallel folding is found to
+be the best architecture for PHICH as it uses less resource with better speed of
+operation and medium power consumption. Using this method, a single
+architecture is synthesized for all the configurations.
+Figure 3.16 shows the simulation waveforms for the overall PHICH
+receiver architecture including all configurations. The input variable td is
+used to select the antenna configuration from the binary values 00 for single
+antenna at eNodeB and UE, 01 for single antenna at eNodeB and two
+antennas at UE, 10 for two antenna at eNodeB and single antenna at UE and
+ 11 for two antennas at eNodeB and UE. Output registers ack indicates the
+HI value detected at the receiver for the selected diversity. Variables ack1 to
+ ack8 denote the HARQ Indicator (HI) values of 8 UEs. In 4th UE, the sign of
+the variable sum is the decision for ack4. HI detection takes place at regular
+intervals of 5 clock cycles.
+Figure 3.16 Simulation waveforms for PHICH receivers in 4 configurations
+
+92
+The synthesis report (in Virtex-6 FPGA) of the combined PHICH
+receiver architecture is given in Table 3.6. The minimum clock period is 31.69
+ns. 30 out of available 768 DSPEs are required for the design. Dynamic power
+of 1366 mW is due to the presence of toggling counter variables and internal
+switching involved in the control logic.
+Table 3.6 Synthesis report for combined PHICH receiver using
+parallel Folding Method
+Total Dynamic power (mW)
+Real Real DSP Speed
+Delay Block
+Multipliers Adders Elements (MHz) Clock Logic
+(5T) (ns) Arithmetic
+36 813 30 31.69 31.55 85 1146 135
+Figure 3.17 shows the RTL schematic of the PHICH combined
+receiver. RTL schematic shows the main modules namely receiver processing
+blocks and the HI detection block of PHICH receiver architecture.
+Figure 3.17 RTL schematic of PHICH combined receiver
+
+93
+3.4 IMPLEMENTATION OF PHICH IN FIXED AND
+FLOATING POINT HARDWARE
+PHICH receiver architecture for single antenna port at eNodeB and
+single antenna at UE is implemented in both floating point and fixed point
+arithmetic data paths. Floating point based receiver has the advantage in terms
+of reduced developing time, reduced complexity, higher accuracy over the
+fixed point data path. But the normalization process in the floating point data
+path requires more hardware resource utilization.
+Thus the performance of the receiver hardware architectures for
+PHICH channel using fixed point arithmetic units and IEEE 754 single
+precision floating point arithmetic units for Single antenna at eNodeB and UE
+are designed and implemented (John P. Hayes 1998). Their performance is
+validated based on the signal to noise ratio (SNR) and mean square error
+(MSE) or the decision values for detecting the code words received. Floating
+point based receiver is advantageous over fixed point based receiver because
+of reduced developing time and complexity, higher accuracy, precision and
+tolerance to error. Fixed point based receiver is advantageous interms of
+hardware resources. In future, Floating point based architectures will be
+designed and implemented using Partial reconfiguration technique.
+3.5 IMPLEMENTATION OF PHICH USING PARTIAL
+RECONFIGURATION TECHNIQUES IN FPGA
+3.5.1 FPGA Based Reconfigurable Systems
+Reconfigurable computing is a technology dealing with hardware
+architectures that can adapt at logic levels to solve specific problems (Scott
+Hauck & Andre Dehon 2008). Reconfigurable computations are done by
+combining the flexibility of high performance software and high speed
+computing hardware such as FPGAs. Current FPGAs have a very high density
+
+94
+of transistors. This allows implementing a complete system design in a single
+FPGA. However, complex system design may have multiple functional units
+and sometimes these units do not need to operate at the same time. Such units
+can be powered off. An unused module in the FPGA means compromising
+area, cost and power. This situation can be solved if the FPGAs have the
+ability to allow the user to load the functional modules only when needed.
+This necessity derived the research and development of the Partial
+Reconfiguration (PR) technique in FPGAs. With the evolution of adaptive
+wireless systems, partial reconfiguration plays a vital role in wireless system
+design. As the scope of this work is to study and implement an adaptive and
+partially reconfigurable LTE transmit and Receive processing architecture in a
+suitable FPGA, this section introduces reconfiguration, partial reconfiguration,
+types of partial reconfigurations and the limitation of PR methodologies to
+implement them in FPGAs.
+3.5.2 Partial Reconfiguration
+Reconfigurability denotes the capability of programmable devices
+such as FPGAs, to change the customized designs by loading different
+configuration files. A more advanced reconfigurable technology, so-called
+Partial Reconfiguration (PR), enables the process of reconfiguring a particular
+section of an FPGA design while the remaining part is still operating.
+Typically partial reconfiguration is achieved by loading the partial bitstream of
+a new design into the FPGA configuration memory and overwriting the
+current one. Thus the reconfigurable portion will change its behavior
+according to the newly loaded configuration.
+FPGAs are often used as a support partial reconfiguration. Partial
+reconfiguration is not supported on all FPGAs. A special software flow with
+emphasis on modular design is required. From the functionality of the design,
+
+95
+partial reconfiguration can be divided into two groups: Dynamic partial
+reconfiguration: It is also known as an active partial reconfiguration, permits
+to change the part of the device while the rest of an FPGA is still running.
+Static partial reconfiguration: In this method the device is not active during the
+reconfiguration process. While the partial data is sent into the FPGA, the rest
+of the device is stopped (in the shutdown mode) and brought up after the
+configuration is completed
+3.5.3 Implementation of Reconfiguration Method for PHICH
+The first step in implementing a system using the Xillinx Partial
+Reconfiguration (PR) design flow is to synthesize the netlists from the HDL
+sources that will be used in the implementation process. Verilog HDL
+language is used for hardware design. This process requires separate netlists
+for the static design and for the partial reconfigurable module. So separate
+netlists created for single antenna at eNodeB and UE, Single antenna at
+eNodeB and two antennas UE , two antenna at eNodeB and single antenna at
+UE , two antenna at eNodeB and UE modules using bottom up synthesis
+Fashion. A PR system consists of number of Four Reconfiguration modules.
+PHICH Receiver module has the four modes of operation such as single
+antenna at eNodeB and UE, Single antenna at eNodeB and two antennas UE ,
+two antenna at eNodeB and single antenna at UE , two antenna at eNodeB
+and UE. At runtime, module may switch from one mode to another. Control
+signal from the Transmitter is the input to the four modes of the PHICH
+Receiver, so these inputs are taken as static logic and the modes of the
+Receiver as the Reconfiguration modules. Using Plan Ahead PR tool, system
+partition was done and the netlists for static and reconfiguration modules were
+generated by synthesis.
+
+96
+Once area group ranges have been defined, implementation process
+for single antenna at eNodeB and UE, single antenna at eNodeB and two
+antennas at UE , two antenna at eNodeB and single antenna at UE , two
+antenna at eNodeB and at UE receiver configuration of dynamic region
+generates the partial bit streams. The set of active RMs along with static logic
+is considered as a complete design for specific diversity. There are
+interdependencies between 4 modes of configurations. Static Logic as well as
+each reconfigurable module must be identical for each configuration that uses
+it. Every configuration must use the same static logic implementation, and
+some configurations might share the same RMs. Run verify configurations to
+ensure that the BIT files are compatible. PR_verify is a tool that must be
+called on any combination of implemented Configurations to validate the
+implementation. The four modes of configurations are selected to verify
+against each other. If the verification checks pass, the PlanAhead software
+reports that no errors were found in a message box. This indicates that design
+is now ready to generate BIT files.
+For each configuration mode like single antenna at eNodeB and
+UE, Single antenna at eNodeB and two antennas at UE, two antenna at
+eNodeB and single antenna at UE , two antenna at eNodeB and at UE,
+multiple BIT files are generated. One full BIT file is generated and can be
+used to program the FPGA during initial configuration. Partial BIT file for
+each Reconfigurable Partition (RP) contains the logic for the module variants
+associated with the particular configuration. Any of the partial BIT files can be
+used to reconfigure the associated PR regions. Maximum of 8 Configuration
+images stored in the CF memory with 8 configuration address. The modules
+for single antenna at eNodeB and UE(SATSAR), single antenna at eNodeB
+and two at UE (SATMAR), two antennas at eNodeB and single at UE
+(MATSAR), two antennas at eNodeB and UE(MATMAR) are stored in CF.
+
+97
+During system run time, Diversity selector gives the Diversity selection signal
+as input for configuration address selection. Based on diversity selection,
+revision select switch modifies the configuration Address, and the System
+ACE configuration controller used as the interface from the CF memory to the
+FPGA configuration memory. For the different timing instant and diversity
+selection one of four configurations are configured into the FPGA memory
+using System ACE controller. Reconfiguration Time will be shorter for partial
+bit stream. So the system will achieve high performance, flexibility and less
+hardware resource elements.
+When single antenna of the PHICH Receiver is enabled, Diversity
+selector enables the systemACE file of single antenna at eNodeB and UE
+configuration as shown in Figure 3.18. SystemACE controller sends the
+configuration data from the CF memory to the FPGA configuration memory.
+Similarly for other three configuration, SystemACE files send the
+configuration data from memory to FPGA through SystemACE configuration
+controller based on the diversity selection by the UE. As reconfiguration times
+are highly dependent on the size and organization of the PRRs, an additional
+benefit is that the reconfiguration time is shorter, so the faster switching
+achieved for the Modification of system functionality.
+
+98
+Figure 3.18 Hardware setup for implementation of PR receiver
+3.5.4 Simulation and Implementation Results
+The PHICH channel receiver modelsim waveform is shown in
+Figure 3.19. Ack1-8 in the waveform shows the 8 user group PHICH and
+ ack signal represents the output. sum is the decision variable shows the
+correct reception of ACK/NACK. Sign bit of variable sum decides the
+output, where sign bit 1 as NACK, 0 as ACK.
+Figure 3.19 Simulation waveforms for PHICH receiver
+
+99
+Implementation in device xc6vlx240tff1156-1 also helps to
+determine the resource utilization which indicates the amount of resources
+exploited by the entire PHICH receiver architecture as shown in Figure 3.20.
+Table 3.7 gives the implemented results of PHICH receiver in terms of
+maximum delay, speed, number of frames and size of Full and Partial
+bitstreams.
+Figure 3.20 Resource utilization graph for PHICH receiver
+Table 3.7 Implementation results four receiver diversities
+Max.
+Speed No of Bitstream
+Method RM Delay/
+(MHz) frames size(kb)
+clk(ns)
+Direct - 16.507 60.580 Whole 9017
+FPGA
+PR Single antenna at eNodeB 13.324 75.052
+and UE
+Single antenna at eNodeB 13.860 72.150
+and two antennas UE 3235(partial
+108
+bit stream)
+Two antenna at eNodeB 14.245 70.200
+and single antenna at UE
+Two antenna at eNodeB 15.555 64.288
+and UE
+
+100
+The FPGA editor for the PHICH receiver with four Diversities is
+shown in Figure 3.21 and Figure 3.22. The FPGA editor shows the single region
+shares the resource utilization of four diversities in the device xc6vlx240tff1156.
+So the hardware reusability is achieved by partial reconfiguration. The
+connections between the I/Os, logic blocks and the utilization of the IC is shown
+in the FPGA editor. Mapping of two antenna at eNodeB and at UE
+configuration has the super set of resources utilized by all four configuration.
+Figure 3.21 Implemented device for single antenna at eNodeB and at UE,
+Single antenna at eNodeB and two antennas at UE
+Figure 3.22 Implemented device for two antenna at eNodeB and single
+antenna at UE , two antenna at eNodeB and at UE
+
+101
+Reconfiguration Time calculation is the one the important parameter
+for partial reconfiguration. A counter module is added into the Static region to
+measure the reconfiguration time which has the faster clock than the system
+clock for the ease of measurement. The time needed to switch between subtasks
+of an application is called reconfiguration time. Counter enables and starts its
+counting when the diversity selection signal is changed. Counter stops the
+counting when the switching between the diversities occur. So the Total time
+includes reconfiguration time and the processing time for the particular
+configuration. Reconfiguration delay varies amongst different systems as it
+strongly depends on the system setup. The reconfiguration time for PHICH
+receiver processing is shown in the Table 3.8. Partial reconfiguration time
+satisfies the LTE time constraint for PHICH receive processing. So the proposed
+Architecture could achieve the reduction in device size by means of hardware
+reusability feature of Partial Reconfiguration.
+Table 3.8 Reconfiguration Time of PHICH Transmitter on virtex-6 device
+Reconfiguration Processing Total time
+From RM To RM
+time(ns) time (ns) taken(ns)
+Single Single antenna at eNodeB and two 160 14.245 174.245
+antenna at antennas at UE
+eNodeB
+Two antenna at eNodeB and single 125 15.555 140.555
+and at UE
+antenna at UE
+Two antenna at eNodeB and UE 310 13.860 323.860
+Single Single antenna at eNodeB and at UE 115 13.324 128.324
+antenna at
+eNodeB and
+Two antenna at eNodeB and single 205 14.245 219.245
+two
+antenna at UE
+antennas UE
+Two antenna at eNodeB and UE 145 15.555 160.555
+Two antenna Single antenna at eNodeB and at UE 125 13.324 138.324
+at eNodeB
+and single Single antenna at eNodeB and two 205 13.860 218.860
+antenna at antennas at UE
+UE Two antenna at eNodeB and at UE 235 15.555 250.555
+Two antenna Single antenna at eNodeB and at UE 310 13.324 323.324
+at eNodeB Single antenna at eNodeB and two 14 5 13.8 60 158. 860
+and UE antennas UE
+Two antenna at eNodeB and single 290 14.245 304.245
+antenna at UE
+
+102
+3.6 SUMMARY
+In this chapter a low complexity, low resource single or multi-
+antenna detection at the receiver system has been proposed and analysed. The
+programming was done in Verilog HDL, and the implementation results are
+discussed in terms of number of LUTs, DSPs, Registers and Slices used. It
+was synthesised using Xilinx ISE and it was implemented using the
+PlanAhead 13.4 PR tool on Virtex 6 Device. . In the detector, computational
+complexity and the resource utilized are minimized by employing arithmetic
+operational rearrangement and sub optimal sequential DSP algorithm called
+the folding approach along with parallelism. The proposed system is compared
+in terms of different folding and parallel folding configurations adopted in the
+system with tradeoff between the timing cycles, operational resources and the
+complexity in manipulation involved in the HARQ Indicator detection. The
+results show that the proposed system that employs parallel folding approach
+is optimal compared to other possible ways, also meeting the LTE frame
+timing constraint. The proposed system is a suitable solution for the area
+optimized hardware implementation of receiver structures for PHICH, the
+LTE physical downlink control channel. Moreover, Partial Reconfiguration
+technique is proposed for the implementation of the combined architecture of
+single antenna at eNodeB and UE, single antenna at eNodeB and two antennas
+UE, two antennas at eNodeB and single antenna at UE, two antennas at
+eNodeB and UE diversities of PHICH for LTE.

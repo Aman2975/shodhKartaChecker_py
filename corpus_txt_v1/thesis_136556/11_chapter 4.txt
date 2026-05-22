@@ -1,0 +1,848 @@
+Chapter-4
+Proposed SEO Guide Architecture and
+System for Identification of Ranking Terms
+4.1 Introduction
+The search engine companies are the heart of the online world. Search engines are so
+popular that over half of all visitors to a website now come from a search engine
+rather than from a direct link on another web page. For each user query, search
+engines may return a large number of documents relevant to the given query. Most of
+the users never look beyond the first page of returning results. So the first search
+engine result page must contain the most relevant documents related to user query. To
+determine the most-relevant pages, a search engine calculates a page score for each
+page. Finally, a list of relevant pages, sorted by their score, is returned to the user. The
+performance of search engines depends on ranking algorithm it uses. Each search
+engine uses their own algorithms for ranking and exact algorithm that compute
+ranking scores are kept secret by the search engines. Search engine optimizers
+analyzed the top search result pages to get secrets of search engines ranking process.
+It helps them to optimize the website specifically and website should have high
+chances of better ranking in search engine result. It is the reason for growing search
+engine optimization technology [FG09]. Some of the SEO techniques can still found
+by inspecting the HTML code within the page source [BCSU05]. In this work, we
+review the source pages of results returned by search engines to understand the
+important features. Means we perform reverse engineering to find out the secret
+behind the ranking algorithm to understand the features which are important. Here we
+analyzed the HTML source code of top results pages. The goal of the first step of our
+work is to find out the features of a web page that have influenced on ranking of the
+page.
+This chapter proposes an algorithm to examine the HTML source code of search
+results and identifies the ranking terms used by major search engines. Section 4.2
+describes the summary of important ranking factors search engine preferred. Section
+4.3 presented the architecture called SEO Guide . Algorithm for proposed SEO
+76
+
+Guide is described in section 4.4. Experimental setup is discussed in section 4.5. We
+have developed a system called SEO Guide and its experimental results for Google
+are illustrated in section 4.6. Experimental Result analysis is shown in section 4.7. In
+section 4.8 experimental result analysis for search results of each search engine is
+shown. Finally, section 4.9 ends with conclusion.
+4.2 Summary of Important Ranking Terms
+Each search engine has its own algorithm and SEO strategies for website evaluation
+and ranking [KS11]. If the ranking algorithm is more appropriate then it returns the
+relevant results. It not only satisfies the user requirements but also increases market
+share of the website. The exact structure of page ranking is kept secret by many
+search engines [Gol08]. We first study different research work done on ranking
+factors and find out which ranking terms are considered most important by
+researchers according to their study.
+Table 4.1 shows the summary of important ranking factors considered by different
+researchers.
+Table 4.1: Summary of different ranking factors
+Author Major Ranking Factors Density
+of
+Keyword
+Keyword Keyword Keyword
+X. Feifei & C. Keyword Keyword
+used in in meta in meta
+Guangnian, used in used in 3%-5%
+Anchor keyword description
+2009 title tag alt text
+text tag tag
+Keyword
+C. Zhu & G. Length Keyword Keyword Keyword
+density in 4%-8%
+Wu, 2011 of URL in URL in Title in H
+H 2
+1
+Keyword
+J. Shi, Y. Cao Keyword Keyword Keyword Keyword
+used in
+& X. Zhao, used in used used in used in alt 1%-7%
+Anchor
+2010 title tag meta tag body tag tag
+text
+Keyword
+M. Yunfeng, Inbound Outgoing Keyword Content
+in domain 2%-8%
+2010 links links in URL of Page
+name
+F. Wang, Y. Customizat
+Page Links in Title Layer
+Li and Y. ion of 404 2%-8%
+size pages length number
+Zhang, 2011 error pages
+Keyword used in title tag, anchor text, alt text, meta-keyword tag, meta-description
+tag, H1, H2 header tag, density of keyword in title tag, body tag and number of links
+77
+
+used in web pages are the most important ranking factors considered by major search
+engines. From time to time, search engine makes necessary changes in their ranking
+algorithm. However according to our knowledge, there does not exist any systematic
+approach to validate or disapprove these assumptions.
+From all these results, we build the architecture to facilitate the necessary
+identification of ranking terms used by each search engine. We have named this
+architecture as SEO Guide and it is explained in section 4.3.
+4.3 Proposed SEO Guide Architecture
+We analyzed the search engine result pages and study research work over search
+engine optimization techniques [PPP13]. We summarize common features for top
+result pages and then recognized the factors playing the important role in web search.
+First we introduce a novel architecture called SEO Guide . This architecture is
+proposed for identification of ranking terms in major search engines over sample
+corpus. We designed and develop algorithm using concept of proposed architecture. It
+analyzed the web pages and find out the important ranking terms used in web pages
+and generate analysis report. Figure 4.1 shows the architecture of web page analysis
+system called SEO Guide .
+Figure 4.1: Architecture of SEO Guide
+In SEO Guide architecture, the Page reading module reads specified number of
+pages retrieved from results of major search engines such as Google, Yahoo, Bing,
+78
+
+Ask etc. The module HTML tag analyzer reads the source page and identifies the
+keywords that appear in different HTML tags which match with search keywords.
+Analysis of results done by Page analysis module and the analysis report is
+generated.
+We have surveyed major search engines by visiting and actually sending ten
+different queries to selected seven major search engines. We collected the search
+results with their ranking position, their URL path, page contents and stored them
+in files. Ten different directories according to search keyword are created. Each
+directory contains subdirectories for each search engines result data. The goal of
+the system is to automatically identify the ranking factors used in major search
+engines result pages.
+4.3.1 Page Reading module
+We provide search keyword, the path of the stored files containing search results,
+and a number of retrieved results as inputs to the page reading module. Based on
+search keyword and the number given, page reading module reads specified number
+of pages retrieved from results of major search engines such as Google, Yahoo, Bing,
+Ask etc.
+4.3.2 HTML Tag Analyzer
+Search engines ranking position and value of web based companies mainly depend on
+how SEO is implemented [AEH13]. HTML tag analyzer reads the source pages,
+remove stop words and identify the number of search keywords that appears in
+various HTML tags. According to research, outbound links as well as inbound links and
+links within website have great impact on the web ranking [Ken03]. So this module
+also counts the number of links that appear on the page. The ranking factors
+implemented in SEO Guide are listed in Table 4.2.
+4.3.3 Page Analysis module
+The Page analysis module is used to analyze the ranking terms found in retrieved
+result pages for each query on search engine. It also gives a comparative analysis of
+ranking results returned by page reading module for each search engine. It generates
+reports of result pages for each search engine including all terms. So researchers can
+79
+
+make quantitative analysis accordingly. SEO Guide gives an analysis for top 100
+pages, then top 101-200 pages, top 201-300 pages and so on.
+Table 4.2: Important Ranking Factors for Ranking of Websites
+Group Feature Detail
+Header TITLE Keyword in title tag of HTML header
+META KEYWORD Keyword in meta-keyword tag
+Body DENSITY Keyword density in body tag
+H1 Keyword in H1 tag
+Heading H2 Keyword in H2 tag
+H3 Keyword in H3 tag
+ANCHOR Keyword in anchor text
+Link IMAGE Keyword in alt image tag
+LINK COUNT Quantity of links in page
+4.4 Proposed Algorithm for SEO Guide 
+Search engine algorithm analysis system SEO Guide is designed and developed
+to read and analyse the HTML source code and to discover ranking terms used by
+major search engines. The goal of the system is to automatically identify the ranking
+factors used in major search engines result pages. These ranking factors may predict
+the ranking position of result pages. As entire optimization process depends on search
+keyword [JYX10], we consider search keyword as one of the input parameters. Inputs
+given to the SEO Guide are the search keyword and the HTML source code of
+retrieved results. The program processes pages according to this search keyword and
+finds out the ranking term used in search results. It returns analysis report regarding
+ranking factors.
+80
+
+STEP 1: START
+STEP 2: ENTER THE SEARCH KEYWORD AND RANGE OF DOCUMENTS TO BE PROCESSED
+STEP 3: FOR EACH SEARCH FILE REPEAT
+IF KEYWORD PRESENT IN URL FILEPATH
+THEN
+INCREMENT UKEYWORD COUNT BY 1
+END IF
+IF KEYWORD PRESENT IN ANCHOR TEXT TAG
+THEN
+INCREMENT AKEYWORD COUNT BY 1
+END IF
+IF KEYWORD PRESENT IN TITLE TAG
+THEN
+INCREMENT TKEYWORD COUNT BY 1
+END IF
+IF KEYWORD PRESENT IN META KEYWORD TAG
+THEN
+INCREMENT MKEYWORD COUNT BY 1
+END IF
+IF KEYWORD PRESENT IN H1 TAG
+THEN
+INCREMENT H1 TAG COUNT BY 1
+END IF
+IF KEYWORD PRESENT IN H2 TAG
+THEN
+INCREMENT H2 TAG COUNT BY 1
+END IF
+IF KEYWORD PRESENT IN H3 TAG
+THEN
+INCREMENT H3 TAG COUNT BY 1
+END IF
+IF KEYWORD PRESENT IN ALT TEXT TAG
+THEN
+INCREMENT ALKEYWORD COUNT BY 1
+END IF
+ADD NUMBER OF LINKS IN A PAGE
+STEP 4: COMPUTE AVERAGE OF RANKING FACTORS EXCEPT NUMBER OF LINKS
+STEP 5: STOP
+81
+
+4.5 Experimental Setup
+To start with we stored web pages returned by major search engines after submitting
+the queries. We decided ten different search keywords namely beauty , 3d tv ,
+ deluxe room , graphic design , house plan , insurance , iPod , pasta pizza ,
+ PSP and search engine optimization . These keywords are given to major search
+engines namely About, Ask, Bing, Gigablast, Cuil, Google and Yahoo. The search
+engines return results with a ranking of the site. Site ranking position, URL and
+page contents are stored in different files. Our data set consists of ranking results,
+return by major search engines for each query. These pages were saved in separate
+directories. Ten different directories according to each search keyword are created.
+Each directory contains subdirectories for each search engines result data.
+4.6 Experimental Results of Google for each query
+We have developed and implemented the system in C# with .net framework. The
+output window is shown in fig. 4.2. The databases are stored in excel files. Inputs
+given to the system are the search keyword and number of source files of each search
+engine result data. System reads these files, finds the search keyword in each source
+file, performs processing and returns output. Table 4.3 shows sample result for search
+keyword beauty for given input range of top 1 to 25 results.
+S E O A
+EARCH NGINE PTIMIZATION NALYSIS
+Name of
+beauty
+Directory Keyword to Search
+d:\beauty_2
+Start file no.
+25
+End File No.
+1
+Search Analysis
+Figure 4.2: Output window for SEO Analysis to enter input
+82
+
+Table 4.3: Important Ranking Factors count for search keyword beauty 
+Meta- Alt- Number Keyword
+Title H1 H2 H3 Anchor
+keywords text of links Density
+d:\1_25_beauty\about_beauty
+60 88 56 52 16 0 72 2849 8.28
+d:\1_25_beauty\ask_beuty
+68 56 48 24 12 16 60 4432 3.28
+d:\1_25_beauty\bing_beauty
+84 68 52 12 16 04 52 5356 6.04
+d:\1_25_beauty\cuil_beauty
+68 68 36 24 08 28 48 2977 3.84
+d:\1_25_beauty\giga_beauty
+68 56 68 28 12 16 56 3132 2.92
+d:\1_25_beauty\google_beauty
+93.33 66.67 60 13.33 6.67 46.66 66.67 1156 6.93
+d:\1_25_beauty\yahoo_beauty
+80 68 52 32 20 24 48 5890 5.32
+The results contained count of important ranking factors found for each query on each
+search engine. The count is measured in percentage. System finds the important
+ranking factors and measured in percentage. The results obtained for first 1 to 25
+results, then for 26 to 50 results and so on. We collected all the output results obtained
+by the system. The output results are stored in different tables. Sample results
+collected for each of 10 queries on Google search engine are presented in following
+tables.
+Table 4.4: Important Ranking Factors count for all search results of Google for keyword
+ 3d tv 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 45.83 56 62.5 70 52.13 60.23 64.21 61.46
+Meta_keyword tag 37.5 44 62.5 65 54.26 53.41 49.47 56.25
+H1 header tag 37.5 20 43.75 45 36.17 42.05 32.63 51.04
+H2 header tag 4.17 12 18.75 30 14.89 15.91 22.11 14.58
+H3 header tag 8.33 4 6.25 5 5.32 5.68 8.42 12.5
+Alt text tag 20.83 16 18.75 15 12.77 14.77 9.47 14.58
+Anchor tag 20.83 24 43.75 65 42.55 50 60 48.96
+density in body tag 1 1.28 1.81 3.15 2.65 1.39 2.25 2.77
+Number of links 3683 3098 1771 2612 14312 17019 13068 13925
+83
+
+Figure 4.3 : Ranking Factors count for search results of Google for keyword 3d tv 
+84
+
+Table 4.5: Important Ranking Factors count for search results of Google for keyword
+ beauty 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 93.33 58.33 54.17 55 70.59 69.79 71.43 78.13
+Meta_keyword tag 66.67 41.67 16.67 20 55.29 47.97 66.33 66.67
+H1 header tag 60 33.33 29.17 15 18.82 35.42 32.65 40.63
+H2 header tag 13.33 4.167 8.33 10 17.65 8.33 8.163 20.83
+H3 header tag 6.67 16.67 8.33 5 9.41 8.33 5.10 15.63
+Alt text tag 46.67 16.67 8.33 10 10.59 4.17 15.31 27.08
+Anchor tag 66.67 54.17 41.67 35 74.12 57.29 62.24 65.63
+density in body tag 6.93 3 1.75 0.7 3.68 3.073 3.88 4.59
+Number of links 1156 1873 5144 1936 11142 11662 14745 11005
+Table 4.6: Important Ranking Factors count for results of Google for keyword
+ deluxe room 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 45.83 20.83 60 30.43 42.86 54.17 46.15 34
+Meta_keyword tag 33.33 25 40 17.39 18.38 40.63 32.69 23
+H1 header tag 20.83 8.33 20 17.39 20.41 25 13.46 10
+H2 header tag 16.67 8.33 0 8.69 12.24 10.42 9.62 8
+H3 header tag 0 4.167 0 0 8.16 5.21 7.69 2
+Alt text tag 12.5 16.67 20 8.69 18.37 13.54 15.38 11
+Anchor tag 45.83 33.33 80 30.43 40.82 44.79 32.69 41
+density in body tag 1.04 0.92 1.8 0.91 1.18 2.07 1.38 1.15
+Number of links 646 4432 49 1276 2787 5745 3978 7059
+Table 4.7: Important Ranking Factors count for all search results of Google for keyword
+ graphic design 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 58.33 68 69.56 66.67 55.10 58.16 57.29 60.42
+Meta_keyword tag 62.5 80 65.22 79.17 71.43 65.31 63.54 67.71
+H1 header tag 25 20 17.39 25 18.37 17.35 22.92 25
+H2 header tag 16.67 8 13.04 4.17 4.08 4.08 12.5 11.46
+H3 header tag 8.33 0 8.69 4.17 3.06 1.02 9.38 1.04
+Alt text tag 20.83 16 13.04 12.5 15.31 10.20 11.46 12.5
+Anchor tag 66.67 64 43.48 50 40.82 41.84 48.96 69.79
+density in body tag 7.88 3 1.83 1.21 2.29 1.99 1.88 2.39
+Number of links 3516 2315 1514 1584 5846 6242 7345 15005
+85
+
+Figure 4.4 : Ranking Factors count for search results of Google for keyword beauty 
+86
+
+Figure 4.5 : Ranking Factors count for search results of Google for keyword deluxe room 
+87
+
+Figure 4.6 : Important Ranking Factors count for all search results of Google for keyword
+ graphic design 
+88
+
+Table 4.8: Important Ranking Factors count for all search results of Google for keyword
+ house plan 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 72 68 60 66.67 53.76 53.68 55.21 59.37
+Meta_keyword tag 72 76 80 83.33 58.06 61.05 64.58 71.87
+H1 header tag 24 32 20 20.83 29.03 28.42 28.13 32.29
+H2 header tag 12 12 10 16.67 9.68 17.89 14.58 9.37
+H3 header tag 8 8 10 8.33 8.60 7.37 6.25 5.21
+Alt text tag 12 24 20 8.33 11.82 9.47 11.46 15.63
+Anchor tag 52 44 50 45.83 43.01 46.32 52.08 43.75
+density in body tag 6.84 8.4 7.7 5.79 4.74 6.147 3.78 4.24
+Number of links 2747 1829 1472 1645 7887 7821 8094 10905
+Table 4.9: Important Ranking Factors count for all search results of Google for keyword
+ insurance 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 16 28 68 17.39 15.96 14.74 17.35 13.04
+Meta_keyword tag 32 48 56 34.78 28.72 30.53 23.47 16.30
+H1 header tag 8 0 48 4.35 4.25 4.21 6.12 9.78
+H2 header tag 0 4 4 4.35 3.19 1.05 4.08 6.52
+H3 header tag 4 0 4 4.35 3.19 2.10 1.02 5.43
+Alt text tag 4 16 24 4.35 7.45 6.31 11.22 7.61
+Anchor tag 48 52 68 47.83 38.30 38.95 36.73 32.61
+density in body tag 0.6 0.44 9.36 1.26 1.44 1.21 0.83 1.67
+Number of links 2777 1803 1855 1830 6888 6582 14531 12936
+Table 4.10: Important Ranking Factors count for all search results of Google for keyword
+ iPod 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 64 88 68 48 58.58 68 65.66 65
+Meta_keyword tag 52 56 56 68 65.6 55 65.66 62
+H1 header tag 40 72 48 56 42.42 46 41.41 59
+H2 header tag 20 12 4 12 15.15 18 13.13 13
+H3 header tag 4 16 4 8 8.08 14 10.10 21
+Alt text tag 4 20 24 36 17.17 10 15.15 14
+Anchor tag 60 48 68 52 54.54 64 56.56 62
+density in body tag 13.48 12.08 9.36 13.24 10.65 8.69 8.30 8.22
+Number of links 1409 2999 1855 1197 6788 7374 7419 7144
+89
+
+Figure 4.7 : Important Ranking Factors count for all search results of Google for keyword
+ house plan 
+90
+
+Figure 4.8 : Important Ranking Factors count for all search results of Google for keyword
+ insurance 
+91
+
+Figure 4.9 : Important Ranking Factors count for all search results of Google for keyword
+ iPod 
+92
+
+Table 4.11: Important Ranking Factors count for all search results of Google for keyword
+ pasta pizza 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 8 4 16.67 4 25 27.84 32.43 25
+Meta_keyword tag 4 8 12.5 4 21.88 22.68 27.03 23
+H1 header tag 4 4 12.5 0 21.87 20.62 22.97 21
+H2 header tag 0 0 0 0 8.33 7.22 13.51 5
+H3 header tag 0 0 0 0 3.13 7.22 5.40 2
+Alt text tag 0 0 0 0 4.167 7.22 8.11 5
+Anchor tag 0 4 12.5 0 12.5 10.31 18.92 12
+density in body tag 0 0.04 0.04 0 0.24 0.22 0.93 0.3
+Number of links 2567 2559 1744 1908 6615 6305 5615 7174
+Table 4.12: Important Ranking Factors count for all search results of Google for keyword
+ PSP 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 54.17 64 56 80 62.34 62 62 63.64
+Meta_keyword tag 62.5 80 68 64 57.79 57 60 56.56
+H1 header tag 54.17 60 28 44 29.87 33 46 52.52
+H2 header tag 12.5 16 8 12 18.83 15 18 16.16
+H3 header tag 12.5 0 8 8 10.39 4 11 5.05
+Alt text tag 16.67 12 24 12 14.93 14 24 21.21
+Anchor tag 58.33 72 64 44 60.39 56 55 62.63
+density in body tag 13.12 8.6 5.84 13.44 10.08 7.29 7.97 7.65
+Number of links 1509 2134 1661 1988 10204 5759 6534 9043
+Table 4.13: Important Ranking Factors count for all search results of Google for keyword
+ Search Engine Optimization 
+1 to 26 to 51 to 76 to 101 to 201 to 301 to 401 to
+Keyword in 25 50 75 100 200 300 400 500
+Title tag 68 66.67 39.13 48 63.26 48.98 47 41.41
+Meta_keyword tag 68 87.5 86.95 68 85.71 70.49 65 67.67
+H1 header tag 28 37.5 21.74 20 20.41 21.43 17 19.19
+H2 header tag 20 16.67 13.04 16 14.28 11.22 13 6.06
+H3 header tag 8 4.167 8.69 4 7.14 5.10 3 5.05
+Alt text tag 28 20.83 34.78 16 22.45 22.45 17 13.13
+Anchor tag 84 66.67 73.91 48 62.24 63.26 57 56.56
+density in body tag 2.16 2.42 2.35 2.4 2.29 2.44 2.16 1.99
+Number of links 2030 1080 1883 1882 5544 5190 6066 6156
+93
+
+Figure 4.10 : Important Ranking Factors count for all search results of Google for keyword
+ pasta pizza 
+94
+
+Figure 4.11 : Important Ranking Factors count for all search results of Google for keyword
+ PSP 
+95
+
+Figure 4.12 : Important Ranking Factors count for all search results of Google for keyword
+ Search Engine Optimization 
+96
+
+4.7 Experimental Results Analysis
+The system SEO Guide generates the reports as shown in following tables. In
+table 4.14, we have summarized the statistical data regarding the search results of all
+search engines for the keyword beauty . Here we presented the output of top 100
+pages of each search engine. Identified ranking factors are measured in percentage
+while links found in pages are counted in number. Report analysis for each query is
+listed in following tables.
+Table 4.14: Report analysis of ranking factors for query beauty on major search engines
+Search Engines
+Ranking Factors About Ask Bing Giga Google Yahoo
+Keyword in Title tag 50 78.59 84.54 62.83 65.21 58.33
+Keyword in meta keyword tag 92 49.36 74.29 59.83 36.25 39.58
+Keyword in H1 header tag 42 35.95 46.37 44.08 34.38 36.46
+Keyword in H2 header tag 56 11.27 53.67 20.54 8.96 13.54
+Keyword in H3 header tag 9 9.14 4.17 10.29 9.17 7.29
+Keyword in alt text tag 2 17.41 18.58 17.54 20.42 13.54
+Keyword in anchor tag 78 60.64 57.79 72.33 49.38 42.71
+Keyword density in body tag 7.75 5.82 6.22 5.33 3.1 3.1
+Number of links 11689 23379 18124 11677 10109 13314
+Table 4.15: Report analysis of ranking factors for query 3d tv on major search engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag 14.88 53.14 50.57 34.14 46.00 58.58
+Keyword in meta keyword tag 33.38 44.80 49.04 27.86 47.00 52.25
+Keyword in H1 header tag 13.25 35.91 35.61 20.51 41.00 36.56
+Keyword in H2 header tag 1.00 15.32 14.52 4.49 15.00 16.23
+Keyword in H3 header tag 0.00 10.49 10.13 2.00 12.00 5.90
+Keyword in alt text tag 1.63 7.49 11.80 4.88 12.00 17.65
+Keyword in anchor tag 53.50 57.11 46.80 36.07 41.00 38.40
+Keyword density in body tag 0.98 1.28 4.99 0.87 2.71 1.81
+Number of links 10468 16343 10831 20774 9842 11164
+97
+
+Figure 4.13 : Ranking factors for query beauty on major search engines
+98
+
+Figure 4.14 : Ranking factors for query 3d tv on major search engines
+99
+
+Table 4.16 : Report analysis of ranking factors for query deluxe room on major search
+engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag 14.58 59.50 7.39 0.00 48.04 37.70
+Keyword in meta keyword tag 22.92 60.67 5.21 0.00 49.96 45.62
+Keyword in H1 header tag 11.46 52.67 6.34 0.00 19.46 22.61
+Keyword in H2 header tag 0.00 10.00 1.14 0.00 11.33 6.41
+Keyword in H3 header tag 1.00 6.00 1.14 1.00 5.08 1.14
+Keyword in alt text tag 7.29 26.33 2.18 2.00 12.33 12.30
+Keyword in anchor tag 15.58 76.83 14.68 4.38 53.12 34.42
+Keyword density in body tag 0.70 2.49 0.14 0.15 4.09 1.87
+Number of links 4342 6038 4323 3076 9686 5211
+Table 4.17 : Report analysis of ranking factors for query graphic design on major search
+engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag 55.63 69.09 17.04 63.67 71.58 52.58
+Keyword in meta keyword tag 89.72 60.54 17.17 68.80 75.75 54.63
+Keyword in H1 header tag 56.79 32.77 3.14 34.93 36.50 24.25
+Keyword in H2 header tag 4.79 10.30 3.04 16.36 17.37 12.17
+Keyword in H3 header tag 53.75 14.39 2.00 9.40 9.25 6.08
+Keyword in alt text tag 2.00 17.47 3.18 21.75 25.54 10.21
+Keyword in anchor tag 59.34 48.59 20.71 68.59 50.04 56.67
+Keyword density in body tag 1.70 2.12 1.14 0.85 3.08 2.57
+Number of links 9672 15369 11295 12415 9764 10449
+Table 4.18: Report analysis of ranking factors for query house plan on major search
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag 20.00 60.29 58.81 59.33 62.28 40.00
+Keyword in meta keyword tag 39.00 76.46 72.22 66.22 56.39 40.00
+Keyword in H1 header tag 8.00 35.08 33.04 41.75 45.50 19.00
+Keyword in H2 header tag 6.00 5.58 12.98 16.58 6.78 8.00
+Keyword in H3 header tag 2.00 6.04 8.18 6.39 3.39 4.00
+Keyword in alt text tag 5.00 7.13 20.01 10.39 10.89 5.00
+Keyword in anchor tag 80.00 50.25 39.80 42.86 37.83 40.00
+Keyword density in body tag 2.11 6.59 7.27 7.73 4.80 5.23
+Number of links 7891 5191 5176 6787 3589 9500
+100
+
+Figure 4.15 : Ranking factors for query deluxe room on major search engines
+101
+
+Figure 4.16 : Ranking factors for query graphic design on major search engines
+102
+
+Figure 4.17 : Ranking factors for query house plan on major search engines
+103
+
+Table 4.19: Report analysis of ranking factors for query insurance on major search engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag 31 8.21 7.04 27.69 26.33 35.54
+Keyword in meta keyword tag 42 19.42 19.08 36.82 33.67 37.63
+Keyword in H1 header tag 23 4.13 3.00 12.65 20.25 26.54
+Keyword in H2 header tag 2 2.04 3.00 5.26 4.08 8.13
+Keyword in H3 header tag 14 6.17 3.00 3.09 3.04 5.13
+Keyword in alt text tag 0 5.04 3.00 8.48 7.12 6.17
+Keyword in anchor tag 58 29.55 43.33 28.21 43.12 41.58
+Keyword density in body tag 4.92 0.63 0.76 2.21 2.96 6.80
+Number of links 9815 8580 13454 10714 10190 8262
+Table 4.20: Report analysis of ranking factors for query iPod on major search engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag
+74.00 69.93 73.06 66.15 55.00 48.54
+Keyword in meta keyword tag
+16.00 59.43 62.24 76.49 55.00 46.63
+Keyword in H1 header tag
+79.00 45.92 61.18 41.15 48.00 31.54
+Keyword in H2 header tag
+21.00 13.47 10.94 18.39 12.00 13.13
+Keyword in H3 header tag
+9.00 10.60 9.94 8.17 8.00 6.13
+Keyword in alt text tag
+26.00 10.43 8.00 11.48 9.00 12.17
+Keyword in anchor tag
+35.00 50.03 36.35 49.38 48.00 50.58
+Keyword density in body tag
+18.14 10.45 12.01 9.80 7.96 7.19
+Number of links 6431 16171 8290 23148 9015 7515
+Table 4.21: Report analysis of ranking factors for query pasta pizza on major search
+engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag 0.00 12.34 8.00 2.04 14.00 43.39
+Keyword in meta keyword tag 1.00 5.08 8.00 5.04 10.00 44.83
+Keyword in H1 header tag 0.00 3.04 4.00 1.00 8.00 28.72
+Keyword in H2 header tag 0.00 6.22 0.00 0.00 3.00 10.83
+Keyword in H3 header tag 0.00 1.09 1.00 1.00 1.00 6.83
+Keyword in alt text tag 0.00 4.08 2.00 2.00 6.00 14.89
+Keyword in anchor tag 2.00 7.34 5.00 4.00 6.00 47.44
+Keyword density in body tag 0.01 0.15 0.10 0.01 0.33 5.10
+Number of links 11434 8928 5083 8056 5105 6106
+104
+
+Figure 4.18 : Ranking factors for query insurance on major search
+105
+
+Figure 4.19 : Ranking factors for query iPod on major search engines
+106
+
+Figure 4.20 : Ranking factors for query pasta pizza on major search engines
+107
+
+Table 4.22: Report analysis of ranking factors for query PSP on major search engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag 65.96 53.85 8.00 2.04 61.00 61.08
+Keyword in meta keyword tag 23.69 60.44 8.00 5.04 57.00 65.25
+Keyword in H1 header tag 79.27 22.82 4.00 1.00 45.00 41.08
+Keyword in H2 header tag 12.39 10.26 0.00 0.00 13.00 16.25
+Keyword in H3 header tag 64.93 12.84 1.00 1.00 9.00 10.25
+Keyword in alt text tag 23.64 19.00 2.00 2.00 18.00 22.33
+Keyword in anchor tag 35.04 59.39 5.00 4.00 56.00 71.17
+Keyword density in body tag 16.39 4.94 0.10 0.01 4.72 7.64
+Number of links 9691 17489 5083 8056 6156 3539
+Table 4.23: Report for ranking factors on Search Engine Optimization on major search
+engines
+Search Engines
+Ranking Factors
+About Ask Bing Giga Google Yahoo
+Keyword in Title tag
+39.00 70.00 68.67 42.17 70.50 68.00
+Keyword in meta keyword tag
+36.00 52.00 83.75 63.96 79.54 68.00
+Keyword in H1 header tag
+25.00 33.00 36.38 20.54 40.87 28.00
+Keyword in H2 header tag
+8.00 11.00 18.21 5.12 14.33 20.00
+Keyword in H3 header tag
+7.00 9.00 8.08 3.04 12.17 8.00
+Keyword in alt text tag
+5.00 6.00 21.08 10.29 21.58 28.00
+Keyword in anchor tag
+83.00 61.00 79.88 46.33 72.50 84.00
+Keyword density in body tag
+2.64 1.30 2.54 0.94 2.83 2.16
+Number of links
+20935 13419 7007 12472 6845 2030
+We observed the results and from that it is clear that each search engine has its
+own criteria for ranking of web pages. Distribution of percentage of each ranking
+factor is different for different search engines e.g. Google uses the top ranking
+factors as Keyword in Title tag, Keyword in keyword-meta tag, Keyword in Anchor
+text, Keyword in H1 tag, density of keyword in body tag, and quantity of links. Google
+has less emphasis on alt text tag and H3 header tag. Ask uses some of the factors
+same as that of Google but it also consider H3 as one of the important factor. From
+the bar charts given in fig. 4.3 it is clear that the Google has implemented its
+search engine algorithm in an efficient manner. The Google s result list contains more
+relevant pages as compared to other search engines.
+108
+
+Figure 4.21 : Ranking factors for query PSP on major search engines
+109
+
+Figure 4.22 : Ranking factors for query Search Engine Optimization on major search engine
+110
+
+We further work first on the results produced by the Google search engine as
+representative. Here we observed that the top 5 ranking factors are: Keyword in Title
+tag, Keyword in the keyword-meta tag, Keyword in Anchor text, Keyword in H1 tag
+and quantity of links. The percentage for each of the ranking factors found except the
+quantity of links is above 34%. Search keyword used in Title tag in all major search
+engines is above 62%. The links used in web pages are above 10,000 in all major
+search engines for top 100 results. We observed that the title tag and the quantity of
+links used in web pages are the most effective ranking factors. Frequency of
+keyword should be between 3%-7% for better ranking position in search engine result
+pages. Search keyword gives priority to order of header tag as a higher priority to
+header H1 tag, then H2 tag, then H3 tag. Keyword used in alt text is less than 21%.
+Search engine gives less preference to alt text tag.
+4.8 Experimental Results of each search engine
+Now we have been processed the first 25 result pages after processing each query
+on each search engine. We have calculated the percentage of occurrence of each of
+ranking factors for each query for a particular search engine. The important ranking
+factors are listed in the first column of each table. The remaining column gives the
+percentage for each keyword for the corresponding ranking factor.
+Table 4.24: Report Analysis for all keywords on Google search engine
+Keyword 3d Deluxe Graphic House Pasta
+in tv Beauty Room Design Plan Insurance iPod Pizza PSP SEO
+Title tag 45.8 93.33 45.83 58.33 72 16 64 8 54.2 68
+Meta
+keyword
+tag 37.5 66.67 33.33 62.5 72 32 52 4 62.5 68
+H1 header
+tag 32.5 60 20.83 25 24 8 40 4 54.2 28
+H2 header
+tag 4.16 13.33 16.66 16.67 12 0 20 0 12.5 20
+H3 header
+tag 8.33 6.67 0 8.33 8 4 4 0 12.5 8
+Alt text tag 20.8 46.67 12.5 20.83 12 4 4 0 16.7 28
+Anchor tag 20.8 66.67 45.83 66.67 52 48 60 0 58.3 84
+density in
+body tag 1 6.93 1.042 7.88 6.84 0.6 13.5 0 13.1 2.16
+Number of
+links 3683 1156 646 3516 2747 2777 1409 2567 1509 2030
+111
+
+Figure 4.23 : Representation of Ranking factors for Google
+112
+
+Table 4.25: Report analysis for all keywords on About Search engine
+Keyword 3d Deluxe Graphic House Pasta
+in tv Beauty Room Design Plan Insurance iPod Pizza PSP SEO
+Title tag
+44 60 4.35 56 40 24 76 83.33 82.3 48
+Meta
+keyword
+tag 52 88 4.3 96 60 48 12 16.67 15.7 4
+H1 header
+tag 40 56 0 56 20 16 80 87.5 86.5 24
+H2 header
+tag 0 52 0 8 0 4 32 12.5 14.5 8
+H3 header
+tag 0 16 0 40 0 8 12 70.83 70.8 8
+Alt text tag
+4 0 0 8 20 0 20 20.83 22.1 0
+Anchor tag
+84 72 0 48 60 60 40 16.67 17.3 72
+density in
+body tag 1.92 8.28 0.22 12.24 2.6 3.56 18.2 19.17 19.2 2.88
+Number of
+links 1806 2849 93 2777 522 2339 1831 2349 2351 2268
+Table 4.26: Report analysis for all keywords on Ask Search engine
+Keyword in 3d Beauty Deluxe Graphic House Insurance iPod Pasta PSP SEO
+tv Room Design Plan Pizza
+Title tag 44 68 25 56 100 12.5 56 24 64 72
+Meta 52 56 25 80 100 25 60 12 72 76
+keyword
+tag
+H1 header 40 44 12.5 40 100 4.17 44 8 36 32
+tag
+H2 header 0 8 0 12 0 4.17 16 12 28 20
+tag
+H3 header 0 12 0 16 0 8.33 4 0 8 4
+t36ag
+Alt text tag 4 16 12.5 24 0 4.17 12 8 20 12
+Anchor tag 84 60 25 44 100 37.5 36 4 64 72
+density in 1.92 3.28 0.83 3.84 1 0.63 8.92 0.4 6.92 1.88
+body tag
+Number of 1806 4432 1729 4198 113 2990 6686 1843 5883 2462
+links
+113
+
+Figure 4.24 : Representation of Ranking factors for About
+114
+
+Figure 4.25 : Representation of Ranking factors for Ask
+115
+
+Table 4.27: Report analysis for all keywords on Bing Search engine
+Keyword 3d Deluxe Graphic House Pasta
+in tv Beauty Room Design Plan Insurance iPod Pizza PSP SEO
+Title tag 60 84 60 16 28.57 12 72 4 60 66.7
+Meta
+keyword
+tag 64 68 56 12 35.71 28 60 8 44 75
+H1 header
+tag 52 48 56 8 16.67 4 68 0 16 37.5
+H2 header
+tag 8 12 0 8 11.9 8 16 0 8 20.8
+H3 header
+tag 16 0 8 8 2.38 4 8 0 8 8.33
+Alt text tag 8 16 16 4 9.52 0 12 0 24 8.33
+Anchor tag 56 52 72 32 19.05 64 28 0 36 87.5
+density in
+body tag 8.64 6.04 2.48 1.52 4.12 0.88 11.2 0.12 4.8 2.38
+Number of
+links 1853 5356 1683 3945 3023 4585 2741 257 2474 2065
+Table 4.28: Report analysis for all keywords on Cuil Search engine
+Keyword 3d Deluxe Graphic House Pasta
+in tv Beauty Room Design Plan Insurance iPod Pizza PSP SEO
+Title tag 36 68 4.17 62.5 33.33 12 60 0 80 33.3
+Meta
+keyword
+tag 32 68 4.17 75 38.89 24 72 12 72 75
+H1 header
+tag 20 36 4.17 25 25 8 28 0 44 12.5
+H2 header
+tag 0 24 0 8.33 8.33 4 24 0 4 0
+H3 header
+tag 4 8 0 12.5 5.55 8 16 0 16 0
+Alt text tag 4 28 4.17 20.83 5.55 0 16 0 20 8.33
+Anchor tag 40 48 8.33 54.17 19.44 28 52 4 84 41.7
+density in
+body tag 0.56 3.84 0.25 4.75 6.08 0.68 11.9 0 4.84 0.75
+Number of
+links 6246 2977 1421 3318 3911 2927 5814 1701 5989 3499
+116
+
+Figure 4.26 : Representation of Ranking factors for Bing
+117
+
+Figure 4.27 : Representation of Ranking factors for Cuil
+118
+
+Table 4.29: Report analysis for all keywords on Gigablast Search engine
+Keyword 3d Deluxe Graphic House Pasta
+in tv Beauty Room Design Plan Insurance iPod Pizza PSP SEO
+Title tag 60 68 0 56 61.11 12.5 64 20 56 79.2
+Meta
+keyword
+tag 64 56 0 68 55.56 20.83 56 8 48 66.7
+H1 header
+tag 52 68 0 44 50 12.5 64 16 52 41.7
+H2 header
+tag 12 28 0 20 11.11 4.17 20 0 20 20.8
+H3 header
+tag 24 12 4 8 5.56 0 4 4 8 4.17
+Alt text
+tag 12 16 4 16 5.56 4.17 4 4 28 20.8
+Anchor
+tag 48 56 8 52 33.33 33.33 56 8 68 75
+density in
+body tag 2.08 2.92 0.32 5.52 2.78 0.92 8.28 0.52 4.28 2.5
+Number of
+links 1222 3132 1281 4207 809 3216 2481 1448 2879 2802
+Table 4.30: Report analysis for all keywords on Yahoo Search engine
+Keyword 3d Deluxe Graphic House Pasta
+in tv Beauty Room Design Plan Insurance iPod Pizza PSP SEO
+Title tag 64 80 44 79.17 68 12 68 16 64 52
+Meta
+keyword
+tag 80 68 40 70.83 64 32 76 4 68 72
+H1
+header
+tag 56 52 32 37.5 36 8 36 0 36 48
+H2
+header
+tag 12 12 4 29.17 0 4 12 4 16 20
+H3
+header
+tag 12 8 0 8.33 12 16 20 0 12 4
+Alt text
+tag 12 16 16 8.33 20 4 4 4 16 12
+Anchor
+tag 52 48 36 75 28 60 28 8 48 64
+density in
+body tag 3.56 5.32 2.2 3.46 8 0.84 11.9 0.08 6.32 1.24
+Number
+of links 6532 5890 1344 1135 2943 2071 7890 3352 3656 2754
+119
+
+Figure 4.28 : Representation of Ranking factors for Gigablast
+120
+
+Figure 4.29 : Representation of Ranking factors for Yahoo
+121
+
+It is observed that the values of each ranking factor varied according to the query. It
+is not fixed. As it is varying for each query so it is not possible to assume any
+static value as a threshold value for each of ranking factor. So we will further
+analyze it to find some relation between the keyword and these ranking factors.
+4.9 Conclusion
+In this chapter, SEO GUIDE architecture had been presented. Different modules in
+SEO GUIDE architecture are explained. This chapter also includes the algorithm for
+identification of ranking terms in search results. Though each search engine follows
+some of the specific ranking factors still they work differently[PP15b]. In the
+performance evaluation, the results of ranking terms found in different search engines
+have been compared. According to results of all search engines, we found out that
+Google has implemented its search engine algorithm in an efficient manner. The
+results also indicate that the values of ranking factor vary according to the query. So it
+is not possible to assume any static value as a threshold value for each of ranking
+factor. In next chapter, we find out the way to calculate these threshold values.
+122

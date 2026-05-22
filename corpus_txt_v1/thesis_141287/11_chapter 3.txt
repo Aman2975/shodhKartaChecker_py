@@ -1,0 +1,592 @@
+39
+CHAPTER 3
+METHODOLOGY
+3.1 INTRODUCTION
+In this chapter, the active contour based skull stripping is explained
+in detail. Single region segmentation and multi region segmentation methods
+are discussed. Further, the intensity discriminators and regularizer used in the
+multiphase level set method for the extraction of multiple regions such as CC,
+BS and CB are discussed. The validation parameters used to quantify the
+segmentation methods are described. The morphometric features such as
+geometric, texture and tensor are explained.
+3.2 DATABASE
+The structural MR images considered for the analysis is obtained
+from the public database ABIDE.
+3.2.1 Available Images and Phenotype Information
+The ABIDE database consist of 557 scans of controls and 516 scans of
+autism spectrum disorder subjects that includes, autism, Asperger, pervasive
+developmental disorder and some are not defined. The age of these subjects is
+between 6-65 years. It is observed that 41 scans (out of autism spectrum
+disorder) classified as patients are found to be controls according to the DSM-
+4 standard. The number of autistic, Asperger and pervasive scan among total
+516 scans is 325, 88 and 34 respectively (Di Martino et al 2013).
+
+40
+3.2.2 Challenges in the Database
+In this work, within the autism spectrum disorder subjects only the
+autism disorder subjects and controls are considered for the analysis. It is
+observed in the data base that within the 325 autistic scans, only 123 scans
+only have the details such as age, sex, handedness and IQ values such as full
+scale, performance and verbal. The 123 scans consist of 11 left handers which
+are eliminated. Hence 112 autistic scans are obtained in which 15 are female
+and rest are male.
+The mid sagittal view slices are considered for the segmentation and
+analysis of corpus callosum, brain stem and cerebellum. Hence it is necessary
+to check the quality of visualization of these regions in the images. In a few
+scans, the corpus callosum is incorrectly labelled and fornix is included in the
+middle slice. Few subjects are discriminated as the autistic, but they have high
+values of IQ. These subjects are also eliminated from the analysis. The
+necessity to consider the age match, sex, handedness, IQ values, fornix
+removal in the data selection is studied (Paul et al 2014, Qing et al 2007).
+3.2.3 Selection of Images and Demographic Information
+Typical controls and the autism subjects of 30 each are considered for
+this analysis based on the age matching, availability of IQ values, handedness,
+sex, and quality of images. The range of subject age used in this analysis is
+between 12 and 19. Table 3.1 presents the mean age and number of subjects
+considered for this analysis.
+Table 3.1 Demographic data
+Control Autism
+t-test
+(M=21, F=9) (M=23, F=7)
+Mean SD Range Mean SD Range p<
+Age (years) 15.17 2.1 12-17 14.84 2.3 13-19 0.7321
+M-Male, F-Female
+
+41
+3.3 PROCESS PIPELINE
+The MR mid-sagittal view images are resized to a uniform size of
+256 256 pixels. The pre-processing method namely skull stripping is
+performed using GAC method. The results are compared with the BET. The
+significant region CC is extracted using FCM, level set and FCM based level
+set methods. The results are validated with the ground truth using Dice
+Similarity (DS), Tanimoto Coefficient (TC), Jaccard Coefficient (JC) and
+Volume Similarity (VS). The images are also subjected to multiregional
+segmentation methods such as FCM based DR, GDM based DR, combination
+of FCM and GDM based DR, FCM based AL, GDM based AL and
+combination of FCM and GDM based AL multiphase level set. The results
+are validated with the ground truth using binary similarity measures such as
+Simple Matching (SM), Rogers & Tanimoto (RT), Hamann (HM) and Sokal
+& Sneath-II (SS). The morphometric features such as geometric, texture and
+tensor are calculated from the segmented regions and analyzed. The work flow is
+shown in Figure 3.1.
+T1-weighted MR Pre-processing Single & Multi-
+Feature
+brain images (Skull region
+Validation extraction
+stripping) extraction
+Single Region
+ Geometric
+ FCM Dice similarity Area
+ Level set Tanimoto Texture
+ FCM based
+coefficient
+ Geodesic Active Level set Jaccard coefficient
+ Energy
+A utism Brian Contours Multi Region Volume measure Entropy
+Imaging Data Brain Extraction FCM+DR Simple Matching Tensor
+Exchange Tool GDM+DR Rogers and Anisotropy
+(ABIDE) FCM+GDM+DR Tanimoto Index
+ FCM+AL Hamann Orientation
+ GDM+AL Sokal & Sneath-II Energy
+ FCM+GDM+AL
+ Coherence
+Figure 3.1 Flow chart of the process pipeline (FCM-Fuzzy C-Means,
+GDM-Gaussian Distribution Model, DR-Distance Regularized,
+AL-Augmented Lagrangian)
+
+42
+3.4 SKULL STRIPPING
+Skull stripping removes the non-brain tissues such as skull, dura,
+pia, eye balls and CSF present in the MR images. GAC method is used to
+skull strip the images.
+3.4.1 Active Contour based Skull Stripping
+In the classical energy based snakes, let C(x):[0,1] 2 be a
+parameterized planar curve andI :[0,r] [0,s] be a given image in which
+the object boundaries are to be detected. The classical snakes approach (Kass
+et al 1988) associates the curve C with an energy E and is given by:
+1 1 1
+2 2
+E(C) C'(x) dx C''(x) dx I(C(x)) dx (3.1)
+0 0 0
+where I is the image gradient which acts as an edge detector and is given
+1
+byg I , p 1 , G is the Gaussian kernel with variance 
+s p 
+1 G *I
+
+and G *I is the smoother version of the image I. , and are real positive
+
+constants. The first two terms control the smoothness of the contours. The
+third term attracts the contour towards the object in the image. Snakes based
+method finds the curve, that minimizes E for a given set of constants , and
+ . The curve is also smoothed with =0 and Equation (3.1) reduces to
+1 1
+2
+E(C) C'(x) dx I(C(x)) dx (3.2)
+0 0
+
+43
+The skull stripping is achieved by using the GAC which is given
+by:
+
+ g (I) ( ) div lg (I) ( ) (3.3)
+s s
+ t 
+where is the level set representation of the geodesic curve, lg (I) ( ) is area
+s
+constraint, l is a Lagrange multiplier, is a regularized version of one
+
+dimensional dirac measure and Euclidean curvature . The
+e div 
+c
+
+external image dependent force is given by the stopping functiong (I). It is
+s
+used to stop the evolving curve, when it arrives to the objects boundaries and
+1
+is given as g where is smoothed version of I
+s 2
+^
+1 G *I
+o
+(Caselles et al 1997).
+3.5 SINGLE REGION SEGMENTATION
+The significant region CC is segmented from the skull stripped MR
+brain images using FCM, level set and FCM based level set methods. FCM
+method with four cluster centres and edge based level set methods are used
+for the segmentation.
+3.5.1 FCM Method
+The objective function of FCM method (Bhadauria et al 2013) to
+partition z G into c number of clusters is given by:
+k k 1
+c G
+O Mm z c 2 (3.4)
+ik k i
+i 1 k 1
+
+44
+where z is the gray value of the k th pixel, G number of grey levels, c is the
+k i
+cluster centers of the i th cluster, M is the fuzzy membership of the k th pixel
+ik
+c
+with respect to i th cluster and it is constrained to M 1 k; M [0,1], mis
+ik ik
+i 1
+the parameter to control the fuzziness of the resultant segmentation. The fuzzy
+membership function M is given by:
+ik
+ 2/m 1
+z c
+M k i (3.5)
+ik c
+z c
+ 2/m 1
+i 1 k i
+The cluster centres c are iteratively calculated as:
+i
+G
+ Mmz
+ik k
+c k 1 (3.6)
+i G
+ Mm
+ik
+k 1
+In this work, the initial cluster centres are chosen randomly to
+minimize the objective function with less number of iterations. The number of
+iterations carried out is about 50 and the number of cluster centre is four. The
+CC extracted using the FCM method have WM tracts of cerebrum, CB and
+BS. The connected component analysis is used to extract the CC from these
+tracts.
+3.5.2 Level Set Method without Reinitialization
+The CC is also extracted using LSF without
+reinitialization. The LSF is given by:
+
+ [ div( )] ( )div(g ) ( ) (3.7)
+ t s 
+
+45
+1
+where g is the edge descriptor, given by g ,q 1 , where G
+s s 1 G *I q 
+
+s
+is the Gaussian kernel with standard deviation and G *I is the smoother
+ s
+version of image I , is a parameter that controls the effect of the deviation
+of from a signed distance function, and are constants which helps to
+converge the curve towards the object. The segmentation is precise for less
+value of and . The values of parameter considered in this work are
+ =0.04, =-0.5 and =2. The initial contour is chosen manually. The
+number of seed points for the initial contour is random. The number of
+iterations used to segment the CC is about 600 (Chunming et al 2005).
+3.5.3 FCM based Level Set Method without Reinitialization
+The CC is segmented using the FCM based level set method
+without renitialization. The CC extracted using FCM method is used as the
+initial contour for the level set (Bhadauria et al 2013). The values of
+parameters considered for this analysis is same as that of the level set method
+without reinitialization. The number of iterations used to segment the CC is
+400.
+3.6 VALIDATION
+The segmented images are validated with the expert s ground truth
+using the similarity measures such as DS, TC, JC and VS. These measures
+quantify the performance of the segmentation algorithm. Segmentation Under
+Test (SUT) is the CC segmentation performed using the considered methods
+and Reference Segmentation (RS) is the ground truth. The similarity measures
+and their formulae are presented in Table 3.2. The range of values for the
+similarity measures are from 0 to1 (Crum et al 2006).
+
+46
+Table 3.2 Similarity measures
+Similarity measures Formula
+2 SUT RS
+Dice similarity
+SUT RS
+SUT RS SUT RS
+Tanimoto coefficient
+SUT RS SUT RS
+SUT RS
+Jaccard coefficient
+SUT RS
+SUT RS
+Volume similarity 1 
+SUT RS
+3.7 MULTI REGION SEGMENTATION
+The multiregions such as CC, BS and CB segmented using
+multiphase level set methods are explained in detail in this section. The region
+descriptors and regularizer used in the multiphase level sets are discussed.
+3.7.1 Region based Level Set Method
+A region based image segmentation method relies on specific
+region descriptors such as mean or Gaussian distribution of intensities. A
+region descriptor for images with intensity inhomogeneity is difficult to
+obtain. The intensity inhomogeneity leads to overlap between the distributions
+of the intensities in regions. The image regions are segmented simultaneously
+by the estimation of the intensity inhomogeneity due to bias field.
+3.7.2 Image Model and Bias Field Estimation
+Segmentation is achieved in the images with intensity
+inhomogeneity based on an image model. It describes the composition of real
+
+47
+world images, in which intensity inhomogeneity is attributed to a component.
+The observed skull stripped MR image I is modelled as:
+s
+I bI n (3.8)
+bs s
+where b is the intensity inhomogeneity which is slowly varying and n is the
+zero-mean Gaussian noise. The true image I measures an intrinsic physical
+bs
+property of the objects being imaged (Chunming et al 2011).
+3.8 FUZZY BASED MULTIPHASE LEVEL SETS
+The multiphase level set method (Zhang et al 2010) comprises of
+more than one LSF and is used to segment multiple ROI. In multiphase
+method, the LSF ,..., are denoted by a vector valued function
+1 k
+ ( ,..., ) and the membership functions M ( (y),..., ( ))is defined by
+1 k i 1 k
+M ( ).
+i
+3.8.1 Energy based on FCM
+The energy of a multiphase LSF with FCM based intensity
+descriptor to group the image into N levels (Bhaduria et al 2013, Chunming
+et al 2011) is given by:
+N
+ ( ,c,b) e(x)M ( (x))dx (3.9)
+i i
+i 1
+where e is the fuzzy based intensity descriptor given by:
+i
+2
+e I bc (3.10)
+i s i
+where I is the skull stripped image, b is the bias field and c is the cluster
+s
+centre.
+
+48
+3.8.2 Energy based on GDM
+The energy of a multiphase LSF with local fuzzy GDM as intensity
+descriptor (Zhang et al 2010, Zexuan et al 2012b) is given by:
+N
+ ( ,c,b, ) e(x)M ( (x))dx (3.11)
+i i
+i 1
+where e is the fuzzy GDM based intensity descriptor and is given by:
+i
+ I bc 2 
+e K log( 2 ) s i (3.12)
+i i 2 2 
+ i 
+where K is the Gaussian kernel, is the variance.
+3.8.3 Energy based on Combination of FCM and GDM
+The energy of a multiphase LSF with local fuzzy GDM as intensity
+descriptor (Shyu et al 2012) is given by:
+N
+ ( ,c,b, ) e (x)M ( (x))dx (3.13)
+i i
+i 1
+where e is the fuzzy GDM based intensity descriptor given by:
+i
+e I bc 2 K log( 2 ) I s bc i 2 (3.14)
+i s i i 2 2 
+ i 
+The optimal c that minimizes the energy ( ,c,b), for fixed and
+b is denoted by c (c ,...,c ), and given as:
+i N
+
+49
+ (b K)I udx
+c s i , i 1,...,N (3.15)
+i (b2 K)udx
+i
+where u M ( (x)). The optimal b that minimizes the energy ( ,c,b), for
+i i
+fixed and cis denoted by b and given as:
+(I J(1)) K
+
+b s (3.16)
+J(2) K
+where J(1) N cu andJ(2) N c2u
+i 1 i i i 1 i i
+The optimal that minimizes the energy ( ,c,b, ), for fixed , c
+and b is denoted by ( ,..., ).
+i N
+ K(I bc )udy
+s i i
+where i 1,...,N (3.17)
+i
+ Kudy
+i
+In the case of N 3, two LSF and are used. The membership
+1 2
+functions are defined by M ( , ) H( )H( ), M ( , ) H( )(1 H( )),
+1 1 2 1 2 2 1 2 1 2
+and M ( , ) (1 H( ))H( ). The Heaviside function H(.)is given by:
+3 1 2 1 2
+1 2 
+H ( ) 1 arctan( ) (3.18)
+ 2 
+where is a constant.
+3.8.4 Evolution Function for DR Multiphase Level Sets
+The evolution equation of the LSF is given as:
+
+50
+
+ F 0 (3.19)
+ t
+where F is the speed function. The multiphase evolution of the force function
+F( ,c,b)is given by:
+F( ,c,b) ( ,c,b) L( ) R ( )
+p (3.20)
+where ( ,c,b) is energy, used as the data term in the proposed variational
+level set formulation, L( ) k L( ) and R ( ) k R ( )with L( )
+j 1 j p j 1 p j
+and R ( )being the regularization terms. L( )computes the arc length of the
+p
+zero level contours and is used to smooth the contour by penalizing its arc
+length. L( )is defined as:
+L( ) H( ) dx
+(3.21)
+R ( ) is the distance regularization term defined by:
+p
+R ( ) p( )dx
+p (3.22)
+A potential function p: 0, such that p(s) p(1) for all s.
+s 1, is a minimum point of p. Here the potential function is defined by
+p(s) (1/2)(s 1)2. R ( ) is minimized, with potential p, when 1,
+p
+which is the characteristic of SDF.
+The function F used in the formulation of multiphase level set is
+given by F( ,c,b). The minimization of energy with DR evolution
+(Chunming et al 2011) is given by
+
+51
+ N M ( ) 
+1 i e ( )div( 1 ) div(d ( ))
+ t i 1 p 1 1
+i 1 1 1
+.
+. (3.23)
+.
+ N M ( ) 
+k i e ( )div( k ) div(d ( ))
+ t i k p k k
+i 1 k k
+where is the gradient operator, div(.)is the divergence operator and the
+p'(s')
+function d is defined as d (s') . and are the constants for penalty
+p' p' s'
+and length term of the regularization. The multiphase level set method used in
+this work forms two contours. The values of parameters considered for the
+segmentation are = 0.001*2552, = 0.1, = 4 and the size of Gaussian
+window is 17 17. The initial cluster centers are chosen randomly to minimize
+the objective function with less number of iterations. The number of iterations
+used to segment the brain subcortical regions is 250.
+3.8.5 Evolution Function for AL Multiphase Level Sets
+Level set formulation of moving front with the regularized version
+of is given as:
+
+ F ( ) (3.24)
+ t
+The function F used in the formulation of multiphase level set is
+F( ,c,b)and given by:
+
+F( ,c,b) ( ,c,b) A2( )dx lA( )dx (3.25)
+2 
+
+52
+where A( ) is the AL function, l is the Lagrangian multiplier,
+lt 1 lt A t 1 and is the penalization parameter. The minimization
+of energy with AL regularized multiphase evolution (Chunxiao et al 2011) is
+given by:
+ N M ( ) 
+1 i e l div 1 ( )div 1 
+ t i 1 1 
+i 1 1 1 1 
+.
+(3.26)
+.
+.
+ N M ( ) 
+k i e l div k ( )div k 
+ t i k k 
+i 1 k k k 
+The values of parameters considered for the segmentation are
+ = 0.001*2552, l 0.2 = 0.1, = 4 and the size of Gaussian window is
+17 17. The number of iterations used to segment the brain subcortical regions
+is 250. These values are chosen based on the stability of the contour and are
+constant for all the images considered.
+3.9 SIMILARITY MEASURES
+Similarity measures are used to quantify the similarity between
+segmentations and ground truth with respect to different criteria. SUT is the
+segmented image using multiphase level set method and RS is the ground
+truth.
+Let X(f,g)be the RS and Y(f,g)be the SUT, then
+d = number of times X(f,g)=1 and Y(f,g)=1
+1
+d = number of times X(f,g)=0 and Y(f,g)=1
+2
+d = number of times X(f,g)=1 and Y(f,g)=0
+3
+d = number of times X(f,g)=0 and Y(f,g)=0
+4
+
+53
+Table 3.3 shows the contingency values for similarity measures.
+Table 3.3 Contingency table values
+RS (X)
+1 0 sum
+1 d d d d
+1 2 1 2
+SUT (Y) 0 d d d d
+3 4 3 4
+sum d d d d d d d d
+1 3 2 4 1 2 3 4
+Simple matching similarity measure is the ratio of the number of
+matches to the total number of characteristics. The RT coefficient is similar to
+SM in which the double weight is given to non-matches in the denominator.
+HM measures the difference between the probability that a characteristic has
+the same and different states in the SUT and RS. SS is an index in which
+double weight is given to matches. It is monotonically related to SM and RT.
+All the similarity measures range from 0 to 1 except HM, which is in the
+range of -1 to +1 (Choi et al 2010). Table 3.4 shows the various similarity
+measures and their formula.
+Table 3.4 Binary similarity measures
+Similarity measure Formula
+a d
+Simple Matching
+a b c d
+a d
+Rogers and Tanimoto
+a d 2(b c)
+(a d) (b c)
+Hamann
+a b c d
+2(a d)
+Sokal and Sneath-II
+2(a d) b c
+
+54
+3.10 FEATURE EXTRACTION
+The feature extraction is the description of image into set of
+attributes. The structural variations in autistic images are represented using
+relevant features. The geometric, texture and tensor features are extracted
+from the total brain, CC and its sub-divisions, BS and CB.
+3.10.1 Geometric Feature
+The geometric feature area is measured from the total brain and its
+subcortical regions. The CC is divided in to five segments based on the
+criteria followed by Qing et al (2007). It is obtained by dividing the CC at 1/3,
+1/2, 2/3 and 4/5 of its total length. Area (Suganthi & Madheswaran 2012) is
+the actual number of pixels in the segmented region and is given by:
+A dS
+s
+R (3.27)
+where R is the segmented region.
+3.10.2 Texture Features
+The texture features such as energy and entropy are calculated from
+the segmented regions (Karthikeyani & Kamalakkannan 2008). Energy
+measures the intensity level of distribution. The energy level is high for less
+number of intensity levels and is defined as:
+G 1
+E a(k) 2 (3.28)
+tex
+k 0
+whereG is the grey levels, a is the probability of difference between two
+adjacent pixels. The entropy measures the distribution of pixels values over
+
+55
+intensity levels. Entropy is low for simple image and high for complex
+images. Entropy is defined as:
+G 1
+H a(k)log a(k) (3.29)
+tex 2
+k 0
+where log is the base 2 logarithm.
+2
+3.10.3 Tensor Features
+The tensor features such as Anisotropy Index (AI), orientation,
+energy and coherence are measured from the segmented regions. Structure
+tensor is a matrix that contains partial derivatives of the images and is given as
+ < f , f > w < f , f > w 
+J = h h h v
+
+(3.30)
+< f , f > w < f , f > w
+
+h v h v
+where f and f are the partial spatial derivatives of the images convolving
+h v
+with Gaussian filter. w is the Gaussian weighting function. and are
+1 2
+largest and smallest Eigen values of J matrix.
+The AI is calculated from the highest and the lowest Eigen values
+of the structure tensor matrix (Budde & Frank 2012) and is given by:
+
+AI 1 2
+(3.31)
+
+1 2
+Orientation (Jahne 2005) corresponds to the direction of largest
+Eigen vector of the tensor matrix. Orientation is calculated in terms of radians
+and is given by:
+
+56
+1 f f w 
+ arctan 2 h, v 
+(3.32)
+2 f f w f f w 
+ v, v v, v 
+Energy is the trace of the structure tensor matrix J (Brox et al 2006)
+and is given by:
+E Trace J f f w f f w
+(3.33)
+tens h, h v, v
+Coherence measure is used to relate the length of orientation vector
+to the length of gradient vector and is given by:
+ 2
+f f w f f w 4 f f w
+v, v h, h h, v
+Ch (3.34)
+f f w f f w
+v, v h, h
+The coherence value varies from 0 to 1.

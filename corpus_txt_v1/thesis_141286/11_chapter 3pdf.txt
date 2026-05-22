@@ -1,0 +1,421 @@
+31
+CHAPTER 3
+SIGNAL PROCESSING AND DATA MINING
+TECHNIQUES
+3.1 FAST FOURIER TRANSFORM ANALYSIS
+The most popular computer algorithm for generating a frequency
+spectrum of a given signal is the FFT technique and it has been used in many
+research papers since for a long time (Suda 2001; Ugur et al 1997). FFT is
+simply a Discrete Fourier Transform (DFT) that is faster to calculate on a
+computer (Mutagi 2004). All the rules and details about DFTs apply to FFTs
+as well. As the name implies, the FFT is very efficient, However FFT can
+only process a sampled waveform where N (number of samples) is a power of
+2. Acceptable values of N include 128, 256, 512 and 1024. However, some of
+the newer FFT algorithms do not have such a restriction. (For example, the
+FFT used in LabVIEW does not have this power of 2 restrictions).
+By making use of periodicities in the sines that are multiplied to do
+the transforms, the FFT greatly reduces the amount of calculation required.
+Functionally, the FFT decomposes the set of data to be transformed into a
+series of smaller data sets to be transformed. Then, it decomposes those
+smaller sets into even smaller sets. At each stage of processing, the results of
+the previous stage are combined in special way. Finally, it calculates the DFT
+of each small data set. For example, an FFT of size 32 is broken into 2 FFTs
+of size 16, which are broken into 4 FFTs of size 8, which are broken into 8
+FFTs of size 4, which are broken into 16 FFTs of size 2. Calculating a DFT of
+
+32
+size 2 is trivial. It turns out that it is possible to take the DFT of the first N/2
+points and combine them in a special way with the DFT of the second N/2
+points to produce a single N-point DFT. Each of these N/2-point DFTs can be
+calculated using smaller DFTs in the same way. One (radix-2) FFT begins,
+therefore, by calculating N/2 2-point DFTs. These are combined to form N/4
+4-point DFTs. The next stage produces N/8 8-point DFTs, and so on, until a
+single N-point DFT is produced.
+The output, F(k f), of an FFT subroutine is a series of complex
+numbers, one for each discretely sampled data point, representing each
+discrete frequency, only half of which are useful because of the Nyquist
+criterion. It is the magnitude or amplitude of the complex number generated
+by the FFT that is actually used to compare the relative importance of the
+various frequencies. Recall that for some complex number z = x + iy, where x
+is the real part and y is the imaginary part, the magnitude of z is given by
+| z | x2 y2 . The magnitude of a complex number is called the modulus.
+A plot of the magnitude of the FFT output, | f |, as a function of
+frequency, f, is called the frequency spectrum. Over a given frequency range,
+the amplitude defined in this way indicates the relative importance of that
+frequency range to the signal. A frequency spectrum plot formed from an FFT
+is analogous to the harmonic amplitude plot formed from a Fourier series.
+In order to understand FFTs, consider a simple 10 Hz sine wave
+with amplitude = 1. As a starting point, f is chosen to be 1000 samples per
+s
+second, and N is chosen to be 256. In other words, the 10 Hz sine wave is
+sampled at 1000 Hz for 0.256 seconds (T = N/f = 256/1000 = 0.256). Both
+s
+the time trace (the signal in the time domain) and the frequency spectrum (the
+magnitude of the FFT output in the frequency domain) are shown below.
+
+33
+Figure 3.1 shows the time trace, showing the discretely sampled
+data of the sine wave signal at a sampling frequency of 1 kHz.
+Figure 3.1 Sine wave signal sampled at frequency 1 kHz
+Figure 3.2 shows the frequency spectrum for N = 256 and
+f = 1 kHz. The frequency resolution for the spectrum is f 1/ T = 1/0.256
+s
+= 3.90.
+Figure 3.2 FFT spectrum of sine wave signal
+In many situations, a more complicated signal that may not have an
+obvious single period is faced in practice. Figure 3.3 shows such a signal with
+many frequency contents.
+
+34
+Figure 3.3 Signal with many frequency contents
+The x-axis is time in seconds. If this signal is sampled at a rate of
+4096 Hz, 1024 samples will be collected. When it is processed in FFT, the
+frequency spectrum as shown in fig. 3.4 is obtained.
+Figure 3.4 Frequency spectrum of signal obtained using FFT
+The spectrum tells us that the original signal is a composite of 3
+pure tones. In fact, these tones are at 60 Hz, 300 Hz and 1200 Hz. The
+frequency spectrum obtained from the FFT analysis, clearly shows the energy
+content of the signal at various frequency ranges. It is also possible to
+understand the various dominant frequencies present in the discrete sampled
+signal from the FFT analysis.
+3.1.1 Applications of the FFT
+ The FFT is extremely useful in analyzing unsteady
+measurements, because the frequency spectrum from an FFT
+
+35
+provides information about the frequency content of the
+signal.
+ For example, in the case of power quality measurements, it is
+necessary to understand any frequency variations due to
+voltage sag, swell, notches, etc. In the case of condition
+monitoring techniques and image processing applications
+using spectral analysis, FFT is mostly used.
+ In the area of energy auditing, most of the harmonic analyzer
+equipment use the concept of FFT to find the harmonic
+distortion values of voltage and current measurements.
+ Examples also come from nearly every area of engineering,
+such as vibrations, where one needs to know the frequency
+content of the vibration; fluid flow, where one needs to know
+the frequency content of the turbulent fluctuations; and
+acoustics, where one needs to know the frequency content of a
+sound signal, to mention just a few.
+3.2 DISCRETE WAVELET TRANSFORM ANALYSIS
+3.2.1 Concept of Wavelet Transforms
+Signal processing using wavelet theory has emerged as a powerful
+tool in the recent times to overcome some of the shortcomings of the Fourier
+transforms. The wavelet is a flexible tool for the analysis of transients and
+non-stationary signals. It allows simultaneous time and frequency analysis of
+signals. Two of the most common manifestations of the wavelet transform are
+the Continuous Wavelet Transform (CWT), which is commonly used in time-
+scale spectral estimation and the DWT, which is mainly implemented for data
+compression and for pattern recognition/ image processing applications.
+Wavelets are extensively used for the purposes of filtration and preprocessing
+
+36
+the data, analysis and prediction of stock markets situations, as well as for
+processing and synthesizing various signals, like speech or medical signals,
+training neural networks and so on.
+3.2.2 Continuous Wavelet Transform Method
+Wavelet analysis involves the breaking up of a signal into shifted
+and scaled versions of a single prototype function called the original or
+mother wavelet (Rioul et al 1991). A mathematical definition of continuous
+wavelet analysis is as follows.
+Let x(t) be a signal defined in L2( R) space, which denotes a vector
+space for finite energy signals. R is a real continuous number system. The
+signal must satisfy the condition that;
+
+ x2 (t)dt (3.1)
+
+The CWT of x(t) is then defined as
+ 1 * t 
+CWT ( ,s) ( ,s) x(t) dt (3.2)
+x x
+| s | s 
+where (t) is called a basic wavelet (or mother wavelet). The asterisk denotes
+a complex conjugate, and , s R, s 0 are the translation and dilation or
+scale parameters respectively. The functions that are used as mother wavelets
+have net area equal to zero. The time analysis is performed with a contracted
+i.e. low scale, high frequency version of the mother wavelet, while frequency
+analysis is performed with a dilated i.e. high scale, low frequency version of
+the same wavelet. For a given mother wavelet function and sampling period,
+mapping of a scale into a particular frequency can be achieved from the ratio
+
+37
+of centre frequency of the wavelet to the product of scale value and the
+sampling period.
+3.2.3 Discrete Wavelet Transform Method
+Extraction of salient features of the output voltage data, which in
+turn actively drives diagnostic knowledge out of the raw data, plays a major
+role in the novel fault diagnostic technologies. In order to develop an efficient
+fault diagnostic system, it is necessary to perform both time and frequency
+domain analysis of output voltage signals. Discrete wavelet transform
+technique has been found to be efficient to extract features from the output
+voltage data. Multi resolution signal decomposition analysis of the Discrete
+Wavelet Transform aims at ultimately producing a time-scale representation
+of the given discretized signal x(n) at various decomposition levels.
+Discrete wavelets are not continuously scalable and translatable,
+but can only be scaled and translated in discrete steps. In this process, the
+mother wavelet be dilated and translated discretely by selecting s=am and
+ =nbam where a and b are fixed constants with a>1 , b>0, m , n Z and Z is
+the set of positive integers. Then DWT is given by,
+ 1 * t nbam (3.3)
+DWT (m,n) x(t) dt
+x am am 
+This method maps a continuous variable into a sequence of
+coefficients. In the above equation x(t) is discretized signal function and (t)
+is the wavelet function.
+The Multi-Resolution Signal Decomposition (MRSD) analysis is
+used to develop representations of a signal at various levels of resolution
+(Vetterli et al 1992). In the implementation of MRSD, the input function is a
+sequence of numbers (digitized signal). Let c (n) be a discrete time signal
+0
+
+38
+recorded using a certain measuring device. The signal has to be decomposed
+into a detailed and smoothened representation of the original signal. The
+wavelet functions and the scaling functions are used as building blocks to
+decompose and construct the signal at different resolution levels. The wavelet
+function will generate the detail version of the decomposed signal and the
+scaling function will generate the approximated version of the decomposed
+signal. From the MRSD technique, the decomposed signals at scale 1 are
+c (n) and d (n), where c (n) is the low pass version (approximated version) of
+1 1 1
+the original signal and d (n) is the high pass representation (detailed version)
+1
+of the original signal c (n) in the form of wavelet transform coefficients.
+0
+They are defined as,
+c (n) h(k 2n)c (k) (3.4)
+1 0
+k
+d (n) g(k 2n)c (k) (3.5)
+1 0
+k
+where h(n) and g(n) are the associated filter coefficients that decompose c (n)
+0
+into c (n) and d (n) respectively. The next higher level decomposition is
+1 1
+based on c (n). The decomposition signal at scale 2 is given by
+1
+c (n) h(k 2n)c (k) (3.6)
+2 1
+k
+d (n) g(k 2n)c (k) (3.7)
+2 1
+k
+Higher scale decompositions are performed in the similar way and
+the implementation of MRSD technique is as shown in Figure 3.5.
+
+39
+Figure 3.5 Schematic implementation of MRSD
+In order to understand the working of multi resolution
+decomposition of DWT in a practical way, consider the Figure 3.6 which
+shows the overview of signal decomposition using DWT. The discrete
+sampled signal is passed to wavelet filters of both low pass filter and high
+pass filter. Then the wavelet coefficients obtained from the low pass filter are
+called as approximation coefficients and the wavelet coefficients obtained
+from the high pass filter are called as detailed coefficients.
+Figure 3.6 Overview of signal decomposition using DWT
+It is possible to reconstruct the original signal at any stage of signal
+decomposition. Figure 3.7 shows the successive stages of multiresolution
+decomposition of signal and corresponding coefficients at each stage as A ,
+1
+A , D , D , etc. The reconstruction of the signal at stage 1 will be S=A +D ,
+2 1 2 1 1
+
+40
+whereas at stage 2 will be S=A +D +D . During decomposition,
+2 2 1
+downsampling is used and during reconstruction stages, upsampling is used.
+Figure 3.7 Block diagram representation of wavelet coefficients
+MRSD is used to archive two important properties. The first is the
+localization property in time to identify any characteristic change. This will
+appear as large coefficients at the time of disturbance. The second is the
+partitioning of the signal energy into different frequency bands. This gives an
+idea of the frequency content in the distorted original signal. From this
+technique, a distorted signal can be decomposed into different resolution
+levels and any changes in the smoothness of the signal can be detected and
+localized at the finer resolution levels.
+3.3 DATA MINING USING CLUSTERING TECHNIQUES
+3.3.1 Concept of K-Means Clustering
+Data mining is the process of exploration and analysis of large
+quantities of data in order to extract meaningful patterns and useful
+information. Clustering is the method of grouping objects into meaningful
+subclasses so that the members from the same cluster are quite similar (Lin
+et al 2005). Clustering algorithms partition a data set into several groups such
+that points in the same group are close (similar) to each other and points
+across groups are far (different) from each other.
+
+41
+K-Means clustering algorithm (Johnson et al 2002) is one of the
+popular technique adopted for several data clustering applications, in which
+desired number of clusters k has to be pre-defined. The purpose then is to
+cluster the n objects into k clusters in such way that the members of the same
+cluster are similar in the p characteristics used to cluster the data and the
+members of different clusters are heterogeneous.
+The algorithm starts with k initial seeds of clustering, one for each
+cluster. All the n objects are then compared with each seed by means of the
+Euclidean distance and assigned to the closest cluster seed. The procedure is
+then repeated over and over again. In each stage the seed of each cluster is
+recalculated by using the average vector of the objects assigned to the cluster.
+The algorithm stops when the changes in the cluster seeds from one stage to
+the next are close to zero or smaller than a pre-specified value. Every object is
+assigned to only one cluster.
+The input for K-Means (Ordonez 2006) is a data set Y containing n
+points with d dimensions, Y= {y , y , ....,y }, and k, the desired number of
+1 2 n
+clusters, where each y is a dx1 column vector. K-Means finds a set of k
+i
+centroids that minimizes the sum of squared distances from points to
+centroids. The output are three matrices W,C,R, containing k weights
+(fractions of n), k means (centroids), and k variances (squared distances),
+respectively, corresponding to each cluster and a partition of Y into k subsets.
+Matrices C and R are d xk and W is k x1. Three subscripts are used
+to index matrices: i =1,....,n, j =1,.....,k and l=1,....,d. The matrices and the
+subscripts used to index are summarized in Table 3.1-3.2.
+
+42
+Table 3.1 Matrices of K-Means clustering
+Matrix Size Contents
+Y d x n data sets
+W k x 1 cluster weights
+C d x k means
+R d x k average squared distances
+Table 3.2 Subscripts used in K-Means clustering
+Index Range Used for
+i 1.......n points
+j 1.......k clusters
+l 1.......d dimensions
+To refer to one column of C or R, j subscript is used . C can be
+j
+understood as a d-dimensional vector containing the centroid of the jth cluster
+having the respective squared radiuses per dimension given by R. For
+j
+transposition, T superscript is used. For instance, C refers to the jth centroid
+j
+in column form and CT is the jth centroid in row form.
+j
+Let X ,X , .....,X be the k subsets of Y induced by clusters.
+1 2 k
+K-Means uses Euclidean distance to find the nearest centroid to each input
+point. The squared Euclidean distance from point y to C is defined as
+i j
+d
+d(y C ) (y C )T (y C ) (y C )2 (3.8)
+i, j i j i j li lj
+l 1
+
+43
+Centroids C are generally initialized with k points randomly
+j
+selected from Y . The algorithm iterates executing the E and the M steps
+starting from some initial solution until cluster centroids become stable. The
+E step determines the nearest cluster for each point and adds the point to it
+i.e., the E step determines cluster membership and partitions Y into k subsets.
+The M step updates all centroids C by averaging points belonging to the same
+j
+cluster. Then, the k cluster weights W and the k diagonal variance matrices R
+j j
+are updated based on the new C centroids. The quality of a clustering solution
+j
+is measured by the average quantization error q(C). The goal of K-Means is
+minimizing q(C), defined as
+1 n
+q(C) d(y C ) (3.9)
+i, j
+n
+i 1
+where . This quantity measures the average squared distance from
+y X
+i j
+each point to the cluster where it was assigned according to the partition into
+k subsets. K-Means stops when q(C) changes by a marginal fraction in
+consecutive iterations. K-Means is theoretically guaranteed to converge
+decreasing q(C) at each iteration , but it is necessary to set a maximum
+number of iterations to avoid long runs.
+3.3.2 Concept of Fuzzy C-Means Clustering
+Data mining implies data analysis and discovery algorithms to find
+useful information from vast amounts of data. By definition, data mining is the
+non-trivial process of extracting valid, previously unknown, comprehensive, and
+useful information from a large data set.
+In recent times, for accurate analysis and classification of signals
+with complex characteristics, fuzzy C-Means clustering technique has been
+
+44
+proposed as an effective tool (Gil et al 1999, Chen et al 2005). The fuzzy C-
+Means algorithm has admirable popularity in a great number of fields.
+Fuzzy C-Means approach minimizes intra-cluster variance when
+compared with conventionally used K-Means algorithm. When compared
+with neural network and simple fuzzy logic techniques, it is the best suited
+method for overlapped data set with increase in outliers (Hall et al 1992,
+Mingoti et al 2006). Fuzzy C-Means is a method of clustering which allows
+one elements of the data set to belong to two or more clusters. In this method,
+each point has a degree of belonging to clusters, as in fuzzy logic, rather than
+belonging completely to just one cluster. Thus, points on the edge of a cluster
+may be in the cluster to a lesser degree than points in the center of cluster. In
+real time leakage current data measurements on insulators, probability for the
+occurrence of overlapped data is very high and therefore, in the present work,
+Fuzzy C-Means clustering technique has been adopted for diagnosing the
+surface pollution condition of the insulators.
+Fuzzy C-Means algorithm is based on the concept of fuzzy C
+partition. Let X Rp , i=1, , N, denote the data elements represented as n
+i
+real-valued columns vectors of dimension p. Let C Rp , j=1, .., C, represent
+j
+the center of cluster, with 2 C <N . Let U RC N denote the partition matrix
+comprised of fuzzy memberships. The elements of U satisfy the following
+constraints,
+ 0 u 1
+ij
+
+ c (3.10)
+ u 1
+ ij
+ j 1
+The fuzzy C-Means clustering is based on the following
+optimization function, under the constraints in (4),
+
+45
+N C 2
+min um X C ,1 m (3.11)
+u,c ij i j
+i 1 j 1
+where m is any real number greater than 1, it controls the amount of
+ fuzziness , u is the degree of membership of X in the cluster j, and . is
+ij i
+any norm expressing the similarity between any measured data and the center.
+The cluster centers C can be measured by,
+N
+ u m .X
+ij i
+C i 1 (3.12)
+j N
+ u m
+ij
+i 1
+Fuzzy partitioning is carried out through an iterative optimization
+of the objective function, with the update of membership u and the cluster
+ij
+centers C by,
+j
+ 1
+ 2/(m 1) 
+
+X C
+ c i j 
+(3.13)
+u ij 
+ k 1 X C 
+ i k 
+The following algorithm finds a solution that converges to a local
+minimum of (5) for the fuzzy C-Means method,
+Step 1: Initialize U = {u } matrix, U(0)
+ij
+Step 2: At k-th iteration: calculate the center vectors C(k) = [c] with U(k ) ,
+j
+using (6).
+Step 3: Update U(k ) to be U(k+1 ) using (7).
+Step 4: Stop rule: If where is a small number between
+max u(k 1) u(k) 
+ij ij ij
+0 and 1, then stop. Otherwise, k k+1, and return to Step 2.

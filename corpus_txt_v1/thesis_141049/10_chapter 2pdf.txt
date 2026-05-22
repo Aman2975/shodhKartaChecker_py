@@ -1,0 +1,941 @@
+14
+CHAPTER 2
+FUZZY PD AND FUZZY PID CONTROLLERS FOR THE SPEED
+CONTROL OF BRUSHLESS DC MOTOR
+2.1 INTRODUCTION
+This chapter deals with the design of fuzzy PD and fuzzy PID controllers
+for the speed control of Brushless DC motor. Also, optimization of the input scaling
+factor, output scaling factor, antecedent part of the input membership function, and
+coefficients of the consequent parts of the fuzzy inference system of the fuzzy PD
+controller and fuzzy PID controller with bat, PSO, and cuckoo search algorithms are
+discussed. The purpose of optimization is to minimize the objective function in order
+to improve the time domain specifications and performance indices under different
+operating conditions. Parameters such as overshoot, undershoot, settling time,
+recovery time, steady state error, root mean squared error, integral of absolute error,
+and integral of time multiplied absolute error and integral of squared error are
+measured and compared for the above controllers under different operating conditions
+of the Brushless DC motor. Based on the simulation results, best controller is
+suggested and validated. An attempt has also been made to prove experimentally the
+results of the optimal controller pointed out through simulation study.
+2.2 SPEED CONTROL SCHEME FOR BRUSHLESS DC MOTOR
+Speed control system for Brushless DC motor is represented in Figure 2.1.
+Three phase star connected Brushless DC motor can be described by the following
+five equations (2.1) to (2.5) as,
+
+15
+Figure 2.1Speed control system of Brushless DC motor
+(2.1)
+(cid:3031)
+(cid:1874)(cid:3028)(cid:3029) = (cid:1844)((cid:1861)(cid:3028) (cid:3398) (cid:1861)(cid:3029)) + (cid:1838)(cid:3031)(cid:3047)((cid:1861)(cid:3028) (cid:3398) (cid:1861)(cid:3029)) + (cid:1857)(cid:3028) (cid:3398) (cid:1857)(cid:3029)
+(2.2)
+(cid:3031)
+(cid:1874)(cid:3029)(cid:3030) = (cid:1844)((cid:1861)(cid:3029) (cid:3398) (cid:1861)(cid:3030)) + (cid:1838)(cid:3031)(cid:3047)((cid:1861)(cid:3029) (cid:3398) (cid:1861)(cid:3030)) + (cid:1857)(cid:3029) (cid:3398) (cid:1857)(cid:3030)
+(2.3)
+(cid:3031)
+(cid:1874)(cid:3030)(cid:3028) = (cid:1844)((cid:1861)(cid:3030) (cid:3398) (cid:1861)(cid:3028)) + (cid:1838)(cid:3031)(cid:3047)((cid:1861)(cid:3030) (cid:3398) (cid:1861)(cid:3028)) + (cid:1857)(cid:3030) (cid:3398) (cid:1857)(cid:3028)
+(2.4)
+(cid:3031)(cid:3104)(cid:3288)
+(cid:1846)(cid:3032) = (cid:1863)(cid:3033)(cid:2033)(cid:3040) + (cid:1836) (cid:3031)(cid:3047) + (cid:1846)(cid:3013)
+(2.5)
+(cid:3031)(cid:3087)(cid:3293)
+Where(cid:2033) (cid:3045)v=, v(cid:3031)(cid:3047), and v are the phase to phase voltage in volts. Phase
+ab bc ca
+currents of the stator winding are represented by i , i , and i in amperes. L denotes the
+a b c
+self inductance of the motor in Henry. Back electromagnetic forces are represented by
+e , e , and e in volts. T and T are the electromagnetic torque and load torque of the
+a b c e L
+motor in Nm. J is the rotor inertia, k is a friction constant, (cid:550) is the rotor speed of the
+f r
+motor in rad/sec and (cid:537) is the rotor position of the motor in radian. The system shown
+r
+in Figure 2.1 consists of two loop such as inner loop and outer loop. The inner loop is
+used for synchronizing the rotor position with respect to PWM inverter gating signal
+by using hall sensor and switching logic circuit. The outer loop is used to sense the
+actual speed of the motor and then it is compared with reference speed to produce
+
+16
+speed error. The speed error is then processed via controller thus provide the
+controlling signal to the switching logic and PWM inverter and control the dc bus
+voltage thus controls the speed of the motor.
+2.3 DESIGN OF FUZZY PD AND FUZZY PID TYPE SPEED
+CONTROLLER FOR THE BRUSHLESS DC MOTOR
+The design of conventional PD and PID controller is dealt first and then the
+design of fuzzy PD and fuzzy PID type speed controllers are discussed.
+2.3.1 Conventional PD and PID controller
+The structure of PD controller is shown in Figure 2.2. The proportional
+derivative controller uses the derivative action to improve closed-loop stability. The
+basic description of a PD controller is expressed in the equation (2.6) as,
+(2.6)
+(cid:3031)(cid:3032)((cid:3047))
+(cid:1873)((cid:1872)) =(cid:3)(cid:1837)(cid:3043)(cid:1857)((cid:1872)) +(cid:3)(cid:1837)(cid:3031) (cid:3031)(cid:3047)
+Figure 2.2 Structure of conventional PD controller
+The Structure of conventional PID controller is shown in Figure 2.3. The
+control output of the PID controller in time-domain is expressed in equation (2.7) as,
+(2.7)
+(cid:3031)(cid:3032)
+(cid:1873)((cid:1872)) =(cid:3)(cid:1837)(cid:3043)(cid:1857)((cid:1872)) +(cid:3)(cid:1837)(cid:3036) (cid:1516)(cid:1857)((cid:1872))(cid:1856)(cid:1872) +(cid:3)(cid:1837)(cid:3031) (cid:3031)(cid:3047)
+
+17
+Figure 2.3 Structure of conventional PID controller
+Where, e (t) represents the tracking speed error, the difference between the
+desired input value ((cid:550) ), and the actual output ((cid:550) ), u(t) is the control signal to the
+ref act
+plant, K is the proportional gain, K is the integral gain, and K is derivative gain of
+p i d
+the PID controller.
+2.3.2 Design of fuzzy PD controller
+The structure of fuzzy PD controller is shown in Figure 2.4. The input to
+the fuzzy PD controller is the error and rate of change of error, the control output is
+the nonlinear function of error and rate of change of error and given in the equation
+(2.8) as,
+(2.8)
+(cid:3031)(cid:3032)((cid:3047))
+(cid:1873)((cid:1872)) = (cid:3)(cid:1858)(cid:4672)(cid:1837)(cid:3032) (cid:1499) (cid:1857)((cid:1872)),(cid:1837)(cid:3030)(cid:3032) (cid:1499) (cid:3031)(cid:3047) (cid:4673) (cid:1499)(cid:3)(cid:1837)(cid:3048)
+Figure 2.4 Structure of fuzzy PD type controller
+The function f is the input-output map of the fuzzy controller. Using the
+linear approximation, the equation (2.8) is rewritten as,
+
+18
+(2.9)
+(cid:3031)(cid:3032)(cid:4666)(cid:3047))
+(cid:1873)((cid:1872)) (cid:3404)(cid:3)(cid:4672)(cid:1837)(cid:3032) (cid:1499) (cid:1857)((cid:1872)) (cid:3397)(cid:3)(cid:1837)(cid:3030)(cid:3032) (cid:1499) (cid:3031)(cid:3047) (cid:4673) (cid:1499)(cid:3)(cid:1837)(cid:3048)
+(2.10)
+(cid:3031)(cid:3032)(cid:4666)(cid:3047))
+The gain(cid:1873)s( (cid:1872)i)n (cid:3404)eq(cid:3)(cid:1837)ua(cid:3032)ti(cid:1499)on(cid:1837)s(cid:3048) ((cid:1499)2.(cid:1857)6()(cid:1872) )an(cid:3397)d (cid:1837)((cid:3030)2(cid:3032).1(cid:1499)0(cid:1837)) (cid:3048)ar(cid:1499)e (cid:3031)re(cid:3047)lated in the following
+equations (2.11) and (2.12) as,
+(2.11)
+(cid:1837)(cid:3043) (cid:3404)(cid:3)(cid:1837)(cid:3032) (cid:1499)(cid:3)(cid:1837)(cid:3048) (2.12)
+Where, K (cid:1837)e (cid:3031) an (cid:3404) d (cid:3) K (cid:1837)c (cid:3030) e (cid:3032) a (cid:1499) re (cid:3) (cid:1837) in(cid:3048)put scaling factor of the fuzzy PD controller. K u is
+the output scaling factor of the fuzzy PD controller. It has simple control structure
+which gives better sensitivity and increases the overall stability of the closed loop
+system. Also this structure provides reduced overshoot and enhanced damping to the
+overall closed loop system. The nonlinearity of the system can be handled by
+appropriate choice of input and output membership functions.
+The internal structure of fuzzy PD controller has two inputs that are error
+(e) and rate of change of error ((cid:507)e) and one output (U) and it is shown in Figure 2.5.
+The inputs are distributed with five triangular membership functions.
+Figure 2.5 Internal structure of fuzzy PD controller
+Fuzzy inference system is modeled by zero order Takagi-Sugeno fuzzy
+inference system. The triangular membership function is described in the equation
+(2.13) as,
+
+19
+(cid:3)0,(cid:3)(cid:3)(cid:1876) (cid:3409) 0
+(cid:1747)
+(cid:3051)(cid:2879)(cid:3028)(cid:3285)
+(2.13)
+(cid:1750)(cid:3029)(cid:3285)(cid:2879)(cid:3028)(cid:3285),(cid:3)(cid:1853)(cid:3037) (cid:3409) (cid:1876) (cid:3409) (cid:1854)(cid:3037)
+(cid:3030)(cid:3285)(cid:2879)(cid:3051)
+(cid:1858)((cid:1876),(cid:1853),(cid:1854),(cid:1855)) =
+(cid:1748) (cid:3030)(cid:3285)(cid:2879)(cid:3029)(cid:3285),(cid:1854)(cid:3037) (cid:3409) (cid:1876) (cid:3409) (cid:1855)(cid:3037)
+(cid:1750)
+Where a and c locate the
+(cid:1749)
+feet o0f ,t(cid:3)(cid:3)h(cid:3)(cid:3)e(cid:1855) (cid:3037)tr(cid:3409)ian(cid:1876)g(cid:3)l(cid:3)e and the parameter b locates the
+peak.
+Figure 2.6 Distribution of membership function of error
+Figure 2.7 Distribution of membership function of rate of change of error
+The distribution of membership functions for the error and the rate of
+change of error are shown in Figure 2.6 and Figure 2.7. Two inputs has range from -
+1.5*X to 1.5*X and -1.5*V to 1.5*V respectively. Membership function is denoted by
+Negative Big (NB), Negative Medium (NM), Zero (Z), Positive Medium (PM), and
+Positive Big (PB). The range of output is from -H to H. The distribution of output is
+shown in Figure 2.8. Initially 25 rules are created for fuzzy PD controller and, the
+overall fuzzy rule is shown in Table 2.1. Figure 2.9 shows the fuzzy reasoning
+
+20
+procedure for a zero order Takagi-Sugeno fuzzy inference system. The fuzzy part is
+only in its antecedent. Each rule has a crisp output and the overall output is obtained
+via weighted average. This fuzzy procedure avoids the time consuming process of
+defuzzification required in a mamdani fuzzy model (Cheng-Shion Shieh 2014).
+Figure 2.8 Distribution of coefficient of consequent part of output
+Table 2.1 Initial rule base for fuzzy PD controller
+e/(cid:507)e NB NM Z PM PB
+NB NB NB PM NM NM
+NM NB NM Z Z Z
+Z NB NM Z PM PB
+PM Z Z Z PM PB
+PB PM PM PM PB PB
+The fuzzy PD controller has three scaling parameters i.e., K , K , and K ,
+e ce u
+and it has three adjustable parameters for the input membership function and
+coefficient of consequent part i.e., X, V, and H. By varying this parameter, the optimal
+solution for the speed control of the Brushless DC motor is obtained. This parameter
+is tuned by using particle swarm optimization, cuckoo search and bat algorithm and it
+has been outlined in section 2.5.
+
+21
+Figure 2.9 Fuzzy reasoning of a zero order Takagi-Sugeno fuzzy inference
+system
+2.3.3 Design of fuzzy PID controller
+Regarding the design of fuzzy PID controller, it is straight forward to
+imagine a fuzzy PID with three input terms: error, integral error, and derivative error.
+A rule base with three inputs and output will increase the fuzzy rules as mentioned in
+literature survey and also rules concerning the integral action are troublesome.
+Therefore it is common to separate the integral action and the structure of fuzzy PID
+controller is shown in Figure 2.10. The control output is computed and expressed in
+equation (2.14) as,
+
+22
+Figure 2.10 Structure of fuzzy PID type controller
+(2.14)
+(cid:3031)(cid:3032)((cid:3047))
+The gains(cid:1873) i(n(cid:1872) e)q=uat(cid:4672)io(cid:1837)n (cid:3032) s(cid:1857) ((2(cid:1872).)14+) a(cid:1837)n (cid:3030) d (cid:3032) (2(cid:3031).7(cid:3047)) a+re(cid:1516) re(cid:1857)l(a(cid:1872)te)d(cid:1856) (cid:1872)in(cid:4673) t(cid:1499)he(cid:1837) f (cid:3048) ollowing equation
+(2.15), (2.16) and (2.17) as,
+(2.15)
+(cid:1837)(cid:3043) =(cid:3)(cid:1837)(cid:3032) (cid:1499)(cid:3)(cid:1837)(cid:3048) (2.16)
+(cid:1837)(cid:3031) =(cid:3)(cid:1837)(cid:3030) (cid:3032) (cid:1499)(cid:3)(cid:1837)(cid:3048) (2.17)
+This con
+(cid:1837)
+tr(cid:3036)o
+=
+lle
+(cid:3)
+r
+(cid:1837)
+(cid:3048)provides all the benefits of PID control. The input and
+output scaling factors of the fuzzy PID controller are K , K , and K , and it also has
+e ce u
+three adjustable parameters for the input membership function and coefficient of
+consequent part i.e., X, V, and H. By adjusting this scaling factor and adjustable
+parameters, optimal results for the speed control of the Brushless DC motor can be
+obtained. The parameter of the fuzzy PID controller is also optimized by using particle
+swarm optimization, cuckoo search and bat algorithm and it is discussed in the section
+2.5.
+2.4 FORMULATION OF THE OBJECTIVE FUNCTIONS FOR
+TUNING OF FUZZY PD AND FUZZY PID CONTROLLER
+A system is considered as an optimum control system when the system
+parameters are adjusted so that the index reaches a minimum value. To be useful, a
+performance index must be a number that is always positive or zero. Then the best
+system is delineated as the system that minimizes this index. Four commonly used
+
+23
+performance indices for designing single-loop control algorithm are explained as
+follows.
+The root-mean-square error (RMSE) is a frequently used measure of the
+differences between reference value of the closed loop system and actual output of the
+system and it is expressed in the equation (2.18) as,
+(cid:3118) (2.18)
+(cid:3269)
+(cid:963)(cid:3284)(cid:3128)(cid:3116)(cid:4672)(cid:3104)((cid:3047))(cid:3293)(cid:3280)(cid:3281)(cid:3284)(cid:2879)(cid:3104)((cid:3047))(cid:3276)(cid:3278)(cid:3295)(cid:3284))(cid:4673)
+(cid:1836)(cid:2869) = (cid:3496) (cid:3021)
+Where (cid:550)(t) is the reference speed in rad/sec, (cid:550)(t) actual speed of the
+refi acti
+motor in rad/sec at each sample and T is the total simulation time for the optimization.
+Essentially, the RMSE represents the sample standard deviation of the differences
+between reference input and actual output of the system. RMSE is a good measure of
+the system accuracy.
+A fairly useful performance index is the integral of absolute error (IAE)
+and it is expressed in the equation (2.19) as,
+(2.19)
+(cid:3021)
+By utiliz(cid:1836)i(cid:2870)ng= th(cid:1516)e(cid:2868) m(cid:3627)(cid:2033)ag((cid:1872)n)it(cid:3045)u(cid:3032)d(cid:3033)e(cid:3398) of(cid:2033) th((cid:1872)e) e(cid:3028)r(cid:3030)r(cid:3047)o(cid:3627)r(cid:1856), (cid:1872)this integral expression integrates
+either positive or negative error and results in a fairly good under damped system.
+A very useful criterion that penalizes long duration transient is known as
+the integral of time multiplied absolute error (ITAE). It is expressed in the equation
+(2.20) as,
+(2.20)
+(cid:3021)
+The ITA(cid:1836)E(cid:2871) c=rit(cid:1516)e(cid:2868)rio(cid:1872)n(cid:1499) tr(i(cid:3627)e(cid:2033)s (t(cid:1872)o) m(cid:3045)(cid:3032)i(cid:3033)ni(cid:3398)mi(cid:2033)ze( (cid:1872)ti)m(cid:3028)(cid:3030)e(cid:3047) (cid:3627)m)(cid:1856)ul(cid:1872)tiplied absolute error of the
+control system. The time multiplication term penalizes the error more at the later
+stages than at the start and therefore effectively reduces the settling time.
+
+24
+Figure 2.11 Responses of reference input, system output, error, RMSE,
+IAE, ITAE, ISE, and J5
+Another useful performance index is the integral of the square of the error
+(ISE) criterion and it is expressed in the equation (2.21) as,
+(2.21)
+(cid:3021)
+(cid:2870)
+By focus(cid:1836)i(cid:2872)ng= o(cid:1516)n(cid:2868) t(h(cid:2033)e (s(cid:1872)q)u(cid:3045)a(cid:3032)r(cid:3033)e (cid:3398)of(cid:2033) th(e(cid:1872) )e(cid:3028)r(cid:3030)r(cid:3047)o)r f(cid:1856)u(cid:1872)nction, it penalizes positive and
+negative values of the error.
+In addition, in order to improve the system performance, one more
+performance indices is introduced in this section, i.e., addition of the four performance
+indices (RMSE+IAE+ITAE+ISE) and it is expressed in the equation (2.22) as,
+
+25
+(2.22)
+The picto
+(cid:1836)
+r(cid:2873)ia
+=
+l r
+(cid:1836)
+e(cid:2869)pr
++
+es
+(cid:1836)
+e(cid:2870)nt
++
+ati
+(cid:1836)
+o(cid:2871)n
++
+of
+(cid:1836)
+(cid:2872)the reference input, system output, error and
+considered performance indices are shown in Figure 2.11. The five performance
+indexes are considered as the objective function used for fuzzy PD and fuzzy PID
+controller tuning to ensure stability and attain superior damping to sudden load
+disturbance and set speed changes.
+2.5 REVIEW OF NATURE-INSPIRED OPTIMIZATION
+ALGORITHMS FOR TUNING OF FUZZY PD AND FUZZY PID
+CONTROLLER
+Optimization methods are extensively applied in numerous domain fields 
+areas such as electrical engineering, electronics engineering, and mechanical
+engineering etc. During last couple of years, many optimization algorithms have been
+created based on the nature inspired resemblance. However, these algorithms are not
+always able to solve some problems in the best way. Although it has been shown that
+these are good methods to solve complex problems, there are not yet methods to know
+the optimal parameters to solve problems that can be set at the beginning when using
+the algorithms. In this section, we briefly described the optimization algorithms used
+in this chapter i.e., particle swarm optimization, cuckoo search algorithm, and bat
+search algorithm for tuning of the input and output scaling factor and parameter of
+antecedent and consequent part of the fuzzy PD and fuzzy PID controller. The
+following subsections briefly describe the basic theory of each algorithm in its original
+form. This description is considered necessary to grasp the ideas behind the use of
+fuzzy PD and fuzzy PID logic in enhancing the original meta-heuristic methods by
+providing them with dynamic parameter adaptation capabilities.
+2.5.1 Particle swarm optimization
+Particle Swarm Optimization (PSO) is a population based stochastic
+optimization technique developed by kennedy and eberhart in 1995 (Xiaodong Li &
+Xin Yao 2012) and it is inspired by the social behavior of bird flocking or fish
+
+26
+schooling. The pseudo code of the PSO tuned fuzzy PD and fuzzy PID controller is as
+follows:
+Step 1: For each particle
+Initialize particle
+End
+Step2: Do
+For each particle
+Calculate fitness value
+If the fitness value is better than the best fitness value (population
+Best) in history, set current value as the new population best.
+End
+Choose the particle with the best fitness value of all the particles
+as the global best
+Step3: For each particle
+Calculate particle velocity and update particle position
+End
+While maximum iterations or minimum error criteria is not
+attained go to step 2
+Step4: Finally, display the optimum results
+
+27
+2.5.2 Cuckoo search algorithm
+Cuckoo search represents an optimization meta-heuristic algorithm, which
+is also biologically inspired by the cuckoos manner of looking for nests where they
+could lay eggs. This algorithm, as already said, it was proposed by yang and deb. The
+description cuckoo search tuned fuzzy PD and fuzzy PID controller is as follows: The
+initial population of nests with the size n, which are randomly distributed over the
+search space, it is generated first. The randomly chosen initial solutions of design
+variables are defined in the search space by the lower and upper boundaries. The new
+nest is generated according to the law known as levy flight. Levy flight represents a
+variation of random walk, in which the step length is determined by levy distribution.
+Levy flight represents one of the ways of motion used by birds for searching for food
+in the environment. When there is some food in the environment, animals perform
+motion which is analogous to brownian motion. If they cannot find any food, animals
+start moving in the manner analogous to levy flight, i.e., by combining short and long
+steps in different directions thus searching a considerably larger space. A detailed
+description of the cuckoo search algorithm can be seen in Ramin Rajabioun (2011).
+2.5.3 Bat algorithm
+The bat algorithm uses the echolocation behavior of bats. These bats emit a
+very loud sound pulse (echolocation) and listens for the echo that bounces back from
+the surrounding objects. Their signal bandwidth varies depending on the species. Each
+sound pulse includes frequency, loudness, and pulse emission rate. Most bats use
+signals with tuning frequencies while the rest use fixed-frequency signals. The
+frequency range used by these creatures is between 25 KHz to 150 KHz. Bat
+algorithms is based on following aspects; all bats use echolocation and distinguish the
+difference between victim and obstruction. Bats are flying with a random velocity, in
+a random location, with a variable frequency, loudness, and the pulse emission rate
+(Sambariya & Prasad 2014). Bat algorithm for optimization of tuning of the adjustable
+parameters in fuzzy PD and fuzzy PID controllers are given below.
+
+28
+Step1:
+Formulation of objective function J(S) for optimization with S =
+(S ... S ), where d is the number of tuning parameters.
+1 d
+For fuzzy PD and fuzzy PID controller: d=6, S =K , S =K ,
+1 e 2 ce
+S =K , S = H, S =X, and S =V.
+3 u 4 5 6
+The range for tuning parameter in fuzzy PD controller and fuzzy
+PID controller is given in equation (2.23) as,
+(2.23)
+Step2:
+0 < (cid:1837)(cid:1857),(cid:1837)(cid:1855)(cid:1857),(cid:1837)(cid:1873),(cid:1834),(cid:1850),(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:1848) (cid:3409) 150(cid:3)
+Initialize the bat population S and initial velocity L for (i = 1,
+i i
+2 n), where n is the number of bat population. Define pulse
+frequency f at S. Initialize pulse rates P , maximum number of
+i i i
+iterations, and the loudness R.
+i
+Step3:
+Loop: Start;
+t=0;
+While (t <Maximum number of iterations)
+t=t+1; iteration count.
+Step 4:
+Generate new solutions by adjusting frequency and updating
+velocities and locations/solutions by the equation (2.24) to (2.26),
+
+29
+(2.24)
+f(cid:2919) = f(cid:2923)(cid:2919)(cid:2924) + (f(cid:2923)(cid:2911)(cid:2934) (cid:3398) f(cid:2923)(cid:2919)(cid:2924))(cid:2011) (2.25)
+(cid:2930) (cid:2930)(cid:2879)(cid:2869) (cid:2930)(cid:2879)(cid:2869)
+L(cid:2919) = L(cid:2919) + (cid:3435)S (cid:2919) (cid:3398) S (cid:2912)(cid:3439)f(cid:2919) (2.26)
+(cid:2930) (cid:2930)(cid:2879)(cid:2869) (cid:2930)
+S
+W(cid:2919) h
+=
+er
+S
+e(cid:2919), (cid:534) i
++
+s a
+L
+r(cid:2919)andom vector drawn from a uniform distribution.
+S is global best for the current iteration or generation. Frequency
+b
+range 0 to 100 Hz.
+Step5:
+If (rand > P)
+i
+Select a solution among the best solutions and generate a local
+solution around the selected best solution using the equation
+(2.27),
+(2.27)
+(cid:2930) (cid:2930)
+S
+W(cid:2919) h
+=
+er
+S
+e(cid:2912), (cid:304)
++
+is
+(cid:3) (cid:578)
+a
+R
+ra(cid:2919)ndom number.
+End if
+Generate a new solution by flying randomly
+Step6:
+If (rand < R & J(S) < J(S ))
+i i b
+Accept the new solutions, Increase P and reduce R. Update the
+i i
+pulse rate and loudness by using equation (2.28) and (2.29),
+(2.28)
+(cid:2930)(cid:2878)(cid:2869) (cid:2930) (cid:2930)(cid:2878)(cid:2869) (cid:2868) ((cid:2879)(cid:3097)(cid:3047))
+R(cid:2919) = (cid:3)(cid:2010)R(cid:2919), P(cid:2919) = P(cid:2919) (cid:3435)(cid:883) (cid:3398) (cid:1857) (cid:3439)
+
+30
+Where, (cid:533) and (cid:305) are constants. For any 0 < (cid:533)< 1 and (cid:305) > 0, we
+have,
+(2.29)
+(cid:2930) (cid:2930) (cid:2868)
+R F(cid:2919)or (cid:1372) si 0 m , p (cid:3)(cid:3) l (cid:3)P ic(cid:2919)it = y, (cid:533) P(cid:2919) = , a (cid:305) s c (cid:3)(cid:150) an (cid:1372) be (cid:3)(cid:955) used and (cid:533) = (cid:305) = 0.9 is considered in
+this algorithm.
+End if
+Rank the bats and find the current best S .
+b
+End while
+Loop end
+Step7: Display the optimum results.
+2.6 OPTIMIZATION RESULTS AND DISCUSSIONS
+In this section, the superiority of particle swarm, cuckoo search, and bat
+algorithms optimized fuzzy PD controller over particle swarm, cuckoo search, and bat
+algorithms optimized fuzzy PID controller for precise speed control of Brushless DC
+motor is analyzed through simulation.
+2.6.1 Initial parameter settings
+The parameters of the considered algorithms are given in Table 2.2. PSO,
+cuckoo search and bat algorithm progressively minimize the objective functions (2.18)
+to (2.22) over the iterations while finding optimal set of parameters for the fuzzy PD
+and fuzzy PID controllers. The program stops if the value of the objective function
+does not change appreciably over consecutive iterations (i.e. the change is less than
+the pre-specified tolerance level) or the maximum number of iterations is exceeded.
+The maximum number of iterations is kept as10 and the tolerance level is kept at 10-6.
+
+31
+Table 2.2 Parameters of the PSO, cuckoo search, and bat algorithm
+PSO Cuckoo search Bat algorithm
+Generation 10 Generation 10 Generation 10
+Population
+Population size 10 Number of nests 10 10
+size
+Cognitive
+1 (cid:533) = (cid:305) 0.9
+parameter (cp1)
+Social parameter
+1 P 0 0.9
+(cp2) 1
+Discovery rate
+0.25
+Initial weight (p )
+0.1 a R 0 0.9
+(W ) 1
+min
+f 0
+min
+Final weight
+0.9
+(W )
+max f 100
+max
+With a population of P=10 individuals, for G=10 generations, the fitness
+function in Equation (2.18) to (2.22) are evaluated 100 times. Indeed, this number
+(E=P x G) represents the act of evaluating points inside the search space. The
+optimization process is performed using Matlab-R2010a, M-file under Windows 7 on
+a PC Pentium dual core processor CPU, and 2.1 GHz speed system. Totally 25 trials
+have been performed, in order to ascertain that convergence has taken place.
+Figure 2.12 shows the initial guess for the error and rate of change of error
+membership functions and output surface of the fuzzy PD and fuzzy PID controller.
+Initial value for input and output scaling factor of the fuzzy PD and fuzzy PID
+controller are K =150, K =150 and K =150. Initial value of antecedent and
+e ce u
+consequent part of the fuzzy PD and fuzzy PID controller are X=V=H=150.
+
+32
+Figure 2.12 Initial membership function for error, rate of change of error
+and output surface of fuzzy PD and fuzzy PID controller
+2.6.2 Optimization results for fuzzy PD controller and fuzzy PID controller
+Figure 2.13 shows the convergence graph of above stated algorithms for
+tuning of fuzzy PD controller. The tuning parameter of the fuzzy PD controller with
+considered algorithms are shown in Table 2.3.
+
+33
+Figure 2.13 Convergence graph for tuning parameter of the fuzzy PD
+controller
+The objective function value for final best population is best only for bat
+algorithm over PSO and cuckoo search and also the average computation time taken
+by the bat algorithm is less than PSO and cuckoo search. From the convergence graph
+and Table 2.3, it is clear that; bat algorithm has superior objective function value and
+less average computation time than other two algorithms.
+
+Table 2.3 Optimal values of tuning parameters of the fuzzy PD controller with PSO, cuckoo search and bat algorithm
+RMSE (J1)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 66.77 139.0 14.39 56.48 82.21 16.985 0.1074 0.1550 0.1204 0.0186 429.72
+Cuckoo 36.09 111.5 58.13 36.95 101.9 110.74 0.1235 0.1554 0.1315 0.0104 642.53
+Bat 118.85 143.9 98.39 5.454 127.3 140.106 0.1026 0.1557 0.1074 0.0160 248.70
+IAE (J2)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 150.0 0.100 19.96 82.30 131.0 150.0000 0.0082 0.0134 0.0095 0.0020 387.45
+Cuckoo 0.439 0.926 137.4 97.33 4.503 149.5709 0.0091 0.0133 0.0102 0.0015 909.32
+Bat 66.19 8.637 42.31 64.36 85.05 44.1775 0.0080 0.0134 0.0085 0.0016 252.86
+ITAE (J3)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 48.59 147.0 50.44 48.64 61.74 147.1379 0.0005 0.0014 0.0007 0.0003 384.19
+Cuckoo 82.28 94.40 24.83 149.70 150.0000 63.9726 0.0005 0.0014 0.0008 0.0004 603.48
+Bat 104.3 10.29 38.29 33.68 100.2072 126.6734 0.0004 0.0009 0.0005 0.0002 271.46
+ISE (J4)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 26.27 81.52 26.62 125.1 148.0905 75.6607 0.0031 0.0096 0.0045 0.0022 426.73
+Cuckoo 4.774 89.71 61.69 113.4 81.9585 149.9967 0.0032 0.0093 0.0048 0.0023 540.27
+Bat 72.69 126.73 31.48 82.88 94.5138 4.8897 0.0030 0.0094 0.0036 0.0019 263.78
+RMSE+IAE+ITAE+ISE (J5)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 10.35 19.74 50.74 99.95 83.7049 150.0000 0.1381 0.1525 0.1440 0.0052 405.48
+Cuckoo 36.59 79.86 24.59 78.38 99.9910 49.4134 0.1221 0.1521 0.1281 0.0102 483.24
+Bat 16.03 17.14 117.9 44.02 90.7856 144.8829 0.1138 0.1538 0.1175 0.0121 305.25
+34
+
+35
+Figure 2.14 Error membership function of fuzzy PD controller after
+optimization using PSO, cuckoo search and bat algorithm
+Figure 2.14 shows the after optimization results of the error membership
+function of the fuzzy PD controller using PSO, cuckoo search and bat algorithm with
+five objective functions. Figure 2.15 shows the after optimization of the rate of change
+of error membership function for the fuzzy PD controller using PSO, cuckoo search
+and bat algorithm with five objective functions. Figure 2.16 shows the after
+optimization of the output surface of the fuzzy PD controller with five objective
+functions.
+
+36
+Figure 2.15 Rate of change of error membership function of fuzzy PD
+controller after optimization using PSO, cuckoo search and bat
+algorithm
+
+37
+Figure 2.16 Output surface of the fuzzy PD controller after optimization
+using PSO, cuckoo search and bat algorithm
+
+38
+Figure 2.17 Convergence graph for tuning parameter of the fuzzy PID
+controller.
+Figure 2.17 shows the convergence graph for the tuning parameters of the
+fuzzy PID controller. Optimization results for the fuzzy PID controller are shown in
+Table 2.4. The objective function value is only best for the bat algorithm over PSO
+and cuckoo search. And also the average computation time is less for bat algorithm
+than PSO and cuckoo search. Again bat algorithm has outperformed the other two
+algorithms since minimum objective function value and less computation time is
+obtained than other two algorithms.
+
+Table 2.4 Optimal values of tuning parameters of the fuzzy PID controller with PSO, cuckoo search and bat algorithms
+RMSE (J1)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 88.29 144.52 12.97 75.12 78.28 13.61 0.1084 0.1391 0.1159 0.0108 384.47
+Cuckoo 90.37 125.39 101.02 13.93 126.42 51.83 0.1109 0.1570 0.1270 0.0146 516.14
+Bat 28.95 18.54 30.90 22.06 28.44 6.493 0.1082 0.1240 0.1097 0.0048 257.86
+IAE (J2)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 57.08 150.00 68.67 25.07 58.68 130.69 0.0082 0.0120 0.0091 0.0014 373.56
+Cuckoo 33.34 135.18 51.76 122.86 92.10 137.67 0.0086 0.0146 0.0093 0.0018 603.74
+Bat 6.38 16.14 92.51 140.96 53.24 61.66 0.0082 0.0134 0.0087 0.0016 342.81
+ITAE (J3)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 66.97 37.79 85.31 33.26 116.72 102.17 0.0005 0.0014 0.0008 0.0003 407.56
+Cuckoo 31.24 71.90 65.68 63.12 67.87 78.40 0.0005 0.0013 0.0007 0.0003 521.68
+Bat 75.63 97.06 46.23 20.89 71.39 54.43 0.0004 0.0007 0.0005 0.0001 289.66
+ISE (J4)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 100.83 65.06 4.840 141.18 150.00 150.00 0.0031 0.0093 0.0046 0.0023 393.64
+Cuckoo 39.00 147.94 16.29 56.40 56.03 205.61 0.0031 0.0092 0.0045 0.0021 558.89
+Bat 111.07 69.22 95.13 4.59 112.90 106.18 0.0029 0.0042 0.0030 0.0004 262.96
+RMSE+IAE+ITAE+ISE (J5)
+Algorithm K K K H X V J J M std T (sec)
+e ce u B W avg
+PSO 13.15 118.27 150.00 47.20 118.41 27.60 0.1193 0.1498 0.1241 0.0095 419.47
+Cuckoo 80.30 88.38 24.78 144.49 128.51 46.65 0.1329 0.1498 0.1394 0.0061 518.00
+Bat 66.20 143.44 18.69 70.67 128.55 6.61 0.1103 0.1437 0.1133 0.0101 290.3320
+39
+
+40
+Figure 2.18 shows the after optimization of the error membership function
+of the fuzzy PID controller using PSO, cuckoo search and bat algorithm with five
+objective functions. Figure 2.19 shows the after optimization of the rate of change of
+error membership function for the fuzzy PID controller using PSO, cuckoo search and
+bat algorithm with five objective functions. Figure 2.20 shows the after optimization
+of the output surface of the fuzzy PID controller with five objective functions.
+Figure 2.18 Error membership function of fuzzy PID controller after
+optimization using PSO, cuckoo search and bat algorithm
+
+41
+Figure 2.19 Rate of change of error membership function of fuzzy PID
+controller after optimization using PSO, cuckoo search and bat
+algorithm
+
+42
+Figure 2.20 Output surface of the fuzzy PID controller after optimization
+using PSO, cuckoo search and bat algorithm
+When compared with the objective values and average computation times
+in Table 2.3 and 2.4, bat algorithm optimized fuzzy PD controller has minimum
+objective function value and less computation time than others. In order to validate
+effectiveness of the bat algorithm tuned fuzzy PD controller, it is compared with bat,
+PSO, and cuckoo search algorithm tuned fuzzy PID controller. The Brushless DC
+motor is operated for different operating conditions with above controller. Also the
+time domain specification such as overshoot, undershoot, recovery time, and steady
+state error, settling time and performance indices such RMSE, IAE, ITAE, ISE are
+compared with for the above considered controllers.
+
+43
+2.7 SIMULATIONS RESULTS AND DISCUSSIONS
+In this section, three operating conditions are considered for proving the
+effectiveness of the controller.
+2.7.1 Operating condition 1
+The reference speed is set to 200 rad/sec under no load conditions. The
+time domain specification and performance indices for the speed response under fuzzy
+PD and fuzzy PID controllers are provided in Table 2.5. From the results, it is clear
+that, optimization with objective function J5 (PSO, cuckoo search, and bat algorithm)
+has produced better results than other objective function (J1, J2, J3 and J4).
+Table 2.5 Performance parameters for operating condition 1
+PSO
+Time domain specifications Performance indices
+Objective Steady
+Controller Rise Settling
+function Overshoot State RMSE IAE ITAE ISE
+time time
+error
+Fuzzy PD 0.0119 4.0271 0.0331 0.0585 0.1837 0.0092 0.0001 0.0047
+J1
+Fuzzy PID 0.0123 2.1769 0.0286 0.0564 0.1837 0.0086 0.0001 0.0045
+Fuzzy PD 0.0118 4.4244 0.0362 0.0656 0.2017 0.0080 0.0001 0.0037
+J2
+Fuzzy PID 0.0118 4.4244 0.0351 0.0615 0.1964 0.0081 0.0001 0.0037
+Fuzzy PD 0.0118 4.4244 0.0352 0.0668 0.2039 0.0080 0.0001 0.0037
+J3
+Fuzzy PID 0.0118 4.4244 0.0351 0.0630 0.1984 0.0081 0.0001 0.0037
+Fuzzy PD 0.0135 0.0000 0.0308 0.0589 0.1876 0.0071 0.0001 0.0032
+J4
+Fuzzy PID 0.0135 0.0000 0.0329 0.0617 0.1875 0.0074 0.0001 0.0032
+Fuzzy PD 0.0135 0.0000 0.0310 0.0590 0.1976 0.0086 0.0001 0.0032
+J5
+Fuzzy PID 0.0123 0.0000 0.0295 0.0557 0.1935 0.0097 0.0001 0.0045
+Cuckoo search
+Fuzzy PD 0.0135 0.0000 0.0297 0.0570 0.1977 0.0069 0.0001 0.0047
+J1
+Fuzzy PID 0.0123 2.4594 0.0295 0.0578 0.1852 0.0087 0.0001 0.0045
+Fuzzy PD 0.0118 4.4244 0.0344 0.0601 0.1938 0.0081 0.0001 0.0037
+J2
+Fuzzy PID 0.0118 4.4244 0.0352 0.0635 0.2004 0.0081 0.0001 0.0037
+Fuzzy PD 0.0118 4.4244 0.0352 0.0629 0.1997 0.0080 0.0001 0.0037
+J3
+Fuzzy PID 0.0118 4.4244 0.0352 0.0660 0.2035 0.0080 0.0001 0.0037
+Fuzzy PD 0.0135 0.0000 0.0480 0.0626 0.1880 0.0075 0.0001 0.0032
+J4
+Fuzzy PID 0.0135 0.0000 0.0308 0.0583 0.1974 0.0097 0.0001 0.0043
+Fuzzy PD 0.0126 0.0000 0.0219 0.0565 0.1951 0.0086 0.0001 0.0035
+J5
+Fuzzy PID 0.0118 0.0000 0.0263 0.0514 0.1924 0.0091 0.0001 0.0047
+Bat Algorithm
+Fuzzy PD 0.0135 0.0000 0.0310 0.0604 0.1878 0.0072 0.0001 0.0032
+J1
+Fuzzy PID 0.0126 1.1161 0.0219 0.0566 0.1806 0.0086 0.0001 0.0044
+Fuzzy PD 0.0118 4.4244 0.0352 0.0634 0.1993 0.0081 0.0001 0.0037
+J2
+Fuzzy PID 0.0118 4.4244 0.0351 0.0638 0.1992 0.0081 0.0001 0.0037
+
+44
+Table 2.5 (Continued)
+Fuzzy PD 0.0118 4.4244 0.0344 0.0609 0.1947 0.0081 0.0001 0.0037
+J3
+Fuzzy PID 0.0123 2.4594 0.0295 0.0569 0.1843 0.0087 0.0001 0.0045
+Fuzzy PD 0.0142 1.6364 0.0298 0.0615 0.1907 0.0078 0.0001 0.0042
+J4
+Fuzzy PID 0.0144 0.0000 0.0487 0.0601 0.1852 0.0071 0.0001 0.0031
+Fuzzy PD 0.0138 0.0000 0.0304 0.0472 0.1810 0.0067 0.0001 0.0032
+J5
+Fuzzy PID 0.0137 0.0000 0.0205 0.0535 0.1863 0.0067 0.0001 0.0032
+Figure 2.21 Simulation result for the operating condition 1
+The simulation result for the condition 1 with objective function J5 is
+shown in Figure 2.21. It is evident that, bat optimized fuzzy PD; fuzzy PID controller
+(objective function J5) has better time domain specification and performance indices
+than other algorithms. Therefore these two are compared. The steady state error in
+speed of the motor is 0.0472 rad/sec for bat optimized fuzzy PD controller (objective
+function J5) but, it is 0.0535 rad/sec for bat optimized fuzzy PID controller (objective
+
+45
+function J5). RMSE is 0.1810 for bat optimized fuzzy PD controller (objective
+function J5) but, it is 0.1863 for bat optimized fuzzy PID controller (objective
+function J5). From the results, it is clear that, bat optimized fuzzy PD controller
+(objective function J5) has superior performance in all aspects then the bat optimized
+fuzzy PID controller.
+2.7.2 Operating condition 2
+In order to validate the effectiveness of the controller for realistic working
+conditions, load disturbance is introduced and performance is checked. The reference
+speed is set to 200 rad/sec and load is varied from no load to full load condition at
+0.2sec. The time domain specification and performance indices for the speed response
+are presented in Table 2.6, and optimization with objective function J5 (PSO, cuckoo
+search, and bat algorithm) has produced better results than other objective functions
+(J1, J2, J3 and J4).
+Table 2.6 Performance Parameters for operating condition 2
+PSO
+Time domain specification Performance indices
+Objective Steady
+Controller Recovery
+Function Overshoot state RMSE IAE ITAE ISE
+time
+error
+Fuzzy PD 0.7314 0.3997 0.0383 0.1276 0.0109 0.0005 0.0048
+J1
+Fuzzy PID 1.4342 0.3988 0.0329 0.1269 0.0098 0.0003 0.0046
+Fuzzy PD 0.7136 0.3978 0.0353 0.1377 0.0093 0.0003 0.0038
+J2
+Fuzzy PID 1.0748 0.3998 0.0348 0.1359 0.0092 0.0003 0.0038
+Fuzzy PD 2.3419 0.3977 0.0372 0.1402 0.0094 0.0003 0.0038
+J3
+Fuzzy PID 1.7930 0.3988 0.0360 0.1375 0.0093 0.0003 0.0038
+Fuzzy PD 0.8293 0.3992 0.0400 0.1309 0.0090 0.0005 0.0033
+J4
+Fuzzy PID 0.8258 0.3997 0.0450 0.1318 0.0098 0.0006 0.0033
+Fuzzy PD 0.7266 0.3992 0.0323 0.1230 0.0090 0.0003 0.0033
+J5
+Fuzzy PID 0.7266 0.3995 0.0329 0.1265 0.0099 0.0003 0.0033
+Cuckoo search
+Fuzzy PD 0.7030 0.3996 0.0369 0.1304 0.0085 0.0004 0.0033
+J1
+Fuzzy PID 0.8227 0.3995 0.0339 0.1270 0.0101 0.0004 0.0046
+Fuzzy PD 0.6234 0.3971 0.0348 0.1341 0.0093 0.0003 0.0038
+J2
+Fuzzy PID 2.6484 0.3995 0.0363 0.1395 0.0093 0.0003 0.0038
+Fuzzy PD 3.1059 0.3964 0.0342 0.1367 0.0091 0.0003 0.0038
+J3
+Fuzzy PID 2.0813 0.3990 0.0373 0.1401 0.0094 0.0003 0.0038
+Fuzzy PD 0.5360 0.3997 0.0469 0.1323 0.0100 0.0007 0.0034
+J4
+Fuzzy PID 1.2565 0.3986 0.0395 0.1309 0.0089 0.0005 0.0033
+
+46
+Table 2.6 (Continued)
+Fuzzy PD 0.4501 0.3942 0.0331 0.1259 0.0089 0.0003 0.0032
+J5
+Fuzzy PID 0.4763 0.3952 0.0339 0.1265 0.0089 0.0003 0.0033
+Bat Algorithm
+Fuzzy PD 0.4284 0.3992 0.0439 0.1318 0.0095 0.0006 0.0033
+J1
+Fuzzy PID 0.2491 0.3997 0.0372 0.1256 0.0103 0.0005 0.0045
+Fuzzy PD 1.4090 0.3998 0.0356 0.1384 0.0093 0.0003 0.0038
+J2
+Fuzzy PID 0.9302 0.3980 0.0352 0.1366 0.0093 0.0003 0.0038
+Fuzzy PD 0.6756 0.3980 0.0350 0.1344 0.0093 0.0003 0.0038
+J3
+Fuzzy PID 0.3392 0.3997 0.0345 0.1274 0.0101 0.0004 0.0046
+Fuzzy PD 2.3568 0.3996 0.0373 0.1401 0.0090 0.0003 0.0043
+J4
+Fuzzy PID 0.6992 0.3998 0.0447 0.1309 0.0095 0.0006 0.0032
+Fuzzy PD 0.2458 0.3992 0.0345 0.1308 0.0092 0.0003 0.0032
+J5
+Fuzzy PID 0.2459 0.3999 0.0361 0.1294 0.0094 0.0003 0.0032
+Figure 2.22 Simulation result for the operating condition 2
+The simulation result for the condition 2 with objective function J5 is
+shown in Figure 2.22. From the results, it is ascertained that bat optimized fuzzy PD
+controller (objective function J5) has clear edge over other controllers considered. Bat
+
+47
+algorithm optimized fuzzy PD controller (objective function J5) has show better time
+domain performance since the overshoot; recovery time and steady state error are
+comparatively very less. Also, it has higher quality of performance indices compared
+to the other considered controllers.
+2.7.3 Operating condition 3
+In order to ascertain the efficiency of the controller for realistic working
+conditions, change in set speed condition is introduced and performance is checked.
+Initially the reference speed is set as 200 rad/sec at no load condition. At 0.2 sec, the
+reference speed is changed to 100 rad/s. For this set speed change condition, the time
+domain specifications such as overshoot, recovery time and steady state error and
+performance indices are presented in Table 2.7. From these results, it is understand
+that, optimization with objective function J5 (PSO, cuckoo search, and bat algorithm)
+has produced better results than the other objective functions (J1, J2, J3 and J4). The
+simulation results are shown in Figure 2.23.
+Table 2.7 Performance parameters for operating condition 3
+PSO
+Time domain specification Performance indices
+Objective Steady
+Controller Recovery
+function Overshoot state RMSE IAE ITAE ISE
+time
+error
+Fuzzy PD 0.5384 0.3074 0.0640 0.1892 0.0178 0.0019 0.0097
+J1
+Fuzzy PID 0.1118 0.3737 0.0684 0.2016 0.0178 0.0020 0.0103
+Fuzzy PD 0.0000 0.2965 0.0746 0.2117 0.0172 0.0020 0.0093
+J2
+Fuzzy PID 0.1786 0.3711 0.0707 0.2058 0.0166 0.0019 0.0088
+Fuzzy PD 0.0000 0.2672 0.0782 0.2173 0.0175 0.0021 0.0096
+J3
+Fuzzy PID 0.1028 0.2994 0.0712 0.2057 0.0166 0.0019 0.0088
+Fuzzy PD 0.7100 0.2624 0.0659 0.1971 0.0162 0.0020 0.0088
+J4
+Fuzzy PID 0.8691 0.2619 0.0661 0.1931 0.0167 0.0021 0.0086
+Fuzzy PD 0.0000 0.2612 0.0640 0.1890 0.0161 0.0019 0.0088
+J5
+Fuzzy PID 0.0000 0.2992 0.0640 0.1891 0.0162 0.0019 0.0087
+Cuckoo search
+Fuzzy PD 0.4859 0.2629 0.0664 0.1998 0.0157 0.0019 0.0086
+J1
+Fuzzy PID 0.5047 0.2634 0.0652 0.1936 0.0174 0.0019 0.0097
+Fuzzy PD 0.0680 0.2895 0.0692 0.2040 0.0166 0.0019 0.0088
+J2
+Fuzzy PID 0.0000 0.3691 0.0738 0.2082 0.0166 0.0019 0.0087
+Fuzzy PD 0.0000 0.3975 0.0792 0.2161 0.0171 0.0020 0.0092
+J3
+Fuzzy PID 0.0000 0.2993 0.0737 0.2097 0.0169 0.0019 0.0089
+
+48
+Table 2.7 (Continued)
+Fuzzy PD 1.0513 0.2624 0.0679 0.1956 0.0170 0.0021 0.0088
+J4
+Fuzzy PID 0.7338 0.2627 0.0663 0.1984 0.0163 0.0020 0.0089
+Fuzzy PD 0.0000 0.2612 0.0636 0.1809 0.0156 0.0019 0.0086
+J5
+Fuzzy PID 0.0000 0.2988 0.0643 0.1892 0.0157 0.0019 0.0086
+Bat Algorithm
+Fuzzy PD 0.9233 0.2628 0.0680 0.1990 0.0167 0.0021 0.0090
+J1
+Fuzzy PID 0.7197 0.2627 0.0636 0.1913 0.0177 0.0020 0.0100
+Fuzzy PD 0.0000 0.3964 0.0790 0.2103 0.0172 0.0020 0.0089
+J2
+Fuzzy PID 0.0853 0.3792 0.0733 0.2067 0.0167 0.0019 0.0087
+Fuzzy PD 0.2271 0.3728 0.0691 0.2031 0.0167 0.0019 0.0089
+J3
+Fuzzy PID 0.4014 0.2625 0.0637 0.1913 0.0172 0.0019 0.0096
+Fuzzy PD 0.0000 0.3728 0.0890 0.2172 0.0183 0.0024 0.0102
+J4
+Fuzzy PID 1.3469 0.2618 0.0675 0.1944 0.0166 0.0021 0.0087
+Fuzzy PD 0.0000 0.2617 0.0628 0.1810 0.0156 0.0019 0.0085
+J5
+Fuzzy PID 0.0000 0.2631 0.0641 0.1928 0.0167 0.0019 0.0085
+Figure 2.23 Simulation result for the operating condition 3
+Similar to the previous two conditions, for this condition 3 also, bat
+algorithm optimized fuzzy PD controller (objective function J5) has shown superior
+
+49
+performance than the other controllers and it is evident from the test results of time
+domain specifications and performance indices considered. The parameters value
+obtained are very much enhanced than the other controllers. All the values are in favor
+of bat optimized fuzzy PD controller (objective function J5).
+2.8 EXPERIMENTAL SET UP AND RESULTS DISCUSSION
+Since bat algorithm optimized fuzzy PD controller (objective function J5)
+is having clear edge over the other controllers considered, an attempt is made to
+implement the same for Brushless DC motor by using spartan-3E FPGA starter kit.
+Figure 2.24 Experimental set up of FPGA based fuzzy PD speed controller
+for Brushless DC motor
+The rotor position of the Brushless DC motor is measured by means of hall
+sensor and it is given as input to analog to digital converter (ADC). Rotor position is
+then converted into actual speed by derivative algorithm used in the FPGA kit. The set
+speed is assigned to motor by toggle switches according to the requirement and load
+requirement is assigned by eddy current loading arrangement. Figure 2.24 shows the
+experimental set up for spartan-3E FPGA based fuzzy PD based Speed controller for
+Brushless DC motor drive. Once this is done, the ADC data will be read and fuzzy PD
+controller is implemented in FPGA kit will calculate the output value and the output
+of controller in turn changes the duty cycle of Pulse Width Modulated (PWM) signal
+
+50
+to increase, decrease or maintain constant speed of the motor. Power module consists
+of switching power converters which are used in Brushless DC motor drives to deliver
+the required energy to the motor. The energy that a switching power converter delivers
+to a Brushless DC motor is controlled by PWM signal which is applied to the gate of
+power IGBT coming from PWM module of FPGA kit. In order to change the set
+speed of the drive, the toggle switch position is properly changed and for changing the
+loading conditions as per the requirement, eddy current loading arrangement is
+suitably varied (Hany M 2011).
+Figure 2.25 Simulated output (left) and experimental setup output (right)
+for voltage across phases of the Brushless DC motor.
+Figure 2.26 Simulated output (left) and experimental setup output (right)
+for hall sensor output of the Brushless DC motor.
+Figure 2.25 shows the voltage across the phases of the Brushless DC
+motor. Figure 2.26 shows the hall sensor output of the Brushless DC motor. From the
+
+51
+Figure 2.25 and Figure 2.26, it clear that the simulated output and experimental output
+are identical.
+Figure 2.27 Simulated and experimental speed response curves of the
+Brushless DC motor with fuzzy PD controller for condition 1
+Figure 2.28 Simulated and experimental speed response curves of the
+Brushless DC motor with fuzzy PD controller for condition 2
+Figure 2.29 Simulated and experimental speed response curves of the
+Brushless DC motor with fuzzy PD controller for condition 3
+Figures 2.27, 2.28, and 2.29 shows the experimental results for the
+considered three operating conditions of the Brushless DC motor. It is clear that the
+response is same as that of the simulated output of the bat optimized fuzzy PD speed
+
+52
+controller (objective function J5) of the Brushless DC motor. From the simulated and
+experimental testing, superiority of the bat algorithm optimized fuzzy PD speed
+controller (objective function J5) over the other controllers under all operating
+conditions has been proved.
+2.9 SUMMARY
+In this chapter, bat algorithm optimized fuzzy PD controller (objective
+function J5) has outperformed the other controllers as it is evident from the control
+system parameters observed. Simulation has been performed and analyzed for varying
+set speed and sudden load disturbance conditions and the results reveal that the bat
+algorithm optimized fuzzy PD controller (objective function J5) has proved to be
+superior in all aspects. To validate the performance of the proposed controller under
+real time operating conditions, the experimental realization for the control of
+Brushless DC motor has been fabricated and tested. The response curves obtained
+from the experimental set up has been quite encouraging, and proved to be in line with
+the obtained simulation results.

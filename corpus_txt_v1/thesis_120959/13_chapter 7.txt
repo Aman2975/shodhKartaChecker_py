@@ -1,0 +1,357 @@
+C h a p t e r 7
+HANDLING INFORMATION GAP AT THE PHRASE LEVEL BY USING
+UNSUPERVISED SCHEME AND AN APPLICATION IN DOCUMENT CLUSTERING
+In this chapter, we discuss the issues related to handling documents at the phrase level. The phrase level
+(N-gram level) representation of documents is very important, as it preserves the local context of
+information. In this vein, we mainly focus on reducing the information gap between phrases which do not
+match due to difference in writing strategies but represent the similar things. We also introduce the use of
+weighted importance of N-grams in the similarity measure for document clustering. We finally apply
+these improvements with group average agglomerative clustering algorithm.
+7.1 Problem Definition and Motivation
+Most of the techniques, which use phrases (instead of bag-of-words based approach) and the frequency of
+their occurrence in the document, with additional support of Wikipedia based concept, generally do not
+concentrate on the role of either phrases or N-grams in the document.
+On the contrary, we believe that the importance of different N-grams in a document may vary depending
+on a number of factors, including but not limited to: (1) frequency of N-grams in the document, (2)
+position of their occurrences and (3) randomness etc.
+We know that keyphrase extraction algorithms generally use such concepts, to extract terms which
+either have a good coverage of the document or are able to represent the document s theme. Using these
+observations as the basis, we have developed a new similarity measure, which exploits the weighted
+importance of N-grams common to two documents, with another similarity measure based on a simple
+measure of common phrase(s) or N-gram(s) between documents. This novel approach increases the
+chances of topical similarity in clustering process and thereby, increases the cluster purity and accuracy.
+Another issue of concern to us was to use Wikipedia based concepts in document clustering, leading
+to effective improvements in result along with lesser human involvement in system execution. In order to
+accomplish this in our system, we concentrate on a highly unsupervised approach to utilize the Wikipedia
+based knowledge.
+109
+
+The main issue is to reduce the information gap between conceptually similar terms or N-grams but do
+not match physically. This can be accomplished by applying community detection approach [68, 69]
+because this technique does not require the number and the size of the community as a user input
+parameter, and is also known for its usefulness in a large scale network. In our system, using this
+technique, we prepare the community of Wikipedia anchor texts. Next, we use DBpedia extended
+abstracts (which actually represents the summary of Wikipedia articles) and map every refined N-gram to
+the Wikipedia anchor text community. For this we use cosine similarity based relevance score obtained by
+using LUCENE package. Therefore, this approach results in a more automatic mapping of N-grams to
+Wikipedia concepts.
+Finally, we have presented a document vector based system, which uses GAAC (Group-average
+agglomerative clustering) scheme for document clustering that utilizes the facts discussed above.
+7.2 Preparing Document Vector Model
+At this phase, we prepare a document vector model for document clustering. Instead of using bag-of-
+words based approach, our scheme uses the index of the refined N-gram (N = 1 to 4), their weighted
+importance in document (See Section 7.2.2.) and the index of Wikipedia anchor text community (See
+Section 7.2.4.), to represent every refined N-gram in the document (see Figure 7.1). This scheme starts
+with an N-gram identification technique that identifies every N-gram (N = 1 to 4) in each document (See
+Section 7.2.1.).
+We then apply a simple statistical measure to calculate the relative weighted importance of every
+identified N-gram in each document (See Section 7.2.2.). Following this, we create the community of
+Wikipedia anchor texts (See Section 7.2.3.). As the final step, we map every refined N-gram with the
+index of Wikipedia anchor text community (See Section 7.2.4.).
+7.2.1 Identifying N-grams
+We identify N-grams (N=1 to 4) for each of the documents in the collection. For this we use the same
+strategy as we applied in keyphrase extraction technique (see Chapter 8). After identifying all possible
+sophisticated N-grams from each of the documents in the given collection, we calculate their weight. For
+this we use the same strategy, as applied in the keyphrase extraction (See Chapter-8).
+110
+
+7.2.2 Calculating Weighted Importance of Every Identified N-gram
+Weighted Importance is a simple statistical calculation that is used to identify the relative weighted
+importance of N-grams in the document. The Weighted Importance of an identified N-gram, W , can be
+R
+calculated using the following equation:
+
+W W
+W avg (7.1)
+R SD
+Where, W = Average weight of all N-grams (N = 1 to 4) in the given document. SD = Standard
+avg
+deviation of the weight of all N-grams in given document. W = Calculated weight of N-gram (See
+Chapter-6)
+Using weighted importance: This helps us in deciding the weighted importance of N-grams in a
+document. Eq-7.1 gives a positive value, zero or a negative value depending on whether the weight of an
+identified N-gram is above average, average or less than average.
+7.2.3 Using Wikipedia Anchor Texts
+We use the collection of anchor texts in Wikipedia and DBpedia extended abstracts to reduce the
+information gap between N-grams that are conceptually-related, which do not have a match owing to
+differences in writing scheme or strategies.
+Each link in Wikipedia is associated with an anchor text, which can be regarded as a descriptor of its
+target article. Anchor texts have great semantic value, i.e. they provide alternative names, morphological
+variations and related phrases for target articles. Anchor text also encodes polysemy, because the same
+anchor text may link to different articles depending on the context in which it is found. Thus, it requires
+an additional technique, so that we can identify or group similar concepts.
+7.2.3.1. Detecting Community of Wikipedia Anchor Text
+Instead of using a supervised technique like learning/training by using a handful of supporting datasets to
+search for concepts having similar meaning, we used community detection scheme, an unsupervised
+technique to perform the same task, since a scheme of this type reduces human involvement in the entire
+system execution: (1) it does not require prior knowledge of community sizes and (2) the number of
+communities. We use the process, as discussed in section 3.3, Chapter-3, to detect the Wikipedia anchor
+text communities.
+111
+
+Finally, we organize all the Wikipedia anchor text communities that contain Community_IDs and related
+Wikipedia anchor texts, for fast access of information.
+7.2.4 Adding Additional Knowledge
+At this stage, we have Wikipedia anchor text communities, where each community represent the set of
+anchor texts related to the similar concept. Next, each anchor text in Wikipedia actually represents the
+title of the document. We use this fact in reducing the information gap between non-matching N-grams.
+For this we apply the following procedure.
+Input: (1) Anchor text community, (2) DBpedia extended abstracts and (3) Extracted N-grams
+Output: Extracted N-grams and their corresponding community ID
+Algorithm:
+Step 1. For each extracted N-gram, we apply the following procedure:
+Step 2. By using LUCENE package, we extract the title of top-50, DBpedia extended abstract, which
+contains the given N-gram. These titles are actually used as anchor texts in the anchor text
+community.
+Step 3. Now to assign the community ID for the given extracted N-gram, we use the relevance score
+(which shows the cosine similarity score of given N-gram with corresponding text, in which it
+exists). We identify the community ID, to which the given N-gram shows the maximum sum
+of relevance score. Finally, we assign the community ID to the given N-gram.
+7.2.5 Proposed Document Vector Model
+At this stage, we have lists of refined N-grams, their weighted importance (See Section 7.2.2) and
+community_ID for each sophisticated N-gram (See Section 7.2.5), from every document. We use this
+information to prepare a document vector model.
+Our proposed document vector model contains details about three features of each sophisticated N-
+gram: (1) the index of the refined N-gram, (2) its weighted importance in the document (See Section
+7.2.2) and (3) the index of the anchor text community, as obtained above and written as community_ID.
+The addition of community_ID with each N-gram reduces the information gap that exists between
+different N-grams. As of now, the N-grams that do not match physically, but are related to the same
+concept can be mapped using the same community index. Using this scheme, our final document vector
+model can be represented as follows:
+112
+
+Figure 7.1: Our proposed Document vector model
+Our Proposed Document Vector Model
+Document_ID:[N-gram_ID,Weight,Community_ID] 
+Document_ID:[N-gram_ID,Weight,Community_ID] 
+Note. This model contains three elements: the N-gram_ID, its weighted importance (calculated using
+Equation 3; see Section 2.2) and the community ID of anchor texts.
+7.3 Clustering
+GAAC based method has been widely studied for the following reasons: (1) it doesn t depend on the
+user s input parameter to set the number of clusters, (2) it reduces the chances of chaining effects, and (3)
+it is sensitive to noise.
+In this section, we introduce a new similarity measure and use a GAAC (Group-average agglomerative
+clustering) based scheme to cluster the documents. In Section 7.3.1., we discuss the proposed similarity
+measure and in Section 7.3.2., we discuss the clustering scheme.
+7.3.1 Proposed Similarity Measure
+We introduce a new similarity measure, which includes both the weighted importance of an N-gram (N =
+1, 2, and 3) in the document and the commonness of the identified N-grams. The weighted importance of
+an N-gram is the statistical measure of the relative weighted importance of the N-gram in the document
+(See Section 7.2.2.). The commonness is a simple feature that uses common N-grams for the calculation
+of similarity measure. We, then calculate the final similarity measure, by calculating the harmonic mean
+of both, the weighted importance of an N-gram (N = 1 to 4) in the document and the commonness of the
+identified N-grams.
+Note. To check if an N-gram is common to two documents D and D , it is sufficient to check the values
+1 2
+of the community_Ids of the N-gram in D and D (see Figure 7.1). If they are same, then we consider
+1 2
+that the given N-gram is common to both the documents, D andD . This scheme is used in all the
+1 2
+similarity measure processes.
+7.3.1.1. Similarity Measure based on the Weighted Importance of N-grams
+This scheme uses the weighted importance of the N-grams in the document. It considers only the N-grams
+for similarity measure that are: (1) common between two documents and (2) have a weighted importance
+greater than zero. (See the Note above, on how to check for the common N-grams between any two
+113
+
+documents). The weighted importance based similarity, W between documents D and D can be
+I 1 2
+calculated using the following formula:
+ SD1 SD2 
+W (7.2)
+I 2 CN 
+Where, SD1 = sum of positive weighted importance of all N-grams in documentD , that are also common
+1
+to D (See Section XX to calculate weighted importance), SD2 = sum of positive weighted importance of
+2
+all N-grams in document D , that are also common to D CN = count of the total number of common N-
+2 1 ,
+grams between documents D andD , that have a weighted importance greater than zero.
+1 2
+7.3.1.2. Similarity Measure based on Commonness of N-grams
+In this scheme, we consider the N-grams common to two documents. The similarity measure score, based
+on the commonness of N-grams, W , between documents D and D can be calculated as follows:
+C 1 2
+#Common_N grams D,D 
+W 1 2 (7.3)
+C Min N grams D ,N grams D 
+1 2
+Where, #Common_N grams D,D = the count of the total number of common, unique N-grams
+1 2
+between documents, D andD .N grams D = total number of distinct N-grams in the document, D
+1 2 1 1,
+N grams D = total number of distinct N-grams in the document,D Min = the smaller value among
+2 2,
+N grams D and N grams D 
+1 2
+7.3.1.3. Calculating Final Similarity Measure
+To calculate the final similarity measure between documents D andD , we calculate the H.M. (harmonic
+1 2
+mean) of the two similarity measures discussed above, W and W . It can be represented as follows:
+I C
+ 2 W W 
+W I C (7.4)
+ W W 
+I C
+Where, W = Final similarity measure for documents, D and D .
+1 2
+Equation 7.4 clearly indicates that our similarity measure combines both the weighted importance of
+common N-grams and the commonness measure.
+114
+
+7.3.2 Document Clustering Using GAAC
+We use the Group-average agglomerative clustering (GAAC) algorithm for computing the clusters. In this
+scheme, GAAC initially treats each document as a separate singleton cluster, and then iteratively merge
+the most similar cluster-pairs in each step. Here, the similarity between two clusters is equal to the
+average similarity between their documents. To calculate the similarity between two documents, we use
+the similarity criteria defined in Section 7.3.1. (See equation 7.4 above). We continue merging, till the
+average similarity of clusters being merged is greater than or equal to 0.4 .
+7.4 Experiments
+Similar to the experimental strategies employed by (Hu et al. 2009), (Huang et al. 2008) and (Huang et al.
+2009), we have also employed the bag-of-words based system as a benchmark for our experiments, and
+have randomly selected datasets with a variable number of clusters to test the robustness of our scheme.
+The following sections give the details of the experiments and the results obtained by us, in them.
+7.4.1 Wikipedia Data
+In this Wikipedia releases its database dumps periodically, which can be downloaded from
+http://download.wikipedia.org.
+6.4.2 Details of Dataset Used
+Newsgroup dataset. We use a 20 Newsgroups dataset that can be downloaded from
+http://kdd.ics.uci.edu/databases/20newsgroups/20newsgroups.html. This data set contains 20000
+messages that have been taken from 20 Usenet newsgroups. In this dataset, each newsgroup is stored in a
+subdirectory, with each article stored as a separate file. Details are given in Table 7.1.
+Table7.1 : Detail of Topics in 20 Newsgroups
+(#)Topic-Name
+(1)alt.atheism,(2)comp.graphics,(3)comp.os.mswindows.misc,
+(4)comp.sys.ibm.pc.hardware, (5) comp. sys. mac. Hardware, (6)comp.windows.x
+,(7)misc.forsale,(8) rec. autos, (9)rec.motorcycles, (10)rec.sport.baseball,
+(11)rec.sport.hockey, (12)sci.crypt, (13)sci.electronics, (14)sci.med
+(15)sci.space,(16)soc.religion.christian, (17) talk. politics. Guns,
+(18)talk.politics.mideast, (19)talk.politics.misc, (20) talk.religion.misc
+115
+
+7.4.3 Experimental Settings
+After obtaining the data set, we prepare all possible combinations of 2 to 15 different topics, by merging
+the document sets of related topics together. This results in the creation of many combinations. So, we
+randomly select six combinations from each set. The main aim of this experiment is to test the behavior of
+the system, when different numbers of clusters are present.
+7.4.3.1. Preparation of Experimental Corpus Set
+The format of the corpus_set-ID is [CK], where K is the number of document sets/classes. (See Table
+7.2). For example, C3 denotes six randomly created sets of documents, where each document contains
+three different randomly selected topics from the dataset.
+7.4.3.2. Baseline Algorithm Used for Comparison
+We compared our devised system, by using BOW based approach, by using two different baseline
+techniques: (1 ) Partitional Clustering algorithms (Kaufman and Rousseeuw, 2009) and (Tan et al.
+2006) like K-means and Bi-Secting K-means, and (2)GAAC (Tan et al. 2006). Bi-Secting K-
+Means and K-Means may produce different clustering results each time the experiment is
+conducted, due to random initialization. In order to overcome this drawback, we calculate the
+average result, by repeating the experiment five times, on every dataset.
+7.4.3.3. Evaluation Metrics
+We use the following two measures to evaluate the quality of the identified clusters.
+1. Purity(Zhao and Karypis, 2001): To compute purity, each cluster is assigned to the class which is
+most frequent in the cluster, and then the accuracy of this assignment is measured by counting the
+number of correctly assigned documents and dividing by N. Formally:
+1
+purity ,C maxw c (7.5)
+k j
+N k j
+
+Where, w ,w ,...,w is the set of clusters and C c ,c ,...,c is the set of classes. We
+1 2 k 1 2 j
+interpret w as the set of documents in w and c as the set of documents in c . Here N 
+k k j j
+represents the total number of documents.
+2. F-measure standard evaluation metrics: For this we apply the same way to calculate F-measure,
+as given in Steinbach et al.(2000).
+116
+
+ 2 1PR TP TP
+F , Where, P and R (7.6)
+ 2P R TP FP TP FN
+Here, F represents the F-measure with weight . We have taken 1. P represents precision,
+
+ R represents recall, TP represents the true positive counts, FP represents the false positive
+counts and FN represents the false negative counts.
+NOTE: In addition, the standard deviation of F-measure score and cluster purity is calculated, in order to
+measure the variation in results.
+7.4.4 Results
+In Table 7.2, the experimental results obtained on 20-Newsgroup dataset are given. In Table 7.2,we
+present: (1) cluster purity score and (2) F-measure score with standard deviation, using all the four
+systems. A bold font value is used to represent higher score. For example, a bold score 66.08 in Table7.2
+denotes the highest F-measure score for corpus set C , when our approach is used.
+3
+In Table 7.2, the accuracy for K-means is higher than that for Bi-Secting K-means and GAAC, when
+using a bag-of-words based approach. As a result, we compared our result with K-means. We also
+observed that GAAC (with bag-of-words based approach) is better in cluster purity score than the other
+two partitioning algorithms, Bi-Secting K-means and K-means.
+7.4.4.1. Evaluation Result with 20-Newsgroup Dataset
+From the results obtained with the 20-Newsgroup dataset (See Table 7.2), it is clear that:
+ Our devised scheme performs better than the bag-of-words based approach.
+ Our system shows an improvement of 9%, on an average, in F-measure score over K-means, based
+on the bag-of-words approach.
+ It also shows improvements of more than 10% in F-measure score over K-means, based on the bag-
+of-words approach, with corpus_set_ID: C , C , C , C and C .
+2 7 13 14 15
+ Our approach shows on an average, an improvement of 16% in purity, over K-means based
+approach.
+117
+
+7.5 Chapter Conclusions and Future Work
+In this chapter, we introduce a new similarity measure, which takes into account the weighted importance
+of N-grams in documents, in addition to the other similarity measures that are based on common N-grams
+between documents. This new approach improves the topical similarity in the cluster, which results in an
+improvement in purity and accuracy of clusters, a fact that is also supported by our experimental results.
+Additionally, we exploit Wikipedia anchor texts and their well-organized link structures to reducing
+the information gap between the identified N-grams and remove noisy N-grams. Here, we apply the
+community detection scheme and map the refined N-grams using an appropriate Wikipedia anchor text
+community. Finally, we apply a GAAC based clustering scheme along with our proposed similarity
+measure to cluster the documents, and our experimental results on the publicly available text dataset
+clearly show that, our devised system has a significant improvement in performance over bag-of-words
+based state-of-the-art systems in this area.
+Techniques Applied: In this application we apply three core techniques:
+1. Automatic phrase Identification (see sub-section 1.1.1.): we use the automatic phrase identification
+technique to prepare the phrase based document vector model.
+2. Reducing information gap at phrase level (see sub-section-1.1.3.): As, discussed above, we use
+Wikipedia anchor text community to reduce the information gap at the phrase level.
+3. Integrating importance of words with text mining techniques (see sub-section 1.1.4): we use
+importance of words in development of similarity measure, which use the importance of words.
+118
+
+Table-7.2: Cluster Purity and F-score value with 20-Newsgroup Dataset
+Corpus Set- Bi-Secting K-means K-means (BOW) GAAC (BOW) Our Approach
+ID (BOW)
+Purity F-score Purity F-score Purity F-score Purity F-score
+C 2 0.65 59.07 0.63 61.01 0.79 58.02 0.78 68.76
+SD = 0.05 SD = 1.27 SD = 0.15 SD = 1.91 SD = 0.05 SD = 1.79 SD = 0.04 SD = 1.04
+C 3 0.53 63.213 0.52 63.11 0.68 56.89 0.71 66.08
+SD = 0.06 SD = 2.82 SD = 0.09 SD = 1.25 SD = 0.06 SD = 3.79 SD = 0.06 SD = 1.11
+C 4 0.60 63.125 0.54 65.00 0.56 55.25 0.73 68.97
+SD = 0.17 SD = 2.01 SD = 0.16 SD = 1.94 SD = 0.04 SD = 5.00 SD = 0.08 SD = 1.51
+C 5 0.62 48.01 0.50 55.00 0.58 53.00 0.62 58.31
+SD = 0.06 SD = 4.37 SD = 0.11 SD = 5.80 SD = 0.05 SD = 3.32 SD = 0.09 SD = 1.27
+C 6 0.52 51.25 0.53 49.167 0.57 45.08 0.65 55.83
+SD = 0.10 SD = 1.25 SD = 0.07 SD = 3.33 SD = 0.09 SD = 3.86 SD = 0.06 SD = 2.01
+C 7 0.55 49.642 0.56 54.762 0.63 48.00 0.70 59.79
+SD = 0.08 SD = 1.89 SD = 0.07 SD = 5.13 SD = 0.14 SD = 3.03 SD = 0.05 SD = 2.53
+C 8 0.56 45..02 0.54 53.437 0.58 47.17 0.65 57.18
+SD = 0.11 SD = 4.23 SD = 0.10 SD = 2.06 SD = 0.10 SD = 2.06 SD = 0.05 SD = 2.07
+C 9 0.56 43.888 0.54 52.222 0.57 41.01 0.63 56.76
+SD = 0.07 SD = 2.13 SD = 0.05 SD = 1.69 SD = 0.05 SD = 2.47 SD = 0.06 SD = 1.41
+C 10 0.53 44.341 0.57 53.51 0.56 41.73 0.59 57.89
+SD = 0.05 SD = 5.26 SD = 0.08 SD = 2.46 SD = 0.07 SD = 3.11 SD = 0.07 SD = 2.43
+C 11 0.51 45.43 0.55 51.818 0.53 45.00 0.54 55.23
+SD = 0.17 SD = 4.01 SD = 0.04 SD = 3.19 SD = 0.06 SD = 2.90 SD = 0.08 SD = 1.73
+C 12 0.51 45.00 0.50 50.00 0.52 44.17 0.51 54.93
+SD = 0.08 SD = 3.91 SD = 0.08 SD = 2.69 SD = 0.12 SD = 4.51 SD = 0.06 SD = 2.33
+C 13 0.50 46.87 0.49 49.01 0.52 45.00 0.52 55.91
+SD = 0.09 SD = 5.00 SD = 0.12 SD = 3.09 SD = 0.06 SD = 3.31 SD = 0.09 SD = 2.79
+C 14 0.51 47.00 0.51 51.071 0.51 46.09 0.55 56.19
+SD = 0.16 SD = 5.13 SD = 0.20 SD = 4.12 SD = 0.17 SD = 3.00 SD = 0.09 SD = 2.13
+C 15 0.50 41..666 0.49 49.667 0.48 43.34 0.52 55.91
+SD = 0.10 SD = 4.73 SD = 0.21 SD = 4.00 SD = 0.13 SD = 3.91 SD = 0.10 SD = 1.79
+Average 0.55 50.57 0.53 54.20 0.58 47.84 0.62 59.12
+Score SD = 0.10 SD = 3.43 SD = 0.11 SD = 3.05 SD = 0.09 SD = 3.29 SD = 0.07 SD = 1.87
+Note. Purity refers to Cluster Purity; F-score refers to F-measure Score (See Section 4.3.3); SD =
+Standard Deviation.
+119
+
+120

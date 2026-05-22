@@ -1,0 +1,504 @@
+CHAPTER 2
+MATHEMATICAL METHODS FOR IMAGE
+
+DENOISING
+
+2.1 Introduction
+
+This chapter deals with the mathematical and theoretical background of the
+wavelets, various wavelet transforms utilized in this thesis for Image denoising, namely
+the DWT and SWT. In section 2.2, the concept of wavelet theory is presented followed
+by definition of subspaces. The concept of wavelet function is described thereafter. In
+sections 2.3, detailed mathematical concepts of DWT right from convolution,
+decomposition, cascading, filter banks and up to reconstruction of signals are presented.
+Lastly in section 2.4, the digital implementation of SWT is introduced along with its
+
+wavelet decomposition tree.
+
+2.2 Wavelet theory
+
+A wavelet is a wavelike oscillation with amplitude that starts out at zero,
+increases, and then decreases back to zero. It can typically be visualized as a "brief
+oscillation". Generally, wavelets are purposefully crafted to have specific properties that
+
+make them useful for signal processing. Wavelets can be combined using a "revert, shift,
+
+19
+
+multiply and sum" technique called convolution, with portions of an unknown signal, to
+extract information from the unknown signal.
+
+It is computationally impossible to analyze a signal using all wavelet coefficients.
+So, one may wonder whether it is sufficient to first pick a discrete subset of the upper half
+plane, to be able to reconstruct a signal from the corresponding wavelet coefficients. One
+
+such system is the fine system for some real parameters a>/, b>0. The corresponding
+
+m m
+discrete subset of the half plane consists of all the points (a na b) with
+
+integers, % Z,
+The corresponding baby wavelets is given in Equation (2.1) as,
+Wmalt) =a ya "t nb) (2.1)
+
+A sufficient condition for the reconstruction of any signal x of finite energy is given in
+
+the Equation (2.2) as,
+
+a(t) = S> S(@, Uma) Pmalt)
+
+mez n Z (2.2)
+
+In any discretized wavelet transform, there are only finite numbers of wavelet
+coefficients for each bounded rectangular region in the upper half plane. Still, each
+
+coefficient requires the evaluation of an integral. To avoid this numerical complexity, one
+
+20
+
+2
+needs an auxiliary function, the father wavelet? eL (R), Further, one has to restrict a
+
+to be an integer. A typical choice is a=2 and b=1.
+
+The most famous pair of father and mother wavelets is the Daubechies 4 tap
+
+wavelet, depicted both the scaling and wavelet functions in Fig.2.1.
+
+ld sealing tuncton 
+
+c os D us 2 2s 3
+
+Fig. 2.1 Daubechies 4 tap wavelet
+
+From the mother and father wavelets the subspaces are constructed as defined in
+
+Equations (2.3) and (2.4),
+
+Vn = span(myn ?% Z) where dny(t)=2-"/76(2-"t 1) (2.3)
+and
+
+Wm = span(Pmn :% Z) where Wna(t) = 2" 2y(2~ t n) (2.4)
+
+From these one requires that the sequence
+
+21
+
+{O}c-CUCHCVIC:- CH (R) (2.5)
+
+Forms a multi resolution analysis of wP (R)and that the subspaces
+see W,Wo, Wi, tee are the orthogonal "differences" of the above sequence,
+that is, W,, is the orthogonal complement of V,, inside the subspace V,, - 1. In analogy to
+the sampling theorem one may conclude that the space V,, with sampling distance 2 
+
+more or less covers the frequency baseband from 0to2 "|.
+
+As orthogonal complement, W,,, roughly covers the band [2 ~~ 127"). From
+those inclusions and orthogonality relations follows the existence of sequences
+
+A= {hn }nezand g= {9n }nez that satisfy the identities presented in Equation (2.6)
+
+and (2.7).
+o(t) = V2} had(2t n)
+hn = (60,0; @-1,n) and (2.6)
+and
+v(t) = V2 >> 9n6(2t - n)
+In = (oo: $-1m) and > (2.7)
+
+The second identity of the first pair is a refinement equation for the father wavelet
+
+9. Both pairs of identities form the basis for the algorithm of the fast wavelet transform.
+
+22
+
+2.2.1 Wavelet function
+
+The wavelet only has a time domain representation as the wavelet function w ( ).
+An example of a simple wavelet function is Haar wavelet. Historically, the Haar function
+was the original wavelet built. In translation the word wavelet is a small wave. But in
+Haar s case it is a square wave. The square wave W (f) has compact support and it comes
+from a Finite Impulse Response (FIR) filter with finite length. The words compact
+support means that the interval here [0, 1] is closed and outside W (#) is zero. The Haar
+
+scaling function (f) and mother wavelet W (t) are defined in Equations (2.8) and (2.9)
+
+as:
+
+b(t) = i Ostst
+0 otherwise
+
+1 O<t<
+wi= -1 4
+0 otherwise
+
+The scaling () and wavelet ( Y) functions of Haar, db6 & coif 5 which are
+
+(2.8)
+
+iA
+
+(2.9)
+
+utilized for image denoising in the present Thesis are presented in Fig. 2.2. The facts
+
+inferred from the behavior of these wavelets are,
+
+1. The Haar wavelet is discontinuous, and resembles a step function. It represents
+
+the same wavelet as Daubechies db1.
+
+23
+
+Fig, 2.2 Scaling and wavelet functions of Haar (Top row), db6 (Middle row) and
+
+coifS wavelets (Last row)
+
+2. For Haar, any continuous real function can be approximated by linear
+ke,
+combinations of (t), O(2t),o(4t), +++, Q@(2"E),.--and their shifted
+
+functions. This extends to those function spaces where any function therein can be
+
+24
+
+approximated by continuous functions. Any continuous real function can be
+
+approximated by linear combinations of the constant function,
+
+w(t), y(2t) (At), ou 9 (2*t), -+-and their shifted functions. Haar
+wavelet exhibits orthogonal property.
+
+. Daubechies6 (db6) wavelets exhibits asymmetric, orthogonal and bi-orthogonal
+properties and the names of the Daubechies family wavelets are written as dbN,
+where N is the order, and db the "surname" of the wavelet.
+
+. coifS wavelets are near symmetric, orthogonal and bi-orthogonal and the Coif
+wavelet function has 2V moments equal to 0 and the scaling function has 2N-1
+
+moments equal to 0. The two functions have a support of length 6N-1.
+
+After careful and in-depth study of these properties, the above discussed wavelets
+
+were utilized in the proposed image denoising methods.
+
+2.3 Discrete Wavelet Transform
+
+The DWT of a signal x is calculated by passing it through a series of filters. First,
+
+samples are passed through a Low Pass Filter (LPF) with impulse response g, resulting in
+
+convolution of the two as in Equation (2.10):
+
+oo
+
+yln] = (e*g)[n] = >? afklg[n &).
+
+k= 00 (2.10)
+
+25
+
+The signal is also decomposed simultaneously using a High Pass Filter (HPF) h.
+The output, detail coefficients are from the HPF and approximation coefficients are from
+the LPF as defined in Equations (2.11) and (2.12). It is important that the two filters are
+related to each other and they are known as Quadrature Mirror Filter (QMF). However, in
+approximation since half the frequencies of the signal have now been removed, half the
+samples can be discarded according to Nyquist s rule. The filter outputs are then sub
+
+sampled by 2 (Mallat's and the common notation is the opposite, g- high pass and h- low
+
+pass):
+thowlr] = $2 a[k]g[2n k|
+_ (2.11)
+Ea al
+Yrignlr] = > 2[b]h[2n ki]
+k= 00 (2.12)
+
+This decomposition has halved the time resolution since only half of each filter
+output characterizes the signal. Moreover, each output has half the frequency band of the
+
+input so the frequency resolution has been doubled, as illustrated in Fig. 2.3.
+
+ gin] Ho) Approximation coefficients
+x(a] h{n] | 3} > Detail coefficients
+
+Fig 2.3 Block diagram of DWT filter analysis
+
+26
+
+With the sub sampling operator +
+(y J &)[n] = ylkn] (2.13)
+The above summation can be written more concisely.
+Yiow = (t* g) } 2 (2.14)
+Yrign = (wh) | 2 (2.15)
+
+Furthermore, computing a complete convolution x * g with subsequent down
+
+sampling would waste computation time. The Lifting scheme is an optimization, where
+
+these two computations are interleaved.
+2.3.1 Cascading and filter banks
+
+This decomposition is repeated to further increase in the frequency resolution and
+the approximation coefficients decomposed with high and low pass filters and then down-
+sampled. This is represented as a binary tree, with nodes representing a sub-space with
+different time-frequency localization. A 3-level DWT filter bank tree is shown in Fig.
+2.4, and it can be seen that at each level the signal is decomposed into low and high
+
+frequencies.
+
+27
+
+2 Level 3
+
+coefficients
+
+_
+>| hn] (2) > Level?
+
+> ele) 2 coefficients
+x{n] h{n] ( 2) > Level!
+
+coefficients
+
+Fig. 2.4 A 3-level DWT filter bank
+
+Due to decomposition process, the input signal must be a multiple of 2 , where n
+is the number of levels. For example, for a signal with 32 samples, frequency range 0 to
+
+J, and 3 levels of decomposition, 4 output scales are produced as shown in Fig.2.5.
+
+Level 3 Level 2 Level 1
+0 /8 fy/4 fy h
+
+frequency
+
+Fig. 2.5 Frequency domain representation of the DWT
+
+The 2-D wavelet decomposition of an image is performed by applying 1-D DWT
+
+along the rows of the image first, and then, the results are decomposed along the
+
+columns.
+
+28
+
+This operation results in four decomposed sub-band images referred to as Low 
+
+Low (LL), Low-High (LH), High-Low (HL), and High-High (HH). The frequency
+
+components of those sub-band images cover the frequency components of the original
+
+image as shown in Fig.2.6.
+
+LL HL
+
+LH HH
+
+Fig. 2.6 Result of 2-D DWT image decomposition
+
+The integral wavelet transform is the integral transform defined as,
+
+ofl (a,6) = [~ v(2 *) ptayae
+Viel 20 a
+
+The wavelet coefficients cj, are then given by,
+
+Cjk = [Wy f] (27%, ka)
+
+(2.16)
+
+(2.17)
+
+Here, a = 2 ~ is called the binary dilation or dyadic dilation, and b = k.2 is
+
+the binary or dyadic position.
+
+29
+
+2.3.2 Reconstruction of 2-D DWT
+
+To reconstruct the image from its 2-D DWT sub images (LH, HL,HH), the details
+are recombined with the low pass approximation, using up-sampling and convolution as
+shown in Fig. 2.7. Up-sampling refers to the insertion of a zero row after each existing
+row or a zero column after each existing column. In the first stage, the columns of the up-
+sampled sub images are convolved with the impulse responses h70 (k) and hT1 (k) and in
+the second stage the rows of the up-sampled sums are convolved with the same impulse
+
+responses.
+
+Fig. 2.7 A 2-D DWT reconstruction
+
+30
+
+After in-depth and critical survey on DWT denoising methods the present study
+
+noted the following advantages and disadvantages of DWT in image denoising.
+
+2.3.3 Advantages of DWT in image denoising
+
+1. DWT provides a fast, local, sparse, multi resolution analysis of real world signal
+and images.
+
+2. DWT allows good localization, both in the spatial and frequency domain.
+
+3. DWT consumes less time for both decomposition and reconstruction.
+
+4. DWT has better ability to capture and represent effectively the low frequency and
+high frequency components.
+
+5. The ability to compact most of the signal energy into few transformation
+coefficients, which is called energy compaction, is possible with DWT.
+
+6. DWT can be used to analyze temporal and spectral properties of non-stationary
+signals such as audio.
+
+7. DWT provides a better approximation at half the width and half as wide
+translation. This process is conceptually similar to improving frequency resolution
+
+by doubling the number of harmonics in Fourier series expansions.
+
+2.3.4 Disadvantages of DWT in image denoising
+
+1. DWT suffers from shift sensitivity, which is an undesirable property as it implies
+
+that DWT coefficients fail to distinguish between input shift and signals.
+
+31
+
+2. The phase information computed with DWT is insufficient to benefit signal
+processing applications.
+
+3. It also suffers from poor directionality, as the transform coefficients reveal only a
+few orientations in the spatial domain.
+
+4. Use of larger DWT basis filters produce blurring and the ringing effect near the
+
+boundaries of images.
+
+2.4 Stationary Wavelet Transform
+
+The SWT is independently developed by several researchers and under different
+names, e.g. the un-decimated wavelet transforms, the invariant wavelet transform and the
+redundant wavelet transform. This algorithm is more famously called by Holdschneider
+et al., [34] as "algorithme a trous" in French (word trous means holes in English) which
+
+refers to inserting zeros in the filters.
+
+The SWT provides efficient numerical solutions in the signal processing
+applications. It gives a better approximation than the DWT, since it is redundant, linear
+and shift invariant. These properties allow SWT to be realized using a recursive
+algorithm but experiences the drawback of very high redundancy and involved
+
+computations. In SWT, the major problem of translation-invariance experienced by DWT
+
+32
+
+is overcome by removing the down samplers and up samplers in the DWT and up
+
+sampling the filter coefficients by a factor of 20-Vin the Jth level of the algorithm.
+
+The SWT is an inherently redundant scheme as the output of each level of SWT
+contains the same number of samples as the input, so for a decomposition of N levels
+there is a redundancy of N in the wavelet coefficients. Fig. 2.8 Details the digital
+implementation of SWT up to level 3 coefficients. From the diagram we could see that,
+the filters in each level are up-sampled versions of the previous. Fig. 2.9 illustrates the
+SWT decomposition tree and wavelet decomposition tree for 3 levels. In the computation
+of the SWT of a signalx(k}, 1%, and 4; are the detail and the approximation coefficients
+of the SWT. The filters #, and G; are the standard low pass and high pass wavelet filters,
+respectively. In the first step, the filters #, and G, are obtained by up sampling the filters
+
+using the previous step (i.e. Hj - 1 and G 1).
+
+Gila] -@I Gf]
+FDL ee cccsecssssusessnmuessenssesessnstnetnee (2.29)
+
+33
+
+Wir
+
+W,
+or | i | : We
+[| [Lm
+
+Vox Vie
+
+Vue
+
+Fig. 2.8 A 3-level SWT digital implementation
+
+SWT Decomposition Tree
+
+Wavelet Decomposition Plot
+
+0
+
+m
+10,1)
+{0, 0,1)
+10, 0, 0}
+
+0.0 0.2 0.4 0.6 0.8 1.0
+
+Fig. 2.9 SWT Decomposition tree and wavelet decomposition plot
+
+34
+
+After in-depth and critical survey on SWT denoising methods the present study
+
+noted the following advantages and disadvantages of SWT in image denoising.
+
+2.4.1 Advantages of SWT in image denoising
+
+The major problem of translation shift invariance experienced by DWT is
+overcome by SWT and it provides efficient numerical solutions in the signal processing
+applications. Moreover SWT gives a better approximation than the DWT, since it is
+redundant, linear and shift invariant. These properties allow SWT to be realized using a
+recursive algorithm but experiences the drawback of very high redundancy and involved
+
+computations.
+
+1. SWT has an evident advantage over DWT when the requirement of real time
+signal denoising is not high, and it can offer more precise flow information.
+
+2. SWT is translation invariant, even if the signal is shifted, the obtained coefficients
+will not change which happens to be the highly desired property for image
+denoising, edge detection, image fusion and break down point detection.
+
+3. DWT is only suitable for implementing for discrete signals of images whose size
+is a power of 2 but SWT can be applied to any arbitrary size of images.
+
+4. In few harmonic analyses, energy levels and phase information are required. The
+advantage of SWT is that it does not require the above information. The time of
+occurrence and type of disturbances of SWT is calculated directly from the detail
+
+coefficients.
+
+35
+
+2.4.2 Disadvantages of SWT in image denoising
+
+1. SWT has equal length of wavelet coefficients at each level, so it requires larger
+storage space.
+2. SWT involves comparatively high computational complexity, which may not suit
+
+for some real time applications.
+2.5 Summary
+
+The DWT provides a fast, local sparse, multi resolution analysis of real world
+signal and images. Also it allows for good localization both in spatial and frequency
+domain. The main attraction of DWT is that, it consumes lesser time for both
+decomposition and reconstruction of digital images when compared to other wavelet
+transforms like Surfacelet, Curvelet, Discrete Cosine, Orthogonal wavelet etc. Moreover,
+DWT has better ability to capture and represent effectively the low frequency and high
+
+frequency components.
+
+The SWT provides better approximation than the DWT, since it is redundant,
+linear and shift invariant. These properties allow SWT to be realized using a recursive
+algorithm. Mainly, the SWT is translation invariant, so even if the signal is shifted, the
+obtained coefficients will not change which happens to be the highly desired property for
+image denoising, edge detection, image fusion and break down point detection. Both
+
+DWT and SWT are observed to be good wavelet transforms for image denoising process.
+
+36

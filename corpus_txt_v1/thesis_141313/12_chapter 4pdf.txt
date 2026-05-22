@@ -1,0 +1,750 @@
+83
+CHAPTER 4
+IMPROVED DWT/IDWT ARCHITECTURE FOR OFDM
+4.1 INTRODUCTION
+In the last few years there has been a great amount of interest in
+wavelet transforms, especially after the discovery of the Discrete Wavelet
+Transform (DWT) by Mallat. In power line communication systems,
+bandwidth is a precious commodity, and service providers are continually
+encountering the challenge of accommodating more users within a limited
+allocated bandwidth. In recent years researches and literatures indicate that
+discrete wavelet transform based OFDM (DWT-OFDM) has gained
+popularity due to high performance gains of the system. DWT-OFDM
+provides performance gains due to superior spectral containment properties of
+wavelets. So selecting suitable wavelet basis for a better performance OFDM
+system is the hottest area to be explored. To this end performance of bit error
+rate (BER) as a function of Signal-to-Noise Ratio (SNR) and simulation
+processing time is used as a measure of performance. There are many
+researchers who have proved that DWT based OFDM is better than FFT
+based OFDM. However, very few researchers have attempted in realizing
+DWT based OFDM for real time applications supporting reconfigurability.
+Limitations in hardware complexity due to an IFFT / FFT processor
+are also addressed by adopting DWT/IDWT for orthogonal modulation. The
+computation complexity arises due to complex numbers and twiddle factors
+when implemented in hardware such as FPGA and ASIC. The number
+representation scheme needs to be appropriately addresed to minimize SNR.
+In order to minimize complex number effects on orthogonal modulation and
+
+84
+also to eliminate cyclic prefix in OFDM after IFFT modulation, DWT
+schemes have been recommended. Several literatures have depicted that,
+DWT based OFDM have achieved a lower BER than that of FFT based
+OFDM. But its adoption to power line communication have to be more
+explored. In this work, DWT based OFDM architecture for power line
+applications are analyzed. Further efficient architectures for DWT/IDWT
+implementation on FPGA and ASIC platforms are proposed, designed, and
+implemented. In this work, a modified distributive arithmetic algorithm is
+designed and implemented on FPGA for OFDM system. In this chapter, a
+detailed discussion on optimized VLSI architecture for DWT/IDWT is
+presented, also a comparative study on OFDM performances based on FFT
+and DWT is presented.
+4.2 WAVELETS FOR OFDM
+The wavelet transform provides the time-frequency representation
+of the signal. There has been intensive research on wavelets. In particular,
+Mallat and Meyer discovered a close relationship between wavelet and
+multiresolution analysis, which leads to a simple way of calculating wavelet
+functions. Their work also established a connection between wavelet and
+digital filter-bank. Daubechies developed a systematic technique for
+generating finite duration orthogonal wavelets with finite impulse response
+(FIR) filter banks. The major outcomes of recent studies on wavelet transform
+indicate the development of several new applications. One of a promising
+application of wavelet transforms is in the field of digital wireless
+communications where they can be used to generate waveforms that are
+suitable for transmission over wireless fading channels. Construction of filters
+in wavelet based orthogonal frequency division (OFDM) transceiver is one of
+the applications.
+
+85
+4.2.1 Properties of Wavelet
+Desirable time domain properties of wavelet filters include the
+following: compact support, orthogonality, overlapped orthogonality to
+preserve signaling rate and fast algorithms. Desirable frequency domain
+properties of wavelet filters include control of main lobe width, asymptotic
+rate of decay, maximum side lobe height, and overlap of adjacent main lobes.
+The construction of a wavelet basis is entirely defined by the wavelet scaling
+filter. So its selection is very important. This filter decides the specific
+characteristics of the transform. So it is essential in understanding wavelets that
+provide demanded features for representing signals in communication with
+properties such as shortest duration which leads to fast transform, excellent
+orthogonality between subcarriers, wonderful spectral containment, and
+adequately adjustable localization in the frequency domain by selecting their
+vanishing order. Daubechies proved that asymmetric wavelet family satisfies
+these characteristics which are the demanded feature for representing the signal
+in communication. The primary wavelet family that leads to fast transform is the
+one from Daubechies, since it presents wavelets with the shortest duration.
+Furthermore, Daubechies basis localization in the frequency domain can be
+adequately adjusted by selecting their vanishing order. Further work carried out
+after her initial research led to a near symmetric extension of the Daubechies
+family, since it was a demanded feature in applications such as image
+compression.
+The LPF and HPF coefficients are named as approximate
+coefficients and detail coefficients respectively. These filters have to satisfy
+orthonormal bases in order to operate as the wavelet transform, which means
+that they must be orthogonal and normal to each other. By assigning g as
+LPF filter coefficient and h as HPF filter coefficient, the orthonormal bases
+can be satisfied via four possible ways of the dot products as follows:
+
+86
+satisfying the normal property: < g. g* >= 1, < h. h*>= 1, and satifying
+orthogonal property: < g. h* >= 0 and < h. g* >= 0. The star superscripts
+indicate that the coefficients are conjugated. Both filters are also assumed to
+have perfect reconstruction property. This means that the input and output of
+the two filters are expected to be the same.
+4.2.2 Limitations of FFT based OFDM
+Orthogonal Frequency Division Multiplexing (OFDM) is a
+multicarrier modulation (MCM) technique which provides an efficient means
+to handle high speed data streams on a multipath fading environment that
+causes intersymbol interference. Usually OFDM is implemented using FFT
+and IFFT. The FFT uses a rectangular window. A rectangular window
+produces high side lobes. This causes interference when the impairments are
+not compensated. The OFDM requires a cyclic prefix to remove ISI. This
+causes overhead and this overhead may sometimes be much large for the
+system to be effective.
+The OFDM implemented by using IFFT s and FFT s have
+limitations. The OFDM suffers from the following issues:
+ ISI (intersymbol interference) This is usually taken care of
+by adding a cyclic prefix greater than the channel length but
+this may not always be possible. This occurs due to loss of
+orthogonality due to channel effects.
+ Time and Frequency Synchronization - The OFDM requires
+time and frequency synchronization to get a low bit error rate.
+ Carrier Frequency Offset - The offset between the carrier
+frequency and the frequency of the local oscillator also causes
+a large bit error rate.
+
+87
+Due to these problems there is a need to look at another type of
+modulation to generate the carrier. One of these is the wavelet transform.
+Many authors have proposed wavelet transform, as it has a higher degree of
+side lobe suppression and the loss of orthogonality leads to lesser ISI and ICI.
+In Wavelet OFDM the FFT and IFFT are replaced by DWT and IDWT
+respectively. For the Wavelet transform , from the time-frequency plot, it is
+seen that the basic Wavelet transform offers lesser flexibility than the wavelet
+packet transform. According to the proposals of the IEEE 802.16.3, the PHY
+overhead for wavelet-based OFDM (DWT-OFDM) is less than that of Fourier
+based DFT-OFDM modulations, since it does not need CP. Traditionally,
+OFDM cyclic prefix of 20% or more is typical for wireless transmission, thus
+giving Wavelet OFDM an advantage of roughly 20% in bandwidth (BW)
+efficiency.
+4.3 DISCRETE WAVELET TRANSFORM BASED OFDM
+Fourier based OFDM (DFT-OFDM) implementations have used
+conventional Fourier filters, and have utilized the IFFT and FFT operations
+for data modulation and demodulation respectively. Wavelet based OFDM
+provides performance gains due to superior spectral containment properties of
+wavelet filters. In wavelet-based OFDM (DWT OFDM), inverse discrete
+wavelet transform (IDWT) and discrete wavelet transform (DWT) filter
+blocks have replaced the IFFT and FFT blocks respectively. In DWT-OFDM
+data modulation and demodulation are accomplished via IDWT and DWT
+operations respectively.
+4.3.1 Block Diagram of DWT-OFDM
+The basic block diagram for wavelet based OFDM transceiver is
+shown in Figure 4.1. At the transmitter, the user information bit sequence is
+first subjected to channel encoding and then the bits are mapped to symbols.
+
+88
+The symbol sequence is converted to parallel format and IDWT (DWT-
+OFDM modulation) is applied and then the sequence is once again converted
+to the serial format. The resulting sequence is converted to an analog signal
+using a DAC and passed on to the radio frequency (RF) modulation and then
+to transmission over power line. At the receiver, after RF demodulation, the
+signal is digitized using an ADC and timing and frequency synchronization is
+performed. The sequence is converted to parallel format and then DWT
+(DWT-OFDM demodulation) operation is applied. The output is then
+serialized. The Coded bit sequence is obtained through symbol de-mapping.
+The user bit sequence is obtained by Channel decoding.
+Figure 4.1 Wavelet based OFDM system
+4.3.2 DWT-OFDM Modulation
+Binary signaling must be used in each sub channel as the real
+wavelet transform. Since the most commonly encountered WT are defined in
+
+89
+the real domain, it has naturally led to the use of pulse amplitude modulation
+(PAM) for each subcarriers. The wavelet modulated signal to be transmitted x
+(t) can be generated as in Equation (4.1)
+(4.1)
+where x(k) is the data that is modulated onto the wavelets at different scales. X
+(t) is completely specified by x(k) and vice versa; x (k) is the generating
+sequence for the transmitted signal x (t). In practical system x (k) is modulated
+onto a finite number of frequency bands (i.e. m has finite limits: there are a
+finite number of scales available). Consequently, the transmitted signal x (t) is
+given by Equation (4.2).
+(4.2)
+where, M is a finite set of integers.
+For the data to be recovered at the rate 2 m, the smallest base band
+bandwidth is 2m+1 Hz. In wavelet based modulation the subcarrier waveforms
+are obtained through the wavelet transform. The inverse wavelet transform is
+used to build the transmitted symbol. The processing of a signal through
+inverse wavelet transform is usually referred to as synthesizing into wavelet
+coefficients, while the reverse operation is called analyzing from wavelet
+coefficients. A particular special feature of the waveforms, constructed
+through the wavelet transform (WT) is that, they are longer than the transform
+size. Hence, wavelet modulation (WM) belongs to the family of overlapped
+transforms. That is, the beginning of a new symbol is transmitted before the
+previous one ends. The waveforms being K-shift orthogonal, the inter-symbol
+orthogonality is maintained despite this overlap of consecutive symbols. The
+
+90
+waveform length can be derived from a detailed analysis of the tree algorithm.
+The wavelet filter of length L generates M waveforms of length as in
+0
+Equation (4.3),
+L=(M-1) (L -1)+1 (4.3)
+0
+In the Daubechies wavelet family, for instance, the length Lo is
+equal to twice the wavelet vanishing order N. The length of the waveform is
+therefore greater than the corresponding OFDM symbol.
+In multicarrier systems, the primary characteristic of the waveform
+composing the multiplex signal is out-of-band energy. During the propagation
+through the fading channels, the prime source of interference is that, the
+orthogonality of the transmitted signal is lost. So it is interesting and
+necessary, to use waveforms of short duration to ensure that the symbol
+duration is far shorter than the channel coherence time. Few desirable features
+of short waveforms are, they limit the delay in the modulation-demodulation
+process, need less memory and require less computation.
+4.3.3 DWT / IDWT Architecture
+IFFT and FFT blocks in the OFDM are just replaced by the DWT /
+IDWT blocks respectively to provide the DWT-OFDM system as shown in
+the figure 4.1. QMF filter banks are used to generate wavelets, but this cannot
+fulfill linear phase filtering. So works have been carried over by many
+researchers with bi-orthogonal filters. Li Weihua et al (2001) have suggested
+the use of bi-orthogonal filter banks, since bi-orthogonal filters provide linear
+phase filtering and flexible design approaches. The design of the transmitter
+and receiver based on biorthogonal filter banks is similar to the above design,
+with the filters being the bi-orthogonal filters (Abdullah et al 2011).
+
+91
+One of the major challenges in realizing DWT is the selection of
+suitable architecture for hardware realizations. The next section discusses
+implementation schemes of DWT/IDWT architectures. There are two main
+methods for the implementation of 1D-DWT:
+ Convolution-based implementation
+ Lifting-based implementation
+The large number of arithmetic computations and a large memory
+for storage is the necessary requirement for convolution-based 1-D DWT.
+Such features are not desirable for either high speed or low-power
+applications. But, lifting scheme requires fewer computations compared to the
+convolution based DWT. Therefore the computational complexity is reduced
+to almost a half of those needed with a convoluted approach. As a result,
+lifting based DWT has been suggested for the implementation of DWT.
+4.3.4 Convolution Based DWT
+In the traditional implementation of DWT, a pair of finite impulse
+response filters (FIR) is applied in parallel, high-pass and low-pass filter.
+Mallat's pyramid algorithm (Mallat 1989) computes the one dimensional
+(1-D) convolution based DWT as illustrated in Figure 4.2.
+Figure 4.2 Single 1D-DWT Block
+
+92
+The input sequence X (n) in Figure 4.2 is convolved with the
+quadrature mirror filters H (z) and G (z) and the outputs obtained are
+decimated by a factor of two. Alternate samples of the output sequence from
+the low pass filter and high pass filter are dropped after down sampling. This
+reduces the time resolution by half and conversely doubles the frequency
+resolution of two. The 1D-DWT is a two channel sub-band decomposition of
+an input signal X (n) that produces two sub-band coefficients Y (n) and Y
+L H
+(n) for one-stage of decomposition.
+Reconstruction is possible by up-sampling and filtering with low
+pass (z) and high pass (z) filters, which treats wavelet and scaling
+coefficients. This stage is also called Inverse Discrete Wavelet Transform
+(IDWT). Original and reconstructed signals are generally different, unless the
+two filters H and G satisfy some relationships. The perfect reconstruction
+condition consists in ensuring no distortion and no aliasing of the
+reconstructed data. Major disadvantages of DWT are:
+ Computationally extensive
+ Area, power, and memory hungry
+4.4 SOFTWARE REFERENCE MODEL
+In the trans-receiver model shown in Figure 4.3, at the transmitter,
+the input sine wave maps on the data to the modulator (16-QAM), thereby
+converting data d into symbols X Each symbol X is fed to parallel to
+k mi. mi.
+serial converter and the output serial bits are represented as a vector XX.
+Then the vector, XX is fed to vector transposer to get the vector CA. Then,
+the signal is up-sampled (zero padding) and filtered by the LPFcoefficients or
+approximated coefficients. As low frequency signals are of importance, LPF
+filter performs the circular convolution with the modulated signals XX,
+
+93
+whereas the HPF filter also performs the convolution with zeroes padding
+signals CD respectively. Detailed coefficients or wavelet coefficients are
+provided by the HPF filter. This data is given as an input to IDWT block
+wherein a particular wavelet (Haar) is chosen for the simulation and is found
+to have a better performance when compared to FFT OFDM.
+Figure 4.3 OFDM transmitter using IDWT
+At the receiver, DWT and (16-QAM) demodulator are used to
+recover the original data as shown in Figure 4.4.
+
+94
+Figure 4.4 OFDM Receiver with DWT
+4.4.1 Performance of DWT-OFDM and FFT-OFDM
+Figure 4.5 shows the Simulink model for DWT/FFT OFDM system
+for 64 sub-carriers. An input signal of low frequency is modulated using 32-
+QAM, is modulated using IFFT (with cyclic prefix) and IDWT
+simultaneously, and is passed through the AWGN channel. Demodulation and
+inverse transformation is carried out at the receiver. The message signal is
+reconstructed and is compared with input message data.
+
+95
+Figure 4.5 Simulink diagram for DWT/FFT OFDM Systems
+OFDM transmitter-receiver using DWT-IDWT is modeled and
+designed in Simulink as shown in Figure 4.6.
+Figure 4.6 Software implementation of DWT-OFDM in Simulink
+The input is a quantized, positive amplitude shifted sine wave of
+frequencies 1MHz and 5MHz. The input can be given mathematically as in
+Equation (4.11), where q and q are the quantization intervals of the
+1 2
+
+96
+quantization blocks used, also performing the rounding function. Figure 4.7
+shows the input signal generation using Simulink model.
+Figure 4.7 Quantized positive amplitude shifted input signal
+System shown in the Figure 4.7, generates signals with amplitudes
+in a range suitable for 64-QAM from 0-63 for signal modulation, which gives
+out symbols on which OFDM symbol level modulation is performed. 64-
+QAM modulator output is given to either the low pass or high pass filter of
+1D one level IDWT, used in the transmitter section. While the second input is
+given as zero padding to the other filter, the output of IDWT, which is usually
+
+97
+double the input signal length, is transmitted through the AWGN channel. In
+order to improve the power spectral efficiency, the input data is transposed
+before that it is given to the IDWT block. At the receiver, the data is given to
+DWT where the data is split convoluting with both the low pass and high pass
+filter coefficients and is down sampled. This data is de-transposed and
+added/subtracted according to the logic implementation at the transmitter. The
+data is then demodulated using a rectangular 64-de-QAM and converted from
+parallel to serial data to give it to the output port. The IDWT and DWT blocks
+act as 1D- one level in the model.
+Performances of DWT based OFDM are compared to FFT based
+OFDM. Various wavelets are considered for analysis. BER for each wavelet
+is computed and is compared to FFT based OFDM module. The Simulink model
+is designed by setting various parameters and is discussed in the next section.
+Parameter settings
+1) For FFT-OFDM System
+The input (sine wave) with required frequency is set into the input
+block and is modulated using 16-QAM. The modulated output passes through
+the IFFT block to generate the orthogonal subcarriers. Before transmitting the
+modulated data onto the subcarriers, cyclic prefix (25% of the OFDM
+symbol) is added to mitigate the ISI effects. At the receiver, the cyclic prefix
+is discarded and passed through IFFT block and finally through a 16-QAM
+demodulator. Now, the input of the modulator and output of the demodulator
+is given to Error rate calculation tool and BER is noted down for various
+modulation schemes.
+
+98
+2) For DWT-OFDM System
+The input and the modulation scheme used is the same as in FFT. It
+is needed to add zero padding before transmitting the OFDM signal. Once
+data is transposed and the other zero padded and applied to the IDWT .Here
+IDWT generates the orthogonal subcarriers. This modulated data on subcarriers
+passes through AWGN Channel. At the receiver, reverse operations are done as
+in transmitter (zeros are discarded) and passed through DWT and demodulator to
+recover the original data. BER calculations are done as in FFT.
+Simulation parameters
+ No. of subcarriers (FFT and DWT) : 64
+ Modulation : 16-QAM
+ Channel : AWGN
+Amalgamation of the implementations of DWT and FFT based
+OFDM in the Simulink model is as shown in the Figure 4.5. Quantized
+positive amplitude shifted sine wave with 64 samples in a frame is given to
+64-QAM for signal modulator, which gives out symbols on which OFDM
+symbol level modulation is performed. The output from QAM is given to both
+the DWT and FFT based implementations. Data size of 64X2 is transmitted
+by DWT-OFDM while 80X1 data length is transmitted by FFT-OFDM.
+Increase in transmission rate increases the signal power, thereby the BER for
+DWT-OFDM increases.
+4.4.2 Simulation results of DWT-OFDM and FFT-OFDM
+BER varies with respect to the input signal power, in the presence
+of channel for a range of SNR, which is given in the channel parameters. It is
+the RMS square of the signal measured before it is given to the channel. The
+
+99
+noise that will be added to the data when it is passed through the channel will
+be proportional to the input signal power with respect to the SNR. In FFT-
+OFDM, addition of cyclic prefix results in increase in length during
+transmission, which increases the transmission power. In turn, more
+transmission power is required for FFT-OFDM than DWT-OFDM. Although
+same input is sent to both DWT-OFDM and FFT-OFDM, both the models do
+not utilize the same signal power during transmission. Utilization of signal
+power varies by the amount of time the data is to be transmitted. It can be
+made proper, by measuring it before the channel. Figure 4.8 represents the
+simulations of input and outputs from DWT-OFDM and FFT-OFDM in the
+absence of channel. Joseph et al (2007) stated that achieving better
+performance is possible, with a minimum delay of one sample and maximum
+delay of one frame at the receiver according to the perfect reconstruction
+property, which is overcome in this design. Figure 4.9 shows the performance
+plots of DWT-OFDM using Haar wavelet and FFT-OFDM. It is found that
+DWT-OFDM outperformed FFT based OFDM as the Haar wavelet gave 0.93
+at 0dB SNR and 0.04 at 20dB SNR with the signal to noise ratio in the range
+of 0-20 dB in both the cases.
+
+100
+Figure 4.8 Simulations of input and output with respect to DWT-
+OFDM and FFT-OFDM without channel
+Figure 4.10 shows the BER performance plots of different wavelet
+families like Haar, Daubechies, Biorthogonal, and Reverse-biorthogonal used
+in the OFDM transmitter and receiver sections and showing the best
+performance by Haar, achieving 0.83 at 0dB SNR (E /N ) and 0 at 20 dB
+b O
+SNR..
+Figure 4.9 BER Performance plots of DWT-OFDM using haar wavelet
+and FFT-OFDM
+
+101
+Figure 4.10 BER Performance plot of DWT-OFDM using Haar,
+Daubechies (db2, db4), Biorthogonal (bior3.3, bior5.5),
+Reverse Biorthogonal (rbior5.5) proving Haar better over
+others
+Table 4.1 BER for various modulation schemes for FFT and DWT
+OFDM systems of different wavelets at 20dB SNR
+Modulation
+FFT Haar Db-3 Db-4 Bior5.5
+scheme
+16-QAM 0.00005499 0.000012 0.9758 0.999 0.9749
+32-QAM 0.00682600 0.003742 0.9994 0.9842 0.9902
+64-QAM 0.08712000 0.060610 0.9992 0.969 0.9999
+128-QAM 0.2461000 0.201000 1.0000 1.000 1.0000
+Table 4.1 compares the BER performances of wavelet with FFT for
+various modulation schemes. From the BER plot above, it is seen that DWT
+(Haar) outperformed FFT-OFDM system for the same BER of 0.001 by
+nearly 1.5dB for a 16-QAM modulation scheme. It was found that Haar
+Transform in DWT outperforms other transforms and is thus considered as an
+alternative for FFT based OFDM. Also, it is seen that as Fourier based
+systems need the addition of cyclic prefix, DWT based OFDM systems do
+not need cyclic prefix because of the overlapping nature of their properties,
+
+102
+thus increasing the bandwidth efficiency by approximately 25%. Also, it is
+seen that, with 16-QAM modulation scheme for the same BER of 0.001,
+DWT OFDM (Haar) outperformed FFT-OFDM system by nearly 1.5dB.
+In terms of BER, bandwidth, computation complexity, speed and
+synchronization, DWT based OFDM is proving to be more efficient. So, it is
+highly appreciable, to use DWT/IDWT logic instead of FFT/IFFT logic in
+OFDM. The major focus of this research is to optimize the hardware for
+reconfigurability and real time applications. The next section of discussion is
+on the aim and accomplishment of hardware efficient DWT/IDWT
+architectures for OFDM applications.
+4.5 DWT AND IDWT ARCHITECTURE
+The DWT can be looked at as the multiresolution decomposition of
+a sequence. It takes a length N sequence z (n) as input and generates a length
+N sequence as the output. The output can be observed as the multiresolution
+representation of z (n), and has N/2 values at the highest resolution and N/4
+values at the next resolution and so on (Khaled Daqrouq et al 2014). That is,
+the frequency resolution is low at the high frequencies and high at the low
+frequencies, while the time resolution is high at the higher frequencies and
+low at the lower frequencies. It essentially consists of multiplying the input
+sequence by translates and dilates of the wavelet (though this will not be
+obvious from the equation shown below). Let N = 2J and let the number of
+frequency band or resolutions be J and the frequency index varies as, 1, 2, . .,
+J (K Mukherjee et al 1996). The DWT is given by Equation (4.12):
+(4.12)
+
+103
+W and W corresponds to low pass and high pass coefficient
+L H
+arrays respectively. h(m) and g(m) are Quadrature Mirror Filters derived
+from the wavelet. DWT module consists of a HPF and LPF followed by down
+sampling unit as shown in Figure 4.11 below to commute the approximation
+and detail coefficients of the input. The input sequence X (n) is filtered using
+high pass and low pass filters, the output Y (n) and Y (n) represent the
+d a
+approximation and detail samples of the input signal X (n).
+samples of the input signal X (n).
+Y (n)
+d
+X(n)
+Y(n)
+a
+Figure 4.11 1D-DWT Filtering
+Table 4.2 Daubechies 9/7-tap filter coefficients
+TAPS LOW PASS FILTER TAPS HIGH PASS FILTER
+4 0.6029490183263579 3 1.1115087052456994
+3,5 0.2668641184428723 2,4 -0.5912717631142470
+2,6 -0.078223266528987 1,5 -0.0575435262284995
+1,7 -0.016864118442874 0,6 0.09127176311424948
+0,8 0.02674875741080976
+The basic building blocks shown in Figure 4.13 are used as a macro
+that computes the high pass and low pass outputs based on the filter
+coefficients shown in Table 4.2. The basic DA-DWT architecture with 8 filter
+coefficients is discussed in detail in the next section.
+
+104
+4.5.1 Distributive arithmetic algorithm
+Complex logic applications are easily possible with FPGA
+architectures. Also, 75% of the resources on FPGAs being LUTs, it is
+required to utilize the LUTs efficiently to realize DWT architecture. DA logic
+is adopted for realizing FIR filters that occupy LUTs on FPGA. DWT based
+on DA approach have been extensively adopted for FPGA implementation.
+The relation between input x and output y in a FIR filter can be expressed as
+sum of product as in Equation (4.13).
+K
+y A x (4.13)
+k k
+k 1
+where x is a 2 s-complement binary number scaled such that | x |<1, A is
+k k k
+fixed filter coefficients and y output of the filter in 2 s-complement binary
+k
+number. The input x : {b , b , b , b }, is represented using word
+k k0 k1 k2 k(N-1)
+length=N and b is the sign bit. Thus the input can be expressed as in
+k0
+Equation 4.14
+N 1
+x b b 2 n (4.14)
+k k0 kn
+n 1
+Substituting Equation (4.14) in Equation (4.13), Equation (4.15) is
+obtained
+K N 1 
+y A b b 2 n (4.15)
+
+k k0 kn
+
+k 1 n 1
+Simplifying Equation (4.15), gives rise to Equation (4.16).
+N 1 K K
+y A b 2 n A ( b ) (4.16)
+
+k kn k k0
+
+n 1 k 1 k 1
+
+105
+where K=Number of taps (inputs) and N is the word length of data.
+ K 
+From Equation (4.16) it is observed that the term A b
+
+k kn
+
+k 1
+has only 2K possible values, K A ( b )
+k k0
+k 1
+K
+The term A ( b ) has only 2K possible values, thus the partial products
+k k0
+k 1
+can be stored in LUT or ROM of size 2*2K .
+Figure 4.12 shows the hardware architecture for DA based filter
+design. Input x is used as addresses of ROM and the partial products that are
+computed are accessed and accumulated at the output.
+Input
+Output
+Figure 4.12 Hardware for DA based filter
+
+106
+4.5.2 Design of DA based DWT
+The basic DA architecture is as shown in Figure 4.13. With 8 input
+registers forming the address of the memory, 256 partial products are
+computed and stored in ROM. The data stored in input registers [W, V, U, T,
+S, R, Q, and P] each of 16 bits are serially loaded into the SISO registers. To
+load the set of 8 registers, it requires 16x8 clock cycles. During this phase the
+input registers are configured as SISO. Once the data is loaded into the
+registers, the LSB of all the 8 registers is connected to the address bus of the
+LUT. The LSBs that are used as addresses enable the corresponding memory
+location. The data available at that location is read out and is accumulated in
+the adder/subtractor unit. The output obtained at every clock cycle is shifted
+right and, is stored into the accumulator. The contents of input registers are
+shifted out serially, this requires 16 clock cycles. After 16 clock cycles, the
+contents of the accumulator will consist of the final output Y (n) and the
+contents of SISO registers are reloaded. To compute the output sample Y
+(n+1), new set of input is loaded into the SISO register, this requires another
+16 clock cycles. Once the new set of data is loaded, the output sample Y
+(n+1) is computed in 16 clock cycles. Thus the latency of the network is
+(16*8 + 16) clock cycles and throughput is 32 clock cycles. The basic FPGA
+architecture consists of configurable logic blocks (CLB), each CLB consists
+of 4 LUTs, thus can be configured as 16x4 ROM, in order to store data of size
+256x8, it requires to configure 32 LUTs or 8 CLBs. Thus the basic DA
+architecture eliminates multipliers required to compute filter outputs, thus
+replacing them by ROM.
+
+107
+Figure 4.13 Basic DA architecture
+The DA-DWT architecture is built using the structure shown in
+Figure 4.13. As there are 9 filter coefficients in the low pass it requires a
+ROM of size 512x8 (filter coefficients represented by 8 bits), and for the high
+pass a memory of size 128x8. The latency in computing, low pass filter output
+is 160 (16 bit input register) clock cycles and throughput of 32 clock cycles
+and for the high pass output, latency is 128 clock cycles and throughput of 32
+clock cycles. The limitations in this basic architecture are that the architecture
+has higher latency and also occupies more memory space (LUT).
+In order to reduce the latency and increase throughput, a modified
+architecture is proposed. There are 9 filter coefficients for low pass and 7
+filter coefficients for high pass during the analysis phase. For reconstruction,
+there are 7 coefficients for low pass and 9 coefficients for high pass, thus 9/7
+is bi-orthogonal and symmetric. 14 bit numbers, are required to represent the
+filter coefficient shown in the table 4.3 using floating point or fixed point
+
+108
+number. Fixed point number representation is used in this work. The filter
+coefficients are first scaled using a scaling factor of 1024 for low pass filter
+and a scaling factor of 256 for the high pass filter. The scaled values are
+rounded to the nearest integer value.
+Table 4.3 Modified Daubechies 9/7-tap filter coefficients
+TAPS LOW PASS FILTER TAPS HIGH PASS
+FILTER
+4 617 3 284
+3,5 273 2,4 -151
+2,6 -80 1,5 -15
+1,7 -17 0,6 23
+0,8 27 - -
+The scaled and rounded numbers are represented using two s complement
+number, thus can be used to represent both signed and unsigned numbers.
+Table 4.3 presents the modified filter coefficients.
+In this example, input, X = [3 6 1 7] and the filter coefficients H =
+[2 4 5 6]. The DA architecture of the above set of inputs is given in
+Figure 4.14
+
+109
+Figure 4.14 Basic DA algorithm architecture
+SISO register is loaded with input data in 12 clock cycles, and three
+clock cycles are required to compute the first output sample. Thus the latency
+is 15 clock cycles, throughput is 6 clock cycles and ROM size is 16 x 5. In
+order to reduce memory size and increase throughput, the modified
+architecture is presented in Figure 4.15.
+
+110
+Figure 4.15 Modified DA algorithm architecture
+The modified architecture consists of input register, shift register,
+shift registers, LUT (4 locations), multiplexers, and adders. The basic DA
+architecture is divided into two stages, the last two registers are used to
+address the LUT and the first two registers are used as a select line of the
+multiplexer. The output of multiplexer and the ROM contents are
+accumulated. The final output of the two stage adder is accumulated as in the
+basic DA register. The latency of the modified architecture is 15 clock cycles,
+throughput is 6 clock cycles and ROM size is reduced to 4x5 from 16x5 (75%
+of reduction in memory space). The modified DA architecture based on above
+discussion is presented in Figure 4.16.
+
+111
+Figure 4.16 Modified complete DA architecture
+4.5.3 Modified DA with symmetric coefficients
+The relation between input x and output y in a FIR filter is
+expressed as sum of product as in Equation (4.13). The input for N=9 can be
+expressed as
+(4.17)
+where x is a 2 s-complement binary number scaled such that | x |<1. The
+k k
+equation (4.17) presented here, shows that it requires adders and multipliers.
+In the proposed work based on Distributive Arithmetic Algorithm, the
+multipliers are eliminated and a modified DA architecture is proposed.
+
+112
+The low pass and high pass expressions for IDWT (N=9) are expressed as in
+equation (4.18a) and (4.18b).
+(4.18a)
+(4.18b)
+The filter coefficients are symmetric; hence the reduced equations
+are implemented using DA algorithm. Thus, in order to realize the filter, the
+low pass LUT depth is 25 and high pass LUT depth is 24. Thus the total depth
+of LUT for DWT computation is (25+24) compared to the original LUT depth
+of (29+27). Thus the memory size is reduced by 97.5%. However, it is
+observed that the number of adders required is 5 and 3 for the low pass and
+high pass filter respectively. In this research work, one of the major
+contributions is the design of DA architecture that combines split DA logic
+with symmetric property of filters. The number of adders is increased;
+however, the throughput is 9 for both low pass and high pass computation.
+The proposed architecture is modeled using Verilog HDL and is verified for
+its functionality using suitable test cases. A test environment is developed to
+test the logic correctness of the proposed DA logic. The modified DA
+architecture for low pass computation is shown in Figure 4.16. The 8-bit SISO
+loads the input samples and accumulates the data as in the equations (4.17)
+and (4.18). The accumulated data is used to access the LUT contents that are
+preloaded to compute the output samples.
+
+113
+Figure 4.17 DA architecture with symmetric filter coefficients
+In the modified DA logic, the input samples are sequentially loaded
+into the SISO registers. It requires 8*9 clock cycles (the width of input
+samples is considered to be 8 bits wide). After the initial load operations are
+performed, the input samples are added using the first stage adders and the
+output of the adder is stored in the second stage PISO register. The addition
+and loading of second stage PISO register requires one clock cycle. The PISO
+registers in the second stage are split into two halves, and are further used in
+accessing the LUTs. As two PISO registers access one LUT, the LUT depth is
+4. The bottom LUT is accessed by 3 PISO registers, and thus the depth is 8.
+The total LUT size (depth) is 12 (8 + 4). The output of each LUT is
+accumulated to compute the final output of the low pass filter used in DWT.
+Thus the number of adders required for low pass output filter computation is 7
+and the LUT depth is 12. Similarly the architecture for high pass filter using
+
+114
+modified DA logic can be designed. Figure4 .17 shows the modified DA logic
+for low pass filter used in DWT. The depth of the LUT is 8 (4 + 4), and the
+number of adders required is 6. In order to reduce adder stages and improve
+the operating frequency, the DA architecture is further improved with
+modified multiplexer based architecture. In the modified DA logic (with
+symmetric coefficients), a PISO register is introduced between the first stage
+and second stage adders, thus this may increase the memory size and add to
+area complexity. In order to eliminate PISO registers, MUX based logic is
+proposed and designed in this work.
+4.6 MULTIPLEXER BASED DA FOR DWT/IDWT
+FPGA consists of Configurable Logic Blocks (CLBs), dedicated
+RAM (block RAM), dedicated multipliers, and routing resources. CLB
+consists of LUTs, registers (flip flop), multiplexers, fast carry adders and
+buffers. Hence, in order to utilize the resources fully within a CLB, a novel
+FIR filter architecture is proposed and implemented. Equation (4.19b) shows
+mathematical expression for FIR filter, where H is the filter coefficients, X is
+input samples and Y is the output samples.
+(4.19)
+The above equation can be expanded for N=9 , as in equation (4.20),
+(4.20)
+Equation (4.20) can be realized using DA algorithm and multiplexer based
+logic in order to fully utilize the FPGA resources. Equation (4.20) consists of
+two terms, the first term is realized using multiplexer based logic and the
+second term is realized using split DA logic. Figure 4.18 shows the
+
+115
+multiplexer based filter design for the first term of the Equation (4.20). The
+multiplexer based logic is combined with split DA logic in computation of
+low pass filter outputs as shown in Figure 4.19.
+Figure 4.18 Mux based architecture for first term
+Figure 4.19 Mux DA based split architecture
+
+116
+Table 4.4 compares the proposed architectures with the reference
+DA architecture.
+Table 4.4 Comparison of Architectures
+Mux DA Based
+Parameter DA DWT Modified DA
+DWT
+Memory size 32 16 20
+Adders 3 15 6
+Latency 8 clock cycles 12 clock cycles 8 clock cycles
+Throughput 8 clocks 1 clock cycle 1 clock cycle
+Resource on FPGA Dedicated LUTs and carry LUTs and
+adders chain dedicated adders
+Resource utilization 93% 65% 38%
+Max. Frequency of 210 MHz 278 MHz 167 MHz
+Operation
+Power Dissipation 0.043 W 0.055 W 0.032 W
+The symmetric based DWT architecture occupies a memory of 93%
+and thus increases the frequency of operation by twice (on Spartan IIIE) with
+operating frequency of 110 MHz and on Virtex device with operating
+frequency of 278 MHz. The multiplexer based DA architecture occupies 178
+slices (No. of LUTs reduced by 38%) and power consumption is 0.033 W
+(Power reduced by 4%). But the delay of the proposed architecture is 14 ns
+which is twice slower than the reference design.
+4.7 SUMMARY
+In this chapter, a detailed discussion on DWT based OFDM is
+discussed, performances of DWT based OFDM and FFT based OFDM are
+compared based on the Simulink model developed. Performance factors such
+
+117
+as BER and functionality of OFDM are analyzed for various input sources
+and wavelet functions. A detailed discussion on the limitations of FFT based
+OFDM are also presented, and the advantages of DWT for OFDM are also
+discussed. The software reference model developed is used for analysis of
+OFDM functionality for various test cases.
+In order to realize the proposed OFDM model for real time
+applications, the complexities of DWT are discussed, and novel architectures
+based on distributive approach and lifting scheme are designed and
+implemented. FPGA implementation of the proposed approach has been
+carried out optimizing area, power and speed performances. Low power
+techniques that can further reduce power dissipation have also been presented
+and incorporated into the design of low power lifting based DWT model for
+OFDM applications. ASIC implementation of the optimized DWT model is
+carried out, targeting 130 nm and 65 nm CMOS libraries from TSMC.
+Next chapter deals with the design of digital up converters and
+down converters which alter the given signal to a frequency suitable for
+power line communication.

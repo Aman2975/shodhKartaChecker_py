@@ -1,0 +1,682 @@
+C h a p t e r 3
+A KNOWLEDGE INDUCED GRAPH-THEORETICAL MODEL WITH SENTENCE
+ABSTRACTION FOR SINGLE DOCUMENT SUMMARIZATION
+3.1 Role of Single Document Summarization
+These days World Wide Web (WWW) and digital libraries contain huge amount of text resources, like:
+web pages, news documents, educational materials, etc. These all again contain huge amount of text
+information and we have less time to go through. It is remarkable to note that all such documents do not
+always contain human supplied summaries.
+We believe that an unsupervised approach to generate extract and abstract summary for a single
+document by using limited linguistic resources can solve this problem. Fact like: generic summaries
+outperform over (1) query-based and (2) hybrid summaries in the browsing tasks and thus help users in
+browsing Mihalceaand Tarau, (2004), also support our view. But, there are a lot of issues which affect the
+quality of the summary (other than issues discussed in the abstract). For example: (1) if document
+contains sentences which are rich in information, extract summary can be an alternative (useful but not
+the best alternative) next, (2) if document contains sentences with the majority of talkative terms (e.g.,
+blogs and somewhat in news articles etc.); abstract summary can be a better option. This is due to the
+compactness of useful information in abstract summary sentences. But generating abstract summary is
+tough task w.r.t., to the generation of extract summary. Very few research works have been done in the
+area of combining the scattered information among multiple sentences. Linguistic complexity is another
+issue. Next, it is important to note that single document summarization is slightly different from multi-
+document summarization, as earlier contains less information (i.e., significantly less amount of words)
+with respect to later. So, it requires more efficient strategy.
+In view of these facts, we focus our attention towards the development of graph theoretical model for
+extract and abstract single document summarization.
+Our Contribution: Our contributions towards the development of the entire system can be summarized
+as:
+ We introduce the use of bigram based model and word graph populated with semantic and
+statistical information. This arrangement is helpful in reducing the impact of noisy or less
+29
+
+important words and effectively handles the words having different levels of importance in
+document.
+ To identify the most representative and thematic facts from each of the identified topics, we
+introduce the use of weighted minimum vertex cover based technique.
+ To generate the abstract summary, we introduce the use of vertex constrained shortest path
+based scheme, which uses identified set of weighted minimum vertex cover as the prior
+information.
+Chapter organization: In Section 3.2, we explore the performance related issues and motivation behind
+our techniques to solve it, under the heading of problem statements and motivation . In section 3.3, we
+explain the technique to extract the nearest neighbor DBpedia documents and calculate the Normalized
+Pointwise Mutual Information Score of bigrams. In Section 3.4, we explore the bigram based model and
+calculate the semantic and statistical (local) importance of bigrams. In Section 3.5, we identify sentence
+clusters for the given document and rank them. In Section 3.6 we discuss our method to calculate
+weighted minimum vertex cover in every identified topic. In Section 3.7, we discuss the method to
+generate extract summary. In Section 3.8, we discuss our method to generate abstract summary by using
+the vertex constrained shortest path. In Section 3.9, we present the overall algorithmic steps to generate
+the extract and abstract summary. In Section 3.10 we present experimental evaluations and finally in
+Section 3.11, we concluded the work. The following contains the conceptual flow diagram of the
+proposed single document summarization system.
+Figure 3.1 Conceptual flow diagram of the system
+30
+
+3.2 Problem Statements and Motivation
+In this section we discuss, some basic issues which affect the summarization task and motivation behind
+our techniques to solve it.
+3.2.1 Handling Terms having Different Levels of Importance and Noisy Terms
+Problem statements: Actually, due to high occurrence frequency and supporting statistical features, the
+majority of the times, noisy terms get high importance score and it reduces the performance of the system.
+Next, less important terms, Like: (1) terms which are semantically important but, not very much useful
+for the document or (2) terms which are locally/statistically important in the document, but have less
+semantic importance (e.g., terms which exist in the very few knowledge base documents of sufficiently
+large collection), also degrade the performance of the system.
+Motivation: To solve these problems, we use bigram based model (instead of using Bag of words BoW 
+based model) and word graph, populated with semantic and statistical importance of words of bigrams.
+Bigram based model: According to Bekkerman and Allan, (2004), the main drawback of the BoW
+representation is in destruction of semantic relations between words. Indeed, stable phrases, such as
+ White House or Bill Gates , are represented in the BoW as separated words so their meaning is lost.
+Given a BoW of a document in which words bill and gates occur, one can suggest that the document
+is about accounting or gardening, but not about computer software. Whereas given a document
+representation that contains a phrase bill gates , the reader will hardly be mistaken about the topic of
+discussion. Thus to preserve the semantic relation at some extent, we use bigram based model.
+Word graph populated with local and semantic importance of bigrams: We use the word graph
+populated with semantic and statistical (local) information about words of bigrams. The local importance
+of any bigram reflects its importance in the given text document due to (1) occurrence frequency, (2)
+position of the sentence in which, the given bigram occurs and (3) position of bigram in the document,
+etc. Some of these features have been effectively utilized by several keyphrase extraction algorithms
+(Kumar and Srinathan, 2008).However, due to the statistical nature of features like occurrence frequency,
+position of sentences, etc., some frequent noisy or less important bigrams may also get high importance.
+To effectively reduce the chance of getting high importance by such frequent noisy or less important
+bigrams, we introduce the use of product of semantic relatedness score and local importance of bigrams
+(different from (Tsatsaronis et al. 2010), which is based upon the only semantic information). Thus the
+31
+
+product of both score automatically boosts the strength of useful bigrams in the document (i.e. bigrams,
+which are both, locally and semantically important). The combined weight of bigrams is further used in
+the calculation of the importance of the topics covered in the document and in the calculation of the
+weighted minimum vertex cover.
+3.2.2 Identifying Appropriate Thematic Facts
+Motivation: The proposed weighted undirected word graph of text, populated with statistical and
+semantic information, effectively represent the flow and structure of information in the given text. Next,
+we introduce the concept of weighted minimum vertex cover to find the minimal set of vertices (i.e.,
+words) that forms a cover. The idea is that such cover of well-connected vertices would correspond to a
+cover of the salient content of the text related to any given particular topic. We consider such salient
+content for the given text as the thematic facts from every identified topic or sentence cluster.
+Why weighted minimum vertex cover? : Actually finding the minimum vertex cover is a classical
+optimization problem (Cai et al. 2011) and quality of the identified vertex cover depends upon the
+information and resources used to calculate it (Cai et al. 2012). As every word in the document may have
+different levels of importance and it can be calculated by using its statistical and semantic information.
+We use this information to get the optimal solution for the minimum vertex cover. For this, we use the
+word graph of sentences populated with semantic and statistical information. We named it as weighted
+minimum vertex cover and further use it in identifying the most representative terms in every identified
+topic. But, before going into detail, we discuss about the minimum vertex cover and the requirement of
+weighted minimum vertex cover.
+Figure-3.2: Undirected graph
+Minimum vertex cover: For a graph G V,E , where, V V ,V ,...,V denotes the vertex set and link
+1 2 n
+
+set V
+j
+,V
+i
+ E if there is a link between Vj and Vi . A set S V s.t., for every u,v E, u Sorv S, where
+S is minimized. In other words, a minimum vertex cover in the graph is a vertex cover that has the
+smallest number of vertices among all possible vertex covers. It depends upon the search strategy applied.
+32
+
+For example, in Figure 3.2, the minimum vertex cover may be {2, 3, 4} or {2, 4, 5}. Thus to get an
+optimal set of minimum vertex cover, we need some additional information and it creates the requirement
+of weighted minimum vertex cover as discussed earlier.
+3.2.3 Sentence Abstraction
+Problem Statement: Combining important information spread in different sentences to generate the
+compact summary sentence for abstract summarization is a very challenging problem. Techniques like:
+(Loret and Palomar, 2011) and(Filippova, 2010) use some fixed set of thresholds e.g., length of sentences
+and presence of specific words etc., for the abstraction of documents of different nature. Due to the
+variable nature of documents fixing such information may not be a good idea and may even downgrade
+the performance of the system.
+Motivation: Different from above discussed methods, we incorporate the information content in extract
+summary (specially the presence of weighted minimum vertex cover in highest scoring sentences), as a
+rough idea about the nature and information content of the abstract summary sentences, which may vary
+from document to document. Next, to achieve the goal of abstract summarization, we introduce the use of
+vertex constrained shortest path based scheme, which use the weighted minimum vertex cover related
+information as valuable resources. Thus, due to the use of prior knowledge and a word graph populated
+with semantic and statistical information, vertex constrained shortest path based scheme shows better
+performance.
+3.2.4Identifying Nearest Neighbor/ Contextually Similar DBpedia abstracts.
+Problem Statement: The development of a fast, dynamic and efficient technique to identify the nearest
+neighbor/topically/contextually similar (i.e., similar to the given text or text collection) DBpedia extended
+abstracts and deploying them for calculation of the semantic relatedness is the major research challenge.
+The major points are:
+ The presence of a large number of DBpedia Extended Abstracts (with continuously evolving
+nature) creates the requirements of a fast and dynamic method.
+ Extracting nearest neighbor / contextually similar DBpedia abstracts for the given text/text-
+collection by using cosine similarity (or other similarity measures) makes the task a very time
+consuming task.
+33
+
+Indexing dynamically extracted documents for the calculation of corpus based semantics is again a very
+time consuming task (as for each text/text-collection we may have a different set of documents).
+3.3 Extracting Nearest Neighbor/ Contextually Similar DBpedia Extended
+Abstracts and Calculating Normalized Pointwise Mutual Information Score
+Before going into the details, we go through the following justifications behind (1) the use of DBpedia
+extended abstracts, (2) use of nearest neighbor/topically/contextually similar (i.e., similar to the given text
+or text collection) DBpedia extended abstracts and (3) the use of Normalized Pointwise Mutual
+Information Score to calculate the corpus based semantics.In this section, we deal with corpus based
+semantics.
+Reason behind the use of DBpedia extended corpus: Actually, DBpedia extended abstracts are the
+extract summaries of the corresponding Wikipedia articles, thus, it contains only topically related
+information (i.e., topically related to the corresponding Wikipedia title) and hence, relatively free from
+noisy entries.
+Why using nearest neighbor/topically/contextually similar (i.e., similar to the given text or text
+collection) DBpedia extended abstracts?: Actually, the use of nearest neighbor/topically/contextually
+similar, DBpedia extended abstracts not only improve the speed of the calculation (i.e., here we are using
+a fraction of DBpedia extended abstracts, instead of using the entire DBpedia extended abstracts), but also
+improve the quality of the result. Kaur and Hornof, (2005); Kang, Zhou and Zhang (2014), has also
+indicated that the presence of the domain specific corpus can effectively improve the quality of the corpus
+based semantic relatedness.
+Reason behind the use of NPMI: Bouma, G., (2009), successfully used the NPMI score in calculation of
+co-location strength of word pairs. The value of NPMI lies in the range of [-1, 1]. Liu et al. (2009) also
+reported the relatively better performance of some of the variants of PMI based measures with the
+Wikipedia corpus (i.e, complete Wikipedia document collection). This is the main reason behind the
+selection of NPMI score for calculation of semantic and topical relatedness.
+Uses: We use this technique in the entire thesis for the calculation of semantic relatedness between any
+two word pairs.
+34
+
+3.3.1 ExtractingNearest Neighbor/Topically/Contextually Similar DBpedia extended
+abstracts and Using It in the Calculation of NPMI Score of Word Pairs (Approach)
+To achieve this goal, we categorize the DBpedia extended abstracts in tight clusters. To extract the
+contextually similar DBpedia extended abstracts for the given candidate document, we use Wikipedia
+anchor text communities. Here, each Wikipedia anchor text community contains set of DBpedia extended
+abstracts, whose title match with any anchor text in the given community. Next, we index the documents
+in each of the identified anchor text community by using LUCENE2 package. We use these indexed sets
+in the calculation of the normalized pointwise mutual information score of bigrams. The following
+contains the necessary steps to calculate the normalized pointwise mutual information score of bigrams.
+a. Creating Wikipedia anchor text community: In the community detection scheme, we deploy the
+well-organized anchor text link structure of Wikipedia. Most of the Wikipedia anchor texts have a
+corresponding descriptive article, which in turn contains other anchor texts (related to the context of
+the topic) in its body text. We (Kumar et al. (2010c)) use this link structure in the preparation of the
+graph. In this scheme, we consider every anchor text as a node of the graph. Finally, we apply the
+edge betweenness strategy, as applied in (Newman and Girvan, 2004) to calculate the anchor text
+community.
+b. Creating document sets: We uniquely map DBpedia extended abstracts w.r.t., each of the identified
+anchor text community. For this, we use the title based matching. We also check the category
+information for any category-title related disambiguation. Next, we apply the LUCENE based
+indexing for each of the identified document categories. We use these indexes in the calculation of
+normalized pointwise mutual information score of bigrams.
+c. Calculating NPMI: We extract all Wikipedia anchor text communities, which show high cosine
+similarity with the given candidate document. Next, we select the related DBpedia extended
+abstract s category and merge the indexes of all extracted document categories by using LUCENE (if
+the given candidate document matches with more than one Wikipedia anchor text communities). As,
+we use pre-calculated indexes of DBpedia extended abstract collections related to each of the
+identified Wikipedia anchor text community, so merging the required number of identified indexes is
+a lightweight process. Now, the final step is to calculate the strict semantic relatedness score of
+bigrams. Here, strict semantic relatedness means, semantic relatedness score calculated by using a
+2http://lucene.apache.org/
+35
+
+text window of size 20 words (1-2 sentences approx.). The equation for normalized pointwise mutual
+information can be given as:
+
+ 1 if pt ,t 0
+i j
+NPMI t i ,t j logp lo t g i p t lo ,t gp t j 1 otherwise (3.1)
+ i j
+
+Where, pti,tj = is the joint probability, and can be calculated by counting the number of
+observations of words ti and tj in a window of size 20 words. p ti = probability of occurrence of ti in
+Wikipedia extended abstracts and so on.
+Analysis: As, NPMI gives the values in the range [-1, +1]. The word-pairs having NPMI score greater
+than zero, generally show tight and observable semantic strength between them. After a lot of
+observations, we have found that wordpair s having NPMI score greater than zero can be considered as
+semantically important and useful for the calculation. We use this as an important constraint in the entire
+calculation.
+NOTE: Here, we normalize the NPMI score from [-1, +1] to [-10, +10]. This improves the impact of
+semantic weight in the entire calculation.
+3.4 Calculating Importance of Bigrams
+3.4.1 Input Cleaning and Pre-Processing
+Our input cleaning step includes: (a) removal of noisy symbols and stopwords and (b) stemming of text
+(by using the porter stemming algorithm).
+In the preprocessing step, we filter the sentences.
+3.4.2 Calculating Local Importance of Bigrams
+To calculate the local importance/weight of every bigram in the given document, we use simple
+statistical, linguistic features and heuristics. The description about selection of these features and
+calculation of final weight is given below:
+36
+
+Position of Sentence in Document: It is already known that, the important terms come in earlier
+sentences (Kumar and Srinathan, 2008). To capture this we use the index of the sentence in which, the
+given bigram occurs first.By using this feature, we can calculate the weight of bigramW i, j , which
+1
+contains a word pair wi andwj :
+ #S S i, j 
+W i, j index (3.2)
+1
+#S
+Where, #S= Total number of sentences in document, S i, j = Index of the sentence in which
+index
+given bigram occurs first. We normalize the score of W i, j in the range of [0-10] (same as used in 3.3.1).
+1
+Coverage: Here we consider the coverage strength of given bigram. i.e., count of sentences in which the
+given bigram exist. Next, we normalize this feature by dividing it with total number of sentences in the
+document.
+W i, j S count i, j (3.3)
+2
+ #S 
+Where, W i, j = Weight due to coverage strength of the given bigram, S i, j = count of sentences
+2 count
+which contains the given bigram. We normalize the score of W i, j in the range of [0-10] (same as used
+2
+in 3.3.1).
+The position of bigrams in sentences: Position of bigrams in sentences is also important. A bigram
+which comes earlier in sentence plays a more important role with respect to other bigrams which come
+either, at the end of the sentence or at any other part of the sentence. We use this feature in calculation of
+importance of bigrams.
+ 2 S i, j S i, j 
+W 3 i, j W or d S _Count i, j i ndex 2 (3.4)
+Word_Count
+Where, W i, j = Weight due to the position of the given bigram in sentences, S i, j = Count
+3 Word_Count
+of bigrams in sentence S , which contains the given bigram, S i, j = Index of the given bigram in
+index
+sentence S , S i, j = Count of total number of bigrams in all sentences, which contains the
+Word_Count
+given bigram. We normalize the score of W i, j in the range of [0-10] (same as used in 3.3.1).
+3
+Calculating final local importance of words: To calculate the final weight, we combine all three
+weighting schemes, i.e. (a) Weight due to position of sentence in documentW i,j (see Eq-3.1), (b)
+1
+37
+
+Weight due to coverage strengthW i,j (see Eq-3.2) and (c) Weight due to position of the given bigram in
+2
+sentenceW i,j (see Eq-3.3). The final weight of the given bigram can be calculated as:
+3
+W i, j W i, j W i, j W i, j (3.5)
+1 2 3
+Where, W i, j = Final weight/statistical/local importance of the given bigram which contains a word
+pair wi and wj . Actually, the weighted multiplication generally reduces the impact of weak/noisy values.
+We map the score of W i, j in the range of [0, 10].
+3.4.3 Taking Product of Statistical and Semantic Importance of Bigrams
+To calculate the resultant importance of all distinct bigrams of the given document, we take the product of
+(1) local importance and (2) semantic importance of bigrams in the document.
+CW i, j W i, j NPMI i, j (3.6)
+Where, CW i, j represents the combined weight of bigram which contains the word pair wi and wj . We
+use it in the calculation of link weight and ranking topics at a later stage. (See sub-section 3.2.1 for the
+reason).
+3.5 Identifying Topics Covered in Document and Ranking them
+Identifying Topics: To identify the topics covered in the document we use Group Average
+Agglomerative Clustering scheme (GAAC) and identify all sentence clusters.
+Among three major agglomerative clustering algorithms, i.e., single-link, complete-link, and average-link
+clustering. Single-link clustering can lead to elongated clusters. Complete-link clustering is highly
+affected by outliers. Average-link clustering is a compromise between the two extremes, which generally
+avoids both problems. This is the main reason of use of group average agglomerative clustering algorithm
+(GAAC) for clustering the graph.
+In this case, the topic is considered as a set of sentences related to the same concept. To apply the
+GAAC on sentences we use a sentence vector representation of the document. GAAC, uses average
+similarity across all pairs within the merged cluster to measure the similarity of two clusters. In this
+scheme average similarity between two clusters (say, c i and c j ) can be computed as:
+38
+
+1 
+sim(c ,c ) sim(x,y) (3.7)
+i j c c (c c 1)x (c c )y (c c ):y x 
+i j i j i j i j
+
+Where, sim(x,y)= count of co-occurring words in xand y In the entire evaluation, we use the threshold
+.
+0.4.
+Ranking identified sentence clusters: At this step we rank the identified sentence clusters in descending
+order of their importance. To calculate the importance (weight) of every identified sentence cluster, we
+calculate the sum of weighted importance of all bigrams in the given sentence cluster. The calculation of
+weighted importance of any sentence cluster can be given as:
+W C WC i, j (3.8)
+i,j wordsof giventext
+i&jareadjacenttoeachother
+Where, W C = weight of given sentence cluster C , The right side of the equation represents the weight
+of all bigrams in given sentence cluster. (See Eq-3.6, for calculation of weight of bigrams). Here text 
+represents the set of sentences in the given sentence cluster C .Finally, we rank all sentence clusters
+according to descending order of their importance (weight).
+3.6 Calculating Weighted Minimum Vertex Cover
+To calculate the weighted minimum vertex cover, we use (1) undirected word graph of sentences and (2)
+importance of bigrams (see Eq-3.6). Before going into detail, we first go through the construction of word
+graph of sentences.
+Figure 3.3: Undirected word graph of sentences
+Constructing word graph of sentences: For this, we treat every word of given sentence cluster as node
+of the graph. We add a link between any two words, if they co-occur together (i.e. bigram) in any
+sentence of the given sentence cluster. Formally, we can define undirected graph as, G V,E , where,
+39
+
+V V,V ,V ,...V represents set of vertices and E V,V represents edge, if there exist link(s) between V
+1 2 3 N i j i
+and V
+j
+. To calculate edge weight between two adjacent words wi and wj (i.e., bigrams, also represented
+as V andV ), we multiply the combined importance of bigrams (Sub-section 3.3.4) and their occurrence
+i j
+frequency in given sentence cluster.
+
+Edge_WtV ,V CWV ,V Occr _FreqV ,V (3.9)
+i j i j i j
+
+Where, Edge_WtV,V represents the edge weight between two vertices V and V ; Occr_FreqV,V
+i j i j i j
+
+represents the co-occurrence frequency of V and V in the given sentence cluster.CWV,V represents the
+i j i j
+product of statistical and semantic importance of bigrams (here, used in the case of adjacent vertices)is
+same as CW i, j (see eq-3.6).
+Calculating weighted minimum vertex cover: for this we apply the following greedy algorithm.
+Input: Graph G V,E 
+Assumption: let S be the set containing vertices of maximum vertex cover, E ' be a temporary list to represent the
+edges of graph G 
+Output: a minimum vertex cover set S which contains vertices and their weight (i.e., selected as minimum vertex
+cover).
+Algorithm:
+1. Initialize: S , E ' E
+2. While E ' do
+
+ Let vbe the vertex, for which the sum of the weight of all incident edges are maximum inG ' V,E ' ,
+where ties are broken arbitrarily.
+ S S v (add v to cover).
+ E ' E ' \ u,v (remove fromE 'all edges incident to v )
+ Calculate the sum of the weight of all removed edges and assign it as the weight of vertex v .
+3. Return (S)
+4. For the rest of the words (treated as nodes in the graph), which do not exist in {S}, we put weighted
+minimum vertex cover score to zero.
+40
+
+Note: we use the weighted minimum vertex cover to rank the sentences in the given sentence cluster.
+We apply the weighted minimum vertex cover scheme to sentence clusters having more than one
+sentence.
+3.7 Generating Extract Summary
+Before getting the extract summary, we first rank the sentences in every identified sentence cluster. For
+this we add the weighted minimum vertex cover score of all words present in that sentence and then
+rank the sentences in descending order of their weight. The calculation of weight/score of any sentence
+can be given as:
+W s WVC Wd (3.10)
+Where, W s = Weight of the given sentence s ; WVC Wd = Sum of weighted minimum vertex cover
+score of words in the given sentence. (See section 2.5, for calculation of weighted minimum vertex cover
+score).
+Extracting Sentences:
+1. Rank all identified sentence clusters in descending order of their weight (See section 3.4). Next,
+select top ranked sentence from each sentence cluster and put them according to the order of the
+ranked sentence clusters. In extraction of top sentence from every identified sentence cluster, we
+check, if the length of the sentence is more than 40 words, then we discard that sentence and select
+the next top ranked sentence having a length less than 40 words.
+2. Finally to get the summary of n words, we select first n words from the collection of the
+extracted sentences.
+3.8 Generating Abstract Summary
+For this, we use vertex constrained shortest path based scheme, which use the minimum weighted vertex
+cover related information from top scored sentence(s) of each identified topic as prior knowledge.
+41
+
+Figure 3.4: Directed word graph of text
+Vertex constrained shortest path: Consider a directed graph G V,E with vertices V v ,v ,.....,v 
+1 2 n
+and edge set E e ,e ,....,e (see Figure 2.3) with associated costsc ,c ,....,c . The problem is to find the
+1 2 n 1 2 n
+shortest paths from initial vertex S to multiple targets t , t , ., t by taking into account these costs,
+1 2 k
+such that it pass through a set of specified vertices (or a number of vertices chosen from specified
+subset(s)).
+Generating abstract summary: We use vertex constrained shortest path based technique to extract top
+abstract sentence(s) from every identified sentence cluster. The detailed steps are given below:
+1. FOR every identified sentence cluster (See section 3.4), we apply the following procedures:
+1.1 Preparing directed word graph of text: Different from the word graph of sentences (as used in
+section 3.5), we consider the entire text of the given sentence cluster as a sequence of words,
+(where sentences are ordered according to their occurrences in parent document) (Filippova,
+2010). Next, we add directed link for every adjacent word pair. (See Figure 3.3). The main aim
+behind such a graph is to maintain the flow of information similar to that in main (parent)
+document.
+1.2 Calculating path length: we believe that the similar nodes (tightly joined or node pairs having a
+higher importance score), will have less path length. Thus, to calculate the path length we take the
+
+inverse of edge weight. To calculate the edge weight, i.e., Edge_WtV,V , we apply the same
+i j
+procedure as used in equation-3.9. We use this path length in the calculation of vertex constrained
+
+shortest paths. The path length of the path from V to V i.e., Path_lenV,V can be given as:
+i j i j
+
+Path_lenV,V 1 Egde_WtV,V (3.11)
+i j i j
+1.3 Applying vertex constrained shortest path based scheme: We store all weighted minimum
+vertex cover nodes/vertices of top scored sentence of the given sentence cluster as set of
+specified vertices . Next, we sort all vertices present in set of the specified vertices in
+descending order of the weighted minimum vertex cover score. Finally, we use all pairs of nodes
+to calculate the vertex constrained shortest paths, which pass through at least 70% of top ranked
+42
+
+vertices present in the set of specified vertices . These identified paths are served as abstract
+sentences.
+1.4 Ranking paths: We rank all identified paths in descending order of the score, calculated by
+adding the score of all weighted minimum vertex cover , present in the path (abstract sentence).
+1.5 Sentence correctness: To maintain the sentence correctness, we remove the abstract sentences
+from a ranked list of sentences, which ends with any stopwords. We also remove abstract
+sentences whose sizes are more than 40 words.
+2. End FOR.
+3. Rank all identified sentence clusters in descending order of their weight (See section 3.4). Next, select
+top ranked abstract sentence from each sentence cluster and put them according to the order of related
+ranked sentence clusters.
+4. Finally to get the summary of n words, we select first n words from collection of sentences.
+3.9Algorithmic Steps for Extract and Abstract Summarization
+Input: (1) ASCII text document, (2) Wikipedia/ DBpedia extended abstracts
+Output: (1) Extract and (2) abstract summary.
+Algorithmic steps:
+St1. Apply input cleaning and preprocessing for the given document. (See, sub-section 3.4.1).
+St2. Identify all bigrams in given document and calculate their importance (which is actually the product of
+local and semantic importance of bigrams). See Sub sections, 3.4.2, 3.4.3 and 3.4.4.
+St3. Use group average agglomerative clustering algorithm to identify the sentence clusters in the given
+document. Next, use the score of bigrams (calculated above) and calculate the weight of all identified
+sentence clusters. Finally rank those sentence clusters in descending order of their weight (section 3.5).
+St4. Generating extract summary: Prepare the word graph of sentences and identify the weighted
+minimum vertex cover with their score (section 3.6). Next, calculate the weight of every sentence by
+adding the weighted minimum vertex cover score of words in that sentence. Next, rank the sentences in
+descending order of their score. Finally, extract top sentence from every identified sentence cluster and
+order them according to the order of the identified sentence cluster. Select top n words and present it
+as extract summary. (See section 3.7 for detail).
+St5. Generate abstract summary: Use directed word graph of text and vertex constrained shortest path
+based technique to generate abstract sentences in every identified topic. Next, rank the sentences in
+43
+
+every identified topic and remove incorrect sentences. Finally, extract top abstract sentence(s) from
+every identified sentence cluster and order them according to the importance of the identified sentence
+cluster in descending order. Select top n words and present it as extract summary. (See section 3.8 for
+detail).
+3.10 Evaluation
+We use DUC-2001 and DUC-2002 dataset for evaluation. The Task 1 (i.e., generating 100 word summary)
+of DUC-2001 and DUC-2002 is considered in the entire evaluation process. The details of both dataset are
+given below:
+DUC-2001 dataset: It contains 309 news articles collected from TREC-9, divided into 30 sets.
+DUC-2002 dataset: It contains 59 document sets with total 567 articles (D008 is excluded from the
+original 60 document sets by NIST). TREC-9 is the main data source for all articles.
+3.10.1 Systems Used in Evaluation and Evaluation Metrics
+Baseline Systems: We compare our devised system s result with best published results of (1)
+CollabSum(Wan and Yang, 2007), (2) DUC-2002 s best performing System (As, it performs better than
+some current baseline systems), (3) Text Rank (Mihalcea and Tarau, 2004) and (4) Unified approach to
+Simultaneous Single-Document and Multi-Document Summarization (Wan X., 2010). The details are
+given below:
+(1) CollabSum(Wan and Yang, 2007): For the given cluster of documents, it designed three
+summarization methods based on the use of cross-document relationships between sentences in the
+cluster of document.
+ Uniform Link: The method computes the informativeness score of a sentence based only on the
+cross-document relationships between sentences.
+ InterLink: The method computes the informativeness score of a sentence based only on the cross-
+document relationships between sentences, i.e.
+ UnionLink: The method computes the informativeness scores of sentence based on: (1) cross-
+document relationships and (2) within-document relationships between sentences, respectively,
+and then combine them to get the final informative score.
+44
+
+ IntraLink: The method computes the informativeness score of a sentence based only within-
+document relationships between sentences.
+NOTE: among all four implementations, UnionLink with Gold Clustering scheme shows the best
+performance with DUC-2001 dataset and UniformLink with gold clustering scheme shows the best
+performance with the DUC-2002 dataset. We have taken top two scores related to both i.e. DUC-
+2001 and DUC-2002 in comparison. Here Gold clustering means manual categorization of documents
+and Average link is similar to group average agglomerative clustering algorithm.
+(2) DUC-2002 s best performing System: We also used DUC-2002 s best performing system (see Table
+3.1), represented as System-28 and System-21 (See Table 3.2).
+(3) Text Rank (Mihalceaand Tarau, 2004): We re-implemented the text rank algorithm (based on the
+description given in the paper) and generated 100 word summary on DUC-01 and 02 dataset.
+(4) We use the published results of Unified approach (Wan X., 2010), on DUC-2001 and DUC-2002
+single document summarization.
+Description of our system: to properly evaluate the techniques applied to our devised system, we used
+three different systems.
+1) Our System (Extract summary): This system uses top extracted sentences, trimmed to achieve the
+required number of words as a summary (Section 3.6, 3.8).
+2) Our System (Abstract summary): This system uses vertex constrained shortest path based scheme to
+generate abstract summary (see Section 3.7 and pseudo-code at Section 3.8). The resultant summary
+is trimmed to achieve the required number of words.
+3) Our System (MVC): This system uses minimum vertex cover based scheme (See Sub-Section-3.1),
+instead of using weighted minimum vertex cover (see Section 3.5). The main aim of this setup is to
+test the impact of weighted minimum vertex cover in entire result. We use the node-degree to
+calculate the score of nodes selected as minimum vertex cover. Due to the existence of more than one
+set of nodes, we use the average score of three different readings in evaluation.
+Evaluation metric: We use ROUGE toolkit (version 3.5.5) to measure the summarization performance.
+To properly evaluate the summary we use ROUGE-1, ROUGE-2 and ROUGE-W based measures. The
+rest of the details and package are available at (Lin and Hovy, 2003).
+45
+
+3.10.2 Analysis of Result
+In this experiment we compare our devised system s result with results of baseline systems discussed in
+the previous sub-section. Results are given in Table 3.1 and in Table 3.2. Bold font is used to represent
+the highest scores in each table. From the results, it is clear that our system performs better than baseline
+methods. The results, related to baseline systems in both tables are presented in sorted form (decreasing
+order).
+Our devised systems, i.e., (1) Our System (Extract summary) and (2) Our System (Abstract summary)
+show better performance with the DUC-2001 dataset, i.e. it shows comparatively higher score with
+respect to the baseline systems.
+With DUC-2002 dataset, our devised systems, i.e., (1) Our System (Extract summary) and (2) Our
+System (Abstract summary) again performs better than baseline systems. However, the ROUGE-2 score
+for Our System (Extract summary) is slightly lower than System 28 of DUC-2002. Finally, results show
+that our devised system performs better than baseline systems in this area (except one case).
+Table 3.1 Comparison results for single document summarization on DUC-2001
+SYSTEM ROUGE-1 ROUGE-2 ROUGE-W
+Our System (Extract summary) 0.46331 0.17891 0.14994
+Our System (Abstract summary) 0.49152 0.18461 0.15445
+Our System (MVC) 0.41698 0.16102 0.13495
+Unified approach 0.45377 0.17649 0.14328
+CollabSum (Union Link, Gold) 0.44038 0.16229 0.13678
+CollabSum (Union Link, AverageLink) 0.43950 0.16108 0.13679
+Text Rank 0.43407 0.15696 0.13629
+Table 3.2: Comparison results for single document summarization on DUC-2002
+SYSTEM ROUGE-1 ROUGE-2 ROUGE-W
+Our System (Extract summary) 0.49037 0.22764 0.17238
+Our System (Abstract summary) 0.52002 0.23402 0.17756
+Our system (MVC) 0.44378 0.20601 0.15600
+Unified approach 0.48478 0.21462 0.16877
+System 28 0.48049 0.22832 0.17073
+System 21 0.47754 0.22273 0.16814
+CollabSum (UniformLink, Gold) 0.47187 0.20102 0.16318
+CollabSum (Union Link, Gold) 0.47028 0.20046 0.16260
+46
+
+Text Rank 0.46261 0.19457 0.16018
+Analysis of results on abstract vs extract summary: Actually, abstract summarization combines the
+important part of the information spread in more than one sentence into a single sentence. Thus, here
+single sentence of abstract summary contains more information than a single sentence of extract summary
+(having almost similar length). Thus, it shows a higher ROUGE score (i.e., abstract summarization
+system).
+Correctness and quality of abstract summary: To check the grammaticality of sentences, we use a
+numeric scoring scheme which ranges from 0 to 5 (i.e., 0, 1, 2, 3, 4, 5). Here, score zero (0) means
+grammatically wrong (no hope at all) and five (5) means grammatically perfect. To compare with the
+annotation used by Filippova, (2010), we map (1) 0 to 0, (2) {1,2,3,4} of our scale to 1 and (3) {5} to 2.
+We use the majority voting score of three different observations (by three different people) as correctness
+measure. The final grammaticality score was 3.69 on the scale of 0-to-5 and 1.45 on the scale [0, 2].
+Thus, this score is empirically comparable/ slightly better than the grammaticality score produced by
+Filippova, (2010), on a Google news dataset (which was 1.44 in scoring scheme ranges from 0 to 2 with
+English language). The main reason may be the use of information content of the extract summary as
+prior knowledge in addition to the use of the directed word graph of text and some simple correctness
+schemes.
+As, from score given in Table 3.1 and Table 3.2, it is clear that Our System (Abstract summary) 
+performs better than extract summary i.e., Our System (Extract summary). This also serves our purpose of
+development of abstract summarization technique.
+3.10.3 Analysis of the individual contribution of the main component and GAAC s
+similarity threshold
+The following contains the contribution of important components, used in the thesis.
+3.10.3.1 The effect of weighted minimum vertex cover in result.
+To test the effect of weighted minimum vertex cover, we prepare the same system, by using traditional
+minimum vertex cover (i.e., Our System (MVC)). The comparison results are given in Table 3.1 and
+Table 3.2. From differences in results w.r.t. Our System (Extract summary) , it is clear that the system
+gets remarkable improvements after applying the weighted minimum vertex cover.
+47
+
+3.10.3.1 Study of different similarity threshold for GAAC
+As discussed earlier, GAAC, uses average similarity across all pairs within the merged cluster to measure
+the similarity of two clusters. Next, sentences contain less number of words w.r.t., the entire text
+document. So, using a similarity threshold more than 0.5, generally results in very high number of
+sentence clusters, i.e., near to the total number of sentences in the given text. Similarly, taking similarity
+threshold less than 0.3 (like: 0.2, 0.15, etc.,) gives very few clusters (having multiple topics). So, we
+tested the effectiveness of the devised system on different similarity thresholds, like: Case-1: similarity
+threshold = 0.25, Case-2: similarity threshold = 0.3, Case-3: similarity threshold = 0.35, Case-4: similarity
+threshold=0.4 (the best case, as used in the devised system), Case-5: similarity threshold =0.45, Case-6:
+similarity threshold =0.5. The Table 3.3 gives the ROUGE-1, ROUGE-2 and ROUGE-W score with
+DUC-2001 dataset on all these six cases (using the abstract summarization system). Similarly, the Table
+3.4 gives the ROUGE-1, ROUGE-2 and ROUGE-W score with DUC-2002 dataset on all these six cases
+(using the abstract summarization system).
+Table 3.3 Analysis of GAAC similarity threshold on result (DUC-2001 dataset)
+SYSTEM ROUGE-1 ROUGE-2 ROUGE-
+W
+Case-1(similarity threshold = 0.25) 0.42890 0.14769 0.11098
+Case-2 (similarity threshold = 0.30) 0.45001 0.16113 0.13046
+Case-3 (similarity threshold = 0.35) 0.45139 0.16913 0.13910
+Case-4 Our System (Abstract summary) 0.49152 0.18461 0.15445
+(similarity threshold = 0.40)
+Case-5 (similarity threshold = 0.45) 0.45381 0.16890 0.13498
+Case-6 (similarity threshold = 0.50) 0.43001 0.15103 0.12961
+Table 3.4 Analysis of GAAC similarity threshold on result (DUC-2002 dataset)
+SYSTEM ROUGE-1 ROUGE-2 ROUGE-W
+Case-1(similarity threshold = 0.25) 0.46000 0.17983 0.16201
+Case-2(similarity threshold = 0.30) 0.48431 0.20137 0.16623
+Case-3(similarity threshold = 0.35) 0.51109 0.21003 0.16143
+Case-4 Our System (Abstract summary) 0.52002 0.23402 0.17756
+(similarity threshold = 0.40)
+Case-5 (similarity threshold = 0.45) 0.49137 0.22001 0.16701
+Case-6 (similarity threshold = 0.50) 0.46001 0.18371 0.16109
+48
+
+3.10.4 Time complexity and related issue
+The running time of the devised system depends upon the running time of the following key techniques:
+1. GAAC (used in Section 3.5): We use the binary heap to implement the GAAC algorithm, and the
+
+On2logn
+time complexity of the system is , where, n is the total number of nodes/words.
+(However, it is possible to improve it). We use the Weka based class implementation for
+GAAC3with a slight change for node re-use, to get the node overlapping based GAAC.
+2. Calculating normalized pointwise mutual information score (used in sub-section-3.2.1): As,
+most of the LUCENE based indexing is taken as offline process, so, we just concentrate on
+calculation of normalized pointwise mutual information score. In a traditional system
+architecture, having 2GB RAM and 2.2 GHz dual core processor, the devised system calculates
+the normalized pointwise mutual information score of 7000 distinct bigrams.
+3. Weighted minimum vertex cover (used in section 3.6): Weighted minimum vertex cover
+algorithm is NP-hard optimization problem. We use the clever greedy algorithm to calculate
+weighted minimum vertex cover. Due to the presence of a small number of words (which comes
+under a sentence cluster having an average length of 3-6 sentences), such algorithms can be used
+for the single document summarization task.
+4. Vertex constrained shortest path (used in section 3.8): We use directed word graph of text,
+Dijkstra's shortest path algorithm and integer linear programming (ILP) with the given set of
+
+vertex as vertex constraints . The time complexity of the system is: Okv2logv , where, v is
+the total number of nodes/unique-words (after removal of stopwords) in the given sentence
+cluster and k is the number of nodes, used as set of vertex constraints .
+Note: From the above discussion and the overall algorithm (used for the extract and the abstract
+summarization), it is clear that, the devised system, first of all identify all topics (sentence clusters) by
+using GAAC. Next, the devised system applies other algorithms (like: Weighted minimum vertex cover,
+vertex constrained shortest path, etc.) at identified sentence clusters only. Thus, it does not create any
+negative effects on the run time of the system. Even, offline computations of some parts of the LUCENE
+based indexing is also a plus point for the system, using DBpedia like huge document collection.
+3http://grepcode.com/file/repo1.maven.org/maven2/nz.ac.waikato.cms.weka/weka-
+dev/3.7.5/weka/clusterers/HierarchicalClusterer.java
+49
+
+3.11 Chapter Conclusion and Future Scope
+This chapter presents an unsupervised, extract and abstract single document summarization technique,
+which uses limited linguistic support (i.e., limited to include only stopwords, stemmers and punctuation
+marks). To achieve this goal, we introduce three different techniques:
+ We introduce the word graph of text populated with semantic and statistical importance of
+words in document. The main aim of this scheme is to reduce the effect of the noisy and less
+important terms in document and utilizing the importance or terms in the calculation process.
+This scheme can be extended in the other text graph framework, which suffers from the effect
+of noisy or less important terms.
+ Calculation of the minimum vertex cover is actually an optimization problem. Here we use
+local and semantic information (as discussed above) in calculation of weighted minimum
+vertex cover, which represents the most representative terms in the document. This technique
+can be extended in topic detection etc.
+ To calculate the abstract summary, we introduce the use of vertex constrained shortest path
+based technique. This technique can be utilized in question answering task to combine the
+scattered answer fragments into a single sentence, etc.
+Thus techniques used in our devised system, not only useful for extract and abstract single
+document summarization, but also have some additional future scopes.
+50

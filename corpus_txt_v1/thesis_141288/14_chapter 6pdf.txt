@@ -1,0 +1,899 @@
+129
+CHAPTER 6
+STRUCTURAL OPTIMIZATION OF HORIZONTAL
+AXIS WIND TURBINE BLADE
+In this chapter, the ply angles and stacking sequences are optimized
+at each section of the wind turbine blade to maximize its buckling strength.
+The steps involved in obtaining the 3D geometry and finite element model of
+the wind turbine blade are presented. The construction of ANN to predict the
+buckling strength and maximum tip deflection of the horizontal axis wind
+turbine blade is explained.
+6.1 INTRODUCTION
+Owing to the less weight, high strength and good corrosion
+resistance, FRP composite materials are highly used in wind turbine industries
+(Lee 2008). As the necessities for wind energy are significantly increasing, the
+radius of the wind turbine blade is critically increased. Further, the
+aerodynamic factors such as aerofoil section, chord length, angle of attack,
+angle of twist and the thickness of the blade are also optimized. However,
+altering the aerodynamic factors to improve the rate of power generation
+affects the structural performances of the wind turbine blade. For example, the
+coefficient of lift of the wind turbine blade is increased by reducing its
+thickness, but it reduces the bending and torsional strength. Similarly, the rate
+of power generation is increased by enlarging the radius of the blade, but it
+causes the failure due to poor buckling strength.
+
+130
+Hence, the author of this research work aims to optimize the
+structural factors of the wind turbine blade to maximize its buckling strength.
+As the outer shape and thickness of the wind turbine blade are determined
+based on the aerodynamic considerations, they are kept unchanged. The ply
+angles and stacking sequences of the FRP composite materials used in the
+wind turbine blade are optimized at each section of the blade to maximize the
+buckling strength. The ANN based optimization method is used to reduce the
+computational cost.
+6.2 GEOMETRIC MODELING OF WIND TURBINE BLADE
+The aerodynamic factors such as type of aerofoil, chord length and
+angle of twist at various sections of the wind turbine blade are usually
+obtained using Blade Element Momentum (BEM) theory. The wind turbine
+blade is treated as a number of independent sections or elements in BEM
+theory and the aerodynamic forces acting on the blade elements are calculated
+using the characteristics of aerofoil. The aerofoil is a cross section profile of
+the wind turbine blade designed to produce low drag and high lift. The various
+parts of the aerofoil section are shown in Figure 6.1. The spar caps are used to
+resist the bending moment caused by the wind load. The shear webs are
+located to resist the shear force within the cross section of the aerofoil. The
+primary objective of the aerofoil shell (skin) is to increase the coefficient of
+lift. However, it also helps to resist the torsional load and edge wise bending
+load.
+
+131
+Figure 6.1 Various parts of aerofoil section
+Butterfield et al (2009) developed the specifications of the NREL
+(The National Renewable Energy Laboratory) 5 MW baseline wind turbine
+blade to be used as a reference wind turbine blade by the researchers
+throughout the world. Many researchers (Sieros et al 2012, Bazilevs et al
+2012 and Schlipf et al 2013) have used it as a reference blade in their research
+works. As this research work involves only with the structural optimization of
+wind turbine blade, the aerodynamic factors recommended by Butterfield et al
+(2009) have been used to model the wind turbine blade.
+The blade has a total length of 63 meters, in which the hub is 2 m
+long. The details of the various aerofoil sections used in the remaining 61 m
+length of blade are given in Table 6.1. The bottom most portion of the blade is
+usually made with circular cross section, as the maximum bending stress is
+acting on the root of the blade. The type of aerofoil, chord length and the angle
+of twist are gradually modified from root to tip of the blade based on the BEM
+
+132
+theory. In Table 6.1, DU denotes to Delft University and NACA denotes to
+the National Advisory Committee for Aeronautics.
+Table 6.1 Aerodynamic details of wind turbine blade (Butterfield et al
+2009)
+Radius Chord Twist
+S. No Type of aerofoil
+(m) (m) (Degree)
+1 2 3.542 0 Cylinder
+2 2.867 3.542 0 Cylinder
+3 5.6 3.854 0 Cylinder
+4 8.3333 4.167 0 Cylinder
+5 11.75 4.557 13.308 DU40
+6 15.85 4.652 11.48 DU35
+7 19.95 4.458 10.162 DU35
+8 24.05 4.249 9.011 DU30
+9 28.15 4.007 7.795 DU25
+10 32.25 3.748 6.544 DU25
+11 36.35 3.502 5.361 DU21
+12 40.45 3.256 4.188 DU21
+13 44.55 3.01 3.125 NACA64
+14 48.65 2.764 2.31 NACA64
+15 52.75 2.518 1.526 NACA64
+16 56.1667 2.313 0.863 NACA64
+17 58.9 2.086 0.37 NACA64
+18 61.6333 1.419 0.106 NACA64
+19 62.9 0.7 0 NACA64
+
+133
+The complex geometry of the wind turbine blade is modelled as a
+shell structure using the commercial CAD software, SOLIDWORKS. The step
+by step procedure of modelling the wind turbine blade is shown in Figure 6.2.
+The coordinates of the aerofoil sections are generated as text files and they are
+imported into the CAD software. The aerofoil sections created in CAD
+software are rotated for the given angle of twists. The isometric and front
+views of the aerofoil sections obtained using the SOLIDWORKS software are
+shown in Figures 6.3 and 6.4.
+Create the text files with
+Save the CAD geometry as
+the coordinates of airfoils
+SAT file
+sections
+Import the text files in Connect the airfoils and shear
+SOLIDWORKS software web lines using the surface
+and generate the airfoil loft option
+sections
+Locate the lines on airfoil
+Rotate the airfoil sections
+sections to model the shear
+for the given twist
+webs
+Figure 6.2 Procedure to obtain the CAD model of the wind turbine blade
+
+134
+Figure 6.3 Aerofoil sections - Isometric view
+Figure 6.4 Aerofoil sections Front View
+
+135
+The shear webs are located at 15 % and 50 % of chord length as
+shown in Figure 6.1. The lines are at the specified locations of aerofoil
+sections to model the shear webs. The 3D surface modelling of wind turbine
+blade is obtained by joining all the aerofoil sections and the shear web lines
+using the surface loft option available in SOLIDWORKS software. The 3D
+CAD model of the wind turbine blade constructed based on the data provided
+in Table 6.1 is shown in Figure 6.5.
+Figure 6.5 3D CAD model of the wind turbine blade
+6.3 FINITE ELEMENT METHOD FOR WIND TURBINE
+BLADE
+The complex shape of the wind turbine blade requires the finite
+element method to analyse it. Jensen et al (2006) employed nonlinear finite
+element method to predict the failure of a 34 m composite wind turbine blade.
+Lund & Stegmann (2005) used the finite element method to compute the
+
+136
+stiffness of the wind turbine blade. Kong et al (2005) proposed a specific
+configuration for the wind turbine blade to carry the aerodynamic,
+hygrothermal and mechanical loads. They used the finite element method to
+evaluate the complex composite structure. Maheri et al (2007) evaluated the
+blade twist of the wind turbine and Jureczko et al (2005) analysed the
+dynamics of the blade using finite element method.
+Zhu et al (2014) analysed a 1.5 MW wind turbine blade using the
+finite element analysis software ANSYS and Gaudern & Symons (2010)
+found the buckling strength of the wind turbine blade using the finite element
+analysis software ABAQUS 6.14 (Dassault Systemes). In this research work
+also, the buckling strength and the maximum tip deflection of the wind turbine
+blade are initially found using the finite element analysis software ABAQUS
+6.14 (Dassault Systemes). The geometry of the wind turbine blade constructed
+using CAD software is imported in ABAQUS 6.14 (Dassault Systemes)
+software and divided into seventeen sections, as the blade has seventeen
+different aerofoil sections along its span. The partitioned wind turbine blade is
+shown in Figure 6.6.
+Figure 6.6 Partitioned wind turbine blade
+
+137
+The material properties listed in Table 6.2 are assigned to the wind
+turbine blade. The material lay-up consists of a surface gel coat, random-mat
+laminate, balsa core and the uni-axial laminate. The gel coating is usually
+applied in the outermost layers of the wind turbine blade in order to protect the
+blade from the corrosion as well as to reduce the aerodynamic drag. The
+random-mat laminate is applied following the gel coating to guard the load
+carrying composite plies. As the fibers are discontinuous and randomly
+dispersed, the random-mat laminate has the isotropic material properties. The
+sandwich like structure is made by inserting the balsa core between the
+random-mat laminate and uniaxial laminate.
+Table 6.2 Summary of material properties for the wind turbine blade
+Random-mat Uni-axial Balsa
+Property Gel coat
+laminate laminate core
+E in GPa 3.44 9.65 34.412 2.07
+11
+E in GPa 3.44 9.65 6.531 2.07
+22
+G in GPa 1.38 3.86 2.433 0.14
+12
+ 0.3 0.3 0.217 0.22
+12
+Density, in
+1230 1670 2000 144
+kg/m3
+The material lay-up and thickness at each section of the blade are
+given in Table 6.3. The thickness of gel coating, random-mat laminate and the
+balsa core are kept constant throughout the length of the blade. However, the
+thickness and ply angle of uni-axial laminate are varied along the span to
+increase the buckling strength of the blade. The number of blade sections is
+
+138
+reduced to nine by combining the adjacent sections in order to reduce the
+complexity of the optimization problem.
+Table 6.3 Material lay-up sequence of the wind turbine blade
+Thickness of Number
+S.No Region Material
+layer (in m) of layers
+1 Entire Blade Gel 0.000128 4
+Random-mat
+2 Entire Blade 0.000095 4
+laminate
+3 Entire Blade Balsa core 0.000635 4
+4 Section-1 Uni-axial laminate 0.00127 64
+5 Section-2 Uni-axial laminate 0.00127 84
+6 Section-3 Uni-axial laminate 0.00127 84
+7 Section-4 Uni-axial laminate 0.00127 64
+8 Section-5 Uni-axial laminate 0.00127 60
+9 Section-6 Uni-axial laminate 0.00127 56
+10 Section-7 Uni-axial laminate 0.00127 48
+11 Section-8 Uni-axial laminate 0.00127 40
+12 Section-9 Uni-axial laminate 0.00127 16
+13 Entire Blade Balsa core 0.000635 4
+Random-mat
+14 Entire Blade 0.000095 4
+laminate
+The material lay-up used in the skin of the blade is applied to the
+shear webs also. Once the material properties and lay-up sequence are defined,
+the structure is divided into finite elements using S4R elements. The finite
+element model of the wind turbine blade is shown in Figure 6.7.
+
+139
+Figure 6.7 Finite element model of the wind turbine blade
+The blade is fixed at its root and the wind load calculated using
+Equation (6.1) is applied in its various cross sections. When the average wind
+velocity (V ) strikes the blade section at an angle of attack , the various
+
+forces are developed and are acting on the aerofoil sections as shown in Figure
+6.8. The lift force (L) and drag force (D) are always acting perpendicular and
+parallel to the wind velocity irrespective of the dimensions and orientation of
+the aerofoil section. However, the normal and axial forces are to be measured
+with respect to the orientation and geometry (chord length) of the aerofoil. The
+normal load and the axial load acting on the wind turbine blade are called as
+flapwise load and edgewise load respectively. The flapwise load causes the
+structure to deflect out of the plane of the blade (i.e. downward direction).
+
+140
+Figure 6.8 Various loads acting on aerofoil section
+1
+F = rV2cC
+n 2 d
+1
+F = rV2cC
+a 2 l (6.1)
+where , V, c, C and C are the density of air (1.293 kg/m3), velocity of wind,
+d l
+chord length, coefficient of drag and the coefficient of lift, respectively.
+The values of the coefficient of drag and the coefficient of lift vary
+based on the aerofoil type and its angle of attack. The flapwise load, which
+causes the out of plane deflection, is considered in this research work. Usually,
+the coefficient of drag has a value of 1.8 at the root of the blade and 1.6 at its
+tip (Chenyu Zhang et al 2011) and these values are considered in this research
+work to calculate the flapwise load. The loads and boundary conditions
+applied to the wind turbine blade are shown in Figure 6.9.
+
+141
+Figure 6.9 Loads and boundary conditions of the wind turbine blade
+6.4 FORMULATION OF THE OPTIMIZATION PROBLEM
+6.4.1 Design Objective
+Gaudern & Symons (2010) stated that buckling is one of the
+significant failures in wind turbine blade when its radius is increased. Zhu et al
+(2014) and Lund (2009) mentioned that the buckling is the critical failure in
+wind turbine blades, as they are modelled as thin walled structures and are
+subjected to flapwise bending load. As wind turbine blade has a radius of more
+than 60 m and is subjected to a flapwise load, the maximization of buckling
+strength is chosen as the design objective in this research work.
+
+142
+6.4.2 Design Variables
+Lund (2009) stated that the outer shape (i.e. type of aerofoil, angle
+of twist and angle of attack) and thickness of the wind turbine blade are
+determined based on the aerodynamic considerations and hence, they should
+be kept unchanged when the blade is optimized to improve its structural
+performances. As the blade is made of FRP composites, the author of this
+research work is interested to improve the buckling strength of the blade by
+optimally varying the ply angles and stacking sequences at each section of the
+wind turbine blade.
+6.4.3 Design Constraint
+Hu et al (2012) and Todoroki & Kawakami (2007) stated that the
+load is generally applied onto the upwind face of the wind turbine blade and it
+causes the flapwise tip deflection. Hence, the tip deflection, not exceeding the
+specified value, is set as the design constraint. The maximum limit of the tip
+deflection is set as 7 % of the blade radius (R) and it is given in Equation (6.2).
+Tip deflection, d 0.07R= 4.41m
+(6.2)
+6.5 NUMERICAL RESULTS AND DISCUSSION
+Initially, the same ply angles having the same orientation have been
+used from root to tip of the blade (i.e. the existing method) and the buckling
+strengths were calculated using FEM. The buckling strengths and the
+corresponding maximum deflection obtained for various conventional ply
+angles are given in Table 6.4. The results show that the blade has a maximum
+buckling strength of 5.1065 N/m when 45 ply angles are used in all sections
+of the blade.
+
+143
+Table 6.4 Maximum buckling strength for the blade having same ply
+angles
+S.No. Angle of Buckling strength in Maximum tip
+plies N/m deflection in m
+1 45 5.1065 3.76
+2 -45 5.0472 3.79
+3 90 4.865 3.89
+4 0 4.887 3.84
+As the wind turbine blade has different aerofoil sections from its
+root to tip, the ply angles at each section of the blade are optimized to
+maximize its buckling strength. Subsequently, the stacking sequences having
+dispersed ply angles are optimized at each section of the blade to eradicate the
+disadvantages of grouping of plies having the same orientation.
+6.5.1 Optimization of Ply Angles at Each Section of the Blade
+The ANN based optimization method, which is used to optimize the
+ply angles at each section of the wind turbine blade, is shown in Figure 6.10.
+The sample data having nine inputs (i.e. ply angles for nine sections) are
+randomly generated using MATLAB R2010a (Mathworks) code. The
+aerodynamic load acting on each section of the blade are calculated using
+Equation (6.1) and the desired outputs (i.e. buckling strength and maximum tip
+deflection) of the sample data are found using the python script written for
+ABAQUS 6.14 (Dassault Systemes) software. The neural network is
+constructed using MATLAB R2010a (Mathworks) code and is trained using
+the sample data with their known targets. ANN is used as a prediction tool
+during the optimization process. The optimum results obtained using GA are
+
+144
+once again validated using FEM in order to find the exactitude of ANN
+predictions.
+MATLAB code to
+Validate the
+generate the sample
+sample data
+data
+Validate the
+ANN
+MATLAB code to Python script written
+construct and train for ABAQUS 6.14
+ANN (Dassault Systemes)
+MATLAB code to
+Validate the
+optimize using GA
+optimum results
+and ANN
+Figure 6.10 Optimization procedure for the wind turbine blade
+As ply angles having different ply angle intervals are to be used, the
+different networks are constructed using the network objects given in Table
+6.5. Each network is trained by the sample data obtained for the corresponding
+ply angle interval. The number of neurons in the input and output layers are
+equal to the number of inputs and outputs of the network respectively. The
+number of neurons in the hidden layer has been found to be twenty-five based
+
+145
+on trial and error method. Similarly, Fletcher- Powell conjugate gradient
+training algorithm is found to be the most suitable algorithm to the networks
+that are used to predict the buckling strength of the wind turbine blade.
+Table 6.5 Network architecture for ply orientation optimization problem
+Ply
+Neurons in
+angle Transfer function Training algorithm
+each layer
+interval
+Fletcher- Powell
+Tansig-Tansig-
+45 9-25-2 conjugate gradient
+Linear
+algorithm
+Fletcher- Powell
+Tansig-Tansig-
+30 9-25-2 conjugate gradient
+Linear
+algorithm
+Fletcher- Powell
+Tansig-Tansig-
+15 9-25-2 conjugate gradient
+Linear
+algorithm
+Fletcher- Powell
+Tansig-Tansig-
+10 9-25-2 conjugate gradient
+Linear
+algorithm
+Fletcher- Powell
+Tansig-Tansig-
+5 9-25-2 conjugate gradient
+Linear
+algorithm
+After training the networks, twenty-five new data are generated for
+each ply angle interval and the buckling strengths of the new data are
+calculated using ANN as well as FEM to validate the trained network. The
+predictions of ANN and the solutions obtained using FEM are compared and
+
+146
+shown in Figure 6.11. As the network predictions are very close to the actual
+ones, the trained networks are recommended to be used as the prediction tools
+during the optimization process.
+Figure 6.11 Predictions of ANN Vs actual results
+The ANN based optimization method is used to optimize the ply
+angles at each section of the blade and the convergence of results obtained for
+various ply angle intervals are shown in Figure 6.12. The maximum buckling
+strength was 5.1065 N/m when the ply angles having the same orientation
+were used in all sections of the wind turbine blade. However, the buckling
+strength was increased from 5.1065 N/m to 5.65 N/m by optimizing the ply
+
+147
+angles at each section of the blade. The predictions of ANN for the optimum
+designs have been compared using FEM and are given in Table 6.6, which
+proves that the predictions of ANN are prodigious. It is also proved that the
+buckling strength of the blade has been increased by 10.64% by optimally
+varying the ply angle at each section of the blade, whereas the aerodynamic
+factors and the thickness of the blade are kept unchanged.
+Figure 6.12 Convergence of results for ply angle optimization problem
+
+148
+Table 6.6 Optimum solutions for ply angle optimization problem
+Buckling Tip
+Ply
+Strength deflection
+angle Optimum stacking sequence
+(N/m) (m)
+interval
+ANN FEM ANN FEM
+[-45 /90 /45 /0 /45 /-45 /0 /
+45 64 84 84 64 60 56 48 5.549 5.595 3.49 3.54
+90 /45 ]
+40 16
+[90 /90 /-60 /90 /-60 /30 /-
+30 64 84 84 64 60 56 5.544 5.561 3.48 3.44
+60 /90 /60 ]
+48 40 16
+[-75 /75 /90 /0 /45 /45 /15 /
+15 64 84 84 64 60 56 48 5.610 5.58 3.46 3.57
+-75 /45 ]
+40 16
+[-80 /90 /-80 /-80 /90 /-80 /
+10 64 84 84 64 60 56 5.593 5.571 3.60 3.42
+-80 /-80 /40 ]
+48 40 16
+[80 /-15 /-85 /10 /-50 /-50 /
+5 64 84 84 64 60 56 5.623 5.655 3.61 3.493
+-30 /-70 /45 ]
+48 40 16
+Figure 6.12 also shows that a minimum of 300 generations are
+required for the convergence of results (in 5 interval). If FEM had been used
+to calculate the fitness value, the optimization procedure would have
+consumed more than 600 hours, since each run of FEM consumes more than
+1.5 minutes. However, the same optimization problem has been completed less
+than an hour using ANN based optimization method. The maximum tip
+deflection for the optimum stacking sequence having 5 ply angle interval is
+shown in Figure 6.13. As the maximum deflection is found to be less than the
+permissible limit, the design is accepted during the optimization process.
+
+149
+Figure 6.13 Maximum tip deflection of the wind turbine blade
+6.5.2 Optimization of Stacking Sequences at Each Section of the
+Blade
+In ply angle optimization problem, the plies having the same
+orientation were stacked together at each section of the blade so as to reduce
+the complexity of the optimization problem. However, it has been proved that
+the phenomenon of grouping of plies increases the coarseness of the ply and
+causes the delamination failure. Hence, the stacking sequences at each section
+of the blade are optimized using the dispersed ply angles as well as the concept
+of ply angles having the reduced intervals.
+The Table 6.3 shows that the total design variables (ply angles) are
+516, if the stacking sequence optimization problem is considered. In order to
+simplify the optimization problem, the same ply angle has been used for four
+continuous plies and thus the design variables are reduced from 516 to 129.
+However, the constraint of not grouping more than four plies having the same
+orientation is also maintained in the stacking sequence optimization problem.
+
+150
+The networks having two hidden layers are used in the stacking sequence
+optimization problem and the numbers of neurons in the hidden layers have
+been found as seventy-five and thirty-two respectively based on trial and error
+method. The number of neurons in the input and output layers are equal to the
+number of inputs and outputs of the network respectively. Francis & Jutamulia
+(1998) mentioned that each neuron might remember each sample data and
+there are possibilities for overfitting when numbers of hidden neurons are
+larger than the number of training samples. Hence, the number of sample data
+is increased from 600 to 1200 in the stacking sequence optimization problem.
+The network objects used to construct the various networks in the stacking
+sequence optimization are listed in Table 6.7.
+Table 6.7 Network architecture for stacking sequence optimization
+Ply
+Neurons in Transfer
+angle Training Algorithm
+Each layer function
+interval
+Tansig-Tansig- Fletcher- Powell conjugate
+45 129-75-32-2
+Tansig-Linear gradient algorithm
+Tansig-Tansig- Fletcher- Powell conjugate
+30 129-75-32-2
+Tansig-Linear gradient algorithm
+Tansig-Tansig- Fletcher- Powell conjugate
+15 129-75-32-2
+Tansig-Linear gradient algorithm
+Tansig-Tansig- Fletcher- Powell conjugate
+5 129-75-32-2
+Tansig-Linear gradient algorithm
+The crossover and mutation operators are slightly modified in the
+stacking sequence optimization problem, as each chromosome has 129 design
+variables. Each chromosome has nine different stacking sequences, as there
+
+151
+are nine different sections in the wind turbine blade. Hence, separate crossover
+and mutation processes are carried out for each section of the blade. The
+chromosome is divided into nine segments and the random numbers are
+generated nine times. If the random number of the corresponding segment
+exceeds the preset value of the crossover probability, the uniform crossover is
+applied to that segment alone. This process continues until the crossover
+process is applied to all nine segments of that chromosome. The similar
+method is followed for the mutation process also. The ANN based
+optimization has been carried out for different ply angle intervals (45 , 10 , 15 
+and 5 ) and the optimum designs obtained in all ply angle intervals are listed in
+Table 6.8, in which the ANN predictions are validated using FEM.
+Table 6.8 Optimum solutions for stacking sequence optimization problem
+Section Buckling
+Ply
+number strength
+angle Stacking Sequence
+of the (N/m)
+interval
+blade ANN FEM
+[45 / -45 /0 /-45 / 90 /-45 /45 /90 /-
+4 4 4 4 4 4 4 4
+1
+45 /-45 /90 /45 /0 /45 /90 /0 ]
+4 4 4 4 4 4 4 4
+[45 /-45 /45 / 0 / 90 /45 /-45 /0 /
+4 4 4 4 4 4 4 4
+2 90 /45 /0 /45 /0 /-45 /45 /-45 /90 /
+4 4 4 4 4 4 4 4 4
+0 /90 /-45 /0 ]
+4 4 4 4
+[-45 /0 /45 /-45 /90 /0 /90 /0 /90 /0 / 6.09 5.922
+4 4 4 4 4 4 4 4 4 4
+45 
+3 -45 /45 / -45 /0 /90 /0 /-45 /45 /-45 /
+4 4 4 4 4 4 4 4 4
+90 /-45 ]
+4 4
+[0 /45 /90 /0 /45 /0 /45 /-45 /-45 /0 /
+4 4 4 4 4 4 4 4 4 4
+4
+90 /0 /-45 /0 /90 /45 ]
+4 4 4 4 4 4
+[90 /45 /-45 /90 /45 /0 /45 /-45 /45
+4 4 4 4 4 4 4 4 4
+5
+/90 /-45 /45 /90 /0 /90 ]
+4 4 4 4 4 4
+
+152
+Table 6.8 (Continued)
+Buckling
+Section
+Ply
+number strength
+angle Stacking Sequence
+of the (N/m)
+interval
+blade ANN FEM
+[-45 /90 /45 /-45 /45 /90 /0 /45 /-45
+4 4 4 4 4 4 4 4 4
+6
+/45 /90 /-45 /45 /-45 ]
+4 4 4 4 4
+[45 /-45 /90 /-45 /90 /-45 /45 /-45 /
+4 4 4 4 4 4 4 4
+7 6.09 5.922
+45 45 /90 /45 /0 ]
+4 4 4 4
+[-45 /90 /-45 /90 /45 /0 /90 /0 /-45
+4 4 4 4 4 4 4 4 4
+8
+/45 ]
+4
+9 [45 /0 /-45 /45 ]
+4 4 4 4
+[-30 /-60 /90 /0 /30 /90 /-30 /90 /60
+4 4 4 4 4 4 4 4 4
+1
+/-60 /30 /-30 /0 /60 /30 /60 ]
+4 4 4 4 4 4 4
+[90 /60 /90 /0 /90 /0 /-30 /0 /-60 /
+4 4 4 4 4 4 4 4 4
+2 60 /-30 /60 /-60 /60 /30 /-30 /0 /
+4 4 4 4 4 4 4 4
+90 /-30 /30 /-30 ]
+4 4 4 4
+[60 /-30 /30 /-30 /-60 /-30 /30 /90 /
+4 4 4 4 4 4 4 4
+3 60 /-60 /30 /-60 /0 /30 /90 /30 /-30 /
+4 4 4 4 4 4 4 4 4
+90 /60 /30 /90 ]
+4 4 4 4
+[0 /90 /30 /-60 /0 /-30 /60 /-60 /60
+4 4 4 4 4 4 4 4 4
+4
+30 /90 4 /60 4 /30 4 /-60 4 /60 4 /30 4 /90 4 ] 6.25 6.146
+[90 /0 /90 /0 /-30 /60 /-30 /90 /0 /
+4 4 4 4 4 4 4 4 4
+5
+90 /0 /60 /-60 / 60 /30 ]
+4 4 4 4 4 4
+[-60 /30 /-60 /60 /30 /-30 /30 /60 /
+4 4 4 4 4 4 4 4
+6
+-60 /0 /-60 /90 /60 /30 ]
+4 4 4 4 4 4
+[60 /-60 /-30 /90 /30 /-30 /30 /90 /0
+4 4 4 4 4 4 4 4 4
+7
+/-60 /90 /30 ]
+4 4 4
+[90 /-30 /60 /0 /30 /-60 /30 /-30 /0 /
+4 4 4 4 4 4 4 4 4
+8
+-60 ]
+4
+9 [30 /-60 /90 /30 ]
+4 4 4 4
+
+153
+Table 6.8 (Continued)
+Section Buckling
+Ply
+number strength
+angle Stacking Sequence
+of the (N/m)
+interval
+blade ANN FEM
+[-45 /-60 /0 /15 /0 /15 /30 /15 /75 /-
+4 4 4 4 4 4 4 4 4
+1
+30 /-75 /-45 /15 /45 /75 /-60 ]
+4 4 4 4 4 4 4
+[-45 /15 /-60 /-30 /-60 /0 /-60 /0 /
+4 4 4 4 4 4 4 4
+2 75 /90 /-60 /30 /60 /30 /-30 /30 /
+4 4 4 4 4 4 4 4
+0 /90 /-30 /30 /-15
+4 4 4 4 4]
+[30 /-30 /45 /-15 /-45 /60 /-60 /-75 /
+4 4 4 4 4 4 4 4
+3 -75 /0 /-75 /0 /-45 /15 /75 /30 / 60 /
+4 4 4 4 4 4 4 4 4
+-75 /75 /-75 /-45 ]
+4 4 4 4
+[15 /-75 /90 /-30 /45 /-60 /15 /60 /
+4 4 4 4 4 4 4 4
+4
+90 /60 /-15 /-30 /15 /-30 /30 /-75 ]
+15 4 4 4 4 4 4 4 4 6.37 6.221
+[90 /-60 /-30 /45 /75 /0 /30 /90 /
+4 4 4 4 4 4 4 4
+5
+15 /-30 /90 /60 /-60 /60 /-45 ]
+4 4 4 4 4 4 4
+[15 /-15 /45 /90 /30 /-30 /-15 /75 /
+4 4 4 4 4 4 4 4
+6
+0 /-75 /75 /-75 /90 /0 ]
+4 4 4 4 4 4
+[-15 /15 /-75 /15 /90 /-75 /-60 /15 /-
+4 4 4 4 4 4 4 4
+7
+30 /15 /-75 /30 ]
+4 4 4 4
+[-30 /-45 /60 /-75 /45 /-30 /-75 /-15
+4 4 4 4 4 4 4 4
+8
+/45 /90 ]
+4 4
+9 [30 /-60 /0 /60 ]
+4 4 4 4
+[-55 /-65 /-5 /15 /0 /10 /20 /10 /70
+4 4 4 4 4 4 4 4 4
+1
+/-35 /-80 /-50 /5 /35 /65 /-65 ]
+4 4 4 4 4 4 4
+5 [-55 /10 /-70 /-35 /-65 /0 /-65 /-5 / 6.42 6.252
+4 4 4 4 4 4 4 4
+2 65 /90 /-70 /20 /50 /30 /-30 /20 /0 /
+4 4 4 4 4 4 4 4 4
+85 /-35 /25 /-20 ]
+4 4 4 4
+
+154
+Table 6.8 (Continued)
+Section Buckling
+Ply
+number strength
+angle Stacking Sequence
+of the (N/m)
+interval
+blade ANN FEM
+[25 /-35 /40 /-25 /-45 /55 /-60 /-80 /
+4 4 4 4 4 4 4 4
+3 -85 /-10 /-75 /-10 /-50 /15 /65 /30 /
+4 4 4 4 4 4 4 4
+50 /65 /75 /-75 /-50 ]
+4 4 4 4 4
+[5 /-80 /80 /-35 /45 /-60 /15 /55 /
+4 4 4 4 4 4 4 4
+4
+90 /60 /-15 /-35 /5 /-30 /-35 /-80 ]
+4 4 4 4 4 4 4 4
+[80 /-60 /-30 /35 /70 /-5 /30 /90 /5 /
+4 4 4 4 4 4 4 4 4
+5
+-30 /90 /55 /-60 /-60 /-45 ]
+4 4 4 4 4 4
+5 6.42 6.252
+[10 /10 /35 /80 /30 /-40 /-25 /70 /-5
+4 4 4 4 4 4 4 4 4
+6
+/-80 /75/-80 /80 /-5 ]
+4 4 4 4
+[-25 /-20 /-85 /15 /90 /-85 /-65 /5 /
+4 4 4 4 4 4 4 4
+7
+-40 /5 /-75 /20 ]
+4 4 4 4
+[-35 /-50 /50 /-85 /40 /-35 /-85 /-25
+4 4 4 4 4 4 4 4
+8
+/40 /90 ]
+4 4
+9 [30 /-60 /-10 /55 ]
+4 4 4 4
+The maximum buckling strength of the blade was 5.65 N/m when
+the plies having the same angles have been used at each section of the blade.
+However, the results given in the Table 6.8 show that the buckling strength
+was further increased to 6.252 N/m by optimizing the stacking sequences at
+each section of the blade using the dispersed ply angles. The results also show
+that the predictions of ANN are close to the actual targets, even though the
+design space is extremely increased in the stacking sequence optimization
+problem.
+
+155
+6.6 SUMMARY
+The factors influencing the buckling strength of the horizontal axis
+wind turbine blade have been optimized using ANN based optimization
+method. As aerodynamic factors and thickness of the blade are calculated
+based on the aerodynamic considerations, they have been kept unchanged. As
+the wind turbine blade is made of FRP composites, the buckling strength of the
+blade has been improved by optimizing the ply angles and stacking sequence
+at each section of the blade. The following are the major outcomes of ply
+angle and stacking sequence optimization of the horizontal axis wind turbine
+blade:
+ The buckling strength was 5.1065 N/m when the same plies
+having the same orientation were used in all sections of the
+blade. However, it has been increased to 5.65 N/m by
+optimally varying the ply angles at each section of the blade
+using the concept of ply angles with reduced intervals.
+ The stacking sequence having dispersed ply angles has been
+successfully optimized at each section of the blade to
+eradicate the disadvantages of grouping of plies having the
+same orientation. It is found that the buckling strength of the
+horizontal axis wind turbine blade was further increased from
+5.65 N/m to 6.252 N/m by optimizing the stacking sequences
+at each section of the blade.
+ The artificial neural networks have been successfully trained
+and used to model the buckling strength and tip deflection of
+the wind turbine blade.
+ The predictions of the networks have been quite good, even
+though the number of inputs to the network has been increased
+
+156
+to 129 in stacking sequence optimization problem. The
+computational time has been considerably reduced using the
+ANN based optimization method.
+
+157
+CHAPTER 7
+CONCLUSION
+The concept of ply angles having the reduced intervals has been
+used to minimize the grouping of plies as well as to enhance the degree of the
+objective functions. The ply angles, stacking sequence and number of plies
+have been optimized to maximize the buckling strength and to minimize the
+weight of the composite plates. The single objective and multi-objective
+optimization problems have been considered and they have been optimized
+using SGA and NSGA-II respectively. The ANN based optimization method
+has been used to optimize the design variables of the composite plate with
+cutout and the wind turbine blade. The conclusions drawn from this research
+work are summarized below:
+7.1 CONCLUSION ON OPTIMIZATION OF LAMINATED
+COMPOSITE PLATE WITHOUT CUTOUT
+The following conclusions are drawn in the single objective and
+multi-objective optimization problems of the rectangular composite plate
+without cutout:
+ The phenomenon of grouping of plies having the same
+orientation has been significantly restricted as well as the
+buckling strength of the rectangular composite plate has been
+increased by 3.97%.
+ Twenty-eight times the plies having the same orientation were
+grouped in the optimum stacking sequence, in which the
+conventional ply angles have been used. It was reduced to
+
+158
+twenty-four, ten, two and zero when the ply angle interval has
+been reduced to 30 , 15 , 5 and 1 , respectively.
+ The number of Pareto optimal solutions of the multi-objective
+optimization problem was increased from two to fifty-six by
+reducing the ply angle interval from 45 to 1 .
+ It is also found that the boundaries of the Pareto optimal front
+(the degree of the objective functions) have been increased
+using the concept of ply angle intervals having the reduced
+intervals.
+7.2 CONCLUSION ON OPTIMIZATION OF LAMINATED
+COMPOSITE PLATE WITH CUTOUT
+The concept of ply angles having the reduced intervals has also
+been used to optimize the design variables of the composite plate with cutout,
+as the cutouts are necessary in real world applications. The single objective
+and multi-objective optimization problems have been optimized using ANN
+based SGA and ANN based NSGA II respectively. The main conclusions are
+listed below:
+ The numerical examples used to validate the procedure of
+FEM and the performance of ANN show that the procedure of
+FEM is veracious and the proposed neural network structure
+flawlessly approximates the buckling strength of the
+laminated composite plate with cutout.
+ The efficiency of the ANN based optimization method has
+been investigated by optimizing the stacking sequence of the
+composite plate with the elliptical cutout. It is observed from
+
+159
+the results that the ANN based optimization method reduces
+the computational time significantly.
+ As weights and biases of the network can be stored, it is able
+to run GA several times to optimize the control parameters
+and to ensure the global optima.
+ It is also proved that the maximum buckling strength of the
+composite plate can be retained irrespective of the cutout
+orientation, when the cutout orientation is also included as one
+of the design variables.
+ The performance of the ANN based optimization method is
+corroborated even in the complex multi-objective optimization
+problems.
+7.3 CONCLUSION ON STRUCTURAL OPTIMIZATION OF
+HORIZONTAL AXIS WIND TURBINE BLADE
+The ply angle and stacking sequence of the FRP composite
+materials used in the horizontal axis wind turbine blade have been optimized at
+each section of the blade to maximize its buckling strength, whereas the
+aerodynamic factors and the thickness of the blade are kept unchanged. The
+following are the important conclusions:
+ The buckling strength was 4.85 N/m when the same ply
+angles have been used in all sections of the blade. However,
+it has been increased to 5.65 N/m by optimizing the ply
+angles at each section of the blade using the concept of ply
+angles with reduced intervals.
+ The stacking sequences having the dispersed ply angles have
+been optimized at each section of the blade and it is found
+
+160
+that the buckling strength is further increased from 5.65 N/m
+to 6.052 N/m as well as the grouping of plies having the
+same orientation is reduced.
+ The predictions of the networks are quite good, even the
+number of inputs to the network is increased to 129 in
+stacking sequence optimization problem.
+ The computational time is considerably reduced using the
+ANN based optimization method when the ply angle and
+stacking sequence at each section of the wind turbine blade
+are optimized.
+7.4 SCOPE FOR FUTURE WORK
+ The ply angle, stacking sequence and number of plies have
+been used as the design variables in this research work.
+However, the thickness of plies and fiber volume fraction
+may also be included as design variables, as they play an
+important role in deciding the buckling strength and
+developing the interlaminar stresses.
+ The research work is limited to symmetric stacking
+sequences in order to reduce half of the design variables and
+to remove the coupling stiffness components. However, the
+presence of the coupling stiffness components is required in
+some applications like the helicopter blade. Hence, the
+research work shall be widened by removing the symmetric
+stacking sequences condition.
+
+161
+ The cutout orientation and the stacking sequence have been
+considered as design variables for the optimization of
+composite plate with cutout. In future, the cutout location
+and its aspect ratio may also be considered as design
+variables, as they also influence the buckling strength of the
+plate.
+ The aerodynamic factors of the wind turbine blade have been
+kept unchanged during the structural optimization of the
+wind turbine blade. However, they may also be included as
+design variables and the wind turbine blade may be
+simultaneously optimized for both structural and
+aerodynamic performances.
+ Though the blade has been made of seventeen different
+aerofoil sections, they have been grouped into nine sections
+to simplify the optimization process. By constructing and
+training the appropriate network, the stacking sequences may
+be optimized in all seventeen sections without any
+simplification.
+ Only the aerodynamic load has been considered in this
+research work, however the effects of other loads such as
+gravity and centrifugal force may also be considered in the
+future work.

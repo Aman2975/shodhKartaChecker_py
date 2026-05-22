@@ -1,0 +1,2210 @@
+200
+CHAPTER 6
+INTELLIGENT IMAGE RULE MINING AND
+CLASSIFICATION FRAMEWORK
+6.1 INTRODUCTION
+Association rule mining (ARM), introduced by Agrawal et al
+(1993), is considered as one of the most important tasks in Knowledge
+Discovery in Databases (Fayyad et al 1996; Ribeiro et al 2008; Ribeiro et al
+2009). Mining medical transaction databases has been an important study
+(Ribeiro et al 2009; Ribeiro et al 2008; Ordonez et al 2006; Kazemzadeh &
+Sartipi 2006) in CADx research. Apriori (Agrawal et al 1993) is the first
+algorithm proposed in association rule mining research, and many other
+algorithms were derived from it. Starting from a database, it proposes to
+extract all association rules satisfying the minimum thresholds of support and
+confidence. The algorithm Apriori is a very well-known one, that can
+discover a prohibitive amount of association rules; for instance, lakhs of rules
+are extracted from a database of several dozens of attributes and several
+thousands of transactions. However, mining the association rules is still costly
+spatially and temporally, especially when there exists a large number of
+patterns and/or long patterns (Adnan & Alhajj 2011). Hence, an efficient
+association rule mining method is still in demand in the CADx system.
+Most of the existing methods to solve the ARM problem, rely on
+specially designed data structures to project the database (either totally or
+partially) in the primary memory (Coenen et al 2004). Some of the well-
+known data structures used in the general ARM models are the following: 1)
+
+201
+Trie-structure (Amir et al 1997), 2) Frequency Pattern-Tree (FP-Tree) (Han et
+al 2000), 3) Compressed and Arranged Transaction Sequence-Tree (CATS-
+Tree) (Cheung & Zaiane 2003), 4) Apriori Total from Partial-Tree (Apriori-
+TFP-Tree) (Coenen et al 2004), 5) COFI-Tree (El-Hajj & Za ane 2003),
+6) CanTree (Leung et al 2005) and 7) Density Frequent Pattern-Tree (DFP-
+Tree) (Chu et al 2010). The above methods focus on the time scalability issue
+of the problem, and rely heavily on the available physical memory to mine the
+candidate sets in the database. In other words, the candidates set generation-
+and-test approaches for these methods are basically dependent on the physical
+memory. But, with the day-to-day the advancement of medical information
+and storage technology, business organizations currently have huge
+collections of data repositories, that should be mined to extract useful
+knowledge. ARM is very unrealistic to assume, that the data structures to deal
+with these huge databases can all fit into the primary memory (Coenen et al
+2004). The seminal works of (Goethals 2004; Vaarandi 2004; Buehrer et al
+2006; Ghoting et al 2007), investigated the memory requirement issues of
+some prominent ARM methods on some real-world data sets. From, the
+above works it is evident that even the standard physical memory available in
+modern computers is not sufficient enough to mine association rules from
+large medical image transaction data sets.
+The traditional ARM model relies on the default virtual memory
+manager of the operating system to take care of the limited primary memory
+problem associated with large data structures. The VMM stores the
+overloaded data into the secondary memory based on some pre assumed
+memory usage conditions. However, this direct and unplanned use of virtual
+memory results in thrashing or unpredictable behavior, as described by some
+of the works in the literature (Coenen et al 2004; Goethals 2004; Vaarandi
+2004; Buehrer et al 2006). The algorithm BFP-Growth presented by Adnan &
+Alhajj (2011) recently, is capable of mining association rules the large
+
+202
+databases based on Frequent Pattern Tree (FP-Tree) (Han et al 2000) and
+Disc Resident Frequent Pattern-Tree (DRFP-Tree) (Adnan & Alhajj 2009)
+data structures. However, secondary memory utilizations (indexing and
+retrieving), and candidate set generation (mining) are still expensive. As a
+result, there is a serious memory-related problem to be tackled during the
+training period, for the proposed IMIDx framework. In this research, a new
+representative association rule mining model called, RARM is presented. The
+proposed RARM is an efficient memory management method, that is capable
+of mining representative association rules from large medical image
+transactional database in effective manner. The proposed RARM model
+solves two major problems, spatial and temporal, for generating closed dense
+candidate sets in the medical image transaction database.
+In summary, the key contributions of this chapter for the proposed
+IMIDx framework are presented below:
+ The proposed I2RMC framework contains three phases: (i)
+Data pre-processing, (ii) Representative association rule
+mining and (iii) Medical image classification.
+ In the data pre-processing phase, the proposed I2RMC
+framework introduces a new method, called the DDE. The
+proposed DDE method extracts dense data from voluminous
+transactional datasets, based on the grid partitioning of the
+data space with the density parameter and the minimum
+density threshold.
+ In the representative association rule mining phase, the
+I2RMC framework introduces two new algorithms, called the
+BDFP-Tree and the BDFP-Growth. The BDFP-Tree is an
+efficient tree data structure algorithm. This algorithm is
+
+203
+constructed with the help of a specialized memory
+management system, which caters to the needs of the RARM
+model. First, the algorithm BDFP-Tree involves the
+construction of a density frequent pattern tree only in the
+allocated portion of the primary memory. Second, if at any
+point the structure grows out of the allocated memory quota, it
+is forced to be partially saved on the secondary memory. The
+BDFP-Tree algorithm is validated with real (medical image)
+and synthetic transaction datasets in the task of tree
+construction, and compared with the FP-Tree (Han et al
+2000), Apriori-TFP-Tree (Coenen et al 2004), and DFP-Tree
+(Chu et al 2010), three well-known tree construction
+techniques. BDFP-Growth is an efficient closed dense
+frequent pattern mining algorithm based on the BDFP-Tree
+algorithm, with a specialized memory management technique.
+The proposed BDFP-Growth algorithm mines the closed
+dense frequent patterns, using only a bounded portion of the
+primary memory while optimizing the disc I/O in a spatially
+and temporally conscious way. This gives the opportunity to
+assign other parts of the main memory to other tasks, to run
+concurrently with the main mining task. The proposed
+algorithms BDFP-Tree and BDFP-Growth are capable of
+mining representative association rules from the huge
+transactional database, irrespective of their size, and without
+relying on the underlying VMM. The proposed BDFP-Growth
+algorithm is validated with real (medical image) and synthetic
+transaction datasets in the task of RARM, and compared with
+the FP-Growth (Han et al 2000), Apriori-TFP-Growth
+(Coenen et al 2004), and BFP-Growth (Adnan & Alhajj
+
+204
+2011), three well-known association rule mining algorithms.
+The computational results are encouraging.
+ In the medical image classification phase, the I2RMC
+framework introduces a new diagnosis algorithm, called
+AMIDE. The proposed supervised classification algorithm
+diagnosis a new image with test image features and
+representative association rules. The diagnoses reports are
+composed of a set of keywords.
+ There are three sets of experiments performed, to validate the
+proposed IMIDx framework with real (medical image) and
+synthetic transaction datasets. The first set of experiments
+aims at validating the BDFP-Tree algorithm in the task of the
+construction of a density frequent pattern tree, from a large
+collection of transaction databases only on the bounded
+portion of the primary memory. The second set of
+experiments aims at validating the BDFP-Growth algorithm in
+the task of mining representative association rules from the
+BDFP-Tree with a specialized memory management. The
+final set of experiments aims at validating the proposed
+AMIDE algorithm, and comparing it with the Na ve Bayes
+(John & Langley 1995), and C4.5 (Quinlan 1993)
+classification algorithms, and IDEA (Ribeiro et al 2009)
+method. The classification accuracy of the proposed IMIDx
+framework tested, shows the higher values of sensitivity (up
+to 99.75%), accuracy (up to 99.39%), specificity (up to
+84.62%) and it also presents the smallest error rates: false
+positive (up to 15.38%) and false negative (up to 0.25%) for
+the Client dataset. The results testify that the proposed RARM
+model is well suited in favor of mining representative
+
+205
+association rules in the medical image and synthetic
+transaction datasets in the bounded portions of the primary
+memory. The proposed I2RMC framework brings more
+confidence and improves the accuracy and speed of the
+overall diagnostic process. The diagnosis results are
+encouraging.
+6.2 REPRESENTATIVE ASSOCIATION RULE MINING
+MODEL
+The RARM task can be stated as follows: Let I i,i , ,i be a
+1 2 n
+set of literals, called items. Let D t ,t , ,t be a set of transactions over
+1 2 m
+I . A nonempty subset of I is called an itemset, and is defined as
+X i ,i , ,i . For an itemset, the number of items is called the length of
+1 2 k
+the itemset, and an itemset of length k is referred to as a k -itemset. Each
+transaction t contains an itemsets i,i , ,i , with a variable k number of
+i 1 2 k
+items for each t. The following definitions are necessary to describe the
+i
+proposed RARM model.
+Definition 6.1: Let X I and an itemset X be denoted as
+X i ,i , ,i . Let T D and the transaction T be denoted
+1 2 k
+asT t ,t , ,t . The set of all transactions that contain the itemset X is
+1 2 n
+defined as:
+t:I D,t X t D X t 
+Similarly, we describe the itemsets contained in all the transactions
+T by
+
+206
+i:D I,i T x T t T,x t 
+Definition 6.2: Representative association rule is defined as the
+implication X Y, where X and Y are two itemsets and X Y . The
+former, X , is called the antecedent of the rule, and the later, Y , is called the
+consequent. Representative association rule X Y is described, using two
+important statistical factors:
+ The support of the rule, defined as
+supp X Y =supp X Y = t X Y , is the ratio of the
+number of transactions containing X Y . If
+supp X Y s, is the ratio s % of transactions it contains
+the itemset X Y .
+ The confidence of the rule, defined as
+conf X Y =supp X Y supp X =
+supp X Y supp X =c, is the ratio c % of the number of
+transactions that, containingX , also contain Y .
+Starting from a database and two thresholds minsupp (minimal
+support) and minconf (minimal confidence), the problem of
+finding association rules, as discussed in (Agrawal el at 1993),
+is to generate all rules that have a support and confidence
+greater than the given thresholds. This can be divided into two
+main problems:
+ First, all frequent itemsets are extracted from the image
+transaction database D. An itemset X is called a frequent
+itemset in the transaction database D, if supp X Y 
+minsup.
+
+207
+ Second, for each frequent itemset X , the set of rules
+X Y Y, with Y X , and satisfying conf X Y Y 
+minconf is generated.
+The problem of mining representative association rules, as first
+stated, involves finding rules that satisfy the restrictions of the minimum
+support and minimum confidence specified by the user. The proposed RARM
+model that extracts the representative association rules from voluminous
+datasets.
+Definition 6.3: The RARM D,M,B,S, , , ,s,c is a nine tuples
+model that mines all representative association rules R that meet the desired
+thresholds for support s and confidence c from the raw transactional
+database D using only the allocated bounded portion of the main memory
+B.M. Let M be the total main memory, B be the ratio of the bounded portion
+of M , and S be the total secondary storage available. Let be the input
+parameter for grid partitioning of the data space, be the density parameter
+for DDE, and be the minimum support threshold for mining closed dense
+frequent patterns.
+The problem can be so stated as to find a mining model, capable of
+mining all dense frequent itemsets or representative association rules R D 
+from database D, using only the bounded portions of the main memory B.M
+and secondary memoryS . The proposed mining model should work for a
+database D of any size, and must not rely on the behaviour of the underlying
+VMM. Moreover, the proposed mining model must assume that its memory is
+limited, and hence, cannot grow beyond the already specified size by the user.
+It is possible that other tasks, along with the main mining task can also share
+the main memory. Figure 6.1 describes each component of the proposed
+I2RMC framework, that mines the representative association rules, using only
+
+208
+the bounded portions of the main memory B.M , and diagnoses a new
+medical image.
+Data Pre-processing
+Dense Data Extraction
+Representative Association Rule Mining
+Index Unit
+Tree Translation Unit Auxillary Unit
+MTLT Processing ILT Processing
+Unit Unit
+BDFP-Tree Algorithm
+DTLT Processing CLT Processing
+Bounded Build DFP-Tree
+Unit Unit
+DFP-Tree Data Structure
+Bounded Main Memory BDFP-Growth Algorithm
+Bounded Collect Counts
+DFP-nodes MTLT & its ILT & its DFP-Growth From BDFP-Tree Memory
+list hash table hash table
+Build Tree From Build Tree
+BDFP-Tree
+Memory
+From Prefix-Tree
+Disk
+CLT & its DTLT & its FFiliele B Blolocckk for
+Build Tree
+hash table hash table foPrr ePfrixe fTixr-eTeree Mine FCDP
+From Raw Data
+Memory Management Unit Computational Unit
+Raw Prefix Tree ILT MTLT DTLT CLT RA Rules
+Data Nodes
+Nodes Nodes Nodes Nodes
+Secondary Storage Unit
+Medical Image Classification
+AMIDE Algorithm
+Figure 6.1 The pipeline of the proposed I2RMC architecture
+
+209
+6.2.1 Memory Management Unit
+In this research, the RARM model that mines the representative
+association rules based on specialized memory management unit is presented.
+The MMU, which lies at the core of the proposed I2RMC framework, does all
+the translations necessary to save the overflowing memory-based data
+structures (like BDFP-Tree, Memory Tree Location Table (MTLT), Disc Tree
+Location Table (DTLT), Item Location Table (ILT), Count Location Table
+(CLT), etc.) into the secondary storage S as file-based structures. At any
+certain point, all the loading follows the demand paging or lazy loading
+scheme and all the saving/translations follow a pseudo-Least Recently Used
+(pseudo-LRU) scheme. The main subunits of the MMU are presented below.
+6.2.1.1 Tree translation unit
+The Tree Translation Unit (TTU) translates a memory based
+bounded DFP-Tree, called BDFP Tree , located at the BDFP-Tree node
+mem
+list, into a disc (file)-based version of I/O-conscious dense prefix-tree,
+denoted as DP Tree . The BDFP-Tree construction procedure will be
+disc
+described in the Section 6.3.1. Initially, the tree translation unit searches the
+BDFP Tree to be translated in a depth-first manner, to generate a unique
+mem
+spatially aware node-Id for each BDFP-Tree node. Next, the TTU breaks the
+tree into blocks, where the size of each tree block is less than or equal to the
+size of the File Block (FB). Here, the tree block size is actually computed as
+the size of the equivalent I/O-conscious Dense Prefix-Tree (DP-Tree), for the
+same block. After that, each block is translated into an I/O-conscious DP-Tree
+structure, and saved into the secondary storage system as a file structure, by
+sequentially following the unique spatially aware node-Ids, so that each node-
+Id corresponds to a unique file position.
+
+210
+For a given transaction database D, the above node-Ids are unique
+for the overall nodes, such as the initial, and the subsequent nodes, the
+conditional BDFP-Tree that might be generated by the proposed RARM
+model; this is required to ensure a one-to-one correspondence between the
+node-Ids and file positions. Moreover, the generation of node-Ids and
+translation of the tree blocks into discs can be done in a single traversal of the
+tree so that we would not need to reserve extra space for the node-Ids in each
+BDFP-Tree-node. While saving this BDFP-Tree-node, the tree translation
+unit does not need to include the child pointers, because once saved, the
+Dense Pattern-Tree in Disc (DP Tree ) never searches in a top-down
+disc
+manner by the RARM model. However, the parent pointers are included
+because the model searches the DP Tree in a bottom-up fashion during the
+disc
+mining process. In the proposed RARM model, each memory-based BDFP-
+Tree/conditional BDFP-Tree, and subsequently, the translated disc-based
+dense prefix-tree (DP Tree ), are all associated with a unique tree-Id
+disc
+ T Id . At the end of the translation process, we save the node-Id ranges for
+each BDFP-Tree into the DTLT structure, so that at later stages of the mining
+process, we can easily identify the block ranges for a particular DP Tree
+disc
+saved in the file structure. Moreover, a complete header table and the
+associated node-links for the BDFP-Tree are pulled out, and translated into an
+ILT structure by the MMU. Both the DTLT and ILT structures are discussed
+in the next subsections. Figure 6.2 illustrates a pictorial representation of the
+tree translation process with the BDFP-Tree. Here, the tree is divided into two
+blocks, where each block size is less than the size of the FB. Next, each block
+is saved into a file structure as an I/O-conscious DP-Tree. Figure 6.2 shows
+that the node-link pointer for an item is pulled out and saved into the ILT
+structure. At the end, we also insert the node-Id ranges for this particular tree
+into the DTLT structure, to easily find the DP Tree node-Id ranges, in the
+disc
+later stages of the mining process.
+
+211
+root
+11
+1
+DTLT Root
+A :7
+A 11 :5 12 ...
+2 9 12 18
+A :4 A :1 A :6 A :1 ... ... ...
+33 23 22 33
+3 7 10 13 16 19 ...
+A 23 :3 A 45 :1 A 48 :1 A 53 :4 A 55 :2 A 55 :1 ... ...
+4 8 14 15 17 20 Node Range
+A 45 :3 A 56 :1 A 31 :2 A 35 :1 A 35 :1 A 48 :1 D T i r m ee e - n i s d ion in D D a is ta k
+5 6
+info
+A :2 A :1
+56 55 (a) (b)
+Tree Translation Unit
+sizeOf (Block) <= sizeOf (file block)
+sizeOf (Block) <= sizeOf (file block) 2
+1
+...A :5A :4A :3A :3A :2A :1 A :1A :1A :1A :1A :7A :6A :4A :2A :1A :2A :4A :2A :1A :2...
+11 33 23 45 56 55 45 56 23 48 12 22 53 31 35 55 53 31 35 55
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+(c)
+Figure 6.2 Translating a memory-based BDFP-Tree into a disc-based
+DP Tree
+disc
+Example 6.1: Figure 6.2 shows the steps involved in translating a
+memory-based BDFP-Tree into a disc-based I/O-conscious dense prefix-tree
+(DP Tree ). In Figure 6.2(a), the BDFP-Tree is chunked so that the size of
+disc
+each chunked tree is less than or equal to the FB size. After chunking, the
+nodes are numbered (in red colour) in the depth-first manner. According to
+the number of each node, they are arranged in a file-based data structure,
+called the DP Tree as shown in Figure 6.2(c), in order to save the
+disc
+DP Tree in the disc (Secondary memory). The knowledge of the node-Id
+disc
+ranges associated with each DP Tree is stored in the DTLT structure, in
+disc
+order to facilitate easy lookups of the blocks that constitute a particular
+DP Tree as a disc file, as shown in Figure 6.2(b).
+disc
+
+212
+6.2.1.2 Auxiliary unit
+This subunit manipulates the proposed BDFP-Tree data structures
+that are placed on the miscellaneous and FB portion of theB.M ; it is mainly
+used by some of the subunits of the MMU and the computation unit. For
+example, with the help of the auxiliary unit, the MTLT processing unit loads
+the header table for a particular memory-based BDFP-Tree, from the disc to
+the miscellaneous portion of theB.M . More details about the miscellaneous
+portion of the bounded memory are found in (Adnan & Alhajj 2011).
+6.2.1.3 DTLT processing unit
+The proposed DTLT is a Hilbert R-Tree (Kamel & Faloutsos 1994)
+based data structure, which stores the knowledge of the node-Id ranges
+associated with each DP-Tree, in order to facilitate easy lookups of the blocks
+that constitute a particular DP Tree as a disc file. Figure 6.2 (b) illustrates
+disc
+the DTLT structure during the tree translation phase. It gives an example of
+how the DTLT structure gets affected when the tree translation unit translates
+some of the BDFP-Tree from the memory to the I/O-conscious DP-Trees,
+which are all represented in a single file-based structure. At any stage of
+mining frequent closed dense patterns, the multiple BDFP-Trees might be
+available in the memory. The proposed RARM model may need to make
+room in the available memory space B.M , by translating some of the BDFP-
+Trees into disc-based I/O-conscious DP-Trees; this is realized in multiple
+blocks, where each block size is less than the size of the FB, in order to be
+accommodated in the FB at a later stage. Subsequently, the proposed mining
+model also inserts the block location data for a particular DP Tree into the
+disc
+DTLT structure. The DTLT processing unit does all sorts of manipulations on
+the DTLT structure. Moreover, it makes sure that the DTLT is always
+maintained using only a bounded portion of the main memoryM . It also
+keeps a hash table, as shown in Figure 6.1, associated with the DTLT
+
+213
+structure, to easily identify the nodes of the DTLT structure that are actually
+in the main memory, and those that are in a disc-based file (Secondary
+memory). If a node is not present in the hash table, this subunit (DTLT
+structure) assumes that the node is stored in a disc, and subsequently, loads
+the node into the memory and creates a corresponding entry in the hash table.
+However, before loading a node, it may need to store some of the existing
+nodes in memory, according to the pseudo-LRU algorithm, to make room for
+the new node. Whenever this unit loads a DTLT node from a disc to the
+memory, it follows the demand paging strategy. On the other hand, saving a
+node follows a pseudo-LRU scheme, where, if possible, it finds the least
+recently used node among nodes, that have the same hash table entry as the
+node-to-be-loaded. Otherwise, it finds the least recently used node from a
+different random hash table entry. For example, in the process of mining
+closed frequent dense patterns, some of the itemsets are eliminated, as they do
+not meet the threshold criteria. But still they reside in the hash table, which
+consumes extra space in the main memory. These unused itemsets can be
+eliminated from the main memory, using the pseudo-LRU algorithm. This
+pseudo-LRU strategy saves some of the computational overhead with a
+strongly enforced LRU scheme. Finally, the DTLT processing unit makes all
+the manipulations of the DTLT structure transparent to the computation unit.
+6.2.1.4 MTLT processing unit
+The proposed MTLT is a Hilbert R-Tree (Kamel & Faloutsos 1994)
+based structure, which keeps track of memory based density frequent pattern-
+Tree BDFP Tree that is currently present in the main memory. Each
+mem
+tree is associated with a unique tree-Id and looks like the DTLT structure; the
+MTLT structure uses the tree-Id as dimensionality information. The leaf node
+of the MTLT structure contains a pointer to the root node of the particular
+BDFP-Tree in memory, and also a file pointer to the header table, which if
+not used is saved on the disc. The proposed RARM model ensures that only a
+
+214
+limited number of header tables are actively present in memory at a given
+time. All other header tables that contain the node links of the memory based
+BDFP-Tree BDFP Tree , are saved on a single disc file by the MTLT
+mem
+processing unit. If any of these BDFP Tree needs to be traversed, the
+mem
+corresponding header table is loaded from the secondary memory to the
+miscellaneous portion of theB.M . Finally, the MTLT processing unit makes
+all the manipulations of the MTLT structure transparent to the computation
+unit.
+6.2.1.5 CLT processing unit
+The CLT structure stores the dense itemset count/frequency list of
+all the items in a particular Prefix-tree. This structure consulted during the
+collect counts and tree building phases of the mining task. The CLT
+processing unit provides a transparent manipulation to the CLT structure
+similar to the DTLT, MTLT, and ILT. A detailed discussion on the CLT
+structure is presented in the next section, along with the BDFP-Growth
+algorithm.
+6.2.1.6 ILT processing unit
+The proposed ILT structure is a Hilbert R-Tree (Kamel & Faloutsos
+1994) based structure, which stores the node-link pointers of the DP-Tree in
+BDFP Tree and DP Tree . The ILT structure facilitates the bottom-up
+mem disc
+traversal of the Prefix-tree and it is required in the recursive mining stage.
+Each ILT internal node contains dimensionality information, such as tree-Id-
+Range, item-Id-Range, and node-Id-Range; whereas, a leaf node holds the
+nodeIds of a particular item in a particular DP-Tree block, in addition to the
+tree-Id, item-Id, and node-Id-Range. The ILT processing unit does all the
+manipulation of the ILT structure, similar to the way, the DTLT processing
+unit manipulates the DTLT structure. A hash table is maintained to associate
+
+215
+an ILT node structure to either a memory node or a disc node. The demand
+paging scheme is followed for loading a node from the disc to the memory,
+and the pseudo-LRU scheme is followed while saving a node on a disc.
+Finally, the ILT processing unit makes all the data structure manipulation
+transparent to the computation unit. Figure 6.3 shows the ILT data structure.
+ILT Root
+...
+...
+... ... ...
+...
+... ...
+Tree-id, Item-id
+DB range
+Node-id-range
+Dimension info Data
+... 6 7 16 ...
+ItemLocationRawData.dat
+Figure 6.3 Illustration of the ILT data structure
+6.2.1.7 Bounded main memory
+The bounded main memory unit mentioned above stores and
+retrieves all the data structures required for the mining task as follows: 1) The
+BDFP-Tree nodes list will be constructed in the RARM unit, and it is stored
+in the bounded portion of the main memory BDFP Tree . 2) The RARM
+mem
+model uses the MTLT processing unit table to store the locations of the
+memory based BDFP-Tree blocks in its main memory. 3) The RARM model
+uses the DTLT processing unit table to store the locations of the disc based
+BDFP-Tree blocs in its secondary memory. 4) The RARM model uses the
+ILT processing unit table to find the location of the nodes of all trees (i.e.,
+BDFP Tree and DP Tree ). 5) The RARM model uses the CLT
+mem disc
+processing unit table to locate the count of a particular item present in both
+
+216
+the BDFP Tree and DP Tree . 6) The RARM model uses the FB to load
+mem disc
+blocks of the disc-based dense prefix tree.
+6.2.2 Secondary Storage Unit
+The RARM model realizes the secondary storage S to maintain the
+collection of file-based structures information. If at certain point of the
+RARM process, the MMU cannot accommodate the data structures in B.M,
+it translates the overflowing data structures into linear file-based
+structures. The detailed description of the actual tree translation process is
+presented in Section 6.3.
+6.2.3 RARM Unit
+The proposed RARM unit contains two phases: (i) Data pre-
+processing, and (ii) Representative association rule mining. In the data pre-
+processing phase, the DDE method extracts dense data from voluminous
+datasets. In the representative association rule mining phase, the algorithm
+BDFP-Tree is an efficient tree data structure and it is constructed with the
+help of a specialized memory management system which caters to the needs
+of the RARM model. The BDFP-Tree involves the construction of a density
+frequent pattern tree only in the allocated primary memory first. If at any
+point, the structure grows out of the allocated memory quota, it is forced to be
+partially saved on the secondary memory. The algorithm BDFP-Growth is an
+efficient density frequent patterns mining model, using only a bounded
+portion of the primary memory while optimizing the disc I/O in a spatially
+and temporally conscious way. This gives the opportunity to assign other
+parts of the main memory to other tasks, to run concurrently with the main
+mining task. The algorithms BDFP-Tree and BDFP-Growth are capable of
+mining representative association rules for a transactional database, regardless
+of its size and without relying on the underlying VMM. The process of the
+DDE method is further detailed as follows.
+
+217
+6.2.4 Data Pre-processing
+In this subsection, an efficient dense data preparation method
+called, DDE is presented. The proposed DDE method extracts dense data over
+voluminous transactional datasets, is based on the data transformation
+technique presented by Chu et al (2010). The following definition 6.4 is
+necessary to perform the extraction of dense itemsets from voluminous
+datasets.
+Definition 6.4: Let A A,A ,A, ,A be the set of d attributes
+1 2 3 d
+of the dataset, and S A A A A be the corresponding d -
+1 2 3 d
+dimensional data space. Any k -dimensional subspace of S is the space with the
+k -dimensions drawn from the d attributes, where k d. The cardinality of the
+subspace is defined as the number of dimensions forming this subspace.
+TID Data
+001 10, 22, 28, 44, 57
+B
+8
+002 20, 19, 6, 9, 27
+003 10, 25, 39, 72, 6 B 7
+004 20, 14, 49, 35, 27
+B
+6
+005 20, 19, 57, 54, 49
+006 10, 26, 24, 43, 44
+B
+5
+007 20, 42, 26, 79, 49 B
+4
+008 20, 15, 7, 19, 23
+009 10, 57, 25, 45, 22
+B
+3
+010 20, 12, 66, 27, 29 B
+2
+011 20, 13, 48, 69, 42
+B
+1
+012 10, 27, 21, 49, 53
+A A A A A A
+1 2 3 4 5 6
+(a) (b)
+Figure 6.4 Illustrations of data transformation techniques. (a) A five-
+dimensional example input dataset and (b) Illustration of
+data transformation into two dimensional dataset for the
+input dataset given in (a)
+
+218
+The DDE method prepares dense data from voluminous datasets by
+transforming each d -dimensional data point into a set of d one-dimensional
+units, corresponding to the intervals within the d -dimension it resides in.
+Figure 6.4 illustrates the data transformation. The grid structure is formed by
+partitioning the data space into a number of non-overlapping rectangular
+units. These rectangular units are derived by partitioning each attribute into 
+equal-length intervals (where is an input parameter) in such a way, that a
+unit in space is the intersection of one interval from each of the d
+attributes, and is the density parameter for the data transformation. Let us
+consider the projection of the data set in a k -dimensional subspace. A k -
+dimensional unit is defined as the intersection of one interval from each of the
+d attributes. In addition, the count value of a k -dimensional unit is defined
+as the number of data points in this unit. For illustration of Figure 6.5, let A
+ij
+denote the one-dimensional unit for the jth interval of the attribute A , where
+i
+1 i d and1 j .
+TID Data Transformed Data
+001 10, 22, 28, 44, 57 A A A A A
+11 23 33 45 56
+002 20, 19, 6, 9, 27 A A A A A
+12 22 31 41 53
+003 10, 25, 39, 72, 6 A A A A A
+11 23 34 48 51
+004 20, 14, 49, 35, 27 A A A A A
+12 22 35 44 53
+005 20, 19, 57, 54, 49 A A A A A
+12 22 36 46 55
+006 10, 26, 24, 43, 44 A A A A A
+11 23 33 45 55
+007 20, 42, 26, 79, 49 A A A A A
+12 25 33 48 55
+008 20, 15, 7, 19, 23 A A A A A
+12 22 31 42 53
+009 10, 57, 25, 45, 22 A A A A A
+11 26 33 45 56
+010 20, 12, 66, 27, 29 A A A A A
+12 22 37 43 53
+011 20, 13, 48, 69, 42 A A A A A
+12 22 35 47 55
+012 10, 27, 21, 49, 53 A A A A A
+11 23 33 45 56
+(a)
+Figure 6.5 (Continued)
+
+219
+TID Sorted Data TID Pruned Data
+001 A A A A A 001 A A A A A
+11 33 23 45 56 11 33 23 45 56
+002 A A A A A 002 A A A A
+12 22 53 31 41 12 22 53 31
+003 A A A A A 003 A A A
+11 23 48 34 51 11 23 48
+004 A A A A A 004 A A A A
+12 22 53 35 44 12 22 53 35
+005 A A A A A 005 A A A
+12 22 55 36 46 12 22 55
+006 A A A A A 006 A A A A A
+11 33 23 45 55 11 33 23 45 55
+007 A A A A A 007 A A A A
+12 33 55 48 25 12 33 55 48
+008 A A A A A 008 A A A A
+12 22 53 31 42 12 22 53 31
+009 A A A A A 009 A A A A
+11 33 45 56 26 11 33 45 56
+010 A A A A A 010 A A A
+12 22 53 37 43 12 22 53
+011 A A A A A 011 A A A A
+12 22 55 35 47 12 22 55 35
+012 A A A A A 012 A A A A A
+11 33 23 45 56 11 33 23 45 56
+(b) (c)
+Figure 6.5 Example of five-dimensional input dataset. (a) Illustration
+of transforming the dataset, (b) Illustration of sorting the
+transformed dataset in (a), and (c) Illustration of pruned
+dataset based on density parameter =1 of the sorted
+dataset in (b) for further inserting into the BDFP-Tree
+Example 6.2: Consider transforming the five-dimensional example
+data set in Figure 6.5(a). Suppose that each dimension has been normalized
+into [0, 80]. Consider is 8, and thus each interval is of length 80/8. In this
+manner, the data set is transformed, as shown in the rightmost column of
+Figure 6.5(a). Based on these units (raw data) in the grid shown in Figure
+6.5(b), the 2 dimensional units are discovered. Then these units are pruned
+based on the density parameter . Thus, the dense units are discovered, based
+on the density parameter =1 as illustrated in Figure 6.5(c). These dense
+units are given as input itemsets for the construction of the BDFP-Tree. The
+process of the BDFP-Tree and BDFP-Growth are further detailed in
+Section 6.3 and 6.4.
+
+220
+6.3 THE BDFP-TREE ALGORITHM
+In this subsection, an efficient tree data structure called, BDFP-
+Tree is presented. The algorithm BDFP-Tree is constructed with the help of a
+specialized memory management system which caters to the needs of the
+RARM model. During the tree building phase, involving all the itemsets for
+the construction of a FP-Tree, will be spatially and temporally inefficient
+(Han et al 2000). The number of branches is increased and the path sharing
+feature is less efficiently utilized for the construction of the FP-Tree. To
+overcome the problem of the vast divergence of the item set ranges, Chu et al
+(2010), presented a DFP-Tree data structure. The number of branches in the
+DFP-Tree is less compared to the FP-Tree, and the path sharing feature is still
+less efficiently utilized for the construction of the DFP-Tree. The proposed
+BDFP-Tree algorithm overcomes both temporal and spatial inefficiency
+during dense tree building phase.
+The expert (data miner) specifies a ratio B (zero to one) to
+designate in primary memory, the portion that will be assigned to store the
+data structures required for the mining task. Based on this ratio, the MMU of
+the model allocates a contiguous portion of the main memoryB.M . These
+data structures will be described in the sequel. The auxiliary data structures
+required for the mining tasks are stored in the miscellaneous portion of
+theB.M . Initially, the data miner also specifies what portion of the bounded
+main memory will be assigned to each of the data structures enumerated
+above. The proposed BDFP-Tree is based on the FP-Tree (Han et al 2000)
+and DFP-Tree (Chu et al 2010) structures for storing all the itemsets in the
+tree in an allocated portion of the main memory. The following definition 6.5
+is inevitable, to understand the proposed method.
+
+221
+Definition 6.5: The BDFP TREE D,M,B,S, , is an efficient
+bounded density frequent pattern tree model, that constructs the BDFP-Tree
+from the image transactional database D, by using only the allocated
+bounded portion of the main memory B.M , where M is the total main
+memory, B is the ratio of the bounded portion of M , and S is the total
+secondary storage available. Let be the input parameter for grid
+partitioning of the data space, and be the density parameter for DDE.
+Data Unit Count
+root
+A 7
+12
+11
+A 6 1
+22
+A :7
+A 5 A 11 :5 12
+11
+A 5 2 9 12 18
+33
+A 4
+A
+33
+:4 A
+23
+:1 A
+22
+:6 A
+33
+:1
+23
+A 45 4 3 7 10 13 16 19
+A 53 4 A 23 :3 A 45 :1 A 48 :1 A 53 :4 A 55 :2 A 55 :1
+A 55 4 4 8 14 15 17 20
+A 56 3 A 45 :3 A 56 :1 A 31 :2 A 35 :1 A 35 :1 A 48 :1
+A 31 2 5 6
+A 2 A :2 A :1
+35 56 55
+A 2
+48
+Figure 6.6 Illustration of the BDFP-Tree construction and chunking
+The construction of the BDFP-Tree involves the fetching of the
+first transaction from Figure 6.5(c). Then the BDFP-Tree algorithm creates
+five nodes for the five frequent items in the transaction (TID 001) to add the
+corresponding tree path under the root, as the root currently does not have any
+sub tree. The second transaction (TID 002) has the frequent items ordered
+asA ,A ,A ,A and it does not share the prefix path with any of the current
+12 22 53 31
+
+222
+sub-trees of the root. So a new branch starting with the child node A is added
+12
+to the root, and the remaining dense itemsets in the transaction are added to it.
+Similarly, while adding the sixth transaction (TID 006), which has the
+frequent itemset as A ,A ,A ,A ,A , the first 4 items share the prefix path
+11 33 23 45 55
+with the transaction TID 001 in the BDFP-Tree. The other transactions are
+added in a similar way. While adding the transactions, it is necessary to
+maintain the header table that links the BDFP-Tree to the first occurrence of
+each frequent item. Figure 6.6 shows the final chunked BDFP-Tree and its
+header table for the transactional database in Figure 6.5(c). Figure 6.7 shows
+the reorganized BDFP-Tree in the depth-first order to improve memory
+locality.
+root
+11
+1
+A 11 :5 A 12 :7
+2 9 12 18
+A :4 A :1 A :6 A :1
+33 23 22 33
+3 7 10 13 16 19
+A 23 :3 A 45 :1 A 48 :1 A 53 :4 A 55 :2 A 55 :1
+4 8 14 15 17 20
+A :3 A :1
+45 56 A 31 :2 A 35 :1 A 35 :1 A 48 :1
+5 6
+A :2 A :1
+56 55
+(a)
+sizeOf (Block 1 ) <= sizeOf (file block) sizeOf (Block 2 ) <= sizeOf (file block)
+...A11:5A33:4A23:3A45:3A56:2A55:1 A45:1A56:1A23:1A48:1A12:7A22:6A53:4A31:2A35:1A55:2A53:4A31:2A35:1A55:2...
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+(b)
+Figure 6.7 Reorganized BDFP-Tree in the depth-first order to improve
+memory locality. (a) Chunked BDFP-Tree, (b) Memory
+allocation
+The proposed algorithm builds in memory the initial BDFP-Tree
+from the raw data files. The transactions are read from the file one-by-one;
+
+223
+and they are added to the tree which is realized in the BDFP-nodes-list. The
+MMU manages the BDFP-nodes-list which keeps track of the free and
+already occupied nodes in the list. While constructing the BDFP-Tree inB.M ,
+this subunit may consult the tree translation unit of MMU, in order to
+translate part of the current tree into the secondary storage systemS ; this will
+free the memory space for the new BDFP-nodes corresponding to the
+transactions to be added next. After the translation process, the tree
+construction will resume using the BDFP-nodes, by assuming that no part of
+the tree is present in the main memory. It is important to mention that the
+effect of this tree translation process will lead to the situation as if the initial
+tree has been constructed as separate chunks of trees called dense prefix-trees
+(DP-Trees). Consequently, the complete set of truncated transactions of the
+database will be represented by these DP-Trees, and the mining result will not
+be affected.
+The proposed BDFP-Tree algorithm is tested with reputed synthetic
+transactional and real (medical image) datasets, and the results are compared
+with the FP-Tree (Han et al 2000), Apriori-TFP-Tree (Coenen et al 2004), and
+DFP-Tree (Chu et al 2010), three well-known tree construction techniques.
+However, the database will not be as compressed as the FP-Tree, Apriori-
+TFP-Tree and DFP-Tree, because multiple paths sharing the same prefix path
+may exist across different DP-Tree blocks. Fortunately, this process saves
+much of the computational overhead and compression is not sacrificed by a
+noticeable amount. For the data sets on which the experiments have been
+conducted, the extra space requirement by this DP-Tree construction
+approach was less than 5%. Algorithm 6.1 summarizes the proposed BDFP-
+Tree algorithm. As shows in the section on experiments, the BDFP-Tree
+algorithm is well-suited for the construction of the BDFP-Tree in the bounded
+portion of the main memory (B.M ).
+
+224
+Algorithm-6.1 The BDFP-Tree Algorithm
+Input : (Dense itemset), T Id (Initial tree-Id ).
+Output: T (Dense prefix tree-Id).
+n
+1. Procedure BDFP-Tree ,T Id 
+2. Check if availability B.M is true.
+3. Create the root of a BDFP-Tree, T , and label it as null 
+n
+4. for each set of transaction in do
+i
+5. if sizeOf(BDFP-Tree) less than sizeOf(FB)
+6. Let A denote the one-dimensional unit for the jth interval of the
+ij
+attributeA . Let the dense data itemset be A s , where A is the
+i ij i ij
+first element and s is the remaining dense data itemset.
+i
+7. Insert BDFP-Tree
+
+ A s ,T
+
+.
+ ij i n
+8. The function insert BDFP-Tree A s ,T is performed as follows.
+ ij i n
+9. if T has a child N such that N.dattr-name = A .dattr-name, then
+n ij
+10. Increment N s count by 1.
+11. else
+12. Create a new node N, with its count initialized to 1, its parent link
+linked to T , and its node-link linked to the nodes with the same
+n
+dattr-name via the node-link structure.
+13. if s is nonempty
+i
+14. Insert BDFP-Tree s,N recursively.
+i
+15. end if
+16. Each inserted node is linked to a header list of the frequent one
+item with that label.
+17. end if
+18. else
+19. Mark the block of the prefix tree corresponding to the tree-id T Id
+
+225
+20. lastTree i.
+21. break for
+22. end if
+23. end for
+24. Employ Tree Translation unit for converting the BDFP-Tree T into
+n
+Prefix tree block Prefix-Tree (T ).
+mem n
+25. Update Hilbert R-tree MTLT.
+26. The MMU decides whether the Prefix-Tree (T ) has to be
+mem n
+replaced by the LRU method from the main memory to the
+secondary memory based on the B.M availability.
+27. Update Hilbert R-Trees ILT and DTLT.
+28. end if
+29. end procedure
+6.4 THE BDFP-GROWTH ALGORITHM
+In this subsection, an efficient representative association rule
+mining algorithm called, BDFP-Growth is presented. The algorithm BDFP-
+Growth is based on the BDFP-Tree and the specialized memory management
+unit. The definition 6.6 describes the proposed BDFP-Growth algorithm that
+mines the representative association rules, using only the bounded portion of
+the primary memory.
+Definition 6.6: Let BDFP GROWTH M,B,S, ,s,c be the bounded density
+frequency pattern growth algorithm mines all mines all representative
+association rulesR, which meet the desired thresholds for supports,
+confidence c, and minimum support threshold for mining closed dense
+frequent patterns by using only a bounded portion of the main memoryB.M.
+
+226
+Algorithm 6.2 summarizes the BDFP-Growth algorithm. As shown
+in the section on experiments, the BDFP-Growth algorithm is well-suited for
+mining representative association rules in the bounded portion of the main
+memoryB.M.
+Algorithm-6.2 The BDFP-Growth Algorithm
+Input : T Id (Initial dense prefix tree-Id), Item Id (Itemset-Id),
+i
+ (Minimum support density threshold).
+Output: R (Set of representative association rules).
+1. Procedure BDFP-GROWTH tree Id ,T Id, 
+i
+2. Execute CDUCsFor T Id algorithm
+3. Execute ConBDFPTsFor T Id algorithm
+4. Execute CDFP tree Id , algorithm
+i
+5. for each frequent item i do
+6. if the tree with Id is tree Id exists then
+i
+7. Execute BDFP-GROWTH tree Id 
+i
+8. Update CLT, ILT, and DTLT
+9. end if
+10. end for
+11. Return R
+12. end procedure
+6.4.1 The CDUCsForT Id Algorithm
+In this research, an efficient dense unit count algorithm called,
+Collect Dense Unit Counts From T Id (CDUCsForT Id ) is presented. The
+algorithm CDUCsForT Id is collects the unit counts of all the dense
+
+227
+itemsets present in the BDFP Tree in the main memory, and the
+mem
+DP Tree blocks in the secondary memory, and updates these dense unit
+disc
+counts in the Hilbert R-Tree CLT structure.
+6.4.1.1 Collect dense unit counts from BDFP Tree
+mem
+This subunit collects the counts of items from the conditional dense
+pattern bases of a particular item, by following its node-links starting from the
+header table; this is actually how the count is collected in the BFP- Growth
+and FP-Growth. This subunit traverses the part of the current tree that is in
+memory, and collects the counts of items that occur in the conditional dense
+pattern bases. The CLT structure is updated after collecting the item counts of
+the current tree.
+6.4.1.2 Collect dense unit counts from DP Tree
+disc
+This subunit collects the counts of items from the conditional
+pattern bases of a particular item, by following its node-Ids which are
+preloaded from the ILT structure. The DP-Tree block corresponding to these
+node-Ids is also preloaded in the FB by consulting the DTLT structure. More
+specifically, blocks of the current DP-Tree on disc are loaded into the FB one-
+by-one. For each block, this subunit finds the node-Ids for a particular item,
+by consulting the ILT structure; then, it traverses the prefix path to collect the
+counts of items that happen in part of the DP-Tree block in the FB. After
+collecting the counts, the CLT structure is updated for the current tree, by
+aggregating the counts with the previous counts.
+Algorithm 6.3 describes the steps involved in the proposed
+CDUCsForT Id algorithm. The algorithm CDUCsFor T Id is well-suited
+for maintaining the unit counts of all the dense itemsets present in the
+
+228
+BDFP Tree in the main memory, and the DP Tree blocks in the
+mem disc
+secondary memory.
+Algorithm-6.3 The CDUCsFor T Id Algorithm
+Input : T Id (Initial dense prefix tree-Id).
+Output: Updated Hilbert R-Tree CLT.
+1. Procedure CDUCsFor T Id
+2. Consult Hilbert R-Tree MTLT to check whether T Id is present
+in memory.
+3. if the tree T Id exists in B.M then
+4. make T Id active.
+5. load Header table H if it is already not B.M.
+6. for each frequent dense unit i on H do
+7. Generate a unique tree id tree Id for i collect counts from the
+i
+conditional pattern bases of i by traversing the memory based
+BDFP-Tree for T Id following the node-link pointers starting
+fromH.
+8. Update Hilbert R-Tree CLT.
+9. end for
+10. end if
+11. Consult Hilbert R-Tree DTLT to identify blocks of the tree with
+Id T Id .
+12. for each block bof the prefix-tree corresponding to the tree,
+T Id do
+13. load this block b into FB.
+14. for each frequent dense unit iin ILT corresponding the to tree
+T Id do
+
+229
+15. Generate a unique tree id tree Id for i if not already generated
+i
+load the node-Ids of i from ILT to traverse the prefix-tree nodes
+in FB, and collect counts for the conditional pattern bases of i.
+16. Update Hilbert R-Tree CLT.
+17. end for
+18. end for
+19. end procedure
+6.4.2 The ConBDFPTsForT Id Algorithm
+In this research, an efficient conditional BDFP-Tree algorithm
+called, Conditional Bounded Density Frequent Pattern Tree from T Id
+(ConBDFPTsForT Id ) is presented. The algorithm ConBDFPTsForT Id
+is builds the conditional BDFP-Tree in the BDFP-node-list arrays, from the
+memory-based BDFP Tree blocks in the main memory, and the disc-
+mem
+based dense prefix tree DP Tree blocks in the secondary memory, and
+disc
+updates these dense unit counts in the Hilbert R-Tree CLT structure.
+6.4.2.1 Conditional bounded density frequent pattern tree
+fromBDFP Tree
+mem
+This subunit builds the conditional BDFP-Tree in the BDFP-node-
+list array from the memory-based BDFP-Tree BDFP Tree in a way
+mem
+similar to the one used by the BFP-Growth and FP-Growth for building the
+conditional BDFP-Tree. The ConBDFPTsFor T Id algorithm may need to
+make room for the new nodes by saving some of the existing trees or part of
+the current tree blocks; this is decided by the MMU after consulting MTLT.
+The MMU assumes that the tree with the lowest tree-Id is created first, and
+should be among the least recently used trees. Hence, the MMU will save
+
+230
+such trees into secondary storage system S . This process will continue until
+at least a predefined portion (usually 50% 100%) of the BDFP-node-list array
+is empty. Once we have enough free memory, this subunit may resume its
+conditional BDFP-Tree construction process.
+6.4.2.2 Conditional bounded density frequent pattern tree from
+DP Tree
+disc
+This subunit builds the conditional BDFP-Trees in BDFP-node-list
+array from the disc-based dense prefix-tree DP Tree . It consults the ILT to
+disc
+find the node-Ids present in a particular prefix-tree block, which has already
+been preloaded in the FB. It then follows the node-Ids to collect the pattern
+bases; that are added to the conditional BDFP-Tree. Again, in order to make
+room for new nodes, this subunit may save some memory-based BDFP-Trees
+on disc, using the pseudo-LRU strategy described earlier. The following
+example shows the construction of the conditional bounded density frequent
+pattern tree, from both the BDFP Tree and the DP Tree .
+mem disc
+Example 6.3: Figure 6.9 shows the steps involved in the
+construction of the ConBDFP-Tree from the chunked BDFP-Tree shown in
+Figure 6.8. The construction procedure of the ConBDFP-Tree is the same as
+that of the FP-Tree, except that x becomes the root node for x CFP Tree,
+and is assigned level 0, and each node is assigned a level
+level(n) = level(n parent)+1, where n is the node. Using the level
+information, we can easily trace the highest level prefix node between the
+itemsets. Note that item x is taken as a root node, because of the fact that x
+is contained in all itemsets of the x-linked list. The remaining nodes in the
+ConBDFP-Tree are added in the same manner as in the FP-Tree. The
+
+231
+ConBDFP-Tree, as shown in Figure 6.9, is constructed from the chunked
+BDFP-Tree in Figure 6.8. Consider a root node A in Figure 6.9(a),
+56
+according to the steps involved in Algorithm 6.3 for the construction of
+ConBDFP-Tree. The node A is made as the root and all other nodes
+56
+proceeding fromA in the chunked BDFP-Tree are added to the same node
+56
+one by one in the ConBDFP-Tree. The level of the root node A in the
+56
+ConBDFP-Tree is zero, and it is represented in blue colour. This procedure is
+used for the remaining branches of the ConBDFP-Tree. Similarly, all other
+nodes are added to the ConBDFP-Tree. If there are common elements in the
+same ConBDFP-Tree, then they are added together, and the count is
+incremented accordingly. The nodes A and A are shared in two paths of the
+33 11
+ConBDFP-Tree. Thus, they are fused together and the new item counts of
+nodes A and A are changed as 3. The new ConBDFP-Tree is shown on the
+33 11
+right side of Figure 6.9 (a). Similarly all other ConBDFP-Trees are
+constructed from the chunked BDFP-Tree, as shown in Figure 6.9.
+1
+A :5
+11
+9
+2
+A :4 A :1
+33 23
+3 7 10
+A :3 A :1 A :1
+23 45 48
+4 8
+A :3 A :1
+45 56
+5 6
+A :2 A :1
+56 55
+Figure 6.8 Chunked BDFP-Tree
+
+232
+A :3:0 A :3:0 A :1:0 A :4:0 A :4:0
+56 56 55 45 45
+A :1:1
+A 45 :2:1 A 45 :1:1 A 45 :3:1 45 A :1:1 A 33 :4:1
+A :3:1 33
+23
+A 23 :2:2 A 33 :1:2 A 33 :3:2 A 23 :1:2 A :4:2
+11
+A :1:2
+A :3:2 11
+A :3:3 33
+A 33 :2:3 A 11 :1:3 11 A 33 :1:3
+A :3:3
+23
+A 11 :2:4 A 23 :2:4 A 11 :1:4 A 11 :3:3
+(a) (b) (c)
+A :4:0 A :4:0
+23 23 A :1:0
+48
+A 33 :3:1 A 11 :1:1 A 11 :4:1 A 33 :4:0 A 23 :1:1
+A :3:2 A :3:2 A :4:1 A :1:2
+11 33 11 11
+(d) (e) (f)
+Figure 6.9 Illustration of ConBDFP-Trees for each linked list of the
+chunked BDFP-Tree in Figure 6.8
+Algorithm 6.4 summarizes the steps involved in the proposed
+ConBDFPTsFor T Id algorithm. The algorithm ConBDFPTsFor T Id is
+well-suited for allocating room for the new nodes, by saving some of the
+existing trees or part of the current tree blocks present in the BDFP Tree
+mem
+in the main memory, and the DP Tree blocks in the secondary memory.
+disc
+
+233
+Algorithm-6.4 The ConBDFPTsFor T Id Algorithm
+Input : T Id (Initial dense prefix tree-Id).
+Output: Updated Hilbert R-Tree CLT.
+1. Procedure ConDFPTsFor T Id
+2. Consult Hilbert R-Tree MTLT to check whether T Id is present in
+the memory.
+3. if the tree T Id exists in B.M then
+4. make T Id active
+5. load Header table H if it is already not B.M
+6. for each frequent dense unit i on H do
+7. Build the BDFP-Tree for tree Id from the conditional pattern
+i
+bases of i by traversing the memory-based BDFP-Tree of T Id
+following the node link pointers starting from H .
+7.1 After the tree building phase, the nodes of the tree having a
+count value less than the minimum threshold are eliminated
+from the tree.
+7.2 After the elimination phase, the MMU may decide to save some
+of the existing trees on disc.
+8. Update Hilbert R-Trees ILT and DTLT.
+9. if the tree with Id T Id does not exist in B.M anymore, then Mark
+the newly added blocks just saved on disc, corresponding to this
+partial tree.
+10. lastTree=i
+11. break
+12. end if
+13. end for
+14. end if
+15. Consult Hilbert R-Tree DTLT to identify blocks of the tree with
+Id T Id.
+
+234
+16. for each block b of the prefix-tree corresponding to the tree,
+T Id do
+17. load this block b into FB.
+18. for each frequent dense unit i in ILT corresponding to tree T Id
+do
+19. Build the BDFP-Tree for tree Id from the conditional pattern
+i
+bases of i by traversing the disc-based prefix tree of T Id in b
+following the node-Ids loaded from ILT .
+19.1 During the tree building phase, the MMU may decide to
+save some of the existing trees or parts of the current tree
+on disc.
+20. Update Hilbert R-Trees ILT and DTLT.
+21. end for
+22. end for
+23. for each marked block b of the prefix-tree corresponding to tree,
+T Id do
+24. State load this block binto the FB.
+25. for each frequent item i (i>lastTree) in ILT corresponding to the
+tree T Id do
+26. Build the BDFP-Tree for tree Id from the conditional pattern
+i
+bases of i by traversing the disc-based prefix-tree of T Id in b
+following the node-Ids loaded from ILT.
+27. Update Hilbert R-Trees ILT and DTLT.
+28. end for
+29. end for
+30. end procedure
+
+235
+6.5 THE CDFP ALGORITHM
+In this research, a new closed dense frequent pattern mining
+algorithm called, CDFP is presented. The algorithm Closed Density Frequent
+Pattern (CDFP) extracts the closed dense frequent itemsets based on the
+minimum support threshold . The CDFP algorithm performs two different
+operations. First, it finds the local closed dense frequent itemsets from the set
+of dense itemsets in each linked list of the ConBDFP-Tree. Second, the
+algorithm checks the locally found closed dense frequent itemsets that are
+closed over all the BDFP Tree and DP Tree . Note, that if the dense
+mem disc
+frequent itemset obtained is not a subset of any closed dense itemset, or a
+subset but with larger support, then the dense itemset is closed. The following
+definitions and lemmas are necessary to understand the proposed CDFP
+algorithm for mining closed dense frequent itemsets from the ConBDFP-Tree.
+Definition 6.7: If X is frequent and no superset of X is frequent,
+then X is denoted as a maximal dense itemset.
+Lemma 6.1: Let X I and T D. Let c X denote the
+it
+composition of the two mapping t i X i t X . Also, let c T i t T .
+ti
+Then, c and c are both Galois closure operators (Birkhoff, 1967) on
+it ti
+itemsets and sets of transactions, respectively.
+Definition 6.8: A closed itemset (Pasquier et al 1999) is defined as
+an itemset which has the property of being the same as its closure, i.e.,
+X c X . The minimal closed itemset containing an itemset Y is obtained
+it
+by applying the closure operator c to Y .
+it
+Theorem 6.2: If X is the highest level prefix node of the nodes Y and
+1
+Y of the Z -linked list in a ConBDFP-Tree, then the dense itemset X Z is
+2
+
+236
+the maximal dense itemset contained in both the dense itemsets Y and Y , and
+1 2
+the dense itemset i is the dense itemset represented by node i in the
+ConBDFP-Tree.
+Proof: Since Y and Y are the two nodes in the Z - linked list, the
+1 2
+itemsets represented by Y and Y contain the item Z . Again, as X is the
+1 2
+highest level prefix node of the nodes Y and Y , the itemsets represented by
+1 2
+Y and Y contain the itemset X Z , and Z is the only item contained in
+1 2
+both the itemsets of Y and Y , other than the items in itemset X . Hence,
+1 2
+itemset X Z is maximal.
+Corollary 6.1: If X is the highest level prefix node of the nodes
+ Y,Y , ,Y of the Z -linked list in a ConBDFP-Tree, then the dense
+1 2 n
+itemset X Z is the maximal dense itemset contained in all the dense
+itemsets represented by Y,Y , ,Y .
+1 2 n
+Lemma 6.2: If X and Y are two dense itemsets such that X Y,
+then supp X supp Y .
+Lemma 6.3: Let X and Y be two dense itemsets, and
+supp X =supp Y . If Y X , then Y is not closed.
+Proof: Since Y X , every transaction that contains X also
+contains Y , but the reverse may not be true. Again, since supp X supp Y ,
+every transaction that contains Y also contains X . Therefore, the transactions
+containing X and those containing Y are the same, and Y is not the maximal
+dense itemset. Hence, Y is not closed.
+
+237
+Example 6.4: Considering the ConBDFP-Tree shown in Figure 6.9
+presented in Section 6.4.2, the minimum support threshold equal 3. The
+initial assumption for the proposed CDFP algorithm is that the set of closed
+frequent dense itemsets is empty, i.e., CDFP . We start with the
+ConBDFP-Tree of the item with the minimum support threshold in the
+original transaction. In our example, we start with A ConBDFP-Tree, then
+56
+A ConBDFP-Tree and so on. We see that A A A A A and
+45 56 45 33 11 23
+ A A A A are the closed dense itemsets in theA ConBDFP-Tree with
+56 45 33 11 56
+support values of 2 and 3 respectively, but A A A A A is omitted,
+56 45 33 11 23
+since its support is below the minimum dense threshold 3. The itemset
+ A A A A is the only local frequent closed dense itemset, and is
+56 45 33 11
+included in the CDFP. Similarly, the A ConBDFP-Tree is omitted because
+55
+its minimum support value is 1. The itemsets A A A A and A A A 
+45 33 11 23 45 33 11
+are the local closed frequent dense itemsets from the A ConBDFP-Tree.
+45
+The itemset A A A is a subset of A A A A . But its support value
+45 33 11 56 45 33 11
+is 4. So, it is added to the CDFP. The itemset A A A A is not a subset
+45 33 11 23
+of any element in the CDFP, and it is included in the CDFP. Likewise, the
+local closed frequent dense itemset A A from the A ConBDFP-Tree are
+23 11 23
+included in the A ConBDFP-Tree. The itemsets from the A ConBDFP-
+56 33
+Tree and A ConBDFP-Tree are omitted, due to the same reasons mentioned
+48
+above. The total closed frequent dense itemsets is CDFP = A A A A ,
+56 45 33 11
+ A A A A , A A A , A A with the support values of 3, 3, 4, 4
+45 33 11 23 45 33 11 23 11
+respectively.
+Algorithm 6.5 summarizes the proposed CDFP algorithm. The
+algorithm CDFP is well-suited for finding closed dense frequent itemsets
+
+238
+present as BDFP Tree blocks in the main memory, and as DP Tree
+mem disc
+blocks in the secondary memory.
+Algorithm-6.5 The CDFP Algorithm
+Input : T Id (ConBDFP-Tree of dense unit i), (Minimum support
+threshold).
+Output: CDFP (The complete set of closed dense frequent patterns).
+1. Procedure CDFP (T Id, )
+2. CDFP 
+3. for each branch b in T Id do
+T Id
+i
+4. for each node n b do
+T Id T Id
+i i
+5. Let N be the set of all nodes in the branch except n .
+b T Id
+T Idi i
+
+6. if dense Unit n N is not a subset of any element in the
+T Id b
+i T Idi
+
+CDFP and support n , then include dense Unit
+T Id
+i
+
+n N in the CDFP.
+T Id b
+i T Idi
+7. end if
+8. do
+9. Let m be the highest level prefix node of some nodes in the branch
+b .
+T Id
+i
+
+10. if dense Unit m N is not a subset of any element in the
+T Id b
+i T Idi
+
+CDFP and support m , but with higher support than its
+T Id
+i
+enclosure, then
+
+11. Include dense Unit m N into the CDFP.
+T Id b
+i T Idi
+12. Until the highest level common prefix node of all nodes in b is
+T Id
+i
+obtained.
+
+239
+13. end for
+14. end for
+15. Return CDFP.
+16. end procedure
+6.6 MEDICAL IMAGE CLASSIFICATION
+In this research, a new medical image diagnosis algorithm called,
+AMIDE is presented. In the AMIDE algorithm, it is necessary to clarify
+some terms. We say that an image matches the set of representative
+association rules, if the image features satisfy the whole body of the
+representative association rules (decision rules). An image partially matches a
+rule, if the image features satisfy only part of the decision rule s body. An
+image does not match a rule, if the image features do not satisfy any part of
+the decision rule s body. The algorithm AMIDE is a new special classifier,
+that is able to return multiple keywords (classes) when processing a test
+image. The following definitions are required before detailing the AMIDE
+algorithm.
+Definition 6.9: A partial match occurs when the image features
+partially satisfy the body part of a representative association rule.
+Definition 6.10: A match occurs when the image features satisfy
+the body part of a representative association rule only.
+Condition 6.1: The AMIDE algorithm stores all itemsets (set of keywords) h
+belonging to the head of the decision rules (Representative association rules)
+in a data structure. An itemset h is returned by AMIDE in the suggested
+diagnosis, if the condition 6.1 stated in (6.1) is satisfied.
+
+240
+nM h 
+w (6.2)
+1 nM h nN h 
+where nM(h) is the number of matches of the itemsets h, and nN(h) is the
+number of non matches. The weight of the itemset is w , indicates the
+1
+strength by which an itemset belongs to the diagnosis. The higher the value of
+the weight w , shows the higher the confidence that h belongs to the
+1
+diagnosis of the image. A threshold of minimum weight 0 1 is
+employed to limit the weight of an itemset in the suggested diagnosis. If
+ 0, all the itemsets in that test image do not have even one match in the
+training representative association rules. Figure 6.10 shows the working
+principle of an AMIDE algorithm in condition 6.1. In this example, the values
+of (6.1) are: nM h 1 and nN h 2 for the itemset h Circum Benign .
+Therefore, if w 1 3 , the itemset h Circum Benign is returned by the
+1
+algorithm.
+Test Representative Association Rules
+ROIs Image Match
+24 0.5 24[0.5 - 0.7] 54[7.5 - 8.6] Circum Benign (0.2, 0.99)
+Features Not Match
+54 7.6 54[7.5 - 8.6] 73[25 - 27] Circum Benign (0.2, 0.99)
+Not Match
+73 23 73[25 - 27] Circum Benign (0.2, 0.99)
+Feature Vectors
+Figure 6.10 Example to show the calculation of AMIDE in Condition 6.1
+Condition 6.2: An itemset h is returned by AMIDE in the suggested
+diagnosis, if the condition 6.2 stated in (6.2) is satisfied
+nM h nP h 
+w (6.2)
+nM h nP h nN h 
+
+241
+where nP(h) is the number of partial matches of the itemset h. The weight of
+the itemset is w , indicates the strength that an itemset h belongs to the
+2
+diagnosis. A threshold 0 1 is employed to limit the minimal number
+of matches required to return an itemset in the suggested diagnosis. If 0,
+all the itemsets in that test image do not have even one match in the training
+representative association rules. Figure 6.11 shows the working principle of
+an AMIDE algorithm in condition 6.2. In this example, the values of (6.2)
+are: nM(h) 1,nP(h) 1, and nN(h) 1 for the itemset h Circum Benign .
+Therefore, if w 2 3 , the itemset h Circum Benign is returned by the
+2
+algorithm; otherwise, it is discarded.
+Test Representative Association Rules
+ROIs Image Match
+24 0.5 24[0.5 - 0.7] 54[7.5 - 8.6] Circum Benign (0.2, 0.99)
+Features Partial Match
+54 7.6 54[7.5 - 8.6] 73[25 - 27] Circum Benign (0.2, 0.99)
+Not Match
+73 23 73[25 - 27] Circum Benign (0.2, 0.99)
+Feature Vectors
+Figure 6.11 Example to show the calculation of AMIDE in Condition 6.2
+If Condition 6.1 is satisfied with the threshold weight of w ,
+1
+then the algorithm adds the diagnosis keyword K in h. If Condition 6.1 is not
+satisfied, then the algorithm AMIDE executes Condition 6.2 (see Figure
+6.11). If it is satisfied with threshold weight of w , then the algorithm adds
+2
+the diagnosis keyword K in h. Otherwise, the algorithm AMIDE does not
+add the diagnosis keyword K in h.
+Algorithm 6.6 summarizes the proposed AMIDE algorithm. As we
+show in the section of experiments, AMIDE is well-suited to generating
+suggestions for diagnoses. Although the approach presented here is applied to
+breast images, we describe the problem in a general way, in order to provide a
+common approach for other related fields. As we will show in the section on
+
+242
+experiments, the proposed method is well-suited to suggest diagnoses for
+medical images, enhancing and bringing more confidence to the diagnostic
+process. The proposed AMIDE algorithm is validated with medical images
+and compared with the existing Na ve Bayes (John & Langley 1995), and
+C4.5 (Quinlan 1993) classification algorithms, and IDEA (Ribeiro et al 2009)
+method. The classification accuracy of the proposed IMIDx framework tested
+and shows the higher values of sensitivity (up to 100%), accuracy (up to
+99.36%), specificity (up to 90%) and it also presents the smallest error rates:
+false positive (up to 10%) and false negative (0%) for the BI-RADS dataset.
+The results testify that the proposed AMIDE algorithm is well suited for the
+diagnosis of new medical image.
+Algorithm-6.6 AMIDE Algorithm
+Input : F (Feature vector of the test image), R(Representative association
+rules), (Threshold), (Threshold).
+Output : Set of Keywords K.
+1. Procedure AMIDE F,R, , 
+2. for each rule r R of the form body head do
+3. for each itemset h head do
+4. if F matches whole body then
+5. nM(h) 
+6. else if F matches part of the body then
+7. nP(h) 
+8. else
+9. nN(h) 
+10. end if
+11. end for
+12. end for
+13. for each rule r R of the form body head do
+14. for each itemset h head do
+
+243
+nM h 
+15. if w then
+1 nM h nN h 
+16. Add hinK.
+nM h nP h 
+17. else if w then
+2 nM h nP h nN h 
+18. Add hinK.
+19. else
+20. h K
+21. end if
+22. end for
+23. end for
+24. ReturnK.
+25. end procedure
+6.7 EXPERIMENTAL RESULTS
+6.7.1 Experiment on the RARM Model
+6.7.1.1 The RARM model configuration
+In this subsection, to study the performance of the proposed RARM
+model with Synthetic and medical image transactional datasets. We have
+conducted several types of experiments to test the effectiveness of the RARM
+model by changing the support, transaction size, dimension, and transaction
+length. The proposed RARM method compared with BFP-Growth (Adnan &
+Alhajj 2011), FP-Growth (Han et al 2000), and Apriori-TFP-Growth (Coenen
+et al 2004), three well-known association rule mining algorithms.
+The proposed memory model was configured four different ways to
+test the performance of the proposed RARM method with Synthetic and
+medical image transactional datasets. First, for the BFP-Growth algorithm,
+
+244
+the 65% (i.e., 2662 MB for a windows OS configuration) of the bounded
+main memory was allocated to the BFP-Nodes-list, 5% to FB, 27% to the data
+structures ILT, DTLT, MTLT, CLT, and their corresponding hash tables, and
+3% to the other miscellaneous data structures. Second, for the FP-Growth
+algorithm, the 75% (i.e., 3072 MB) of the bounded main memory was
+allocated to FP-Nodes-list, 5% to FB, 17% to the data structures ILT, DTLT,
+MTLT, CLT, and their corresponding hash tables, and 3% to the other
+miscellaneous data structures. Third, for the Apriori-TFP-Growth algorithm,
+the 80% (i.e., 3276 MB) of the bounded main memory was allocated to FP-
+Nodes-list, 5% to FB, 12% to the data structures ILT, DTLT, MTLT, CLT,
+and their corresponding hash tables, and 3% to the other miscellaneous data
+structures. While deciding on the fractions of memory to be assigned to
+different data structures, attention was given so that the data structures that
+need most of the memory get the larger fraction of memory. The proposed
+RARM model, undoubtedly, for all three BFP, FP, and Apriori-TFP -Nodes-
+list needs the most memory; so it gets around 65% to 80% of the whole
+available quota of the primary memory. To avoid frequent page faults for the
+proposed MMU, around 3% of the memory was assigned to each of the
+Hilbert R-Tree-based structures. The exact values of these parameters should
+be guided by the data analyst, and the performance of the RARM model may
+vary based on different parameter values. However, the above chosen
+parameters seemed to work reasonably well for the proposed experimental
+setup, and a slight variation from the above specified values did not appear to
+make a great impact on the running time, if the majority of the memory is
+assigned to the BFP, FP, and Apriori-TFP-Nodes-list. Finally, for the BDFP-
+Growth algorithm, the 50% (i.e., 2048 MB) of the bounded main memory was
+allocated to BDFP-Nodes-list, 10% to FB, 35% to the data structures ILT,
+DTLT, MTLT, CLT, and their corresponding hash tables, and 5% to the other
+miscellaneous data structures.
+
+245
+6.7.1.2 The performance of the RARM model with Synthetic dataset
+The proposed RARM model aims to test the Synthetic dataset
+(SynD) of 10 million transactions, 100K the dimension, average transaction
+length was 100, and the total size of the transaction was 4.53 GB. The detail
+of the synthetic transactional datasets is discussed in Chapter 3. First, we
+apply DDE method on the SynD dataset to extract dense itemsets. The
+extracted dense itemses support the RARM model for mining representative
+association rule. Second, the performance of the BDFP-Growth is presented,
+and compared to the BFP-Growth, FP-Growth, and Apriori-TFP-Growth
+algorithms with the SynD dataset. The algorithm BDFP-Growth uses 2048
+MB of the bounded main memory to store its data structures, and in case of
+overflow, maintains them in the secondary storage system. On the other
+hand, BFP-Growth, FP-Growth, and Apriori-TFP-Growth algorithms are
+free to exhaust the total available 2.6 to 4-GB main memory, and Virtual
+Memory (VM) was configured to use 4 GB of disc space for swapping
+purposes. Again, the leverage is given to the BFP-Growth, FP-Growth, and
+Apriori-TFP-Growth algorithms, as it is allowed to use more main memory
+than the BDFP-Growth algorithm. Figure 6.12 and 6.13 present the time
+requirements, and memory usage of all four approaches against varying
+support thresholds in the range of 5% 10%. For the support threshold of
+10%, all approaches are able to mine database SynD, using less than 2048
+MB of the main memory used for the proposed BDFP-Growth; hence, their
+performance on the mining task is comparable. At a support threshold of
+9%, the BFP-Growth is not able to mine, using the bounded main memory
+of 2662 MB, and it starts using the secondary storage. Similarly, the
+support threshold of 9%, both the FP-Growth and Apriori-TFP-Growth are
+not able to mine, using the bounded main memory of 3072 MB to 3276
+MB, and these algorithms start using the secondary storage. On the other
+hand, the BDFP-Growth is able to mine using the available main memory
+
+246
+of 2048 MB. So, the BDFP-Growth performs a little better than the BFP-
+Growth and better than the FP-Growth and Apriori-TFP-Growth. For the
+support threshold of 7.5% 8%, the data structures used by the BDFP-
+Growth spill out of the main memory portion of VM. This can be easily
+verified by considering Figure 6.13, which depicts that even the initial
+DFP-Tree is larger than 4 GB in this case. As the BFP-Growth, FP-Growth
+and Apriori-TFP-Growth suffer from poor locality (both spatial and
+temporal), in this case, the performance of the BFP-Growth, FP-Growth
+and Apriori-TFP-Growth are significantly worse than that of the BDFP-
+Growth, mainly because the latter optimizes the spatial and temporal
+locality of the I/O access. Figure 6.12 shows the improvements of up to 23-
+fold have been reported. Moreover, the FP-Growth and Apriori-TFP-
+Growth failed, and BFP-Growth had little struggle to mine the SynD
+dataset for the support threshold of less than 7.5%. This can be explained
+using Figure 6.13, which shows that at a support threshold of 7%, the size
+of the initial DFP-Tree is greater than 7 GB. But in the 64-bit Windows
+8.1, the process memory limit is 7 GB. So, the FP-Growth, Apriori-TFP-
+Growth failed, and the BFP-Growth failed to continue, as its memory
+usage exceeded the process memory limit. However, the BDFP-Growth
+was able to mine the SynD dataset.
+Figure 6.13 show that BDFP-Growth mines the database even
+when the initial BDFP-Tree size is 8 GB (at support threshold 5%). Out of
+this 8 GB, the BDFP-Growth translated almost 80% of the tree (equivalent to
+7.75 GB) into the secondary storage, as depicted by the solid orange line. The
+performance of the proposed BDFP-Growth approach was also compared to
+that of the FP-Growth, Apriori-TFP-Growth, and BFP-Growth by varying
+the number of transactions to be mined from the SynD dataset. Here, a
+constant support threshold of 5% is used for the mining task. The timing chart
+
+247
+of the mining algorithms is demonstrated in Figure 6.12, and the
+corresponding memory usage is shown in Figure 6.13.
+Synthetic D ataset(SynD)
+10000
+FP-Growth
+Apriori-TFP-Growth
+BFP-Growth
+BDFP-Grwoth
+) 1000
+s
+e
+t
+u
+n
+iM
+(
+e
+n
+iM 100
+o
+t
+e
+m
+iT
+10
+1
+2 4 6 8 10 12 14
+Support (%)
+Figure 6.12 Time to mine the representative association rules with SynD
+transactional dataset at various support thresholds
+If a relatively small number of transactions are mined, all four approaches
+behave in a similar fashion and are able to mine using less than 2048 MB of
+main memory. When the added transactions are over 2 million, the BFP-
+Growth starts using the secondary storage to save the translated I/O-conscious
+prefix-trees. The timing chart is observed for the BDFP-Growth algorithm
+performs better than FP-Growth, Apriori-TFP-Growth, and BFP-Growth.
+The performances for the FP-Growth, Apriori-TFP-Growth, and BFP-
+Growth degrade severely when we try to mine 5 million or more transactions
+from SynD dataset because size of the initial FP-tree, Apriori-TFP-Tree, and
+BFP-Tree would exceed the available main memory. The algorithms FP-
+
+248
+Growth and Apriori-TFP-Growth failed, and BFP-Growth had little
+struggle to mine more than 6 million transactions from SynD dataset as its
+memory requirement in this scenario is more than that the process memory
+limit of 8 GB. The proposed BDFP-Growth algorithm is able to mine the
+dataset as its main memory requirement is bounded to 2048 MB. The
+proposed RARM model has highest observable improvement in this case is
+more than 16-fold for mining 6 million transactions.
+Synthetic Dataset(SynD)
+8000
+)
+h
+7000 tw
+) o
+D r
+n G
+6000 y S - P
+( F
+)B e
+ze
+D
+B
+M (
+e g a s U
+y r o m
+e M
+3
+4
+5
+0
+0
+0
+0
+0
+0
+0
+0
+0 iS
+e e r T - P
+F D B
+la itin
+z iS
+e e r T
+d e ta ls
+n a r T
+y r o m e
+M la c
+is y h P
+( y
+r o m e M
+y r a d
+n u o B
+2000 I
+1000
+0
+2 3 4 5 6 7 8 9 10 11 12
+Support (%)
+Figure 6.13 Memory usages for mining representative association rules
+with SynD transactional dataset at various support
+thresholds
+6.7.2 The Classification Accuracy of the IMIDx Framework
+6.7.2.1 The IMIDx training phase
+The datasets 3732 (3631 abnormal and 101 normal) cases taken
+from 93 (76 abnormal and 17 normal) mini-MIAS, 316 (299 abnormal and 17
+normal) BI-RADS, and 3323 (3256 abnormal and 67 normal) Client used for
+
+249
+the training of the proposed IMIDx framework. The detail of the training
+datasets and performance measures are discussed in Chapter 3.
+Figure 3.1 shows the input and output of each step of Algorithm 3.1
+as discussed in Chapter 3. In step 1, the training mammogram images are
+submitted to the RACMLSF method. The proposed RACMLSF method
+identifies the area of interest, based on the LSM and SRG algorithm. Figure
+6.14 shows the AOI results of the proposed RACMLSF method with
+a
+training image. First, the RACMLSF method applied to the Client image with
+two different initializations of the contour and the constants c c ,c . Figure
+1 2
+6.14 (b) shows one of the two initial contours (blue contour). In this contour
+initialization, the initial contour encloses inside of the area of interest (Figure
+6.14(b)). The proposed method identifies the breast profile contour with the
+fixed parameters 1.0, and the time step t 0.1.
+(a) (b) (c)
+Figure 6.14 Area of interest extraction of the proposed RACMLSF
+method with training mammogram image. (a) Input image,
+(b) Initial contour image, and (c) Result of area of interest
+image from the proposed RACMLSF method
+The standard deviation of the Gaussian function parameter is set
+to 5. The parameter v is set to 0.001 2552 as a default value for most of the
+
+250
+mammogram images with an intensity range of [0, 255]. Once the breast
+profile contour is identified, the proposed RACMLSF method segments the
+pectoral muscle presents in the breast profile contour image using SRG
+algorithm. The threshold value T=30 used for segment the pectoral muscle by
+the SRG algorithm. Once the pectoral muscles boundary is identified, the
+proposed RACMLSF method removes the pectoral muscle present in the
+breast profile contour image. Finally, the AOI image is identified by
+a
+removing pectoral muscles present in the breast profile contour shown in
+Figure 6.14 (c). The extracted AOI image supports the identification of
+a
+the ROIs in the medical image. The detail of the RACMLSF method has been
+discussed in Chapter 4.
+In step 2, the extracted training AOI images are submitted to
+a
+the image segmentation method. The proposed OrPMEDe and EACMLSF
+algorithms identify the region of interests, based on the OPM and LSM. For
+the detection of region edges in the AOI image, first the algorithm
+e
+OrPMEDe is applied to the Client AOI image for the extraction of orthogonal
+feature components s. The algorithm OrPMEDe extracts 9 orthogonal
+ij
+feature components for each (3 3) sub-block of AOI image. Figure 4.1
+ij
+shows the pictorial representation of each (3 3) sub-block that contains one
+DC energy coefficiency, and the others are 8 AC edge coefficients and texture
+coefficients. Second, the algorithm OrPMEDe conducts a Nair test (Bishop &
+Nair 1939) in the orthogonal feature components as to whether the variations
+due to the set of polynomials source are homogeneous. Finally, the
+L
+algorithm OrPMEDe conducts the F-test with the given level of significance
+as the estimated F-distribution value 1 and degrees of freedom (Fisher &
+e
+
+251
+Yates 1963). The test is positive if the estimated F-value is greater than the
+value tabulated in the F-distribution table, at a given level of significance with
+1: degrees of freedom. The threshold value for detecting region edges
+e
+ in the AOI image with maximizing SNR case is T=33. Figure 6.15
+e
+shows the region edge result of the proposed OrPMEDe algorithm with
+e
+a training AOI image. The detected region edge image supports the
+e
+identification of the ROIs in the medical image. The detail of the OrPMEDe
+algorithm has been discussed in Chapter 4.
+(a) (b) (c)
+Figure 6.15 Region edges identification of the proposed OrPMEDe
+algorithm using maximization of the SNR criteria with (3 3)
+operators with training mammogram image. (a) Original
+image, (b) Area of interest image, and (c) Result of region
+edge image from the proposed OrPMEDe algorithm
+For the identification of region objects , the proposed
+o
+EACMLSF algorithm has been applied to the AOI images. The
+a
+algorithm EACMLSF is employed to identify the region objects based on the
+OPM and LSM. An edge based distance regularization level set formulations
+(i.e., edge field x and LSM ) are employed in the EACMLSF
+e
+
+252
+algorithm to detect the region of interests in the AOI image. The proposed
+EACMLSF algorithm identifies the ROIs with the fixed parameters 1.0,
+and the time step t 0.1.
+(a) (b) (c)
+(d) (e)
+Figure 6.16 Region of interests identification of the proposed
+EACMLSF algorithm with training mammogram image. (a)
+Original image, (b) Doctor s delineation, (c) Area of interest
+image, (d) Initial contour image, and (e) Result of ROIs
+image from the proposed EACMLSF algorithm
+Figure 6.16 shows the region object results of the proposed EACMLSF
+algorithm with a training AOI image. The algorithm EACMLSF is applied to
+the training AOI image with two different initializations of the contour and
+
+253
+the constants c c ,c . Figure 6.16 (d and e) shows one of the two initial
+1 2
+contours (blue contour) and the corresponding EACMLSF result (red
+contour). In this contour initialization, the initial contour encloses inside of
+the area of interest (Figure 6.16 (d)). The proposed method identifies the
+breast profile contour with the fixed parameters 1.0, and the time step
+ t 0.1. Figure 6.16 (e) shows the region objects image is identified by the
+proposed EACMLSF algorithm. The identified region objects image
+o
+supports the extraction of visual texture features for the classification of the
+medical image. The detail of the EACMLSF algorithm has been discussed in
+Chapter 4.
+In step 3, the training ROIs images are submitted to the
+o
+VS3TFe fusion design method. The proposed VS3TFe fusion design method
+extracts a total of 1037 texture features, based on the OrPTFe, S3OrPTFe,
+BDOrPTFe, and G2LCPTFe feature extraction techniques. Table 5.1 shows
+the VS3TFe fusion design method texture feature vectors and their positions
+(i.e., 1-1037). The extracted 1037-dimensional texture features from the ROIs
+images in the VS3TFe fusion method, are submitted to the feature selection
+and discretization algorithm. The detail of the VS3TFe fusion design method
+has been discussed in Chapter 5.
+In step 4, the extracted 1037-dimensional feature vectors and the
+class labels of the training images are submitted to the proposed NANO
+algorithm. The input parameter MRPerInt=9 which is the tuning parameter
+is set by the user, and the remaining input parameters 0 1 ,
+Trmin Trmin
+ and are automatically computed by the NANO algorithm. The
+Tr Tr
+algorithm NANO automatically selects the 114 features as the most relevant
+ones, obtaining a reduction of 89% in the feature vector size. Since the
+number of inconsistencies of the features is the factor that contributes more to
+
+254
+disturb the learning algorithm, discarding the most inconsistent attributes
+contributes to improve the accuracy and speed up the mining and learning
+algorithms.
+We measure the effectiveness of NANO algorithm in the task of
+feature selection. For comparison of the proposed algorithm, we also apply
+the existing ReliefF (Robnic-Sikonja & Kononenko 2003), StARMiner
+(Ribeiro et al 2009), and PreSAGe (Ribeiro et al 2008), well-known feature
+selection algorithms. First, ReliefF, a well-known feature selection algorithm
+returns 412 most relevant features, obtaining a reduction of 60.25% in the
+feature vector size. The selected features by ReliefF were also taken to
+compose a feature vector. Second, StARMiner, a well-known feature
+selection algorithm in the image communities, returns 311 most relevant
+features, obtaining a reduction of 70% in the feature vector size. The selected
+features by StARMiner were also taken to compose a feature vector. Finally,
+the PreSAGe feature selection algorithm uses the following input parameters
+such as minperint=9, mintofuse=0.85, and valreduct=17%, which are
+the tuning parameters set by the user. The PreSAGe algorithm returns 176
+features as the most relevant ones, obtaining a reduction of 83% in the feature
+vector size. The selected features by PreSAGe were also taken to compose a
+feature vector.
+To build the precision versus recall graphs (Baeza-Yates &
+Ribeiro-Neto 1999), we consider five cases of feature vectors to represent the
+images: a) using 1037 all features, b) using the 114 features selected by
+NANO, c) using the 176 features selected by PreSAGe, d) using the 311
+features selected by StARMiner, and e) using the 412 features selected by
+ReliefF. Similarity queries are executed and the P&R graphs are constructed.
+Figure 6.17 shows the P&R graph obtained with the proposed technique. The
+P&R graph shows that, even with a reduction of 89% of the feature vector
+
+255
+size, the precision values are maintained. Moreover, NANO reaches higher
+values of precision than the ReliefF, StARMiner, and PreSAGe with regard to
+time consumption; Relief took 235.8s to select the features, and NANO took
+137.6s (41.65% less time), StARMiner took 189.3s to select the features and
+NANO took 137.6s (27.32% less time), and PreSAGe took 123.7s to select
+the features and NANO took 137.6s (10.11% more time). This represents a
+significant difference for larger datasets. The algorithm NANO executes each
+feature only once, and selects 114 features automatically. The detail of the
+NANO algorithm has been discussed in Chapter 5.
+IMIDx Training Dataset
+1.00
+0.95
+)
+)% ( n o is ic e r P 0 0 0 0 0
+0
+. . . . .
+.
+6 7 7 8 8
+9
+5 0 5 0 5
+0
+s
+e
+r u ta e F 7 3 0 1 ( s e r u ta e F llA ) s e r u ta e F 4 1 1 ( O N A N ) s e r u ta e F 6 7 1 ( e G A S e r P
+)
+s e r u ta e F 1 1 3 ( r e n iM R A tS ) s e r u ta e F 2 1 4 ( F fe ile R
+0.60
+0.55
+0.50
+0.0 0.2 0.4 0.6 0.8 1.0
+Recall (%)
+Figure 6.17 Precision and recall curves for the 3732 training image
+dataset using the 1037 all features, 412 feature selected by
+ReliefF (Robnic-Sikonja & Kononenko 2003), 311 feature
+selected by StARMiner (Ribeiro et al 2009), 176 feature
+selected by PreSAGe (Ribeiro et al 2008), and 114 feature
+selected by the proposed NANO feature selection algorithms
+In step 5, the keywords of the training images and the processed
+feature vectors are used to build the transaction representation of the images.
+
+256
+Figure 6.18 shows the generation of the transaction representation of the
+training image.
+IMG1 2[0.9 17.9] 4[48.75 52] Calci Benign
+Figure 6.18 Transaction representation of the training image
+The above image transaction indicates that the image one have 2nd
+and 4th features (a measure of OrPTFe feature vectors) value in the closed
+interval [0.9 17.9] and [48.75 90.6] tend to be image of Calci Benign. The
+detail of the transaction representation technique has been discussed in
+Chapter 4.
+In step 6, the transaction representations of all the images in the
+training sets are submitted to the I2RMC method. The proposed RARM model
+aims to mine the representative association rule on training image
+transactions. The total of 3732 image transactions, 1K the dimension,
+transaction length was 114, and the total size of transaction was 6 MB used
+for the mining representative association rules. First, we apply DDE method
+on the training image transaction to extract dense itemsets. The extracted
+dense itemses support the RARM model for mining representative association
+rules. Second, the value of minimum confidence was set to 98% and the value
+of minimum support was set to 20%. This procedure generated 25, 999 rules,
+in order to know how much the NANO feature selection and discretization
+reduces the number of rules, we applied the BFP-Growth algorithm using the
+same configuration to the full training dataset, employing all the original 1037
+features. The number of rules generated was 4596795, representing an
+increase of around 17680% in the number of rules generated by BFP-Growth
+algorithm. Most of the generated rules were redundant and they did not bring
+new knowledge. Thus, the NANO and DDE procedures proved to be the
+
+257
+critical approaches in reducing the number of redundant rules and the
+complexity of the subsequent steps of the IMIDx method. An example of the
+representative association rule mined is
+7[89.3 92.6] Mass Malignant (0.8, 0.99)
+This rule indicates that images having the 7th feature value
+(a measure of OrPTFe feature vector) in the closed interval [89.3 92.6] tend
+to be images of Mass Malignant. The values 0.8 and 0.99, respectively, indicate
+the support and confidence values of the rule. Table 6.1 summarizes the
+representative association rules.
+The IMIDx Training Intemsets
+1000
+FP-Growth
+900
+Apriori-TFP-Growth
+800 BFP-Growth
+BDFP-Grwoth
+) s 700
+d
+n
+o
+c 600
+e
+S
+(
+e 500
+n
+iM
+o 400
+t
+e
+m
+300
+iT
+200
+100
+1 2 3 4 5 6 7 8 9 10
+Support (%)
+Figure 6.19 Time to mine the representative association rules with
+training 3732 transactional dataset at various support
+thresholds
+
+258
+The IMIDx Tra ining Itemsets
+5000
+4000
+) s te
+s m
+) h tw
+o
+r
+e G
+tI
+g
+-
+P
+n F
+)B in D
+M (
+e g a s U
+3000 ia r T
+( e z iS
+e z iS
+e e r T y r o m e
+B ( y
+r o m e M
+y
+r o m
+e M
+2000
+e
+e r T
+la itin
+d
+e ta ls
+n a r T
+M
+la c
+is y h P
+y r a d
+n u o B
+I
+1000
+0
+2 3 4 5 6 7 8 9 10
+Support (%)
+Figure 6.20 Memory usages for mining representative association rules
+with training 3732 transactional dataset at various support
+thresholds
+Table 6.1 Representative association rules from RARM method
+Rule
+Representative Association Rules
+Number
+r 2[0.9 17.9] 4[48.75 52] Calci Benign (0.8, 0.99)
+1
+r 2[35.2 38.7] 4[63.7 65.5] 7[89.3 92.6] Mass Malignant (0.8, 0.99)
+2
+r 2[19.5 23.9] 4[52.1 53.7] 7[83.6 86.4] Circum Benign (0.8, 0.99)
+3
+r 2[25.9 27.3] 4[71.6 73.6] 7[97.3 99.8] Ductal Malignant (0.8, 0.99)
+4
+r 2[29.3 33.7] 4[65.6 69.5] 7[93.6 95.3] Mass Malignant (0.8, .99)
+5
+The performance of the BDFP-Growth is compared to the BFP-
+Growth, FP-Growth, and Apriori-TFP-Growth algorithms with the training
+dense itemsets. The proposed BDFP-Growth algorithm uses 2048 MB of
+
+259
+the bounded main memory to store its data structures. The algorithm BDFP-
+Growth is able to mine the representative association rules on dense itemsets
+as its main memory requirement is bounded to 2048 MB. The DDE and
+RARM method are well-suited for mining representative association rules
+presents as BDFP Tree blocks in the main memory, and as DP Tree
+mem disc
+blocks in secondary memory. The extracted representative association rules
+are useful for the classification of medical images. Figure 6.19 and 6.20
+shows the time and memory usages for mining the representative association
+rules with training 3732 transactional dataset at various support thresholds.
+The detail of the DDE and RARM model has discussed in Section
+6.2. The results testify that the proposed RACMLSF method, OrPMEDe
+algorithm, EACMLSF algorithm, VS3TFe fusion method, NANO algorithm,
+and RARM framework are well suited in favor of mining representative
+association rule for the diagnosis of a new image.
+6.7.2.2 The IMIDx test phase
+The datasets 1839 (1788 abnormal and 51 normal) cases taken from
+47 (the 38 abnormal and the 9 normal) mini-MIAS, 156 (147 abnormal and 9
+normal) BI-RADS, and 1636 (1603 abnormal and 33 normal) Client used to
+test the proposed IMIDx framework. The detail of the test datasets and
+performance measures are discussed in Chapter 3.
+In step 7, the test image is submitted to the image pre-processing
+method. The proposed RACMLSF method identifies the area of interest in the
+test image based on the LSM, and the SRG algorithms. The extracted AOI
+image is submitted to the image segmentation method. The proposed
+OrPMEDe and EACMLSF algorithms identify the ROIs based on OPM and
+LSM techniques (step 8). In step 10, a total of 1037 texture features (based on
+
+260
+the VS3TFe fusion design method) are extracted from the test ROIs image
+(step 9) and submitted to the AMIDE algorithm, which uses the representative
+association rules generated by the BDFP-Tree and BDFP-Growth algorithms
+(step 6), and suggests combinations of keywords to compose the diagnosis of
+a test image. The proposed IMIDx framework compared using the Na ve
+Bayes (John & Langley 1995), and C4.5 (Quinlan 1993) classification
+algorithms, and IDEA (Ribeiro et al 2009) method. Table 6.2 shows the
+classification accuracy of the proposed IMIDx framework with mini-MIAS
+dataset. Table 6.3 shows the classification accuracy of the proposed IMIDx
+framework with BI-RADS dataset. Table 6.4 shows the classification
+accuracy of the proposed IMIDx framework with Client dataset. The
+classification accuracy of the proposed IMIDx framework tested and shows
+the higher values of sensitivity (up to 99.75%), accuracy (up to 99.39%),
+specificity (up to 84.62%) and it also presents the smallest error rates: false
+positive (up to 15.38%) and false negative (up to 0.25%) for the Client
+dataset. The experimental result shows all the three mammogram image
+datasets, the proposed IMIDx framework supports the classification of
+medical images, and produces better diagnosis accuracy. Figure 6.21 shows
+the classification accuracy of the proposed IMIDx framework with mini-
+MIAS, BI-RADS and Client datasets. The results testify that the proposed
+RACMLSF method, OrPMEDe algorithm, EACMLSF algorithm, VS3TFe
+fusion method, NANO algorithm, RARM model and AMIDE algorithm
+support the IMIDx framework for the diagnosis of a new medical image. The
+proposed IMIDx method brings more confidence to the diagnosing process
+and improves the accuracy of the overall diagnosis process.
+
+261
+Table 6.2 The classification accuracy (percentage) of the proposed
+IMIDx framework with 47 mini-MIAS dataset, compared
+using the Na ve Bayes (John & Langley 1995) and C4.5
+(Quinlan 1993) classification algorithms, and IDEA (Ribeiro
+et al 2009) method.
+Measurements Na ve Bayes C4.5 IDEA Method IMIDx Method
+Accuracy 91.49 93.62 95.74 97.87
+Sensitivity 94.44 94.59 97.3 97.37
+Specificity 81.82 90 90 100
+False positive rate 18.18 10 10 0
+False negative rate 5.56 5.41 0.27 2.63
+Table 6.3 The classification accuracy (percentage) of the proposed
+IMIDx framework with 156 BI-RADS dataset, compared
+using the Na ve Bayes (John & Langley 1995) and C4.5
+(Quinlan 1993) classification algorithms, and IDEA (Ribeiro
+et al 2009) method
+Measurements Na ve Bayes C4.5 IDEA Method IMIDx Method
+Accuracy 94.87 96.15 97.44 99.36
+Sensitivity 96.53 97.24 98.62 100
+Specificity 75 81.82 81.82 90
+False positive rate 25 18.18 18.18 10
+False negative rate 3.47 2.76 1.38 0
+
+262
+Table 6.4 The classification accuracy (percentage) of the proposed
+IMIDx framework with 1636 Client dataset, compared
+using the Na ve Bayes (John & Langley 1995) and C4.5
+(Quinlan 1993) classification algorithms, and IDEA (Ribeiro
+et al 2009) method.
+Measurements Na ve Bayes C4.5 IDEA Method IMIDx Method
+Accuracy 90.4 93.28 96.7 99.39
+Sensitivity 91.41 94.26 97.42 99.75
+Specificity 60.38 62.75 71.74 84.62
+False positive rate 39.62 37.25 28.26 15.38
+False negative rate 8.59 5.74 2.58 0.25
+IMIDx Method
+6 9 s
+1
+9
+0
+0
+0 9 7. 8 7 9 5. 7 4 9 3. 6 2
+9
+1. 4 9 9 9. 3 9 7. 4 4 9 6. 1 5 9 4. 8 7 9 9. 3 9 6. 7 9 3. 2 8
+9
+0. 4
+x D IM A E
+D
+5 .4
+C
+e y a B
+e v ia
+N
+I I
+80
+70
+60
+)%
+(
+y c 50
+a
+r
+u
+c 40
+c
+A
+30
+20
+10
+0
+mini-MIAS BI-RADS Client
+Datasets
+Figure 6.21 The classification accuracy (percentage) of the proposed
+IMIDx framework with 47 mini-MIAS, 156 BI-RADS and
+1636 Client test datasets, compared using the Na ve Bayes
+(John & Langley 1995) and C4.5 (Quinlan 1993)
+classification algorithms, and IDEA (Ribeiro et al 2009)
+method
+
+263
+6.8 CONCLUSION
+The proposed IMIDx framework tested with mammogram image
+datasets and results shows high sensitivity (up to 99.75%) and high accuracy
+(up to 99.39%). The computation results testify that the proposed I2RMC
+framework is suitable for mining representative association rules in the
+voluminous transactional datasets and diagnoses the new images. Experts
+who evaluated the system demonstrated good acceptance for the IMIDx
+framework, showing enormous interest in employing the system to aid them
+in their daily work. The results indicate that representative association rules
+can be successfully employed to improve the IMIDx framework, enhancing,
+speeding up and bringing more confidence to the work of the experts their
+day-to-day task of analyzing medical images. The diagnosis results are
+encouraging.

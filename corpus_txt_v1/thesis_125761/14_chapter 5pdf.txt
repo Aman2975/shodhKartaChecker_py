@@ -1,0 +1,446 @@
+Chapter 5
+Application of Boosting Technique
+to Ridge Regression
+5.1 Introduction
+Schapire (1990) introduced boosting as a common method which attempts to boost the
+precision of any learning algorithm. Boosting is one of the most successful and useful
+methods introduced in the last eighteen years. The goal of boosting is to improve the
+performance of weak learning algorithms by combining them in a certain way. The first
+algorithm of this type was developed by Schapire (1990). The second algorithm, developed
+by Freund (1995), it was a more efficient boosting algorithm. It was originally designed for
+classification problems, but it can be extended to regression. Schapire and Freund (1996)
+came up with the idea of a more practical version of boosting and proposed the algorithm
+called AdaBoost that combines simple classification rules into more powerful and precise
+classification algorithms. Friedman (2001) developed boosting methods for regression
+which are implemented for optimization using the RSS function: this is what we call
+L2Boosting. Boosting technique can be useful to iteratively fit the current residuals. Duffy
+and Helmbold (2002) gave a brief overview of boosting and contrasted the classification
+and regression settings. Buhimann and Yu (2003) proposed an algorithm called L2Boost
+in linear model. They constructed it from the L2 loss function. L2 loss is suitable for
+regression. Therefore, they proposed to use L2Boost for a regression problem and not
+necessarily with Multicollinearity. Boosting of an estimator means that the estimator is
+applied iteratively to the residuals of the previous iteration. Efron et al. (2004) proposed
+LARS algorithm as a combination of forward stage-wise linear regression (FSLR), which
+seems closely related to L2Boost, and the L\ penalized Lasso (see Tibshirani, 1996). Some
+121
+
+results for boosting include Jiang (2004), Lugosi and Vayatis (2004), and Zhang and Yu
+(2005). Except for Jiangs (2004) result, these authors consider versions of boosting either
+with LI loss function constraints for the boosting coefficients or, as in Zhang and Yu
+(2005), with a version of boosting which we found very difficult to use in practice. Zhang
+and Yu (2005) generalized this result without too much effort to a setting with increasing
+dimension of the predictor variable. Biihlmann (2006) extends L2Boost to the special
+case of high-dimensional linear models, where the number of covariates may exceed the
+sample size. Boosting has been originally developed in the machine learning community
+to improve classification procedures (see Schapire, 1990). Biihlmann (2006) developed an
+algorithm for estimation and variable selection in high-dimensional linear models. Tutz
+and Binder (2007) applied boosting to ridge regression. They introduced a partial boosting
+algorithm as a parsimonious model like Lasso.
+We study the boosting technique for the MLR model. We apply boosting technique to
+different estimation methods in MLR model mentioned earlier in this thesis. We compare
+these estimators under boosting with the same estimators before boosting. We find the
+improvement in these methods due to boosting. We introduce boosting of ORR, OJR,
+MJR and (r, k) class estimators. We propose a computational approach for the different
+estimators, that is, all these estimator are used to estimate regression coefficients itera-
+tively using residuals, yielding an alternative to usual estimators under multicollinearity.
+We develop algorithms for these regression estimators. Boosting needs to be stopped after
+a suitable number of iterations to avoid over fitting. The computationally efficient AICC
+criterion in (5.3) below is used in this chapter. We illustrate the performance of these
+estimators using Hoerl and Kennard data (Hoerl and Kennard, 1981), the prostate cancer
+data (Tibshirani, 1996), the prostate cancer data with added multicollinearity, and the
+simulated data. We show that these are useful and work better than the estimators before
+boosting. Results of these computations arc given in Tables (5.1 - 5.10).
+5.2 Boosting of Various Ridge Type Estimators
+We apply the boosting technique to some estimators mentioned in thesis.
+122
+
+5.2.1 Boosted Ridge Regression
+In Chapter One, we have discussed ORR introduced by Hoerl and Kennard (1970) to
+overcome multicollinearity. We develop an algorithm for boosting ORR and compare it
+with ORR estimator before boosting. Here, the computationally efficient AICC in (5.3)
+below can be used where ORR has linear components. Our goal is to assign degrees of
+freedom for boosting. Denote by
+X Y'
+Di = ^ (5-1)
+the n x n hat-matrix for the linear least squares fitting operator using only the j-th
+predictor variable, Xj = (A*1, Xj,- ,Xj)'. Let ||x||' = x'x denote the Euclidean norm
+for a vector x Rn. The L2Boost hat-matrix, using the step size z, 0 < z < 1, equals
+T = I-{I-zDf ){I-zD^)-..{I~zDf), (5.2)
+lm
+where w, 1, ,p denotes the component selected in the component-wise least squares
+at the i-th boosting iteration. Using the trace of r} , as degrees of freedom, we use a
+corrected AIC (AICC)(scc Hurvich, et al., 1998, Biihlmann, 2006) to define a stopping
+rule for boosting.
+AICC(m) = log{a )- x - , (5.3)
+oW
+1 - ((trtim) + 2)/n
+&2 = \ E (F' - (VmYWl Y = (5i, Y , ,Y )'. (5.4)
+2 n
+An estimate for the number of boosting iterations is then
+A/ = argmin AICC(m), (5.5)
+l<m<mmax
+where m is a large upper bound for the candidate number of boosting iterations. For
+max
+the MLR model, the algorithm for boosted ORR is given below.
+123
+
+Algorithm 1: Boosted ORR
+Step 1. (initialization). Given data (A',,!;);?' = 1,2, ,n, fit ORR model yielding
+ORR estimates:
+%{k) = [A"A' + kI Yl XX Vo = *&(*), (5.6)
+P
+where ]i{k) is ORR estimated from the original data. Set m = 0.
+Step 2. Compute residuals d = V'; - V' _i,i = l,2,---,n and fit ORR to the current
+m
+residuals yielding the following solution.
+(3 {k) = [X'X + kl^X'iYi-Yn-i). (5-7)
+m
+The fit is denoted by Y RR = X[3 (k), which is an estimate based on the original
+m
+predictor variables and the current residuals.
+The new estimator is given by
+i'm = i'm-1 + i (5-8)
+TO
+Step 3 (iteration). Increase the iteration index m by one and repeat Step 2 until a
+stopping iteration M from (5.5) is achieved.
+5.2.2 Boosted Jackknifed Ridge Regression
+In Chapter Two, we have described JRR introduced by Singh, et al. (1986). We develop an
+algorithm for boosting JRR and compare the result with JRR before boosting. Similarly,
+for the MLR model, the algorithm for boosted JRR is described below.
+Algorithm 2: Boosted JRR
+Step 1. (initialization). Given data (A*,, Yt);i = 1,2, --, , apply JRR yielding the
+JRR estimate
+124
+
+0 (k) - (i - ((X'X + kIYx * )^ [X'X]-1 X'Y, Y = X0 Ak),
+{O)J f {0)J m
+where ft(o)j(k) is JRR, estimated from the original data. Set m = 0.
+Step 2. Compute residuals eu = i'j - l'( -i)j, i 1,2, , n and fit JRR to the current
+m
+residuals, yielding the solution
+Am)Ak) = (i ~ ((X'X + kl yl k)'\ [X'X]'1 X'(Y - ? ^j). (5.9)
+p t {m
+The fit is denoted by YP^f X8( -\)j(k), which is an estimate based on the
+m
+original predictor variables and the current residuals.
+The new estimator is obtained as
+Y( )j = Y{m-l)J + Y( )j (5.10)
+m m
+Step 3 (iteration). Increase the iteration index m by one and repeat Step 2 until the
+stopping rule is satisfied after M iterations.
+5.2.3 Boosted Modified Jackknife Ridge Regression
+In Chapter Three, we have introduced MJR estimator to deal with multicollinearity. We
+now develop an algorithm for boosting MJR and compare its results with MJR before
+boosting. We describe the algorithm for boosted MJR below.
+Algorithm 3: Boosted MJR
+Step 1. (initialization). Given data (A'j, Vj);i = 1,2, .??, apply MJR yielding the
+MJR estimate
+- ((X'X + kI T] kf [/ - ((.Y'A- + kr yl A:)] [A"A']_I X%
+Ao)A/j(fc) P p
+}(0)A/V XfitQ)Mj(k),
+125
+
+where f3{a)Mj{k) is JRR, estimated from the original data.
+Set m = 0.
+Step 2. Compute residuals e j = Yi - Y{m-i)AU,i 1,2,--^n and fit MJR to the
+iM
+current residuals, yielding the following solution.
+P(m)Mj(k) ((X'A' + Wp)-1*)' [/ - ((X'X
++kI yL k)] [A"AT1 X'W - y -i)Mj). (5.11)
+p (m
+The fit is denoted by YW^j ~ ^P{m-i)Mj(k), which is based on the original pre
+dictor variables and the current residuals.
+The new estimator is obtained as
+Y( )Mj ~ Y( -i)nu + Y( . (5-12)
+m m m)MJ
+Step 3 (iteration). Increase the iteration index rn by one and repeat Step 2 until the
+stopping criterion is satisfied after M iterations.
+5.2.4 Boosted (r, k) Class Ridge Regression
+In Chapter Four, we have described (r, k) class estimator introduced by Baye and Parker
+(1984) to improve PCR by ridge regression to overcome multicollinearity. We now develop
+an algorithm for boosted (r. k) class ridge regression and compare the results with (r, A:)
+class before boosting. We describe the algorithm for boosted (r, k) class ridge regression
+as follows.
+Algorithm 3: Boosted (r, k) Class Ridge Regression
+Step 1. (initialization). Given data (A,. Yi); i = 1,2, , n, apply the (r, k) class model
+to obtain (r, k) class estimate
+#o)r(*0 = Tr (T^X'XT + kI)-lT;x% ? = Xp (k),
+r r {0)r {0)r
+where l( ) is (?\ k) class, estimated from the original data. Set m = 0.
+0 r
+126
+
+Step 2. Compute residuals e Y }'( _ ),i = 1,2, ,n and fit (r,k) class to the
+ir t OT 1 r
+current residuals yielding solution
+0 (k) = Tr^X'XTr + klr^r^Yi-Y^^). (5.13)
+(m)r
+The fit is denoted by Y^\S S A'$ _i)(&), which is an estimate based on the
+T m r
+original predictor variables and the current residuals.
+The new estimator is given by
+J (ra)r = 5'{m-l)r + 1 ( >' (5-14)
+Step 3 (iteration). Increase the iteration index m by one and repeat Step 2 until the
+stopping rule is satisfied after M iterations.
+5.3 Illustrative Examples
+We use the examples from Hoerl and Kennard (1981), Tibshirani (1996), and generate
+simulated data to illustrate the performance of boosting ORR, OJR. MOJR, (r, k) class.
+We also compare these results with OLS, URR, PCR and (r, k) class before boosting.
+Tables (5.1 - 5.10) show the SMSE estimates used for different methods mentioned above..
+5.3.1 Result for HK Data
+We find that the effect of boosting on OJR is better than on other estimators. All other
+estimators are comparable. The result of the example (2.1) is reported in Table (5.1).
+5.3.2 Result for Prostate Data
+The result for the prostate cancer data (Tibshirani, 1996) is reported in Table (5.2).
+5.3.3 Result for Prostate Data with Multicollinearity
+The result for the prostate cancer data (Tibshirani, 1996) with added multicollinearity is
+reported in Table (5.3).
+127
+
+Table 5.1: Table of SMSE for HK Data
+Penalty ORR OJR MOJR (r,k) class
+Before Boosting
+0 1.428 1.428 1.428 1.807
+0.01 1.488 1.438 1.518 1.811
+0.1 1.919 1.643 2.079 2.033
+1 6.139 2.642 7.5 6.155
+10 51.077 25.717 73.941 51.079
+100 96.213 88.252 104.158 96.213
+1000 103.994 103.078 104.91 103.994
+After Boosting
+0 1.4281 1.42809 1.428 1.8072
+0.01 1.4281 1.42809 1.428 1.8072
+0.1 1.4281 1.42809 1.428 1.8072
+1 1.4293 1.42809 1.456 1.8072
+10 1.6117 1.52967 2.279 1.8078
+100 2.4852 2.07356 75.831 2.517
+1000 19.419 5.70281 104.543 19.4224
+Tabk i 5.2: Table of SMSE or Prostat e Data
+Penalty ORR OJR MOJR (r.k) class
+Before Boosting
+0 0.49621 0.49621 0.49621 0.49621
+0.01 0.49638 0.49622 0.4964 0.49638
+0.1 0.50613 0.49691 0.50993 0.50613
+1 0.64058 0.54899 0.70292 0.64058
+10 1.11388 0.92127 1.29625 1.11388
+100 1.39163 1.34868 1.43454 1.39163
+1000 1.43252 1.42779 1.43725 1.43252
+After B oosting
+0 0.496215 0.496215 0.49621 0.496215
+0.01 0.496215 0.496215 0.49621 0.496215
+0.1 0.496215 0.496215 0.49621 0.496215
+1 0.496215 0.496215 0.49621 0.496215
+10 0.496229 0.496215 0.51534 0.496229
+100 0.534127 0.508593 1.27477 0.534127
+1000 0.883198 0.70603 1.43535 0.883198
+128
+
+Table 5.3: Table of SMSE for Prostate Data With Multicollinearity
+Penalty ORR OJR MO JR. (r,k) class
+Before Boosting
+0 0.50762 0.50762 0.50762 0.50762
+0.01 0.50771 0.50762 0.50771 0.50771
+0.1 0.51318 0.50787 0.51503 0.51318
+1 0.60245 0.54099 0.64264 0.60245
+10 1.02428 0.81114 1.21703 1.02428
+100 1.3982 1.33232 1.46394 1.3982
+1000 1.46265 1.45506 1.47025 1.46265
+After Boosting
+0 0.495236 0.495236 0.49524 0.507622
+0.01 0.507622 0.507622 0.50762 0.507622
+0.1 0.507622 0.507622 0.50762 0.507622
+1 0.507622 0.507622 0.50762 0.507622
+10 0.507623 0.507622 0.51958 0.507623
+100 0.531526 0.513161 1.22711 0.531526
+1000 0.760671 0.631693 1.4672 0.760671
+5.3.4 Result of Simulated Data
+An artificial simulated data is generated using R programming language (see CRAN,
+1997, and Dalgaard, 2002). The boosted versions of the estimators mentioned above are
+computed for this data. In this data, there are eight explanatory variables. The true
+model is Y = XB + ae and explanatory variables are generated using
+Xij = (1 ~ P )' w + pw , i = l % , ; j = 1,2, , p,
+VJ ip t
+where Wy are independent standard normal deviates and p2 is the correlation be
+tween Xij and Xij for j,f < p and j / j', j,f = l,2,---,p. When j or j' = p, the
+correlation is p. We consider four different values for p = 0.9,0.99,0.999 and 0.9999.
+These variables are then standardized, so that X'X and X'Y are in the correlation form.
+We simulate the data with sample size n = 97. The variances of the error terms are
+taken as a2 0.0001,0.01,1,25, and 100. The optimal k, given by penalty, is taken as
+Penalty = 0,0.01,0.1,1,10,100, and 1000 (see Zou and Hastie, 2005). The results of these
+computations are reported in Tables (5.1-5.10).
+129
+
+Table 5.4: Table of SMSE for Simulated Data with Penalty = 0
+a P ORR OJR MUJR (r,k) class ORR OJR MOJR (r,k) class
+Before Boosting After Boosting
+0.01 0.9 0.0000136 0.0000136 0.0000136 0.0000136 0.0000136 0.0000136 0.0000136 0.0000136
+0.99 0.0000117 0.0000117 0.0000117 0.0000125 0.0000117 0.0000117 0.0000117 0.0000125
+0.999 0.0000115 0.0000115 0.0000115 0.0000123 0.0000115 0.0000115 0.0000115 0.0000123
+0.9999 0.0000115 0.0000115 0.0000115 0.0000123 0.0000115 0.0000115 0.0000115 0.0000123
+0.1 0.9 0.0014744 0.0014744 0.0014744 0.0014744 0.0014744 0.0014744 0.0014744 0.0014744
+0.99 0.0012734 0.0012734 0.0012734 0.0014002 0.0012734 0.0012734 0.0012734 0.0014002
+0.999 0.0012545 0.0012.545 0.0012545 0.0013799 0.0012545 0.0012545 0.0012545 0.0013799
+0.9999 0.0012523 0.0012.523 0.0012523 0.0013776 0.0012523 0.0012523 0.0012523 0.0013776
+1 0.9 0.009589 0.009589 0.009589 0.009589 0.009589 0.009589 0.009589 0.009589
+0.99 0.0094516 0.0094516 0.0094516 0.0103938 0.0094516 0.0094516 0.0094516 0.0103938
+0.999 0.0094293 0.0094293 0.0094293 0.0103693 0.0094293 0.0094293 0.0094293 0.0103693
+0.9999 0.0094245 0.0094245 0.0094245 0.010364 0.0094245 0.0094245 0.0094245 0.010364
+5 0.9 0.0102746 0.0102746 0.0102746 0.0102746 0.0102746 0.0102746 0.0102746 0.0102746
+0.99 0.0102789 0.0102789 0.0102789 0.0112214 0.0102789 0.0102789 0.0102789 0.0112214
+0.999 0.0102794 0.0102794 0.0102794 0.0112219 0.0102794 0.0102794 0.0102794 0.0112219
+0.9999 0.0102794 0.0102794 0.0102794 0.011222 0.0102794 0.0102794 0.0102794 0.011222
+10 0.9 0.0108822 0.0108822 0.0108822 0.0108822 0.0108822 0.0108822 0.0108822 0.0108822
+0.99 0.0108819 0.0108819 0.0108849 0.0112332 0.0108849 0.0108849 0.0108819 0.0112332
+0.999 0.0108848 0.0108848 0.0108848 0.0112344 0.0108848 0.0108848 0.0108848 0.0112344
+0.9999 0.0108846 0.0108846 0.0108846 0.0112348 0.0108846 0.0108846 0.0108846 0.0112348
+Table 5.5: Table of SMSE for Simulated Data with Penalty = 0.01
+a P ORR OJR MOJR (r,k) class ORR OJR MOJR (r,k) class
+Before Boosting After Boosting
+0.01 0.9 0.0000137 0.0000136 0.0000137 0.0000137 0.0000136 0.0000136 0.0000136 0.0000136
+0.99 0.0000118 0.0000117 0.0000119 0.0000125 0.0000117 0.0000117 0.0000117 0.0000125
+0.999 0.0000121 0.0000119 0.0000122 0.0000123 0.0000115 0.0000115 0.0000115 0.0000123
+0.9999 0.0000123 0.0000122 0.0000123 0.0000123 0.0000115 0.0000115 0.0000116 0.0000123
+0.1 0.9 0.0014753 0.0014744 0.0014754 0.0014753 0.0014744 0.0014744 0.0014744 0.0014744
+0.99 0.0012981 0.0012785 0.0013117 0.0014002 0.0012734 0.0012734 0.0012734 0.0014002
+0.999 0.0013521 0.0013308 0.001373 0.0013799 0.0012.545 0.0012545 0.0012545 0.0013799
+0.9999 0.0013743 0.001371 0.0013775 0.0013776 0.0012533 0.0012523 0.0012835 0.0013776
+1 0.9 0.0095922 0.0095891 0.0095926 0.0095922 0.009589 0.009589 0.009589 0.009589
+0.99 0.0095736 0,0094711 0.0096365 0,0103938 0.0094516 0.0094516 0.0094516 0.0103938
+0.999 0.0100851 0.0098935 0.0102704 0.0103693 0.0094293 0.0094293 0.0094293 0.0103693
+0.9999 0.010327 0.0102916 0.0103624 0.010364 0.0094277 0.0094245 0.0095608 0.010364
+5 0.9 0.0102771 0.0102747 0.0102774 0.0102771 0.0102746 0.0102746 0.0102746 0.0102746
+0.99 0.0103771 0.0102913 0.010425 0.0112214 0.0102789 0.0102789 0.0102789 0.0112214
+0.999 0.0109035 0.0106966 0.0111026 0.0112219 0.0102794 0.0102794 0.0102794 0.0112219
+0.9999 0.0111794 0.0111388 0.0112199 0.011222 0.0102807 0.0102794 0.0103712 0.011222
+10 0.9 0.0108837 0.0108822 0.0108839 0.0108837 0.0108822 0.0108822 0.0108822 0.0108822
+0.99 0.0109412 0.0108954 0.0109715 0.0112332 0.0108849 0.0108849 0.0108849 0.0112332
+0.999 0.0111428 0.0110777 0.0112063 0.0112344 0.0108848 0.0108848 0.0108848 0.0112344
+0.9999 0.0112232 0.011212 0.0112343 0.0112348 0.0108866 0.0108846 0.0109546 0.0112348
+130
+
+Table 5.6: Table of SMSE for Simulated Data with Penalty = 0.1
+a P ORR OJR MOJR (r,k) class ORR OJR MOJR (r,k) class
+Before Boosting After Boosting
+0.01 0.9 0.0000161 0.0000136 0.0000163 0.0000161 0.0000136 0.0000136 0.0000136 0.0000136
+0.99 0.000014 0.0000121 0.0000142 0.0000142 0.0000117 0.0000117 0.0000117 0.0000125
+0.999 0.000014 0.0000122 0.0000141 0.000014 0.0000115 0.0000115 0.0000116 0.0000123
+0.9999 0.000014 0.0000123 0.000014 0.000014 0.0000119 0.0000117 0.0000121 0.0000123
+0.1 0.9 0.0015054 0.0014804 0.0015215 0.0015054 0.0014744 0.0014744 0.0014744 0.0014744
+0.99 0.0013738 0.0013509 0.001395 0.0014017 0.0012734 0.0012734 0.0012734 0.0014002
+0.999 0.001378 0.0013733 0.001.3813 0.0013814 0.0012555 0.0012.545 0.0012863 0.0013799
+0.9999 0.0013788 0.0013769 0.0013791 0.0013791 0.0013259 0.0012965 0.0013618 0.0013776
+1 0.9 0.0097157 0.0096093 0.0097812 0.0097157 0.009589 0.009589 0.009589 0.009589
+0.99 0.0101093 0.0099168 0.0102954 0.0103939 0.0094516 0.0094516 0.0094516 0.0103938
+0.999 0.0103324 0.0102969 0.0103678 0.0103694 0.0094325 0.0094293 0.0095674 0.0103693
+0.9999 0.0103G03 0.0103564 0.0103641 0.0103642 0.009857 0.0096404 0.0101931 0.010364
+5 0.9 0.0103833 0.0102892 0.0104376 0.0103833 0.0102746 0.0102746 0.0102746 0.0102746
+0.99 0.0109083 0.010703 0.0111062 0.0112214 0.0102789 0.0102789 0.0102789 0.0112214
+0.0111796 0.0111393 0.0112199 0.0112219
+0.999 0.0102808 0.0102795 0.0103745 0.0112219
+0.0112176 0.0112132 0.011222 0.011222
+0.9999 0.0106571 0.0104403 0.0110266 0.011222
+0.0109387 0.0108927 0.0109691 0.0109387
+10 0.9 0.0108822 0.0108822 0.0108822 0.0108822
+0.0111422 0.0110772 0.0112055 0.0112332
+0.99 0.0108849 0.0108849 0.0108819 0.0112332
+0.0112229 0.0112118 0.011234 0.0112344
+0.999 0.0108867 0.0108848 0.0109556 0.0112344
+0.0112336 0.0112324 0.0112348 0.0112348
+0.9999 0.0110681 0.0109868 0.0111808 0.0112348
+Table 5.7: Table of SMSE for Simulated Data with Penalty 1
+a P ORR OJR MOJR (r,k) class ORR OJR MOJR (r,k) class
+Before Boosting After Boosting
+0.01 0.9 0.000201 0.0000172 0.0002155 0.000201 0.0000136 0.0000136 0.0000136 0.0000136
+0.99 0.0001551 0.0000142 0.0001851 0.0001551 0.0000117 0.0000117 0.0000119 0.0000125
+0.999 0.0001513 0.000014 0.0001801 0.0001513 0.0000119 0.0000117 0.0000122 0.0000123
+0.9999 0.0001509 0.000014 0.0001796 0.0001509 0.0000122 0.0000122 0.0000123 0.0000123
+0.1 0.9 0.0017486 0.0015671 0.0018103 0.0017486 0.0014744 0.0014744 0.0014744 0.0014744
+0.99 0.0015219 0.0013952 0.0015514 0.0015252 0.0012744 0.0012734 0.0013101 0.0014002
+0.999 0.0015015 0.0013807 0.0015272 0.0015019 0.0013282 0.0012988 0.0013656 0.0013799
+0.9999 0.0014993 0.001379 0.0015246 0.0014993 0.0013709 0.0013647 0.0013761 0.0013776
+1 0.9 0.010275 0.0100702 0.0104655 0.010275 0.009589 0.009589 0.009589 0.009589
+0.99 0.0103675 0.0103215 0.0104051 0.0104045 0.0094548 0.0094517 0.0096116 0.0103938
+0.999 0.0103762 0.0103618 0.0103822 0.01038 0.0098617 0.0096448 0.0102136 0.0103693
+0.9999 0.0103744 0.0103634 0.010377 0.0103748 0.0102905 0.0102234 0.0103471 0.010364
+5 0.9 0.0109242 0.0107246 0.0111173 0.0109242 0.0102746 0.0102746 0.0102746 0.0102746
+0.99 0.0111802 0.0111406 0.0112197 0.0112216 0.0102804 0.010279 0.0103986 0.0112214
+0.999 0.0112177 0.0112132 0.0112221 0.0112221 0.0106594 0.0104421 0.0110449 0.0112219
+0.9999 0.0112217 0.0112211 0.0112222 0.0112222 0.0111374 0.0110609 0.0112026 0.011222
+10 0.9 0.0111385 0.0110746 0.0112009 0.0111385 0.0108822 0.0108822 0.0108822 0.0108822
+0.99 0.0112218 0.0112107 0.0112328 0.0112332 0.0108869 0.010885 0.0109651 0.0112332
+0.999 0.0112333 0.0112321 0.0112344 0.0112345 0.0110681 0.0109868 0.0111855 0.0112344
+0.9999 0.0112347 0.0112345 0.0112348 0.0112348 0.0112117 0.0111905 0.0112295 0.0112348
+131
+
+Table 5.8: Table of SMSE for Simulated Data with Penalty = 10
+a P ORR OJR MUJR (r,k) class ORR OJR MOJR (r,k) class
+Before Boosting After Boosting
+0.01 0.9 0.0040129 0.0014392 0.0061685 0.0040129 0.0000136 0.0000136 0.0000142 0.0000136
+0.99 0.003527 0.001113 0.0054728 0.003527 0.0000121 0.0000119 0.0000124 0.0000125
+0.999 0.0034814 0.0010846 0.0054057 0.0034814 0.0000122 0.0000122 0.0000123 0.0000123
+0.9999 0.0034769 0.0010818 0.005399 0.0034769 0.0000123 0.0000123 0.0000123 0.0000123
+0.1 0.9 0.0050424 0.0028333 0.0068932 0.0030424 0.0014757 0.0014745 0.0015524 0.0014757
+0.99 0.0044798 0.002364 0.0061853 0.0044802 0.0013482 0.0013185 0.0013929 0.0014002
+0.999 0.0044262 0.0023214 0.0061161 0.0044263 0.0013732 0.001367 0.0013791 0.0013799
+0.9999 0.0044207 0.002317 0.006109 0.0044207 0.0013769 0.0013762 0.0013775 0.0013776
+1 0.9 0.0107551 0.0105619 0.0109224 0.0107551 0.0095924 0.0095891 0.0099591 0.0095924
+0.99 0.0106537 0.0104688 0.0108035 0.0106575 0.009885 0.0096666 0.0103117 0.0103938
+0.999 0.0106368 0.0104513 0.0107858 0.0106372 0.0102957 0.0102286 0.0103608 0.0103693
+0.9999 0.0106331 0.010447 0.0107825 0.0106332 0.0103564 0.0103488 0.0103632 0.010364
+5 0.9 0.0111862 0.0111457 0.0112261 0.0111862 0.0102763 0.0102747 0.0106127 0.0102763
+0.99 0.0112217 0.0112H3 0.0112285 0.011226 0.0106666 0.0104476 0.01112% 0.0112214
+0.999 0.0112258 0.0112224 0.0112287 0.0112263 0.0111379 0.0110618 0.0112122 0.0112219
+0.9999 0.0112263 0.0112232 0.0U2287 0.0U2263 0.0112132 0.0112044 0.011221 0.011222
+10 0.9 0.011219 0.0112063 0.0112314 0.011219 0.0108841 0.0108822 0.0110387 0.0108841
+0.99 0.0112329 0.0112311 0.0112345 0.0112311 0.0110677 0.0109866 0.0112077 0.0112332
+0.999 0.0112348 0.0112343 0.0112352 0.0112349 0.0112114 0.0111902 0.0112318 0.0112344
+0.9999 0.0112351 0.0112348 0.0112353 0.0112351 0.0112324 0.01123 0.0112345 0.0112348
+Table 5.9: Table of SMSE for Simulated Data with Penalty = 100
+a P ORR OJR MOJR (r,k) class ORR OJR MOJR (r,k) class
+Before Boosting After Boosting
+0.01 0.9 0.0098613 0.008655 0.0110627 0.0098613 0.0000H1 0.0000138 0.0069418 0.0000111
+0.99 0.009658 0.0083018 0.0110069 0.009658 0.0000124 0.0000124 0.0065312 0.0000125
+0.999 0.0096371 0.008266 0.0110007 0.0096371 0.0000123 0.0000123 0.0064923 0.0000123
+0.9999 0.009635 0.0082624 0.0110001 0.009635 0.0000123 0.0000123 0.0064884 0.0000123
+0.1 0.9 0.0100575 0.0090234 0.0110875 0.0100575 0.0015616 0.0015274 0.0075573 0.0015616
+0.99 0.009853 0.0086645 0.0110352 0.0098531 0.0013935 0.0013873 0.0071128 0.0014002
+0.999 0.0098319 0.0086279 0.0110294 0.0098319 0.0013792 0.0013785 0.0070703 0.0013799
+0.9999 0.0098297 0.0086241 0.0110288 0.0098297 0.0013775 0.0013775 0.0070659 0.0013776
+1 0.9 0.0111476 0.0110696 0.0112253 0.0111476 0.0100387 0.0098136 0.0109578 0.0100387
+0.99 0.0111172 0.011015 0.0112188 0.0111175 0.0103203 0.0102531 0.0108815 0.0103938
+0.999 0.0111125 0.0110066 0.0112178 0.0111125 0.0103616 0.010354 0.0108695 0.0103693
+0.9999 0.0111116 0.0110049 0.0112176 0.0111116 0.0103633 0.0103625 0.0108671 0.010364
+5 0.9 0.0112298 0.011224 0.0112357 0.0112298 0.0106913 0.0104664 0.0112143 0.0106913
+0.99 0.0112335 0.0112313 0.0112357 0.0112339 0.0111393 0.0110647 0.0112283 0.0112214
+0.999 0.0112339 0.0112322 0.0112357 0.011234 0.0112131 0.0112044 0.0112299 0.0112219
+0.9999 0.011234 0.0112323 0.0112357 0.011234 0.0112211 0.0112202 0.01123 0.011222
+10 0.9 0.0112337 0.0112316 0.0112358 0.0112337 0.0110654 0.0109844 0.0112282 0.0110654
+0.99 0.0112335 0.011235 0.0112359 0.0112356 0.0112104 0.0111893 0.0112344 0.0112332
+0.999 0.0112357 0.0112355 0.0112359 0.0112357 0.011232 0.0112297 0.0112353 0.0112344
+0.9999 0.0112358 0.0112356 0.01123.59 0.0112358 0.0112345 0.0112343 0.0112354 0.0112348
+132
+
+Table 5.10: Table of SMSE for Simulated Data with Penalty = 1000
+o P ORR OJR MOJR (r,k) class ORR OJR MOJR (r,k) class
+Before Boosting After Boosting
+0.01 0.9 0.0110859 0.0109379 0.011234 0,0110859 0.0007646 0.0000645 0.0111744 0.0007646
+0.99 0.0110614 0.0108895 0,0112332 0.0110614 0.0004927 0.000033 0.0111641 0.0004927
+0.999 0.0110588 0.0108844 0.0112332 0.0110588 0.0004707 0.000031 0.0111631 0.0004707
+0.9999 0.0110585 0.0108839 0.0112331 0.0110585 0.0004686 0.0000308 0.011163 0.0004686
+0.1 0.9 0.0111074 0.0109805 0.0112342 0,0111074 0.0022551 0.0016483 0.OU1832 0.0022551
+0.99 0.0110829 0.0109323 0.0112336 0,0110829 0.0018204 0.0014168 0.011173 0.0018211
+0.999 0.0110804 0.0109273 0.0112335 0.0110804 0.0017823 0.0013962 0.011172 0.0017824
+0.9999 0.0110801 0.0109267 0.0112335 0,0110801 0.0017784 0.0013939 0.0111718 0.0017784
+1 0.9 0.0112263 0.0112169 0.0112358 0.0112263 0.0105194 0.0104103 0.011232 0.0105194
+0.99 0.0112228 0.0112099 0.0112358 0.0112229 0.0104222 0.0103801 0.0112306 0.0104298
+0.999 0.0112223 0.0112088 0.0112357 0.0112223 0.0104039 0.0103692 0.0112303 0.0104047
+0.9999 0.0112222 0.0112086 0.0112357 0.0112222 0.0103994 0.0103653 0.0112303 0.0103995
+5 0.9 0.0112353 0.0112347 0.0112359 0.0112353 0.0111435 0.0110731 0.0112357 0.0111435
+0.99 0.0112357 0.0112354 0.011236 0.0112357 0.0112135 0.0112044 0.0112358 0.011222
+0.999 0.0112357 0.0112355 0.011236 0.0112357 0.0112216 0.0112202 0.0112359 0.0112225
+0.9999 0.0112357 0.0112355 0.011236 0.0112357 0.0112225 0.0112218 0.0112359 0.0112226
+10 0.9 0.0112357 0.0112355 0.0112359 0.0112357 0.0112054 0.0111845 0.0112359 0.0112054
+0.99 0.0112359 0.0112359 0.011236 0.0112359 0.011231 0.0112285 0.0112359 0.0112333
+0.999 0.0112359 0.0112359 0.011236 0.0112359 0.0112343 0.011234 0.0112359 0.0112345
+0.9999 0.0112359 0.0112359 0.011236 0.0112359 0.0112348 0.0112347 0.011236 0.0112348
+133

@@ -1,0 +1,781 @@
+C h a p t e r 6
+A GRAPH BASED MEANINGFUL PHRASE/N-GRAM IDENTIFICATION AND RANKING
+APPROACH FOR KEYPHRASE EXTRACTION
+6.1 Introduction
+Automated extraction of keyphrases is of high importance in Information retrieval and Information
+extraction based techniques like text categorization, text classification and text summarization, due to the
+huge volumes of text involved in electronic text processing.
+Manual extractions of keyphrases are very costly and time consuming task. A lot of automatic and
+unsupervised keyphrase extraction algorithms have been proposed to solve this issue.
+The graph based techniques show fewer dependencies on prior information about text, and it is applicable
+in the dynamically varying domain of texts (Mihalcea andTarau, 2004). The graph based representation of
+text helps us in maintaining the local flow of information (Kumar, Gangadharaiah, Srinathan and
+Varma,2013). The use of limited linguistic resources (i.e., limited to, include only stopwords, stemmers,
+and punctuation marks) increases the scope and the portability of the devised system into multi-lingual
+environment. These are the main reasons; we focus our attention towards the development of
+unsupervised graph based technique for keyphrase extraction. Finally, to achieve the goal of identification
+of correct candidate keyphrases and to effectively rank the identified candidate keyphrases, we make the
+following contributions:
+I. We introduce a novel N-gram (N>=1) filtration technique, which uses (1) semantic relatedness
+score of bigrams, (2) weighted betweenness centrality score of words and (3) Wikipedia anchor
+texts.
+II. We introduce an efficient way to use nearest neighbor or contextually similar DBpedia6 extended
+abstracts in the calculation of semantic relatedness score. This step reduces the effect of topically
+non-related terms in the calculation of semantic relatedness score of bigrams. To achieve this
+goal, we categorize the DBpedia extended abstracts with the help of Wikipedia anchor text
+6http://wiki.dbpedia.org/Datasets
+83
+
+communities. Finally, utilize the LUCENE7 based indexing and index merging scheme for fast
+calculation of semantic relatedness score of bigrams.
+III. To reduce the bias of lower length N-grams in ranking the identified candidate keyphrases and to
+preserve the local context, based on semantics of words, we introduce the N-gram (N>=1) graph
+of text. It uses each distinct candidate phrase (N-gram) as a node of the graph.
+IV. To capture the information coverage/reachability of candidate N-grams in semantically reach N-
+gram graph and to reduce the effect of noisy terms, we introduce the use of the information
+theoretic model for candidate key player detection (Oritz-Arroyo, D., 2010). The devised system
+effectively ranks the identified candidate keyphrases (N-grams).
+Chapter organization: In Section 3.2, we explore the performance related issues in (1) candidate
+keyphrase identification and (2) ranking, which are essential parts of keyphrase extraction. Next, we
+motivate our approach to solve the problems. In Section 3.3, we propose our, Phrase Identification
+Framework , which identifies all sophisticated candidate keyphrases (in the form of N-grams, where
+ N >=1). In Section 3.4, we discuss the algorithm for ranking of the identified candidate keyphrases.
+Section 3.5 represents the pseudo code for the keyphrase extraction system. Section 3.6 represents the
+experimental evaluation of the devised system. In Section 3.7, we concluded the work. The following
+contains a basic flow diagram of the system.
+"Semantic Relatedness
+Text Document Score of Bigrams"
+Tentative Phrase Boundary Detection Candidate Keyphrase Identification (By Using):
+Input Cleaning (By using): 1. Word Sequences inside Tentative Phrase Boundary
+and Preprocessed 1. Stopwords and Punctuation Marks 2. Weighted Betweenness centrality Score of Words
+Preprocessing Document 2. Semantic Relatedness score of 3. Semantic Relatedness Score of Bigrams
+Bigrams 4. Wikipedia Anchor Text
+Prepare Undirected Text Graph
+Producing Use "Graph Entropy" calculated on " 1. Taking Identified Candidate Phrases as Nodes, Candidate
+Final Keyphrase List Centrality Score of nodes" 2. Topical Relatedeness Score and Co-occurence Keyphrases
+to rank the Identified Candidate Keyphrases
+frequency as edge weight
+"Topical Relatedness
+Score of Bigrams" Preprocessed
+Document
+Figure 6.1 A basic flow diagram of the system
+7https://lucenenet.apache.org/
+84
+
+6.2 Problem Definition and Motivation
+We divide the problem of keyphrase extraction into two sub-problems: (1) Phrase identification and (2)
+ranking of the identified phrases. The following contains the discussion on status of graph based
+techniques, problems and motivation behind the techniques used to solve it.
+6.2.1 Phrase Identification (Problem Definition and Motivation)
+Current status and problems: A latest survey of state-of-the-art unsupervised keyphrase extraction
+techniques (Hasan and Ng,2010), concludes that, the way of forming keyphrases can have a large impact
+on the performance of keyphrase extractor, especially with text rank (Mihalcea andTarau, 2004) and
+single rank (Wan and Xiao, 2008).
+Generally, graph based state-of-the-art keyphrase extraction algorithms use a post-processing step to
+form a final set of keyphrases. Under this scheme, candidate phrase, typically a sequence of nouns and
+adjectives, are selected as keyphrases if (1) It includes one or more of the top ranked candidate words
+(Mihalcea and Tarau, (2004); Wan and Xiao, 2008) or (2) the sum of the ranking scores of its constituent
+words makes it a top scoring phrase (Mihalcea and Tarau, 2004).
+These post processing steps generally suffer from the problems of (1) missing of some useful phrases
+and (2) partially correct phrases (i.e., incomplete keyphrases). Here the missing of some useful phrase
+indicates the situation, when a post processing step fails to form some keyphrases. This situation occurs if
+either (a) selected top phrases do not contain all words required to form such keyphrases or (b) sum of the
+ranking score of constituent words fails to make it high scoring phrase.
+Motivation
+According to (KumarandSrinathan, 2008; Liu et al., 2009), majority of candidate keyphrases lies inside
+the two stopwords or punctuation marks (i.e., called a tentative phrase boundary). But, all such sequences
+are not as useful as candidate keyphrases. As, these word sequences may contain additional noisy
+entry(s). To identify the candidate keyphrase inside the tentative phrase boundary, we use an additional
+boundary-word information (obtained by using weighted betweenness centrality) and the actual span of
+candidate keyphrase (obtained by using normalized pointwise mutual information score calculated on
+nearest neighbor DBpedia extended abstracts).
+85
+
+(1) Weighted betweenness centrality scores of words: The betweenness centrality describes the
+frequencies of nodes in the shortest paths between indirectly connected nodes. It is generally used to find
+the edge between two communities in complex networks. Xie (2005), initially utilized the use of
+betweenness centrality measure to predict the noun terms at sentence and document level. However, his
+intention was to identify the insightful terms (i.e., identification of the most relevant terms, which
+connects different topics or groups in the network) and use those terms in summarization. We use
+weighted betweenness centrality score of words to identify the common or between-word in the given
+word sequence inside the tentative phrase boundary. This common or between-word may be (1) noisy
+word attached with given candidate N-gram or (2) boundary word for the sophisticated candidate N-
+gram(s). We use it as an additional tentative boundary word for the given sequence.
+(2) Using normalized point wise mutual information (NPMI) score calculated on nearest
+neighbor DBpedia extended abstracts:Bouma, G., (2009), successfully used the NPMI score in
+calculation of co-location strength of word pairs. The value of NPMI lies in the range of [-1, 1]. We
+believe that words related to genuine candidate keyphrase show relatively different co-location strength
+with (1) noisy words attached to it or (2) word related to different candidate N-grams. However, to get
+more effective co-location strength, we concentrate on nearest neighbor/ contextually similar DBpedia
+extended abstracts. This step is inspired by Wan and Xiao, (2008) s use of nearest neighbor documents
+for improvements in keyphrase extraction.
+Proposed improvements: To achieve this goal, we use the Wikipedia anchor text communities.
+According to (Kumar et al., 2010), anchor texts have great semantic value and thus, each community
+represents the set of anchor texts related to similar concepts. By using Wikipedia anchor text
+communities and the title of DBpedia extended abstracts, we categorize all DBpedia extended abstracts.
+We use the categorized DBpedia extended abstracts in the calculation of NPMI scores of bigrams. We use
+LUCENE8 based offline system for pre indexing of each DBpedia document s category and then apply a
+dynamic merging of indexes (if required). This arrangement improves the speed of calculation.
+(3) Using Wikipedia anchor text:Actually, each link in Wikipedia is associated with an anchor text,
+which can be regarded as a descriptor of its target article. Thus, unigrams, which exactly match with
+Wikipedia anchor texts, contain useful information. We use it in the extraction of useful unigrams.
+8http://lucene.apache.org/
+86
+
+6.2.2 Ranking, Problem definition and Motivation
+Graph based ranking schemes: The way of forming graph and use of supporting information in ranking,
+are a main part of majority of page rank based ranking schemes. For example, (1) TextRank (Mihalcea
+and Tarau, 2004) uses co-occurrence of words within a window of size W as edge weight and apply
+page rank scheme. (2) ExpandRank (Wan and Xiao,2008) is a TextRank extension that exploits
+neighborhood knowledge for keyphrase extraction. For a given document d, the approach first finds its k-
+nearest neighboring documents from the accompanying document collection using a similarity measure
+(e.g., cosine similarity). Then, the graph is built using the co-occurrence statistics of the candidate words
+collected from the document itself and its k nearest neighbors. (3) Liu et al. (2010) propose to decompose
+traditional random walk into multiple random walks specific to various topics. They build a Topical
+PageRank (TPR) on the word graph to measure word importance with respect to different topics. (4)
+Semantic Rank (Tsatsaronis et al. 2010) presented a graph-based ranking algorithm for keyword and
+sentence extraction from text. The algorithm constructs a semantic graph using implicit links, which are
+based on semantic relatedness between text nodes and consequently ranks nodes using different ranking
+algorithms.
+Problem statements and motivation: Here, the major issue is: how to apply an effective common
+ranking scheme to rank the different length candidate N-grams (i.e., having different values of N ) . The
+major observations, issues and motivation behind the ranking system are discussed below:
+1. Due to the relatively higher occurrence frequency, lower length N-grams, show higher
+statistical influence in keyphrase extraction (Kumar and Srinathan, 2008). That s why, we
+(Kumar and Srinathan, 2008) have applied different strategies to treats N-grams having
+different length. However, this strategy makes the system more dependent upon the size of N-
+grams and hence, limits the scope of the system.
+2. To solve this issue, we introduce the use of N-gram (N>=1) graph of text. The proposed N-
+gram graph treats each identified candidate N-gram as node of the graph. Next, we utilize the
+semantic importance of each word inside the node/N-gram, in the calculation of link weight.
+This scheme slightly neutralizes the effect of highly frequent lower length N-grams in the
+calculation of link weight. As, It is clear that higher N-grams (N>1) contain more number of
+words, while lower N-grams contain relatively high frequency. Next, we include the product of
+(a) summation of semantic /co-location strength of each word pair of adjacent N-grams and (b)
+co-occurrence frequency of adjacent N-grams, in the calculation of link weight. Thus, here
+each word pair of the adjacent N-grams participates in the calculation of link weight. This
+87
+
+scheme not only neutralizes/balances the effect of relatively higher occurrence frequency of
+lower length N-grams, but also includes the semantic importance of all words, inside the
+candidate N-grams, in the calculation of link weight. This scheme also serves the local context
+of the identified candidate phrases / N-grams (N>=1) and this is especially beneficial, when the
+semantics of words depend upon its locality. For example, Taj Mahal Hotel and Taj Mahal
+Tea do not have anything to do with Taj Mahal (i.e. 7th wonder).
+3. In order to capture the information coverage by important terms and to reduce the effect of
+noisy or less important terms in ranking, we introduce the use of information theoretic model
+for candidate key player detection (Ortiz-Arroyo, D. 2010) to rank the candidate N-grams.
+6.3 Candidate Keyhrase Identification
+We divide our candidate keyphrase (Sophisticated N-gram, N>=1) identification technique into three
+logical stages. First of all, we pre-process the document and identify all word sequences, which lies inside
+the tentative phrase boundary (Sub section 6.4.1 and 6.4.3). Next, we use a weighted betweenness
+centrality score of words to identify the tentative boundary word for each word sequence lies inside the
+tentative phrase boundary (Sub section 6.4.4). Next, we use the semantic strength between word pairs
+(Sub section 6.4.5) to calculate the actual span of words of candidate keyphrases. In sub-section 6.4.3, we
+prepare a word graph of text populated with statistical and semantic strength of word pairs and calculate
+weighted betweenness centrality score of words. The following contains the description of the steps.
+6.3.1 Preprocessing and Tentative Phrase Boundary Detection
+The main aim of this stage is to filter sentences and prepare the tentative phrase boundary. To identify the
+tentative phrase boundary, we use stopwords and punctuation marks (Kumar and Srinathan, 2008). We
+also introduce the use of semantic relatedness score of bigrams for more refinement (sub-section 6.4.3) in
+the tentative candidate keyphrase boundary. The rules used for this step are given below.
+I. Split the input text file into sentences by splitting criteria of full stop . , Question marks ? ,
+Exclamation mark ! and semicolon ; .
+88
+
+II. Use punctuation marks, brackets, and stopwords to decide the tentative phrase boundary. A list of
+179 stopwords (excluding of , and ) are used, which are available with KEA5.09 source code.
+This scheme is motivated by the fact that the majority of times candidate keyphrases lies inside
+the punctuation marks, brackets and stopwords etc. (Kumar and Srinathan, 2008) (see Figure 6.2).
+Due to the importance of stopword of & and in keyphrase, these are not replaced. For the
+simplicity of calculation, we temporarily remove all occurrences of both stopwords i.e., of and
+ and and keep a record of their occurrences. For example, in the case of Theory of
+computation , we consider just Theory Computation for calculation purpose.
+III. As Candidate phrase cannot be a proper name (i.e. A single word that only ever appear with an
+initial capital (Witten et al 1999), and so removes all occurrences of such phrases.
+IV. The Porter stemming algorithm10 is applied to stem all words.
+V. Next, we convert the entire input text into lower case.
+6.3.2 Calculating Normalized Pointwise Mutual Information Score of Bigrams
+We use normalized PMI (Pointwise Mutual Information) (Bouma, G. 2009)score to calculate semantic
+relatedness between word-pairs. However, we apply the strategy to use contextually similar DBpedia
+extended abstracts to calculate the semantic relatedness score of bigrams of the given candidate
+document. To achieve this goal, we categorize the DBpedia extended abstracts in tight clusters.
+To extract the contextually similar DBpedia extended abstracts for the given candidate document, we
+use Wikipedia anchor text communities. Here, each Wikipedia anchor text community contains set of
+DBpedia extended abstracts, whose title match with any anchor text in the given community. Next, we
+index the documents in each of the identified anchor text community by using LUCENE package. We use
+these indexed sets in the calculation of the normalized pointwise mutual information score of bigrams.
+See Section 3.3 (Chapter 3) for the entire calculation scheme. To calculate the NPMI score we use the
+Equation 3.1 (Chapter 3).
+9http://www.nzdl.org/Kea/download.html
+10http://tartarus.org/martin/PorterStemmer/
+89
+
+6.3.3 Additional Refinements in Tentative Phrase Boundary
+Some bigrams which exist in the tentative phrase boundary (as discussed above) may show very poor
+semantic relatedness. The normalized pointwise mutual information score of such bigrams may be zero or
+less than zero. At this step, we check, if any, of the bi-gram in the word sequence inside the tentative
+phrase boundary shows zero or less than zero semantic relatedness score then we break that word
+sequence into two different sub-sequences. We consider it as a redefining of phrase boundary. (See Figure
+6.3 and 6.4 ).
+Figure 6.2: A sample text, containing two sentences, S1 and S2 . Words are represented as: a , b , c , d , e , f ,
+ g , h , i , j , k , l , and m . Symbol # represents stopwords/punctuation marks and used as a tentative phrase
+boundary.
+Figure 6.3: Word sequences in sentences with pre-defined phrase boundary. Brackets [ and ] are used to
+represent the phrase boundary in both sentences. Underlined bigrams i.e. h i and j k have zero or less semantic
+relatedness score (which requires redefining the phrase boundary for both word sequences).
+Figure 6.4: Redefining phrase boundaries, on the basis of semantic relatedness score. Word inside the circle shows
+the highest betweenness centrality in corresponding word sequence. E.g. word e shows highest betweenness
+centrality in the sequence [ a b c d e].
+6.3.4 Calculating Weighted Betweenness Centrality of all Distinct Words
+For this, we prepare a weighted undirected word graph of text and treat every distinct word of the given
+text as node of the graph. We add an undirected link between every word pair in the text, if they occur
+adjacent to each other in the given text (See, Figure-6.5, an undirected word graph of text). We denote
+G V,E as an undirected graph. Where, V v1,v2,...,vn denotes the vertex set and a link set vi,vj E if
+there is a link between vi andvj .
+90
+
+Figure 6.5: Undirected word graph of a text, containing three sentences: S1, S2 and S3, and words: a ,
+ b , c , d , e , f , g , h , and i .
+Calculating Link Weight: To calculate the link weight between any two vertices vi andvj , (denoted by
+
+LinkWtvi,vj ) we use semantic relatedness score and occurrence frequency of bigrams vi,vj (same as
+used in Kumar et al., 2013).
+
+LinkWtvi,vj SRvi,vj #Linksvi,vj (6.1)
+
+Where, SRvi,vj =Semantic relatedness strength of bigrams vi,vj , i.e., SRv
+i
+,v
+j
+ NPMI v
+i
+,v
+j
+. Here we
+
+only take NPMI v ,v score, which lies in the range [0, 1] . We convert the range [0, 1] to [0, 10]. This
+i j
+
+conversion improves the effect of NPMI v ,v w.r.t., occurrence frequency of bigrams. For the rest of the
+i j
+
+bigrams, if NPMI v ,v show zero or negative score, then we use minimum positive value (i.e.,
+i j
+
+minimum positive normalized pointwise mutual information score) of NPMI v ,v for that edge. See,
+i j
+
+chapter 3, section 3.3, equation 3.1 for the calculation of NPMI v
+i
+,v
+j
+#Linksvi,vj =Count of links
+between vi and vj .
+Calculation of path length: We consider the inverse of link weight between two adjacent vertices as path
+length between them. Here, link weight depends upon semantic similarity and count of links between two
+nodes. This indicates that higher link weight will show more relatedness between nodes and thus the path
+length will be lower (same as used in (Kumar et al. 2013a)).
+
+Pathv ,v 1 (6.2)
+i j LinkWtv ,v
+i j
+
+Where, Pathvi,vj = Path length of path between vi and vj .
+Note: We use this path length in the calculation of geodesic distance between any two nodes.
+Calculating weighted betweenness centrality: Now, to calculate the betweenness centrality score of any
+node (word) vi , we use:
+91
+
+CB vi 
+s v
+
+ t v
+
+ n
+s
+
+t 
+1
+v
+
+i
+ n
+
+ 2
+st
+
+(6.3)
+s t
+Where, st represents the number of shortest (geodesic) paths between s and t and st vi represents
+the number of shortest paths between s and t that passes through vi .
+6.3.5 N-gram Filtration/ Candidate Keyphrases Identification
+We apply different strategies to filter the N-grams of different lengths. For this, we use all identified word
+sequences lies inside the tentative phrase boundary. To filter the noisy unigrams, we use Wikipedia
+anchor texts. Next, to handle word sequences having size greater than one, we apply slightly different
+strategy. First of all, we identify the word having a highest betweenness centrality score and treat it as a
+tentative boundary word for candidate N-gram. Next, with the help of semantic relatedness strength of
+bigrams, we identify the actual span of sophisticated candidate N-grams. Based on the length of word
+sequence inside the tentative phrase boundary, we apply the following procedures.
+Unigrams (i.e. N-grams, N>=1): unigrams contain a huge number of noisy entries so, we remove all
+unigrams from the list, which do not match with any Wikipedia anchor texts. We treat the rest of the
+unigrams as useful unigrams or candidate keyphrases.
+Bigrams (i.e. N-grams, N=2): suppose, we have bigram W1 W2 (where, W1 and W2 represent distinct
+words inside the tentative phrase boundary). Now, if the weighted betweenness centrality score of both
+words of bigram shows high difference (i.e., fixed at 40% in entire experiments) or normalized pointwise
+mutual information is below average then, we break that bigram into unigrams, i.e., W1 and W2 and
+check, whether they fit as unigrams or not.
+92
+
+Figure 6.6: Identifying Phrase boundary for N-grams (N>=2). In this figure a , b , c , d , e , f , g etc. represent
+words. To represent words inside the predefined sequence brackets, i.e. [] are used, words inside circle shows the
+highest betweenness centrality score in the sequence, SR(c d) represents the semantic relatedness score of c d ,
+similarly, SR(d e) represents the semantic relatedness score of d e and so on.
+N-grams (N>=3): To handle the higher length N-grams, we categorize the entire N-gram filtration
+scheme into two cases. Here, both cases depend upon the position of word having highest betweenness
+centrality in the given sequence.
+Case-1:When word having the highest weighted betweenness centrality score in the sequence occurs at
+either end of the sequence(see Figure-6.6): e.g., suppose the last word of the sequence a b c d e , i.e.
+ e , shows highest weighted betweenness centrality score. We consider e as a tentative boundary word.
+Next, to identify the actual span of the candidate N-gram, we check the semantic relatedness strength of
+the nearest bigram (i.e., c d ) and semantic relatedness strength between boundary word and its adjacent
+word (i.e., d e ). If the semantic relatedness score of c d is higher than d e then we break the word
+sequence into a b c d and e . Similarly, if (semantic relatedness score of d e ) >= (semantic
+relatedness score of c d ), then we do not break that word sequence.
+Case-2:When intermediate word shows highest weighted betweenness centrality score (see Figure-6.6):
+e.g., suppose the intermediate word in the sequence k l f g , i.e., l shows the highest betweenness
+centrality score. We consider the word l as tentative boundary word. Next, to calculate the actual span
+of candidate N-grams, we check the semantic relatedness strength between the boundary word (i.e., l )
+and its adjacent words (i.e., k and f ). In this case, if (semantic relatedness score of k l )> (semantic
+relatedness score of l f ), then we split the word sequence into k l and f g . Next, if (semantic
+93
+
+relatedness score of k l ) <= (semantic relatedness score of l g ) then break the sequence into k and l
+f g . After splitting, we check the stability of unigrams and bigrams (by using the method discussed
+above).
+6.4 Ranking Identified Candidate Phrases/N-grams
+The main aim of this step is to rank the identified candidate N-grams (N>=1) and present top k (k>=1)
+candidate N-grams as keyphrases for the given text document.
+For this, we use a list of the identified candidate N-grams (N>=1) (obtained from the previous step)
+and prepare N-gram graph of the given text. Next, we apply improved entropy based algorithm (Ortiz-
+Arroyo, D. 2010) to rank the candidate N-grams. The detailed scheme is given below.
+6.4.1 Preparing N-gram Graph
+We represent the given text as a sequence of the identified candidate keyphrases/N-grams (see Fig(a) and
+Fig(b) inside the Figure-6.7). For this we remove all words from the given text, which do not have any
+match with identified candidate N-grams. Next, we represent each distinct N-gram as a node of graph and
+prepare an N-gram graph. Formally, we can represent an N-gram graph as,G V,E , where each node,
+V V1,V2,...Vn represents the distinct candidate keyphrase /N-gram. Each linkE E1,E2,...,En , represents
+the link between two adjacent nodes (N-grams) (i.e., nodes captured by window of size two candidates
+keyphrases/N-grams) (Fig (c) inside Figure-6.7).
+Calculation of link weight: To calculate the weight of link between adjacent nodes (N-grams), we use
+(1) topical cohesion relation between words of adjacent nodes and (2) co-occurrence frequency of
+adjacent N-grams. Now, to calculate the topical cohesion relation between words of adjacent nodes, we
+add normalized pointwise mutual information score of all distinct word pairs between adjacent N-grams.
+For example, to calculate the topical cohesion between adjacent nodes, i.e., abcd and fg ,(see fig(c),
+inside Figure-6.7, ) we add the normalized pointwise mutual information score between all distinct word
+pairs, i.e., {(a,f), (a,g), (b,f), (b,g), (c,f), (c,g), (d,f), (d,g)}. If normalized pointwise mutual information
+score for any word pair shows negative value, then we consider it zero. Next, we normalize all scores
+given in range [0-1] to a new range [0-10].
+Based on the above discussion, the link weight between two nodes, abcd and fg , i.e.,
+LinkWt abcd,fg will be
+94
+
+ NPMI a,f NPMI a,g NPMI b,f NPMI b,g NPMI c,f NPMI c,g NPMI d,f NPMI d,g 1
+The generalized formula to calculate the link weight can be given as
+LinkWt Vi,Vj n'PMI vi,vj #Links Vi,Vj (6.4)
+vi Vivj Vj
+
+Where, LinkWtVi,Vj =Link weight between two adjacent (connected) nodes Vi and Vj . As here each
+distinct N-gram is used as a node in the N-gram graph. So each node (N-gram) may contain a different
+number of words. Thus, here, vi Vi represents word(s) which exist in node (N-gram) Vi . n'PMI vi,vj 
+represents the normalized PMI score of word pairs (normalized from [0-1] to [0-10]).
+Figure 6.7: Stages of preparing N-gram graph. Fig (a) represents a sample text with two sentences (same as given
+in Figure 6.2). In Fig (b), we represent the same text as a sequence of the identified candidate phrases/N-grams (see
+phrases inside rectangles). The noisy phrases/N-grams are removed (shown by the crossed rectangle). Fig(c)
+represents the N-gram graph of text represented in Fig (b). The number attached to each link shows the count of
+edges between two vertices.
+Calculating path length: Similar to the previous discussion (Sub section 6.3.4), we take the inverse of
+link-weight to calculate path length between two adjacent (connected) nodes.
+
+PathLenV,V 1 (6.5)
+i j LinkWtV,V
+i j
+NOTE: It is already known that, most of the time, occurrence frequency of N-grams decrease with the
+increase in size of N and thus lower length N-grams shows higher influence in ranking. Thus, N-gram
+graph based representation and, especially, the way used to calculate the link weight, reduces the
+95
+
+statistical biases in ranking of N-grams, having different values of N and different occurrence
+frequencies.
+6.4.2 Ranking Candidate Keyphrases/N-grams
+At this step, we identify top k keyphrases for the given document. For this, we combine the information
+theoretic measure with statistical techniques. By this ranking scheme our aim is to get the candidate N-
+grams (N>=1) having maximum reachability or coverage in semantic N-gram graph. At the same time,
+we want to reduce the effect of noisy N-grams in entire calculation. This is the main reason behind the
+selection of centrality measure with entropy based algorithm for ranking of the identified candidate N-
+grams.
+Everett and Borgatti, (1999) and Borgatti, S P. (2003), note that selecting the nodes with the top k 
+centralities isn t the same as selecting the k most important nodes. This is due in part to redundancies
+between top ranking nodes.
+Ortiz-Arroyo, D. (2010), introduced the use of centrality measures with entropy based algorithm to
+identify sets of key players. We use this scheme to rank the identified candidate keyphrases. For this, we
+use the text graph built in the previous section. The detail of entire approach is given below.
+Let i be a centrality score for the node i. The entropy of a graph Gcan be given as:
+H G ilog2 i (6.6)
+i G
+Using this definition, Oritz-Arroyo s algorithm consists of removing each node from the graph,
+calculating the resulting sub-graph s entropy and selecting the k nodes that caused the greatest decrease
+in the graph entropy. The following contains pseudo code for finding the set Bk of k most important
+nodes in a graph based on the centrality measure .
+Algorithm:Oritz-Arroyo s entropy based algorithm for finding sets of key nodes in a graph
+Steps:
+Step 1. H G vlog2 v
+v G
+Step 2. For v Gdo
+Step 3. G' G' G, G' v, u v G,G'
+96
+
+Step 4. Hi G' ulog2 u
+u G'
+Step 5. i H G Hi G' 
+Step 6. End For (see Step 2)
+Step 7. Bk max 1, 2,..., n ,k 
+To accompany this algorithm, Oritz-Arroyo s defines two centrality measures. The centrality measures
+and corresponding entropy are given below
+Centrality measure: v 
+Dv
+,Entropy: HD G ilog2 i (6.7)
+2*E
+i G
+ vt
+Centrality measure: v t T , Entropy: HC G ilog2 i (6.8)
+ st
+i G
+s,t G,s t
+Where, st represents the distance between nodes s and t . Similarly vt represents the distance
+between nodes v and t . E Represents total number of edges in the graph.
+ v is called the connectivity probability distribution and being based on degree, reflects a node s
+communication potential. The entropy based on it, i.e., HD(G), identifies the nodes that most affect the
+graph s density when removed. v is called the centrality probability distribution, it reflects a node s
+ability to reach other nodes in the graph. The entropy based on it, i.e., HC(G), identifies the nodes that
+most affect the graph connectivity. These nodes serve as critical bridges that keep the network connected.
+As, we search the candidate keyphrases, which effectively captures the theme of the document, i.e. in
+graph theoretical term, effectively reachable and have cost effective connection to the maximum number
+of nodes. So, we consider only Eq-6.9, in the entire ranking process.
+6.5 Algorithmic Steps
+Input: Text document, DBpedia extended abstracts, Wikipedia anchor texts.
+Output: A list of Top k extracted keyphrases, where, k may be any user defined number (>=1).
+Algorithmic steps (Phrase identification):
+Step 1. Apply preprocessing steps for a given document, filter sentences and identify tentative phrase
+boundaries (See sub-section 6.3.1, and 6.3.3).
+97
+
+Step 2. Calculate the semantic relatedness score of all bigrams (adjacent word pairs) of the given document
+(See sub-section 6.3.2).
+Step 3. Prepare a word graph of text and calculate weighted betweenness centrality score for all words (See sub-
+section 6.3.4).
+Step 4. Now, identify all sophisticated candidate keyphrases (See sub-section 6.3.5). For this, use (1) word
+sequences inside the tentative phrase boundary, (2) Wikipedia anchor text collection, (3) semantic
+relatedness score of all bigrams of given document and (4) weighted betweenness centrality score of all
+words of the given document.
+Algorithmic steps (Ranking of candidate keyphrases):
+Step 1. Prepare N-gram graph by using identified candidate N-grams (keyphrases) (See sub-section
+6.4.1).
+Step 2. Apply the ranking algorithm to get top k ranked keyphrases (See sub-section 6.4.2).
+6.6 Experiments
+We have tested our devised system by using publicly available and standard dataset related to two
+different domains, i.e. (1) SemEval-2010 dataset (see section 6.6.1) and (2) DUC 2001 dataset (see
+section 6.6.2).
+SemEval-2010 dataset is systematically prepared to evaluate the performance of keyphrase extraction
+techniques for documents related to scientific domain and used in task-5 of SemEval-2010 ((Kim et al.
+2010); (Kim et al. 2013)). DUC 2001 dataset news contains articles related to 30 different topics. It was
+recently used by (Hasan and Ng, 2010), in a survey paper to evaluate the performance of different
+unsupervised state-of-the-art keyphrase extraction techniques.
+In section 6.6.1, we compare the performance of our devised system with statistical, linguistic and
+graph based approaches. In section 6.6.2, we compare our devised system with TFIDF and graph based
+systems. Next, in section 6.6.3, we evaluate the quality of our phrase identification system. Here we (1)
+test the major steps of N-gram filtration scheme and (2) calculate the percentage of the identified
+candidate N-grams, which exactly matches with author/reader/annotator/combine keyphrases on the
+SemEval-2010 dataset and DUC 2001 dataset.
+98
+
+6.6.1 Experiment with SemEval-2010 dataset
+Details of dataset: It contains purposefully selected papers from four different research areas of ACM
+digital library. In particular, the selected articles belong to the following four 1998 ACM classifications:
+C2.4 (Distributed Systems), H3.3 (Information Search and Retrieval), I2.11 (Distributed Artificial
+Intelligence Multi-agent Systems) and J4 (Social and Behavioral Sciences Economics). All three
+datasets (trial, training and test) had an equal distribution of documents from among the categories (see
+Table 6.1).) Table-6.1: Number of documents per topic in the trial, training and test datasets, across the
+four ACM document classifications.
+Table 6.1: Number of documents per topic in the trial, training and test dataset, across the four ACM
+document classifications Dataset Total Document Topic
+Dataset Total Document Topics
+C H I J
+Trial 40 10 10 10 10
+Training 144 34 39 35 36
+Test 100 25 25 25 25
+Table 6.2: Number of author- and reader-assigned keyphrases in the different datasets
+Dataset Author Reader Combined
+Trial 149 526 621
+Training 559 1824 2223
+Test 387 1217 1482
+In this dataset, on average, 15% of the reader-assigned keyphrases did not appear in the text of the paper,
+but this is still less than the 19% of author-assigned keyphrases that did not appear in the papers. The
+maximum recall that the participating systems can achieve on these documents is 85% and 81% for the
+reader- and author assigned keyphrases, respectively.
+Evaluation Metrics and Strategies
+As per evaluation method given in (Kim et al. 2010), we also follow the traditional exact match based
+evaluation metric (i.e., gold standard match). Next, we use the evaluation script available with (Kim et al.
+2010); (Kim et al. 2013) to calculate the micro-averaged precision, recall and F-score. In the evaluation,
+we collect the scores when top 5, 10 and 15 keyphrases are extracted by our devised system. In entire
+evaluation, we use test dataset available with (Kim et al. 2010); (Kim et al. 2013).
+99
+
+Sample Result
+In Table-6.3, we present a sample result on document C-1 of the SemEval-2010 dataset. This table
+contains Reader assigned keyphrases, Author assigned keyphrases and Top-15 Keyphrases extracted by
+our system. The matching keyphrases are represented by bold font.
+Table 6.3: Result on document C-1 of SemEval-2010 dataset
+Reader Assigned Keyphrases: grid servicdiscoveri, uddi, distributwebservicdiscoveriarchitectur, dht base
+uddiregistrihierarchi, deploy issu, bamboo dht code, case-insensit search, queri, longest avail prefix, qo-
+baseservicdiscoveri, autonom control, uddiregistri, scalablissu, soft state.
+Author Assigned Keyphrases: uddi, dht, web servic, grid comput, md, discoveri
+Our-System:distribut web servicdiscoveriarchitectur, grid servicdiscoveri, grid comput, grid service,
+uddi, dht, web service, soft state, uddi registry, servic, distribut hash tabl, scalablissu, autonom control,
+case-insensit search, queri
+Experiments Details
+We compare the results of our devised system with published results of Task-5 of SemEval 2010. For this
+we consider the Top-8 systems, i.e., (1) HUMB, (2) WINGNUS, (3) KP-Miner, (4) SZTERGAK, (5)
+ICL, (6) MAUI, (7) SEERLAB and (8) KX_FBK ((Kim et al. 2010); (Kim et al. 2013)).
+We also compare the result of our devised system with some graph based state-of-the-art and TFIDF
+based systems. We re-implement the graph based state-of-the-art systems. Finally, we use the best
+experimental results on the Semeval-2010 dataset for comparison purpose. The details of the discussed
+system and experimental setup are given below:
+Single Rank: The Single Rank system uses a graph-based ranking algorithm to compute the word scores
+for each single document, based on the document s local graph. The implementation is similar to Wan
+and Xiao, (2008).
+Expand Rank: The Expand Rank Wan and Xiao, (2008) system uses neighborhood knowledge for the
+extraction of keyphrases, along with the use of a different neighbor s number (k=1, 5, and 10). The high
+precision, recall and F-measure in this system is obtained when k=5, i.e., 5 neighbors and window of size
+5 for keyphrase extraction are used.
+100
+
+Result & Evaluation
+Table-6.4, shows the precision, recall and F-measure scores over the reader assigned keyphrases, when
+the top-5, 10 and 15 keyphrases are extracted from all systems. In this case, our system performs better
+than the published results of all top-systems. Table-6.5 shows the precision, recall and F-measure score
+over the combined author-and reader assigned keyphrases when we extract top-5, 10 and 15
+keyphrases from all systems. In this case, the performance of our devised system is comparable to the top-
+scored supervised systems of Semeval-2010 task (if not significantly better). However, our devised
+system performs better than the other graph based state-of-the-art system. Table-6.6, shows precision,
+recall and F-measure score over author-assigned keyphrases when Top-5, 10 and 15 keyphrases are
+extracted from all systems. In this case our system s performance is slightly poor, but still near to the
+score of Top-supervised systems of Semeval-2010 task-5.
+Highest scores in tables, i.e. in Table-6.4, Table-6.5 and Table-6.6 are shown with bold-font. The
+results given in all four tables, i.e. Table-6.4, 6.5 and 6.6, shows that our system is comparable to the top
+supervised systems of this area and performs better than state-of-the-art graph based systems.
+Table 6.4:Precision Recall and F-measure score over reader-assigned keyphrases (SemEval-2010 dataset)
+System Top 5 keywords Top 10 keywords Top 15 keywords
+P R F P R F P R F
+Our-System 31.4 12.8 18.2 26.1 21.4 23.5 22.1 27.2 24.4
+HUMB 30.4 12.6 17.8 24.8 20.6 22.5 21.2 26.4 23.5
+KX_FBK 29.2 12.1 17.1 23.2 19.3 21.1 20.3 25.3 22.6
+SZTERGAK 28.2 11.7 16.6 23.2 19.3 21.1 19.9 24.8 22.1
+WINGNUS 30.6 12.7 18.0 23.6 19.6 21.4 19.8 24.7 22.0
+ICL 27.2 11.3 16.0 22.4 18.6 20.3 19.5 24.3 21.6
+SEERLAB 31.0 12.9 18.2 24.1 20.0 21.9 19.3 24.1 21.5
+Single Rank 25.8 21.3 15.2 22.6 18.8 19.3 18.3 22.9 20.4
+Expand Rank 27.3 11.5 16.2 22.6 18.8 20.6 20.2 24.9 22.5
+Table 6.5:Precision Recall and F-measure score over combine author- reader-assigned keyphrases
+(SemEval-2010 dataset)
+System Top 5 keywords Top 10 keywords Top 15 keywords
+P R F P R F P R F
+Our-System 41.8 13.9 20.9 32.8 22.1 26.4 28.2 27.9 28.1
+HUMB 39.0 13.3 19.8 32.0 21.8 26.0 27.2 27.8 27.5
+WINGNUS 40.2 13.7 20.5 30.5 20.8 24.7 24.9 25.5 25.2
+Kp-MineR 36.0 12.3 18.3 28.6 19.5 23.2 24.9 25.5 25.2
+SZTERGAK 34.2 11.7 17.4 28.5 19.4 23.1 24.8 25.4 25.1
+101
+
+ICL 34.4 11.7 17.5 29.2 19.9 23.7 24.6 25.2 24.9
+SEERLAB 39.0 13.3 19.8 29.7 20.3 24.1 24.1 24.6 24.3
+Single Rank 33.6 10.9 16.4 27.9 19.5 22.9 22.4 24.0 23.1
+Expand Rank 36.1 11.9 17.9 28.3 19.7 23.2 24.1 25.3 24.7
+Table 6.6:Precision Recall and F-measure score over author-assigned keyphrases (SemEval-2010 dataset)
+System Top 5 keywords Top 10 keywords Top 15 keywords
+P R F P R F P R F
+Our-System 22.9 26.3 22.9 15.0 39.7 21.8 12.0 46.7 19.2
+HUMB 21.2 27.4 23.9 15.4 39.8 22.2 12.1 47.0 19.3
+Kp-Miner 19.0 24.6 21.4 13.4 34.6 19.3 10.7 41.6 17.1
+ICL 17.0 22.0 19.2 13.5 34.9 19.5 10.5 40.6 16.6
+Maui 20.4 26.4 23.0 13.7 35.4 19.8 10.2 39.5 16.2
+SEERLAB 18.8 24.3 21.2 13.1 33.9 18.9 10.1 39.0 16.0
+SZTERGAK 14.6 18.9 16.5 12.2 31.5 17.6 9.9 38.5 15.8
+Single Rank 14.1 18.5 16.0 12.3 31.4 17.6 9.9 39.1 15.8
+Expand Rank 16.3 22.7 18.9 13.9 38.0 20.4 10.8 44.0 17.3
+6.6.2 Experiment with DUC 2001 dataset
+Details of DUC 2001 dataset: It contains 309 news articles collected from TREC-9, with two duplicate
+articles (i.e. d05a\FBIS-41815 and d05a\FBIS-41815~). Hence, the actual document count pares down to
+308. The articles can be categorized into 30 news topics where the average length of a document is 740
+words. For the evaluation of keyphrases extracted from all the systems, we employed the annotated set
+obtained from (Wan and Xiao, 2008).
+Evaluation Metrics and Strategies
+Evaluation Metrics: We use same evaluation metrics and script as used in Section 6.7.1.1, but, here we
+also extract the average number of correct keyphrases.
+Evaluation strategy: During the entire evaluation, we apply the following strategy. We stem the assigned
+keyphrases that are available with our dataset, and our system generated keyphrases without removing the
+stopwords between them or changing the order of words. We then count the exact match of our system
+generated keyphrases with the assigned keyphrases (i.e., gold standard match). The same process has been
+applied to the other systems.
+Sample Result
+102
+
+A sample result on DUC 2001 dataset: A sample result is given in Table 6.7. This table contains an
+abstract dataset (Doc_ID: FT923-5089 (DUC-2001)) and annotated keyphrases obtained from Wan and
+Xiao, (2008). Here we present, top 10 keywords extracted by our devised system. The matching N-grams
+are represented using a bold face font. All the results are in stemmed from (porter stemmer is used).
+Table 6.7: Top 10 keyphrases extracted by our devised system on DUC 2001 Doc-ID: FT923-5089
+Annotated Keyphrases hurricane andrew; florida; louisiana; president george bush; election
+campaign; emergency relief; disaster;
+Our-System presidgeorg bush; hurricanandrew; mr bush; elect campaign; florida;
+(Stemmed Form) emergency relief; devast inhabit; disaster; presidenti rival; Louisiana
+Experiments Details
+We compare our devised system with the graph based state-of-the-art systems, like: Single Rank, Expand
+Rank and TFIDF based system. The experimental setup and details of systems used in keyphrase
+extraction by using DUC 2001 dataset, is given below:
+1. TFIDF: We use TFIDF based system (the most robust and stable system according to the latest
+survey, (Hasan and Ng, 2010)) and present the result by taking N= 40% of the size of the
+document. Here N represents the number of top scored words used in the formation of phrases. At
+N= 40% of size of document (count of the number of distinct words in the document) the TFIDF
+based system shows the best result.
+2. Single Rank: The same experimental setup is used as given in (Wan and Xiao, 2008).
+3. Expand Rank: The Expand Rank Wan and Xiao, (2008), uses a different neighbor s number
+(k=1, 5, and 10). The highest precision, recall and F-measure is obtained by this system, when k=5,
+five neighbors and window of size 5 for keyphrase extraction is used. The same experimental setup
+is used as given in (Wan and Xiao, 2008).
+Results
+The results are given in Table 6.8. From the results, it is clear that our devised system shows significant
+improvement in the F-measure score, when top-5 keyphrases and top-10 keyphrases are extracted. The
+improvements in the quality of results over state-of-the-art graph based systems and statistical (i.e.,
+TFIDF) systems, also shows the effectiveness of our devised system.
+103
+
+Table 6.8: Evaluation Results with DUC-2001 dataset
+System 5-Keys Extracted 10-Keys Extracted
+Average Precision Recall F-measure Average Precision Recall F-measure
+TFIDF 1.756 0.351 0.217 0.268 2.360 0.236 0.292 0.261
+Single Rank 1.821 0.364 0.225 0.278 2.461 0.246 0.304 0.272
+Expand Rank (K=1) 1.834 0.367 0.227 0.281 2.652 0.265 0.328 0.293
+Expand Rank (k=5) 1.957 0.391 0.242 0.299 2.879 0.288 0.356 0.318
+Expand Rank (k=10) 1.844 0.369 0.228 0.282 2.854 0.285 0.353 0.315
+Our-System 2.077 0.415 0.257 0.317 3.205 0.320 0.396 0.353
+6.6.3 Justification of our approach and Quality of Extracted Phrases
+In this experiment, we evaluate the gain of each of the algorithmic stages applied for automatic
+identification of the candidate N-grams. Next, we compare the efficiency of our phrase identification
+system w.r.t., other state-of-the-art systems.
+Justification of our approach
+In this experiment, we evaluate the gain at different stages of candidate keyphrase (N-gram, N>1)
+identification system. As, our devised system use all distinct word sequences inside the tentative phrase
+boundary as the source for all candidate N-grams (keyphrases). Next, it uses the weighted betweenness
+centrality score of words to identify the boundary word for candidate N-grams. Finally, it uses the
+semantic score of word pairs to identify the actual span of candidate N-grams (N>1). To check the gain at
+each of these three levels, we design three experimental cases (see below).
+Case1. Identifying Effect of tentative phrase boundary: The main aim of this experimental study is to
+identify the percentage of annotated keyphrases (available with dataset) which lies inside the
+tentative phrase boundary (Sub-section 6.3.1). The very high average percentage 98% (Table-2),
+validates our dependency on the tentative phrase boundary. However, word sequences inside the
+tentative phrase boundary may contain noisy terms with the sophisticated candidate N-grams or it
+may contain the combination of more than one sophisticated candidate N-grams. So,we use
+additional strategies (as discussed earlier).
+Case2. Effect of weighted betweenness centrality scores of words: This experimental study identifies
+the percentage of annotated keyphrases, whose boundaries lie at both, i.e., tentative phrase
+boundary and highest betweenness centrality scored word of the given sequence (Sub-section
+6.4.4). Experimental observations show that in 43% cases with the Semeval 2010 dataset and in
+45% cases with DUC 2001 dataset, words having a highest betweenness centrality score in the
+given sequence and tentative phrase boundary act as a real boundary for candidate keyphrases.
+104
+
+Case3. Correcting boundaries of candidate keyphrases: This experimental study identifies the effect
+of boundary correction supported by normalized pointwise mutual information score of bigrams
+(Sub-section 6.3.5). This experimental study indicates that, after applying Case2 , 67% (i.e., 100-
+43) cases with the Semeval 2010 dataset and 65%(i.e.,100-45) cases with DUC 2001 dataset
+requires additional support to identify the sophisticated candidate keyphrases. Experimental
+observation shows that on average 93% cases (from rest 67% cases) with Semeval 2010 data set
+and 97% cases (from rest 65% cases) with DUC 2001 dataset used, normalized pointwise mutual
+information score based boundary correction to get the actual span of candidate keyphrases (N-
+grams).
+Table 6.9: Observations related to the candidate keyphrase boundary
+Dataset Case1 Case2 Case3
+Semeval 2010 97.70% 43.00% 93.00%
+DUC 2001 100.00% 45.00% 97.00%
+Analysis: From the above experiments (as given in case2), it is clear that in a lot of cases, highest
+betweenness centrality scores of words help us in identifying the between/near-to/exact boundary word in
+the word sequence inside the tentative phrase boundary. However, to recheck the actual span of candidate
+keyphrases, we use the normalized pointwise mutual information score of bigrams. The improvements in
+experimental results also justify our approach.
+Comparison with other state-of-the-art
+In this section, we use three state-of-the-art unsupervised keyphrase extraction systems to compare the
+quality of our candidate N-gram (N>=1) identification system. The details are:
+TFIDF: We use the phrase formation steps by TFIDF based system (the most robust and stable system
+according to the latest survey, (Hasan and Ng, 2010)) and present the result by taking N= 40% of the size
+of the document. Here N represents the number of top scored words used in the formation of phrases. At
+N= 40% of size of document (count of the number of distinct words in the document) the TFIDF based
+system shows the best result.
+Single Rank: We use the phrase formation steps (as discussed in (Hasan and Ng, 2010)) to prepare all
+candidate N-grams.
+Expand Rank: We use the best results of phrase formation step (Hasan and Ng, 2010), when considering
+k=5 nearest neighbor documents at a time.
+105
+
+From the results given in Table 6.10, it is clear that our devised system effectively identifies the
+candidate keyphrases (N-grams).
+Table 6.10: compare the quality of the identified candidate N-grams (N>=1)
+Systems SemEval-2010 dataset DUC 2001 dataset
+Author Reader/Annotator Combined Reader/Annotator
+TFIDF 74.04% 76.59% 75.63% 77.11%
+Single Rank 74.00% 75.14% 75.00% 77.00%
+Expand Rank (k=5) 77.15% 79.32% 78.00% 79.09%
+Our Devised System 97.03% 93.71% 94.01% 99.00%
+Time complexity and related issue
+The running time of the devised system depends upon the running time of the following key techniques:
+4. Weighted betweenness centrality (Sub-section-6.3.2): The running time of this algorithm is:
+
+2
+On logn nm ; where, n = Total number of nodes (here distinct words) in the word graph of
+text and m = Total number of edges in the word graph of text.
+5. Calculating normalized pointwise mutual information score (used in sub-section-6.3.4): As,
+most of the LUCENE based indexing is taken as offline process, so, we just concentrate on
+calculation of normalized pointwise mutual information score. In a traditional system having
+2GB RAM and 2.2 GHz dual core processor, the devised system calculates the normalized
+pointwise mutual information score of 7000 distinct bigrams.
+6. Using Oritz-Arroyo s entropy based algorithm for finding sets of key nodes in a graph (Section
+
+5): The running time of this algorithm is: On 3 ; Where, n = Total number of nodes (here
+distinct candidate keyphrases/N-grams) in the N-gram graph. However, the counts of distinct
+candidate N-grams lie in the range of [30-40%] of total number of words of the given
+document.
+6.7 Chapter Conclusion and Future Work
+In this chapter, we present a two-step process for keyphrase extraction, i.e., (1) identification of candidate
+keyphrases and (2) ranking of the identified candidate keyphrases.
+To identify the candidate keyphrases, we effectively utilize the local and global statistical features and
+knowledge base. We use the concept of weighted betweenness centrality, Wikipedia anchor text and
+semantic relatedness scores of bigrams (w.r.t., DBpedia extended abstracts). It is important to note that,
+the use of the weighted betweenness centrality score for identification of boundary word is more global
+106
+
+than the use of frequency based local features. As, the use of the semantic word graph of text, to calculate
+the weighted betweenness centrality score, captures more global connectivity information w.r.t., a
+common frequency based statistical measure.
+To rank the identified candidate keyphrases, we effectively utilize the combined use of information
+theoretic measure and statistical features. This step not only reduces the effect of noisy terms, but also
+improves the quality of ranking. To preserve the local context of words and to avoid the bias by lower
+length frequent N-grams, we introduce the concept of N-gram graph. Experimental results show that our
+devised system is more stable than other state-of-the art systems on different datasets. The entire scheme
+is properly evaluated on abstract and full length documents related to two different domains (i.e., News
+articles and scientific domain).
+The limited linguistic dependencies and evolving nature of Wikipedia (i.e., increase in size and
+continuous extension of Wikipedia in several different languages), opens the scope to extend the system
+into multiple domains and multi-lingual environments.
+107
+
+108

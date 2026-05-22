@@ -1,0 +1,566 @@
+88
+CHAPTER 5
+FUZZY PID SUPERVISED ONLINE ADAPTIVE NEURO FUZZY
+INFERENCE SYSTEM BASED CONTROLLER FOR BRUSHLESS DC
+MOTOR
+5.1 INTRODUCTION
+Supervised learning techniques are more powerful in machine learning than
+unsupervised techniques because the availability of labelled training data provides
+clear criteria for model optimization (Mosavi et al 2012). Supervised learning of
+ANFIS structure can be formed using off line operation and online operation. Both
+operation have two type of learning i.e., structure learning and parameter learning.
+Structure learning is primary to extract the fuzzy logic rules from the input data with
+tuning of fuzzy partitions for the input and output spaces. Then, the parameter
+learning adjusts the parameters of each rule. These two phases are completed
+sequentially in off line operation. In the first phase, input data is partitioned and in
+second phase, premises and consequent parameter of the network is updated using
+gradient descent method and recursive least square method respectively.
+Main drawback of this sequential learning scheme of off-line operation is
+that, it requires large quantity of representative data collection in advance and also
+independent realization of the structure and parameter learning usually takes lot of
+time. To conquer these problems and for faster learning, online operation has been
+introduced to perform the structure and parameter learning phases concurrently. To
+enhance the performance still further, fuzzy PID supervised online learning of ANFIS
+controller is developed in this section.
+The fuzzy PID supervised online Adaptive Neuro Fuzzy Inference System
+(ANFIS) combines the merits of fuzzy ART, neural network and fuzzy inference
+system. Moreover, it performs the structure and parameter learning phases
+
+89
+simultaneously. The structure learning is based on the partition of input space by using
+different partitioning methods such as grid partitioning, tree partitioning and scatter
+partitioning. In grid partitioning, size of fuzzy rules generated grows exponentially.
+Tree partitioning relieves the above problem but it needs more membership functions
+for each input to define fuzzy regions and these membership functions do not usually
+bear clear linguistic meanings. The scatter partitioning is usually dictated by the
+desired input-output data pairs and makes it hard to estimate the overall mapping
+directly from the consequent of each rule s output. In order to overcome the
+drawbacks of partitioning methods, fuzzy ART clustering method is proposed for
+structure learning of ANFIS speed controller. In addition, fuzzy ART has faster
+convergence rate i.e., it requires much less training iterations. Also it has high online
+learning capability property i.e., fuzzy ART can learn a new pattern without having to
+retain the network (Cheng-Jian Lin & Chin-Teng Lin 1997). The parameter learning is
+based on the fuzzy PID adaptation control law.
+The effectiveness of controller is validated for different operating
+conditions of the Brushless DC motor such as constant load conditions, varying load
+conditions and varying set speed conditions. Fuzzy PID supervised online ANFIS
+controller is compared with anti wind up PID controller, fuzzy PID controller, offline
+ANFIS controller, PID supervised online ANFIS controller, Online recursive least
+square error back propagation algorithm based ANFIS controller, and fuzzy online
+gain tuned anti wind up PID controller. For effective comparisons of the controllers,
+the following performance parameters such as rise time, settling time, recovery time,
+peak overshoot, undershoot, and steady state error are measured and analyzed for the
+above considered controllers.
+5.2 DESIGN OF FUZZY PID SUPERVISED ONLINE ANFIS
+CONTROLLER
+The structure of fuzzy PID supervised online ANFIS controller is shown in
+Figure 5.1 and its simulink model is shown in Figure 5.2.
+
+90
+Figure 5.1 Structure of fuzzy PID supervised online ANFIS controller
+Figure 5.2 Simulink model of fuzzy PID supervised online ANFIS
+controller
+
+91
+Typical fuzzy PID controller is created with a fuzzy PD controller with an
+integrator and a summation unit at the output. It has two inputs that are error (e) and
+rate of change of error ((cid:507)e) and one output that is the supervised output (U ). The
+F
+equation for fuzzy PID controller is expressed in equation (5.1) as,
+(5.1)
+Where, (cid:302)
+(cid:1847)
+1 (cid:3007)is
+(cid:3404)
+th
+(cid:2009)
+e
+(cid:883)
+p
+(cid:1499)
+ro
+(cid:1847)
+po
+(cid:3397)
+rti
+(cid:2010)
+on
+1
+a
+(cid:1516)
+l g
+(cid:1847)
+ain, (cid:533)1 is the integral gain and U is the
+output of the fuzzy PD controller. The fuzzy PD controller has two inputs that are
+error (e) and rate of change of error ((cid:507)e) and one output (U) and it is shown in Figure
+5.3. The inputs are distributed with seven triangular membership functions and output
+is distributed with forty-nine constant values.
+Figure 5.3 Structure of fuzzy PD controller
+Fuzzy inference system is modelled by zero order Takagi Sugeno (T-S)
+fuzzy system. In realistic control applications, the triangular membership function is
+generally selected for representing fuzzy sets in T-S fuzzy inference system. Because,
+in term of real-time requirements by the inference engine, their parametric, functional
+description of membership function can be easily obtained, stored with minimal use of
+memory and can be manipulated efficiently. The triangular membership function is
+described by the equation (5.2) as,
+
+92
+(cid:3)0,(cid:3)(cid:3)(cid:1876) (cid:3409) 0
+(cid:1747)
+(cid:3051)(cid:2879)(cid:3028)(cid:3285)
+(5.2)
+(cid:1750)(cid:3029)(cid:3285)(cid:2879)(cid:3028)(cid:3285)(cid:481)(cid:3)(cid:1853)(cid:3037) (cid:3409) (cid:1876) (cid:3409) (cid:1854)(cid:3037)
+(cid:3030)(cid:3285)(cid:2879)(cid:3051)
+(cid:1858)((cid:1876)(cid:481)(cid:1853)(cid:481)(cid:1854)(cid:481)(cid:1855)) =
+(cid:1748) (cid:3030)(cid:3285)(cid:2879)(cid:3029)(cid:3285)(cid:481)(cid:1854)(cid:3037) (cid:3409) (cid:1876) (cid:3409) (cid:1855)(cid:3037)
+(cid:1750)
+Where, a and c locate the
+(cid:1749)
+feet 0o,(cid:3)f(cid:3) (cid:3)t(cid:3)(cid:1855)h(cid:3037)e (cid:3409)tri(cid:1876)an(cid:3)(cid:3)gle and the parameter b locates
+the peak.
+Figure 5.4 Distribution of membership function for error in rpm
+Figure 5.5 Distribution of membership functions for rate of change of
+error in rev/s2
+The distribution of membership functions for the error and the rate of
+change of error are shown in Figure 5.4 and 5.5. The input range for the error is from -
+500 to 1500 and membership function denote by A,B,C,D,E,F and G. The range for
+
+93
+the rate of change of error is from -1*108 to 3.824*104 and membership function
+denoted by A1, B1, C1, D1, E1, F1 and G1. The range of output is from -1.584*104 to
+1.142*104. The distribution of output is shown in Figure 5.6.
+Figure 5.6 Distribution of output of the fuzzy PD controller
+Totally 49 rules are created for fuzzy PD controller and few rules are
+described in equation (5.3). The overall fuzzy rule is shown in Table 5.1. The set of
+rules can be separated into three clusters to realize the logic of incorporating the rule
+base as in Table 5.1.
+(cid:1870)(cid:1873)(cid:1864)(cid:1857)(cid:3)1:(cid:1861)(cid:1858)(cid:3)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1827)(cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:959)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1827)(cid:883)(cid:3)(cid:1872)(cid:1860)(cid:1857)(cid:1866)(cid:3)(cid:1847)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1842)
+(cid:1709)
+(cid:1870)(cid:1873)(cid:1864)(cid:1857)(cid:3)14:(cid:1861)(cid:1858)(cid:3)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1828)(cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:959)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1833)(cid:883)(cid:3)(cid:1872)(cid:1860)(cid:1857)(cid:1866)(cid:3)(cid:1847)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1845) (5.3)
+(cid:1709)
+(cid:1870)(cid:1873)(cid:1864)(cid:1857)(cid:3)28:(cid:1861)(cid:1858)(cid:3)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1830)(cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:959)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1827)(cid:883)(cid:3)(cid:1872)(cid:1860)(cid:1857)(cid:1866)(cid:3)(cid:1847)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1840)
+(cid:1709)
+(cid:1870)(cid:1873)(cid:1864)(cid:1857)(cid:3)35:(cid:1861)(cid:1858)(cid:3)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1831)(cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:959)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1830)(cid:883)(cid:3)(cid:1872)(cid:1860)(cid:1857)(cid:1866)(cid:3)(cid:1847)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1845)
+(cid:1709)
+(cid:1870)(cid:1873)(cid:1864)(cid:1857)(cid:3)49:(cid:1861)(cid:1858)(cid:3)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1833)(cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:959)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1829)(cid:883)(cid:3)(cid:1872)(cid:1860)(cid:1857)(cid:1866)(cid:3)(cid:1847)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1840)(cid:3)
+
+94
+Table 5.1 Rule base for fuzzy PD controller
+Rate of Change of Error ((cid:507)e)
+)e(
+rorrE
+deepS
+U A1 B1 C1 D1 E1 F1 G1
+A P P S S S S S Cluster 1
+B P P S S S S S Cluster 2
+C P P S S S S S Cluster 3
+D N N S S S S S
+E N N S S S S S
+F N N N N P P P
+G N N N P P P P
+Cluster 1: In this cluster of rules, error (e) and its rate of change of error
+(cid:11)(cid:507)e) have very small positive or negative values or equal to zero. This implies that the
+process output has strayed off slightly from the set point but is still close to it. Thus
+small values of control signals (S) are required to correct these small deviations and
+these rules mainly relate to the steady state performance of the process.
+Cluster 2: For this group, error (e) is positive big and its rate of change of
+error ((cid:507)e) is negative big or error (e) is negative big and rate of change of error ((cid:507)e) is
+positive big, suggesting that the process output is far below or far away from the set
+point. To bring the process output towards the set point, the controller applies an
+appropriate positive control signal (P) to speed up or slow down the approach towards
+the set point.
+Cluster 3: In this cluster the error is negative large or medium, implying
+that the process output is significantly above the set point. Also the fractional
+derivative of the error is negative implying that the process output is moving away
+from the set point. Hence the controller applies a negative control signal (N) to speed
+up or slow down the approach towards the set point. Weighted average defuzzification
+method is used for converting fuzzy set into crisp set.
+The output of fuzzy PD controller is processed by proportional integral
+controller and it will provide supervised output (U ) for the online ANFIS controller
+F
+
+95
+(U ). Error between supervised output and online ANFIS controller output is
+C
+expressed by the equation (5.4) as,
+(5.4)
+Next, the
+(cid:1831)
+p(cid:3002)ro
+=
+ce
+(cid:1847)
+ss(cid:3007) o
+(cid:3398)
+f a
+(cid:1847)
+p(cid:3004)plying online learning algorithm to identify ANFIS
+parameters has been discussed.
+The ANFIS system, as the name suggests, is an adaptive neuro-fuzzy
+inference machine. It has two structures that are artificial neural network and fuzzy
+inference system.
+The advantages of neural networks are: it has better learning capacity,
+generalization capacity and robustness in relation to disturbances. The disadvantages
+of the neural networks are: impossible interpretation of the functionality and difficulty
+in determining the number of layers and number of neurons.
+The advantages of the fuzzy systems are: capacity to represent inherent
+uncertainties of the human knowledge with linguistic variables, simple interaction of
+the expert of the domain with the engineer designer of the system, easy interpretation
+of the results because of the natural rules representation, easy extension of the base of
+knowledge through the addition of new rules and robustness in relation of the possible
+disturbances in the system.
+The disadvantages fuzzy system are: incapable to generalize, or either, it
+only answers to what is written in its rule base, it s not robust in relation to the
+topological changes of the system, such changes would demand alterations in the rule
+base and it depends on the existence of an expert to determine the inference logical
+rules. ANFIS combines the advantages of both artificial neural networks and classic
+fuzzy systems. It also eliminates the shortcomings of the neural network and fuzzy
+logic system and it works as a universal approximator (Varatharaju et al 2011).
+
+96
+Figure 5.7 Architecture of fuzzy ART- ANFIS Network
+The fuzzy ART- ANFIS controller consists of six layers and shown in
+Figure 5.7. They employ two algorithms for parameter learning (i.e. Recursive Least
+Square and Error - Back Propagation) and one algorithm for automatic structure
+learning (i.e. fuzzy-ART). Fuzzy ART implements fuzzy logic into ART pattern
+recognition, thus enhancing generalizability. An optional feature of fuzzy ART is
+complement coding, a means of incorporating the absence of features into pattern
+classifications, which goes a long way towards preventing inefficient and unnecessary
+category proliferation (Kwang-Baek Kim & Sungshin Kim 2008).
+Layer 1 is known as the input normalization layer. In this layer, ANFIS-
+ART uses the technique of complement coding from fuzzy-ART to normalize the
+input training data. Complement coding helps in avoiding the problem of category
+proliferation when using fuzzy-ART for data clustering (Kwang-Baek Kim &
+Sungshin Kim 2008).
+Layer 2 is known as input fuzzification layer. The nodes belonging to this
+layer are called input-term nodes and each represents a term of an input-linguistic
+variable and functions as a 1-D membership function. Fuzziness of the trapezoidal
+
+97
+membership function is regularized. Premises parameters or non-linear parameters
+adjust the shape and the location of the membership function. Those parameters are
+adjusted during the training mode of operation by the error back-propagation
+algorithm. These premises parameters or nonlinear parameters are updated at each
+iteration i.e., after each input-output pair is received during training and the
+instantaneous error function is minimized. For each input-output training data pair, the
+ANFIS operates in the forward pass in order to calculate the current output.
+Afterwards, starting from the output layer, and moving backwards, the error back-
+propagation executes to calculate the derivatives for each node at every layer of the
+network. At the end of each iteration, non-linear parameter of the input membership
+function is updated.
+Layer 3 is known as fuzzy AND operation layer. Each node in this layer
+performs a fuzzy-AND operation. T-norm operator of the algebraic product is selected
+and it will results in each node s output being the product of all of its inputs. The
+output of each node in this layer represents the firing strength or the activation value
+of the corresponding fuzzy rule and the number of fuzzy rules will be equal to the
+number of input term nodes. The latter is common for all the input variables.
+Therefore, each fuzzy rule may be assigned an index equal to the corresponding index
+of the input term node, which is common for each input linguistic variable.
+Layer 4 is known as the normalization of each rule firing strength layer.
+The output of the kth node is the firing strength of each rule divided by the total sum of
+the activation values of all the fuzzy rules. This results in the normalization of the
+activation value for each fuzzy rule.
+Layer 5 is known as a linear rule consequence parameter layer. Each node k
+in this layer is accompanied by a set of adjustable parameters and implements the
+linear function. Adjustable parameters are called consequent parameters or linear
+parameters of the ANFIS system and they are adjusted by the recursive least square
+algorithm. For the online ANFIS controller, the inputs and output parameters are
+considered to be e, (cid:507)e and U . The output is expressed in equation (5.5) as,
+C
+
+98
+(5.5)
+Where(cid:1858), (cid:3435)(cid:1857)e((m(cid:1865))) (cid:481)a(cid:959)n(cid:1857)d ((cid:1865)(cid:507)e)((cid:3439)m(cid:3)(cid:1856)) ((cid:1865)are) =co(cid:3)n(cid:1847)tr(cid:3004)o(ll(cid:1865)er) input vectors, f is the known
+function of the inputs and d(m) is the unknown parameter to be estimated. In order to
+identify the unknown parameter d(m), input-output training data is required for the
+target system and it is obtained from the fuzzy PID supervised control algorithm and
+expressed in set of t linear equation given in (5.6) as,
+(5.6)
+By the ap(cid:1858)(cid:3047)p(cid:3435)li(cid:1857)c(a(cid:1865)tio)n(cid:481)(cid:959) o(cid:1857)f( (cid:1865)re)c(cid:3439)u(cid:3)r(cid:1856)s(iv(cid:1865)e) l=ea(cid:3)s(cid:1847)t (cid:3007)sq((cid:1865)ua)re algorithm, the consequent or
+linear parameter of the online ANFIS controller is updated in the layer 5.
+Layer 6 is known as output layer. This layer consists of one and only node
+that creates the network s output as the algebraic sum of the node s inputs.
+5.3 SIMULATION RESULTS AND DISCUSSIONS
+Speed response for constant load condition, varying load conditions and
+varying set speed conditions are analyzed for the considered Brushless DC motor.
+Control system performance parameters such as rise time, settling time, recovery time,
+steady state error, overshoot and undershoot are obtained for the fuzzy PID supervised
+online ANFIS controllers and compared with anti wind up PID controller, fuzzy PID
+controller, offline ANFIS controller, PID supervised ANFIS controller, Online
+recursive least square error back propagation algorithm based ANFIS controller, and
+fuzzy online gain tuned anti wind up PID controller.
+5.3.1 Result for constant load condition
+In this section, simulation results of the speed response of Brushless DC
+motor under no load and full load conditions are presented. Figure 5.8 shows the
+speed response curve for no load condition with a set speed of 1500 rpm and the
+control system parameters are presented in Table 5.2. The speed response is separated
+into two periods i.e., transient period and steady state period. During transient period,
+
+99
+the peak overshoot of speed response is 2.5008 % and 2.1150 % for anti wind up PID
+controller and fuzzy PID controller respectively. For offline ANFIS controller, the
+peak overshoot is 1.5789 %, it is 1.2457% for PID supervised ANFIS controller and
+0.7460% overshoot for online recursive least square error back propagation based
+ANFIS controller. For fuzzy online gain tuned anti wind up PID controller, it is
+0.2133 % and therefore it is better than the controllers notified above. But with fuzzy
+PID supervised online ANFIS controller, the peak overshoot is 0.1103% only and it is
+the best controller.
+During steady state period, the set speed is attained in short time of 0.036
+sec for fuzzy PID supervised online ANFIS controller and it is comparatively higher
+for other controllers. Steady state error is comparatively lower (0.133% ) for fuzzy
+online gain tuned anti wind up PID controller and it gets almost eliminated (0.15 rpm
+or 0.01 %) for fuzzy PID supervised online ANFIS controller. From the comparison
+results, it evident that, fuzzy online gain tuned anti wind up PID controller is the better
+controller and fuzzy PID supervised online ANFIS controller is the best controller.
+Figure 5.8 Speed response of Brushless DC motor under no load condition
+(0 Nm) with set speed of 1500 rpm
+
+100
+Table 5.2 Control system parameters for no load condition
+Control system parameters
+Steady %
+Rise Peak Peak Peak
+Controllers Settling state Steady
+time time value overshoot
+time(sec) error state
+(sec) (sec) (rpm) (%)
+(rpm) error
+AW PID 0.0314 0.0436 1537.5 2.5008 0.0446 17 1.133
+Fuzzy PID 0.0300 0.0415 1531.7 2.1150 0.0420 10.5 0.7
+Offline
+0.0300 0.0411 1523.7 1.5789 0.0384 4 0.266
+ANFIS
+PID
++ 0.0300 0.0410 1518.7 1.2457 0.0384 3.5 0.233
+ANFIS
+Online
+RLS-BP- 0.0300 0.403 1511.2 0.746 0.045 2.5 0.166
+ANFIS
+Fuzzy AW
+0.0300 0.0420 1503.2 0.2133 0.043 2 0.133
+PID
+Fuzzy
+PID + 0.0300 0.0403 1501.7 0.1103 0.036 0.15 0.01
+ANFIS
+Figure 5.9 Speed response of Brushless DC motor under full load condition
+(25 Nm) with set speed of 1500 rpm
+Figure 5.9 shows the speed response curve for full load conditions (25
+Nm). Control system parameters are provided in Table 5.3. From this plot and Table
+
+101
+5.3, rise time for fuzzy online gain tuned anti wind up PID controller and fuzzy PID
+supervised online ANFIS controller, it is only 0.03 sec but other controllers has larger
+rise time i.e., greater than 0.04 sec. Also, set speed of 1500 rpm is attained quickly
+with fuzzy PID supervised online ANFIS controller. The steady state error is also in
+favor of the fuzzy PID supervised online ANFIS controller, i.e., it has 0.066% only. It
+is clear that, the Fuzzy PID supervised online ANFIS controller outperform the other
+controllers in all aspects. Fuzzy PID supervised online ANFIS controller is the best of
+all considered controllers.
+Table 5.3 Control system parameters for full load condition
+Control system parameters
+Steady %
+Rise Peak Peak Peak
+Controllers Settling state Steady
+time time value overshoot
+time(sec) error state
+(sec) (sec) (rpm) (%)
+(rpm) error
+AW PID 0.0449 0.4343 1527.9 1.8633 0.0578 16 1.066
+Fuzzy PID 0.0418 0.0573 1518.7 1.2490 0.0538 10.8 0.72
+Offline
+0.0418 .0569 1509.5 0.6351 0.0538 3 0.2
+ANFIS
+PID
++ 0.0453 0.7662 1500 0 0.0584 5.5 0.36
+ANFIS
+Online
+RLS-BP- 0.044 - - - 0.05 8.5 0.566
+ANFIS
+Fuzzy AW
+0.0300 0.0405 1500 0 0.042 2.5 0.166
+PID
+Fuzzy
+PID + 0.0300 0.0403 1501.7 0.1103 0.036 1 0.066
+ANFIS
+5.3.2 Result for varying load condition
+In most of the industrial applications, the drive is always subjected to
+varying load conditions. In order to ascertain the superiority of the proposed
+controller, the closed loop system of the Brushless DC motor is operated with sudden
+change in load conditions. The speed responses for varying load conditions are
+described in this section for two cases. For case A, speed is set at 1500 rpm and load is
+
+102
+varied from no load (0 Nm) to full load (25 Nm) at 0.4 sec. In case B, speed is set at
+1500 rpm and load is varied from full load (25 Nm) to no load (0 Nm) at 0.4 sec.
+Figure 5.10 shows the speed response curves for case A.
+Figure 5.10 Speed response of Brushless DC motor with load variation
+from no load (0 Nm) to full load (25 Nm)
+At the time of load change, very low speed drop is witnessed for fuzzy
+online gain tuned anti wind up PID controller and lowest speed drop for fuzzy PID
+supervised online ANFIS controller. Also, with these controllers, the overshoot is
+zero. When any sudden disturbance in operating condition occurs, the system will take
+time to return to the set speed and this is termed as recovery time. Recovery time is
+measured for all controllers and it is 0.42 sec for fuzzy online gain tuned anti wind up
+PID controller and 0.41 sec for fuzzy PID supervised online ANFIS controller. For
+the other controllers the recovery time is larger. Figure 5.11 shows the speed response
+of Brushless DC motor with load change from full load to no load and control system
+parameter for both cases are provided in Table 5.4. When sudden load rejection
+occurs, speed will get increased and rise in speed is witnessed for all controllers
+except fuzzy PID supervised online ANFIS controller. For realistic load variation
+conditions, fuzzy online gain tuned anti wind up PID controller is performing better
+and clearly fuzzy PID supervised online ANFIS controller is the best controller than
+the other considered controllers.
+
+103
+Figure 5.11 Speed response of Brushless DC motor with load variation
+from full load (25 Nm) to no load (0 Nm)
+Table 5.4 Control system parameters for varying load condition
+Control system parameters
+Steady %
+Load Peak Peak Peak
+Controllers Recovery state Steady
+conditions time value overshoot
+time(sec) error state
+(sec) (rpm) (%)
+(rpm) error
+Case A 0.4417 1519.5 1.3025 0.46 10 0.666
+AW PID
+Case B 0.5313 1533.5 2.2304 0.6 21.5 1.433
+Case A 0.4010 1516.5 1.1255 0.44 10.5 0.7
+Fuzzy PID
+Case B 0.4517 1521.9 1.4587 0.445 9.5 0.633
+Offline Case A 0.4002 1501.8 0.120 0.46 2.8 0.186
+ANFIS Case B 0.4028 1507.2 0.4821 0.45 3.5 0.233
+PID Case A 0.7948 1500 0 0.44 5.5 0.366
++
+Case B 0.7752 1503.5 0.2363 0.48 2 0.133
+ANFIS
+Online Case A - - - 0.43 6.5 0.433
+RLS-BP-
+Case B 0.430 1503 0.2 0.45 2.5 0.166
+ANFIS
+Fuzzy AW Case A - - - 0.42 1.5 0.1
+PID Case B 0.404 1502 0.1333 0.42 1 0.066
+Fuzzy Case A 0.4001 1500 0 0.41 1 0.066
+PID +
+Case B 0.7939 1500.2 0.0144 0.405 0.16 0.0106
+ANFIS
+
+104
+5.3.3 Result for varying set speed condition
+In process industries, the set speed of the drive will be changed as per the
+requirement of processes. In order to validate the effectiveness of the proposed
+controllers under varying set speed conditions.
+Figure 5.12 Speed response of Brushless DC motor with set speed variation
+from 1500 rpm to 1000 rpm
+Figure 5.13 Speed response of Brushless DC motor with set speed variation
+from 1000 rpm to 1500 rpm
+
+105
+Two varying set speed operating conditions are assumed and simulated. In
+case A, set speed is varied from 1500 rpm to 1000 rpm and in case B, set speed is
+varied from 1000 rpm to 1500 rpm. For both cases, the load is set at no load. Figure
+5.12 shows the speed response for case A and Figure 5.13 shows the speed response
+for case B. The control system parameters for both cases are presented in Table 5.5.
+Table 5.5 Control system parameters for varying set speed condition
+Control system parameters
+Set Speed Peak Peak Steady
+Controllers Recovery % Steady
+conditions undershoot overshoot state error
+time(sec) state error
+(%) (%) (rpm)
+Case A 0.1 - 0.495 15.5 1.55
+AW PID
+Case B - 2.133 0.48 9.5 0.633
+Case A 0.35 - 0.47 10.3 1.03
+Fuzzy PID
+Case B - 2.033 0.475 10.8 0.72
+Offline Case A 0.6 - 0.47 6 0.6
+ANFIS Case B - 1.58 0.465 4.5 0.3
+PID Case A 1.6 - 0.48 20 2
++
+Case B - 1.23 0.46 1.5 0.1
+ANFIS
+Online Case A 0 - 0.43 4 0.4
+RLS-BP-
+Case B - 1.58 0.45 3 0.133
+ANFIS
+Fuzzy AW Case A 0.1 - 0.44 2.5 0.25
+PID Case B - 0.33 0.425 3 0.100
+Fuzzy Case A 0 - 0.415 1 0.1
+PID +
+Case B - 0.32 0.421 0.2 0.013
+ANFIS
+The system exhibits oscillatory response for all other controllers except the
+fuzzy online gain tuned anti wind up PID controller and fuzzy PID supervised online
+ANFIS controller. Also, these controllers have produced less steady state error than
+the other controllers. Steady state error is 0.25% for case A and 0.1% for case B of
+fuzzy online gain tuned anti wind up PID controller and it is 0.1% for case A and
+0.013% for case B of fuzzy PID supervised online ANFIS controller. The fuzzy PID
+supervised online ANFIS controller has outperformed the other considered controllers.
+In the controller developed for Brushless DC motor, fuzzy PID supervised online
+ANFIS controller has shown superior performance under all operating conditions.
+
+106
+Fuzzy online gain tuned anti wind up PID controller is the second best controller in all
+aspects.
+5.3.4 Comments on results and discussion
+All considered controllers are able to track the set speed correctly.
+Performance under sudden load variations is not satisfactory for anti wind up PID,
+fuzzy PID and offline ANFIS controllers. Again, anti wind up PID, fuzzy PID and
+offline ANFIS controllers are not able to provide complete damping as oscillations are
+witnessed in the speed response curves. Remaining controllers are able to damp out
+the oscillation in speed response. Overall performance attributes are provided in Table
+5.6 for comparing the performance of all controllers at ease.
+Table 5.6 Comparative performance analysis of considered controllers
+Controllers
+Sl. Control PID Online Fuzzy PID
+AW Fuzzy Offline Fuzzy AW
+No Objectives + RLS-BP +
+PID PID ANFIS PID
+ANFIS ANFIS ANFIS
+Set speed
+1 (cid:404) (cid:404) (cid:404) (cid:404) (cid:404) (cid:404) (cid:404)
+tracking ability
+Sudden load
+2 disturbance (cid:404) (cid:404) (cid:404) (cid:404)
+rejection
+Damping of
+3 (cid:404) (cid:404) (cid:404) (cid:404)
+oscillations
+Wind up
+4 phenomenon (cid:404) (cid:404)
+elimination
+Steady state
+5 error (cid:404) (cid:404)
+minimization
+Reduction of
+6 overshoot/ (cid:404)
+undershoot
+Improved
+7 (cid:404) (cid:404) (cid:404) (cid:404) (cid:404) (cid:404) (cid:404)
+settling time
+Comments on overall performance Best
+From the summary of results it can be concluded that, wind up
+phenomenon elimination and complete reduction of steady state error are the special
+features of the fuzzy PID supervised online ANFIS controller. Almost all controllers
+have shown improvement in settling time. Reduction of peak overshoot and
+
+107
+undershoot is the additional advantage claimed by fuzzy PID supervised online
+ANFIS controller. Considering the control capabilities, it is very easy to single out the
+fuzzy PID supervised online ANFIS controller as the most versatile controller.
+5.4 SUMMARY
+Fuzzy PID supervised online ANFIS controller has been presented for the
+speed control of Brushless DC motor. The control system parameters are obtained for
+the both controllers and compared with already published modern controllers such as
+anti wind up PID controller, fuzzy PID controller, PID supervised ANFIS controller,
+online recursive least square error back propagation algorithm based ANFIS
+controller, and fuzzy online gain tuned anti wind up PID controller. In order to test the
+effectiveness of the controllers under realistic operating environment, various
+operating conditions such as constant load, varying load and varying set speed
+conditions are considered and the performances are observed. From the parameters
+considered for comparison, it has been ascertained that, the fuzzy PID supervised
+online ANFIS controller clearly outperforms the other controllers under all considered
+operating conditions of the brushless dc motor and it is the best of all. It can be readily
+implemented for speed control of Brushless DC motor.

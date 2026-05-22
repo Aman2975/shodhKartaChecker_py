@@ -1,0 +1,442 @@
+Chapter 2
+TYPES OF GARBAGE COLLECTORS AND REVIEW OF
+LITERATURE
+2.1 INTRODUCTION
+The process of automatically reclaiming memory from dead objects (the objects that
+are not referenced from program or any other live object) is known as garbage
+Collection. Now this work is entrusted to a thread namely garbage collector.
+2.2 GARBAGE COLLECTION IN JAVA
+The Java HotSpot virtual machine provides multiple garbage collectors. There are
+four GC s in jdk1.7.0_04. These are Serial, Parallel, ParallelOld, and Concurrent
+Mark Sweep GC s.
+The default collector chosen by JVM depends on the machine architecture and
+operating system. For Server Class with Server Virtual Machine (VM) or Client VM,
+Parallel GC is chosen by default and for Client Class with Server VM or Client VM,
+Serial GC is the default collector. Till now only Serial and Parallel GC are
+automatically invoked depending on the Class of Machine and Operating system. But
+users can also invoke a specific garbage collector depending on the characteristics of
+the application [4]. The GC s can also be explicitly invoked at the command line
+prompt by supplying GC specific commands and Serial GC can be invoked by 
+XX:+UseSerialGC, Parallel GC can be invoked by XX:+UseParallelGC, ParallelOld
+GC can be invoked by XX:+UseParallelOldGC and Concurrent Mark Sweep GC can
+be invoked by XX:+UseConcMarkSweepGC. There is less or negligible effect of
+garbage collectors on applications that have very small amount data (kilobytes) but
+applications with large amount of code in execution and data (gigabytes, terabyte s),
+the selection of a particular garbage collector affects the mutator. Amdahl [5]
+observed all workload cannot be perfectly parallelized and some portion of work
+should always be sequential because it does not benefit from parallelism.
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 10
+2.3 Default Arrangement of Generations in JVM
+A generation is region or part of storage space which is used for memory allocation.
+Heap is divided into multiple generations segregating the objects by age. This is
+depicted in the figure 2.1.
+Figure 2.1
+There are three generations of memory allocation in JVM. These are young
+generation, old generation and permanent generation. Initially objects are allocated to
+young generation. While those objects that survive two or more minor collections are
+promoted to old generation. Some large objects may also be allocated directly in the
+old generation. Permanent generation is a non-heap memory area that contains data of
+the virtual machine itself, such as classes, java methods and reference objects.
+Young generation
+The young generation is further divided into three regions: one eden and two survivor
+spaces from space and to space. Initially objects are allocated to eden and one of the
+survivor space (from space). One of the survivor space (to) is empty all the time.
+Those objects that are large in size and cannot be accommodated in the young
+generation are allocated to the old generation. The situation is shown in figure 2.2.
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 11
+Figure 2.2
+2.4 GARBAGE COLLECTORS IN JDK 1.7.0_04
+The four GC s in jdk1.7.0_04 are serial, parallel, parallelOld, and concurrent Mark
+Sweep.
+2.4.1 Serial Garbage Collector
+With serial collector both minor and major collections are performed serially. During
+the garbage collection the application execution is stopped. In this type of collection
+the application execution is halted while the garbage collection is taking place. Only
+one CPU is used by serial collector. It can be enabled explicitly with option -
+XX:+UseSerialGC on the command prompt.
+2.4.1.1 Young generation (Minor) collection
+When minor collection occurs, the live objects from Eden and from survivor space are
+copied to the empty survivor space (to). Some live objects that are large and cannot be
+copied into the survivor space (to) be copied to old generation. Some objects from
+survivor space that have survived two or more minor collection are also promoted to
+the old generation. The remaining objects in Eden and survivor space (from) are not
+live and are collected. After the completion of minor collection both Eden and one of
+the survivor (from space) is empty and only to space contains live objects. At this
+point of time the role of survivor is swapped. The situation is shown in figure 2.3.
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 12
+Figure 2.3 Young generation collection in Serial collector
+2.4.1.2 Old Generation (major) Collection
+When major collection occurs, the serial collector uses the mark-sweep-compact
+algorithm to collect old generation.
+1) In the mark phase the collector identifies which objects are live.
+2) In Sweep phase collector sweeps garbage and leaves only live objects.
+3) In the compact phase the collector performs compaction by moving the live
+objects towards one end thus creating a hole at the opposite end.
+This is shown in figure 2.4.
+Figure 2.4
+2.4.2 Parallel Garbage Collector
+With parallel collector minor collections are performed in parallel using multiple
+processing. When the major collections are performed serially using mark-sweep-
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 13
+compact algorithm. Parallel collector is suitable for those applications that have large
+data sets. The parallel collector is appropriate on multiprocessor systems. It is selected
+by default on server-class machines. It can be enabled explicitly with option -
+XX:+UseParallelGC on the command prompt.
+2.4.2.1 Young Generation Collection
+Parallel collector uses multiple CPU s to perform minor collection in parallel. It
+suspends the application while it is collecting garbage. By using multiple CPU s,
+garbage collection overhead is decreased and throughput of the application is
+increased. The young generation collection for parallel collector is shown in figure
+2.5.
+Figure 2.5 Difference between serial and parallel collector for young generation collection.
+2.4.2.2 Old Generation Collection
+The parallel collector uses the same mark-sweep-compact algorithm to collect old and
+generation as used by the serial collector.
+2.4.3 ParallelOld Garbage Collector
+With ParallelOld collector both minor as well as major collections are performed in
+parallel with the use of multiple processing. ParallelOld collector uses a new
+algorithm for old generation garbage collection. It was introduced in J2SE 5.0 update
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 14
+6. It can be enabled explicitly with option -XX:+UseParallelOldGC on the command
+prompt.
+2.4.3.1 Young Generation Collection
+Parallel compacting collector uses the same algorithm for young generation garbage
+collection as used by the parallel collector for young generation collection.
+2.4.3.2 Old Generation Collection
+When major collection occurs, the parallelOld collector uses the mark-summary-
+compact algorithm to collect old generation.
+1) In mark phase, the old generation is logically divided into fixed size regions
+and the collector identifies the live objects.
+2) The summary phase operates on regions. The left side of each region will be
+dense due to compactions from the previous collections and will contain live
+objects. Then density of each region is examined and a point is found dividing
+left and right side of region. The region to the left side of that point is dense
+and no object will be moved there. The regions to the right side of that point
+will be compacted thus eliminating all dead space. Now it calculates and
+stores the address of the first byte of live object of each region.
+3) In the compact phase, the collector performs compaction by moving the live
+objects towards one end thus a heap is produced that is dense at one end and a
+hole at the other end.
+2.4.4 Concurrent Mark-Sweep (CMS) Collector
+To address the issue of long pauses caused by major collections, JVM introduced a
+new collector known as concurrent mark-sweep (CMS) collector.It can be enabled
+explicitly with option -XX:+UseConcMarkSweepGC on the command prompt.
+2.4.4.1 Young Generation Collection
+The CMS collector uses the same technique as used by parallel collector for the young
+generation collection. It performs minor collections in parallel, with the help of
+multiple processing, with copying collector.
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 15
+2.4.4.2 Old Generation Collection
+The working is divided into 4 steps:
+1. The major collection starts with a short pause called the initial-mark in which
+all those live objects that are directly reachable from the application code are
+identified and a set is formed.
+2. In concurrent-marking phase all those objects that are transitively reachable
+from this set are marked.
+3. It may be possible that some live objects are not marked because application is
+running and updating reference fields simultaneously with the concurrent
+mark phase. To finalize marking the application is again stopped for a short
+pause called remark-phase. In this phase all those live objects that were not
+marked earlier are marked. At the end of remark phase all the live objects in
+the heap are marked.
+4. In concurrent-sweep phase all the garbage that is identified is collected and the
+memory is reclaimed.
+Figure 2.6 shows old generation collection using CMS.
+Figure 2.6 Old Generation collection using CMS
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 16
+The CMS collector is the only non-compacting collector i.e. it does not move the live
+objects to one end of the old generation after it frees the space that was occupied by
+the dead objects.
+2.4.5 G1 Garbage Collector: This collector is still in experimental phase. This can be
+enabled explicitly with the option -XX:+UnlockExperimentalVMOptions -
+XX:+UseG1GC. This option can be enabled on JDK1.7.0 and higher versions.
+2.5 Default Garbage collector
+The default collector chosen by JVM depends on the machine architecture and
+operating system.
+For Server Class with Server Virtual Machine (VM) or Client VM, Parallel
+GC is chosen by default.
+For Client Class with Server VM or Client VM, Serial GC is the default
+collector.
+2.6 Review of Literature
+In earlier languages the memory management is done explicitly by the programmer
+himself and it was considered as a very tedious job. Now with the advent of modern
+object oriented languages like Java and C#, programmer is relived from explicitly
+managing the memory. A special program thread known as garbage collector takes
+care of managing the memory implicitly.
+Earlier research [8][9][10] including ours showed that the performance of
+application is highly dependent on application behaviour and available resources.
+Different garbage collectors give their best performance for different applications at
+different heap size. No garbage collector performs better for all the applications and at
+the same heap size.
+Sunil Soman and Chandra Krintz [8] showed that application performance in
+garbage collecting compilers is highly dependent upon the behaviour of the
+application and available resources. Given a wide range of diverse garbage collection
+(GC) algorithms, no single system performs best across programs and heap sizes. A
+Java Virtual Machine extension for dynamic and automatic switching between diverse
+and widely used GCs for application specific garbage collection was presented. A
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 17
+novel extension to extant on-stack replacement (OSR) mechanisms for GC
+specialization and compiler optimization was also proposed.
+J. Singer, G. Brown, I. Watson, and J. Cavazos [9] after obtaining and
+analyzing the results found that the no single garbage collector based on different
+algorithm is best suited for the all the different types of application. Experiments were
+conducted and it was found that there is a direct as well as indirect impact garbage
+collector on overall execution time of an application. In one of the most extreme case,
+one configuration (_213_javac, 32MB heap, SemiSpace collector) spent 89% of its
+execution time performing GC. The mean proportion of execution time spent in GC is
+12.2%, for all 1566 experimental configurations.
+Matthew Hertz, and Emery D. Berger [11] presented a tracing and simulation-
+based experimental methodology that executes unaltered Java programs as if they
+used explicit memory management. The framework was used to compare the time-
+space performance of a range of garbage collectors to explicit memory management
+with the Lea memory allocator. By comparing runtime, space consumption, and
+virtual memory footprints over a range of benchmarks, it was found that the runtime
+performance of the best-performing garbage collector is competitive with explicit
+memory management when given enough memory. In particular, when garbage
+collection has five times as much memory as required, its runtime performance
+matches or slightly exceeds that of explicit memory management. However, garbage
+collection s performance degrades substantially when it must use smaller heaps. With
+three times as much memory, it runs 17% slower on average, and with twice as much
+memory, it runs 70% slower. Garbage collection also is more susceptible to paging
+when physical memory is scarce. From the results obtained it was concluded that
+GC s performance improves with increase in heap size and result in fastest execution
+time of an application and degrades considerably with small heap size.
+Tim Brecht et al.[12] showed that in systems that support garbage collection, a
+tension exists between collecting garbage too frequently and not collecting it
+frequently enough. Garbage collection that occurs too frequently may introduce
+unnecessary overheads at the risk of not collecting much garbage during each cycle.
+On the other hand, collecting garbage too infrequently can result in applications that
+execute with a large amount of virtual memory (i.e., with a large footprint) and suffer
+from increased execution times due to paging. A large set of Java applications were
+used that are highly tuned and widely used Boehm-Demers-Weiser (BDW)
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 18
+conservative mark-and-sweep garbage collector to experimentally examine the extent
+to which the frequency of garbage collection impacts an application s execution time,
+footprint, and pause times and used the results obtained to devise some guidelines for
+controlling garbage collection and heap growth in a conservative garbage collector in
+order to minimize application execution times. From the experiments it was found
+that the execution time of various applications varies significantly with different
+garbage collection algorithm. It was concluded that no single configuration of the
+BDW collector results in the fastest execution time for all the applications.
+Clement R. Attanasio et al [13] found that mark and sweep collector performs
+better when the memory is limited or applications have a large working set. It was
+proved that hybrid collector performs better and improves throughput by 50% when
+the memory is limited and in that case parallel collector is better for online transaction
+processing applications. The applications with large working set should use
+generational collectors.
+By observing the memory behaviour of several java programs from
+SPECjvm98 benchmarks, T. Kim et al. [14] conclude that the default heap
+configuration used in IBM JDK 1.1.6 results in frequent garbage collection and
+inefficient execution of the applications.The direct overheads due to garbage
+collection in their environment appear to be very costly. The results also demonstrate
+the need to improve techniques for controlling garbage collection and heap growth.
+Stephen M Blackburn, Perry Cheng, and Kathryn S McKinley [15] performed
+several experiments across a range of heap sizes and benchmarks and found that the
+generational collectors outperform full-heap collectors by 20% on average except (in
+the rare cases loses by 2% ) when the heap size is 4 times larger than the minimum
+heap size. Also the variable-size nursery collector outperforms the fixed-size nursery
+variants by 2% among the generational collectors. They concluded mark sweep
+performs better in small heaps while semi space gives best performance in large heap
+size.
+David Vengerov [16] showed that when the application generates relatively
+little garbage per unit of time, the ThruMax algorithm reduces the garbage collection
+(GC) overhead by more than a factor of 2, with most of the benefit coming from
+adaptation of the generation sizes. When the application generates a lot of garbage per
+unit of time, the ThruMax algorithm still reduces the GC overhead by almost a factor
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 19
+of 2, with most of the benefit coming from adaptation of the tenuring threshold.
+Finally, when the application's load was allowed to increase over time, either linearly
+or as a stepfunction, the ThruMax algorithm was able to quickly reduce the young
+generation size and avoid the situation when only the major garbage collections are
+occurring.
+David Detlefs [17] conclude that Real-time garbage collectors depend on
+upper bounds on different aspects of application behaviour, namely allocation rates
+and live data size. The problem is with the program analysis and not with the
+collection algorithms. Considerable rigor was applied to static analyses for
+determining worst-case timings.
+Tony Printezis, and David Detlefs [18] showed that the original implementation of
+Boehm et al. was constrained by limitations of a C/C++ runtime system. It effectively
+mandated the use of the virtual memory system for tracking of pointer modifications.
+Tony et al. presented an implementation that is appropriate in context of Java virtual
+machines. It provided greater control over mutator code and allowed the use of card-
+table-based write barriers for tracking pointer modifications. This offers several
+advantages:
+1. It does not have to rely on operating system facilities, which may not be
+portable across platforms, and
+2. It is both more efficient than virtual-memory-based techniques, and yields
+more fine-grained, accurate results.
+The use of the mostly-concurrent algorithm as the older generation in a
+generational system also has several advantages. While generational collection
+usually results in short pauses, there are still occasional long interruptions for old-
+generation collections. Further, the mostly-concurrent algorithm fit nicely with
+generational collection. Generational systems must implement a write barrier for
+tracking old-to-young pointers, and this write barrier can be easily adapted to also
+meet the mostly-concurrent algorithm's requirement of tracking modified old-
+generation pointers. The measurements show that for programs whose promotion
+rates are sufficiently low to allow a collector thread running on a separate processor to
+meet its deadlines, the use of a mostly-concurrent older generation dramatically
+decreases pauses for old-generation collection. Also there is slow down of young
+generation collection.
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 20
+Katherine Barabash, YoavOssia, and ErezPetrank [19] presented a
+modification of the concurrent collector, which improves the throughput, the memory
+footprint, and the cache behavior of the collector without foiling the other good
+qualities (such as short pauses and high scalability). The solution was implemented on
+the IBM production JVM.The results show an improvement of performance up to
+26.7 %. Also the consumption of heap is reduced by 13.4% but there was no major
+change in pause times.The modified algorithm was subsequently incorporated into the
+IBM production JVM.
+Stephen M Blackburn, Perry Cheng and Kathryn S McKinley [20] explained
+the direct and indirect costs of garbage collection as a function of heap size on the
+SPEC JVM benchmarks. It was found that the contiguous allocation of copying
+collectors attains significant locality benefits over free-list allocators. The reduced
+collection cost of the generational algorithms together with the locality benefit of
+contiguous allocation motivates a copying nursery for newly allocated objects. The
+above mentioned advantages dominate the overheads of generational collectors
+compared with non-generational and no collection, disputing the myth that no
+garbage collection is good garbage collection. Performance is less sensitive to the
+mature space collection algorithm in our benchmarks. However the locality and
+pointer mutation characteristics for a given program occasionally prefer copying or
+mark-sweep. Earlier research [8][13][21] conclude that there is no garbage collector
+that gives best performance for all the applications i.e. different applications have
+different requirements of GC.
+Dimpsey et al. [22] describe the IBM JDK version 1.1.7 for Windows. It is
+derived from a Sun reference JVM implementation, and changes were made in order
+to improve the performance of applications executing in server environments. The
+approach also considers the amount of physical memory in the system. The default
+initial and maximum heap size is set to the values that are proportional to the amount
+of physical memory in the system. It was not explained what values are used or how
+they were chosen. Modifications were also made to reduce the number of heap
+growths because they are quite costly in the environment. It was found that if the
+memory reclaimed after a garbage collection is less than 25% of physical memory or
+if the ratio of time spent in garbage collection to application execution time exceeds
+by 13% then heap is grown by 17%. If the size of heap reaches 75% the ratio-based
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 21
+heap growth is disabled. It was reported that starting with an initial heap size of 2 mb,
+throughput is improved by 28% on the Volano Mark and pBOB benchmarks.
+In our earlier research papers [23][24] it was found that for all garbage
+collectors in JDK1.7.0_04, memory reclaimed after minor collection increases with
+increase in the size of the heap. In case of serial and concmarksweep GC memory
+reclaimed after major collection also increases with the increase in heap size. But in
+case of parallel and parallelold GC memory reclaimed after major collection
+decreases with increase in the size of the heap. These tests were carried on
+SPECjvm2008 benchmark suite and are true for majority of benchmarks.
+Jurgen Heymann [25] presented an analytical model that compares all known
+garbage collection algorithms. The overhead functions are easy to measure and tune
+parameters and account for all relevant sources of time and space overhead of the
+different algorithms. Since multithreaded application require large heap size
+(gigabyte) and using sequential garbage collection algorithms would become a
+bottleneck for these applications.
+C.H Flood et al. [26] presented results for three benchmarks. GCOld,
+SpecJBB, and Javac. GCOld is run with 300MB of live data, allocating three bytes of
+short-lived data for every byte of long-lived data. SpecJBB is a throughput-based"
+benchmark: it measures the amount of work accomplished in a fixed amount of time.
+To create runs that can be compared to determine parallel speedup for GC, a fixed
+number (8) of warehouses" (i.e., mutator threads) are executed, and considered only
+the first 500 collections of each run. Each graph is annotated with heap configuration
+parameters used for the runs. The size of young and old generations was fixed in all
+experiments. For example, 16m:600m indicates a young generation of 16 MB and an
+old generation size of 600 MB. The number of young and old generation collections is
+similar across all runs, including the sequential run, because allocation behaviour is
+largely unaffected by collection algorithm. The runs were performed on a Sun
+Enterprise TM 3500 server, with 8 336 MHz UltraSPARCTM processors sharing 2
+Giga byte of memory. The collector that was executed was a generational collector
+with a parallel semispaces young generation and a parallel mark-compact old
+generation. After exploring parallel techniques, it was found that both pause time and
+throughput of an application can be improved.
+Large multi-threaded applications written in garbage-collected languages
+require large heaps (in gigabyte range and beyond). Sequential GC algorithms should
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 22
+not be used for such types of application, since they stop all the application threads for
+garbage collection. Parallel techniques should be used for multithreaded applications.
+Fitzgerald and Tarditi [28] showed that the performance of the garbage
+collector is application dependent. A detailed study was performed by comparing the
+relative performance of applications using several variants of generational and non-
+generational copying collectors. The experiments were performed over 20
+benchmarks and each collector gives its best performance at least once. It was further
+observed that no single collection system enables the best performance for all
+applications and all heap sizes and the difference in performance can be significant.
+The study was carried out on variety of different garbage collectors over the footprints
+of 2n mb where the value of n is 2,3,4,5, and 6. This study proposes to reveal new
+insights, such as the most space efficient collector and the performance tradeoffs
+varied over threaded, massively threaded, matrix, cyclic data structure and object
+serialization applications.
+Kim et al. [30] analyzed the memory system behavior of several Java
+programs from the SPECJVM98 benchmarks. One of the observations made in their
+work is that the default heap configuration used in IBM JDK 1.1.6 results in frequent
+garbage collection and the inefficient execution of applications. The direct overheads
+due to garbage collection in their environment appear to be very costly. Their results
+also demonstrate the need to improve techniques for controlling garbage collection
+and heap growth.
+Researchers have studied garbage collection for a long time
+[29][33][34][52][53] and found that a lot of burden on the programmers can be
+reduced with the help of inbuilt garbage collectors. This new reliance on garbage
+collection and the growing effects of locality, has resulted in a number of new
+collection algorithms and optimizations [35] [36] [37] [38] as well as reconsideration
+of some old ones [39]. Most collectors are built from scratch without the benefits of
+shared, extensible components, and as a result, performance comparisons across a
+range of approaches is problematic and rare [13] [40]. Although a few researchers
+have developed garbage collector toolkits [21] [41], these toolkits contain only
+copying collectors.
+Explicit memory management has caused problems that led to the language
+designers to redesign languages that include automatic storage reclamation. For the
+language Mesa it was estimated that developers spent 40% of the development time in
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 23
+implementing memory management procedures and finding bugs related to explicit
+storage reclamation [42]. The successor of Mesa is Cedar and it includes automatic
+storage reclamation. Likewise, Modula-3, a successor to Modula-2 defined at DEC
+Western Research Lab, incorporates automatic storage reclamation [43]. Many other
+modern languages incorporate automatic storage reclamation e.g., CLU [44], Prolog
+[45], Smalltalk [46], and of course, Common Lisp [47].
+The goal of EVM [48][49][50] embedded in JAVA2 SDK, is to achieve high
+performance for multi-threaded programs executing on hardware with multiple CPUs.
+To achieve sequential efficiency, EVM uses a combination of interpretation and
+compilation to execute the byte code format defined by the Java platform ( Java byte
+code ). The interpreter executes methods that are not performance critical, such as
+methods without loops and methods that are invoked infrequently, while an
+optimizing just-in-time compiler translates the remaining methods into machine code.
+Dimpsey et al. [51] describe the IBM JDK version 1.1.7 for Windows. This is derived
+from a Sun reference JVM implementation, and changes were made in order to
+improve the performance of applications executing in server environments. Their
+approach also considers the amount of physical memory in the system. They set the
+default initial and maximum heap size to values that are proportional to the amount of
+physical memory in the system. However, they do not explain what values are used or
+how they were chosen. They also make modifications to reduce the number of heap
+growths because they are quite costly in their environment. If the amount of space
+available after a garbage collection is less than 25% of physical memory or if the ratio
+of time spent collecting garbage to time spent executing the application exceeds 13%,
+the heap is grown by 17%. They report that ratio-based heap growth was disabled if
+the heap approached 75% of the size of physical memory, but they do not explain
+what was done in this case. They report that when starting with an initial heap size of
+2 MB, this approach increases throughput by 28% on the VolanoMark and pBOB
+benchmarks.
+Few studies have quantitative comparisons of Garbage Collection algorithms
+[21][35][54][55] on uni-processor machine but they evaluate copying and
+generational collectors only. Few studies [12] [55] [56] [57] consider the effect of
+heap size on the performance of garbage collectors. Garbage collectors are very
+sensitive to heap size in general and to tight heaps in particular. Hicks et al. [54] and
+
+Chapter 2: Types of Garbage Collectors and Review of Literature 24
+others [58][59] measures detailed, specific mechanism costs of some of the garbage
+collectors, but do not consider a variety of collectors.
+Studies from 1970 s and early 1980 s found that large LISP programs are
+typically spending up to 40% of their execution time in garbage collection [60] [61]
+[62]. Programs written in the languages with garbage collection as a feature, run
+slowly as compared to other languages which do not support automatic memory
+management techniques. Therefore, a large amount of work on garbage collection
+algorithms, since its inception, has been done to improve the performance of the
+languages in single threaded and multithreaded environments.

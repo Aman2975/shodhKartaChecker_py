@@ -1,0 +1,463 @@
+124
+CHAPTER 4
+TRAJECTORY GENERATION USING GEOMETRY
+BASED RECURSIVE ALGORITHM
+4.1 INTRODUCTION
+As discussed in previous chapter NIM algorithm addresses control
+of DMDM manipulator to generate straight line using all joint angles with
+more overhead on control software. The unmanned system in times demands
+simple electronic controller and control software, for straight line trajectory
+generation of the DMDM manipulator if a land mine is detected in front of
+UGV. A recursive algorithm based on the geometry of the manipulator has
+been developed, to enable the GPR to scan more surface area with less
+number of joints control. Guanfeng Liu (2002) proposed a unified algorithm
+using geometric framework for modeling, analysis and control of mechanical
+systems. This chapter presents about an algorithm developed based on the
+geometry of the manipulator. First the algorithm was tested on a single arm
+and then applied on both manipulators so that they work together as dual arm
+manipulator.
+4.2 GEOMETRY BASED RECURSIVE ALGORITHM
+Three joint coordinates of the manipulator, namely (cid:537) (turret joint
+angle), (cid:302) (fore arm) and L (linear joint) are controlled for the desired
+trajectory. In this algorithm geometry of the manipulator is used for
+calculating the inverse kinematics. The turret joint parameter was calculated
+
+125
+for achieving the desired linear motion along lateral axis of UGV (Y axis),
+longitudinal axis of UGV (X axis), and the vertical axis (Z axis). Desired
+linear motion along Y axis has been used as the step size for each iteration.
+The equation used for calculating the step size is given in Equation 4 1.
+(cid:302) (4.1)
+(cid:581)step =(cid:3)(180/pi) (cid:1499)(sin(cid:3398) ((displacement)/(L0+ L1(cid:1499)sin( ))))
+where
+displacement - desired linear motion along Y axis in each step
+L0-length of fore arm
+L1- length of fore arm + extension of linear actuator
+(cid:302) fore arm joint angle
+Before incrementing the turret joint angle for forward kinematic
+step, the end effector coordinates will be (x, y, -z). After turret joint angle is
+incremented, the co-ordinate of endeffector become(x- (cid:303)x, y+ (cid:303)y,-z), (cid:303)x and
+(cid:303)y being small variations in x and y axis respectively. As variation in y axis is
+desirable but change in x axis co-ordinate deviates the end effector from
+desired trajectory which is undesirable. Hence to nullify the change in X axis
+co-ordinate, the fore arm joint angle has to be varied so that the end effector
+will be displaced along the axis parallel to X axis from x- (cid:303)x to x. During this
+motion the end effector coordinate will vary from (x- (cid:303)x, y+ (cid:303)y,-z) to (x, y1,
+-z+ (cid:303)z). The end effector vertically rises from z to z+ (cid:303)z which is again
+unwarranted. To remove the error along z-axis, the linear actuator is used
+which varies its length such that the end effector moves from (x, y1, -z+ (cid:303)z)
+to (x, y2, -z).
+These three steps are recursively repeated till the manipulator
+reaches750mm displacement along Y axis, which is the requirement. The
+
+126
+algorithm has three steps, step 1 turret rotation, step 2 fore arm rotation and
+step 3 linear actuator extension.
+The joint parameters are found out using geometry for which
+mathematical equations are used.
+The equations used are
+(cid:302)n-1 (4.2)
+(cid:3)y0 = (L0+ L1(cid:1499)sin( )) (cid:1499)sin((cid:581)n)
+Step 1:
+Turret joint
+(cid:581)n = (cid:581)n+ (cid:581)step
+(cid:302)n (4.3)
+x0 = (L0+ L1(cid:1499)sin((cid:3) (cid:3398)1))(cid:1499)cos((cid:581)n)
+When this is applied the endeffector coordinates become
+(cid:302)n (4.4)
+y0 = (L0+ L1(cid:1499)sin((cid:3) (cid:3398)1))(cid:1499)sin((cid:581)n)
+(4.5)
+z0 = z0
+where
+(cid:302)n-1 fore arm joint parameter
+(cid:3)
+Step 2:
+The joint coordinate of fore arm needed to compensate the error on x-axis,
+(cid:302)n (4.6)
+(cid:3) (cid:3) = sin(cid:3398) ((L0/L1)(cid:3)(cid:1499)(cid:3)(1(cid:3398)cos((cid:581)n))/cos((cid:581)n))
+
+127
+The end effector coordinates will become
+(4.7)
+x1 = (L0+ (L1(cid:1499) sin((cid:581)n))) (cid:1499)cos((cid:581)n)
+(4.8)
+y1 = (L0+ (L1 (cid:1499)sin((cid:581)n)))(cid:1499)sin((cid:581)n)
+(cid:302)n (4.9)
+z1 =(cid:3)(cid:3398)L1(cid:1499)cos( )
+Step 3:
+The end effector rises up by
+(4.10)
+(cid:577)z = |(z1(cid:3398)z0)|(cid:3)(cid:3)
+The linear actuator extension needed
+(cid:302)n (4.11)
+(cid:577)L = (cid:3)(cid:577)(cid:156)(cid:3)/cosd( )
+The length of the fore arm becomes
+(4.12)
+L1 = L1+(cid:3)(cid:543)(cid:15)(cid:3)
+The end effector coordinates becomes
+n (4.13)
+(cid:3)x2 = (L0+ (L1(cid:1499) sin((cid:581) )))(cid:1499)cos((cid:581)n)
+y2=(L0+(L1*sin( n)))*sin((cid:537)n) (4.14)
+(cid:581) (cid:3)(cid:3)
+(cid:302)n (4.15)
+z2 =(cid:3)(cid:3398)L1(cid:1499)cos( )
+(cid:302)n-1 (cid:302)n (4.16)
+(cid:3) =
+The above equations govern the algorithm when the manipulator
+moves in clockwise direction. To bring it back to the home position, the same
+
+128
+algorithm is applied. The turret joint is decreased by (cid:537)step. The end effector
+moves from (x, y, z) to (x+(cid:303)x, y-(cid:303)y, z). The error in x axis is undesirable
+which should be eliminated. Hence the forearm joint parameter is reduced
+which brings the end effector from (x+(cid:303)x, y-(cid:303)y, z) to (x, y1, -z-(cid:303)z) where
+y1<(y-(cid:303)y). It introduces an error along z axis which has been neutralised by
+linear actuators linear displacement. The linear actuator length is reduced by
+(cid:303)L so that end effector moves from (x, y1, z-(cid:303)z) to (x, y2, -z). The process is
+repeated recursively till the end effector reaches the home position.
+The equations governing the movement are
+Step1:
+Turret joint reduced by step size
+(4.17)
+(cid:581)n = (cid:581)(cid:144)(cid:3398) (cid:581)step
+(cid:302)n-1 (4.18)
+x0 = (L0+ L1(cid:1499)sin((cid:3) )) (cid:1499)cos((cid:581)n)
+(cid:302)n-1 (4.19)
+y0 = (L0+ L1(cid:1499)sin((cid:3) )) (cid:1499)sin((cid:581)n)
+(4.20)
+z0 = z0
+Step 2:
+The fore arm joint needed to bring the end effector from
+to
+(cid:3)(cid:3)(x+
+(cid:577)x,y(cid:3398) (cid:577)y,z) (cid:4666)(cid:3)x,y1,(cid:3398)(cid:156)(cid:3398)(cid:577)z)
+(4.21)
+alpha_found = sin (cid:3398) ((L0/L1)(cid:3)(cid:1499)(cid:3)(1(cid:3398) cos((cid:581)n))/cos((cid:581)n))
+Now the end effector coordinator becomes
+n (4.22)
+x1 = (L0+ (L1(cid:1499) sin((cid:581) )))(cid:1499)cos((cid:581)n)
+
+129
+(4.23)
+y1 = (L0+ (L1 (cid:1499)sin((cid:581)n)))(cid:1499)sin((cid:581)n)
+(cid:302)n (4.24)
+z1 =(cid:3)(cid:3398)L1(cid:1499)cos( )
+Step 3:
+The linear actuator should decrease the length of the link to bring it
+from to . The amount by which it has to
+decrease the length is given by
+(cid:3)(cid:3)(cid:4666)(cid:3)x,y1,(cid:3398)(cid:156)(cid:3398) (cid:577)z) (cid:3)(cid:3)(cid:4666)(cid:3)x,y1,(cid:3398)z)
+(cid:302)n (4.25)
+L1 = L1(cid:3398)(cid:4666)(cid:577)z/cos( ))
+where
+(4.26)
+(cid:577)z = |(z1(cid:3398)z0)|(cid:3)(cid:3)
+The final inverse kinematic equations obtained using GRM algorithm are
+n (4.27)
+x2 = (L0 +(L1 (cid:1499)sin((cid:581) )))(cid:1499) cos((cid:581)n)
+y2=(L0+(L1*sin( n)))*sin((cid:537)n) (4.28)
+(cid:581) (cid:3)(cid:3)
+(cid:302)n (4.29)
+z2 =(cid:3)(cid:3398)L1(cid:1499)cos( )
+4.3 RESULTS AND DISCUSSIONS
+4.3.1 Cartesian Space Trajectory of Single Arm 750mm RHS
+Using the inverse kinematics Equations 4.27 to 4.28 through GRM
+algorithm, required trajectories of single arm of DMDM manipulator has been
+generated. The x-y plot of the trajectory is as shown in Figure 4.1, 4.2, 4.3
+and Table 4.1.
+
+130
+Figure 4.1 Single arm trajectory in x-y plane GRM algorithm
+Figure 4.2 Single arm trajectory in x-y plane showing area scanning
+
+131
+Figure 4.3 Single arm trajectory in y-z plane vertical displacement
+Figure 4.4 Single arm in x-y-z axes for 750mm RHS scanning
+
+132
+It is observed from the generated trajectories of single arm of
+DMDM manipulator for 750mm RHS movement, an error of 25mm in
+position of the end effector exists. The reason found to be the limitation of the
+algorithms, as only 3 DoF per arm is being utilized when compare to 7 DoF is
+used in NIM algorithm. But from the x-y plot of the trajectory in Figure 4.1
+the area of scan by the tip found to be 6000 sq. mm (0.006 sq.m). To achieve
+this, GRM algorithm generates the Cartesian space trajectory in x-y-z plane
+as below.
+1. In y axis , the side scanning trajectory by 751.72mm instead of
+750mm
+2. Error is of the order of 1.72 mm and the percentage is 0.23
+3. In x-axis it has displaced in front of UGV by 117.5mm
+4. In z axis it has to displace by 77.4mm
+From Figure 4.2 and 4.3 it is observed that the straight line
+trajectory offsets in X axis by approximately 25mm instead of maintaining
+same 1000mm in X axis but reaches 975.5mm position. But the additional
+area of 6000 sq. mm. scanned on each side facilitates better steering capability
+of the UGV.
+The 3 axes graph which depicts the trajectory discussed above is
+shown in Figure 4.4.
+
+133
+Table 4.1 Displacement in Cartesian space of single arm
+Cartesian space displacement in mm
+Side scanning task Vertical axis based Frontal axis based
+space displacement displacement
+10.0 -1400.0 1000.0
+20.0 -1400.0 1000.0
+30.0 -1400.0 1000.0
+40.0 -1400.0 1000.0
+50.0 -1400.0 1000.0
+60.1 -1400.0 1000.0
+70.1 -1400.0 1000.0
+80.1 -1400.0 1000.0
+90.2 -1400.0 1000.0
+100.3 -1400.0 1000.0
+110.4 -1400.0 1000.0
+120.5 -1400.0 1000.0
+130.6 -1400.0 1000.0
+140.7 -1400.0 999.9
+161.1 -1399.9 999.9
+171.3 -1399.9 999.9
+181.5 -1399.9 999.9
+191.8 -1399.9 999.8
+212.4 -1399.8 999.7
+222.8 -1399.7 999.7
+233.1 -1399.6 999.6
+264.5 -1399.4 999.4
+275.0 -1399.2 999.3
+285.6 -1399.1 999.2
+296.2 -1398.9 999.1
+306.8 -1398.7 999.0
+317.5 -1398.5 998.8
+328.3 -1398.3 998.7
+
+134
+Table 4.1 (Continued)
+Cartesian space displacement in mm
+Side scanning task Vertical axis based Frontal axis based
+space displacement displacement
+339.0 -1398.0 998.5
+349.8 -1397.7 998.3
+360.7 -1397.3 998.1
+371.6 -1396.9 997.9
+393.6 -1396.0 997.4
+404.7 -1395.4 997.1
+415.8 -1394.8 996.8
+427.0 -1394.2 996.5
+438.2 -1393.4 996.2
+449.5 -1392.6 995.8
+460.8 -1391.8 995.4
+472.2 -1390.8 995.0
+495.2 -1388.6 994.1
+506.7 -1387.4 993.6
+518.4 -1386.0 993.0
+530.1 -1384.6 992.5
+541.8 -1383.0 991.9
+553.6 -1381.3 991.2
+565.5 -1379.5 990.6
+577.5 -1377.5 989.9
+589.5 -1375.4 989.1
+601.5 -1373.1 988.4
+613.7 -1370.6 987.5
+625.9 -1368.0 986.7
+638.2 -1365.2 985.8
+650.5 -1362.2 984.8
+662.9 -1359.0 983.8
+675.4 -1355.6 982.8
+687.9 -1351.9 981.7
+713.2 -1343.9 979.4
+726.0 -1339.5 978.2
+738.8 -1334.9 976.9
+751.7 -1329.9 975.6
+
+135
+4.3.2 Joint Space Trajectory of Single Arm 750mm RHS
+The GRM algorithm provides required joint space parameters like
+turret joint angle, fore arm joint angle and linear joint displacement in
+generating the required Cartesian space trajectory. The Table 4.2 tabulates the
+details of joint space in reaching the task space of 750 mm RHS side scanning
+with area scanning unlike NIM algorithm which works out all seven joint
+parameters of each arm of DMDM manipulator.
+It is observed from the inverse kinematic results through simulation
+in MATLAB of GRM algorithm that the turret joint angle reaches the
+maximum value of 37.2o to generate the Cartesian space trajectory of
+751.72mm position along Y axis. At the same time the fore arm joint angle is
+4.81o. The linear joint displacement is 77.4mm in vertical Z axis. This
+validates that fore arm rotation ensures the linear actuator is parallel to Z axis
+and then only linear joint varies its length in accordance to maintain the
+300mm ground clearance of GPR with ground surface.
+Figure 4.5 Single arm turret and fore arm joint trajectories for RHS
+scanning
+
+136
+Figure 4.6 Single arm linear joint trajectory for RHS scanning
+Table 4.2 Cartesian space vs. joint space trajectory of single arm
+Cartesian space Turret joint Fore arm joint Linear actuator
+co-ordinate in mm angle in deg angle in deg displacement in m
+0.00 0.00 0.00 0.00
+10.00 0.57 0.00 0.01
+20.00 1.15 0.01 0.02
+30.01 1.72 0.01 0.03
+40.02 2.29 0.02 0.04
+50.04 2.86 0.03 0.05
+60.06 3.44 0.04 0.06
+70.10 4.01 0.06 0.07
+80.14 4.58 0.07 0.08
+90.20 5.15 0.09 0.09
+100.27 5.73 0.11 0.10
+110.36 6.30 0.14 0.11
+120.47 6.87 0.16 0.12
+130.59 7.44 0.19 0.13
+140.73 8.01 0.21 0.14
+150.90 8.58 0.25 0.15
+161.08 9.15 0.28 0.16
+
+137
+Table 4.2 (Continued)
+Cartesian space Turret joint Fore arm joint Linear actuator
+co-ordinate in mm angle in deg angle in deg displacement in m
+171.29 9.72 0.31 0.17
+181.53 10.29 0.35 0.18
+191.79 10.86 0.39 0.19
+202.08 11.43 0.43 0.20
+222.75 12.56 0.52 0.22
+233.14 13.13 0.57 0.23
+243.55 13.69 0.61 0.24
+254.00 14.26 0.67 0.25
+264.49 14.82 0.72 0.26
+275.02 15.39 0.77 0.27
+285.58 15.95 0.83 0.28
+296.19 16.51 0.89 0.29
+306.83 17.07 0.95 0.30
+317.52 17.63 1.02 0.31
+328.25 18.19 1.08 0.32
+339.03 18.75 1.15 0.33
+349.85 19.31 1.22 0.34
+360.72 19.87 1.29 0.35
+371.63 20.43 1.36 0.36
+382.60 20.98 1.44 0.37
+393.61 21.54 1.52 0.38
+404.68 22.09 1.60 0.39
+415.80 22.64 1.68 0.40
+426.97 23.19 1.76 0.41
+438.20 23.74 1.85 0.42
+449.48 24.29 1.94 0.43
+460.82 24.84 2.03 0.44
+483.67 25.93 2.22 0.46
+495.18 26.48 2.31 0.47
+518.38 27.57 2.51 0.49
+530.07 28.11 2.61 0.50
+541.83 28.65 2.72 0.51
+
+138
+Table 4.2 (Continued)
+Cartesian space Turret joint Fore arm joint Linear actuator
+co-ordinate in mm angle in deg angle in deg displacement in m
+553.64 29.18 2.82 0.52
+565.52 29.72 2.93 0.53
+577.47 30.26 3.04 0.54
+589.47 30.79 3.16 0.55
+601.55 31.33 3.27 0.56
+613.69 31.86 3.39 0.57
+625.89 32.39 3.51 0.58
+638.17 32.92 3.63 0.59
+650.51 33.45 3.75 0.60
+662.92 33.97 3.88 0.61
+675.39 34.50 4.01 0.62
+687.94 35.02 4.14 0.63
+700.55 35.54 4.27 0.64
+713.24 36.06 4.40 0.65
+726.00 36.58 4.54 0.66
+738.82 37.10 4.67 0.67
+751.72 37.62 4.81 0.68
+4.3.3 Cartesian Trajectory of Single Arm 750mm LHS
+To scan 750mm LHS, the scanning is performed based on
+Equations 4.2 to 4.16. It scans till the end effector reaches 750mm on LHS.
+To trace back to the origin, Equations 4.17 to 4.29 are used.
+The principle of GRM algorithm based on which the manipulator
+scans from the centre to either direction is given in Figure 4.7. As the desired
+end effector coordinate changes on sides, the joint parameter (cid:537) and L
+increases. First (cid:537) is incremented to (cid:537) . The end effector moves out of the
+n-1 n.
+desired trajectory depicted by movement 1 in the Figure 4.7. Now (cid:68) is
+calculated and incremented which raises the end effector from desired
+
+139
+trajectory, depicted by movement 2 which but brings the end effector to the
+desired x axis coordinate. Finally step 3, the linear actuator brings down the
+end effector to desired z axis coordinate, where the end effector meets the
+required coordinate. The three steps are repeated till it reaches the required
+width
+Figure 4.7 Single arm control from origin to 750mm LHS
+Figure 4.8 Single arm Control from maxima to origin
+
+140
+After reaching the maximum on either side, the arm has to come to
+home position. The sequence of operations are shown in Figure 4.8. The
+sequence starts by decreasing the turret joint by step angle, at which the fore
+arm parameter and linear joint parameters are higher than required. The end
+effector will at a point (x+(cid:303)x, y, z) which has to be brought to x, y, z. The fore
+arm joint parameter and linear actuator parameters are calculated and applied.
+Step 1 represents the movement due to forearm, step 2 the fore arm joint due
+to which the end effector comes to (x, y, z+(cid:303)z). Step 3 the linear actuator
+motion takes it back to (x, y, and z). The process is repeated till y becomes
+zero.
+Figure 4.9 Single arm trajectory by turret movement- Top view
+Figure 4.10 Single arm trajectory by fore arm movement- Front view
+
+141
+Figure 4.9 shows the maximum error along X axis which occurs
+after the turret movement. The maximum error is +5mm. Each point indicates
+the end effector position after turret movement in each iteration. The end
+effector position after the fore arm movement is indicated in Figure 4.10. The
+maximum error induced will be + 2.5 mm. When moving from origin to any
+of the maximum position, the end effector will be moving upwards from
+required line. When coming back the end effector will be moving downwards
+from where it is brought to straight line using linear actuator.
+Figure 4.11 All axes view of single arm trajectory
+Figure 4.12 Trajectory of DMDM manipulator both arms
+
+142
+The complete trajectory of the end effector of a manipulator is
+given in Figure 4.11. The end effectors position while scanning in the either
+direction is indicated. The blue points shows the end effector points and the
+red lines indicate the path along which the end effector moves from one point
+to other. The trajectory of both manipulators is given in Figure 4.12. Two
+colours indicate the two arms of DMDM manipulator.
+Figure 4.13 DMDM manipulator at Home Position
+Figure 4.14 DMDM manipulator at Left Maximum
+
+143
+Figure 4.15 DMDM manipulator at right maximum
+The coordinated manipulator positions at different instances are
+given in Figure 4.13 to 4.15. As shown in Figure 4.13 both arms will be at
+home positions. When scanned in left direction the control variable will be
+monitoring the movement till it reaches 750mm. as it is shown in Figure 4.14
+Now it will scan in opposite direction till it reaches home and then continue
+scanning in right direction till it reaches 750mm towards right. The
+manipulators at right maximum is shown in Figure 4.15.
+4.4 SUMMARY
+A geometrically recursive method (GRM) algorithm has been
+developed for the control of the manipulators and results are simulated in
+MATLAB. The algorithm has been found to be simple and it can be
+implemented with minimum hardware. Forward kinematics developed for the
+manipulator using Denavit Hartenberg parameters and the inverse kinematics
+calculation was performed using the algorithm. The linear joint displacement
+and task space displacement in Z axis were same which validates that fore
+arm rotation ensures the linear actuator is parallel to Z axis and then only
+
+144
+linear joint varies its length in accordance to maintain the 300mm ground
+clearance of GPR with ground surface. As range of linear joint displacement
+obtained in GRM algorithm is higher when compared to that simulated in
+NIM algorithm, only NIM trajectories are validated in experiment. The
+DMDM manipulator designed and developed with max stroke of 400mm for
+linear actuator as per D-H parameters used in NIM algorithm.
+The GRM algorithm enables GPR to scan 6000 sq.mm more area
+than that of NIM based scanning. Using the GRM based trajectory generation
+scheme, reachable final workspace for DMDM arm has been worked out and
+found to be approximately 0.35m3. Also the power requirement is minimal
+while using GRM algorithm based control when compared to NIM algorithm
+based control.
+To study the performance of DMDM manipulator for different NIM
+algorithm trajectory requirements, experimentation on real mechanical and
+electronic hardware with embedded software is discussed in chapter 5.

@@ -1,0 +1,407 @@
+74
+CHAPTER 4
+4CLUSTER BASED RELIABLE ROUTING
+4.1 INTRODUCTION
+VANET is an autonomous and self-organizing wireless
+communication network, where vehicles involve themselves as a server and/or
+a client for sharing information. VANET is highly dynamic in network. One of
+the critical issues in the designing of the scalable routing algorithm is frequent
+path disruptions caused by vehicles mobility. Existing routing protocols,
+traditionally designed for MANET is not suitable for the unique characteristics
+of VANET. Many interesting improvements can be obtained by adjusting
+these routing protocols to reflect the dynamically changing topology of
+VANET.
+Protocols in VANET are classified into the following categories,
+topology based routing protocols, position based routing protocols,
+broadcasting protocols and cluster based routing protocols. Topology based
+routing protocols use the link information for routing the packets. Position
+based routing protocols use the geographic positioning information to select
+the route from the sender to destination.
+Broadcasting is used to share information like traffic details,
+weather condition and emergency information to all the vehicles. New
+
+75
+broadcasting protocols are proposed and discussed in the previous two
+chapters.
+Cluster based routing is grouping the vehicle using criteria like
+location, speed and direction of the vehicles. In this thesis speed based
+clustering is done and reliable routing is then identified. Cluster is a group of
+vehicles that identifies themselves to be a part of cluster and one of the
+vehicles acts as a head of the group. The vehicle which called Cluster
+Controller (CC) will control all the communication among the members.
+Clustering provides stable connection among the vehicles in the VANET.
+4.2 CLUSTER BASED RELIABLE ROUTING
+High mobility and frequent change of network topology are the
+characteristics of VANETs which are the reasons for challenging issues in
+reliable routing. Vehicles may change their velocities or lanes depending upon
+the road situations or the mentality of the drivers and are normally not
+scheduled in advance. To solve this issue Cluster based Reliable routing
+(CRR) is proposed. It will group the vehicles as per their velocity and the
+vehicle in group is viewed as a graph. CRR will treat the vehicles as nodes and
+the communication links as edges. Figure 4.1 and 4.2 shows normal view and
+a graph model for a cluster.
+
+76
+Figure 4.1 Cluster in Normal View
+C F
+B
+X ,Y
+m m
+CC mm G
+A
+E
+D
+RSU 1 RSU 1
+Figure 4.2 Cluster in Graph View
+In this Figures A, B, C, D, E, F and G are vehicles and CC is the
+cluster controller. X ,Y is the center point of the cluster. RSU1 and RSU2
+m m
+are road side units. CRR uses the link and route reliability suggested by
+Mahmoud et al (2013) for selecting the reliable routes among the multiple
+available routes. The detailed CRR protocol operation is explained as follows.
+
+77
+4.2.1 Clustering Model
+Each vehicle moves at different speed on the road. Traditionally
+graph based routing protocol is designed for the constant velocity vehicles.
+During the route discovery, the path can be changed very often due to the
+frequent change of the vehicle s speed. It leads to additional time and
+overhead in the entire network to discover the new routes. The graph based
+routing protocol alone is not suitable for such a routing. Thus, the proposed
+algorithm combines the graph and the clustering techniques to perform reliable
+routing. This algorithm first clusters the vehicles according to their velocity
+and then exchange the information using graph based routing.
+It is assumed that the geographical area is divided into clusters,
+based on the vehicle s speed .These clusters have a Cluster Controller and
+cluster members with range of velocity. The information about the cluster
+members are maintained by the cluster controller. Cluster members cannot
+exchange the information inside the cluster. Only the CC can make
+communication between intra-cluster and inter-clusters.
+4.2.2 Cluster Formation
+When RSUs identifies without clustering, more than five vehicles
+are moving around the road with relative velocity then requests the vehicles to
+form a cluster. The vehicles that are receive this request, communicate each
+other and form a cluster. The CC will elects by the RSU using its neighbor
+information table.
+
+78
+4.2.3 Cluster Controller Selection
+CC plays a vital role in routing. CC is selected based on
+distributed grid based robust clustering for MANET (Shahzad et al 2009).
+They have used residual power of nodes and midpoint of the vehicle cluster,
+head is elected. In this proposed protocol, CC is selected using the transmitter
+height and the distance between vehicle location and center point of the
+cluster. The reason for choosing transmitter height is to avoid the problem of
+signal interruption. This protocol assumes that cluster is formed between two
+RSUs. Each RSU will broadcast the center point (X ,Y ) of two nearby
+m m
+RSUs. Following steps explain the selection of cluster controller.
+Step 1 Calculate the distance between vehicles to center point using
+8 = |(cid:13) (cid:13)| + |(cid:16) (cid:16)| (4.1)
+1 1
+where D is the distance between the position(x,y) of vehicle V
+i
+and the center point(X ,Y ) of the cluster where the V is
+m m i
+located.
+Step 2 Calculate the weight for each vehicle using
+3(cid:23)90 (cid:21) = 3 (cid:3)(cid:17) 3 8 (4.2)
+" (cid:14)
+where w +w =1 and 0 <w <w < 1 , TH is the transmitter
+1 2 2 1
+height of the vehicle. Hence, w is 0.75 and w is 0.25.
+1 2
+Step 3 Select a vehicle with maximum weight as a cluster controller.
+Step 4 Select another vehicle which has next maximum weight as the
+backup cluster controller. This backup controller will function as
+
+79
+a normal cluster member as long as the cluster-controller is
+active.
+Step 5 Selected cluster controller announces this information to all
+other vehicles (members) and the controller will handle the
+communication between all members.
+Step 6 Cluster controller will broadcasted a beacon message to all the
+members in regular intervals about its availability.
+Step 7 If the backup controller receives a leaving message from the
+cluster controller or does not receive any communication from
+the cluster controller for a specified time, it takes over the
+responsibility and announces it as a cluster controller to all the
+other members. This backup cluster controller will be in-charge
+till another CC is elected.
+4.2.4 Cross-Cluster Communication
+The following steps will be executed when a cluster member
+wishes to exchange any information.
+Step 1 Cluster member send a route request along with details of
+destination member.
+Step 2 Cluster controller calls for the routing algorithm to find a reliable
+route between the sender and destination.
+Step 3 Reliable route will transmit to the sender, destination and other
+intermediate members. Sender will starts sending packets
+through the route.
+
+80
+4.3 ROUTING ALGORITHM
+This routing algorithm calculates the link availability for each
+cluster member. Link reliability is a probabilistic function that can predict the
+future status of a wireless link. Vehicle s velocity is the parameter used for
+calculating the link reliability.
+5((cid:25)) = 7 {(cid:3)(cid:26) (cid:24)(cid:26)(cid:22)(cid:21)9(cid:22);(cid:23) (cid:21)(cid:26) <(cid:23) 6?69(cid:25)6<(cid:25)(cid:23) ;(cid:22)(cid:21)9(cid:25)(cid:21) + (cid:3)7|6?69(cid:25)6<(cid:25)(cid:23) 6(cid:21) (cid:21)} (4.1)
+where r(l) is the link reliability. T is prediction interval. l is a link between
+p
+two vehicles continuously available at time t .
+In VANETs, multiple potential routes could exist between the
+source vehicle sand the destination vehicle d, where each route is a set of links
+between the source and the destination. Link reliability is calculated for the
+available paths and from that reliable path is selected. Finally, the controller
+sends the selected path to the route requestor. Steps involved are listed below.
+Step 1 The distance d between two vehicles a and b can be calculated
+using the relative velocity v and the time duration T as,
+& = @? (cid:3) (4.2)
+where @? = |?2 ?1|.
+Step 2 Calculate the probability density function of the communication
+at time T.
+( KM OP H)K
+C((cid:3)) = DE " (cid:23)L N KQK H (4.3)
+F H (cid:14)J(cid:18)K
+
+81
+where f(T) is the probability density function . v and v
+denote the average and variance of velocity between vehicles, respectively. H
+denotes the radio communication range of each vehicle.
+Step 3 Calculate the continuous availability of a specific link l between
+two vehicles a and b using in equation 4.4.
+ELV EL(cid:12)([ L[ )K\(] L] )K
+RST = WX = W X W X (4.4)
+(cid:8)U
+YZ |Z LZ |
+W X
+where CAL is continuous availability link. D is the Euclidean
+ab ab
+distance between vehicles a and b,(x y ) and (x ,y ) represents
+a a b b
+the coordinate points of the vehicles.
+Step 4 The link reliability value r(l) at time t is calculated using,
+t
+(cid:7)\ ab
+WX
+5 ((cid:25)) = ^ C((cid:3))&(cid:3), 9C RST > 0,
+(cid:7) (cid:8)U
+(cid:7)
+0 d(cid:21) (cid:23)539(cid:27)(cid:23) (4.5)
+Step 5 Calculate the route reliability value for each route. The route
+reliability is defined as the multiplicative product of reliability
+values across the formed links of this route. The numbers of its
+formed links are
+e (cid:25)1 = ((cid:27),(cid:22)1),(cid:25)2 = ((cid:22)1,(cid:22)2),...,(cid:25)e = ((cid:22)e,&).
+For each link l (w = 1, 2 . . . k), and r(l ) is the link reliability
+w t w
+value as defined in equation 4.5. The route reliability for a route
+P, which is denoted by R(P(s, d)), is shows in 4.6.
+gh(cid:15)((cid:27),&)i = m 5 ((cid:25) ) 3 (cid:23)5(cid:23) (cid:25) (cid:15)((cid:27),&) (4.6)
+kn" (cid:7) k k
+
+82
+Step 6 Find the optimal route from the multiple routes from source s to
+the destination d. Since the optimal route is chosen based on the
+link reliability, the route will be a reliable route.
+If M(s,d) = {p , p , . ,p } is the set of all those possible routes, the
+1 2 z
+optimal route will then be chosen at the source node based on the
+following equation,
+max 7 q((cid:27),&) (4.7)
+Step 7 Inform the optimal route, to the sender.
+4.4 PERFORMANCE EVALUATION
+The performance of the CRR is compared with Ad hoc On Demand
+Distance Vector (AODV), Graph Based AODV(GR-AODV).
+4.4.1 Performance Metrics
+Four performance metrics are used for the simulation process.
+Packet Delivery Ratio represents the average ratio of all
+successfully received data packets at the destination node over all data
+packets generated by the application layer at the source Vehicle.
+Link Failures represents the average number of link failures
+during the routing process. This metric shows the efficiency of the
+routing protocol in avoiding link failures.
+Route Life Time represents the average lifetime of the
+discovered route. A longer lifetime means more stable and more
+reliable route.
+
+83
+End-to-End Delay represents the average time between the
+sending and receiving times for packets received.
+4.5 RESULTS AND DISCUSSIONS
+The network is tested with protocols such as AODV, GR-AODV
+and proposed CRR. The performance metrics like packet delivery ratio, link
+failure, route life time, E2E delay are measured and tabulated. The
+performance based on packet delivery ratio of all the protocols are tabulated in
+Table 4.1 and the corresponding graphical representation is shown in Figure
+4.3.
+Table 4.1 Comparison based on Packet Delivery Ratio
+Vehicle Packet Delivery Ratio(%)
+Velocity
+AODV GR-AODV CRR
+60 45 60 75
+70 45 60 73
+80 43 60 70
+90 42 60 70
+100 40 60 70
+110 35 55 68
+120 28 51 65
+Performance
+39.8 58 70.1
+Improvement
+On comparing CRR with AODV and GR-AODV, it is observed
+that, packet delivery ratio is increased by 30% and 12% respectively. Hence,
+the proposed protocol improves the delivery of packets compared to the
+existing protocols.
+
+84
+80
+70
+60
+50
+40
+30
+20
+10
+0
+60 70 80 90 100 110 120
+Figure 4.3 Comparison based on Packet Delivery Ratio
+The performance of End to End delay is tabulated in Table 4.2
+and the corresponding graphical representation is shown in Figure 4.4.
+Table 4.2 Comparison based on End to End Delay
+Vehicle Velocity End to End Delay (ms)
+AODV GR-AODV CRR
+60 10 3 1
+70 15 3 1.3
+80 20 4 1.7
+90 24 5 2
+100 30 6 2.5
+110 38 7 3
+120 45 7.5 3.2
+Performance
+26 5 2.1
+Improvement
+)%(oitaR
+yrevileD
+tekcaP
+AODV
+GR-AODV
+CRR
+Vehicle Velocity(km/h)
+
+85
+50
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0
+60 70 80 90 100 110 120
+Figure 4.4 Comparison based on End to End Delay
+From the Figure 4.4, it is observed that, End to End delay
+increases when vehicle velocity is increased. On comparing CRR with AODV
+and GR-AODV, it is found that delay is reduced by 23.9ms and 2.9ms
+respectively. Hence, the proposed protocol reduces the delay than the existing
+protocols.
+Table 4.3 Comparison based on Link Failure
+Vehicle Link Failure (%)
+Velocity
+AODV GR-AODV CRR
+60 50 25 20
+70 52 26 22
+80 55 28 22
+90 60 30 25
+100 65 32 27
+110 70 35 30
+120 74 38 33
+Performance
+61 31 26
+Improvement
+)sm(
+yaleD
+dnE
+ot
+dnE
+egarevA
+AODV
+GR-AODV
+CRR
+Vehicle Velocity (km/h)
+
+86
+The performance of link failure is tabulated in Table 4.3 and the
+corresponding graphical representation is shown in Figure 4.5.
+80
+70
+60
+50
+40
+30
+20
+10
+0
+60 70 80 90 100 110 120
+Figure 4.5 Comparison based on Link Failure
+From the Figure 4.5, it is observed that, average link failure is
+increased when vehicle velocity is increased. On comparing CRR with AODV
+and GR-AODV, it is found that link failure is decreased by 35% and 5%
+respectively. Hence the proposed protocol reduces the link failure than the
+existing protocols.
+The performance of route life time is tabulated in Table 4.4 and
+the corresponding graphical representation is shown in Figure 4.6.
+eruilaF
+kniL
+AODV
+GR-AODV
+CRR
+Vehicle Velocity (km/h)
+
+87
+Table 4.4 Comparison based on Route Life Time
+Vehicle Route Life Time(s)
+Velocity
+AODV GR-AODV CRR
+60 30 55 75
+70 28 50 73
+80 25 48 70
+90 23 45 68
+100 20 40 65
+110 17 35 63
+120 15 30 60
+Performance
+23 43 68
+Improvement
+80
+70
+60
+50
+40
+30
+20
+10
+0
+60 70 80 90 100 110 120
+Figure 4.6 Comparison based on Route Life Time
+From the Figure 4.6, it is observed that, route life time is
+decreased when the vehicle velocity is increased. On comparing CRR with
+)ceS(
+emit
+efiL
+etuoR
+AODV
+GR-AODV
+CRR
+Vehicle Velocity(km/h)
+
+88
+AODV and GR-AODV, it is found that route life time is increased by 45% and
+25% respectively.
+This chapter discussed CRR protocol for VANET and found that
+it is better in performance compared to the existing protocols AODV and GR-
+AODV. The next chapter discusses the security issues in VANET.

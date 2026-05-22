@@ -1,0 +1,1452 @@
+30
+CHAPTER 2
+HARMONICS ASSESSMENT
+2.1 INTRODUCTION
+Harmonic is basically a sinusoidal component of a periodic
+waveform or quantity with frequency that is, integral multiple of the
+fundamental frequency. For a given distorted signal, composed of a fundamental
+frequency along with n number of harmonics buried in stochastic noise, the
+problem is to estimate the desired frequency components in the signal.
+Moran et al (1995) have proposed the Low-Pass Filtering (LPF)
+method. But in this method, the filter introduces a phase shift in the output,
+which requires a lead compensator to compensate this phase lag. The lead
+network is sensitive to frequency variation. Hence, any change in the
+fundamental frequency introduces an error in the compensation network and
+causes a residual fundamental component to be added to the reference
+currents. This causes active power flow through the APF even under steady-
+state conditions. Soares (1997) has used the dq method whose steady-state
+performance under balanced and sinusoidal conditions is satisfactory. But the
+estimation of the phase angle is affected by the voltage distortion and the
+generation of reference currents is influenced indirectly in the adverse way.
+The performance during sudden load changes is affected by the delay in
+tracking the reference currents, as dq methods employ a low-pass filter in the
+reference current generation process. Dash (2000) has used the Kalman
+filtering technique followed by Costa et al (2007) who have used Kalman
+filtering along with prony method. The Kalman filter also has an appreciable
+delay during sudden load changes. Rukonuzzaman & Nakaoka (2002) have
+
+31
+proposed the Artificial Neural Network (ANN) method, which requires large
+amounts of data for training for its reliable operation. Since the load on the
+power system is highly unpredictable, one does not have a comprehensive
+database for training. The Discrete Fourier Transform (DFT) method is
+employed for harmonics estimation (Lobos & Rezmer 1997). But the
+estimation of harmonic magnitudes and phases is inaccurate because of
+spectral leakage. This happens because the grid frequency does not remain
+constant and fluctuates whenever the load on the system varies. There are also
+snags such as aliasing, leakage, and picket fence phenomena in the
+applications of the DFT-based methods under undesirable conditions. Lobos
+et al (2001) have employed the Singular Value Decomposition (SVD) for
+extracting the harmonics from the voltage/current waveform. The algorithm is
+computationally intensive and more suited for off-line analysis. Moreover, the
+SVD based method treats each harmonic as an independent sine wave and
+cannot take the advantage of the harmonic structure of the input signal. It has
+been suggested mainly for locating the harmonic generating source. Kalman
+filtering methods are linear and robust but a previous knowledge of the
+statistics of the electrical signal is needed and the state matrix needs to be
+defined precisely. Lu et al (2008) have proved that decoupled methods would
+have slow roll off speed.
+The estimation is framed as a minimization problem in which the
+error between the actual and estimated value is to be minimized. The problem
+is handled using optimization techniques. If the system structure is well
+defined, evolutionary programming can be applied to obtain the solution fast.
+Qidqai and Bettayeb (1998) have showed that Genetic algorithm techniques
+have been found to give good results for non linear models. The disadvantage
+such as larger time for convergence is observed in monotonic nonlinear
+models for harmonic estimation.
+
+32
+To overcome these disadvantages, a hybrid technique has been
+proposed by Maamar Bettayeb (2003). In this technique, phases are estimated
+using GA. Once the phases are estimated, in each iteration, they can be used
+with the Least Squares (LS) algorithm to estimate the amplitudes. GA can
+effectively explore many regions of search space simultaneously, rather than a
+single region. But, the efficiency of GA is significantly degraded, when it is
+applied to a function with parameters that are highly correlated (Mishra
+2005). Hybrid PSO LS technique is proposed by Lu et al (2008). Bacterial
+foraging technique is used by Pravat Kumar Ray & Bidyadhar Subudhi
+(2012). Differential evolution is a very simple but very powerful stochastic
+optimizer. Since its inception, it has proved very efficient and robust in
+function optimization and has been applied to solve problems in many
+scientific and engineering fields (Qin 2009). In this work, hybrid differential
+evolution least square method is proposed. DE is applied to optimize the
+phase of each individual harmonic, and least square technique is used to
+obtain the magnitude of each harmonics in a signal.
+2.2 OVERVIEW OF OPTIMIZATION ALGORITHMS USED
+FOR HARMONICS ASSESSMENT
+2.2.1 Genetic Algorithms (GA)
+The concept of the genetic algorithm was first formalized by
+Holland and extended to functional optimization by De Jong. It imitates the
+mechanism of the natural selection and evolution and aims to solve an
+optimization problem with object function f(x), where x=[x1 x2 . xn] is
+the N-dimensional vector of optimization parameters. It has been proved to be
+an effective and powerful global optimization algorithm that solves any
+combinatorial optimization problems, especially the problems with discrete
+optimization parameters, non-differentiable and/or discontinuous object
+function. Genes and chromosomes are the basic building blocks of the binary
+GA. The conventional binary GA encodes the optimization parameters into
+binary code string. A gene in GA is a binary bit.
+
+33
+Genetic Algorithms (GA) provide a general approach for searching
+global minima or maxima within a bounded and quantized search space. Since
+GA requires a way to evaluate the performance of its solution and guesses
+without any appropriate information, they can be applied generally to nearly
+any optimization problem. GA does not guarantee convergence but do
+provide, on average, a good solution. Usually, GA is extensively modified to
+suit a particular application. So, it is hard to classify a generic or traditional
+GA, since there are so many variants.
+The three genetic operations are selection (or reproduction),
+crossover, and mutation. They form the core of the algorithm.
+ The selection operator selects good chromosomes on the basis of
+their fitness values and produces a temporary population, namely,
+the mating pool. This can be achieved by many different schemes,
+but the most common methods are roulette wheel, ranking, and
+stochastic binary tournament selection. The selection operator is
+responsible for the convergence of algorithm.
+ The crossover operator is the main search tool. It mates
+chromosomes in the mating pool by pairs and generates candidate
+offspring by crossing over the mated pairs with probability. Many
+variations of crossover have been developed, e.g., one-point
+crossover, two-point crossover, multi-point crossover, and random
+multipoint crossover.
+ After crossover, some of the genes in the candidate offspring are
+inverted with a probability. This is the mutation operation. The
+mutation operator is included to prevent premature convergence by
+ensuring the population diversity. A new population is therefore
+generated.
+
+34
+The main steps of the GA algorithm are given below:
+Initialization
+Evaluation
+Repeat
+Selection
+Crossover
+Mutation
+Evaluation
+Until (termination criteria are met)
+2.2.2 Particle Swarm Optimization (PSO)
+The PSO is a population-based optimization method first proposed
+by Kennedy and Eberhart (1995). PSO technique finds the optimal solution
+using a population of particles. PSO is developed through simulation of bird
+flocking in two-dimensional space. The position of each agent is represented
+in X-Y plane with position (Sx, Sy), Vx (velocity along X-axis) and Vy
+(velocity along Y-axis). Modification of the agent position is realized by the
+position and velocity information. Bird flocking optimizes a certain objective
+function. Each agent knows its best value so far, called 'Pbest', which contains
+the information of position and velocities. This information is the analogy of
+personal experience of each agent. Moreover, each agent knows the best value
+so far in the group, 'Gbest' among all Pbest . This information is the analogy
+of knowledge, how the other neighboring agents have performed. Each agent
+tries to modify its position by considering current positions (Sx, Sy), current
+velocities (Vx, Vy), the individual intelligence (Pbest) and the group
+intelligence (Gbest).
+The following equations 2.1 and 2.2 are utilized in computing the
+position and velocities in the X-Y plane:
+
+35
+Vk+1=W Vk + C rand (P Sk) 
+i i 1 1 best i 
+i
++ C rand (G Sk) 
+
+2 2 best i (2.1)
+Sk+1=Sk +Vk+1
+i i i (2.2)
+where, k+1 is the velocity of ith individual at (k + 1)th iteration, Vk is the
+Vi i
+velocity of ith individual at kth iteration, W is the inertia weight, C , C are
+1 2
+the positive constants having values (0,2.5), rand , rand are the random
+1 2
+numbers selected between 0 and 1, P is the best position of the ith indi-
+best
+vidual, G is the best position among the individuals (group best) and Sk is
+best i
+the position of ith individual at kth iteration. How far a particle moves in a
+single iteration is controlled by the acceleration coefficients C and C .
+1 2
+The velocity of each particle is modified according to Equation (2.1)
+and the minimum and maximum velocity of each variable in each particle is
+set within the limits of V and V , respectively. The position is modified
+min max
+according to Equation (2.2). The inertia weight factor W is modified using
+Equation (2.3) to enable quick convergence.
+(cid:1) (cid:2) (cid:1) (cid:3)(cid:4)(cid:5)(cid:1)(cid:2)(cid:3)(cid:6)(cid:5)(cid:1)(cid:4)(cid:5)(cid:4) (cid:6)(cid:7)(cid:8)(cid:9) (2.3)
+(cid:1)(cid:2)(cid:3)
+(cid:7)(cid:8)(cid:9)(cid:10)(cid:1)(cid:2)(cid:3)
+Where, W is the initial value of inertia weight equal to 0.9, W is the final
+max min
+value of inertia weight equal to 0.4, iter is the current iteration number and
+iter is the maximum iteration number. Small values of w result in more
+max
+rapid convergence usually on a suboptimal position, while a too large value
+may prevent divergence.
+The PSO system combines two models: a social-only model and the
+cognition-only model. These models are represented by the velocity update,
+as shown in Equation (2.1). The second term in the velocity update equation
+ C rand (P Sk) 
+ 1 1 best i is associated with cognition, since it only takes into
+i
+
+36
+account the particle s own experiences. The third term in the velocity update
+ C rand (G Sk) 
+equation 2 2 best i represents the social interaction between
+the particles. It suggests that individuals ignore their own experience and
+adjust their behavior according to the successful beliefs of individual in the
+neighborhood.
+The advantages of PSO compared to other evolutionary techniques are:
+1. PSO is easy to implement
+2. There are only few parameters to be adjusted in PSO
+3. All the particles tend to converge to the best solution quickly.
+The main steps of the PSO algorithm are given below:
+Initialization of particles
+Evaluation
+Repeat
+Compute Gbest and Pbest
+Update velocity
+Update particles
+Evaluation
+Until (termination criteria are met)
+2.2.3 Bacterial Foraging Technique (BFT)
+The survival of species in any natural evolutionary process
+depends upon their fitness criteria, which relies upon their food searching
+(foraging) and motile behavior. So, a clear understanding and modeling of
+foraging behavior in any of the evolutionary species lead to its suitable
+application in any non-linear system. The E. coli bacteria, that are present in
+our intestines, have a foraging strategy governed by four processes, namely,
+chemo taxis, swarming, reproduction, and elimination and dispersal.
+
+37
+Chemo taxis: The characteristics of movement of bacteria in search
+of food can be defined in two ways, i.e. swimming and tumbling, together
+known as chemo taxis. A bacterium is said to be swimming , if it moves in a
+predefined direction, and tumbling , if moving in an altogether different
+direction. Depending upon the rotation of the flagella in each bacterium, it
+decides whether it should go for swimming or for tumbling in the entire
+lifetime of the bacterium.
+Swarming: For the bacteria to reach at the richest food location (i.e.
+for the algorithm to converge at the solution point), it is desired that the
+optimum bacterium till a point of time in the search period should try to
+attract other bacteria so that, together they converge at the solution point more
+rapidly. This can be achieved by using a penalty function based upon the
+relative distances of each bacterium from the fittest bacterium.
+Reproduction: The original set of bacteria, after getting evolved
+through several chemo tactic stages, reaches the reproduction stage. Here, the
+best set of bacteria (chosen out of all the chemo tactic stages) gets divided
+into two groups. The healthier half replaces the other half of bacteria, which
+gets eliminated, owing to their poorer foraging abilities. This makes the
+population of bacteria constant in the evolution process.
+Elimination and dispersal: In the evolution process, a sudden
+unforeseen event can occur, which may drastically alter the smooth process of
+evolution and cause the elimination of the set of bacteria and/or disperse them
+to a new environment. Most ironically, instead of disturbing the usual chemo
+tactic growth of the set of bacteria, this unknown event may place a newer set
+of bacteria nearer to the food location.
+
+38
+Step by step Algorithm is as follows:
+Let us consider the number of optimizing variables (p), number of
+bacterium (s), chemotactic steps (N ), swim steps (N ), reproductive steps
+c s
+(N), elimination and dispersal steps (N ), probability of elimination (p ) and
+r ed ed
+the step size (C(i)) in the algorithm based on the problem. Randomly, create
+the values of the optimizing variables , i=1,2 .s.
+ i
+1. Elimination-dispersal loop:l=l+1
+2. Reproduction loop:k=k+1
+3. Chemotaxis loop:j=j+1
+a. For i=1=1,2, s, take a chemotactic step for bacterium I as
+follows.
+b. Compute J(i,j,k,l). Let J(i,j,k,l)=J(i,j,k,l)+J , where J is
+cc cc
+given by,
+ 2 2 
+s p s p
+J = d exp( ( i ) ) + h exp( ( i ) ) 
+cc attract attract m m repellant repellant m m 
+i=1
+
+m=1
+
+i=1
+
+m=1
+
+(2.4)
+where
+d Depth of the attractant released by the cell
+attract
+ Width of the attractant signal
+ attract
+h Height of the repellant effect
+repellant
+ measure of the width of the repellant
+ repellant
+c. Let J = J(i,j,k,l) to save this value since better value may be
+last
+found via a run
+d. Tumble: Generate a random vector (i) with each element
+
+(i), m=1,2 .p, a random number on [-1,1].
+ m
+e. Move: Let
+i i (i) (2.5)
+ (j+1,k,l)= (j,k,l)+C(i)
+ T 
+ (i) (i) 
+
+39
+This results in a step of size C(i) in the direction of the tumble for bacterium i.
+f. Compute J(i,j+1,k,l) with i(j+1,k,l)
+
+g. Swim:
+i. Let m=0 (counter for swim length)
+ii. While m <N
+s
+ Let m=m+1
+ If J(i,j+1,k,l) < J
+last
+, let J
+last
+=J(i,j+1,k,l) and use this
+i(j+1,k,l) to compute the new J(i,j+1,k,l) .
+
+ Else let m=N
+s
+.
+h. Go to next bacterium (i+1). If i s go to (b) to process next
+
+bacterium.
+4. If j < N , go to step 3. In this case, continue chemotaxis, since the
+c
+life of the bacterium is not over.
+5. Reproduction :
+a. For the given k and l, and for each i=1, 2 s, let
+N +1
+Ji = c J(i,j,k,l) be the health of the bacterium. Sort
+health
+j=1
+bacteria in the order of ascending values (J )
+health
+b. The S bacteria with the highest J values die. The other S
+r health r
+bacteria with the best values split and the copies, that are made,
+are placed at the same location as their parent.
+6. If k < N , go to step 2. In this case, the number of specified
+re
+reproduction steps is not reached and the next generation in the
+chemotactic loop is started.
+7. Elimination-dispersal: For i=1,2 s, with probability p eliminate
+ed,
+and disperse each bacterium.
+8. If l < N , then go to step1: otherwise end
+ed
+
+40
+2.2.4 Differential Evolution (DE)
+Differential Evolution grew out of Ken Price's attempts to solve the
+Chebychev Polynomial fitting Problem. A breakthrough happened, when Ken
+came up with the idea of using vector differences for perturbing the vector
+population. The "DE community" has been growing since the early DE years
+of 1994 - 1996 and ever more researchers are working on and with DE. DE is
+considered superior, since random direction is generated by simple vector
+subtraction and more variation in population leads to more search over
+solution space.
+The main steps of the DE algorithm are given below:
+Initialization
+Evaluation
+Repeat
+Mutation
+Recombination
+Evaluation
+Selection
+Until (termination criteria are met)
+Differential evolution can be briefly explained as follows:
+(i) The Population
+Differential evolution is a population based optimization method.
+Assume the population contains individuals. is the ith individual of gth
+(cid:1),(cid:3)
+generation of the population. Th(cid:1)e(cid:2) first populati(cid:3)on is selected randomly in
+differential evolution.
+
+41
+(ii) The Mutation
+There are several techniques for mutation of individuals in
+differential evolution. In general, the mutant individual can be defined as
+follows:
+(cid:4) (cid:5)(cid:12)(cid:4) (2.6)
+(cid:1),(cid:3) (cid:1),(cid:3) (cid:9)(cid:13)(cid:14) (cid:6)(cid:7)(cid:8)(cid:9)(cid:10)(cid:4)(cid:11),(cid:3) (cid:6)(cid:7)(cid:8)(cid:9)(cid:10)(cid:8)(cid:11),(cid:3)
+(cid:5)
+(cid:4) (cid:5) (cid:6) (cid:7)(cid:8). (cid:11)(cid:3) (cid:12)(cid:3) (cid:13)
+Where is the base vector and F is a constant parameter called mutation
+(cid:1),(cid:3)
+scale fa(cid:6)ctor. The subscript r shows that the individual is selected randomly in
+the population. Based on this general equation, there are four mutation
+techniques.
+(iii) The Crossover
+The most common crossover in differential evolution is uniform
+crossover which can be defined as follows :
+(cid:18),(cid:16),(cid:17) (cid:18) (cid:19) (2.7)
+(cid:16),(cid:17)
+V (cid:18),(cid:16),(cid:17), ifr(cid:18) (cid:21) C(cid:19)
+(cid:25)
+U (cid:5) (cid:15)
+where is a unixformiflry (cid:24)disCtributed random variable and is a constant
+(cid:20) (cid:6)
+paramet(cid:26)er called crossover constant. (cid:27)
+(iv) The Selection
+The final step in DE algorithm is the selection of the better
+individual for the minimization of the objective function f (X). This process
+can be defined as follows:
+(cid:16),(cid:17) (cid:16),(cid:17) (cid:16),(cid:17)
+(cid:16),(cid:17)(cid:10)(cid:4)
+U(cid:16),(cid:17) , if V(cid:16),(cid:17) (cid:21) f(cid:11)X (cid:16),(cid:17)(cid:13)
+(cid:25)
+X (cid:5) (cid:15)
+(2.8) X i f f (cid:11) U (cid:13) (cid:24) f(cid:11)X (cid:13)
+The selection process involves a simple replacement of the original
+individual with the obtained new individual, if it has a better fitness. There are
+three control parameters in the DE algorithm: the mutation scale factor F, the
+crossover constant Cr, and the population size Np.
+
+42
+2.3 POWER SYSTEM HARMONICS ESTIMATION PROBLEM
+In this section, the estimation of the harmonic parameters such as
+amplitudes and phase angles are presented using the nonlinear Differential
+Evolution (DE) optimization algorithm and the linear LS method. The idea of
+formulation of the problem is adopted from literature survey (Lu et al 2008,
+Maamar Bettayeb 2003). Let the assumed electrical signal structure at time
+t be,
+(cid:22) (2.9)
+(cid:21)(cid:13)(cid:4) (cid:21) (cid:21) (cid:21)
+Where, f(cid:11)t(cid:13) (cid:5) A sin(cid:11) t(cid:7) (cid:13)(cid:7)v(cid:11)t(cid:13)
+N : number of harmonics
+A : amplitude of nth harmonic.
+n
+: angular frequency of nth harmonic.
+(cid:21)
+ : phase angle of nth harmonic.
+ n
+V(t): additive noise.
+To estimate the unknown parameter of each harmonic, the
+following function is built using Equation (2.10)
+(cid:22) ) (2.10)
+(cid:21)(cid:13)(cid:4) (cid:21) (cid:21) (cid:21)
+g(cid:11)t(cid:13) (cid:5) B sin(cid:11) t(cid:7)
+The built signal g(t) is related to the original signal f(t) by the
+Equation (2.11)
+(2.11)
+f(cid:11)t(cid:13) (cid:5) g(cid:11)t(cid:13)(cid:7)r(cid:11)t(cid:13)
+Where r(t) is a residue indicating the difference between actual and estimated
+signals. If r(t) tends to zero, the estimated parameters exactly equals the
+original signal magnitudes and phases. Here, the task is to force the r(t) to a
+minimum value.
+The basic known fact is that, the values of phases fall in the range
+[0 2 ]. The differential evolution algorithm is utilized to estimate the values
+
+43
+of phases and the fundamental frequency. Once the phases and the
+frequencies are estimated in each iteration, the amplitude is obtained by the
+standard Least Square (LS) method. The process of estimation is explained
+below.
+Discrete linear model is initially created with s number of
+samples. Hence, the function model with s samples is given by Equation
+(2.12).
+(2.12)
+Where Hf (cid:11)(kk)(cid:13) i(cid:5)s aH s*y(cid:11)skt(cid:13)em A s(cid:7)truvc(cid:11)tukr(cid:13)ek m(cid:5)at1ri,x2 ,a nds is given by Equation (2.13)
+ sin(wt + ) sin(w t + ) ..... sin(w t + ) 
+1 1 1 2 1 2 n 1 n
+
+H'(k) = sin(w 1 t 2 + 1 ) sin(w 2 t 2 + 2 ) ..... sin(w n t 2 + n ) (2.13)
+ ..... ..... ..... ..... 
+
+ sin(wt + ) sin(w t + ) ..... sin(w t + ) 
+1 s 1 2 s 2 n s n
+A is the matrix of amplitude of original signal. Initially, an
+optimization algorithm optimizes the values of phases of fundamental and
+harmonics signals and the system structure matrix H (k) is computed. Then,
+by applying the LS method, the magnitude estimation is done by Equation
+(2.14).
+(cid:23) (cid:12)(cid:4) (cid:23) (2.14)
+Where H(Bk)(cid:5)is g/Hive(cid:11)nk b(cid:13)y ,H (cid:11)k(cid:13)0 H (cid:11)k(cid:13)f(cid:11)k(cid:13)
+ sin(wt + ) sin(w t + ) ..... sin(w t + ) 
+1 1 1 2 1 2 n 1 n
+
+sin(wt + ) sin(w t + ) ..... sin(w t + )
+H(k) = 1 2 1 2 2 2 n 2 n (2.15)
+ ..... ..... ..... ..... 
+
+ sin(wt + ) sin(w t + ) ..... sin(w t + ) 
+1 s 1 2 s 2 n s n
+If the values of
+
+= , the estimated phases match with the actual phases.
+Where, B is the matrix of estimated amplitudes of the signal. The
+estimated signal will be given by Equation (2.16)
+(2.16)
+g(cid:11)k(cid:13) (cid:5) H(cid:11)k(cid:13)B
+
+44
+The residue at each sample is the difference of magnitudes of the
+signal at that instant and the total residue and is calculated using Equation
+(2.17)
+(cid:24) (cid:8) (2.17)
+(cid:25)(cid:13)(cid:4)
+R (cid:5) /f(cid:11)k(cid:13)(cid:12)g(cid:11)k(cid:13)0
+The algorithm optimization repeats until the total residue falls
+below some specific tolerance limit.
+After the convergence of the problem, the fundamental component
+present in the signal is computed by Equation (2.18)
+ (2.18)
+(cid:4) (cid:4) (cid:4)
+fund(cid:11)t(cid:13) (cid:5) B sin t(cid:7)
+The harmonic components are obtained by Equation (2.19)
+(2.19)
+har(cid:11)t(cid:13) (cid:5) g(cid:11)t(cid:13)(cid:12)fund(cid:11)t(cid:13)
+Individual harmonics components may also be obtained by
+considering the corresponding magnitude and phase angle.
+2.4 PROPOSED METHOD
+Hybrid DELS algorithm is proposed in this work. The basics and
+algorithm of DE are given in section 2.2.4. The proposed method utilizes
+differential evolution to estimate the phases of the harmonics and a LS
+method to estimate the amplitudes. The DE and LS methods are executed
+alternatively to minimize the error between the original signal and the signal
+reconstructed from the estimated parameters during the estimation process.
+2.4.1 Estimation of Phase and Amplitude of Integral Harmonics
+The phases and amplitudes of integral harmonics are estimated
+using the following procedure. Inputs required to estimate the harmonics are
+the number of harmonics to be estimated, number of samples (s), time and its
+
+45
+corresponding magnitude. Like the other Evolutionary techniques, DE also
+has the same procedure. Initial population is generated randomly within the
+limits of the variables. Reckoning of a fitness value for each subject is done
+which is directly dependent on the distance to the optimum. Then,
+reproduction of the population is made based on fitness values. The steps are
+repeated until the requirements are met. Let np be the number of populations.
+Hence, np number of solutions is initially created.
+X=[ , , . ] where i= 1,2, np.
+i 1i 2i ni
+Using Equations from (2.14) to (2.17), the matrices H(k), B, g(k)
+and the index R are computed for each solution. The objective function
+considered in this work is as follows
+(2.20)
+Minimize I (cid:5) Maximum(cid:11)|f(cid:11)k(cid:13)(cid:12)g(cid:11)k(cid:13)|(cid:13) k (cid:5) 1,2, .s
+Objective function I in Equation (2.20) is checked for the error
+tolerance. The problem is subjected to the constraint of the values of phases
+which falls in the range of range [0 2 ]. If it is less than the tolerance value,
+the fitness value is considered as the be st solution. If not, the algorithm moves
+to next generation. The production of offspring for the next generation
+consists of mutation, crossover and selection step in sequence. The algorithm
+terminates, if convergence occurs or the number of generations reaches its
+maximum value.
+The flowchart for the proposed algorithm is given in Figure 2.1.
+
+46
+I/P K no of sampled data
+Initialize nv, np & DE parameters
+gen=1; i=1
+Create Xgen = ( gen. . . gen)
+i nv
+NO
+i np
+YES
+i=1
+Calculate Hgen(K)
+i
+Calculate Bgen
+i
+Obtain R (Xgen)
+i
+YES
+R (Xgen) tol
+i
+NO
+i=i+1
+YES
+i np
+NO
+gen= gen+1; i=1
+Generate mutant vector and perform crossover
+Production of offspring by selection& update Xgen
+i
+i=i+1
+YES
+i np
+NO
+YES
+gen maxgn
+NO
+Stop
+Figure 2.1 Flow chart of the proposed algorithm
+
+47
+2.4.2 Estimation of Frequency
+Harmonic frequencies are the integer multiples of the fundamental
+frequency and the frequency for each harmonic can be calculated, only if the
+fundamental frequency is known. Hence, harmonic estimation requires the
+estimation of the fundamental frequency. In real power systems, frequency
+deviation widely exists. For the estimation of frequency, the solution set
+X=[ , , . ] is modified to X =[ , , . , ]. Thus, the number
+ 1 2 n 1 2 n 0
+of variables is increased by one. The system structure is modified as in
+Equation (2.21). This Equation is used instead of Equation (2.15) for the
+estimation which includes the requirement of frequency estimation.
+ sin(w t + ) sin(2w t + ) ..... sin(nw t + ) 
+0 1 1 0 1 2 0 1 n
+
+sin(w t + ) sin(2w t + ) ..... sin(nw t + )
+H(k) = 0 2 1 0 2 2 0 2 n 
+ ..... ..... ..... ..... 
+
+ sin(w t + ) sin(2w t + ) ..... sin(nw t + ) 
+0 s 1 0 s 2 0 s n (2.21)
+2.5 SIMULATION RESULTS AND DISCUSSIONS
+The typical power system current signal in industrial UPS load is
+used for the estimation. The algorithms are tested with different harmonic
+signals. The result for one of the load condition is presented in detail.
+The signal considered contains fifth, seventh, eleventh, thirteenth
+and fifteenth order frequency components in addition to the fundamental
+frequency of 50 Hz. Table 2.1 shows the magnitude and phase angle of the
+harmonics and fundamental in the simulated waveform.
+
+48
+Table 2.1 Magnitude and phase angle of the harmonics and
+fundamental in the simulated waveform
+S.No Harmonic order Magnitude (pu) Phase (rad) Phase (deg)
+1 1(fundamental) 1 -0.0353 -2.02
+2 5 0.251 0.05 2.86
+3 7 0.177 0.1379 7.9
+4 11 0.083 -2.5674 -147.1
+5 13 0.048 0 0
+6 15 0.001 0.054 3.09
+To show the effectiveness of the proposed algorithm, the Hybrid
+Differential Evolution Least Square algorithm (HDELS) is compared with
+Hybrid Genetic Algorithm Least Square (HGALS), Hybrid Particle Swarm
+Optimization Least Square (HPSOLS), and Hybrid Bacterial Foraging
+Technique Least Square (HBFTLS). The parameters of the used evolutionary
+algorithms are provided below. Number of populations used in all the
+algorithms is 20. As the phase angles of the signal have to be estimated using
+evolutionary algorithms, the number of variables is 5 in this case.
+Parameters used for HGALS algorithm: Crossover probability =
+0.95; Mutation probability= 0.2, Tournament selection, SBX crossover with
+crossover index c=15 and exponential mutation with mutation index m=50.
+
+For HPSOLS: The acceleration constants C1=2 and C2=2; Inertia weight =
+0.2 minimum and 0.9 maximum.
+For HBFTLS: Chemotactic steps N =20, swim steps N =4, reproductive steps
+c s
+N=4, elimination and dispersal steps N =2 and probability of
+r ed
+elimination p =0.6.
+ed
+For HDELS: The crossover constant C = 0.75 and the mutation scale factor
+r
+F=0.5
+
+49
+2.5.1 Estimation of Amplitudes and Phases
+Signals are sampled at the frequency of 2 kHz and 40 sampled
+points are given as the input to the estimation algorithm. Initially, random
+phases are introduced by differential evolution and using these phase values,
+H matrix is constructed. It is assumed that the frequency is 50 Hz.
+The analysis is done in the following aspects.
+Case (i): All the algorithms are made to run for 250 iterations and at the end
+of the stopping criteria, the best solution is taken as the result. The
+stopping criteria are the elapse of 250 generations.
+Case (ii): All the algorithms are made to run to obtain error index less than
+0.1. The stopping criteria of the algorithms are convergence less
+than or equal to 0.1.
+Results of Case (i)
+The algorithms runs are taken as 50 from which the best, worst and
+average values of error are computed. As the effectiveness of the algorithm is
+to be tested with the presence of noise, random noises of 40db, 25 db and 10
+db are added to the original signal and the error index is obtained. Error index
+is obtained from the Equation (2.22)
+(cid:2) (cid:1)
+ (cid:3)(cid:4)(cid:5)(cid:7)(cid:17)(cid:7)(cid:25)(cid:11)(cid:12)(cid:27)(cid:7)(cid:25)(cid:11)(cid:11)
+(2.22)
+(cid:2) (cid:1)
+ (cid:3)(cid:4)(cid:5)(cid:27)(cid:7)(cid:25)(cid:11)
+E (cid:5) X100
+Where g(k) is an array containing the estimated sampled points, f(k) is the
+actual sampled data points and S=40;
+The error index is calculated every time the algorithm is run. Each
+algorithm runs for 50 times. The best, worst, average values of error index are
+obtained based on 50 runs. Comparison of errors in the estimation of all
+frequencies in the signal is given in Table 2.2.
+
+50
+Table 2.2 Comparison of error in estimation of all harmonics for run=50
+S.No Noise HGALS HPSOLS
+Worst Best Average Worst Best Average
+1 No noise 0.0360 0.0008 0.0029 0.0503 0.0501 0.0501
+2 SNR=40db 0.0779 0.0027 0.0179 2.5826 0.2826 0.3204
+3 SNR=25db 0.2603 0.0882 0.1071 2.6038 0.1042 0.8975
+4 SNR=10db 1.3075 0.7913 0.8572 3.4294 3.3490 2.2045
+HBFTLS HDELS
+Worst Best Average Worst Best Average
+1 No noise 0.0625 0.0017 0.043 0.0016 0.0003 0.0008
+2 SNR=40db 0.0598 0.0560 0.0553 0.0021 0.0010 0.0019
+3 SNR=25db 0.1399 0.1259 0.1332 0.1776 0.1025 0.1059
+4 SNR=10db 2.7492 0.7127 1.5502 1.6854 1.3684 1.3737
+From the values in the Table 2.2, it is clear that the proposed
+HDELS algorithm has lower error index. Figure 2.2 gives the comparison
+between the actual signal and estimated signal for all the four algorithms
+considered. The reconstructed signal is almost identical to the original signal
+when the SNR is high. Though the noisy condition gets worse, the estimated
+result still maintains the approximate shape.
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+Figure 2.2 Comparison of original and estimated waveforms
+(a) HGALS (b) HPSOLS (c) HBFTLS (d) HDELS without noise
+)up(
+tnerruc
+a
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+b
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+c
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+d
+Original
+Estimated
+
+51
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+Figure 2.3 Comparison of original and estimated waveforms
+(a) HGALS (b) HPSOLS (c) HBFTLS (d) HDELS with noise
+SNR=25db
+Figure 2.4 Convergence for 250 generations. (a) HGALS (b) HPSOLS
+(c) HBFTLS (d) HDELS
+Figures 2.2 and 2.3 give the comparison of original and estimated
+waveform at no noise condition and SNR=25 db, respectively. The
+convergence graph of the algorithms for 250 generations is given in Figure
+2.4. In the plot, the error specified is the maximum absolute value of the error
+obtained between the actual samples and estimated samples.
+)up(
+tnerruc
+a
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+b
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+c
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+d
+Original
+Estimated
+0.4
+0.3
+0.2
+0.1
+0
+0 50 100 150 200 250
+No of iterations
+)up(
+rorrE
+a
+0.4
+0.3
+0.2
+0.1
+0
+0 50 100 150 200 250
+No of iterations
+)up(
+rorrE
+b
+2
+1.5
+1
+0.5
+0
+0 50 100 150 200 250
+No of iterations
+)up(
+rorrE
+c
+1
+0.8
+0.6
+0.4
+0.2
+0
+0 50 100 150 200 250
+No of iterations
+)up(
+rorrE
+d
+
+52
+Results of case (ii)
+In the second case, the algorithms are set free to run until
+convergence takes place. The error index computed from equation (2.19) is
+fixed as 0.1. Naturally, evolutionary algorithms use random numbers greatly,
+the time for the convergence differs in each run. The average time also
+depends on the initial solution considered which is created random again.
+Hence, the total run of each algorithm is taken as 50 to obtain a proper
+statistical data for comparison. The average time is computed for convergence
+to obtain error index less than 0.1 for the four algorithms for 50 runs. The
+average time and iterations taken by GALS, PSOLS, BFTLS and DELS are
+given in Table 2.3.
+Table 2.3 Average time and iterations taken by the algorithms
+S. Average time for convergence Average iterations
+Method
+No (s) taken
+1 HGALS 0.5108 70
+2 HPSOLS 0.9897 150
+3 HBFTLS 0.8254 50
+4 HDELS 0.3238 30
+The Table 2.4 shows the estimated magnitude values compared to
+the original value.
+
+53
+Table 2.4 Estimated Magnitudes compared to Original
+S. Harmonic Magnitude
+HGALS HPSOLS HBFTLS HDELS
+No order (pu)
+1 1(fundamental) 1 1.0001 0.9994 1.0001 1.0001
+2 5 0.251 0.2509 0.2495 0.2509 0.2509
+3 7 0.177 0.1765 0.1753 0.1766 0.1766
+4 11 0.083 0.0795 0.0840 0.0797 0.0837
+5 13 0.048 0.0480 0.0466 0.0479 0.0480
+6 15 0.001 0.0011 0.0009 0.0010 0.0011
+Table 2.5 shows the estimated phase angle values compared to the
+original value.
+Table 2.5 Estimated phase angle values compared to the original value
+S. Harmonic Phase
+HGALS HPSOLS HBFTLS HDELS
+No order (rad)
+1 1(fundamental) -0.0353 -0.0339 -0.033 -0.0367 -0.0372
+2 5 0.05 0.0552 0.0470 0.0592 0.0495
+3 7 0.1379 0.0737 0.1395 0.0857 0.0813
+4 11 -2.5674 -2.9369 -3.094 -3.1416 -2.9564
+5 13 0 -0.015 -0.168 -0.1140 -0.0333
+6 15 0.054 0.0576 0.0598 0.0561 0.0563
+2.5.2 Separation of fundamental and harmonics signals
+The fundamental component estimation is considered primarily
+important to obtain the real and reactive component of the signal. The
+fundamental signal is determined from the Equation (2.15) and the
+comparison of original and estimated are given in Figure 2.5.
+
+54
+1.5
+1
+0.5
+0
+-0.5
+-1
+-1.5
+0 0.005 0.01 0.015 0.02
+time (s)
+Figure 2.5 Comparison of original and estimated fundamental
+waveform (a) HGALS (b) HPSOLS (c) HBFTLS (d) HDELS
+The active harmonic mitigating device, which works on the
+principle of injection of harmonics, requires the measurement of harmonics
+present in the signal. The algorithm in addition to the estimation also
+segregates the fundamental and harmonics components according to the
+requirement. The comparison of the harmonics present in the signal with the
+estimated harmonics is given in Figure 2.6.
+Figure 2.6 Comparison of original and estimated harmonic signals
+(a) HGALS (b) HPSOLS (c) HBFTLS (d) HDELS
+)up(
+tnerruc
+a
+1.5
+1
+0.5
+0
+-0.5
+-1
+-1.5
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+b
+1.5
+1
+0.5
+0
+-0.5
+-1
+-1.5
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+c
+1.5
+1
+0.5
+0
+-0.5
+-1
+-1.5
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+d
+Original
+Estimated
+0.5
+0
+-0.5
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+a
+0.5
+0
+-0.5
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+b
+0.5
+0
+-0.5
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+c
+0.5
+0
+-0.5
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+Original
+d Estimated
+
+55
+2.5.3 Estimation of Frequency
+The proposed algorithm can be applied to detect the deviation of
+the fundamental frequency effectively. It is done by adding the unknown
+fundamental frequency into the variable. The number of variables is increased
+by 1 in this case. The range of frequency is given between 46Hz and 54Hz for
+an electrical signal of rated 50Hz frequency. A similar UPS current waveform
+is simulated with different frequencies of this range considered. The
+frequencies are varied from 46Hz in steps of 0.005 up to 54 Hz and 1600
+similar waveforms are simulated and tested. It is observed that all the
+algorithms determine the frequency effectively within the tolerance of 0.1Hz.
+But, the time taken for convergence is increased compared to the previous
+cases because of the introduction of additional variable. The Figure 2.7 shows
+the comparison of original and estimated signal in the frequency of 50.5Hz.
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+Figure 2.7 Comparison of original and estimated waveforms (a)
+HGALS (b) HPSOLS (c) HBFTLS (d) HDELS with
+frequency=50.5Hz
+)up(
+tnerruc
+a
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+b
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+c
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)up(
+tnerruc
+d
+Original
+Estimated
+
+56
+2.6 EXPERIMENTAL STUDIES AND RESULTS
+For further validation of the proposed algorithm, a voltage signal is
+generated experimentally and the algorithm is applied to determine the
+harmonics in the signal. The experimental setup consists of a high current
+transformer connected to the coil of an induction motor and is shown in
+Figure 2.8. The high current transformer is the industrial class transformer.
+The maximum allowable temperature rise is about 115 C. The rated input
+voltage is 220V/240V, 50/60 cycle single phase AC and rated input current is
+about 15/20 A. The cable size required is 70/0076.The output rating is
+70/140A at 23/25 V with 100%/25% duty cycle.
+Figure 2.8 Hardware setup
+The voltage from this arc welder is highly distorted with THD of
+26%. The primary voltage across the high current transformer is measured.
+The voltage is given as input to the connected data cord Ni 6133S DAQ.
+Finally the program for the acquisition of voltage samples is done by means
+of the Lab VIEW software. Personal Computer (PC) is installed with the
+LabVIEW for the purpose of programming. LabVIEW, or Laboratory Virtual
+Instrument Engineering Workbench, is a graphical programming language
+
+57
+that has been widely adopted throughout industries, academics and research
+labs as the standard for data acquisition. It is also used as an instrument
+control software. LabVIEW is a powerful, flexible instrumentation and
+analysis software system that supports multiplatform like Windows, MacOS,
+Linux, Solaris and HP-UX. LabVIEW programs are called virtual
+instruments, or VIs, because their appearance and operation imitate physical
+instruments, such as oscilloscopes and multimeters. LabVIEW contains a
+comprehensive set of tools for acquiring, analysing, displaying, and storing
+data, as well as tools to help troubleshoot the code. LabVIEW comprises the
+user interface called front panel which contains knobs and controllers. The
+LabVIEW code is developed in the block diagram panel. The LabVIEW can
+be effectively utilised to perform data acquisition task, motion control and
+vision control.
+The signal is sampled at the rate of 2 kHz and the samples are
+extracted in an excel format. Then, they are imported to MATLAB
+environment and tested with the algorithms. The sampled signal is validated
+using Digital Signal Oscilloscope. Figure 2.9 gives the experimentally
+generated waveform, the comparison of reconstructed waveform using
+sampled data and estimated data and the extraction of fundamental and
+harmonics present in the signal, respectively. Table 2.6 gives the error
+comparison among the four optimization methods for the experimental data.
+
+58
+Figure 2.9 (a) Voltage signal from high current transformer
+(b) Original and estimated waveforms
+(c) Fundamental component in the signal
+(d) Harmonics component in the signal
+Table 2.6 Error comparison for experimental data
+GA-LS PSO-LS BFT-LS DE-LS
+tsroW
+tseB
+egarevA
+tsroW
+tseB
+egarevA
+tsroW
+tseB
+egarevA
+tsroW
+tseB
+egarevA
+4
+2
+0
+-2
+-4
+0 0.005 0.01 0.015 0.02
+time (s)
+0.0067 2E-5 0.0012 0.0203 0.0021 0.0067 0.0009 3E-5 0.0051 9E-4 3E-6 1E-4
+From the results in Table 2.6, it is seen that the proposed method has
+low error index compared to all other methods.
+)v(
+egatlov
+b
+4
+2
+0
+-2
+-4
+0 0.005 0.01 0.015 0.02
+time (s)
+)v(
+egatlov
+a
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)v(
+egatlov
+c
+2
+1
+0
+-1
+-2
+0 0.005 0.01 0.015 0.02
+time (s)
+)v(
+egatlov
+Original
+Estimated
+d
+
+59
+2.7 DIFFERENT APPROACHES IN THE PROBLEM
+FORMULATION OF ESTIMATION OF HARMONICS
+Apart from the above discussed problem formulation, some
+different approaches based on conventional least square method, neural
+network and binary coded genetic algorithm are done and their solutions are
+provided in this section.
+2.7.1 Estimation of Harmonics Using Least Squares Curve Fitting
+Method
+Let the assumed signal structure be,
+X(t) = A cos(w t + ) (2.23)
+ k k k
+Where,
+k = 1,2 .N
+N : number of harmonics
+A : amplitude of kth harmonic
+k
+W : angular frequency of kth harmonic
+k
+: phase angle of kth harmonic
+ k
+We know, ejt =cos t + j sin t
+let y = A cos (wt + ) (2.24a)
+
+= A/2 ( ej(wt + ) + e-j(wt + )) (2.24b)
+= X e jwt + X* e jwt (2.24c)
+where X= A/2 e 
+In this problem, the values of A and are needed. They can be
+k k
+estimated from the values of X.
+The residue function is defined as follows:
+R= [mag (A ej2 ft + A *e-j2 ft + A ej4 ft + A *e-j4 ft + ..+ A ej2n ft
+1 1 2 2 n
++ A *e-j2n ft)]2 (2.25)
+n
+
+60
+Where mag is the vector of the sampled data.
+From least square technique,
+R/ A = 0 (2.26a)
+ k
+R/ A *= 0, (2.26b)
+ k
+where k = 1,2 N
+R/ A1=2[mag (A ej2 ft+ A *e-j2 ft + A ej4 ft+ A *e-j4 ft + +
+ 1 1 2 2
+A ej2n ft + A *e-j2n ft)] [-ej2 ft] = 0 (2.27a)
+n n
+R/ A1*=2[mag (A ej2 ft + A *e-j2 ft + A ej4 ft + A *e-j4 ft+ +
+ 1 1 2 2
+A ej2n ft+ A *e-j2n ft)] [-e-j2 ft] = 0 (2.27b)
+n n
+R/ A2=2[mag (A ej2 ft + A *e-j2 ft + A ej4 ft + A *e-j4 ft + +
+ 1 1 2 2
+A ej2n ft + A *e-j2n ft)] [-ej4 ft] = 0 (2.27c)
+n n
+R/ A2* =2[mag (A ej2 ft + A *e-j2 ft + A ej4 ft + A *e-j4 ft+ +
+ 1 1 2 2
+A ej2n ft+ A *e-j2n ft)] [-e-j4 ft] = 0 (2.27d)
+n n
+ .
+ ..
+ ..
+R/ An =2[mag (A ej2 ft + A *e-j2 ft + A ej4 ft+ A *e-j4 ft+
+ 1 1 2 2
+ +A ej2n ft + A *e-j2n ft)] [-ej2n ft] = 0 (2.27e)
+n n
+R/ A1*=2[mag (A ej2 ft + A *e-j2 ft + A ej4 ft + A *e-j4 ft+
+ 1 1 2 2
+ +A ej2n ft+ A *e-j2n ft)] [-e-j2n ft] = 0 (2.27f)
+n n
+Then we get,
+A ej4 ft + A * e0 + A ej6 ft + A * e-j2 ft+ .+ A ej2(n+1) ft +
+1 1 2 2 n 
+A * e-j2(n-1) ft = magej2n ft (2.28a)
+n 
+
+61
+A e0+ A * e-j4 ft + A ej2 ft + A * e-j6 ft+ .+ A ej2(n-1) ft +
+1 1 2 2 n 
+A * e-j2(n+1) ft = magej2n ft (2.28b)
+n 
+A ej6 ft + A * ej2 ft + A ej8 ft + A * e0+ .+ A ej2(n+2) ft +
+1 1 2 2 n 
+A * e-j2(n-2) ft = magej2n ft (2.28c)
+n 
+A e-j2 ft + A * e-j6 ft + A e0 + A * e-j8 ft + .+ A ej2(n-2) ft +
+1 1 2 2 n 
+A * e-j2(n+2) ft = magej2n ft (2.28d)
+n 
+
+ .
+
+A ej2(n+1) ft + A * ej2(n-1) ft + A e2(n+2) ft + A * e2(n-2) ft + .+
+1 1 2 2 
+A ej4n ft +A * e0 = magej2n ft (2.28e)
+n n 
+A e-j2(n-1) ft + A * e-j2(n+1) ft + A e-j2(n-2) ft + A * e-j2(n+2) ft + .+
+1 1 2 2 
+A e0 +A * e-j4n ft = magej2n ft (2.28f)
+n n 
+Thus, similar 2Xn numbers of equations are formulated. By solving
+these equations, the required solution is obtained. In this work, these
+Equations from 2.28a to 2.28f are represented by means of matrix and the
+complex values of A A *, A A *, A A * are obtained .Then, magnitude
+1, 1 2, 2 n, n
+and phase angle of individual frequency components are determined.
+Magnitude X = magnitude (A) *2 and Phase angle = angle (A)
+
+2.7.2 Estimation of Harmonics using Adaptive Neural Networks
+ADALINE (Adaptive Linear Neuron) is a single layer neural
+network with adaptive characteristics. Figure 2.11 shows the network
+topology. It is proposed for the estimation of harmonics and the developed
+methodology is as follows (Vazquez & Salmeron 2003).
+
+62
+The equation used is,
+N
+f (t) = [X
+n
+cos(n t)+Y
+n
+sin(n t)] (2.29)
+n =1
+Where X
+n
+= A
+n
+sin n and Y
+n
+= A
+n
+cos n
+Where Xn and Yn are the amplitude of the cosine and sine
+components of order-n harmonic. In vectorial notation:
+f(t)
+=WT
+.x(t)
+(2.30)
+WT = [X1 Y1 X2 Y2 . XN YN] (2.31)
+ cos (w t ) 
+ 1 
+sin (w t)
+ 1 
+ cos (w t ) 
+2
+
+sin (w t)
+
+2
+X(t) =
+
+.....
+
+ ..... 
+
+cos (w t )
+ N 
+
+ sin (w t) 
+N (2.32)
+Figure 2.10 shows the network topology with weights update
+algorithm.
+Since the signals are sampled at a uniform rate t, time values are
+
+discrete, k t with k=0, 1, 2 ....s. The dot product presented in Equation 2.30 is
+
+carried out by one Adaline neuron, where WT is the network weights vector.
+After the initial estimation, an adaptive algorithm updates the weights. Thus,
+the estimated signal converges to the actual one.
+
+63
+FFiigguurree 22..1100 AAddaappttiivvee nneettwwoorrkk ttooppoollooggyy
+TThhee nneeuurroonnss,, ttaakkiinngg iinnttoo aaccccoouunntt tthheeiirr wweeiigghhttss WW((kk)),, ccaarrrryy oouutt aann
+eeessstttiiimmmaaatttiiiooonnn fffeeesssttt(((kkk)))... TTThhheee eeerrrrrrooorrr eee(((kkk))) iiisss ttthhheee dddiiiffffffeeerrreeennnccceee bbbeeetttwwweeeeeennn ttthhheee aaaccctttuuuaaalll sssiiigggnnnaaalll
+aaannnddd iiitttsss eeessstttiiimmmaaatttiiiooonnn... AAAnnn AAAdddaaallliiinnneee aaalllgggooorrriiittthhhmmm mmmooodddiiifffiiieeesss ttthhheee wwweeeiiiggghhhtttsss tttooo bbbeee uuussseeeddd iiinnn
+ttthhheee nnneeexxxttt iiittteeerrraaatttiiiooonnn WWW(((kkk+++111))) iiinnn ooorrrdddeeerrr tttooo mmmiiinnniiimmmiiizzzeee ttthhhaaattt eeerrrrrrooorrr... AAAfffttteeerrr ttthhhiiis iterative
+pprroocceessss,, tthhee eessttiimmaatteedd ssiiggnnaallss aaddaapptt ttoo tthhee aaccttuuaall ssiiggnnaallss..
+2.7.3 EEssttiimmaattiioonn ooff Haarrmmoonniiccss uussiinngg GGeenneettiicc AAllggoorriitthhmm
+LLeett tthhee ssiiggnnaall ssttrruuccttuurree bbee A k sin (w k t + k) (2.33)
+IIIfff ttthhheee eeessstttiiimmmaaatttiiiooonnn iiisss dddooonnneee ooonnnlllyyy bbbyyy GGGAAA mmmooonnnoootttooonnniiicccaaallllllyyy,,, aaallllll vvvaaarrriiiaaabbbllleeesss
+A k and k (((mmmaaagggnnniiitttuuudddeee aaasss wwweeellllll aaasss ppphhhaaassseee aaannngggllleeesss))) aaarrreee iiinnniiitttiiiaaallllllyyy rrraaannndddooommmlllyyy
+generated. AAAccccccooorrrdddiiinnnggg tttooo ttthhheee GGGAAA pppaaarrraaammmeeettteeerrrsss,,, ttthhheee ccchhhrrrooommmooosssooommmeeesss (((bbbiiinnnaaarrryyy vvvaaallluuueeesss)))
+aarree uuppddaatteedd aanndd ffiinnaall ccoonnvveerrggeennccee iiss oobbttaaiinneedd..
+Fitness ffuunnccttiioonn = { mag - A k sin (w k t + )} 1 (2.34)
+
+64
+2.8 RESULTS AND DISCUSSIONS
+The test signal used for estimation of harmonics in this work has
+been referred by several authors (Lu et al 2008) in this area and is given in
+Figure 2.11. The fundamental frequency of the signal is 60 Hz. The harmonic
+components in the signal are given in the Table 2.7 and THD of the signal is
+11.5%.
+1.5
+1
+0.5
+0
+-0.5
+-1
+-1.5
+0 0.002 0.004 0.006 0.008 0.01 0.012 0.014 0.016
+time (s)
+Figure 2.11 Test signal
+Table 2.7 Magnitude and phase angle of harmonics in test signal
+Harmonics(h) Magnitude(p.u) phase angle(rad)
+1 0.950 -0.0353
+3 0.000 0.0000
+5 0.090 1.4329
+7 0.043 0.1379
+9 0.000 0.0000
+11 0.030 -2.5674
+13 0.033 2.837
+)up(
+edutingaM
+
+65
+In all these methods, least square curve fitting is a non iterative
+method where as all others are iterative. The sampling frequency of this 60 Hz
+signal is 2 KHz and 33 samples are obtained. As the comparison between
+FFT, DFT, and optimization algorithms are already made clear (Lu et al,
+2008), this work compares the LS method, Adaptive neural network,
+Monotonic GA, and hybrid DE-LS techniques. The number of harmonics to
+be estimated is fixed as 15. For GA, the binary chromosome length is fixed as
+50. The number of solutions in a population is considered 20. The genetic
+operators used are roulette wheel selection, multipoint crossover and random
+mutation. The error index is calculated and shown in Table 2.8.
+Table 2.8 Error index for alternate methods
+(cid:2) (cid:1)
+S.No Method Error index (cid:3)(cid:4)(cid:5)(cid:2)(cid:3)(cid:4)(cid:5)(cid:6)(cid:7)(cid:8)(cid:4)(cid:5)(cid:6)(cid:9)
+(cid:1) (cid:2) (cid:1) (cid:2)(cid:3)(cid:4)(cid:4)(cid:5)
+ (cid:3)(cid:4)(cid:5)(cid:8)(cid:4)(cid:5)(cid:6)
+1 Least square curve fitting 6.1908e-027
+2 Adaptive neural network 0.8237
+3 GA 0.34
+4 Hybrid DE-LS 0.0008
+From Table 2.8, it is seen that least square curve fitting method
+possesses incomparable lower error index than that of all other methods
+including the proposed method. Though least square curve fitting shows
+excellent performance, the problem becomes highly non linear, if the
+frequency of the signal is not known. Under varying frequency conditions, the
+problem cannot be approached with LS method alone. The problem should be
+reformulated as non linear least square method (R.Chudamani et al, 2008).
+Hybrid DE-LS method gives optimum performance under both fixed
+frequency and varying frequency conditions.
+
+66
+2.9 IMPACT OF SAMPLE SIZE
+The impact of number of samples in the estimation is studied using
+simulations. According to sampling theory, sampling frequency should be
+greater than twice the highest frequency in the signal. For harmonics
+estimation, the highest frequency of interest is 15th harmonic. Hence the
+minimum sampling frequency should be 2*15*50= 1500Hz. From
+simulations, it is found that increase in sampling frequency results in time
+consuming estimation. The effects of sampling size in accuracy of estimation
+and time taken is given in table 2.9. The stopping criteria is 250 iterations or
+convergence with error less than 0.01.
+Table 2.9 Effect of sampling size
+Sampling Number of Average Time
+S.No Error index
+Frequency (Hz) samples taken (s)
+1 200 5 1.9947 62.2
+2 500 11 1.9844 1.9609
+3 1000 21 2.0258 0.1432
+4 2000 41 0.6415 0.01
+5 5000 101 1.0233 0.01
+6 10000 201 1.6354 0.01
+7 20000 401 2.0118 0.01
+From the results, it is observed that below the minimum sampling
+frequency, the algorithm is not able to converge and it runs for whole 250
+iterations and results in more error index. Also, above the minimum sampling
+frequency, the algorithm converges, but the time taken for convergence
+increases with increase in number of samples.
+2.10 SUMMARY
+Power quality monitoring requires accurate estimation of amplitudes
+and phases of the harmonics in any electrical signal. Harmonics estimation, in
+
+67
+a power system comprises power electronic devices, has been investigated
+using the evolutionary algorithms in this work. This work uses an effective
+method based on differential evolution and least square technique for the
+estimation of accurate harmonic characteristics. The estimation process is fast
+and iterative. In each generation, the algorithm first applies DE to estimate the
+phases and the frequencies, and then calculates the amplitudes using the well-
+known LS method. The corresponding frequency spectrum is obtained. The
+time taken for the proposed algorithm is less compared to other hybrid
+techniques. The Evolutionary programming algorithm utilizes the structural
+properties of distorted signals in power systems. The hybrid techniques have
+uncoupled the linear and nonlinear parts of this structure. Although the
+selected area of application is power systems, the same algorithm can also be
+applied to other type of signals from communication channels, telephones,
+and other encrypted signals. The simulation results demonstrate that the
+proposed algorithm could be applied for the estimation of harmonics, even in
+the case of the deviation of the fundamental frequency. The proposed
+algorithm convergences fast and hence, the algorithm could be used for online
+applications.

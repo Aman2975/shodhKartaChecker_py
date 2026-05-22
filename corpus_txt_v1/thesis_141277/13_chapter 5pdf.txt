@@ -1,0 +1,969 @@
+CHAPTER V
+GENETIC ALGORITHM USED IN SPEECH RECOGNITION
+5.1 Background and Introduction
+Speech; It defines as the expression of or the ability to express our thoughts and feelings by
+articulate sounds. In today s world, we all communicate with each other via this natural
+phenomenon called speech. That something we spoken or exchange of words and conversation
+usually interacting with each other and replying them by identifying the word they spoke is call
+recognition. In speech recognition, the training process plays vital role. The training process
+sometimes also called as learning process. When a good training model come into possession for
+a speech pattern then this is further improved the quality of speed of recognition and also become
+better the quality of the overall performance of speech recognizing. Signals of speech are
+composition of sequence of sound. The transitions between these sounds are like symbolic
+presentation of given information. The arrangement in sequence of these sounds is organized by
+rule of language. Linguistics is the study of all if this i.e. the study of these rules and
+implementation of it in human communication. Phonetics is the study of the sounds of the
+speech. Representation of the speech can be done by given massage content. The acoustic
+waveform is alternative way for characterizing of speech in terms of signal carrying its massage
+information. For human and his environment, speech plays as important role for communication
+and that s why Automatic System Recognition (ASR) is essential for human for all time. There
+are different types of speech with isolated words, continuous words and connected words.
+In literature, there are two classic approaches for development of Speech recognition as follows:
+1. Dynamic Time Warping (DTW)
+2. Hidden Markov Model (HMM).
+In DTW, GA is applied to solve discrete, constrained problems and nonlinear problem in HMM,
+using parallel GA, a unique approach is obtain a HMM model. As properties of GA belonging
+naturally, without extra computational cost, the associated non-trival K-best paths of DTW can
+be identified. An abstract idea of parallel GA used in HMM is recognized as being a sound way
+for the process of discovering the best and if not most favorable template reference model.
+Because of the research in advance technology that have been made in the areas of speech
+processing and pattern recognition, the rare possible dream of speaking to computers only have
+come true. Given two technologies classify the label of each particular utterance and allowed to
+
+model speech utterances in a correct manner. Main task of speech recognition is essential in
+capturing a speech signal from an input device like microphone and then it is identifying the
+label of this signal. This task given is simple in manner because of the different time varying
+properties contain in speech signals. For example, if a person speaks the one same word for
+many times, his utterance will come with different characteristics. When in Marathi word Ek i.e.
+ One was spoken five times, it can be seen from Fig. 5.1 The speech utterances did not have the
+same output across the range of whole utterance. Thus, in the course of developing a speech
+recognition system, the crux of matter would seem to be to perform a robust and accurate
+matching in the recognition process. This is by no means an easy task, as speech utterance in
+general is fuzzy, varies in time and is sometimes unpredictable.
+Years of hard work by the researchers in the field of Speech recognition, obviously, much speech
+recognition system software and hardware have been successfully launched. For Examples, the
+automation of directory services by NYNEX and Northern Telecom, the automation of operator
+services by AT&T and Northern Telecom, the stock quotation services by Bell Northern
+Research. Now we focus on the application of the Genetic Algorithm to speech recognition
+systems instead of looking back to history and review of Speech recognition in details. Also we
+will deal with the improvement the performances of the speech recognition system with special
+area of matching of speech pattern.
+5.2Block Diagram of a Speech Recognition System
+In speech recognition, speech utterances shall convert to digital presentations for starting
+computer processing. Therefore, through transducer such as microphone speech signals i.e.
+sound waves will pass from it and be digitization of it into a set of discrete data points. This
+conversion must be accurate enough to represent the original signal and ensure that the integrity
+of the speech signals is preserved. As per Shannon's sampling theorem, the originality of the
+signal will not be distorted if sample signals at the Nyquist rate i.e. it is equal to two times the
+bandwidth of the original signal of process. It is well known that human speech is lies below
+4KHz, that s why, a sample rate of 8KHz is very much sufficient to reproduce the original signal
+without loss of originality. For conversion of analog speech signal into digital form, an analog to
+digital converter with 12bits resolution and 16,000hz of sampling frequency can be used.
+
+Figure 5.1: Block diagram for Speech Recognition System
+As the raw speech signals are digitized, discrete points set is then converted to feature vectors so
+that the speech signal can be best represented with a minimum number of points. In fact, the
+purpose of feature analysis is also to distill the necessary information from the raw speech
+signals. The feature vectors can be obtained either in time domain. In time domain, the feature
+vectors provide useful representation such as energy, pitch, zero crossings. However, these
+measurements do not reveal the entire picture of speech signals completely. Sometimes, given
+measurements can only used to check the voiced and non-voiced parts of speech signals and also
+noise for the end-point detection of difference between signals.
+Over a short period of time ranging between l0ms to 30ms, also spectral analysis methods can
+applied to speech signals in order to extract the short time spectral covers characteristics of the
+signal. There are many techniques which can be used for spectral analysis such as Fast Fourier
+transform (FFT), linear prediction and Spectral analysis, Discrete Fourier transform (DFT), filter
+bank. Among these techniques, Atal et al. has pointed out that Spectral analysis has been found
+to be one of the most effective feature vectors that can provide the best results. One example is
+the HTK recognizer developed in Cambridge University in which researchers used the 12 mel
+frequency cepstral coefficients (MFCC) and the signal energy to form the basic 13-element
+acoustic feature vector. In addition, they also demonstrated empirically that the MFCC can
+improve the system performance of most speech recognition systems.
+
+Once the process of extracting feature vector has completed, two other modes of operation have
+to be performed in speech recognition systems, namely (1) training and (2) recognition. These
+operations ensure that the speech utterance are labeled and stored in a database for the purpose of
+recognition.
+As each utterance has its own distinct characteristics in terms of energy or spectral features, it is
+necessary to provide a way to find a single or multiple utterances to be best represented for all
+the members of the same class. This is known as a labeling process and in general it is called as
+Training or learning in a speech recognition system. To continue on from our previous example
+for the recognition of the Chinese word 'one', this particular utterance has to be trained and then
+stored in the database. In this case, the same word 'one' with four similar but varying sets of
+feature vectors can be used for training.
+It is also natural to believe that the more utterances used for training, the better accuracy can be
+achieved. However, there is a limit. In reality, it is not possible to collect all the utterances for
+training as the speech utterances do not have consistent characteristics at all times. However,
+error will creep into the recognition process if there is lack of sufficient trained utterances.
+In the recognition mode, the unknown utterance is captured and converted into a set of feature
+vectors. The mission of the recognition system is to compare this set of feature vectors with each
+reference pattern in the database by using some kind of pattern classification technique.
+Depending upon the technique used, a measure of similarity between the feature pattern and each
+reference pattern is computed. The one with the largest value of similarity would be considered
+as the most likely candidate of the unknown utterance. The Feature extraction indicated in Fig.
+5.2 illustrates this identification task. In general, it involves two techniques as:
+1. Dynamic Time Warping (DTW)
+2. Hidden Markov Model (HMM)
+For minimum distortion between two patterns, the DTW algorithm is a template matching
+method. If the two patterns are found to be similar to each other, then the difference
+measurement should be small. Furthermore, dissimilarity between the two patterns by large value
+implication.
+This type of template matching method has the advantage that the template of spectral sequence
+can be constructed easily using a multiple-speaker database, and only the distance relationship is
+used for the calculation of the difference between the trained utterances. This technique is now
+
+well developed and provides a good recognition method in a number of practical applications.
+HMM is a statistical method using probability. It can be used to represent
+a speech utterance sequence for training, and also generates the sequence for the process of
+recognition. The measure in term of maximum likelihood probability is computed and the larger
+the value of measure, the higher is the chance of similarity between the two patterns being
+reached. It has been shown that HMM based speech recognizers can provide better and more
+robust results than those obtained from the template matching method. The purpose of the
+following sections is to outline the main feature of GA applications for speech recognition based
+on the DTW and HMM methodologies.
+5.3 Dynamic Time Warping
+As DTW is a technique commonly used to evaluate the similarity between two different
+utterances based on the measure of local minimum distance, there is a need to normalize the
+speaking rate of fluctuation in order that the utterance comparison can be as meaningful as
+possible before a recognition decision is made. The technique of dynamic programming is one of
+the most common methods applied for solving the nonlinear DTW algorithm.
+Let and represent two speech patterns, where and
+(cid:1) = (cid:3)(cid:4) ,(cid:4) , .(cid:4) (cid:11) (cid:12) = (cid:3)(cid:13) ,(cid:13) , .(cid:13) (cid:11) x y
+(cid:5) (cid:7) (cid:10) (cid:5) (cid:7) (cid:14) (cid:16) (cid:18)
+are the short-time acoustic feature vectors such as the linear predictive coefficients, ceptrum
+coefficients, pitch, energy or any set of acoustic features, etc. Let and be the time indices of
+(cid:19) (cid:19)
+(cid:20) (cid:21)
+X and Y respectively. The dissimilarity measure between X and Y is defined as the short-time
+spectral distortions of the two speech patterns which are denoted as , where
+(cid:22)(cid:23)(cid:1) ,(cid:12) (cid:27) (cid:22)(cid:28)(cid:19) ,(cid:19) (cid:29)
+(cid:24)(cid:25) (cid:24)(cid:26) (cid:20) (cid:21)
+=1,2, ... ,N and =1,2, ... , M.
+(cid:19) (cid:19)
+(cid:20) (cid:21)
+A general time alignment and normalization scheme involves the use of two warping functions,
+, which is related to indices of the two speech patterns, and , respectively for a
+(cid:30) and (cid:30) (cid:19) (cid:19)
+(cid:20) (cid:21) (cid:20) (cid:21)
+common "normal" time axis k, i.e.,
+(cid:19) = (cid:30) (cid:3)#(cid:11)
+(cid:20) (cid:20)
+where k =1,2, ... ,T
+(cid:19) = (cid:30) (cid:3)#(cid:11)
+(cid:21) (cid:21)
+A global pattern dissimilarity measure is defined based upon the warping function pair
+(cid:22) (cid:3)(cid:1),(cid:12)(cid:11)
+$
+as the accumulated distortion over the entire utterance. This can be stated as
+(cid:30) = (cid:28)(cid:30) ,(cid:30) (cid:29)
+(cid:20) (cid:21)
+follows:
+
+* &(cid:23)$(cid:25)(cid:3)'(cid:11),$(cid:26)(cid:3)'(cid:11)(cid:27)((cid:3)'(cid:11) (5.1)
+(cid:22) = 
+$ '+(cid:5)
+(cid:14))
+where is a short time spectral distortion defined for the and
+(cid:22)(cid:23)(cid:30) (cid:3)#(cid:11),(cid:30) (cid:3)#(cid:11)(cid:27) (cid:1) (cid:3)#(cid:11)
+(cid:20) (cid:21) $(cid:25)
+is a non-negative weighting coefficient and is normalizing factor. There is an
+(cid:1) (cid:3)#(cid:11); -(cid:3)#(cid:11) .
+$(cid:26) $
+extremely large number of warping function pairs that satisfy the requirement given above. Then
+the next issue is to determine a difference measurement for all the possible paths. One natural
+and popular choice is to define the dissimilarity between functions as the minimum of
+(cid:22)(cid:3)(cid:1),(cid:12)(cid:11)
+over all possible paths, such that
+(cid:22) (cid:3)(cid:1),(cid:12)(cid:11)
+$
+((cid:24)/ (5.2)
+(cid:22)(cid:3)(cid:1),(cid:12)(cid:11) = (cid:22) (cid:3)(cid:1),(cid:12)(cid:11)
+$ $
+where must satisfy a number of constraints that reflects the reality of speech signals, such as
+(cid:30)
+endpoint constraints, monotonic conditions, local continuity constraints, slope constraints, and
+allowable regions, etc.
+These conditions are discussed briefly below:
+Endpoint constraints - The uttered signal in the signal stream must have well-defined endpoints
+that mark the beginning and ending frames of the signal for recognition, i.e.,
+Beginning point: ,
+(cid:30) (cid:3)1(cid:11) = 1 (cid:30) (cid:3)1(cid:11) = 1
+(cid:20) (cid:21)
+Ending point: (5.3)
+(cid:30) (cid:3)1(cid:11) = 2,(cid:30) (cid:3)1(cid:11) = .
+(cid:20) (cid:21)
+It should be noted that the endpoints are easily disrupted by background noise. As a result, this
+can result in inaccurate endpoint estimation. Hence, rather than rely on the perfection of the
+endpoint detection mechanism, instead, the endpoint constraints should be relaxed as follows:
+Beginning point: ,
+(cid:30) (cid:3)1(cid:11) = 1+ (cid:30) (cid:3)1(cid:11) = 1+ 
+(cid:20) (cid:20) (cid:21) (cid:21)
+Ending point: (5.4)
+(cid:30) (cid:3)1(cid:11) = 2 , (cid:30) (cid:3)1(cid:11) = . 
+(cid:20) (cid:20) (cid:21) (cid:21)
+Monotonicity - The temporal order is a special feature of acoustic information in speech patterns.
+Therefore, the warping path cannot be traversed in reverse. A local monotonic constraint should
+be imposed to prevent such an occurrence. This can be done by restricting
+(cid:30)
+(cid:30) (cid:3)#+1(cid:11) (cid:30) (cid:3)#(cid:11)
+(cid:20) (cid:20)
+(5.5)
+(cid:30) (cid:3)#+1(cid:11) (cid:30) (cid:3)#(cid:11)
+(cid:21) (cid:21)
+Local Continuity - This property ensures the proper time alignment and maintains the integrity of
+the acoustic information. The local continuity constraint imposed on is as follows:
+(cid:30)
+(cid:30) (cid:3)#+1(cid:11) (cid:30) (cid:3)#(cid:11) 1
+(cid:20) (cid:20)
+
+(5.6)
+(cid:30) (cid:3)#+1(cid:11) (cid:30) (cid:3)#(cid:11) 1
+(cid:21) (cid:21)
+Slope Weighting - Neither too steep nor too gentle a gradient should be allowed in , otherwise
+(cid:30)
+unrealistic time-axis warping may appear. A too steep or too gentle gradient in implies
+(cid:30)
+comparison of a very short pattern with a relatively long one. This comparison is generally not
+realistic since the two patterns do not possess these characteristics. Therefore, the weighting
+function in Equation (1) controls the contribution of the short time distortion
+-(cid:3)#(cid:11)
+which is used to eliminate the undesired time-axis warping.
+(cid:22)(cid:23)(cid:30) (cid:3)#(cid:11),(cid:30) (cid:3)#(cid:11)(cid:27)
+(cid:20) (cid:21)
+Slope constraint is regarded as a restriction on the relation of several consecutive points on the
+warping function rather than a single point. As indicated in Figure 5.3(a), if moves along the
+(cid:30)
+horizontal for m times, then must move along in a diagonal direction for at least n times before
+(cid:30)
+stepping against the horizontal direction. The effective intensity of the slope constraint can be
+measured by the parameter / H. Sakoe and S. Chiba suggested four types of slope
+8 =
+(
+constraints with different values of P. These can be seen in Figure 5.3(c),
+Figure 5.3: Slope constraints on warping path. (a) Minimum slope. (b) Maximum slope. (c) Four
+types of slope constraints suggested by H. Sakoe and S.Chiba
+Allowable regions - Because of the slope constraints, certain portions of are excluded
+(cid:28)(cid:19) ,(cid:19) (cid:29)
+(cid:20) (cid:21)
+from the searching region. The allowable region can be defined by two parameters: and
+9
+(:(cid:20)
+the maximum slope and minimum slope of searching steps in the DP-searching path,
+9
+((cid:24)/
+respectively.
+
+For example, according to Fig. 5.3(c), the slope weighting with has and
+8 = 1/2 9 = 3
+(:(cid:20)
+where to are the allowable paths that satisfy the slope constraint, then, has
+9 = 1/3 > > >
+((cid:24)/ (cid:5) ? (cid:5)
+the minimum slope of 1/3 while has the maximum slope of 3.
+>
+?
+The allowable region of and are defined as follows:
+9 9
+(:(cid:20) ((cid:24)/
+$(cid:25)(cid:3)'(cid:11)@(cid:5) (5.7)
+1+ (cid:30) (cid:3)#(cid:11) 1+9 (cid:3)(cid:30) (cid:3)#(cid:11) 1(cid:11)
+(cid:21) (:(cid:20) (cid:20)
+ABC(cid:25)
+$(cid:25)(cid:3)'(cid:11)@(cid:10) (5.8)
+. +9 (cid:3)(cid:30) 2(cid:11) (cid:30) (cid:3)#(cid:11) .+
+(:(cid:20) (cid:20) (cid:21)
+ABC(cid:25)
+Equation 5.7 specifies the range of the points in the ( ) plane that can be reached from the
+(cid:19) ,(cid:19)
+(cid:20) (cid:21)
+beginning point (1,1). Similarly, Equation (5.8) specifies the range of points that have legal paths
+to the ending point . The overlapped region of Equation (5.7) and Equation (5.8) form the
+(cid:3)2,.(cid:11)
+allowable region. It should be noted that the allowable region might not exist if the regions
+described by Equation (5.7) and Equation (5.8) are totally disjointed,
+or (5.9)
+(cid:3). 1(cid:11)/(cid:3)2 1(cid:11) > 9 (cid:3). 1(cid:11)/(cid:3)2 1(cid:11) < 9
+(:(cid:20) ((cid:24)/
+because it is unrealistic to compare two utterances that have very large time variations. To solve
+Equation (5.2), the searching method DTW was used. DTW uses the dynamic programming
+technique to search the optimal warping path for the dissimilarity function . This
+(cid:22)(cid:3)(cid:1),(cid:12)(cid:11)
+technique had been evaluated by many research groups such that recognition accuracy factor as
+high as 99.8% can be achieved. However, due to the recursive approach of the dynamic
+programming technique, some restrictions on DTW, such as the stringent rule on slope weighting
+and the non-trivial finding of the K-best paths do exist. These restrictions have been raised by
+L.R. Rabiner and B.H. Juang
+It is not difficult to see that the DTW technique can suffer from the following drawbacks:
+1. Stringent requirement of the slope weighting function
+2. Non-trivial finding n-best paths
+3. Relaxed endpoint constraint.
+
+Genetic Time Warping Algorithm (GTW)
+Having established the essential arguments for the formulations of the time warping problem, the
+actual implementation procedure can then proceed. Considering the intrinsic properties of GA, a
+number of approaches may be adopted. The following subsections provide a detailed account of
+the methods used and the comparisons that have been made to iron out their differences. To
+apply GA to solve the time warping problem, the optimal warping path must be mapped to the
+GA domain. These include the following considerations:
+- a mechanism to encode the warping path as a chromosome.
+(cid:30)
+- a fitness function to evaluate the performance of .
+(cid:30)
+- a selection mechanism.
+- genetic operators (crossover and mutation).
+Encoding mechanism
+In order to proceed with GTW, the warping path must be encoded in the form of a chromosome.
+Consider that a warping path represented by a sequence of points in the
+(cid:30) = (cid:23)(cid:30) ,(cid:30) (cid:27) (cid:28)(cid:19) ,(cid:19) (cid:29)
+(cid:20) (cid:21) F (cid:21)
+plane, i.e.
+ (5.9)
+(cid:30) = G(cid:30) (cid:3)1(cid:11),(cid:30) (cid:3)1(cid:11)H G(cid:30) (cid:3)2(cid:11),(cid:30) (cid:3)2(cid:11)H .G(cid:30) (cid:3)1(cid:11),(cid:30) (cid:3)1(cid:11)H
+F (cid:21) F (cid:21) F (cid:21)
+is Eqn. 5.12 must satisfy the allowable and local constraints described in Sect. 5.3. The order of
+points must move along the allowable paths in which they are restricted by the slope constraint.
+Thus, it is preferable to express the warping function by a sequence of sub-paths. For example,
+(cid:30)
+
+the sub-path's in Fig. 5.3(c) are encoded as 1,2, ... ,5. Therefore, the warping function
+> > >
+(cid:5), (cid:7), ., ?
+c/> can be expressed as follows:
+(5.10)
+(cid:30) = (cid:3)> (cid:11) (cid:3)> (cid:11) .(cid:3)> (cid:11)
+(cid:5) (cid:7) I
+(5.13) with initial points and being encoded as the allowable sub-paths. There are
+(cid:3)(cid:19) ,(cid:19) (cid:11) >
+(cid:20)J (cid:21)J /
+several parameters that must be initialized, such as the global and local constraints of the
+warping function, in the initialization process. For example, and in Eqns 5.4 define the
+
+(cid:20) (cid:21)
+degree of relaxation in the global endpoints. P defines the degree of slope constraint.
+in Eqns. 5.7 and 5.8 define the dimensions of the allowable region. Once the
+Q and Q
+LMN L(cid:16)O
+encoding scheme and the initialization of the system parameters have been completed, the
+population pool can be generated. The initialization procedures are summarized as follows:
+1. Randomly select a beginning point;
+2. Randomly select a sub-path;
+3. Calculate the position of the ending point of the selected sub-path;
+4. If the ending point of the selected sub-path falls outside the allowable region, then go to step
+2;
+5. Encode the gene as the selected sub-path. and absolute position of the ending point of the
+selected sub-path;
+6. If the global ending points (n, m) has not reached, then go to step 2;
+7. Repeat all steps until entire population is initialized.
+Fitness function
+Eqn. 5.1 is a distortion measurement between the two utterances X and Y. This provides the
+mechanism to evaluate the effectiveness of the warping function. However, the range of the
+distortion values calculated by Eqn. 5.1 sometimes can be unbounded. A fitness function has
+been designed to normalize Eqn. 5.1 to a range from 0 to 1. The normalized value of Eqn. 5.1 is
+the fitness of the warping path function which is used by the selection mechanism to evaluate the
+"survival-of-the-fitness" value of the warping function in subsequent generations. The
+procedures required to calculate the fitness values are as follows.
+1. Calculate distortion values dn of each warping function in the population by Eqn. 5.1, i.e.
+(cid:22) = (cid:22) (cid:3)(cid:1),(cid:12)(cid:11);
+/ $P
+2. Find the maximum distortion value dmaz in the population, i.e.
+(cid:22) = -Q(cid:4)(cid:3)(cid:22) ,(cid:22) , (cid:22) (cid:11);
+(:(cid:20) (cid:5) (cid:7) R
+
+3. Calculate the absolute differences between and each i.e.
+(cid:22)(cid:19)S (cid:22) (cid:22) (cid:22)(cid:19)S = (cid:22) (cid:22) ;
+/ (:(cid:20) / / (:(cid:20) /
+4. Calculate the summation T of all the differences calculated in step 3, i.e. ; and
+1 = (cid:22)(cid:19)S
+/
+5. Calculate the fitness values In of each warping function by the equation
+S =
+(cid:22)(cid:19)S /T
+/ 1
+Selection
+The selection procedure is modelled after nature's own "survival-of-the fittest" mechanism. Fitter
+solutions survive and weaker ones die. After selection, the fitter solutions produce more
+offspring and thus have a higher chance of surviving in subsequent generations. GTW uses the
+Roulette Wheel selection scheme as its selection mechanism. In this type of selection, each
+solution is allocated a sector of a roulette wheel with the angle subtended by sector at the center
+of the wheel, which is equal to 21T multiplies by the fitness value of the solution. A solution is
+selected as an offspring if a randomly generated number in the range 0 to 21T falls into the sector
+corresponding to the solution. The algorithm selects solutions in this manner until the entire
+population of the next generation has been reproduced. The procedures to implement the
+Roulette Wheel selection scheme are outlined as follows:
+1. Create an array Sector with S - 1 real numbers where S is the population size, i.e real
+UVWXYZ[1..U 1\
+2. Set lst item of Sector = 3600 fitness value of 1st warping path of the population, i.e.
+
+UVWXYZ[1\ = 3600 S
+(cid:5)
+3. Iterate n from 2 to S - 1, set ab item of Sector = ab item of Sector + 3600
+` (cid:3)` 1(cid:11) 
+fitness value of n-th warping path in the population, i.e. in each iteration
+UVWX(cid:19)Y`[`\ =
+UVWX(cid:19)Y`[` 1\+3600 S
+/
+4. Randomly select a number p from 0 to 3600;
+5. Find index of Sector such that is minimum in Sector and . If i
+(cid:19) UVWXYZ[(cid:19)\ UVWXYZ[(cid:19)\ >
+does not exist, set . Then select the abwarping path of the current population to the
+(cid:19) = U (cid:19)
+population of the next generation;
+6. Repeat from step 4 until the entire population of next generation has been selected.
+Crossover
+The crossover procedure implements the exchange mechanism between two parent
+chromosomes. Crossover between selected fitter chromosomes in the population possibly
+reproduces a more optimized solution. The crossover rate is a probability factor used to control
+
+the balance among the rate of exploration, the new recombined building block and the rate of
+disruption of good individuals. Since each chromosome of GTW represents a continuous
+warping path, arbitrary exchange between two chromosomes may generate two discontinuous
+warping paths. GTW has to ensure that the newly generated offspring remain in a continuous
+form. The procedures for crossover between two chromosomes are outlined as follows:
+1. Randomly choose two warping paths A and B from the population;
+2. Randomly generate a number Pc from 0 to 1. If Pc > crossover rate then A will be
+selected as the offspring and finish;
+3. Randomly choose a gene from A, use the ending point stored in as cross point s;
+c c
+R R
+4. Search a gene from B which has a ending point such that point can move to point
+c V e
+d
+along an allowable path Pc. If no such gene exists then use A as the offspring and
+V
+finish;
+5. The offspring will be composed of two parts: gh part is the segment of A from the gh
+I I
+gene to , 2-nd part is the segment of B from the to the last gene. Modify the
+c c
+R d
+allowable path in of the offspring to Pc.
+c
+d
+Mutation
+The process of mutation randomly alters the genes of the chromosomes and takes on the role of
+restoring lost genetic material that has not been generated in the population during the
+initialization procedure. Because new genetic information will not be generated by the crossover
+procedure, the mutation procedure becomes an important mechanism by which to explore new
+genetic information. Mutation is used to provide the random search capability for genetic
+algorithms. This action is necessary for solving practical problems that arise with multimodal
+functions. The mutation rate is also a probability factor which controls the balance between
+random searching and the rate of disruption of good individuals. It should be noted that the
+random alternation of genes during mutation may result in a discontinuous warping path.
+Therefore a special treatment of mutation is used in GTW to avoid this situation. The mutation
+procedures are summarized as follows:
+1. Randomly choose a warping path A from the population;
+2. Randomly generate a number Pm from 0 to 1. If mutation rate then use A as the
+8 >
+(
+offspring and stop;
+
+3. Randomly choose two genes and from A where is positioned at a position ahead
+c c c
+R d R
+of . The ending points stored in and marked as and , respectively.
+c c c e V
+d R d
+4. Initialize a warping path Pm between points and ;
+e V
+5. The offspring will be generated by replacing the genes of A between and with 
+c c 8
+R d (
+When all the GA operations are defined for the GTW problem, the evolutionary cycle of GA can
+then commence. Now, it can be seen that the GA based DTW can solve the problems mentioned
+in the above section of the DTW. A number of points can be clarified here in order to bring about
+the best use of GTW:
+1. The population size or the number of evaluations is constant in the GTW. This implies
+that the computational requirement is independent of the degree of endpoint relaxations;
+2. The DTW solved by the dynamic programming technique is unable to compute the ,
+.
+$
+dynamically due to its recursive operation. This usually restricts the , in Eqn. 5.1 to a
+.
+$
+constant;
+3. GTW considers the solution of the warping function on a whole path basis rather than a
+sub-path by sub-path basis. The used to evaluate the warping function can be
+.
+$
+obtained directly in each fitness evaluation;
+4. The constraints of the slope weighting function are relaxed and can be arbitrarily
+-(cid:3)#(cid:11)
+chosen in this case, such that need not to be a constant for all possible paths; and
+.
+$
+5. The speech pattern distortions calculated in DTW are the minimum values of a number of
+traversed paths, and the Backtrack technique can only be used to compute a single
+optimal path so that it is difficult to obtain the second-best and the third-best warping
+paths.
+The GA operates on a pool of populations and all the warping paths are stored as chromosomes
+in the pool. Therefore, warping paths can all be evaluated independently and K-best paths can be
+obtained naturally and without needing extra computational requirements.
+Genetic Time Warping with Relaxed Slope Weighting Function (GTW-RSW)
+We have pointed out that a comparison between two utterances that have large time differences
+is unrealistic. This problem can be alleviated by introducing a normalized slope weighting
+function on . This is possible when , is computed by Eqn. 5.11. However, the computation
+-(cid:3)#(cid:11)
+of , can be very clumsy for DTW particularly when is varied dynamically. Whereas for
+. -(cid:3)#(cid:11)
+$
+
+the case in GTW, in which each path is coded as a chromosome, then the computation of ,
+.
+$
+presents no problem to the GTW formulation. With such an unique property, the definition of
+is therefore relaxed and can be chosen arbitrarily. In this way, a GTW scheme with a
+-(cid:3)#(cid:11)
+relaxed slope and weight function (GTW-RSW) can thus be performed.
+Hybrid Genetic Algorithm
+The GTW described above will produce results, and it is well known that GA does have the
+inclination to search optimally over a wide range of dynamic domains. However, it also suffers
+from being too slow in convergence. To enhance this searching capability and improve the rate
+of convergence, problem-specific information is desirable for GA so that a hybrid-GA structure
+is formed. In the present hybrid-GA formulation, we add problem-specific knowledge to the
+crossover operator so that reproduction of offspring that possess higher fitness values is realized.
+In the hybrid-GTW, the hybrid-crossover genetic operator is proposed. The hybrid-crossover
+operator is similar to the original crossover operator whose procedure is listed as follows:
+1. Randomly select two chromosomes A and B and perform the normal crossover operation.
+An offspring C is reproduced.
+2. Swap chromosomes A and B and performs the crossover procedures again. Another
+offspring D is reproduced.
+3. Instead of putting the offspring back to the population, a discrimination process is
+executed such that the best chromosomes among A, B, C, D will be put back to the
+population pool.
+The experimental results of the hybrid approach of GTW are shown in next section indicating
+that the hybridized GTW can achieve better results than the tradition GTW using the same
+number of generations.
+Performance Evaluation
+Evolution of the performance of the above-mentioned schemes for the time warping problem,
+experimental results of the following four algorithms have been obtained:
+1. Dynamic Time Warping Algorithm (DTW)
+The warping paths obtained by DTW are based on the dynamic programming searching
+method proposed by Rabiner.
+2. Genetic Time Warping Algorithm (GTW)
+
+GTW used the traditional Genetic Time Warping technique described in previous section
+GTW used the as defined in Eqn. 5.15, i.e.the normalization factor M", in Eqn. 5.1 must be
+-(cid:3)#(cid:11)
+constant for all warping paths;
+3. Genetic Time Warping with Relaxed Slope Weighting function (GTWRSW)
+GTW-RSW is the same as GTW except that the slope weighting function used by
+-(cid:3)#(cid:11)
+GTW-RSW is relaxed. This means that the values of can be arbitrarily chosen or
+-(cid:3)#(cid:11)
+relaxed. , can be varied for different warping paths; and
+-(cid:3)#(cid:11) .
+$
+4. Hybrid Genetic Time Warping (Hybrid-GTW)
+Hybrid-GTW is the same as GTW-RSW except that it uses the hybrid crossover operator
+instead of the traditional crossover operator.
+A database of 10 Chinese words spoken by two different speakers was used with 100 utterances
+for each word. Each utterance was sampled at an 5.0KHz rate, 8-bits digitized and divided into
+frames of 160 samples. Tenorder cepstral analysis was applied as the feature measurement for
+the feature extractions. The initial and final endpoints for each word were determined by a zero
+cross rate and energy threshold. The short-time spectral distortion measurement is:
+(cid:5)l (5.11)
+(cid:22)(cid:3)Q ,Q (cid:11) = jQ Q j
+i * (cid:24)+(cid:5) ik *k
+where and are the short-time spectral feature vectors of reference and test patterns,
+Q Q
+i *
+respectively.
+For each of the 10 words, 80 arbitrarily chosen utterances act as the reference patterns while the
+remaining 20 utterances are used as test patterns. Each warping path in our experiments has five
+relaxed beginning points and ending points, i.e. the and Lly in Eqns. 5.9 and 5.10 are
+ and 
+N m
+set to five. The slope constraint with for P is set to (cid:5).
+(cid:7)
+The allowable region is defined as 1 in Eqns. 5.7 and 5.5.
+9 = 3 9 = T
+(:(cid:20) ((cid:24)/ 3
+The following slope weighting function m(k) for DTW is used:
+(5.12)
+-(cid:3)#(cid:11) = (cid:30) (cid:3)#(cid:11) (cid:30) (cid:3)# 1(cid:11)+(cid:30) (cid:3)#(cid:11) (cid:30) (cid:3)# 1(cid:11)
+(cid:20) (cid:20) (cid:21) (cid:21)
+Table 5.1, summarizes the s used for the allowable step for the DTW, while Table 5.2
+-(cid:3)#(cid:11) 8
+/
+shows the for GTW, GTW-RSW, hybrid-GTW and parallel-GTW. The population size for
+8
+/
+GTW and its derivatives is set to 40 chromosomes. The crossover rate is 0.6 and the mutation
+rate is 0.03333. The evolutionary cycle will be terminated at the end of the 40th generations.
+
+Table 5.1: Slope weighting function used in DTW
+Allowable path used
+n(cid:3)o(cid:11)
+PI 4
+P2 3
+Ps 2
+P4 3
+Ps 4
+Table 5.2: Slope weighting function used in GTW, GTW-RSW and Hybrid-GTW
+Allowable path used
+n(cid:3)o(cid:11)
+PI 5
+P2 3
+Ps 1
+P4 3
+Ps 5
+The experimental results of the four experiments are given as tabulated in Tables 5.3-5.6. On the
+basis of (Eqn. 5.1), the used symbols , , and are defined as the mean distortions for
+. p . p
+R R & &
+the same word, the standard deviations of distortions for same word, the mean distortions for
+different words and the standard deviations for different words, respectively.
+Table 5.3. Experimental results of DTW
+word
+q s q s
+r r t t
+1 0.757 1.050 4.614 25.734
+2 0.715 0.998 5.287 40.170
+3 0.832 1.167 5.195 37.687
+4 0.610 0.874 7.239 63.138
+5 0.800 1.123 4.562 24.323
+6 0.802 1.115 4.352 20.917
+7 0.785 1.105 6.106 45.917
+8 0.915 1.289 4.364 24.275
+9 0.726 1.012 3.924 16.714
+10 0.792 1.102 4.104 19.41
+
+To assess the performance of the ASR system, a single value of the mean distortion is not
+.
+R
+enough for classification. This is also compounds the fact that a variation of the slope weighting
+functions has been used in the experiments. Furthermore, the recognition rates for both
+-(cid:3)#(cid:11)
+DTW and GA approaches were found to be very close. Therefore, a more accurate measurement
+for the assessment uses the absolute difference between the and , i.e. This
+. . |. . |
+R & R &
+provides the discriminating abilities for recognizing confused.
+Table 5.4: Experimental results of GTW
+Word
+q s q s
+r r t t
+1 1.125 1.670 5.475 35.98
+2 0.959 1.362 6.136 52.335
+3 1.322 2.142 5.985 47.339
+4 0.789 1.101 5.202 79.839
+5 1.202 1.861 5.443 33.958
+6 1.244 1.944 5.210 29.477
+7 1.092 1.638 7.024 59.473
+8 1.328 2.143 5.107 31.867
+9 1.088 1.603 4.629 22.954
+10 1.321 2.133 4.954 27.30
+Table 5.5: Experimental results of GTW-RSW
+Word
+q s q s
+r r t t
+1 1.017 1.654 5.537 36.087
+2 0.939 1.326 6.263 49.457
+3 1.257 2.134 6.310 37.238
+4 0.773 1.078 5.319 71.919
+5 1.002 1.859 5.305 32.118
+6 1.182 1.950 5.496 25.320
+7 1.085 1.618 7.517 50.716
+8 1.307 2.090 5.670 25.980
+9 0.982 1.622 5.389 21.080
+10 1.106 2.156 4.963 24.982
+
+Table 5.6: Experimental results of Hybrid-GTW
+Word
+q s q s
+r r t t
+1 0.911 1.638 5.599 33.191
+2 0.909 1.290 6.390 46.579
+3 1.192 2.126 6.635 27.137
+4 0.757 1.055 5.436 63.999
+5 0.802 1.857 5.167 30.278
+6 1.120 1.956 5.782 27.163
+7 1.078 1.598 5.010 41.959
+8 1.286 2.037 6.233 26.093
+9 0.876 1.641 6.149 19.206
+10 0.891 2.179 4.972 22.657
+In this case, a lower value in implies that the ASR system has a weak ability to
+|. . |
+R &
+identify confused utterances, while a higher value implies that the ASR system has a
+|. . |
+R &
+high level of confidence in recognizing confused utterances. The results of the four
+|. . |
+R &
+experiments are tabulated in Fig. 5.4.
+Figure 5.4: The Chart of of the four experiments
+|. . |
+R &
+It can be clearly shown in the above figure that all the algorithms using GA technique have
+higher values of than those of DTW, and therefore higher discrimination ability than
+|. . |
+R &
+
+the conventional DTW. It is also expected that the hybrid approaches of the GTW should provide
+a faster convergence time. Figure 5.5 shows the results of Ms of GTW-RSW and hybrid-GTW.
+As shown in the figure, the hybrid-GTW has a smaller value of M s than the GTW-RSW with
+the same number of generations in the evolutionary cycle. This implies that the hybrid-GTW has
+a faster convergence time than the GTW-RSW and further verifies that the use of hybrid-GTW
+can speed up the searching process.
+Hidden Markov Model using Genetic Algorithms
+After the detailed demonstration effectiveness of applying genetic algorithms to the DTW
+problems, our next step is to focus on the HMM method. This approach can handle a large
+database much more efficiently than the DTW and has become an important statistical modeling
+method for automatic speech recognition (ASR) systems. HMM is able to determine the statistics
+of the variation of utterances from occurrence to occurrence. This capability makes HMM based
+speech recognizers more robust in comparison with the template matching methods, especially
+for the speaker-independent speech recognition. The employment of HMM for ASR was
+proposed independently by Baker, the research group of IBM, and the HMM related researches
+are still active. One of the major objectives in the HMM research is to find a good HMM for the
+best described spoken word.
+
+Figure 5.5: The chart of of GTW-RSW and Hybrid GTW
+.
+R
+There are two major issues to be solved before reaching such an objective. The first is to
+determine the topology of the HMM, and the second is to optimize the model parameters such
+that they can represent the training utterances accurately. Thus far, we have yet to reach a simple
+but theoretically correct way of making a good choice of topology for HMMs, and this usually is
+application specific. In particular, the class of topology for HMM called left-to-right model, this
+is generally used for isolated word recognition. There are several ideas involved in determining
+the number of states of HMM for each word. Levinson suggested that the number of states
+should roughly correspond to the number of sound units in the word. On the other hand, Bakis
+suggested that the number of states should match the average number of observations in the
+spoken version of the word as more appropriate. Due to the variability of utterances, the
+determination of the optimal number of states used in the word model still remains unsolved, and
+there is still no golden rule for the magic number of states for HMM. Many successful heuristic
+algorithms such as the Baum-Welch algorithm and the gradient methods for the optimization of
+the model parameters do exist. However, these methods are all hill-climbing based algorithms
+and dependent quite strongly on the initial estimates of the model
+
+parameters. In practice, this approach usually leads to a sub-optimal solution. While this problem
+can be avoided by the segmental K-means segmentation metho, it is computationally intensive.
+Hidden Markov Model
+To be able to apply the HMM as the commonly used speech recognition system, there are three
+major components to be considered:
+1. Number of finite states used to describe an utterance, i.e. an ergodic or fully connected
+HMM to allow any state of the HMM to be reached by any other states; or this could be
+simply a left-to-right HMM;
+2. The transition probability matrix that represents the probability function of the transition
+among states in the HMM and
+3. The observation symbols probability matrix that represents the probability for all possible
+symbols in each transition state.
+Figure 5.6: A five states left-to-right HMM
+Fig. 5.6 shows a simple example of a five-states left-to-right HMM. The HMM states and
+transitions are represented by node and arrows, respectively. There are five states in the HMM
+model. Thus, a state matrix of (5 times5) elements can be identified. Since this model is not an
+ergodic model, only 9 transition cases (arrows) are existed. Therefore, a 5 times5 states matrix
+with 9 non-zero elements is identified. This state matrix is usually called the A matrix. In each
+time interval for any transitions exist, an observation symbol will be emitted. Thus, a sequence of
+observation symbols will appear over a finite time interval. These symbols are used for the
+representation of a speech signal. In general terms, these are the symbols for the acoustic feature
+vectors of speech utterances, such as the ceptral or linear predictive coefficients.
+For each observation symbol, there is a probability associated with each state transition. A
+probability density function is usually called the B matrix in HMM terminology. For example, in
+a transition that has 256 possible observations, then the B matrix will equal to 9x256. When the
+HMM is fully connected, the matrix is therefore 25 x 256 in size. Each entry will have a
+
+probability associated with it. The B matrix, can be in the form of a discrete distribution or a
+continuous distribution and is also known as the discrete HMM and continuous HMM,
+respectively. Thus, in the training mode, the task of the HMM-based speech recognition system
+is to find a HMM model that can best describe an utterance (observation sequences) with
+parameters that are associated with the state model A and B matrix. A measure in the form of
+maximum likelihood is computed among the test utterance and the HMMs, and the one with the
+highest probability value against the test utterance is considered as the candidate of the matched
+pattern.
+The problem can best be tackled by the use of GA in combination with the HMM. With the
+proper design of chromosomes, the GA-HMM approach can be modified to solve problems of a
+similar nature with even greater complicity for a smaller effort.
+Training Discrete HMMs using Genetic Algorithms
+The advantage of using GA for HMM training is its ability for global searching. It provides a
+good mechanism to escape from the local maxima or at least provides a better local maxima. To
+illustrate this principle for HMM, a full account of GA-HMM model formulation is given below.
+Discrete Hidden Markov Model. A discrete HMM is characterized by the following parameters
+and these are formally defined as follows:
+1. N - The number of states in the model. This parameter is pre-defined at the beginning of
+the problem and is hard coded in the implementation. For example, the HMM model for a
+phonetic recognition system will have at least three states which correspond to the initial
+state, the steady state, and the ending state, respectively;
+2. M - The number of distinct observation symbols per state are considered as the feature
+vector sequence of the model. This number can be large as the speech utterances are
+continuous in nature. As for a discrete HMM, a limited number of distinct symbols is
+reached via vector quantization although the parameters may be pre-defined;
+3. A = - the state transition probability distribution, where
+vQ x
+(cid:24)w
+Q = 8[y = {|y = 1 |\ 1 (cid:19),{ 2 (5.13)
+(cid:24)w az(cid:5) a
+is the probability f state transaction from i to j
+4. the observation symbol output probability distribution, where
+} = v~ (cid:3)#(cid:11)x
+(cid:127)
+~ (cid:3)#(cid:11) = 8[ = (cid:129) |y = { |\ 1 (cid:19),{ . (5.14)
+(cid:127) a ' a
+is the output probability of symbol emitted by state and
+(cid:129) {
+'
+
+5. the initial state distribution, where
+ = 
+(5.15)
+ = 8[y = (cid:19)\
+(cid:24) (cid:24)
+Having defined the necessary five parameters that are required for the HMM model, the actual
+computation of the probability distribution A, B, and is only required., i.e.
+
+(5.16)
+ = (cid:3) ,}, (cid:11)
+It should be noted that the number of states and the number of distinct symbols are hidden but
+implicitly used within the model.
+Encoding Chromosome Mechanism. Considering that the type of the HMM is pre-fixed in
+advance, then, a five states left-right HMM model with a set of 256 observation symbols in each
+state is shown in Fig. 5.6.
+The parameters of the HMM model consisted of two matrices: A and B where Matrix A is a 5
+tirnes5 transition probability distribution matrix, whose element at row column are the
+(cid:19) {
+probability of transition from the current state to the next state must satisfy the following
+Q (cid:19) {
+(cid:24)w
+condition:
+? where (5.17)
+1 = Q (cid:19) = 1,.,5
+w+(cid:5) (cid:24),w
+Matrix B is a 5x256 observation symbol probability distribution matrix, whose element at row
+(cid:19)
+and column is the probability of observation symbol with index emitted by the current
+# ~ #
+(cid:24),'
+state i which also must satisfy the condition:
+(cid:7)? where (5.18)
+1 = ~ (cid:19) = 1,.,5
+'+(cid:5) (cid:24),'
+In the GA-HMM training, the model is encoded into a string of real numbers, as shown in Fig.
+5.3. This string acts as a chromosome composed of two parts: A' and B'. These are formed by
+concatenating the rows of matrices A and B respectively. Due to the configuration of the model,
+some transitions between the states do not exist. Therefore, the corresponding elements in matrix
+A always have a zero value and are not encoded as genes of the chromosomes. As a result, a total
+of 9 elements (genes) of matrix A are coded as a chromosome. The size of the B matrix then
+consists of 5x 256 none-zero elements in the matrix. Thus, a HEM chromosome is formulated as
+a combination of the A and B matrices as shown in Fig. 5.7.
+Selection Mechanism. GA-HEM training uses the Roulette Wheel selection scheme as its
+selection mechanism. In the selection, each chromosome is allocated a sector of the Roulette
+Wheel which is equal to 271" multiplied by the fitness value of the solution. An offspring is
+selected if a randomly generated number in the range 0 to 271" falls into the sector
+
+corresponding to the solution. This selecting scheme continues in this manner until the entire
+population of the next generation has been reproduced. This mechanism is similar to the one
+used for GTW.
+Figure 5.7: Genetic chromosome in a GA-HMM model
+Crossover and Mutation. In the GA-HEM training, both one point and two-point crossover are
+used. This particular combined arrangement enables multiple point crossover to facilitate the
+entire matrices of A and B. In this way, the chromosome information will be retained and
+interchange between the two matrices will be restricted. A typical example of of the crossover
+operation is shown in Fig. 5.5. The two parent chromosomes are randomly selected from the
+population pool using random real number between 0 and 1 for each gene. This number is then
+used to compare against the crossover rate. If the number is greater than the crossover rate, the
+two parents act as offspring and no crossover occurs. Otherwise, one cross point and two cross
+points will be randomly applied to the portions of A' and B' respectively. The portions of the
+chromosomes between the selected cross points are exchanged to generate new chromosomes.
+The mutation operation in GA-HMM training alters three real numbers at a time. Mutation elects
+one chromosome randomly from the population. pool and designates it as the parent. Similar to
+the crossover operator, it uses the comparison between the randomly generated number and
+mutation rate for the determination of the mutation operation. When the decision is positive, the
+three probabilities will select the parent randomly. Again, one is for the part A' and the other two
+are for the part B'. These three selected probabilities will replace the three random generated real
+numbers.
+When the crossover or mutation operations have been completed, the chromosome must be
+normalized in order to satisfy the constraints mentioned in Eqns. 5.20 and 5.21.
+
+Fig. 5.8: Three-point crossover operation
+Fitness Value Evaluation. The average probability of the HMM solution that generates the
+8 
+/ /
+training observation sequences are used as references for the fitness evaluation:
+ , , 
+(cid:5) (
+8 = (cid:5) (cid:3) (cid:14) >(cid:3) | |(cid:11)(cid:11) (5.19)
+/ (cid:24)+(cid:5) (cid:24) /
+(cid:14)
+Where >(cid:3) | |(cid:11) is calculated by a forward-backward procedure. The fitness value S of solution
+(cid:24) / /
+is calculated as follows:
+
+/
+ P (5.20)
+S =
+/ 
+k 
+ k
+where N is number of solutions in the population.
+Experimental Results. To demonstrate the proposed scheme, the results obtained by the GA-
+HMM training method are used for comparison with those trained by a forward-backward
+procedure. The initial model parameters are randomly generated and the constraints in Eqns. 5.20
+and 5.21 are enforced. Ten experiments were carried out. In each experiment, two HMMs were
+trained with the same ten observation sequences for both the GA-HMM and the forward-
+backward procedures. In the GA-HMM training, the following control parameters were used:
+Table 5.7: Control parameter for GA-HMM
+Population size 30
+Crossover rate 0.01
+Mutation rate 0.001
+
+The required two values of the HMM are computed:
+1. - average log probability of the HMM generated by the 10 training observation
+8
+R:(d
+sequences of the same HMMs. And
+2. - average log probability of the HMM generated by the 90 training observation
+8
+&(cid:24)(cid:141)(cid:141)d d/a
+sequences of the different HMMs.
+Throughout the experiment, the HMM training using the forward-backward procedure was
+terminated after 200 turns or where the increase of average log probability was less than
+8
+R:(d
+0.00001. As for the GA-HMM training, the termination would take place when 20000 evolution
+cycles was reached. The obtained experimental results are listed in Table 5.5.
+Table 5.8: Experimental results: and
+8 8
+R:(d &(cid:24)(cid:141)(cid:141)d d/a
+Genetic Algorithm Forward-Backword Procedure
+Experiment
+(cid:143) r(cid:144) (cid:143) t (cid:143) r(cid:144) (cid:143) t 
+#1 -4.9473 -7.4982 -4.7359 -7.2714
+#2 -3.5693 -5.9727 -4.2125 -5.6137
+#3 -3.2932 -5.6473 -4.9843 -7.5914
+#4 -3.0982 -5.5291 -4.3908 -7.7634
+#5 -4.2345 -9.1483 -4.3876 -7.1007
+#6 -3.3281 -7.5581 -4.9811 -7.3825
+#7 -4.1869 -7.6257 -4.3481 -7.7351
+#8 -4.2322 -5.6274 -4.0567 -7.9328
+#9 -4.3872 -5.7812 -4.4860 -7.7514
+#10 -3.1539 -5.3641 -4.9251 -5.2254
+As indicated in Table 5.8, the HMMs trained by the GA-HMM method has higher average log
+probabilities than those obtained by the forward backward procedure, except for the
+8
+R:(d
+experiments of #1 and #5. This means that, in most cases, the obtained HMMs trained by GA-
+HMM training are superior to those trained by the forward-backward procedure most of the
+times.
+
+In the case of experiments #1 and #8, GA failed to reach the required solution even after 20,000
+generations. This occurred in spite of the fact that the average log probabilities
+of the HMMs trained by GA has lower values. This indicates that the models are more
+8
+&(cid:24)(cid:141)(cid:141)d d/a
+optimized to the training observation sequences of the same word only, but not the training
+observation sequences for other words. This also implies that the HMMs trained by GA-HMM
+has a higher discrimination ability. The above results indicated that the GA-HMM training
+method has a higher probability of finding a better solution or at least a better local maximum. It
+also shows that a better HMM model can be generated by GA-HMM as compared with that
+obtained by the forward-backward algorithm.
+8
+R:(d
+Fig. 5.9: The chart of of GA-HMM and forward-backward procedure
+8
+R:(d
+(cid:143)
+t 
+Fig. 5.10: The chart of of GA-HMM and forward-backward procedure
+8
+&(cid:24)(cid:141)(cid:141)d d/a

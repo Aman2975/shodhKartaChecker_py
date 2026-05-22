@@ -1,0 +1,654 @@
+45
+CHAPTER 3
+FUTURE LOAD PREDICTION OF CLOUD DATA CENTER
+SERVERS THROUGH GENETICALLY WEIGHT
+OPTIMIZED NEURAL NETWORK
+This chapter describes a near future workload prediction of cloud
+data center servers. The first half of the chapter presents the fundamentals of
+Artificial Neural Network (ANN) models and Genetic Algorithm (GA). It
+then illustrates the integration of GA with ANN for initial weight
+optimization of ANN during learning. The second half of the chapter presents
+the incorporation of ANN in cloud architecture and load prediction
+performance analysis.
+3.1 INTRODUCTION
+Predicting future availability of resource is a prime concern for
+efficient resource allocation in IAAS cloud service. It can be extremely useful
+for many purposes. First, resource volatility can have a negative impact on
+applications executing on those resources. If the resource on which an
+application is executing becomes unavailable, the application will have to
+restart from the beginning of its execution on another resource. It wastes the
+valuable Central Processing Unit (CPU) cycles and increases application
+span. The workload prediction can allow the resource selector to choose
+resources that are least likely to become unavailable and to avoid these
+application restarts. The near future load of cloud data center servers are
+predicted by genetically weight optimized neural network. It helps the cloud
+
+46
+provider to provide reliable resources to the requested customers. This chapter
+is organized as an introduction about neural network, genetic algorithm as
+well as utilization of GA for weight optimization. The end of this chapter
+contains the implementation of genetically weight optimized neural networks
+such as Back Propagation Neural Networks (BPNN), Elman Neural Networks
+(ELNN) and Jordon Neural Networks (JNN) as well as their prediction
+performance results are compared to choose the best one.
+3.2 OVERVIEW OF ARTIFICIAL NEURAL NETWORK
+The ANN is an information processing paradigm. ANN is popular
+because of its capability in approximating any nonlinear function and
+determines prediction through learning process. The key element of this
+paradigm is the structure of information processing system. It is composed of
+large number of highly interconnected processing elements that is called
+neurons, which are working together to solve any specific problem. ANN
+attempts to imitate the way a human brain works. The architecture of ANN is
+a multilayer and it comprises an input layer, output layer and hidden layer of
+neurons. In ANN, a layer of input units are connected to the layer of hidden
+units, and the hidden units are connected to layer of output units. The input
+layer of neurons represents the information which is fed into the ANN. The
+role of hidden neurons is determined by the activities of the input neurons and
+the connecting weights between input and hidden unit. The behavior of the
+output unit depends on the activity of the neurons in the hidden unit and the
+weights assigned between the hidden and output unit. In ANN, the hidden
+neurons are free to construct their own representation of the input. The
+generic architecture of ANN is depicted in Figure 3.1.
+
+47
+Input Layer Hidden Layer Output Layer
+I H
+1 1
+1
+O
+1
+I H
+2 2
+. Output Values
+Input Values . .
+. . O N
+I H
+N N
+Figure 3.1 The Architecture of Artificial Neural Network
+Each node in ANN has the same node function. The node function
+is a composite of the weighted sum and a differential nonlinear activation
+function. The nonlinear activation function is one among the following
+namely, logistic, hyperbolic tangent, and identity. They were used to
+transform the incoming signal into an output signal.
+Logistic function is
+1
+f(x) (3.1)
+1 e x
+Hyperbolic tangent function is
+1 e x
+f(x) tanh x/2 (3.2)
+1 e x
+Identity function is
+f(x) x (3.3)
+
+48
+The structure of an artificial neuron in the network is represented in
+m
+Figure 3.2. Where, induced field of the neuron v is obtained by v wx
+j j
+j 0
+and w 0 b .
+Figure 3.2 The Structure of an Artificial Neuron
+There are several classes of ANN, which are classified according to
+their learning mechanisms. The arrangements of neurons into layers and the
+pattern of connecting within and in-between layers are generally called as the
+types of neural networks. The most fundamental classification of ANN falls
+into three categories namely single layer feed forward network, multi layer
+feed forward network and recurrent network. The functional behavior of these
+types of ANN is described as follows.
+ Single Layer Feed Forward Network
+This type of network comprises of two layers, namely the input and
+the output layer. The input and output neurons receive input signals and the
+output signals accordingly. The links carry weights that connect every input
+neuron to the output neurons and not vice versa. This kind of network is said
+to be feed forward in type or acyclic in nature. Despite of the two layers, the
+
+49
+network is termed as single layer since its output layer alone performs the
+computation. The input layer merely transmits the signal to the output layer.
+Hence, it is named as single layer feed forward network.
+ Multi Layer Feed Forward Neural Networks
+This network, as its name indicates is made up of multiple layers. It
+posses an input and an output layer also has one or more intermediary layers
+called hidden layers. The computation units of the hidden layer are called as
+hidden neurons. The hidden layer is performing intermediary computation
+before directing the input to the output layer. The input layer neurons are
+linked with hidden layer neurons with weights. Again, the hidden layer
+neurons are linked with output layer neurons with weights. A multilayer feed
+forward network with L input neurons, M1 neurons in the first hidden layer,
+M2 neurons in the second hidden layer and N neurons in the output layer can
+represents L-M1-M2-N.
+ Recurrent Neural Networks
+Recurrent neural networks are also called feedback neural networks.
+It is distinguished from feed-forward neural networks, in that they have a
+loopback connection. In its most general form, it consists of a set of
+processing units, while the output of each unit is fed as input to all other units
+including the same unit.
+In this work, feed forward and recurrent neural networks are used
+namely BPNN, ELNN and JNN to predict the near future load of computing
+hosts in cloud data centers also its prediction performance is evaluated to
+choose the best one. The structure of these neural networks is given in the
+following section.
+
+50
+3.2.1 Back Propagation Neural Network (BPNN)
+The BPNN is a multi-layer feed forward ANN that uses extend
+gradient- descent based delta-learning rule and provides computationally
+efficient method for changing the weights to learn a set of input, output
+samples, thereby provides good responses to the input. The architecture of
+BPNN is shown in Figure 3.3, where the weights are represented as W 
+IH
+weights to input node to hidden node and W weights of hidden node to
+HO
+output node.
+W
+IH H1
+Output Node
+Input Node
+I1 H2 O1
+H3 W
+HO
+Hidden Node
+Nodes
+Figure 3.3 The BPNN Architecture
+The inputs are applied to the input layer along with random weights.
+The hidden node (z) sums its weighted signals (z ) and applies the sigmoid
+j inj
+activation function, as shown in the following equations.
+ (3.4)
+(3.5)
+
+51
+Where, = Bias on hidden unit, = Input unit j , = Weight of
+input unit j, = Sum of weighted input signal to hidden and
+activation function f(z ) = .
+inj
+The output of the hidden unit is send as input to the output node.
+The output node (y ) add its weighted input signals (y ) and applies
+k ink
+activation function to calculate the output signal that is shown in the
+following equation.
+ (3.6)
+(3.7)
+Where, w = Bias on output unit k, z = Hidden unit j, w = Weight
+ok j jk
+of hidden unit k, = sum of weighted input signal and activation
+function ( ) .
+3.2.2 Elman Neural Network (ELNN)
+One of the most known recurrent neural networks is ELNN. A
+typical ELNN has one hidden layer with delayed feedback. At a specific time
+ t , the previous activations of the hidden units at time t -1 and the current
+input are used as inputs to the network. At this stage, the network acts as a
+feed forward network and propagates these inputs to produce the output. After
+training the activations of the hidden units at time t are sent back through the
+recurrent links to the context units and are saved for the next training at time
+ t + 1 . The structure of the ELNN is shown in Figure 3.4, where the weights
+are represented as W weights of input node to hidden node, W weights
+ih ch
+of context node to hidden node, W weights of hidden node to output node.
+ho
+
+52
+Context Wch
+C1
+Nodes
+H1
+W
+ho
+C2
+H2 O1
+C3
+Output Node
+H3
+I1
+Input Node Wih Hidden Node
+Figure 3.4 The Structure of Elman Neural Network
+In ELNN, in addition to the input, hidden and output layer there are
+also context layer. The importance of context layer is to hold the previous
+knowledge of hidden layer and this knowledge is used as additional input to
+the network. The input to hidden node (z) sums its weighted signals (z ) and
+i in
+applies the sigmoid activation function, which is shown in the following
+equations.
+ (3.8)
+(3.9)
+Where,C (t) Z (t 1), = sum of weighted input signal
+i i
+to hidden unit from context nodes, = sum of weighted input to
+hidden unit from input nodes and bias value b. The activation functions in
+hidden node. . The output node (y ) add its weighted input
+k
+signals (y ) and applies activation function to calculate the output signal that
+in
+is shown in the following equation.
+ (3.10)
+
+53
+(3.11)
+Where, = Sum of weighted input signal to output unit
+from hidden node and b1 is bias value and the activation function of output
+unit .
+3.2.3 Jordon Neural Networks (JNN)
+Jordon network is an Elman kind of recurrent network having
+feedback from output value. At a specific time t , the previous output value
+and the current input are used as inputs to the network. After obtaining the
+output for a given set of inputs, the output value is sent back through the
+recurrent links to the context units and saved there for the next training at time
+step t+1 . The architecture of JNN is presented in Figure 3.5.
+W ch H1 W ho
+C
+Context Node 1
+H2 O1
+2
+I1
+Output Node
+H3
+W
+Input Node ih
+Hidden Node
+Figure 3.5 Architecture of Jordon Neural Network
+The Jordan network differs from Elman network in knowledge
+accumulation at context layer instead of receiving information from hidden
+layer it receives information from output layer. The input to hidden node is,
+ (3.12)
+(3.13)
+
+54
+Where, c = y (t-1), = Sum of the weighted input signal
+t
+from input unit, = Sum of the weighted input signal from context
+unit and bias value b. The output of the hidden node = . The net
+input to the output layer is given as follows.
+ (3.14)
+(3.15)
+Where, = sum of the weighted input signal from
+hidden unit and bias value b1. The output of = .
+3.3 OVERVIEW OF GENETIC ALGORITHM
+Genetic algorithm (GA) was introduced by John H. Holland in 1960
+where GA was a probabilistic optimization algorithm. The GA is a family of
+computational model inspired by evolution. The original idea came from the
+biological evolution process in chromosomes. The GA exploits the idea of the
+survival of fittest where best solutions are recombined with each other to form
+better solutions. There are three basic processes in GA which are selection,
+crossover and mutation. Selection is a process for choosing a pair of
+chromosomes which are fitted for survival. The crossover operation performs
+the exchange of genes between two individual chromosomes for reproducing.
+Mutation is the process of randomly altering the chromosomes. In GA,
+population is a set of individual number. Each individual represents the
+chromosome of a life form. There is a fitness function to determines how fit
+each individual for survival and select the fitted individuals from the
+population to reproduce. The two selected chromosomes performs crossover
+and split again, followed by mutation that produce two new individuals. The
+process is repeated until best individual is good enough. The term fitness in
+
+55
+GA measures the goodness of a chromosome, how well the chromosome fits
+to solve the problem.
+3.4 THE ANN MODEL FOR CLOUD HOST S NEAR FUTURE
+LOAD PREDICTION
+The ANN model for near future workload prediction of cloud data
+center host is depicted in Figure 3.6. The ANN architecture consists of five
+input nodes, five hidden nodes and one output node. The host s recent past
+five seconds loads from t to t are given as input to predict the load at
+n n-4
+ t second. The past loads are kept in queue data structure associated with
+n+1
+each physical host in cloud data center. In ANN prediction model, the initial
+weights between input to hidden units and hidden units to output unit are
+optimized using genetic algorithm.
+Input Units Hidden Units Output Unit
+Load
+t n
+1 Genetically
+1
+1 Optimized Weights
+Load
+t n-1
+2 2
+Load Load
+t n-2 t n+1
+3 3 1
+tn
+Load
+t n-3
+4 4
+Load
+t n-4
+5 5
+Genetically
+Optimized Weights
+Figure 3.6 The ANN model for near Future Load Prediction Process
+ ANN Training
+For ANN training, a real load trace of workstation node in grid
+environment is taken. The learning mechanism adopted in the process is
+supervised learning, the activation function affix in each node is sigmoid
+
+56
+activation function. Two hundred continuous load traces are taken and divide
+the data set for training, validation and testing process. During training,
+continuous five seconds loads are given as input to input units and the next
+second load is set as target in output node, this process is continued for set of
+load traces for ANN training process. The initial weights between ANN nodes
+are optimized by GA to increase the prediction accuracy that is described in
+following section. The developed ANN model is incorporated with cloud
+computing host s to predict its near future load based on its recent load
+history.
+3.4.1 Genetic Algorithm based Weight Optimization in ANN
+The GA has been used to produce best ANN architecture by
+optimizing ANN weights. The weights are associated with signals in ANN,
+which are playing vital role for increasing prediction accuracy of ANN. In
+general, the initial interconnecting weights are stochastically produced, which
+might decrease the probability to obtain the best solution as well as trap in
+local minima. To overcome this deficiency, the optimization of initial weight
+assignment is necessary in ANN learning.
+For optimizing initial weights, ANN structure is built as specified in
+Figure 3.6. The optimization starts at the multiple random points of initial
+weights, the weights are encoded into chromosome format of symbol strings.
+Each chromosome is evaluated by fitness function based on mean square error
+value in ANN training. Once this has been done, all the chromosomes are
+operated by the selection, crossover and mutation of GA. The chromosomes
+which correspond to the best interconnecting weights are progressively
+evolved. At last, the weights optimized with GA are given as input into ANN
+for training. The procedure for the initial weight optimization in ANN using
+GA is depicted in Figure 3.7 as a flowchart.
+
+57
+Start with initial population
+(Random weights for ANN)
+Define fitness function based on the
+error in training
+Calculate fitness of each individual
+chromosome
+.
+Select a pair of fit chromosome for
+combination process
+P erform crossover and mutation to
+generate new chromosomes
+Place new chrpormoocseosms es for next
+generation
+chromosomes
+New and Initial
+populpartioocne isss e qual
+No Yes
+Replace initial chromosomes with
+new
+Yes chromosomes No
+Min. value of
+error porcocucrersesd
+Stop the Process
+Figure 3.7 Flowchart of GA based Weight Optimization in ANN
+
+58
+The prediction performance of GA based weight optimized ANN is
+measured by evaluation parameters such as Mean Absolute Error (MAE), R-
+Square value and CPU time taken. The utilization ANN in IAAS cloud
+environment is presented in subsequent sections.
+3.5 THE IAAS CLOUD ARCHITECTURE WITH ANN
+The IAAS cloud architecture using ANN for predicting the near
+future load of its computing resources to measure the availability of resource
+before rendering it for service is depicted in Figure 3.8. The architecture
+consists of various components to support the prime functionalities of IAAS
+cloud service, right from request receiving to payment notification of usage.
+All the computing resources in the architecture are affix with queue data
+structure to keep the recent past load of the resource. The past load
+information of resource is used by the ANN to predict its near future load.
+Figure 3.8 The IAAS Cloud Architecture with ANN
+
+59
+The computing resources in the cloud hub is called as data center
+servers, which are foundation for rendering all kind of services by cloud
+computing. In the above architecture the genetically weight optimized ANN is
+attached with computing hosts to predicts it s near future availability. It helps
+the cloud provider for providing reliable computing resources to consumers. It
+supports the provider to uphold trust about cloud service by providing hitch
+less service to consumers.
+3.5.1 Architecture Components
+The IAAS service architecture contains a variety of components to
+handle the infrastructure requests. The major components as well as their
+functionalities in the architecture are described as follows.
+ Request Receiving and Authentication unit: It received
+request from users who are in need of IAAS service. The
+authenticity of the user is examined based on cloud policy that
+is either third party or internal authentication. If the user identity
+is genuine, the request is forwarded to resource availability
+checking unit.
+ Resource Availability checking unit: It keeps the availability
+details of resources in the cloud hub. The authenticated requests
+are evaluated by this unit. If the hub is able to provide resource
+for a request then it triggers resource selection unit, otherwise
+request is redirected to another cloud hub. This unit is updated
+by resource allocation and de-allocation unit.
+ Resource Selection Unit: This unit selects a suitable resource
+for a request by activating genetically weight optimized ANN in
+all computing resources to predict their near future load.
+
+60
+Finally, it chooses a computing resource whose future load is
+less compared with all other computing nodes.
+ Resource Load Prediction Process: It is fabricated by
+genetically weight optimized ANN that is attached with all
+computing resources. It takes past loads of computing resource
+from queue data structure to predict its near future load. The
+prediction process is initiated by resource selection unit.
+ Resource Allocation and Reallocation unit: It allocates the
+requested resource to aspirant based on the resource identity
+obtained from resource selection unit. This activity reflects in
+accounting unit for metering the service as well as resource
+availability unit for availability update. It also takes care about
+reallocation of resources after usage is over along with
+necessary updates.
+ Resource Load Assessment publishing unit: This unit
+publishes the predicted load of each resources to internal cloud
+administrator whenever resource prediction process is initiated.
+This helps the internal cloud administrator to take effective
+decision for resource management
+ Accounting and Price fixing unit: Accounting information
+such as how long the resource was used by the consumer is
+maintained by this unit. The cost for usage is also calculated
+based on the cloud provider policies, which will be informed to
+cloud user for payment.
+
+61
+3.6 IMPLEMENTATION AND RESULTS OF FUTURE LOAD
+PREDICTION OF CLOUD HOST S THROUGH
+GENETICALLY WEIGHT OPTIMIZED NEURAL
+NETWORK
+This section illustrates the experimental setup made up for
+predicting near future load of cloud computing host s as well as analyzes the
+prediction performance result of different neural networks. It also includes
+selection of dataset for neural networks training and comparison between
+genetically weight optimized and conventionally weight optimized neural
+networks prediction results. It is concluded with the selection of suitable
+neural network model for attaching with IAAS data center servers to predict
+their future availability to provide reliable service.
+3.6.1 Experimental Setup
+The cloud data centers for IAAS service consist of loosely
+distributed systems, host load of a computing system is the most reliable
+information for assess the system performance. The ANN must be trained
+with substantial amount of data, so that the trained model can direct the
+network how to behave in response to the external stimulus or initiate
+activities on its own. The training and testing dataset is collected from load
+traces of grid workstation node which is available in http://people.cs.
+uchicago.edu/~lyang/load/,Feb.2009. From which mystere10000.data file is
+chosen as dataset for training and testing. The 200 samples of host load were
+sequentially taken to form experimental dataset. The transformation of
+selected dataset for neural network training is specified in Table 3.1.
+
+62
+Table 3.1 Training Dataset for Load Prediction Model
+Input Value 1 Up to Input Value m Output Value
+Load (1) .. Load (m) Load (m+1)
+Load (2) .. Load (m+1) Load (m+2)
+.. .. .. ..
+Load (t-2) .. Load (t-m-1) Load (t-1)
+Load (t-1) .. Load (t-m) Load (t)
+The ANN formation for training consists of five input nodes, five
+hidden nodes and one output node. The selected two hundred load samples
+are divided for training, validation and testing. The experiment is carried out
+in MATLAB environment, the developed MATLAB program is converted
+into JAVA code using MATLAB Builder JA tool during implementation in
+cloud environment. The prediction performance is evaluated by parameters
+such as CPU time taken for training that is used to measure efficiency, and
+Mean Absolute Error (MAE) that is used to measure accuracy. The R-Square
+value is used to measure how successful fitting is achieved between targets
+and predicted. The R-Square value closer to one indicates a better fit of
+prediction.
+For improving prediction accuracy the initial weights of ANN is
+optimized by GA. The initial random weights are taken as chromosomes for
+genetic operation. Each chromosome is evaluated for their fitness for next
+generation production based on error in training. The selected chromosomes
+are undergoing genetic operation of crossover and mutation to produce next
+generation. This process continues to optimize the weights until desirable
+results converges. Finally, the optimized weight is used for ANN learning.
+The performance between genetically weight optimized and customary mode
+of weight optimized ANN is presented in subsequent section.
+
+63
+3.6.2 Prediction Performance Results
+The prediction performance of given load samples by BPNN, ELNN
+and JNN neural networks is depicted in Figure 3.9, where the weights of the
+networks are optimized in standard manner. The Figure 3.9 graphs represent
+the prediction variation of target value versus actual prediction of respective
+neural networks. The accuracy and efficiency of the standard weight
+prediction is evaluated by evaluation parameters R-Square, MAE and CPU
+time taken, which are presented in Table 3.2.
+prediction training
+2.5 prediction training
+2.5
+target
+target
+2.4 predicted 2.4 predicted
+2.3 2.3
+2.2
+2.2
+daoltsoh
+2.1
+daoltsoh
+2.1
+2 2
+1.9 1.9
+1.8 1.8
+1.7 0 20 40 60 80 100 120 140 160 180 200 1.7 0 20 40 60 80 100 120 140 160 180 200
+Time(sec) Time(sec)
+(a) BPNN Prediction (b) ELNN Prediction
+prediction training
+2.5
+target
+2.4 predicted
+2.3
+2.2
+daoltsoh
+2.1
+2
+1.9
+1.8
+1.7
+0 20 40 60 80 100 120 140 160 180 200
+Time(sec)
+(c) JNN Prediction
+Figure 3.9 The Prediction Results of Conventionally Weight optimized
+Neural Networks
+
+64
+The weights associated with neural network connections are playing
+important role to improve the accuracy of prediction. The genetic algorithm
+has used to optimize the weights of neural networks. The number of
+generation taken by the genetic process of weight optimization by BPNN,
+ELNN and JNN as well as error rate in each generation is depicted in
+Figure 3.10. The efficiency of genetically weight optimized neural networks
+is shown in Table 3.2 by evaluation parameters.
+ERROR
+ERROR 0.14
+0.2 ELMAN ERROR
+BPNN ERROR
+0.12
+0.18
+0.16 0.1
+0.14 0.08
+R
+R O
+O R0.12 R R
+R E E 0.06
+0.1
+0.04
+0.08
+0.02
+0.06
+0.04 0
+0 20 40 60 80 100 120 140 160 0 20 40 60 80 100 120 140 160 180 200
+GENERATION GENERATION
+(a) GA-BPNN Error (b) GA-ELNN Error
+ERROR
+0.11
+JORDON ERROR
+0.1
+0.09
+0.08
+0.07
+R
+O R 0.06
+R
+E
+0.05
+0.04
+0.03
+0.02
+0.01
+0 5 10 15 20 25 30 35 40
+GENERATION
+(c) GA-JNN Error
+Figure 3.10 Number of Generation taken and Error rate of Genetically
+Weight Optimized Neural Networks
+
+65
+The graphs in Figure 3.10 depicted that the number generation taken
+for optimizing weights by JNN is very less compare with other network
+models. The prediction performance comparison between standard weight and
+genetically weight optimized ANN is shown in Table 3.2. In standard weight
+optimization among three neural networks, JNN poses high accuracy of
+prediction. The R-Square value of JNN is near to one and the time taken by
+the CPU is 5 seconds to predict the given load samples which is less
+compared with the other two neural networks.
+Table 3.2 Prediction Performance Result Comparison
+PARAMETERS
+Neural Standard way of Optimized Genetically Optimized weight
+Network weight
+Models
+CPU CPU
+MAE R-Square MAE R-Square
+Time Time
+BPNN 0.037 0.949 8 sec. 0.010 0.962 6 sec.
+ELNN 0.023 0.971 6 sec. 0.006 0.984 3 sec.
+JNN 0.002 0.995 5 sec. 0.0005 0.996 2 sec.
+The evaluation parameters in Table 3.2 show that the genetic
+optimization of weight increases the performance of all neural networks
+compared with standard weight optimization. The performance of ELNN and
+JNN are very close in prediction but comparing the CPU time taken, JNN
+took only two seconds to predict the samples. The time taken is drastically
+decreased by genetically optimized weights.
+The proposed cloud architecture for IAAS service management
+affixes genetically weight optimized JNN for its computing host near future
+load prediction. The reasons behind the selection of JNN among other neural
+
+66
+network are its prediction accuracy and time taken for prediction. The JNN
+posses high prediction accuracy and less time taken compare to other
+genetically weight optimized neural networks BPNN and ElNN.
+3.7 SUMMARY
+Predicting the near future availability of computing resource is the
+most useful information for resource allocation process. The workload of a
+computing system is the most reliable information to assess its future
+availability. In IAAS cloud service, providers possess multiple data centers
+with number of high configuration servers to render service to customers. The
+computing resources future availability prediction is a great boon to IAAS
+providers to provide reliable service to customers, through which they can
+sustain service trust as well as profit. The resource load prediction process is
+done by neural network. For neural network training and testing a grid
+workstation node load samples are taken, for increasing prediction
+performance the initial weights of the neural networks are optimized by GA.
+The neural networks BPNN, ELNN and JNN are chosen for load prediction
+task and their prediction performance is compared by the evaluation
+parameters. The genetically weight optimized JNN gives better result of
+prediction compared with other neural networks. Based on the performance
+result the IAAS architecture adapts genetically weight optimized JNN to
+predict the near future availability of its data centre servers.

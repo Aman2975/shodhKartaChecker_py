@@ -1,0 +1,832 @@
+Effective Learning and Classification using Random Forest Algorithm
+CHAPTER 2
+TTHHEEOORREETTIICCAALL FFOOUUNNDDAATTIIOONNSS
+AANNDD LLIITTEERRAATTUURREE SSUURRVVEEYY
+2.1 Theoretical Foundations
+2.1.1 Machine Learning
+A computer program is said to learn from experience E with respect to some class of
+tasks T and performance measure P, if its performance at tasks in T, as measured by P,
+improves with experience E [51]. Machine Learning systems deal with design and
+development of such algorithms. These algorithms are developed from a diverse set of
+disciplines including artificial intelligence, probability and statistics, computational
+complexity, information theory, psychology and neurobiology, control theory, and
+philosophy.
+A well defined learning program requires a well specified task, performance metric,
+and source of training experience. Design of a machine learning system involves four
+components: training experience, the target function to be learned, a representation for
+this target function, and an algorithm for learning the target function from training
+examples. The process of learning involves searching through a space of possible
+hypotheses to find the hypothesis that best fits the available training experience /
+examples.
+A simple way of learning is acquiring general concepts from specific training
+examples, e.g. we usually learn general concepts like bird , animal , tree , etc. The
+problem of learning is viewed as automatically inferring the general definition of some
+concept, given examples labeled as members or non-members of the concept. The
+concept can be thought as a Boolean valued function. Classification is a process of
+concept learning. It learns a hidden function from the examples.
+9
+
+Effective Learning and Classification using Random Forest Algorithm
+The set of items over which the concept is defined is called the set of instances,
+denoted by X. The concept or the function to be learned is called the target concept,
+denoted by c. In general, c is a Boolean valued function defined over the instances X; i.e.
+(cid:1855):(cid:1850) (cid:4668)0,1(cid:4669)
+In learning process, the learner accepts a set of training examples, each consisting of
+an instance x from X, along with its target concept value (cid:1855)(cid:4666)(cid:1876)(cid:4667). The instances for which
+c(x) = 1 are called positive examples, or members of the target concept, and the instances
+for which c(x) = 0 are called negative examples, or non-members of the target concept.
+Usually D denotes set of all available training examples and the pair < x, c(x) > denotes
+an individual training example or instance. The learner s job is to hypothesize or estimate
+c from the training examples.
+Let H denote a set of all possible hypotheses and h be a hypothesis in H
+Every h represents a Boolean valued function defined over X.
+i.e. (cid:1860):(cid:1850) (cid:4668)0,1(cid:4669)
+The task of the learner is to find a hypothesis h such that (cid:1860)(cid:4666)(cid:1876)(cid:4667) (cid:3404) (cid:1855)(cid:4666)(cid:1876)(cid:4667) for all x in X.
+According to the principle of inductive learning, any hypothesis found to approximate
+the target function well over a sufficiently large set of training examples will also
+approximate the target function well over other unobserved examples.
+Different types of learning techniques used in machine learning are supervised,
+unsupervised, semi-supervised and reinforcement learning. In supervised learning, the
+class labels of the examples in the training data are present and the learner knows the
+class information of each of the training example. Usually, classification algorithms are
+supervised learning. In case of unsupervised learning, the class labels of the training
+examples are not known and the learning process is not directed by this information.
+Usually, clustering algorithms use unsupervised learning technique. Semi-supervised
+learning is halfway between supervised and unsupervised learning. In this approach, class
+labels are known for some training examples, while for remaining examples the class
+labels are not known. In reinforcement learning approach, learning is based on feedback
+from the environment. This type of learning can be adaptive.
+10
+
+Effective Learning and Classification using Random Forest Algorithm
+Machine learning techniques are also classified as parametric and nonparametric.
+Parametric techniques generally use parameters in a model that closely match the
+observed data, and they calculate the required estimations of error and variance from an
+equation with these parameters in it. Nonparametric techniques compute the possible
+answers through experimentation and different types of sampling and re-sampling of
+data.
+2.1.2 Decision tree classifier
+A decision tree is a flowchart like tree structure in which each internal node represents
+a test on an attribute, each branch gives an outcome of the test, and each terminal node
+holds a class label [2][68]. The topmost node is the root node. Decision tree induction is
+learning of decision tree from class labeled training samples. For classification of a new
+sample, X, for which the associated class label is unknown, its attribute values are tested
+against the decision tree. A path is traversed from the root to a leaf node which contains
+class prediction for that sample. Learning and classification steps of decision tree
+induction are simple and fast. During tree construction, attribute selection measures are
+used to select the attribute that best partitions training samples into distinct classes. The
+frequently used measures for attribute split selection are Information Gain, Gain Ratio,
+and Gini Index. ID3, C4.5, and CART are the commonly used decision tree algorithms
+[33]. These algorithms are Greedy in nature because they construct decision tree in a top-
+down, recursive, divide-and-conquer manner [15]. Pre-pruning or post-pruning is applied
+to decision tree in order to avoid over-fitting. Decision tree when used to predict
+categorical variables is known as Classification tree and when used for numerical
+variables is called Regression tree.
+Decision tree is an unstable learning algorithm where small changes in the training set
+results in large changes in prediction. Bagging is effective on decision tree as it is an
+unstable base classifier [16]. Figure 2.1 shows an example of a decision tree classifier.
+11
+
+Effective Learning and Claassification ussing Random Forest Algorithm
+Figuure 2.1: An exxample of a DDecision tree cclassifier
+2.1.3 Ensembble classifierrss
+An ensemmble consistts of a set of individuually trainedd classifiers (such as nneural
+networks or decision treees) whose predictions are combinned when cclassifying nnovel
+innstances. EEnsembles aare commonnly used to increase thee accuracy of a modell. An
+ennsemble commbines a seriies of k learnned models ((classifiers oor predictorss), M , M , ..., M ,
+1 2 k
+wwith the aimm of creatingg an improved combinned model, M* [33]. BBagging [16]] and
+BBoosting [677] are commmonly used fframeworks for generatting ensembbles. It is prroved
+thheoretically and empiriccally that ann ensemble ggives better accuracy thhan an indivvidual
+cllassifier [37]][39][55].
+M New data
+1
+M Combinne
+2 Predictionn
+Data
+votes
+M
+k
+Figurre 2.2: Systemm architecturee of ensemblee classifier
+12
+
+Effective Learning and Classification using Random Forest Algorithm
+Figure 2.2 shows system architecture of an ensemble classifier. M M are different
+1, ..., k
+classifiers. They get different sets of data from original training data set. The output of all
+these k classifiers is combined by following a combination strategy. When new (unseen)
+data is to be predicted, it is run across the built ensemble to get the prediction.
+It is interesting to understand why ensembles yield better results. According to the
+Condorect Jury theorem [53], if each voter (classifier / predictor) has a probability p of
+being correct and the probability of a majority of votes being correct is P, then p > 0.5
+implies P > p. In the limit, P approaches 1 for all p > 0.5, as the number of votes
+approaches infinity. Hence, usually there are many classifiers / predictor added in the
+ensemble, usually of the order of 1000.
+To illustrate with an example, suppose there are 25 base classifiers. Let us assume that
+each classifier has error rate = 0.35 and the classifiers are independent. Hence, the
+probability that the ensemble classifier makes a wrong decision is given using Binomial
+distribution as,
+25 25 
+ i(1 )25 i 0.06
+
+i
+
+i 13
+Here, i varies from 13 to 25 because ensemble classifier s result is based on majority
+voting. The error rate is therefore reduced to a large extent resulting in better
+performance of the ensemble.
+2.1.4 Bagging classifiers
+Bagging stands for Bootstrap Aggregation [16]. It is a method of generating multiple
+versions of a predictor and using them to get an aggregated predictor. In case of
+regression, the aggregation is done by averaging, and in case of classification, it is done
+by majority voting.
+13
+
+Effective Learning and Classification using Random Forest Algorithm
+Bagging uses bootstrap method for generating training datasets for multiple predictors.
+Given a training dataset D, the bootstrap method samples the given training tuples
+uniformly with replacement, i.e. probability of selection of any tuple is the same and any
+tuple can get selected multiple times. There are several bootstrap methods. A commonly
+used one is .632 bootstrap [33], which works as follows:
+If the training dataset D contains d tuples, then to form a new dataset it is sampled d
+times uniformly with replacement. The newly generated dataset is also of the same size d
+and is called bootstrap sample. Due to random sampling with replacement, some of the
+original data tuples will occur more than once in this bootstrap sample. During this
+process, there are some original data tuples which do not get selected in the bootstrap
+dataset. These tuples are used as a test set. If several bootstrap samples are generated
+from original training dataset, on and average, 63.2% of original data tuples are part of
+bootstrap and remaining 36.8% are part of test set. Hence, the name is .632 bootstrap. In
+this method,
+(cid:2869)
+is the probability of each tuple being selected.
+(cid:3031)
+(cid:2869)
+Hence (1 - ) is the probability of a tuple not being selected.
+(cid:3031)
+As sampling is done total d times, the probability of a tuple not being selected in this
+entire process is (1- (cid:2869) ) d
+(cid:3031)
+If d is large, the probability approaches e-1 = 0.368, where e is base of natural logarithm.
+Hence, 36.8% tuples will not be selected and they will form a test set. Remaining 63.2%
+tuples will form the training set, i.e. bootstrap sample.
+Figure 2.3 explains the bagging process. D to D are bootstrap samples, which are
+1 t
+used to build classifiers C to C respectively. The outcomes of these t classifiers are
+1 t
+combined by majority voting to yield ensemble C*. To classify a new instance, it is run
+across all the classifiers C to C and the class for which the maximum number of
+1 t
+classifiers vote (majority voting) is considered as the classification of the new instance.
+When bagging is applied to the prediction of continuous value (regression), the average
+value of prediction of all classifiers is considered instead of majority voting. The bagged
+classifier often has increased accuracy than a single classifier derived from the same
+14
+
+Effective Learning and Classification using Random Forest Algorithm
+training dataset. This increase in accuracy is achieved because the bagged model reduces
+the variance of individual classifiers. Additionally, the bagging process can be easily
+parallelized resulting in efficient implementation of the bagged models.
+Original training data D
+Random sampling with
+replacement D D D D
+1 2 k 1 k
+bootstrap samples
+C C C C
+Build multiple 1 2 k 1 k
+classifiers
+C*
+Combine results
+Figure 2.3: The bagging process
+2.1.5 Bias Variance Analysis of Error
+The generalization error of a machine learning algorithm is a function that measures how
+well a learning algorithm generalizes to unseen data. It can be divided into the following
+three components [36]:
+1. Intrinsic target noise the noise is inherent in the learning problem and is
+effectively the lower bound on the error that can be achieved by a classifier. It
+reflects the shortcomings in the potential of the available features to capture the
+phenomenon.
+2. Bias this captures how the average prediction of the learning algorithm (over all
+possible training sets of the given training size) matches the target.
+15
+
+Effective Learning and Classification using Random Forest Algorithm
+3. Variance this quantifies how much the learning algorithm bounces around for
+the different training sets of a given size.
+It is normally a case that attempts to reduce bias will increase variance and vice versa.
+This is bias-variance trade off. The effect of combining multiple classifiers (hypotheses)
+can be explained with the theory of bias-variance decomposition [36]. Averaging of
+outputs of several models will have the effect of reducing error due to model variance.
+Bagging is a variance reduction method.
+2.1.6 Random Forest Classifiers
+Definition: A Random Forest is a classifier consisting of a collection of tree-structured
+classifiers {h(x, ) k = 1, 2, .}, where the { } are independent, identically
+k k
+distributed random vectors and each tree casts a unit vote for the most popular class at
+input x [18].
+Random Forest is an ensemble method based on principle of bagging. It uses decision
+trees as base classifiers. To generate each single tree in Random Forest, Breiman [18]
+followed following steps: If the number of records in the training set is N, then N records
+are sampled at random but with replacement, from the original data; this is bootstrap
+sample. This sample will be the training set for growing the tree. If there are M input
+variables, a number m << M is selected such that at each node, m variables are selected at
+random out of M and the best split on these m attributes is used to split the node. The
+value of m is held constant while the forest is growing. Each tree is grown to the largest
+possible extent. There is no pruning.
+In this way, multiple trees are induced in the forest; the number of trees is pre-decided
+by the parameter N . The number of variables (m) selected at each node is referred to as
+tree
+m or k in the literature. The depth of the tree can be controlled by a parameter nodesize
+try
+(i.e. number of instances in the leaf node), which is usually set to one.
+Once the forest is trained or built as explained above, to classify a new instance, it is
+run across all the trees grown in the forest. Each tree gives classification for the new
+instance which is recorded as a vote. The votes from all trees are combined and the class
+16
+
+Effective Learning and Classification using Random Forest Algorithm
+Set of attributes M Test Data
+ 1 Best
+split T 1 C i
+
+2 Best
+split T
+C
+i
+2
+Training
+C
+Data 
+3
+Best
+Split C i
+T
+3
+ n Best
+split T n C i
+Randomly select m Generate N decision Combine results from N
+attributes from M at trees by taking trees by majority voting
+each node to form bootstrap sample as Classification of forest
+i
+Figure 2.4: Random Forest classifier
+for which maximum votes are counted (majority voting) is declared as the classification
+of the new instance.
+To generate kth tree in Random Forest, a random vector (of attributes) is generated. It
+k
+is independent of past random vectors , , , . The selection of this random
+1 2 k-1
+vector is with the same distribution as it is for , , , Hence, this vector is called
+1 2 k-1.
+iid (independent identical distribution) vector. The kth tree is grown using the training set
+(bootstrap sample) and , resulting in a classifier h(x, ), where x is an input vector.
+k k
+This process is referred to as Forest RI in the literature [18]. Here onwards, we will use
+the word Random Forest to mean the forest of decision trees generated by using the
+Forest RI process. Figure 2.4 explains this process.
+17
+
+Effective Learning and Claassification ussing Random Forest Algorithm
+In the foreest building process, whhen bootstrapp sample seet is drawn bby sampling with
+reeplacement ffor each treee, about 1/3rdd of originall instances arre left out.
+Figure 2.5: OOut_of_Bag ((OOB) dataseet for Randomm Forest classifier
+TThis set of instances is caalled OOB (OOut-of-bag) data. Each ttree has its own OOB daata set
+wwhich is used for error estimation of individuaal trees in tthe forest, called OOB error
+esstimation. Fiigure 2.5 expplains this prrocess.
+There are two reasonss why Breimman [18] usedd bagging inn Random Forest. The fiirst is
+bagging enhaances accuraacy when ranndom featurees are used. The other is bagging caan be
+used for ongoing estimaates of generralization errror (PE*) off the combiined ensembble of
+trrees, as well as estimates of strengthh and correlaation. These estimates can be done uusing
+OOOB data. BBreiman [18]] suggested the followinng steps to eestimate genneralization error
+using OOB data:
+Given training set T, fform bootstrrap training ssets T . Consstruct classiffiers h(x, T )). For
+k k
+eaach y, x in tthe training set, aggregaate the votes only over tthose classiffiers for which T
+k
+does not conntain y, x. TThis is out of bag classsifier. The out of bagg estimate oof the
+generalizationn error is thhe error ratte of the ouut of bag cllassifier on the trainingg set.
+BBreiman [18]] studied emmpirically thaat the out off bag estimaate is as acccurate as usee of a
+teest set of thee same size aas the traininng set. Strenggth and corrrelation can aalso be estimmated
+using OOB mmethod.
+18
+
+Effective Learning and Classification using Random Forest Algorithm
+The Generalization error of Random Forest is given as,
+PE * = P (mg(X,Y)) < 0
+x,y
+The margin function is given as,
+mg (X,Y) = av I(h (X) = Y) max av I(h (X) = j)
+k k j Y k k
+The margin function measures the extent to which the average number of votes at
+(X, Y) for the right class exceeds the average vote for any other class. Strength of
+Random Forest is given in terms of the expected value of margin function as,
+s = E (mg (X, Y))
+X, Y
+If (cid:3364) is mean value of correlation between base trees, an upper bound for generalization
+error is given by,
+PE* (cid:2025)(cid:3365) (1 s2) / s2
+Hence, to yield better accuracy in Random Forest, the base decision trees are to be
+diverse and accurate.
+Algorithm 1.1 Random Forest Classifier
+Input:
+S Training samples(Bootstraps)
+M Number of features / attributes
+m Proportion of features considered for tree building
+// m << M and usually m = (cid:1839) or m = (cid:4666) (cid:1864)(cid:1867)(cid:1859)(cid:2897) + 1)
+(cid:2870)
+N Number of trees in Random Forest classifier
+Output:
+Ensemble E
+1. E 0
+2. for i = 1 to N do
+3. Si BootstrapSample (S)
+4. Ai RandomSelect (m)
+5. Ci BuildRandomTreeClassifier (Si, Ai)
+6. E E U {Ci}
+7. end for
+8. return E
+9. end Algorithm
+19
+
+Effective Learning and Classification using Random Forest Algorithm
+Breiman [18] mentioned characteristics of Random Forest algorithm as follows:
+1. It is relatively robust to outliers and noise
+2. It is faster than bagging or boosting
+3. It gives useful internal estimates of error, strength, correlation, and variable
+importance
+4. It is simple and easily parallelized
+5. It can handle thousands of input variables without variable deletion
+6. It gives estimates of important variables
+7. It has effective method for estimating missing data and maintains accuracy when
+a large proportion of data are missing
+8. It has methods for balancing class error in class population unbalanced data sets
+2.2 Literature Survey
+Earlier work related to ensembles has revealed that an ensemble is often more accurate
+than any of the individual classifiers in the ensemble [39] [55]. Bagging and Boosting are
+two popular methods for producing ensembles. These methods rely on re-sampling 
+techniques to obtain different training sets for each of the classifiers. Results have shown
+that a bagging ensemble generally produces a classifier that is more accurate than a
+standard classifier. In case of boosting, for a few datasets, there is dramatic reduction in
+error (even compared to bagging), but for other datasets it actually results in increase of
+error over a single classifier. The theoretical and empirical research related to ensembles
+states that an ideal ensemble consists of highly correct classifiers that disagree as much as
+possible with each other [39][48]. Combining the output of several classifiers is useful
+only if there is disagreement among them. Obviously, combining several identical
+classifiers produce no gain. Hansen and Salamon [31] proved that if the average error rate
+of an example is less than 50% and the component classifiers in the ensemble are
+independent of production of their errors, the expected error for that example can be
+reduced to zero as the number of classifiers in the ensemble tends to infinity. Krogh and
+Vedelsby [39] later proved that ensemble error can be divided into a term measuring
+20
+
+Effective Learning and Classification using Random Forest Algorithm
+average generalization error of each individual classifier and a term measuring
+disagreement among the classifiers. They formally showed that an ideal ensemble
+consists of highly correct classifiers that disagree as much as possible. Opitz and Shavlik
+[54] empirically verified that such ensembles generalize well. In [47], Liu, Ting and Fan
+proved empirically that maximizing tree diversity is a way to lower the generalization
+error of an ensemble. Due to Prenger et.al. [59], the generalization error of ensemble
+classifiers has been shown to be bounded above by a function of the mean correlation
+between the constituent classifiers and their average strength.
+In [42], Kuncheva presents four approaches aiming at building ensembles of diverse
+classifiers:
+1. Combination level: Design different combiners
+2. Classifier level: Use different base classifiers
+3. Feature level: Use different feature subsets
+4. Data level: Use different data subsets.
+The latter two categories have proven to be extremely successful owing to Bagging,
+Boosting or Random Subspaces methods [16][32][67].
+In [18], Leo Breiman introduced Random Forest algorithm and explained the
+fundamental concepts like convergence, generalization error, out of bag error (OOB),
+independent identical distribution (iid) vectors, strength and correlation of classifiers,
+margin distribution, along with their mathematical background. Breiman suggested that
+the parameter k (number of attributes randomly selected at each node) is set to (cid:1865) or
+((cid:1864)(cid:1867)(cid:1859)(cid:3040) + 1). The paper also mentions features of Random forest: it does not over fit, it is
+(cid:2870)
+robust to noise, it runs efficiently on large databases, can handle thousands of input
+variables without variable deletion, gives estimates of important variables, and generates
+an internal unbiased estimate of generalization error as forest growing progresses. The
+paper concludes that Random Forest is an effective tool for prediction.
+In [11], Biau Gerard focuses on statistical properties of Random forests. He showed
+that the rate of convergence of forest depends only on the number of strong features. He
+added that statistical mechanism of true Random Forest is not yet fully understood and
+is still under active investigation.
+21
+
+Effective Learning and Classification using Random Forest Algorithm
+Random Forest classifiers are today used in a number of applications like Handwritten
+digit recognition [5], Detection of hidden web search interfaces [79], Land cover
+classification [57], Prediction of fault-prone modules in software development process
+for effective detection and identification of defects [29], Multi-label classification [38],
+Analysis of Hyper-spectral data [23], and in Video segmentation for clustering purpose
+[58].
+In many real world applications, the data to be dealt with is imbalanced. A classifier
+built using all data has a tendency to ignore minority class. There are two common
+approaches to deal with imbalanced data. The first is based on cost sensitive learning and
+the second is based on use of a sampling technique: either down sampling the majority
+class, or over sampling the minority class. Breiman mentioned that Random Forest has
+methods for balancing error in class population unbalanced data [18]. Vladimir,
+McLachlan, and Shu Kay Ng proposed a large number of relatively small and balanced
+subsets where representatives from the larger pattern are selected randomly [52]. Another
+approach is ensemble learning based on repeated random sub-sampling [21]. This
+technique divides training data into multiple sub-samples while ensuring that each sub-
+sample is fully balanced. The results show that Random Forest ensemble outperforms
+SVM, bagging and boosting in terms of the area under receiver operating characteristics
+(ROC) curve (AUC) for imbalanced data. It is suggested that Random Forest can be used
+as a base learner of ensemble for achieving better results with imbalanced data [52].
+One of the features of Random Forest is that it can handle thousands of input variables
+without variable deletion. The study of Gene data uses tens of thousands of gene
+expressions to predict an outcome using several tens or hundreds of subjects. This is
+commonly referred to as Large p (number of predictors) and Small n (number of
+samples) problem. The Large p Small n paradigm arises in Microarray studies where
+expression levels of thousands of genes are monitored for a small number of subjects
+[37]. Random Forest works well for this paradigm.
+Experiments are done with base classifiers of Random Forest. Meta Random Forest
+[12] is based on the concept of using random forest themselves as base classifiers for
+making ensembles, and the performance of this model is tested and compared with the
+22
+
+Effective Learning and Classification using Random Forest Algorithm
+existing Random Forest algorithm. Meta Random Forests are generated by both bagging
+and boosting approaches i.e. ensemble using Random Forest as base classifier with
+bagging approach, and ensemble using Random Forest as base classifier with boosting
+approach. Comparative study of both these techniques and original Random Forest
+technique has shown that Bagged Random Forest gives the best results among the three
+techniques.
+In [49], multivariate tree is used as a base classifier of Random Forest classifier. In
+[14], probability estimation trees are used for estimating class probabilities in Random
+Forest. Efforts are also made to estimate misclassification rate of Random Forest. In [19],
+probabilistic Random Forest is proposed which estimates data point (instance) specific
+misclassification probabilities. In [24], a new approach is suggested for estimating class
+probabilities in Random Forest. This approach is based on measuring distance between
+two terminal nodes of a decision tree which contain the observations under comparison.
+A new ensemble method is suggested in [64] by considering Random Forest as a base.
+The method is named Rotation Forest in which for each tree in the forest, a full feature
+set is generated from the feature subset by applying Principal Component Analysis
+(PCA). In [77], a Hybrid Random Forest is suggested in which different types of decision
+trees (C 4.5, CHAID) are combined in the forest, for categorization of text data.
+In [13], Fuzzy decision trees are used as base classifiers. Research work has been
+carried out for generating multi-class classifiers using fuzzy decision trees i.e. Fuzzy
+Random Forest. Fuzzy Random Forests try to use the robustness of a tree ensemble, the
+power of the randomness to increase diversity of the trees in the forest, and the flexibility
+of fuzzy logic and fuzzy sets for data managing [13].
+In original Random Forest, Gini Index is used for attribute split by Breiman [18]. Gini
+Index is not able to detect strong conditional dependencies among attributes [63]. ReliefF
+measure for attribute split gives better results in this case. Robnik and Sikonja [61][63]
+experimented with Random Forest using five different attribute measures; each fifth of
+the trees in the forest is generated using different split measure (Gini Index, Gain Ratio,
+MDL, ReliefF). This helped in decreasing correlation between the trees while retaining
+their strengths. The performance increase observed was not much significant, but the
+23
+
+Effective Learning and Classification using Random Forest Algorithm
+researchers suggested that further work is needed in this direction. As suggested by
+Breiman, Random Forest uses majority voting mechanism for classification. Experiments
+are carried out related to the voting mechanism. For improving voting scheme, internal
+estimates are used. The process is as follows: for classifying a new instance, instances
+similar to this new instance are found. Then individual trees are given weights based on
+the strength they demonstrate on these selected instances. This is a kind of weighted
+voting. The results show that weighted voting improves accuracy of Random Forest
+classifiers [63].
+Research work related to Dynamic Integration demonstrates that performance of
+Random Forest is improved in some domains by replacing majority voting with Dynamic
+Integration, which is based on local prediction performances of base decision trees.
+Tsymbal, Pechenizkiy, and Cunningham [71] suggested three different techniques based
+on performance of local predictors: Dynamic Selection (DS), Dynamic Voting (DV), and
+Dynamic Voting with Selection (DVS). DV and DVS increased margin as compared to
+usual Random Forest, DV and DVS decrease bias while keeping the variance same, and
+DS increases variance which is not desirable.
+Simon Bernard, Laurent Heutte, and Sebastien Adam [6] proposed a new Random
+Forest algorithm called Forest RK in which k, the number of features, is randomly
+selected at each node during tree induction process. In this paper it is stated that k is not a
+hyper-parameter, as it is not playing a crucial role in generating accurate Random Forest
+classifiers. They used McNemar statistical test of significance to compare predictions
+generated by original Random Forest and Forest RK. They claimed that the two
+algorithms are statistically equivalent.
+In [7] [43] [80], methods are suggested to find a sub-forest that can achieve prediction
+accuracy of a large Random Forest. These methods are based on overproduce and choose
+strategy [65]. Sub-optimal search methods like Sequential Forward Search (SFS) and
+Sequential Backward Search [SBS] are used for selection of base decision trees [7]. The
+approach taken to shrink the forest is as follows: First overproduce the forest to a fixed
+number decided a priori. Then calculate prediction accuracy of the forest. For every tree
+T in the forest, calculate the prediction accuracy of the forest that excludes T. Then find
+24
+
+Effective Learning and Classification using Random Forest Algorithm
+the difference ( T) between the prediction accuracies of the original forest and the forest
+without T. The tree with minimum T is the least important one and it is removed from
+the forest [80]. The other approach is based on similarity between two trees. It works on
+the basis that a tree can be removed if it is similar to other trees in the forest. Another
+approach to limit the number of trees in the Random Forest works a priori and it is based
+on applying McNemar non-parametric test of significance between predictions of two
+subsets of the original forest [43].
+The work which is add-on to the existing Overproduce and Choose paradigm is
+suggested in [76]. Here a new algorithm called BAGA (Bagging and Genetic Algorithm)
+is proposed, which generates ensemble using combination of bagging and genetic
+algorithm techniques so that individual classifiers are determined at execution time. As
+bagging is treated as a special case of Random Forest, the BAGA approach suggested is
+also applicable to Random Forest, and hence included here as a development related to
+Random Forest.
+In [78], reducing the size of Random Forest and improving the performance is
+achieved based on the margin distribution on training set. In this work, the margin
+distribution is considered as a performance evaluation metric rather than diversity
+measures for Random Forest classifier. The objective is to find the sub-ensemble with the
+maximum average margin or maximum minimum margin on the training set. The margin
+of the sample calculated over its OOB trees is defined as OOB margin. The four metrics
+are designed as the optimization objective, they are: Mean Decrease in Margin (MeanD-
+M), Decrease in minimum margin (MinD-M), Mean Decrease in OOB margin (MeanD-
+OM), and Decrease in minimum OOB margin (MinD-OM). The simulation study first
+grows the forest to 100 trees and then reaches to 20 trees with recursive elimination of
+base decision trees using backward elimination strategy. The work concludes that the
+average margin is better than minimum margin in the pruning of Random Forest.
+Researchers have proposed a new concept called dynamic ensemble. The dynamic
+induction of Random Forest eliminates the Overproduce phase. In their work, Tripoliti,
+Fotiadis, and Manis [70] determine the number of decision trees in Random Forest
+dynamically during the growing process of forest. The method is based on on-line curve
+25
+
+Effective Learning and Classification using Random Forest Algorithm
+fitting. The forest is first built with 10 trees. At each next step, a new tree is added and
+tested if it is a best fit. For selection of best fit, eight polynomials are used. The
+termination of iterative process is based on predefined threshold for the fitted value and
+the accuracy curve. These threshold values are determined heuristically.
+In Dynamic Random Forests [9], individual base trees are added in dependent manner
+rather than the independent approach taken by Breiman [18]. A new tree is added in the
+forest by taking into account the evaluation of the sub-forest already built and thus taking
+an adaptive approach. With this approach, an initial tree is generated in traditional way as
+it is done in original Random Forest. For generating every next tree, the weights of
+training instances are modified (as it is done in boosting), so that weights are increased
+for those instances that are wrongly classified by the initial tree and decreased for
+correctly classified instances. This approach generates dependent trees and nullifies the
+original inherent parallel nature of Random Forest. Here base trees are Random Trees
+rather than the Decision trees used by Breiman [18].
+Based on the simulation study, the authors concluded that the size of optimal sub-
+forest is in the range of tens and some sub-forests can over-perform the original forest.
+Also, it is mentioned that finding an optimal subset of Random Forest is still an open
+research problem.
+In [8], authors have analyzed the strength and correlation of subsets of Random
+Forest. They use the genetic algorithm technique to select subsets from the overproduced
+forest. The authors conclude that some trees in Random Forest deteriorate their
+performance and hence trees must be generated in systematic manner rather than
+arbitrarily.
+There are existing parallel implementations of Random Forest: PARF [81] is parallel
+implementation of Random Forest using Fortran 90. FastRF [82] is parallel
+implementation of Random Forest in Weka [74][82] which uses multithreading. There
+exists Graphic Processing Unit (GPU) based parallel implementation of Random Forest
+using CUDA platform [30], based on multi-core architecture. R [83] contains parallel
+cluster based Random Forest. Each implementation is specific to some language or
+platform.
+26
+
+Effective Learning and Classification using Random Forest Algorithm
+Standard Random Forest algorithms work on off-line data. Many recent applications
+deal with data streams. Streams are conceptually end-less sequence of data records, real-
+time, and often arriving at high flow rates [1][26]. The challenge with streaming data is
+that there cannot be multiple passes through the data for analysis. Streaming Random
+Forest is a classification algorithm that combines techniques used to build streaming
+decision trees with attribute selection techniques of Random Forest. The streaming
+version of Random Forest achieves classification accuracy comparable to the standard
+version on artificial and real data sets using only single pass through the data [1]. The
+limitation is that the algorithm handles only numerical or nominal attributes for which
+minimum and maximum values of each attribute are known. It also handles multi-class
+classification problem.
+Online Random forest algorithm [66] generates on-line decision trees based on
+concepts from on-line bagging [56] and extremely randomized trees [27]. It also uses
+Temporal Weighting scheme to discard non-performing trees based on their out-of-bag
+error performance. The algorithm, ported on NVIDIA GPU, has shown ten times speed
+up.
+Incremental Extremely Random Forest algorithm is specially designed for small
+data streams [73]. The algorithm works on the basis of expanding the leaf nodes without
+reconstructing the whole trees. This approach avoids use of Hoeffding bounds which
+need large number of samples.
+In [44], the authors have proposed a Semi-Supervised Learning (SSL) approach for
+Random Forest allowing the algorithm to make use of both labeled and unlabeled training
+data. Random Forests suffer from the same disadvantage as other popular discriminative
+learning methods: they need a huge amount of labeled data to achieve good performance.
+C Leistner, A Saffari, J Santner, M Godec, and H Bischof [44] address this particular
+weakness by proposing a semi-supervised learning (SSL) approach for Random Forest,
+allowing the algorithm to make use of both labeled and unlabeled training data. A
+problem with SSL methods is that they only focus on binary classification problems.
+Multi-class problems are often decomposed into a set of binary tasks with 1-Vs-all or 1-
+Vs-1 strategies. Considering the fact that most state-of-the-art SSL methods have high
+27
+
+Effective Learning and Classification using Random Forest Algorithm
+computational complexity, such a strategy can become a problem when dealing with a
+large number of samples and classes. Therefore, the ability of Random Forest algorithm
+to handle multi-class tasks makes it very attractive for SSL approach.
+2.2.1 Taxonomy of Random Forest Classifiers
+Based on the above survey, we developed a Taxonomy of Random Forest Classifiers
+which is presented in Figure 2.6. All the work carried out in this area has been
+categorized based on Accuracy based improvements, Performance (learning /
+classification time) based improvements, Online versions of Random Forest for stream
+data, Random Forest for specific type of input data and Naive versions of Random Forest,
+where the work is still in adolescent / immature stage.
+Random Forest
+classifiers
+Performance
+Accuracy based based Online Versions Data Specific Na ve Versions
+Improvements Random Forest
+Improvements
+Meta Random Reducing DTs in Online Random Random Forest Fuzzy Random
+Forest Random Forest Forest for Imbalanced Forest
+Data
+Improved Bagging and Streaming Random Forest Semi Supervised
+Random Forest Genetic Algorithm Random Forest for Large p Small Random Forest
+n paradigm
+Multithreaded
+/Multi core/ Parallel Incremental
+Forest RK
+Implementations Extremely RF
+Dynamic Random
+Dynamic
+Forests
+Integration RF
+Figure 2.6: Taxonomy of Random Forest classifiers
+28
+
+Effective Learning and Classification using Random Forest Algorithm
+2.2.2 Comments on Literature Survey
+Ensemble methods aim at improving classification accuracy by aggregating
+predictions from multiple classifiers. More diverse the base classifiers and the less are
+they correlated, the more is the accuracy of the ensemble. Random Forest algorithm uses
+1) Sub-sampling the examples/cases as in bagging, 2) Sub-sampling the features known
+as feature selection. Both these strategies are used in Random Forest to introduce
+randomization and achieve diversity. Also, there is no pruning in the base decision trees
+to ensure diversity among them.
+Using the strong law of large numbers, Breiman demonstrated that Random Forest
+always converges so that over-fitting is not a problem [18]. Survey of various papers
+shows that there is scope for work using important features of Random Forest, i.e.
+proximity based computation and variable importance [72].
+In case of accuracy improvement, research is done using different attribute split
+measures and combine functions. The survey shows that experiments with attribute split
+measures does not show significant improvement and further work in this direction needs
+to be carried out. The weighted voting with Random Forest shows significant
+improvement in accuracy. As compared to improvement in accuracy, there is less work
+done for improvement in performance. Performance improvement is mainly concerned
+with reducing the number of base decision trees in Random Forest so that learning, and in
+turn, classification is faster. The survey shows that efforts are taken in suggesting
+different ways for finding subsets of Random Forest, but no concrete work is done to find
+an optimal subset of Random Forest. Additionally, all approaches for finding subsets of
+Random Forest, which work with same accuracy as the original Random Forest, take
+static approach. That is the entire forest is grown first and then step-by-step base decision
+trees are verified for being part of the subset. Major work of this kind uses Overproduce
+and Choose approach which is not cost effective. Though efforts are taken to generate
+dynamic ensemble, many of them do not eliminate the overproduce phase, i.e. generation
+of N classifiers at the start. Eliminating overproduce phase will truly generate dynamic
+ensemble. The Dynamic Random Forest eliminates the overproduce phase and generates
+29
+
+Effective Learning and Classification using Random Forest Algorithm
+only the trees which are contributing to better accuracy; but due to dependent way of tree
+generation, it eliminates the inherent parallel nature of Random Forest induction. By
+reviewing all the work done related to performance improvement of Random Forest, an
+important issue which is still unresolved is: What is the optimal number of base
+classifiers in Random Forest and how to select the optimal subset without growing the
+entire forest.
+PARF and FastRF are existing parallel implementations of Random Forest. There are
+GPU based and cluster based parallel implementations of Random Forest. Each
+implementation is specific to some language or platform.
+There is lot of scope for experimentation with Random Forest using streaming data.
+Many recent applications like Internet traffic monitoring, Telecommunications billings,
+etc. produce huge amount of data and it is practically impossible to store this real-time
+stream. Also, it is not possible to have multiple passes through this data. Many algorithms
+for stream data have problem with handling multi-class classification, which is not an
+issue in Random Forest due to its inherent multi-class capability. A good amount of base
+research work is done related to classification of stream data using Random Forest, which
+can be used as fundamental work for further enhancements in this field.
+Results from research carried out for classifying imbalanced data using Random forest
+show that Random Forest outperforms other classification techniques for imbalanced data
+classification. Hence, there is great scope for developing improved Random Forest
+algorithm for imbalanced data.
+Use of Fuzzy decision trees and Semi-supervised learning with Random Forest are
+recent developments. There is future scope for semi-supervised learning with Random
+Forest due to capability of handling both labeled and unlabelled data, especially for
+scenarios where getting labeled data is a problem.
+Most work related to Random Forest follow parameter settings as mentioned by
+Breiman. The forest size is decided a priori and the default value used for number of trees
+is 100 in many cases. Weka and R are the commonly used tools for research using
+Random Forest. The applications implemented using Random Forest algorithms are
+compared with bagging and boosting. Almost all results have shown that Random Forest
+30
+
+Effective Learning and Classification using Random Forest Algorithm
+does either better or at least equivalent with these two techniques. Commonly used
+datasets for research work related to Random Forest Classifier, are from UCI Machine
+Learning Repository [3]. A few datasets are from Semi-supervised Benchmarks and
+LibSVM repository. Two synthetic datasets (Twonorm and Ringnorm) are used which
+are designed by Breiman.
+Classification accuracy, which is defined as percentage of correctly classified samples
+to the total number of samples, is an important measure for evaluation of classifiers. AUC
+(Area Under Receiver Operating Curve) is used as measure of performance with Random
+Forest. F-measure is also used to evaluate the performance of a classification [76].
+Random Forest being ensemble classifier, different techniques are used to compare
+performances of individual base classifiers. Statistical tests, especially Wilcoxon Signed
+rank test [63] and McNemar nonparametric test [8][43] are commonly used with Random
+Forest.
+2.2.3 Comparison Chart
+We systematically analyzed all Random Forest related research and drew a Comparison
+chart as given in Table 2.1. The parameters used for comparison are as follows:
+1. Base Classifier: It describes the base classifier used in the Random Forest ensemble.
+2. Split Measure: It describes the split measure used for decision tree in Random
+3. Number of Passes: For building a Random Forest classifier, it describes whether a
+single pass is sufficient or multiple passes through the data are needed.
+4. Combine Strategy: In Random Forest ensemble, all the base classifiers generated are
+used for classification. At the time of classification, how the results of individual base
+classifiers are combined is decided by the combine strategy.
+5. Number of attributes used for base classifier generation (M ): This parameter
+try
+gives the number of attributes that are to be used (which are randomly selected from
+the original set of attributes) at each node of the base decision tree.
+31
+
+Effective Learning and Classification using Random Forest Algorithm
+6. Stopping Criterion: In Random Forest, multiple base classifiers are generated. The
+number of base classifiers is usually pre-decided or based on some estimate (usually
+accuracy). This is described by the stopping criterion.
+7. Pruning of Forest: This parameter specifies whether any measure has been taken to
+perform pruning to reduce the number of base classifiers from the Random Forest.
+8. Parallel Extension: It describes whether any parallel extension exists for the
+approach taken by a Random Forest classifier.
+9. Key Features: It describes the core ideas / concepts used in the approach taken by a
+Random Forest classifier.
+2.2.4 Future Research Directions
+Based on our literature survey, we identified various directions for future research in the
+area of Random Forest Classifiers. These are as follows:
+a) Accuracy improvement based research
+Accuracy improvement in Random Forest is possible using either different
+attribute split measures, or different combine functions, or both. Achieving diversity
+in base classifiers is an ongoing quality improvement process which will improve
+accuracy. Hence, finding ways to achieve diversity definitely has future scope for
+research. It is possible to use OOB estimates, proximity computation, and variable
+importance features more prominently for improving the accuracy of Random Forest
+classifiers.
+b) Performance improvement based research
+Random Forest algorithm generates many classification trees, where generation of
+each tree is independent of each other. Thus, by nature Random Forest algorithm is
+suitable for parallel processing. Additionally, data mining is usually performed on
+very large datasets, and Random Forest algorithm can work well on datasets with
+large number of predictors. As mentioned earlier, each parallel implementation of
+Random Forest is specific to some platform or language. Thus, there is scope for
+researching generalized parallel algorithm for Random Forest classifier.
+32
+
+Effective Learning and Classification using Random Forest Algorithm
+Theoretical and empirical results have proved that beyond a certain number,
+increasing the number of trees in a Random Forest does not yield better accuracy.
+Earlier research work in this direction are based on static approach, That is, the
+proposed algorithms first build a forest to its full extent and then shrink / prune it by
+deleting some of the trees which are not contributing towards better accuracy. This
+approach is not cost effective from the viewpoint of time and memory. Also, it only
+reduces the classification time and not the learning time. Hence there is scope for
+researching dynamic techniques to prune the forest size on the fly. Also, there is
+scope for researching to find an optimal subset of a Random Forest which provides
+the same accuracy as that of the original forest, because this is still an open research
+problem.
+c) Data-specific improvement based research
+When dealing with classification of imbalanced data, almost all classifiers have a
+tendency to ignore minority classes. As many real life applications deal with
+imbalanced data, (such as Fraud detection, Network intrusion, rare disease diagnostic,
+etc) classifiers for imbalanced data are in demand. Earlier results have shown that
+Random Forest classifiers with suitable modification give better results over other
+classifiers for imbalanced data sets. Hence, there is scope for researching new
+Random Forest algorithms for better classification of imbalanced data.
+As per Breiman [18], Random Forest classifiers can handle thousands of input
+variables without variable deletion. In case of applications where nature of data is
+such that the number of samples available is less than the number of predictors,
+i.e. n << p, Random Forest classifiers can work very well. Hence, there is scope for
+researching new Random forest classifiers for such applications.
+d) Stream/Online data based research
+Stream data is continuous and endless. Classification of such data is a challenge
+for machine learning community. Hence, there is scope for researching new Random
+Forest classifiers for classifying stream data. Such research could focus on using
+different attribute split measures, combining functions, pruning of forest based on tree
+33
+
+Effective Learning and Classification using Random Forest Algorithm
+performance, proper handling of concept drifts, and using parallel algorithms for
+Random Forest classifiers for stream data are.
+e) Na ve approach based research
+Random Forests classifiers that use Semi Supervised Learning (SSL) approach are
+useful for both types of applications that deal with either offline or online / stream
+data. With SSL approach, it is possible to construct a classifier using a combination of
+labeled and unlabeled data. Especially with stream data, where decision tree
+construction is based on Hoeffiding bound statistics, the number of data samples
+needed at each node for splitting is huge, and in this case SSL approach can be
+effective. Hence, there is scope for researching new Random Forest classifiers that
+use SSL approach.
+2.3 Summary on Theoretical Foundations and Literature Survey
+In this chapter, we presented the foundations for our research work. We elaborated
+machine learning process, working of ensembles, and bagging process, which are
+fundamentals of Random Forest algorithm. We also explained the working of Random
+Forest classifier.
+In the literature survey, we first described earlier work done related to the Random
+Forest classifier. Based on the improvements carried out, we then presented taxonomy of
+Random Forest classifiers. Additionally, we prepared a comparison chart in which
+research work related to Random Forest classifiers is compared on the basis of various
+parameters. At the end, we presented few research directions in this area.
+34
+
+Effective Learning and Classification using Random Forest Algorithm
+35
+
+Effective Learning and Classification using Random Forest Algorithm
+36

@@ -1,0 +1,1078 @@
+CHAPTER II
+STUDY AND ANALYSIS ON INTRA FRAME CODING SCHEMES IN
+DIGITAL VIDEO - LITERATURE SURVEY
+2.1 Introduction
+This chapter discusses the study and analysis conducted during this research
+on Intra Frame Coding Schemes[36-39, 48,52,54,57] in Digital video, particularly the
+H.264/AVC-INTRA techniques. The intraframe coding effeciency depends on the
+color and domain spaces, transform coding, prediction techniques, Block type
+selection, Mode selection and encoding techniques[59, 60]. A close look at the state
+of art lossless and lossy intra frame coding algorithms and their limitations are given
+here. This process enabled the researcher to understand the notable research
+contributions in the area of H.264/AVC-INTRA, locate some crucial limitations of
+these notable research contributions, identify potential developmental research
+requirements to address these crucial limitations and develop a family of new
+compression schemes for the identified developmental research requirements suitable
+for video image processing applications as a by product of this research process. This
+chapter mainly concentrates on the discussions of first two issues stated above while
+the rest are discussed in the next two chapters.
+Notable research contributions on Intra Frame/Still Image Coding Schemes in
+digital video can be classified into two major categories namely "Lossless Intraframe
+coding" and "Lossy Intraframe coding". Under the category Lossless Intraframe
+Coding, there are two sub categories based on Prediction coding and Transform
+coding. The category Lossy Intraframe coding can be categorized in to two based on
+down sampling and quantization.
+28
+
+The next two subsections 2.2 and 2.3 discuss some state of art compression in
+lossless mode for intra frame[48] of video files. Mostly lossless compression methods
+utilize prediction technique for compression. Recently, many researchers are involved
+in the area of context based prediction.
+2.2 Prediction based Lossless coding
+The milestone research contributions on prediction based lossless coding are
+listed first. In 1993, P.G. Howard and J.S. Vitter [11] introduced a new lossless
+coding called Fast and Efficient Lossless Image Compression System (FELICS). In
+1997, X. Wu and N. D. Memon [8] introduced Context-based, Adaptive, Lossless
+Image Coding (CALIC). In 1998, M. J.Weinberger, G. Seroussi, and G. Sapiro[6],
+introduced a LOw Complexity, context-based LOssless image Compression
+algorithm (LOCO-I). In 2001, B. Meyer and P.E. Tischer [10] proposed a new
+lossless compression algorithm called Grey Level Image Compression by Adaptive
+Weighted Least Squares (GLICBAWLS). In 2006, Yung-Lyul Lee, Ki-Hun Han, and
+Gary J. Sullivan [16], proposed an Improved Lossless Intra Coding for H.264/MPEG-
+4 AVC. In 2007, Yin-Tsung Hwang, Cheng-Chen Lin, Kuan-Hsun Tseng, Yi-Chen
+Chang [18], proposed a Scalable Lossless Video Coding Based on Adaptive Motion
+Compensated Temporal Filtering.
+2.2.1 FELICS
+P.G. Howard and J.S. Vitter [11] introduced a new lossless coding called Fast
+and Efficient Lossless Image Compression System - FELICS. FELICS had
+compression performance comparable with JPEG lossless mode and it was five times
+faster than the standard compression methods. This method uses only two neighbor
+pixels a, b to estimate a context modeling for the current pixel x. FELICS used the
+29
+
+pixel values a and b used to define the three variables L, H and A as given in
+Equation 2-1
+L = min{a, b}
+H = max{a,b} (2-1)
+A = H-L
+The main idea was to use one bit to indicate if the current pixel is in the range
+from L to H, and if not, one additional bit was used to indicate if it was bellow or
+above the range, and then few bits were used (which depended on the difference
+between current value and the predicted value) to specify the exact value using a
+simple prefix coder.
+Encoding-Algorithm(FELICS)
+SI: Read the image and execute S2 through S4 until the end of the image
+52. Select the pixel P and find its two nearest neighbors Ni and N2.
+53. Compute L = min {Ni, N2}, H = max {Ni, N2}, and A = H - L.
+54. (a) If L < P < H, it uses one bit to encode IN-RANGE; then it uses an
+adjusted binary code to encode P - L in [0, A].
+(b) if P < L, it uses one bit to encode OUT-OF-RANGE, and one bit to
+encode BELOW-RANGE. Then it uses a Golomb-Rice code to encode the
+non-negative integer L - P - 1.
+(c) if P > H, it uses one bit to encode OUT-OF-RANGE, and one bit to
+encode ABOVE-RANGE. Then it uses a Golomb-Rice code to encode the
+non-negative integer P - H - 1.
+S5End
+The decoding algorithm involves simply reversing step 4, decoding the in-
+range/out of- range and above-range/below-range decisions, branching accordingly,
+and adjusting the decoded numbers to obtain the value of P. FELICS had
+compression performance comparable with JPEG lossless mode and it was five times
+faster than the standard compression methods. It was very simple for hardware
+implementation due to its minimal complexity.
+30
+
+However, as FELICS used only two adjacent pixel value for predicting the
+current pixel, the accuracy in prediction decreases rapidly which in turn increases the
+predicted residual value. Even a small increase in compression rate results in a high
+increase in time complexity.
+2.2.2 LOCO-I
+M. J. Weinberger et. al., proposed a new context based prediction method
+LOw Complexity LOssless Compression (LOCO-I)[5]. Joint Photographic
+Engineering Group lossless mode (JPEG-LS) was developed as a modified version of
+the JPEG baseline lossy mode, with prediction LOCO-I which makes it faster and
+quite efficient. The best tradeoff between compression results and computational cost
+was achieved by LOCO-I and consequently, it was standardized into JPEG-LS [6].
+In LOCO-I, an image is predicted by adaptive predictor (Mean Square Error
+based) having a very low computational cost and good efficiency.
+D A B
+C X
+Figure 2.1 Prediction Model in LOCO-I
+It uses the Median Edge Detector (MED) which is defined in Equation 2-2
+min( A, C) if D > max( A,C)
+(2-2)
+x = <m ax(A,C) if D < min( A,C)
+A + C - D Otherewise
+The first two cases of the MED predictor are useful to detect the presence of
+cardinal edges. If no edges are detected, the prediction would be the current value of
+'x' if the current pixel belongs to the "plane" defined by the three neighboring
+samples A, C, and D. The prediction errors are then coded using a context-based
+Golomb-Rice coder. The contexts are calculated as functions of four neighborhood
+31
+
+pixels, three of them are A, C and D used for the prediction, the fourth is called B and
+it is in the position (x+1, y-T). From these pixels the following three gradients are
+calculated using the Equation 2-3.
+g =C-D (2-3)
+2
+=D-A
+gi
+These gradients give the activity level (lower or higher prediction error)
+surrounding the predicted sample. A non-uniform quantization is applied to the
+gradients gl, g2 and g3. The number of quantization levels could be adaptively
+optimized. For the low complexity standard, the number of quantization level was
+fixed as "nine" which generates 9 = 729 contexts. The number of context is reduced
+from 729 to 365 by taking into account the symmetry of the three gradients, which
+decreases the memory requirement. Given the coding context, the prediction error is
+corrected using a bias cancellation as given in the algorithm below in order to center
+the error distribution on the zero value, and then the Golomb-Rice coder is applied.
+BIAS Computation Algorithm
+Begin
+B=B + G; /*accumulate prediction residual*/
+N=N+1; /*update occurrence counter */
+If (B<-N){ /*update correction value and shift statistics*/
+C=C-1;B=B+N;
+If(B<-N) B=-N+l; }
+Elseif(B>0){
+C=C+1;B=B-N;
+If (B>0) B=0; }
+End
+All these steps are used for the "regular" mode of the LOCO-I Encoder shown
+in Figure 2.2. However, a "run" mode was inserted to avoid the inefficiency of the
+Golomb-Rice coder in case of very low entropy distributions, where it presents the
+fundamental limitation of producing at least one code bit per encoding.
+32
+
+Context
+Prediction
+Image Samples errors Context Colomb
+ H modeler coder
+Pred. errors
+Code Spec
+Predicted
+value
+Gradients Fixed
+Predictor
+0-
+Predictor
+Flat Adaptive
+Region Correction
+Compressed
+Regular stream
+Regular
+Run length
+Code Spec
+Run
+Run
+Run
+Run
+Coder
+Counter
+Image Samples
+Modeler Coder
+Figure 2.2 Block Diagram of LOCO-I Encoder
+The "run" mode is selected whenever the zero-context is met, precisely when
+gl, g2 and g3 are all equal to zero. In this situation a run of the symbol 'a' is
+expected. The "run" mode is interrupted in two ways:
+1. The encoder meets a pixel having value different to a: in this case an
+elementary Golomb-Rice code is used to code the run length and the pixel
+which broke the "run" mode is coded in the "regular" mode;
+2. The end of the row is reached: in this case, the coder switches to the
+"regular" mode only coding the run length.
+33
+
+LOCO-I attains compression ratios superior to those obtained with state-of-
+the-art schemes based on arithmetic coding. Moreover, it is within a few percentage
+points of the best available compression ratios, at a much lower complexity level.
+However, Study of CALIC reveals that it is more complex and needs
+additional resources, which was addressed to some degree by a new Context-Based
+Adaptive Lossless Image Compression (CALIC) developed by X. Wu and Menon
+discussed in the next paragraph.
+2.2.3 CALIC
+X. Wu and Menon developed a new Context-Based Adaptive Lossless Image
+Compression (CALIC) [7-9]. CALIC is based upon an adaptive predictor followed by
+a context based arithmetic coder as shown in Figure 2.3.
+Yes
+i'
+/S Binary
+Context
+Quantization Ternary Entropy Coder
+Image
+values i v
+No
+Context Formation
+Conditional
+Gradient-
+Adjustment k i Probability
+Estimation
+Prediction
+Two-line buffer
+Pr
+value
+i '
+' i r
+tr >-
+Coding Histogram
+J* Error Modeling
+Sharpening
+i i
+Corrected
+Predicted
+Value
+i '
+*v_
+Corn ;ct ed Predicti on en or Code stream
+Figure 2.3 Block Diagram of CALIC Encoder
+34
+
+CAL1C predict the pixel values using a Gradient Adjusted Predictor (GAP),
+which adapts itself with respect to the intensity gradients near the predicted pixels.
+The context of prediction is shown in Figure 2.4
+NN NNE
+N NE
+NW
+WW W
+J
+Figure 2.4 Context Model
+GAP calculates two gradient intensity functions at current pixels 'x" (I[i,j]) as
+defined in Equation 2-4.
+"A *w *ww ~*~ *n *nw "*" *n * ne
+(2-4)
+^v w nw n nn ne nne
+GAP also estimates the presence of possible edges using their value. If the
+difference between the two gradients is too high then the predictor estimates the
+current pixel value along the direction of the low value gradient. Otherwise, the
+difference between the gradient is taken into account to correct the prediction.
+The pseudo-code [4-6] is given below:
+if(d -d >80) I[i,j]=I //Sharp Horizontal edge
+v h w
+else if (dv-dh <-80) I[i,j]=I //Sharp Vertical Edge
+else {
+35
+
+hj}=d +In)/2 + (Ine-In )/4
+W W
+A A
+if(d -dh >32) I[i,j] =(I[i,j] +I ))/2 //Horizontal edge
+v W
+A A
+else if(d -d <8) I[i,j] = (3I[i,j]+I )/4 // Weak Horizontal Edge
+v h w)
+else if(d -d <-32 ) I[i,j] = (I[i,j] +I >)/4 // Vertical Edge
+v h n
+else if (d -dh > -8 )
+v
+I[i, j] = (3I[i, j] +I )/4 // Weak Vertical Edge
+n)
+}
+The edges are classified as "sharp", "normal", or "weak" and the prediction
+value is corrected using this evaluation. After the prediction step, CALIC performs a
+context coding modeling the prediction error using the activity parameter defined in
+Equation 2-5.
+A = ad + /M + ye (2-5)
+h v w
+where dh and d are the gradients calculated for the prediction and e is the prediction
+v w
+error of the previous coded pixel (using the raster-scan order).
+The values of a and P were selected as 1 and y as 2. CALIC form a vector
+[N, W, NW, NE, NN, WW, 2N-NN, 2W-WW] then this vector component compare
+A
+with the prediction valueI[i,j]. If the value of the component of vector is less than
+the prediction, replace the component with a '1', otherwise a '0' giving a 8-bit
+binary vector. The 8-bit binary vector produces 256 possible contexts, but CALIC
+uses only 144 contexts. CALIC uses four energy contexts by uniformly quantizing A
+and combines them with 144 texture contexts modeled on the six neighborhood pixels
+used in the prediction. Therefore, the total number of contexts in error modeling is
+4*144=576 [7]. The compression results of CALIC overcome the results obtained
+using LOCO-I, with a gain roughly equal to 0.1 bit per pixel. However, comparing the
+computational cost of LOCO-I and CALIC, it is observe that LOCO-I for each
+36
+
+prediction performs two checks and performs two additions only if no edges are
+detected. The context modeling requires the computation of three gradients, but one
+computation could be saved considering that the gradient gi of the current pixels will
+become the gradient g2 of the next one. At the end, the Golomb-Rice coder requires
+only three counters for each context two to compute the k parameter for the unary
+representation of prediction error, and the other counter for the bias cancellation
+applied for each context.
+On the other hand, CALIC requires the computation of two gradients to
+calculate approximately the presence of "sharp", "normal", or "weak" edges, and then
+performs the prediction also using multiplications, considering that the divisions are
+implemented as bit-shifts. CALIC is more complex and does require more resources,
+although the increase in memory and computation resources is modest [7]. Study of
+CALIC implies that it is more complex and needs additional resources, and it is
+imperative to develop a simple prediction technique.
+Furthermore, it is noticed about the necessity to develop two variants of the
+standard: one studying the best low complexity coder (LOCO-I), and the other one
+aiming the best compression ratio (CALIC).
+2.2.4 GLICBAWLS
+B. Meyer and P.E. Tischer proposed a new lossless compression algorithm
+called Grey Level Image Compression By Adaptive Weighted Least Squares
+(GLICBAWLS) [10]. This algorithm is based upon the optimal prediction theory, and
+the calculation of weighted least squares predictors.
+37
+
+Image values
+Zero
+prob
+predictio
+n error
++
+Zero Binary
+probability
+<r> Arithmetic
+estimate
+Image Coder Code
+predicted
+values stream
+values
+Prediction error
+variance
+Variance estimate
+Figure 2.5 Block Diagram of GLICBAWLS Encoder
+The image values are predicted using a one-step linear predictor Equation 2-6
+x(t) = Y,<ZjX(t-j)
+(2-6)
+y=i
+where x(t) is the current pixel, x(t) is its predicted value, and x(t - j) are the raster
+scan connected pixels having Manhattan distance of three or less to the current one
+and a j 's are the "optimal" prediction coefficients. They are estimated for each pixel
+approximating the autocorrelation matrix using the covariance method, that is, the
+autocorrelation matrix is estimated using all the pixels previously coded as given in
+Figure 2.5. In this method an efficient way to update the autocorrelation matrix is
+used, which increases the computational problem. This high computational problem
+becomes a high memory requirement problem. However, considering the new
+technologies, high memory requirement is not a significant problem, even when High
+Definition (HD) resolution images are coded.
+38
+
+The prediction error distribution is modeled using a modified t-Student
+distribution, centered on the predicted pixel valued. The variance of this
+distribution is calculated considering a weighted sum of the previous prediction
+errors.
+The coding results of this algorithm overcome both LOCO-I and CALIC
+algorithms, but its complexity is extremely higher with respect to the other two
+coders.
+2.2.5 H.264 /AVC (Advanced Video Coding)-Lossless
+The H.264 /AVC is the video standardization project of the ITU-T Video
+Coding Experts Group (VCEG) and the ISO/IEC Moving Picture Experts Group
+(MPEG) [15,16]. It has achieved a significant improvement in the rate-distortion
+efficiency, a factor of two in bit rate savings when compared with existing standards
+(MPEG-2 Video).
+A picture is partition into fixed size Macroblocks that each covers a
+rectangular picture area 16x16 sample of the luma components and 8x8 samples of
+each of the two chromo components. All luma and chromo samples of a macroblock
+are either spatially or temporally predicted, and resulting prediction residual is
+encoded using transform coding. For transform coding purposes, each color
+component of the prediction residual signal is sub divided into smaller 4x4
+microblock. Each microblock is transformed using an integer transform, and the
+transform coefficient is quantized and encoded using entropy coding methods. The
+basic H.264/AVC coding structure for a macroblock is shown in Figure 2.6.
+39
+
+Input video
+signal
+Control data
+
+Quant. Transf. coefficients \
+9 
+Scaling&inv
+Split into Transform
+macroblocks
+16x16 pixels
+Deblocking
+filter
+Intra/inter
+MB select Motion data
+Motion
+compensation! L
+Output
+video
+signal
+Motion
+estimation
+Figure 2.6 Basic H.264/AVC Coding Structure
+The H.264 lossless intra coding process is performed by using the spatial
+prediction method and followed by entropy coding of the difference block obtained
+from prediction.
+2.2.5.1 Improved Lossless Intra Coding for H.264/MPEG-4 AVC
+Yung-Lyul Lee, Ki-Hun Han, and Gary J. Sullivan [16] proposed a new
+lossless intra coding method based on sample-by-sample differential pulse code
+modulation (DPCM) is presented as an enhancement of the H.264/MPEG-4 AVC
+standard. The H.264/AVC design[40-41, 46-50] includes a multidirectional spatial
+prediction method to reduce spatial redundancy by using neighboring samples as a
+prediction for the samples in a block of data to be encoded.
+40
+
+In H.264/AVC, since the 4x 4 integer DCT and quantization cause data loss
+due to rounding or shifting operations, the transform and quantization processes are
+skipped, in order to achieve lossless compression. The method [16] improves the
+coding efficiency in intraframe lossless coding, which employs both DPCM and its
+residual transform; the coding efficiency can be enhanced, as compared with block-
+based prediction.
+u u
+Lo L, L U L L L
+2 5 6 7
+Qo Po Pi P 2 P3
+Qi P 4 P 5 P 6 P7
+Qi Pg P9 P10 Pll
+Q3 P12 P,3 P.4 P.5
+Figure 2.7 Block Diagram of 4x4 Microblock and Boundary samples -Intra
+Prediction
+In the horizontal prediction (mode 1), the residuals Ro, Ri, R2 and R3 are
+calculated for the first row of a 4 x 4 block (see Figure 2-7) by using DPCM as
+follows:
+^0 = ^0 ~" Qo
+* > = * -* .
+(27)
+The Sender encodes these residual and send to the receiver. The receiver
+decodes the encoded signal and then recalculates the pixel values as defined in
+Equation 2-8
+41
+
+P =R +Q
+0 0 0
+(2-8)
+P =R +R R +Q
+2 0 ]+ 2 0
+P =R +R R +R Q
+3 0 l+ 2 i+ 0
+The Matrix representation defined in Equation 2-9
+Y l 0 0 o"X "
+>o~
+1 l 1 0 0
+*.
++ (2-9)
+p 2 = Qo l l 1 1 0 R 2
+A_ l l 1 1 1_A .
+Experiments show that the new lossless intra coding method reduces the bit
+rate by approximately 12% in comparison with the lossless intra coding method
+previously included in the H.264/AVC standard. It does not have a major complexity
+penalty, despite its apparent pipeline dependencies. In the decoder side, there is a
+substantial increase in processing complexity. This algorithm uses only four modes 1,
+2, 3, and 4 instead of 9 prediction modes as in H.264/AVC, which increases the time
+to predict the pixel values of a block. The substantial prediction time is a matter of
+concern in this algorithm.
+2.2.6 A Scalable Lossless Video Coding Based On Adaptive Motion Compensated
+Temporal Filtering.
+Yin-Tsung Hwang et.al [18] proposed a lossless video coding system with
+temporal scalability support for preview purpose. The backbone of the compression
+consists of an adaptive Motion Compensated Temporal Filtering (MCTF) scheme and
+a spatial lossless predictive coding scheme. Adaptive MCTF scheme is used for inter-
+frame mode which is not dealt here. For intra-frame mode spatial prediction is
+employed. In this prediction method the context based prediction scheme of JPEG-LS
+is altered to enhance the capability of edge detection. The context used for prediction
+is given in Figure 2.8
+42
+
+NW N
+W y
+Figure 2.8 Context windows for intra-prediction
+The prediction algorithm is as follows
+VDiff = abs (W-NW); //vertical difference
+HDiff = abs(N-NW); //horizontal difference
+Diff=V_Diff-H_Diff;
+If (NW > max(W,N)) y = min(W,N)
+Else if (NW < min(W,N)) y = max(W,N)
+Else { n = (W+N)/2;
+If(Diff>Tl)y = (3.y+W)/4;
+Elseif(Diff<-Tl)y = (3.y + N)/4; }
+It was seen that the predictions of the proposed scheme can follow the correct
+pixel values better than the JPEG-LS scheme in certain pixel locations. In this
+approach the edges are considered but they are not classified, since classification can
+again increase the compression ratio.
+2.3 Transform based Lossless coding
+The research contribution on transform based lossless coding is listed in this
+subsection. A DCT-based lossless video coding scheme that has compatibility with
+MPEG-2 was proposed in the year 1998 by R. Oami and M. Ohta [21, 22]. In 2004,
+Yun Gong, Sasidhar Pullalarevu, and Sohail Sheikh [17] introduced a Wavelet-Based
+Lossless Video Coding Scheme. In 2005, Seishi Takamura and Yoshiyuki Yashima
+[20] proposed H.264-Based Lossless Video Coding Using Adaptive Transforms.
+43
+
+2.3.1 DCT-based lossless video coding
+R.Oami and M Ohta [21, 22] proposed a lossless, highly efficient DCT-based
+coding. In it, the DCT is approximated by an integer matrix transform as given below:
+Ordinary DCT based coding for the input vector xo and xi in the two
+dimensional case is given in Equation 2-7
+y /4i / 4i Xn
+0 (2-7)
+cos-% cos In/
+The DCT is approximated in the form of an integer-matrix transform by
+magnifying each row vector of the DCT matrix and rounding it off. The two-point
+DCT in Equation 2-7 can be approximated by an integer-matrix transform as shown in
+Equation 2-8.
+VI h" l 11 "1 Vx~
+^0 0
+= (2-8)
+-V 1 -1
+Efficient lossless quantization is applied by applying the local quantization
+rule to the remainders ro and ri that are obtained when yo and yi are divided by do and
+di as shown in Equation 2-9.
+Y =a Ro+qo (ro, n)
+QO 0
+Yq^Rj+q, (r , r,) (2-9)
+0
+where integer ao and ai are the quotients obtained when yo and yi are
+divided by do and dj, and integers Ro and R\ indicate the range sizes of qo and qi. The
+value of qo and qi are obtained by mapping with a look-up table that contains the
+correspondences between (XQ,XI) and (qo,qi) as shown in the Table 2-1.
+44
+
+Table 2.1 Look-Up Table
+xo(r 0 ) xi (n) qo qi
+0 0 0 0
+0 2 0 I
+1 1 1 0
+1 3 0 2
+2 0 1 -1
+2 2 1 1
+3 1 2 0
+3 3 2 2
+Average compression ratios is calculated in terms of entropy both for this
+lossless DCT-based algorithm and for ordinary DCT combined with quantization fine
+enough to achieve lossless coding. This proposed method outperforms ordinary DCT-
+based coding by about 20% in terms of compression ratio. The quantization values
+generated by this proposed method do not exceed the allowable range, though the bit
+rate does exceed the H.262/MPEG-2 restriction.
+2.3.2 Wavelet-Based Lossless Video Coding
+Yun Gong et. al.[17], proposed a new wavelet-based lossless video coding
+scheme that switches between two operations based on the different amount of motion
+activities between two consecutive frames. For low motion frames, .differential
+coding of wavelet coefficients[43, 45] without motion compensation in spatial
+domain is applied. For frames with more moving areas, motion compensation in
+spatial domain is first performed, and wavelet coefficients of residuals are then
+entropy coded. In this method for the intra frames 5/3 integer wavelet transform is
+applied up to the third level as given in Equation 2-10
+45
+
+ro n m 11 r X[2n] + X[2n + 2] n
+y[2n + 1] = x[2n + 1] - [ -]
+Forward :
+. . . y[2n -1] + y[2n +1] 1
+ro r r
+y[2nl = x[2n] + [ + 1
+4 2
+, y[2n -1] + y[2n +1] 1
+ni ro r
+x[2nl = y[2nl - [ - + 1
+Inverse
+2 2J (2-10)
+~ , -, , n x[2n] + x[2n + 2]
+x[r2n + 1] = y[r2n + 1] + [r - n]
+The coefficients are then lossless coded by using adaptive arithmetic coders
+and Golomb coders for different subbands.
+The proposed method improves the compression ratio significantly over
+JPEG-LS, especially for video sequences that have less motion. However, this
+algorithm does not support high motion video sequences.
+2.3.3 H.264 /AVC - Lossless Video Coding Using Adaptive Transforms
+Most of algorithm in H.264 standard is transform based lossy coding. Only a
+few works involve in lossless coding in H.264. Seishi Takamura and Yoshiyuki
+Yashima [20] proposed a H.264-Based Lossless Video Coding Using Adaptive
+transforms used a reversible video coding method that combines adaptive
+transform[53] with H.264 tools. The following autoregressive transform is defined in
+Equation 2-11:
+Xo = x
+0
+X,=x,-R(^xo) (2-11)
+X = x -R(^x,)
+2 2
+X =x -R(4: X])
+3 3
+where C, is a constant and R(x) is the round of value. As block boundaries
+usually have signal discontinuity, this algorithm did not use inter-block prediction.
+The block diagram is shown in Figure 2.9.
+46
+
+xo 1 1 1 1 -> Xo
+1 -1 1 -1
+X3 X,
+1 1 2 1 - x,
+Xl
+1 -1 1 -2
+X2 -> x
+3
+Figure 2.9 Block Diagram of Integer Transform- H.264
+The transform matrix defined in Equation 2-12.
+10 0 0^
+- 1 0 0
+D4 = (2-12)
+0 - ^ 10
+o o -4" i
+As determinant (D4) = 1, the signal is not expanded at all after the transform.
+The calculation cost for this transform is so small hence quantization can not be
+applied. This transform is used in both horizontal and vertical directions. The
+horizontal and vertical values of C, do not need to be the same. The matrix D4 is not
+orthogonal; however it works better than other orthogonal transforms. The parameter
+C, is to maximize the average compression ratio. This algorithm works well when C,
+= 0.7 for I-frame and C, = 0.4 for P and B frames.
+The optimal value of 4" (in terms of energy compaction) in Equation 2-12 is
+given as the correlation coefficient value among residual signals x of the current
+block. This exact value cannot be known until the decoding is finished. Sending a as
+47
+
+side information for each 4x4 block may greatly increase the bit-rate. However, this
+algorithm estimates a from adjacent correlation values, if the horizontal correlation
+seems stronger than the vertical correlation then the left adjacent correlation value is
+taken as C, , and vice versa. If little correlation among adjacent blocks is observed, a
+default value is used. The estimation method is as follows:
+\)hdif = NW N NW N
+PH -PH + Pv ~ Pv
+OA J-f ~NW W\ . NW W
+Pv - Pv
+2)vdif = p -p \ +
+H H
+3)if(hdif < 0.6 * vdif)then II horizontalCorrelation
+4)a = 0Ap% +0.3/?^ + 0.1p +0.2a
+H 0
+5)a =0Apy +03py +0Ap^ +0.2a
+v 0
+6)elseif(vdif < 0.6 * hdif)then II vertocalCorrelation
+l)a =0.3/9^+0.4/?^ +0.1/?^ +0.2a
+H 0
+8)a =0.3p^ +0Ap? +0Ap?lv +0.2a
+K 0
+9)else II littlecorrelation
+\ )a = a = a
+H v 0
+where p means the correlation coefficient value of the corresponding block,
+superscript N denotes north block, W west, NW northwest, subscript H denotes
+horizontal, and V vertical direction.
+For B and P frames, this method offered the best performance with 0.3 to
+6.2% gain over FRExt. This method requires minimal modification to H.264 software
+and provides better performance than other existing methods. Experimental results
+show that for Intraframe picture coding, the proposed method performed slightly
+worse (2.0% lower compression ratio on average) than Motion JPEG 2000 while
+outperforming the new H.264 FRExt standard (9.4 to 14%).
+48
+
+2.4 Down Sampling based Lossy coding
+The research contribution on down sampling based lossy coding is listed in
+this Subsection. In 1993, B. Zeng and A. N. Venetsanopoulos [25] first introduced
+down sampling in his paper 'A JPEG-based interpolative image coding scheme'. In
+2003 A. M. Bruckstein, M. Elad, and R. Kimmel [24], proposed Down-scaling for
+better transform compression. In Feb. 2006 Kai-Tat Fung and Wan-chi Siu [32]
+proposed DCT-Based Video Downscaling Transcoder Using Split and Merge
+Technique. An Adaptive Down sampling to Improve Image Compression at Low Bit
+Rates was proposed by Weisi Lin and Li Dong [23] in the year 2006.
+2.4.1 Down sampling based Compression
+Coding at low bit rates for video is required for high speed applications such
+as internet and mobile phone. At low bit rate coding, the quality of picture is degraded
+due to larger quantization step sizes. It is well known that high spatial correlation
+exists among neighboring pixels in a natural image; in fact, most images are obtained
+via interpolation from sparse pixel data yielded by a single-sensor camera. Therefore,
+some of the pixels in an image may be omitted (i.e., the image is downsampled)
+before compression and the follow-on storage/transmission, and at the decoding end
+they can be restored from the available data using better interpolation/extrapolation
+methods.
+In 1993, B. Zeng and A. N. Venetsanopoulos [25] proposed a method "A
+JPEG-based interpolative image coding scheme" in which down sampling is first
+introduced. In that algorithm, the intra frame is down sampled by a 2x2 average
+operator before JPEG compression and used a replication filter with a 5x5 Gaussian
+filter[91] to restore the whole image at decompression.
+>
+49
+
+2.4.2 Down-scaling for better transforms compression
+In 2003, Alfred M. Bruckstein et al. [24] presented a method of down-scaling
+for better transform compression in which they used the following steps.
+1) Deriving the expected compression-decompression mean-square-error
+for a general image representation. Slicing of the image domain into by
+blocks is assumed.
+2) The coding is done in the transform domain using an ortho-normal basis,
+to derive to error induced due to truncation only.
+3) Calculating to account for quantization error of the non-truncated
+coefficients.
+4) Transform the image to the DCT domain.
+5) An approximation introduced for the quantization error, as a function of
+the allocated bits.
+6) Several possible bit-allocation policies explored and introduce the
+overall bit-budget as a parameter in the model.
+By the introduction of a simple multiscale feature into the JPEG standard in
+the algorithm, compression ratio is increased. Down-sampling an image to a low
+resolution, then using JPEG at the lower resolution, and subsequently interpolating
+the result to the original resolution improved the overall PSNR performance of the
+compression process. The analytical model and a numerical analysis of the down-
+sampling, compression and up-sampling process, made explicit the possible
+quality/compression trade-offs.
+50
+
+2.4.3 DCT-Based Video Downscaling Transcoder Using Split and Merge
+Technique
+In 2006, Kai Tat Fung and Wan Chi Siu [32] proposed a DCT based video
+downscaling Transcoder using split and merge technique. In this method, Transcoding
+the overlapping regions of motion compensation Macroblocks in the DCT [35]
+domain uses the split and merger technique. Adaptive Transcoding is used in the no
+overlapping regions of motion compensation boundary Macroblocks. Reconstructing
+of the new prediction errors is done with the architecture using adaptive re-encoding
+error control. Fast DCT based Transcoding [51,55,58,60,61,69] is done for motion
+compensation Macroblocks using significant coefficients. This DCT based video
+downscaling is shown in Figure 2.10.
+The complexity of algorithm is reduced by reusing the DCT coefficients for
+macro blocks coded with motion compensation to deactivate most of the complex
+modules of the transcoder and selective inverse transformation. The re-encoding
+errors are reduced by adaptively transcoding the non-overlapping regions in DCT
+domain. Research has shown that downsampling prior to encoding and upsampling
+after decoding can improve the quality of coded image at low bit rates in comparison
+with the standard JPEG method at a low bit rate. This method performs
+downsampling in a transcoder, mainly in the DCT domain, so the quality degradation
+arising from pixel domain transcoding is avoided. The adaptive feedback control
+scheme used in this algorithm reduces the complexity and avoids the unnecessary
+operations.
+51
+
+Input
+bitstream
+DCT -domain Q
+VLC" Q" SWi J^>~ downsampling
+A
+7
+o
+Motion VLC
+vector
+downscaling
+MVMD
+fast overlapping region Output
+transcoding
+Motion vector buffer
+FB1 resampling
+A sw Output
+3 2
+Approximating B ,
+0 bitstream
+ o P
+B,,B ,andB
+2 3
+A4
+-+Q
+overlapping region MVMD
+Selective
+transcoding
+DCT"1
+Shift operators boundary region
+transcoding
+To obtain the MVMD
+Bo1, B,1,
+B l,and B ',
+2 3
+Error compensation of
+To calculate
+boundary region
+e- the boundary
+region
+prediction
+error
+Motion
+Selective Motion Selective
+vectors
+vectors Q
+Motion
+Selective vectors Selective Motion
+DCT1 DCT vectors
+MC
+
+Figure 2.10 DCT based video downscaling transcoder
+52
+
+2.4.4 An Adaptive Down sampling to Improve Image Compression at Low Bit
+Rates
+In 2006, Weisi Lin and Li Dong [23] proposed a scheme, in which, the
+downsampling ratio is preset by users; the critical bit rate is low and image dependent,
+and an encoding process has to be switched between a downsampling scheme and the
+traditional scheme, in a variable bit-rate (VBR) application for different images, if
+good coding quality is sought. In low bit-rate coding, whether and how to
+downsample an image should be determined by the contents of visual signal itself, so
+that the scarce bits can be used to achieve the best coding quality. The new strategy is
+proposed to adaptively decide the appropriate downsampling ratio/direction and
+quantization step for encoding every macroblock in an image, based upon the local
+visual significance of the signal. If possible, down-sampling should be avoided along
+the direction of high spatial variations, which signal the existence of edges and other
+image features with great impact on perceptual visual quality. As expected, this
+scheme is capable of outperforming the existing down-sampling methods, in terms of
+coding quality and the critical bit rate. Furthermore, the above mentioned coder
+switching becomes automatic and adaptive to the actual of the image under
+processing.
+In order to reduce coding and estimation distortion, the adaptive decision on
+down-sampling and quantization modes (QMs) has taken.
+The proposed algorithm follows the framework proposed by Weisi Lin and Li
+Dong [23]. The steps involved in the method are:
+1. Down sample the image using horizontal and vertical coefficients
+2. Determine DCT coefficients for each 8x8 block
+3. Quantize the DCT coefficients
+53
+
+4. For a 16x16 macroblock, determine the appropriate down sampling mode
+(DSM) using downsampling ratios and directions
+5. Repeat the steps 1 to 4 according to DSM
+6. Apply entropy coding
+This algorithm adaptively decides the appropriate down-sampling
+ratio/direction and quantization step for encoding every macroblock in an image,
+based upon the local visual significance of the signal. Also it outperforms the standard
+JPEG method in a much wider scope of bit rates and image quality. The edge detail
+on either horizontal or vertical direction is preserved and the other direction edge
+detail would lose due to the decision made on down sampling. The computational
+complexity of the algorithm is increased due to the additional overheads for
+representing the DSM and the QM.
+2.5 Quantization based Lossy coding
+The research contributions on quantization based lossy coding are presented
+here. The vector quantization is first introduced in the year 1980 by J. Linde, A. Buzo
+and R.M. Gray [26]. In 1982, J.H.Conway and N.J.A.Sloane[27,28] proposed a Fast
+Quantizing and decoding algorithms for lattice quantizers and codes. In 1999,
+Felicisimo Domingo and Caesar Saloma[29] proposed Image compression by vector
+quantization with non-iterative derivation of a codebook: applications to video and
+confocal images. In 2002, Zhu Li and Aggelos K. Katsaggelos[30] proposed A Color
+Vector Quantization based video coder. In 2006, K.Somasundaram, and
+S.Domnic[80] proposed Modified Vector Quantization Method for Image
+Compression.
+54
+
+2.5.1 Vector Quantization
+Vector quantization (VQ) [62-68] is a generalization of scalar quantization
+technique where the number of possible (pixel) values is reduced. Here the input data
+consists of M-dimensional vectors (eg. M-pixel blocks) instead of scalars(single pixel
+values). Thus with 8-bpp gray-scale images the number of different vectors (blocks) is
+256M. The input space, however, is not evenly occupied by these vectors. In fact,
+because of the high correlation between the neighboring pixel values, some input
+vectors are very common while others hardly ever appear in real images.
+Vector quantization partitions the input space into K non-overlapping regions
+so that the input space is completely covered. A representative (code vector) is then
+assigned to each cluster. Vector quantization maps each input vector to this code
+vector, which is the representative vector of the partition. Typically the space is
+partitioned so that each vector is mapped to its nearest codevector minimizing certain
+distortion function. The distortion is commonly the Euclidean distance between the
+two vectors using the Equation 2-13.
+J
+M
+X(X,-^)2 (2-13)
+where X and Y are two M-dimensional vectors. The codevector is commonly chosen
+as the centroid of the vectors in the partition defined in Equation 2-14.
+C = {c,c ,...,c ,)=(Y ,Y ,..X,) (2-14)
+l 2 nl ] 2
+th
+where X is the average value of the i component of the vectors belonging to
+l
+the partition. This selection minimizes the Euclidean distortion within the partition.
+The codebook of vector quantization consists of all the code words.
+55
+
+Vector quantization is applied in image compression by dividing the image
+into fixed sized blocks (vectors), typically 4x4, which are then replaced by the best
+match found from the codebook. The index of the codevector is then sent to the
+decoder by f log K~\ bits, see Figure 2.11.
+2
+Mapping
+1 3 \ vectors
+8 32 11
+Scalar in [1 ..M\ K-dimesional vector
+Figure 2.11 Basic structure of vector quantization.
+The first vector quantization algorithm has been proposed by J. Linde, A.
+Buzo and R.M. Gray (LBG) [26] in 1980 .Although this algorithm is able to provide a
+locally optimal codebook for a given image, it has two drawbacks: it is clear that for a
+large vector dimension N or for a high coding rate B, the Vector Quantization
+complexity grows exponentially because the codeword have to be chosen between 2
+possible vectors.
+2.5.2 A Color Vector Quantization based video coder
+In 2002, Zhu Li and Aggelos K. Katsaggelos [30] proposed a color vector
+quantization based video coder. In this, the proposed video coder is based on color
+vector quantization that exploits the temporal stationary nature of color distribution
+56
+
+among a group of pictures over a short period. Color vector quantization is applied
+first to reduce the RGB image sequence into a single channel color index image.
+Motion estimation and compression is then performed in the index space, instead of
+the separate YCbCr channels. The Moving Picture Vector Quantization (MPVQ)
+encoder and decoder are shown in Figure 2.12 and 2.13
+RGB VQ Index image
+i L
+^'
+1 ' i' Motion
+Change Code book Estimation
+detector
+Bit stream VLC
+*
+d 1
+Figure 2.12 MPVQ Encoder
+Bit stream VLD Index image
+'
+i
+i ' Motion
+Code book Compensation
+i '
+RGB image Look Up
+Figure 2.13 MPVQ Decoder
+57
+
+This algorithm is very simple because the typical requirements of
+JPEG/MPEG type of coders, color conversion and inverse DCT are avoided. There is
+no provision to retain the color details fully and this algorithm is not suitable for high
+end applications.
+2.5.3 Modified Vector Quantization
+K.Somasundaram, and S.Domnic [80] Proposed a Modified Vector
+Quantization Method for Image Compression. In this method, the index of the
+codeword of a block is encoded exploiting the degree of the similarity of the block
+with previously encoded upper or left blocks. When the degree of similarity of the
+current block with one of the two previously encoded blocks is high, the index of the
+codeword of the block is encoded using the index of the neighboring codeword, (i.e.)
+the codeword index of the current block and that of the neighboring blocks are same.
+If the degree of similarity of the block with the neighboring blocks is not high, the
+closest match codeword of the current block may be nearer to the codeword of the
+neighboring blocks.
+The search order (SO) is defined as the order in which the current index is
+compared with the previous indices shown in Figure 2.14.
+8 6 9 12
+7 3 2 4 10
+5 1
+Figure 2.14 Modified Search Order
+58
+
+The steps used for constructing residual codebook are given below.
+Stepl: An image to be compressed is decomposed into a set of non-
+overlapped image blocks of 4x4 pixels.
+Step 2: A codebook is generated for the image blocks using LBG algorithm.
+Step 3: Pick up the next codeword Y from the codebook C and find its all
+closest match less similarity image blocks(X) found out using
+Equation 2-15 from the given set of image blocks and construct
+residual codeword RY using the Equation 2-16.
+t
+where k denotes the number of elements in the codeword Y and the image block Xi
+t
+respectively and m denotes the number of less similarity image blocks that are closer
+to the codeword Y.
+t
+1 "' / \
+RY = 2Wn-Xn\>\Y -X \,...,\Y -X \) (2-15)
+T t2 n !k lk
+v = -1L(xj-y )2 (2-i6)
+J
+where k denotes the number of elements in the codeword Y and the image block Xi
+t
+respectively and m denotes the number of less similarity image blocks that are closer
+to the codeword Yt.
+1. An image to be compressed is decomposed into a set of non-
+overlapped image blocks of size 4x4 pixels.
+2. A codebook is generated for the image blocks using LBG algorithm.
+3. Construct a Residual Codebook for those image blocks (less similarity
+blocks) whose t] is greater than a.
+59
+
+4. Pick the next image block (current block) and find its closest match
+codeword in the codebook. Calculate mean square error 77 for the
+image block using Equation 2-15, and index of the codeword is
+encoded using VQ indices compression scheme.
+5. if (77 <a), the current block is encoded as "0".
+else
+the current block is encoded as "1" followed by interpolated residual
+sign bit plane is computed.
+6. Repeat the step 4 until no more blocks exist in the image.
+This method used a new code book called residual codebook. The indices of
+VQ are compressed by exploiting correlation among image blocks, which reduces the
+bit per index. A residual codebook similar to VQ codebook is generated that
+represents the distortion produced in VQ. Using this residual codebook the distortion
+in the reconstructed image is removed, thereby increasing the image quality.
+Experimental results on standard image Lena show that this scheme can give a
+reconstructed image with a PSNR value of 31.6 dB at 0.396 bits per pixel. This
+scheme is also faster than the existing VQ variants.
+However, the time complexity is high to estimate residual codebook
+generation and required more comparisons to take a decision for encoding.
+2.5.4 Compound Image Compression
+Alexandre Zaghetto and Ricardo L. de Queiroz [33] proposed a segmentation-
+driven adaptation strategy to change the H.264/AVC quantization parameter on a
+macroblock by macroblock basis, i.e., different quantization value fixed for different
+type of macroblock to keep the edge details of the text. They achieved a better text
+60
+
+sharpness and minimum visual loss on pictorial regions. This method used single
+coder instead of the multi-coder. This method highlights the fact that H.264/AVC-
+INTRA outperforms coders such as JPEG-2000 as a single coder for compound
+images.
+Selection algorithm
+1. A bitrate R is chosen.
+2. A bitrate variation 8 around R is set.
+r
+3. Among all possible (Q , Qiext) combinations, those which present
+p
+bitrates inside the interval R 5 are selected.
+r
+4. Among all selected combinations, the maximum PSNR value,
+PSNRmax, is determined.
+5. A PSNR variation 8 is set, and a minimum PSNR value
+q
+6. PSNR i = PSNR ax- Sq, is calculated.
+m m
+7. Among all selected (Q , QText) in step 3), those whose PSNR values are
+p
+greater than PSNR j are chosen as candidates.
+m n
+8. The candidate with the largest d = Q - Q xt (better quality for text
+p Te
+border regions) is picked.
+Since complexity is not an issue, as previously discussed, AVC-C computes
+PSNR and bit rate values for all (Q , Qiext) combinations per document, before
+p
+running the selection algorithm.
+The proposed AVC-C encodes text regions at higher quality and yields an
+overall higher quality to the image. Furthermore, the proposed AVC-C encoder is
+compatible with AVC-I decoder. However this algorithm considers only 4 classes of
+macro block, it may be increased to get better visual quality.
+61
+
+2.5.5 EFFICIENT COMPOUND IMAGE COMPRESSION
+Wenpeng Ding, Yan Lu and Feng Wu [34] proposed a new, Enable efficient
+compound image compression in H.264/AVC INTRA coding. In this algorithm, the
+text blocks are distinguished from the picture blocks and compressed with a new
+coding mode. In particular, the text blocks are represented by base colors and index
+map in spatial domain as shown in Figure 2.15. 
+Reconstructed
+Base Colprs
+Block
+Intra Frame Macro Block
+0 12 3 4
+Decompose Compose
+ +
+Index Map
+0 0 12 3 4 4 4
+00224444
+0 12 2 4 4 4 4
+02224444
+02224444
+12 2 2 4 4 4 4
+22224444
+22224444
+Figure 2.15. Text block composed of base colors and index map
+A color quantization algorithm optimized for compression is designed to
+generate this representation. As for the entropy coding of text blocks, a structure-
+aware context-based arithmetic coder is developed. The mode selection algorithm
+based on rate distortion optimization is used to select the text blocks along with
+H.264/AVC intra modes, which can adapt to the targeted bit-rate.
+Experimental results show that the proposed scheme can achieve 2.8dB gain
+on average and up to 7dB gain on luma component of test compound images
+compared with H.264/AVC intra coding[16]. The text part coded with this scheme is
+free from ringing artifacts which can always be observed in traditional coding
+methods. The color quantization can be replaced by block quantization in order to
+increase the visual perception.
+62
+
+2.6 Conclusions
+From the above study it is noticed that the limitations and difficulties found in
+the lossless compressions are:
+1. The Prediction Mode Selection complexity is more in most of the algorithms.
+2. Block wise prediction is not effective for some of the cases.
+3. Bit rate ratio can be improved further in most of the cases.
+4. The Hardware complexity is more in most of the algorithms which can be
+lessened.
+5. The time complexity can be reduced further.
+The summary of limitations and difficulties found in the lossy compressions are
+1. Most of the method does not concentrate on Video frames having high edge
+details
+2. There are more Blocking effect at the time of reconstruction
+3. Bit rate ratio can be improved further in most of the cases.
+4. Image Quality (PSNR value) can be improved in most of the cases.
+5. The Hardware and Time complexity and is more in most of the algorithms
+which can be lessened.
+Therefore, the agenda for this research is tailored around these ten open unsolved
+problems identified and analyzed during the literature survey under lossless and lossy
+intra-frame video compressions. The details of the formulation and execution of
+research works done under lossless and lossy intra frame coding are discussed in
+Chapter III in detailed manner. Under each of the lossy and lossless intra frame
+coding areas, a family of algorithmic solutions have been reported there which forms
+the core of this research work.
+63

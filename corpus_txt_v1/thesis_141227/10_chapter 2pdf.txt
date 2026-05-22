@@ -1,0 +1,388 @@
+20
+CHAPTER 2
+SERVICE ORIENTED DATA FEDERATION (SODF)
+2.1 INTRODUCTION AND BACKGROUND
+This Chapter proposes service oriented data federation. Data
+federation is implemented using service oriented principles (Erl 2005). The
+main objectives of data federation approach proposed in this Chapter are to
+improve the recall and reusability of the data federation systems. The recall is
+achieved, resolving all syntactical, interface and data model heterogeneities
+among various heterogeneous data sources. The later is achieved using
+service oriented computing principles.
+The primary reasons for an organization to undertake a service
+oriented data federation implementation as follows:
+(cid:120) To transform data into useful information
+(cid:120) To handle and manage data from a variety of structured and
+unstructured sources
+(cid:120) To ease access of data from heterogeneous data sources
+(cid:120) To provide real-time, unified view across multiple sources
+which makes data even more difficult to leverage consistently.
+
+21
+The key contributions of this chapter are as follows:
+(cid:120) The Service Oriented Data federation Approach (SODF) has
+been proposed and implemented.
+(cid:120) The virtual view among the local schemas has been created
+over SODF approach to resolve syntactical, interface and data
+model heterogeneities.
+(cid:120) Query processing algorithms has been proposed to process the
+user query for SODF.
+(cid:120) The recall and response time of the SODF and existing IBHIS
+data federation (Kotsiopoulos et al 2003) have been calculated
+and compared.
+2.2 SERVICE ORIENTED DATA FEDERATION (SODF)
+APPROACH
+The objective of the SODF is to extract the data from various
+heterogeneous data sources on demand by creating an integrated view. It
+resolves the various syntactical, interface and data model heterogeneities. The
+approach of the SODF is shown in Figure 2.1.
+
+22
+Query Input Service Result Display Service
+USER INTERFACE LAYER
+Global Schema
+Query
+Decomposition
+service
+Service Result Integration
+Service
+Mapping Service
+Query Processing
+Service
+Local Schema
+service
+Query Processing Result Integration
+Mapping Layer
+Layer Layer
+FEDERATION LAYER
+MySQL DB2
+XML
+Oracle SQL
+DATA SOURCE LAYER
+Figure 2.1 Service Oriented Data Federation (SODF) Approach
+
+23
+SODF consists of three layers to perform mutually exclusive tasks.
+Data Source layer, the bottom most layer contains heterogeneous data
+sources. All the data sources are converted into semi structured XML data
+sources. Federation layer, which is the middle layer, creates the virtual view
+in the mapping layer. It also processes the query in the query processing layer
+and integrates the result in the result integration layer. The user interface layer
+which accepts the user request and displays the results, is the top layer. The
+extracted results are integrated using result integration service and the
+integrated result is sent to the user for decision support and analysis.
+2.2.1 Data Source Layer
+Data Source layer is the bottom most layer that contains various
+heterogeneous data sources such as MYSQL, ORACLE XML etc... It is
+converted into semi structured XML databases for uniform querying.
+2.2.2 Mapping Layer Creation
+Mapping layer creation is used to create virtual view from the local
+schema of the respective data source schema and to map the global schema
+and local schemas.
+i. Global Schema Creation
+The main task of data federation is to provide a common view for
+the users to access data regardless of its actual organization and location. The
+users post the query against this global schema. This is accomplished by
+creating global schema. The global schema is created from the local schema
+of the heterogeneous data sources using Local As View (LAV) approach.
+
+24
+This schema is built by analyzing the local schemas. Each table and
+its associated attributes in the local schemas should be mapped to the global
+schema. The mapping between local schemas and global schema has been
+done by using mapping rules, as described in the subsequent sections.
+ii. Mapping Rule Creation
+Mapping rules are used to resolve the syntactical, interface and data
+model heterogeneities among local schemas for data federation. Due to
+autonomous development of data sources, their own local schema is used to
+represent their concepts, attributes and the relations. The mapping rules are
+used to map the local schemas of the heterogeneous data sources and global
+schema. The mapping rules are briefed below.
+Rule 1 : If the names of tables and attributes are the same for more than
+one heterogeneous database, then it is combined into a single
+table and the attributes are defined accordingly.
+Rule 2 : The remaining tables and attributes are appended in the global
+schema.
+2.2.3 Query Processing
+Since data sources in the federated system are autonomous, all
+participating data sources follow their own schemas, which typically vary
+from the global schema. These queries cannot be directly employed to query
+local sources due to the different structures of the global schema and local
+schema. In order to access the data from these sources, the input query must
+be decomposed to sub-queries. Each sub-query confirms to the structure of a
+local source s schema, thus availing itself to be executed in order to offer the
+desired data.
+
+25
+i) Query Decomposition
+Query decomposition service accepts xpath query built based on
+global schema and outputs the sub-query that confirms to the local schema for
+which the sub query needs to be generated. The xpath query based on global
+schema of the form /p /p /p / ../p /p is evaluated from right to left as in
+1 2 3 n-1 n
+case of xpath query. This is the actual result which the user desires from the
+federated system. The local schema tree is traversed from leaf to root level.
+The algorithm for query decomposition is shown in Figure 2.2.
+Algorithm:
+Input: user query Qglobal based on global schema, local schema S
+Output: sub-query for S
+Service splitter (userquery, local schema)
+1. Initialize the variables query and subquery to NULL.
+2. Initialize the arrays parts[], condition[] and value[] to NULL.
+3. Split Qglobal (global schema) and store it in an array parts[].
+4. For each parts[i] repeat If parts[i] has condition and value then
+i. Split them and store in condition[i] and value[i] arrays respectively.
+ii. Create subquery based on local schema with condition
+else
+i. Create subquery based on local schema
+5. Return subquery.
+Figure 2.2 Query Decomposition Algorithm
+If p does not exist in local schema, it can be concluded that there is
+n
+no sub-query for this schema. Otherwise, if p is found at a node in the local
+n
+schema tree, the subsequent searches for node p for (i = (n-1) 1) will be
+i
+performed from the ancestor nodes of the matched node. Instead of searching
+
+26
+the whole tree, only the ancestor nodes of last matched node needs to be
+searched. This can significantly reduce the search time. If node pi is found,
+then pi is concatenated with pn to form a query
+ii) Query Processing
+Query processing service accepts the sub-query from query
+decomposition service. This xpath sub-query confirms to the local schema of
+the data sources. This service executes the xpath query and outputs a dataset
+that contains the requested data found in this data source. Each data source
+has an instance of data access service running at a port receiving the xpath
+sub- query, executes the query and provides the dataset.
+The algorithm for sub query execution and data set generation is
+shown in Figure 2.3.
+Algorithm:
+Input : xpath subquery
+Output :Dataset containing requested data from respective XML data
+source
+Service Data access (subquery)
+1. Create a navigator XNav for XML Document
+2. Evaluate subquery using XNav
+3. Create a node iterator XNodeIter for nodes selected with Xnav
+4. While there exist nodes in XNodeIter
+Figure 2.3 Query Execution Algorithm
+
+27
+2.2.4 Result Integration Service
+The result integration service accepts the dataset containing the data
+from multiple data sources. It combines the datasets eliminating any
+duplicates, orders the data for consistent display of records and sorts the
+records if required. The combined dataset is displayed to the user through
+result display service. The result integration algorithm is shown in Figure 2.4
+Algorithm:
+1. Input: Dataset DSA,DSB .DSn
+2. Output: Merged Dataset DSM
+3. Service Result Integration (DSA,DSB .DSn)
+4. Dataset DSM: = null
+5. DSM: =Merge (DSA, DSB .DSn )
+6. DSM: =Remove_duplicate_records(DSM)
+7. DSM: = Sort (DSM,sortcolumnname,ASC/DESC)
+8. Return DSM
+Figure 2.4 Result Integration Algorithm
+2.2.5 User Interface Layer
+The user of federated system is initially authenticated based on
+username and password credentials. Once the user is validated, the user can
+send a request for data from multiple heterogeneous data sources. This GUI is
+responsible for building xpath query based on global schema of federated
+system for data sources in a transparent manner. Once the xpath query is built,
+this query is posted against the global schema.
+
+28
+2.3 RESULTS AND DISCUSSION
+2.3.1 Database Description
+E-shopping for computer peripherals has been selected for
+experimentation purposes. This application integrates data from different
+heterogeneous data sources. All the databases have been heterogeneous and
+autonomously developed. A unified view has been created to resolve the
+syntactic and data model heterogeneities among different heterogeneous
+databases. This view is used to post the user query for data set extraction from
+heterogeneous data sources. The resultant data has been used for decision
+support and report consolidation.
+To implement the prototype of the service oriented data federation,
+e-shopping databases are stored in different workstations using XML,
+ORACLE, PostgreSQL and SQL SERVER respectively.
+The schemas of these databases are as follows:
+i. Categorydb {category_id, category_name,
+category_description}
+ii. Customerdb {customer_id, Customer_name, registration_id,
+Customer_address, customer_phone_no, Cutomer_email_id}
+iii. Products.db {product_id, category_id, product_name,
+product_description, brand, image, price}
+iv. Discounts.db {product_Id, amount, discount_period}
+v. Stockdb{stock_id, product_id, quantity_at_hand,
+reorder_level}
+vi. Orderdb{order_id, product_id, customer_id, company_name,
+no_of_products, delivery_date}
+
+29
+vii. Order_datedb{product_id,customer_id, order_date}
+In three databases, different data models are used for table and
+attribute design. These data sources are populated with 3500 records in each.
+All these data sources are initially converted to XML databases to suite xpath
+query decomposition.
+The database schemas (local schema) of databases are stored in a
+data dictionary. The local schema will be updated when there is a change in
+the database design. Using this schema, XML database is constructed. The
+XML schema for productdb is shown in Figure 2.5. These XML data
+sources are populated with existing records of local database using loading
+service.
+<?xml version="1.0"?>
+<Product>
+<Product>
+<prod_id></prod_id>
+<cat_id></cat_id>
+<prod_name></prod_name>
+<product_description></product_description>
+< brand ></ brand >
+<image></image>
+<price></price>
+</product>
+</product>
+Figure 2.5 Local schema for XML data source (productdb)
+Whenever there is any change in the native databases, then that
+would immediately be reflected in the XML data sources to ensure
+consistency.
+
+30
+The global schema is created using LAV approach. The example
+global schema for product table is shown in Figure 2.6.
+<?xml version="1.0"?>
+<Product>
+<Product>
+<product_id></product_id>
+<category_id></category_id>
+<product_name></product_name>
+<product_description></product_description>
+< brand ></ brand >
+<image></image>
+<price></price>
+</product>
+</product>
+Figure 2.6 Global schema for Product Table
+The mapping rules between local and global schema is created. The
+mapping rules between product table of local schema of two different
+databases and global schema are shown in Table 2.1.
+Table 2.1 Mapping table for global schema and attributes between
+productdb databases of local schemas
+Local Schema Attribute Local Schema Attribute
+Global Schema Attributes
+for Data Source -1 for Data Source 2
+Prod_id Product_id Product_id
+Cat_id Category_id Category_id
+Prod_name Product_name Product_name
+Prod-desc p-description Product_description
+brand make Brand
+- image image
+price Unit_cost price
+
+31
+The Xpath query is posted against global schema and the query is
+decomposed based on the mapping rules. The decomposed query is directed
+to local XML schema for data extraction. The results extracted are integrated
+and displayed for user analysis and decision support.
+2.3.2 Recall
+In order to evaluate the performance of proposed SODF approach,
+the recall and response time has been calculated and compared with
+Integration Broker for Heterogeneous Information Sources (IBHIS)
+(Kotsiopoulos et al 2003) approach. In the existing approach, the global
+schema is constructed using the Global As View approach.
+The SODF approach has been built by using wrapper mediator
+approach. The Local As View approach (Gagnon 2007) has been used to
+construct the global schema and service oriented principles is used to develop
+the federation system.
+The recall of SODF and IBHIS data federation has been calculated
+for a combination of simple: 20 query sets, aggregated function: 20 query sets
+and sub query: 20 query sets. The recall has been calculated using following
+Equation (2.1).
+(cid:3435)(Total(cid:3)No.of(cid:3)(cid:3)records) (cid:1514)(No.(cid:3)(cid:3)of(cid:3)records(cid:3)retrieved)(cid:3439)
+Recall =
+(Total(cid:3)No.of(cid:3)records(cid:3))
+(2.1)
+
+32
+100
+90
+80
+70
+60
+50
+2000 4000 6000 8000 10000
+Figure 2.7 Recall Comparison
+Figure 2.7 illustrates that the proposed SODF approach improved
+the recall rate by 12% when compared to the IBHIS data federation
+(Kotsiopoulos et al 2003), as the syntactical, interface and data model
+heterogeneities are resolved efficiently.
+2.3.3 Response Time
+Figure 2.8 Response Time Services running in the local host
+)%(llaceR
+SODF Approach
+IBHIS Approach
+Number of Records
+900
+800
+700
+600
+500
+400
+300
+200
+100
+0
+0 2000 4000 6000 8000 10000 12000
+)sdnoces
+illim(emit
+esnopseR
+Traditional data
+federation approach
+SODF approach
+Number of Records
+
+33
+Figure 2.8 illustrates that the proposed approach improves the
+response time by 17% when compared to data federation by Kemp et al
+(2002) due to service oriented implementation. This seems to prove the
+improvement in the reusability of SODF.
+1400
+1200
+1000
+800
+600
+400
+200
+0
+2000 4000 6000 8000 10000
+Figure 2.9 Response Time Services running in the remote hosts
+Figure 2.9 illustrates that the response time of SODF approach has
+improved by 17% when compared to the traditional data federation due to
+service oriented development. This seems to further validate improvement in
+the reusability. The performance of the SODF approach is not decreased in
+this case due to the running of remote hosts.
+2.4 CONCLUSION
+In this Chapter, the SODF approach has been successfully
+implemented and demonstrated for data federation. The syntactical, interface
+and data model heterogeneities have been resolved efficiently through virtual
+view (global schema). The reusability has been improved through service
+oriented development of data federation. The experimental results concluded
+)sdnoces
+illim(emit
+esnopseR
+Traditional data federation
+Approach
+SODF approach
+Number of records
+
+34
+that the proposed SODF approach has improved the recall, response time
+when compared to traditional data federation approach.
+The disadvantage of SODF approach is that the semantic
+heterogeneities among the heterogeneous data sources are not resolved. This
+issue has been addressed as described in Chapter three. This methodology
+resolves the semantic heterogeneities and also investigates the effect of cache
+to store the query and result.

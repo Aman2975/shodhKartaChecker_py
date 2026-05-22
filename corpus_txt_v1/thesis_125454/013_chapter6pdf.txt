@@ -1,0 +1,489 @@
+CHAPTER 6
+IMAGE DENOISING USING INTELLIGENT
+AND ADAPTIVE WAVELETS WITH SOFT
+
+SHRINKAGE RULE
+
+6.1 Brief outline of the chapter
+
+Considering the advantages of both SWT and DWT, an attempt is made in this
+chapter to propose an Intelligent and Adaptive image denoising using Wavelets with
+Shrinkage Rule (IAWSR) method. The IAWSR method makes trade-off between the
+quality of denoised image and the time required for image denoising. Real time image
+processing should have high quality results at lesser computational time. A spatial image
+denoising method using DWT and SWT is presented in this chapter for high quality
+image results. DWT gives high quality output at moderate levels of noise consuming
+lesser computational time where as it suffers from translation invariance. SWT
+overcomes translational invariance by removing the up samplers and down samplers and
+gives better image quality at low level noise variances with moderate computational time.
+
+Few examples of image processing algorithms, requiring noise level estimates
+include motion estimation, image denoising, super resolution, feature extraction etc.
+
+Generally perfect image denoising requires accurate noise estimates. The too low noise
+
+104
+
+estimate leads to high noise retain ship in restored image, and alternatively if estimate is
+too high, most important details are erased from the image. Based on this present thesis
+derived an ideal noise estimator, which maintains or keeps a good tradeoff between above
+stated facts.
+
+The experimentation is performed on two different medical images. Performance
+of the proposed IAWSR method is analyzed using PSNR under wide range of noise
+variances (up to 40 dB). The results shows that the proposed [AWSR method is more
+suitable for real time applications like online medical diagnosis, online SAR imaging ete.,
+where the time constraints are critical while giving high quality image output especially
+at low to moderate level of noise, along with good imaging results preserving edge
+
+information is also considered.
+
+6.2 Earlier related work
+
+Generally image processing algorithm can work well only if the parameters of the
+algorithm are hand-tweaked to account for characteristics of the image under processing,
+for which noise estimation gains critical importance. For computing the noise variance
+the algorithm need to recognize whether local image variations are due to color, texture,
+or lighting variations from the image itself as inferred by Zhijun Pei et al., [83]. After an
+in-depth literature survey the present work found that most of the noise estimation
+
+algorithms are modeled by taking single image only but practically it does not fetch
+
+105
+
+correct measure. Many algorithms like [7, 15 and 50] make assumption of noise; to make
+it true but in fact they are not.
+
+Wavelet based noise estimation by A.Stefano et al., [73] resulted with some over
+estimation issues, when compared to noise estimation with multiple images proposed by
+D.Lowe [51]. Single image noise estimation is an under constrained problem, which
+requires further assumptions. A complete comparative survey of six earlier algorithms
+related to noise estimation were discussed by S.L.Olsen et al., [59], and classified them
+into filter and block based approaches. In filter based noise estimation, Low Pass Filter
+(LPF) is utilized to suppress image structures thereafter the variance is computed from
+the difference between the noisy image and the filtered image. In block based method, the
+images are tessellated into a number of blocks. The noise variance is computed from set
+of homogeneous blocks, which raised the selection process of homogeneous blocks. A
+method combining both approaches was proposed by R.C.Bilcu et al., [10].
+
+The measures other than the variance were introduced to determine homogeneous
+blocks. Another variance of noise estimation based on Spatio-Temporal gradients was
+proposed by V.Zlokolica et al., [84], which aim to compensate the errors through the
+estimate derived from the most frequent gradient of the two. One way of avoiding
+confusing texture with noise is to look only at smooth image regions as derived by
+D.Shaked et al., [67]. A filtering based estimation of noise for AWGN minimization was
+introduced by Tuan-Anh Nguyen et al., [76] which adaptively deal with variety of the
+
+amount of noise corruption. A Maximum-Likelihood (ML) estimator for the variance of
+
+106
+
+the thermal noise in MRI systems was developed by Miguel E.Soto et al., [54]. This
+method used a priori information for devising a single dimensional noise cancellation
+based on image restoration algorithm.
+
+In statistics, an outlier is an observation that is numerically distant from the rest of
+the data. Deletion of outlier data is a controversial practice frowned on by many scientists
+and science instructors. While mathematical criteria provide an objective and quantitative
+method for data rejection, they do not make the practice more scientifically or
+methodologically sound, especially in small sets or where a normal distribution cannot be
+assumed. Rejection of outliers is more acceptable in areas of practice where the
+underlying model of the process being measured and the usual distribution of
+measurement error are confidently known. Many of new algorithms by Ali Ajami et al.,
+[5] and Hoang-Anh et al., [33] also aim for clear estimation without any outliers.
+
+To reduce the influence of outliers J.Sijbers et al., [70] estimated a sample
+variance by fitting a known distribution model to the largest peak in the histogram of the
+available samples. This model is not limited to a single distribution, and can be applied to
+any number of frames. In this model, noise can be estimated from homogeneous regions
+in an image or from difference of images after alignment. However, this estimate of the
+noise variance is not computed from the sum of squared differences but from a Gaussian
+curve fit to the histogram of the difference image. Although this curve fit allows robust
+variance estimation under the presence of intensity or motion outliers, the method is
+
+computationally highly complexed. A simple edge detection technique using first order
+
+107
+
+gradients were also used in the literature to overcome the computation burden but it
+requires appropriate threshold to decide whether an edge is given at a particular image
+position. Amany sarahan et al., [6] proposed an intelligent denoising technique for spatial
+
+video denoising using 2-D DWT and 2-D DTCWT.
+
+6.3 Proposed IAWSR image denoising method
+
+Based on the literature survey the proposed I[AWSR noted the following major
+problems in the image denoising methods and efficiently addressed the following
+problems.
+
+1. In overall view, filter based noise estimation methods are found to perform better at
+high level noise corruption but it requires high computational load.
+
+2. The set back of the filtered based approach is that, the difference image is assumed to
+be the noise, which is not actually true for images with structures or details [51, 59
+and 73].
+
+3. The block based approach is of less complexity but tend to overestimate when noise
+level is low.
+
+4. Smoothing based methods works well with high noise corruption but required high
+
+computations and fine tuning for several images.
+
+108
+
+5. Some least square estimates are also notorious for being unreliable in the process of
+outliers because a single outlier sample could bias the sample mean towards that
+value and significantly increase the sample variance.
+
+6. Generally many methods of noise estimation are available, but they find difficulty in
+properly estimating high corruption particularly in textured images [7, 15, 50 and 83].
+
+7. Some spatial variance based methods [9, 29] tend to overestimate the noise in less
+noisy images and underestimate it in highly noisy and textured images.
+
+8. The basic idea behind most prior methods [14] of noise estimation is that, noise
+frequencies are typically higher than feature frequency. These high frequencies are
+
+characteristics to noise, but also texture, which increases the error of noise estimate.
+
+Carefully observing the above facts of image denoising methods, the present
+thesis derived the proposed IAWSR method based on noise variance with a median filter.
+In the proposed IAWSR method the median filter is evaluated from a cluster of images.
+The proposed IAWSR method further estimated a variance approximated by the median
+based on finite difference operators combined with inter-quartile range for each incoming
+image from the stream. The proposed IAWSR method justifies the choice of median filter
+noise estimation over several other methods with the following reasons as mentioned
+below:
+
+1. The outliers issues are avoided by estimating variances from each data for several
+
+different inter quartile ranges after which only the median is computed. In a view,
+
+109
+
+estimators capable of coping with outliers are said to be robust. Hence median is a
+robust statistic. Median filtering is also credited as best order statistics filter.
+
+2. For certain random noise, median filters provide excellent noise reduction
+capabilities, with considerable less blurring than linear smooth filters of similar size
+also,
+
+3. Median filters are effective in the presence of both bipolar and unipolar impulse noise
+inferring for future scope, if the proposed algorithm is extended with other noise.
+
+4. The problem of over estimation or under estimation is avoided using median filtering.
+
+The operational scheme of the proposed [AWSR method involves three distinct
+approaches for different types of noise. The first is a buffer unit, for approximately clean
+images having noise variance significance of less than 5dB. The second is image
+denoising based on SWT, to be opted for noisy images with variance above 5 dB but less
+than 20 dB. The third approach is based on both SWT and DWT, to be opted for noisy
+images with variance above 20 dB. The performance of the proposed IAWSR method is
+
+analyzed with PSNR and time complexity.
+
+110
+
+6.3.1 The proposed IAWSR components and methodology
+
+The functional block diagram of the proposed IAWSR image denoising
+framework is presented in Fig.6.1. The framework contains three main components, the
+noise estimator, decision making component and denoising component, which are
+discussed below. The proposed [AWSR model is developed as a prototype for AWGN
+minimization. The AWGN is introduced to input images through software coding while
+sending to noise estimator unit. This is again verified using median noise estimator for
+appropriate noise variance presence and processed according to decision making unit for
+
+next image denoising stage.
+
+6.3.1.1 The noise estimator
+
+The noise estimator unit of the proposed IAWSR method estimates the upper
+bound of noise present in the incoming stream and directs the same to next level of
+denoising by a simple select statement.
+
+It is assumed that, the image is corrupted by additive, zero mean white Gaussian
+noise with unknown deviation, and the model is given in Equation (6.1) as,
+
+In (x, y)=1 (x, y) + 0, y) (6.1)
+
+Where, x and y are the vertical and horizontal coordinates of a pixel, In (x, y),
+I(x, y) and n(x, y) are the noisy image, the original image and the additive Gaussian noise
+
+respectively. The proposed IAWSR estimates the standard deviation of the noise from the
+
+111
+
+noisy image, to exclude the image structures. For this the image is first processed with
+different order of finite difference operator s fdi, as given in Equation (6.2).
+
+ei(x%.y)=In(x,y) * fd (6.2)
+
+Here, these finite difference operators with different order can construct a group
+of High Pass Filters (HPF) with different frequency characteristic. For example, one
+order difference along the row and column can expressed as in Equations (6.3) and (6.4).
+Ix(m,n) = I(m,n+1) = I(m,n) (6.3)
+
+Iy(m,n) = I(m+1, n) I(m,n) (6.4)
+
+So one order difference operator can be expressed as fd1 =[1 -1]. Similarly, more
+high order of finite difference operators can be expressed as,
+fd2 = [I -2 1]; fd3 = [1 -3 3-1];
+fd4 = [1 -4 6 -4 1]; fd5 =[1 -5 10 -10 5 -1];
+
+and fd6 = [1 -6 15 -20 15 -6 1].
+
+Apparently, these finite difference operators have high pass feature in frequency
+
+domain but with different cut-off frequency.
+
+112
+
+a a (ee
+
+Adaptive Adapive
+thresholding threshalding
+
+Fig.6.1. Functional block diagram of the proposed IAWSR image denoising method
+
+113
+
+From the processed image gi, the noise variance o? is estimated, and
+
+approximated by the median filter from the Equation (6.5),
+
+a2
+O = Median {67} (6.5)
+
+For a given finite difference operator fdi, there exists outliers in the filtered image
+gi, which have a significant influence on the estimated result. The computed noise
+variance is then passed to second stage of functional process for decision making.
+
+The two test images with size of 256 x 256 are supplied with zero mean and
+different AWGN for estimation process. Each image is preprocessed by the finite
+difference operator separately. For each finite difference operator, the image is convolved
+
+along each rows of the test image, then along with the column of the intermediate result.
+
+6.3.1.2 The decision making component
+
+The decision making component is modeled to choose a suitable action for the
+input image frames based on the estimated noise level. It can direct the frames to one of
+the two image denoising technique in the next step or it considers a clean frame. The
+algorithm of decision making component is presented in Fig.6.2.
+
+The system assumes that image frame having a noise level less than or equal to 5
+dB will be insignificant and unnoticeable to the human eye and will not perform
+denoising, thus minimizing the total time for denoising of the incoming image frames.
+
+But once noise variance value exceeds 5 dB the image frame looks affected and once
+
+114
+
+noise variance exceeds 20 dB image frame looks adversely affected. The decision making
+component is modeled based on the above fact.
+
+Name of the algorithm: [AWSR decision making algorithm
+
+Begin
+
+if (estimated noise level< 5dB)
+
+{
+The noise is insignificant to human eye
+Directed to buffer unit, no denoising procedure applied.
+(Scheme A)
+}
+else if (estimated noise level> 5dB && < 20dB)
+{
+Apply proposed SS-SWT method (Scheme B).
+}
+else
+{
+Apply proposed SS-SWT&DWT method (Scheme C).
+}
+
+end of the algorithm.
+
+Fig.6.2 The proposed IA WSR decision making algorithm
+
+115
+
+One of the two techniques (proposed SS-SWT or proposed SS-SWT&DWT) is
+applied if the noise level is above 5 dB. The first technique is chosen for low level of
+noise (up to 20 dB), as it produces a good denoised frame almost as those produced by
+the second, comparatively at equal time complexity. The second technique is chosen for
+moderate noise level (more than 20 dB), as it gives better results with comparatively
+
+lesser time complexity than former.
+
+6.3.1.3 The denoising component
+
+Three schemas are modeled in the denoising component, Schema A, Schema B
+and Schema C respectively.
+Schema A- Modeled for clean frame which act as a buffer and does not undergo
+denoising, thereby saving the time.
+Schema B Schema B is described by the proposed SS-SWT image denoising method in
+chapter 3.
+Schema C Schema C is described by the proposed SS-SWT&DWT image denoising
+
+method in chapter 4,
+
+6.4 Experimental results
+
+Table 6.1 shows the PSNR performance and time complexity of the proposed
+
+IAWSR method. In Fig.6.3, a qualitative comparison of Med05,jpg image is depicted
+
+116
+
+with respect to proposed SS-SWT and proposed SS-SWT&DWT methods. A detailed
+
+comparison chart of average PSNR obtained by the proposed IAWSR method with
+
+respect to classical DWT and SWT, proposed SS-SWT, proposed SS-SWT&DWT
+
+methods with noise variance 10 to 40 dB is presented in Fig.6.4.
+
+Table.6.1 PSNR Performance and time complexity of the proposed IAWSR method
+
+Eropored mes _ Proposed [AWSR
+A = ropos
+Noise variance & PSNR (dB) SS-SWT SWT&DWT method
+Input Method Method
+image
+Noise | Classical | Classical PSNR PSNR Time PSNR
+variance | DWT SWT (dB) (dB) (Sec) (dB)
+10 30.89 32.34 32.81 32.34 26.58 32.81
+20 26.56 27.31 27.78 27.28 20.91 27.78
+Med05
+30 23.56 23.53 24.01 24.02 14.79 24.02
+40 21.29 21.11 21.58 21.63 9.71 21.63
+10 30.36 32.26 32.73 32.05 24.28 32.73
+20 26.31 27.19 27.76 27.18 21.93 27.16
+Med06
+30 23.42 23.54 24.01 23.99 11.81 23.99
+40 21.24 21.15 21.64 21.67 10.47 21.67
+Average 25.45375 | 26.05375 26.54 26.27 17.56 | 26.54875
+
+117
+
+Input image
+
+On
+(dB)
+
+Proposed SS-SWT
+&DWT method
+
+Proposed SS-
+SWT method
+
+Proposed
+IAWSR method
+
+Intelligent
+choice of
+algorithms
+
+4dB
+considered
+as clean
+frame - No
+denoising
+performed
+
+10 dB noise
+- denoised
+based on
+proposed
+SS-SWT
+method
+
+20 dB noise
+- denoised
+based on
+proposed
+SS-SWT
+method
+
+30 dB noise
+- denoised
+based on
+proposed
+SS-
+SWT&DWT
+method
+
+40 dB noise
+- denoised
+based on
+proposed
+SS-
+SWT&DWT
+method
+
+Fig. 6.3 Visual quality comparison and analysis of proposed IAWSR method with other
+proposed methods.
+
+118
+
+Average PSNR comparison chart
+
+26.8 
+
+PSNR
+N
+a
+&
+
+248 a
+Classical DWT Classical SWT Proposed SS- Proposed SS- Proposed
+SWT Method SWT & DWT IAWSR
+Method method
+
+Fig.6.4 Average PSNR comparison chart of the proposed IAWSR vs. Classical DWT and
+SWT, proposed SS-SWT and proposed SS-SWT&DWT methods.
+
+6.5 Summary
+
+The proposed IAWSR method works with intelligence and adaptation with
+respect to estimated noise, thereby conserving the time and at the same time producing
+denoised image frame with good visual quality. The proposed IAWSR method exhibits
+better performance in terms of PSNR, time complexity when compared to classical DWT
+and SWT methods. Experimental results show that the proposed IAWSR denoising
+algorithm is very robust for medical images that are polluted by AWGN and can be
+implemented for real time image processing applications.
+
+The facts pertaining to the inherent property and experimental analysis of the
+
+proposed IAWSR method are noted as follows.
+
+119
+
+ + For more high order of finite difference operator, the less image details are left in
+the resulted image, due to high cutoff frequency.
+
+ When noise level is high, the difference between true variance and estimated
+value is large due to low ratio of signal to noise. Contrary, when the added noise
+level is moderate or low level, the estimated variance is more accurate. This fact
+ensures the proposed [AWSR method is more suited for low to moderate level of
+noise variances.
+
+The average PSNR of the proposed IAWSR method is 1.095 dB and 0.495 dB
+more when compared to classical DWT and SWT methods proving supremacy.
+
++ This system is more appreciable when compared with proposed SS-SWT and SS-
+SWT&DWT methods. At low noise variance (10 to 20 dB), PSNR of the
+proposed IAWSR method is equal to the proposed SS-SWT method and at
+moderate level of noise variance (20 to 40 dB) PSNR of the proposed IAWSR
+method is equal to the proposed SS- SWT&DWT methods thus confirming the
+decision algorithm. The proposed IAWSR method utilizes the advantage of
+optimal time complexity in low and moderate level of noise variances as per
+inferences of the proposed SS-SWT and SS-SWT&DWT methods thereby
+
+meeting the research objective of the present study.
+
+120

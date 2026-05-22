@@ -1,0 +1,1114 @@
+30
+CHAPTER 3
+IMPROVED NCO FOR OFDM
+3.1 OFDM WITH FFT/IFFT
+Over the last few years Power Line Communication has gained
+importance for high speed data communication. One of the major concerns in
+a PLC is noise and several schemes have been adopted to minimize noise over
+PLCs. Very few have attempted the design and implementation of high speed
+architectures for PLCs based on OFDM. In this chapter, a modified NCO
+based architecture for OFDM is proposed. The NCO architecture is a
+parallelized architecture that generates orthogonal carriers for modulation.
+The NCO architecture is designed to minimize harmonics in orthogonal
+carriers and hence reduces PLC noise. A Software reference model is
+developed in Simulink to validate the NCO architecture and OFDM model.
+HDL code is developed for the proposed architecture and is synthesized using
+Xilinx ISE targeting Virtex-5 FPGA.
+IFFT/FFT blocks in OFDM transmitter and receiver pair play a
+vital role in transforming frequency to time and time to frequency
+respectively. They also introduce orthogonality in modulated carrier signal
+and thus increase data rate and reduce transmission bandwidth. Cyclic prefix
+of transformed data reduces inter symbol interference. In order to perform
+IFFT at the transmitter, the incoming data which are space time encoded is
+converted from serial to parallel and is transformed to time series signal using
+IFFT, the output of IFFT is further converted to a serial stream of data using
+parallel to serial converter. At the receiver, the data arriving at the input of
+FFT block is first converted from serial to parallel and is transformed from
+
+31
+time to frequency. The transformed data are further converted from parallel to
+serial for further decoding. OFDM assures higher data rate and higher
+bandwidth, however, due to computational complexities of series to parallel
+converter, IFFT/FFT and parallel to series conversion, there exists a delay in
+data processing and also OFDM consumes a higher area thus causing
+limitations for VLSI implementation. This chapter discusses the design and
+implementation of NCO based OFDM for higher frequency of operation and
+reduced area. The NCO block is designed based on modified logic for area,
+power and speed optimization. Based on the modified NCO logic, OFDM is
+designed and the performances are compared to FFT based OFDM module.
+Another major advantage of NCO based OFDM is the hardware
+reconfigurability in real time.
+3.2 ROLE OF IFFT/FFT IN OFDM
+OFDM is a particular form of multi-carrier transmission and is
+suited for frequency selective channels and high data rates. The
+transformation of a frequency-selective wideband channel into a group of
+non-selective narrow band channels are possible by OFDM. So the channels
+become robust against larger delay spreads by preserving orthogonality in the
+frequency domain. In OFDM the signal is split into independent channels,
+modulated by data and is re-multiplexed to generate the OFDM carrier signal.
+In OFDM, the modulation principle is similar to Frequency Division
+Multiplexing (FDM). OFDM transmits a large number of narrowband
+orthogonal subcarriers, which are very close in the frequency domain.
+Modern digital signal processing techniques, such as fast Fourier transform
+(FFT) are used to avoid complementary filters and demodulators at the
+receiver. They are also used to avoid a large number of filters and modulators
+at the transmitter too.
+
+32
+Figure 3.1 OFDM spectrums with a single carrier and 5 subcarriers
+The spectrums of the OFDM signal is shown in Figure 3.1. OFDM
+with a single carrier is a SINC function, with the peak amplitude representing
+the center frequency of the carrier signal. If there are five sub carriers, the sub
+carriers are arranged such that they are orthogonal to each other thus avoiding
+inter symbol interference. As the amplitude of the central frequency is high
+compared to other sub channels, there is no crosstalk at the central frequency.
+Mathematically, the single sub carrier of OFDM signal can be expressed as in
+Equation (3.1).
+(3.1)
+S (t) represents the OFDM signal, A (t) represents the amplitude,
+c c
+ represents the angular frequency and (t) represents the phase of the
+c C
+carrier. Both amplitude and phase can vary on a symbol by symbol basis and
+vary with time period. As OFDM consists of many sub carriers, thus the
+OFDM signal can be expressed as a summation of complex signals s (t) as
+s
+represented by the Equation (3.2).
+(3.2)
+
+33
+where, Equations 3.1 and 3.2 represent the continuous time domain signal.
+As the sub carriers in OFDM are of digital representations, the continuous
+signal is converted to discrete time signal, by sampling it at a frequency of
+1/T. This conversion is as depicted in the Equation (3.3).
+(3.3)
+Simplifying Equation (3.3), and setting =0, the signal is given as Equation
+0
+(3.4),
+(3.4)
+Comparing Equation (3.4) with the general form of inverse Fourier Transform
+as given in Equation (3.5),
+(3.5)
+The frequency domain signal G () is translated to time domain g (), with
+complex sinusoidal signal, comparing the analogy with Equation 3.4, the time
+domain signal Ss () is a similar version of g (), thus the modulation scheme in
+OFDM is similar to performing the Inverse FFT, thus it is termed as IFFT
+modulation. In order to establish the relation between FFT and sub carriers of
+OFDM, a discussion on DFT is presented. The definition of the
+(N-point) discrete Fourier transform (DFT) is given in Equation (3.6).
+(3.6)
+
+34
+The N-point inverse discrete Fourier transform (IDFT) is given in
+Equation (3.7),
+(3.7)
+The basic functions in the DFT/IDFT pair are orthogonal and are
+complex sinusoids. As the input to IFFT block is QPSK or QAM modulated
+data, consider a data sequence (d , d , d d ) is considered, where each d
+0 1 2 N-1 n
+is a complex number d =a +jb . (a , b = 1 for QPSK, a , b = 1, 3 for 16-
+n n n n n n n
+QAM, ). The OFDM modulated signal is given by Equation (3.8),
+(3.8)
+where, f = n / (ND), t = kD and D is an arbitrarily chosen symbol
+n t k t t
+duration of the serial data sequence d . The real part of the vector D is given
+n
+in Equation (3.9).
+(3.9)
+The signal Y is a combination of multiple sub carriers scaled by
+k
+the coefficients a and b . In the discrete domain, if t is replaced by n, then
+n n
+FFT and IFFT combination represents the OFDM modulation and
+demodulation. FFT can be represented as in Equation (3.10).
+(3.10)
+
+35
+x (n) is the coefficients of sines and cosines of frequency 2 k/N,
+where k is the index of the frequency over the N frequencies, and n is the time
+index. The equation for IFFT is given by Equation (3.11).
+(3.11)
+As in Equation (3.11), the modulated data symbols X (k) is
+multiplied by orthogonal carrier signals and is summed up to compute the
+OFDM modulated data in time domain.The modulated data are further
+multiplied by the sub carriers to reconstruct x (k). Figure 3.2 demonstrates the
+various stages in OFDM modulator and demodulator.
+Figure 3.2 OFDM modulator and demodulator
+The incoming serial data is first converted from serial to parallel
+and grouped into m bits each to form a complex number. The signal
+
+36
+constellation of the corresponding subcarrier, noted as 16-QAM or 32-QAM,
+is determined by the number m. The complex numbers are modulated in a
+baseband fashion by the inverse FFT (IFFT) and converted back to serial data
+for transmission. Multipath distortion causes intersymbol interference, which
+is avoided by the insertion of guard interval between the symbols.
+The input signal is an analog signal of high frequency. So it is fed
+to analog to digital converter and then up-converted. Before up conversion,
+the signal is filtered. The reverse process takes place at the receiver. Channel
+distortion is corrected by equalizers. Based on the channel information, the
+tap-coefficients of the filter are calculated.
+3.3 PROPERTIES OF OFDM
+The bandwidth of OFDM is given by N+1/N bits per Hz. The out of
+band signal is down by 50dB in OFDM without pulse shaping.
+The BER of an OFDM is not very significant in a fading
+environment. However, OFDM performs better in establishing
+communication between moving targets.
+For an OFDM signal that has 128 carriers, each with a normalized
+power of 1 W, the maximum Peak to Average Power Ratio (PAPR) can be
+21dB. With increase in the number of subcarriers, the improvement of PAPR
+reduction performance becomes poor. In order to reduce PAPR , clipping is
+performed along with selective mapping or even partial IFFT is performed
+with reduced computational complexity. From the research carried out, it is
+found that the input signal after modulation is converted to parallel symbols
+and each symbol is multiplied by orthogonal carriers of sinusoids and is added
+to generate the time domain signal which is further converted to serial data as
+shown in Figure 3.3.
+
+37
+Figure 3.3 IFFT modulation
+The computation complexity of IFFT modulation depends on serial
+to parallel conversion, IFFT computation, and parallel to serial conversion. As
+the parallel symbols are multiplied by sines and cosines of sub carriers that
+are orthogonal, computation time and hardware complexity in realizing IFFT
+and FFT at the transmitter and receiver is larger. In order to reduce the
+computation complexity and to retain the property of orthogonality in the
+subcarriers, IFFT or FFT shall be replaced by numerically controlled
+oscillators.
+3.4 DESIGN SPECIFICATIONS OF OFDM
+OFDM model is designed to the specifications as given in Table
+3.1. IF frequency is selected to 500MHz as the output of modulator feeds RF
+section for conversion from IF to RF. 64 sub carriers are chosen which is
+equivalent to performing the 64-FFT/IFFT operation. The number of
+subcarriers chosen is 64; with the bandwidth of each subcarrier at 7.8 MHz,
+16 samples of IFFT output are used for cyclic prefix, to avoid ISI. Cyclic
+
+38
+prefix chosen is 25% of the number of subcarriers used. It is required to
+achieve 100Mbps of data rate, thus the maximum clock rate should be 100
+MHz. To achieve reconfigurability of OFDM block, to support higher
+bandwidth and lower BER, QPSK and 16-QAM are used. The design is
+targeted to be implemented on Xilinx FPGA (Virtex and Spartan devices).
+Table 3.1 OFDM design specifications
+Parameters Specifications
+IF 500MHz
+Number of subcarriers 64
+Cyclic prefix 16 point
+Achievable data rate 100Mbps
+Modulation schemes QPSK and 16-QAM
+Targeted FPGA SPARTAN 3
+The MIMO-OFDM transmitter section is illustrated in Figure 3.4
+and discussed in the following section. The MIMO-OFDM section is grouped
+into two stages of data processing, the digital backend and digital front end.
+The digital backend module performs modulation such as QPSK or QAM, the
+output of the modulator is space time encoded. In the digital front end
+module, the space time encoded data are transformed from frequency to time
+and is cyclic prefixed.
+The output of the digital front end module is given to the RF
+section for up conversion from IF to RF. The digital output of digital front
+end is converted to analog with the Digital to Analog Converter (not shown in
+figure). The OFDM signal, thus generated is then passed through a DAC
+before feeding the RF front-end section of the transmitter. It is then amplified
+to the required power levels to be transmitted. The transmitted signal is
+
+39
+assumed to travel through a Gaussian noise channel; at the receiver the
+transmitted signal along with the noise is considered for demodulation.
+Figure 3.4 MIMO - OFDM transmitter using IFFT
+At the receiver, the incoming signal is first processed using RF
+section and then is converted to digital signal using Analog to Digital (ADC)
+converter. RF section of the receiver consists of a Low Noise Amplifiers
+(LNA), RF mixer, and RF filter. The LNA amplifies the signal with minimum
+noise and thus improves SNR of the received signal. Analog-to-Digital
+converters, MIMO-OFDM receiver section, de-interleavers, decoder and the
+un-scrambler are the major building blocks at the receiver. The received
+OFDM signal is first passed through the LNA and then to the Analog-to-
+digital section.
+
+40
+Figure 3.5 MIMO - OFDM receiver using FFT
+The digital data is then fed to the MIMO-OFDM receiver section.
+The receiver section has two stages of data processing, digital front end and
+digital backend. The front end module captures the incoming data and
+performs time to frequency conversion and the sub carriers obtained are
+demodulated using MIMO blocks that perform channel estimation, and
+inverse space time coding. The modulated data is de-mapped, it is then de-
+interleaved. The de-interleaved data is then passed through the Viterbi
+decoder and then to the un-scrambler to recover the system input.
+A MIMO-OFDM system takes a data stream and splits it into N
+parallel data streams, each at a rate 1/N of the original rate, as depicted in
+Figure 3.4. Each stream is then mapped to a tone at a unique frequency and
+combined together using the Inverse Fast Fourier Transform (IFFT) to yield
+the time-domain waveform to be transmitted. For example, if a 10-tone
+system were used, a single data stream with a rate of 1 kilobit per second
+(Mbps) would be converted into 10 streams of 100 bits per second (bps).
+Matthew Welborn (2005) have noted that, by creating slower parallel data
+
+41
+streams, the bandwidth of the modulation symbol is effectively decreased by a
+factor of 10, or equivalently, the duration of the modulation symbol is
+increased by a factor of 10. Efficient selection of system parameters, such as
+the number of tones and spacing between the tones, is critical in reducing or
+even eliminating ISI, because typical multipath delay spread represents a
+much smaller proportion of the lengthened symbol time. Due to the fact that
+symbol bandwidth has been reduced, the overall bandwidth of the channel
+also reduces. The need for complex equalizers can, thus, be eliminated.
+Figure 3.5 illustrates the digital module of the receiver section of
+the MIMO-OFDM system. The OFDM signal is first de-serialized and then
+fed to the cyclic prefix removal system. After the cyclic prefix is attenuated
+from the OFDM signal, it is fed to the FFT section which de-maps the data
+from each of the subcarriers. This is then fed to the demodulator to recover
+the original data. There are limitations attached to MIMO-OFDM systems
+such as synchronization issues and non-constant power envelope issue which
+can be rectified by finding the start of symbols & sub-carrier positions and
+with the help of linear amplifiers respectively. The other limitation of MIMO-
+OFDM systems is, the increase in complexity of the receiver module as
+higher modulation schemes are used. In order to overcome the limitations of
+FFT based OFDM model, in this chapter NCO based OFDM module is
+proposed.
+3.5 HARDWARE REALIZATIONS OF FFT / IFFT PROCESSOR
+FOR OFDM
+One of the major limitations of OFDM as mentioned is the
+computation complexity of IFFT and FFT block. Certain parameters such as
+hardware complexity, execution speed, precision, and flexibility must be
+considered for deciding the method of implementation. Main concern for the
+real time systems is the execution speed. Cached memory architecture, Dual-
+
+42
+memory architecture, single memory architecture, pipelined architecture, and
+array architecture are some of the architectures proposed in the last few
+decades. Pipelined architectures are characterized by real time, non-stopping
+processing and present smaller latency with low power consumption which
+make them suitable for most applications. Single-path architectures and multi-
+path architectures come under pipe lined architectures. 2 single path delay
+feedback, Radix-4 single-path delay feedback, Radix-22 single-path delay
+feedback, Radix-24 single-path delay feedback, Split-Radix single-path delay
+feedback, and Radix-4 single-path delay commutator are some of the single
+path architectures as discussed by M. Sheik Mohamed et al (2013).
+Split-Radix multi-path delay commutator, Mixed-Radix multi-path
+delay commutator, Radix-2 multi-path delay commutator, Radix-4 multi-path
+delay commutator are some of the multipath architectures. Classical
+implementation of the FFT/IFFT algorithm, with digital signal processors
+(DSPs), requires a sequential algorithm, in which execution time is more.
+But, the current programmable circuits like FPGA, utilize tens of thousands
+of lists and triggers during operation, resulting in a parallel processing system,
+in which the computing speed of FPGAs are more than that of DSPs. FPGA
+implementation of an IFFT/FFT processor has been attempted by many
+researchers. Most of the work carried out report that the IFFT/FFT processor
+occupies more than 50% of the DSP block sets available on the FPGA along
+with Slices and Memories. Hence it is required to reduce the computation
+complexity of OFDM module for real time applications.
+Also, after the IFFT, OFDM can provide very high amplitude
+which can lead to a large amount of power consumption. This high amplitude,
+called Peak to Average Power Ratio (PAPR), can be reduced with transmitted
+signal s correction vectors. But this adds complexity to the OFDM
+transmitter.
+
+43
+The Major role of the IFFT at the transmitter is to modulate the
+symbols with orthogonal sub carriers. NCOs that generate the required sub
+carriers with orthogonality can achieve the same functionality as IFFT in
+OFDM. Further, NCO based OFDM reduces complexity as the serial to
+parallel conversion and parallel to serial conversion are not required as in FFT
+based OFDM. Also the sub carriers generated by the NCO block can be
+multiplied with the incoming symbols thus achieving modulation and
+frequency to time conversion.
+3.6 NUMERICALLY CONTROLLED OSCILLATOR BASED
+OFDM
+In order to enhance the performance of MIMO-OFDM, the
+FFT/IFFT blocks are replaced with NCO block. As the IFFT unit at the
+transmitter converts the incoming signal into multiple frequency bands
+depending upon the phase information, replacing with an NCO reduces the
+circuit complexity and also helps in achieving multiple frequency shifts. In
+this section, a detailed analysis on the role of FFT/IFFT in OFDM is
+presented; based on the analysis and discussion, the FFT / IFFT block is
+replaced by NCO.
+3.6.1 Review of NCO based OFDM
+Kaiser et al (2004) suggested architectures for the MIMO-OFDM
+transmitter and receiver sections. The MIMO-OFDM system takes a data
+stream and splits it into N parallel data streams, each at a rate 1/N of the
+original rate. Each stream is then mapped to a tone at a unique frequency and
+combined together using the IFFT to yield the time-domain waveform to be
+transmitted. Font-Bach et al (2011) realized MIMO-OFDM model on FPGA
+for real time applications supporting WiMax standards. The design uses IP
+cores, DSP block sets inbuilt RAMs and is targeted on Virtex 4 FPGA, and it
+
+44
+occupies 77% of the total resources and operates at a maximum frequency of
+20 MHz. Jeoong Park et al (2006) proposed an efficient FPGA for a MIMO-
+OFDM physical layer, based on a pipelined architecture, to improve resource
+utilization on Virtex-2 FPGA and have also attempted for reconfigurability.
+The design achieves wireless bandwidth of 2 to 7 Mbps and has a handshake
+delay of 200-500 ms.
+Matthew Welborn et al (2005) suggested that, to achieve data rates
+close to 1.5-2 Gbps in 500 MHz bandwidth, it would require scaling to 64-
+QAM, where there is a significant difference in power efficiency between
+QPSK and 64-QAM. Benoit Le Saux et al (2006) proposed a MIMO system
+with OFDM that has greater potential like reduction in ISI, decrease in
+fading, increase in bandwidth, and increase in data rates. Changchuan Yin et
+al (2006) presented the theoretical and simulation results for LS channel
+estimation in MIMO-OFDM based on two types of pilot structure i.e., block
+type pilot and the comb-type pilot. Oscar Robles Palacios and Carlos Silva
+Cardenas (2008) suggested the architecture, consisting of an oscillator based
+on direct digital synthesizer (DDS) techniques which is a digital control
+method of generating multiple frequencies from a reference clock signal. This
+characteristic provides a system with great accuracy in terms of signal
+integrity. The advantage of using the NCO over the IFFT structure is the
+increase in frequency of operation and reduced resource requirement on the
+FPGA.
+Veena et al (2011 b) discussed about NCO based OFDM
+implemented on FPGA with reconfigurable logic. Vikram Nandyal et al
+(2010) concentrated on the area and speed optimization for NCO architecture
+on an FPGA platform. OFDM for power line communications have been
+concentrating more on noise minimization process. Sood et al (2010),
+Gunawan et al (2005), Lin et al (2007), Cavalcanti et al (2009), and Meng et
+
+45
+al (2005) have discussed about noise minimization schemes for PLC. For high
+speed applications that support data rate more than 160 Mbps for power line
+communication, it is required to design high speed NCO structures. In this
+work, a novel architecture for NCO based OFDM is designed and
+implemented on FPGA for Power Line Communication System.
+3.6.2 Realization of NCO based OFDM
+Figure 3.6 Top level block diagram of IFFT operation at the transmitter
+IFFT in OFDM converts frequency domain signals to time domain
+signals, the input to IFFT block is I and Q data from the modulator that can
+be QPSK or QAM. Figure 3.6 shows the top level block diagram of IFFT
+operation. As the input to IFFT block is QPSK or QAM modulated data,
+consider a data sequence (d , d , d , , d ), where each d is a complex
+0 1 2 N-1 n
+number d =a +jb . As in Figure 3.6, Re (f) and Im (f) are the a and b
+n n n n n
+coefficients. The modulated data are expressed as in Equation (3.12).
+(3.12)
+
+46
+x(i) is the QAM modulated data, S(K) is the IFFT modulated data; expanding
+S(K) for N=8, the result is
+(3.13)
+The QAM symbols x(1), x(2), .x(8) are multiplied by
+orthogonal phase shifted carrier signals to generate OFDM signals. As the
+carrier signal is complex, OFDM computation requires complex multipliers
+and adders thus increase hardware complexity. Also the QAM symbols need
+to be converted into parallel data and hence introduces delay. Hence, FFT
+and IFFT are replaced with NCO. Figure 3.7 can be used in the generation of
+OFDM signal using NCO logic. The carrier signal or the IFFT basis function
+can be generated using an NCO and can be used to modulate the QAM
+symbols. The orthogonality of modulated data can be achieved by generating
+carrier signals from the NCO that have orthogonal phase. The incoming
+symbols are multiplied by NCO carrier signals (orthogonal in phase), the
+modulated data are accumulated to generate the OFDM signal. Use of NCO
+block reduces computation complexity, as the number of intermediate
+registers required to store the real and imaginary part of FFT output are
+eliminated.
+Figure 3.7 NCO based OFDM
+
+47
+The OFDM transmitter and receiver block based on NCO is shown
+in Figure 3.8 and Figure 3.9 respectively as discussed by Veena &
+Shanmugasamy (2011 a).
+Figure 3.8 NCO based OFDM transmitter
+
+48
+Figure 3.9 NCO based OFDM receiver
+The IFFT/FFT block in the OFDM transmitter and receiver pair is
+replaced using NCO block. It can also be observed that the serial to parallel
+and parallel to serial conversion is still retained. In this work, a modified
+OFDM is proposed, that eliminates the use of serial to parallel and parallel to
+series conversion. The modified OFDM transmitter and receiver block are
+shown in Figure 3.10 and 3.11 respectively. The output of the space time
+encoder or MIMO output is directly fed into NCO block that generates sine
+and cosine signals, retaining orthogonality and every symbol is multiplied and
+added to generate the OFDM output. The proposed architecture reduces delay
+as there is no need to convert serial data to parallel data prior to modulation.
+Figure 3.10 Top level block diagram of NCO based OFDM transmitter
+model
+
+49
+Figure 3.11 Top level block diagram of NCO based OFDM receiver
+model
+The modified NCO based OFDM system is designed, modeled,
+and implemented on FPGA.
+A similar logic is adopted at the receiver side, thus reducing
+processing delay at the transmitter and receiver. One of the main reasons for
+replacing IFFT/FFT with NCO is the area complexity and delay, hence it is
+required to prove that the NCO based OFDM model is optimized in terms of
+area and delay compared to FFT based OFDM model. A Simulink model of
+NCO based OFDM is developed to demonstrate the logic or functional
+correctness of OFDM system.
+In order to compare both the OFDM models, common parameters
+are chosen in designing the software development model. Table 3.2 shows
+the design specifications of FFT/NCO OFDM model. The input frequency is
+varied from 100 KHz to 200 KHz, with a sampling rate of 40Kbps. The QAM
+modulation scheme is adopted prior to OFDM modulation using NCO logic.
+The channel is assumed to have Gaussian noise of SNR greater than 60dB.
+
+50
+Table 3.2 Design specifications for FFT / NCO OFDM model
+Specifications FFT-OFDM NCO-OFDM
+Maximum Input Frequency 100-200 KHz 100-200 KHz
+Sample time 1/40000 1/40000
+Modulation 32 QAM and 64 32 QAM and 64 QAM
+QAM
+FFT/IFFT size 256 -
+Number of data points in lookup - 17
+table
+Quarter wave sine lookup table size - 34 bytes
+Spurious dynamic range - 48 dB
+Frequency resolution - 30.5176 MHz
+Channel AWGN AWGN
+Channel SNR >60dB >60dB
+3.6.2.1 Design of QPSK and QAM
+The implementation of QPSK is like writing the symbols in the
+constellation diagram in terms of the sine and cosine waves used to transmit
+them (2014 http://en.wikipedia.org).
+(3.14)
+Four phases /4, 3 /4, 5 /4 and 7 /4 are generated as mentioned
+in Equation (3.15). It also results in a two-dimensional signal space with unit
+basis functions:
+
+51
+(3.15)
+In-phase component of the signal is defined by the first basis
+function and the quadrature component of the signal is defined by the second
+basis function. So, the signal constellation consists of the 4 points in the
+signal-space.
+The factors of 1/2 indicate that the total power is split equally
+between the two carriers. Two independent BPSK signals comprise QPSK. It
+is not necessary that the signal-space points for BPSK split the symbol (bit)
+energy over the two carriers. Variety of techniques are available for QPSK
+system implementation. Illustrations of the major components of the
+transmitter and receiver structure are shown in Figure 3.12
+Figure 3.12 QPSK modulator
+QPSK can be seen as two independently modulated quadrature
+carriers rather than viewing it as quaternary modulation. With this
+
+52
+interpretation, the even (or odd) bits are used to modulate the in-phase
+component of the carrier, while the odd (or even) bits are used to modulate
+the quadrature-phase component of the carrier. Independent demodulation is
+possible as BPSK is used on both carriers. In turn, the probability of bit-error
+for QPSK is the same as that of BPSK as mentioned in Equation (3.16)
+(3.16)
+= Energy-per-bit
+ = Energy-per-symbol
+ = Noise power spectral density
+ = Probability of bit-error
+ = Probability of symbol-error
+However, in order to achieve the same bit-error probability as
+BPSK and due to the simultaneous transmission of two bits, QPSK uses twice
+the power compared to BPSK. The symbol error rate is defined by Equation
+3.17.
+(3.17)
+If the signal-to-noise ratio is high (as is necessary for practical
+QPSK systems) the probability of symbol error may be approximated as in
+Equation (3.18).
+(3.18)
+
+53
+Based on the mathematical equations presented, Simulink model
+for QPSK and QAM modulation schemes are developed and is used in OFDM
+system with NCO.
+3.6.2.2 Design and analysis of NCO for OFDM
+Generation of sines and cosines for OFDM system can be carried
+out using two different techniques. One is based on Direct Digital
+Synthesizers and another on Numerically Controlled Oscillators. The
+principle of operation of DDS and NCO are the same. Direct digital synthesis
+(DDS) is a technique for using digital data processing blocks as a means to
+generate a frequency- and phase-tunable output signal refered to a fixed-
+frequency precision clock source. An NCO is similar to DDS, the only
+difference is that the input to an NCO are constants which are phase and
+frequency offset based on which sine and cosine frequencies are generated. In
+a DDS, a reference clock is required to generate various sinusoids. The Direct
+digital synthesizer can be implemented from a precision reference clock, an
+address counter, a programmable read only memory (PROM), and a DAC.
+The common logic of frequency generation in NCO and DDS is given in
+Figure 3.13
+Clock Address Sine D / A Output
+Counter Look-up
+f c table Register Converter Fout
+Figure 3.13 Generation of digital sinusoids
+A reference clock f is used in generating an address for the sine
+c
+look-up table, the output of the lookup table is registered and is converted to
+analog data using the DAC (www.analog.com -1999). PROM stores the
+
+54
+digital amplitude information, related to a complete cycle of a sine wave. The
+PROM is almost equivalent to a sine look-up table. PROM s memory
+locations are accessed by an address counter and the content (the equivalent
+sine amplitude words) present in the memory is presented to a high-speed
+D/A converter.
+The D/A converter generates an analog sine wave in response to the
+digital input words from the PROM. The output frequency of this DDS
+implementation is dependent on the frequency of the reference clock, and sine
+wave step size that is programmed into the PROM. The output frequency can
+only be changed by changing the frequency of the reference clock or by
+reprogramming the PROM. Neither of these options supports high-speed
+output frequency hopping.
+3.6.2.3 Design of NCO
+With the introduction of a phase accumulator function into the
+digital signal chain, this architecture becomes a numerically-controlled
+oscillator which is the core of a highly-flexible DDS device. The address
+counter in Figure 3.13 is replaced by a phase accumulator before the sine
+look-up table as shown in the Figure 3.14. Phase circle given in Figure 3.15
+visualizes the sine wave oscillation as a vector rotating around the circle.
+
+55
+Phase Phase to
+Tuning D / A f
+ Register amplitude out
+word Converter
+Converter
+System
+clock
+Figure 3.14 Numerically Controlled Oscillator
+Figure 3.15 Phase circle diagram for sine wave generation
+Each designated point on the phase wheel corresponds to the
+equivalent point on a cycle of a sine waveform. As the vector rotates around
+the wheel, a corresponding output sine wave is being generated. One
+revolution of the vector around the phase wheel, at a constant speed, results in
+one complete cycle of the output sine wave. The phase accumulator is utilized
+to provide the equivalent of the vector s linear rotation around the phase
+wheel.
+
+56
+The contents of the phase accumulator correspond to the points on
+the cycle of the output sine wave. The number of discrete phase points
+contained in the wheel is determined by the resolution, N, of the phase
+accumulator. The output of the phase accumulator is linear and cannot
+directly be used to generate a sine wave or any other waveform except a ramp.
+Therefore, a phase-to amplitude look-up table as in Table 3.3 is used to
+convert a truncated version of the phase accumulator s instantaneous output
+value into the sine wave amplitude information that is presented to the D/A
+converter. Most DDS architectures exploit the symmetrical nature of a sine
+wave and utilize mapping logic to synthesize a complete sine wave cycle from
+ cycles of data from the phase accumulator. The phase-to-amplitude look-up
+table generates all the necessary data by reading forward, then back through
+the lookup table.
+Table 3.3 phase-to amplitude look-up table
+
+57
+Reference
+Clock
+Tuning Phase Amplitude
+D / A
+word Accumulator / Sine
+Converter
+Conversion
+Figure 3.16 NCO with phase accumulator
+Figure 3.16 shows the NCO block with phase accumulator. The
+phase accumulator is actually a modulus M counter that increments its stored
+number each time it receives a clock pulse. The digital word M contained in a
+delta phase register determines the magnitude of the increment and is summed
+with the overflow of the counter. The word in the delta phase register
+maintains the phase step size between reference clock updates; it effectively
+sets how many points to skip around the phase wheel.
+The phase accumulator overflows faster, when the jump size is
+larger and completes its equivalent of a sine wave cycle. The frequency
+tuning resolution of the NCO architecture is controlled by this jump size. The
+relationship of the phase accumulator and delta phase accumulator forms the
+basic tuning equation for NCO architecture as mentioned below in Equation
+(3.19).
+Where
+FOUT = the output frequency of the NCO
+M = the binary tuning word
+
+58
+REFCLK = the internal reference clock frequency (system clock)
+N = The length in bits of the phase accumulator
+Changing the value of M results in immediate and phase-
+continuous changes in the output frequency. Practically, frequency tuning
+word is loaded into an internal serial or byte-loaded register which precedes
+the parallel-output delta phase register. This minimizes the package pin count
+of the NCO device. The NCO output frequency changes as soon as the
+parallel-output delta phase register is clocked and the buffer register is loaded.
+The maximum rate at which the buffer register can be loaded and executed
+limits the speed of changing the output frequency of the NCO. Obviously, a
+parallel byte load control interface enhances frequency hopping capability.
+The length of the phase accumulator (N) is the length of the tuning word
+which determines the degree of frequency tuning resolution of the NCO
+implementation. For an output frequency of 41 MHz, REFCLK is 122.88
+MHz and the tuning word length is 32 bits (binary).
+The resulting equation (3.20) would be,
+Solving for M,
+
+59
+When the M value is loaded and the reference clock frequency is
+122.8 MHz, then the frequency control register provides an output frequency
+of 41MHz.
+3.6.2.4 Design of software reference model for NCO
+The NCO block generates a multichannel sinusoidal signal, each
+output channel is independent in phase and frequency to each other
+(http://www.mathworks.in/help/dsp/ref/nco.html). The implementation of a
+numerically controlled oscillator (NCO) has two distinct parts, accumulation
+and addition of dither. The phase increment is accumulated by the phase
+accumulator and the phase offset is added. Then, an internal dither signal is
+added. Using the quantized results of the phase accumulator, to select the
+values from the lookup table, NCO output is calculated. Given a desired
+output frequency F , the value of the phase increment block parameter is
+0
+given by
+where N is the accumulator word length and F is the sampling
+S
+frequency.The frequency resolution of an NCO is defined by
+Given a desired phase offset in radians, the Phase offset block
+parameter is calculated with Phase offset = (2N.Desired phase offset) /2 . The
+spurious free dynamic range (SFDR) is estimated as follows for a lookup
+table with entries, where P is the number of quantized accumulator bits.
+ SFDR = (6P) dB without dither
+
+60
+ SFDR = (6P+12) dB with dither
+This block uses a quarter-wave lookup table technique that stores
+table values from 0 to /2. The block calculates other values on demand using
+the accumulator data type, and then casts them into the output data type. This
+can lead to quantization effects at the range limits of a given data type. For
+example, a case where one would expect the value of the sine wave to be 1
+at can be considered. Because the lookup table value at that point must be
+calculated, the block might not yield exactly 1, depending on the precision of
+the accumulator and output data types. In this work the NCO designed, can
+generate a maximum frequency of 49.9 MHz, which supports 64, 32 and 16
+subcarrier applications. A smoother sine and cosine oscillation generation is
+ensured by 12-bit quantization along with the LUT of 4096 entries. Figure
+3.17 shows the designed NCO model. The 32-bit phase accumulator output is
+quantized to 12 bit output and is used to access the contents of LUT. The LUT
+consists of sine and cosine data that is read out to generate the required
+signals for modulation.
+The parameters taken for designing the NCO are:
+ Desired output frequency F =510Hz
+0
+ Frequency resolution f= 0.05Hz
+ Spurious free dynamic range SFDR >= 90 dB
+ Sample period T =1/8000 s
+s
+ Desired phase offset /2
+ The number of required accumulator bits is calculated as 18
+
+61
+ The resolution frequency is calculated from N as f= 0.0305
+ For a lookup table with 2p entries, P is the number of
+quantized accumulator bits, taken as P=14
+ Phase increment = 16417
+ Phase offset= 65536
+Figure 3.17 NCO design
+Figure 3.18 and Figure 3.19 show the Simulink model of NCO
+based OFDM transmitter and receiver section respectively. The modified
+architecture is modeled in Simulink and the results obtained based on an
+experimental setup for known sets of inputs are compared with the results of
+the software reference model. From the comparison of results it is found that
+the modified architecture achieves better accuracy and also more flexible.
+
+62
+Figure 3.18 Simulink model of modified OFDM transmitter system
+Incoming signal which is a sine wave of frequency in the range of 100-
+200 KHz is modulated using various modulation schemes. The modulated
+symbols are further modulated using NCO logic. The orthogonal sub carriers
+are cyclic prefixed and is transmitted through the Gaussian noise channel. The
+received signal is demodulated at the receiver and the message signal is
+reconstructed. The BER is computed considering the input section, where 16
+point cyclic prefix is added to the signal and summed up to be transmitted.
+
+63
+Figure 3.19 Simulink model of modified OFDM receiver system
+The transmitted OFDM signal is first fed to the cyclic prefix
+removal section. The 16-point cyclic prefix is attenuated from the transmitted
+OFDM signal. The cyclic prefix is removed since it is the redundant part of
+the OFDM signal which is used to overcome the effects of the output signal at
+the transmitter and receiver respectively. In order to achieve less BER,
+different SNRs are used for analysis. SNR is the ratio between the signal
+power and the noise power. These powers must be averaged over multiple
+symbols to smooth out the variations in the noise. The channel properties are
+varied to obtain different SNRs.
+
+64
+Performances of various modulation schemes are analyzed and compared in
+Table 3.4.
+Table 3.4 Performances of various modulation schemes
+Spectral Required SNR(dB)
+efficiency
+Modulation
+(b s Hz)
+scheme
+(coherent) BER< BER< BER< BER<
+Frenzel et
+al (2008)
+1x10-2 1x10-4 1x10-5 1x10-6
+BPSK 1 4.32 8.41 9.61 10.42
+QPSK 2 7.33 11.41 12.58 13.48
+16-QAM 5 17.75 21.58 22.74 23.58
+64-QAM 6 19.94 24.39 25.60 26.52
+128-QAM 7 23.62 27.60 28.76 29.83
+256-QAM 8 25.74 30.34 31.6 32.61
+From the results obtained, QPSK and BPSK achieve a good BER with less
+SNR. This implies that even with a large amount of noise existing in the
+channel, BPSK and QPSK schemes perform better and are able to reconstruct
+the message. QAM modulated data achieve poor BER compared with BPSK
+and QPSK, but the spectral efficiency of these schemes is inferior. For higher
+spectral efficiency use of high QAM modulators is recommended
+In this work, QPSK and 16 QAM based OFDM modulator are
+chosen as they achieve higher spectral efficiency compared with BPSK. For
+reconfigurability of OFDM modulator, in this work a modulator and
+switching block are designed to switch between QPSK and 16 QAM based on
+
+65
+the required BER and SNR. In noisy environments, QPSK is adopted and for
+higher bandwidth of spectral efficiency 16 QAM is adopted. Figure 3.20
+presents the reconfigurable OFDM demodulator using QPSK and 16 QAM.
+The transmitter section is fed with a sine input, which forms the
+input to the modulator block which consists of two modulators, QPSK and
+16-QAM. The modulation scheme is chosen depending on the channel
+characteristics, which is monitored by the DB module of the MIMO-OFDM
+system. 16-QAM is a preferred modulation technique, but when the BER is
+high, as monitored and reported by the DB module, the modulation scheme
+chosen by the DB module will be QPSK, which is more immune to BER as
+compared to 16-QAM, albeit resulting in a decrease of the data rate of
+transmission. The modulated data is then multiplied with the subcarriers
+generated by the NCOs. This is later fed to the cyclic prefix of multipath
+fading. Once the 16-point cyclic prefix is removed, the OFDM signal is then
+fed to the de-mapping section.
+The de-mapping of the modulated data is carried out by multiplying
+the subcarrier frequencies generated by the NCO at the receiver section. The
+de-mapped data is then fed to either the QPSK or 16-QAM demodulator
+section depending on the mode of operation of the system. The system
+operates in the QPSK mode when the BER exceeds the threshold. The 16-
+QAM mode is the preferred mode of operation when the BER is below the
+threshold limit of the system. The QPSK mode results in the system operation
+in low data rate environments, unlike the high data rate 16-QAM mode of
+operation.
+
+66
+Figure 3.20 Switching module of the re-configurable MIMO-OFDM
+system
+Figure 3.20 depicts the switching module of the re-configurable
+MIMO-OFDM system. The switching module presents the re-configurable
+feature to the MIMO-OFDM system. The switching module switches between
+the QPSK and 16-QAM based on the signal MODE . If the signal MODE 
+is set to 0 or low, the system operates in QPSK mode. If the MODE is set
+to high or 1 the system operates in QAM mode. In QPSK mode the input fed
+to the system is fed to the QPSK modulator before mapping the modulated
+data onto the subcarriers. In QAM mode of operation the system input is fed
+to the 16-QAM modulator after which the modulated data are mapped onto
+the subcarriers for further processing.
+3.6.2.5 Results of the software reference model
+Figure 3.21 illustrates the OFDM signal being transmitted out of
+the transmitter modeled in Simulink. It illustrates the orthogonal overlapping
+of the subcarriers in the OFDM signal generated. The results of both the IFFT
+and NCO based architecture were compared and found to be identical.
+
+67
+Figure 3.21 OFDM signal generated by the reference model
+Since the overlapping of the subcarriers is orthogonal, the
+interference between the subcarriers is absent. The sinusoidal waveforms
+making up the tones in OFDM have the special property of being the only
+Eigen-functions of a linear channel. Orthogonality property prevents
+interference between adjacent tones in OFDM systems, which is similar in
+capability of the human ear to distinguish between each of the tones created
+by the adjacent keys of a piano. This property in combination with a small
+amount of guard time to each symbol enables the orthogonality between the
+tones to be preserved in the presence of multipath fading. To maintain the
+orthogonality in an OFDM system, a cyclic prefix is a critical concept. The
+cyclic prefix is actually a copy of the last portion of the data symbol appended
+to the front of the symbol during the guard interval. Multipath causes tones
+and delayed replicas of tones to arrive at the receiver with some delay spread.
+
+68
+Then misalignment occurs between sinusoids. The cyclic prefix is
+appropriately chosen to serve as a guard time to eliminate ISI. The trade-off
+involved here is that the duration of the cyclic prefix should be long enough to
+account for the multipath delay that may be experienced by the system.
+However, longer the duration of the cyclic prefix, the higher is the system
+overhead. The Figure 3.22 illustrates the input fed to the re-configurable
+MIMO-OFDM module and the same being recovered at the end of the
+receiver section of the module.
+Figure 3.22 System input and recovered input signal at the receiver
+The system input is fed to either the QPSK or QAM modulator
+based on the signal provided by the re-configurable switching module. Once
+the input is modulated by either the QPSK or QAM modulator, the modulated
+data are then mapped onto the subcarriers generated by the NCO. After the
+mapping of the modulated data onto the subcarriers, the 64 subcarriers used in
+the design are then summed together to form the OFDM signal. This is
+followed by the insertion of 16-point cyclic prefix. The generated OFDM
+
+69
+signal is then passed on to the receiver section for the recovery of the system
+input. In the receiver section the OFDM signal is first passed through the
+cyclic prefix removal section. Once the cyclic prefix is removed, the
+modulated data is to be de-mapped from the subcarriers. The de-mapping is
+carried out by multiplying the subcarrier frequency with the OFDM signal.
+Once the modulated data is de-mapped from the subcarriers, it is then fed to
+either the QPSK demodulator or 16-QAM demodulator depending on the
+mode of operation. The recovered input is spectrally inferior to the system
+input due to the fact that only the DF module is modeled. To recover a
+spectrally better input signal, the RF front-end and backend modules need to
+be modeled and integrated with the DF module.
+The criticality of the NCO in the design has been discussed. The
+modified faster DF MIMO-OFDM module has been introduced, wherein the
+NCOs have replaced the conventional IFFT based systems. The re-
+configurability of the design lets the system to choose the best available
+modulation scheme to maintain minimal data transmission losses. The
+receiver section also utilizes the NCOs to recover the modulated signal from
+the transmitted OFDM signal, resulting in faster operation of the overall
+system.
+3.6.2.6 Software model for NCO based OFDM model
+The Simulink model for the NCO is shown in Figure 3.23. An input
+signal which is a random number is used in generating random frequencies
+from the NCO, the sines and cosine frequencies are captured using frequency
+spectrum blocks in Simulink to obtain the frequency spectrum. A small
+amount of gain is introduced to analyze the SFDR of NCO frequencies
+generated. A noise signal is also introduced at the input to analyze the
+performances of the NCO. The frequency spectrum of NCO design is
+presented in Figure 3.24 (a) and (b). From the spectrum, it is found that the
+
+70
+NCO generates a single frequency and the noise sources generated are below
+300dB, thus proving the spectral purity of the NCO. Since OFDM requires
+orthogonal frequencies for modulation, NCO generates the required sub
+carriers for modulation.
+Figure 3.23 Simulink modelling of NCO with gain
+
+71
+Figure 3.24 (a) NCO spectrum output (b) output of NCO with gain of 0.4
+The modified architecture is modeled in Simulink and the results
+obtained based on an experimental setup for known sets of inputs are
+compared with the results of the software reference model. From the
+comparison of results, it is found that the modified architecture achieves
+better accuracy and is also more flexible. Figure 3.25 shows the Simulink
+model for modified MIMO-OFDM architecture. In the proposed design there
+are four subcarriers used to modulate the data at the receiver,
+correspondingly, there are four sub carrier demodulators. In order to generate
+the sub carrier frequencies, the sine and cosine outputs of NCO block are
+used.
+
+72
+Figure 3.25 NCO based OFDM
+Figure 3.26 OFDM demodulator using NCO
+
+73
+The modulated data are passed through AWGN channel. At the
+receiver section, the incoming signal is passed through four different
+subsystems for demodulation. The outputs of all the demodulators are
+combined and is sent to the QAM/QPSK demodulator as shown in Figure
+3.26.
+3.7 DESIGN AND FPGA IMPLEMENTATION OF NCO BASED
+OFDM
+The criticality of the NCO in the design has been discussed. The
+modified faster DF MIMO-OFDM module has been introduced, wherein the
+IFFTs are replaced by the NCO based systems. The re-configurability of the
+design lets the system choose the best available modulation scheme to
+maintain minimal data transmission losses. The receiver section also utilizes
+the NCOs to recover the modulated signal from the transmitted OFDM signal,
+resulting in faster operation of the overall system. For implementation,
+SPARTAN 3 FPGA and Virtex FPGAs from Xilinx are targeted for
+performance analysis. Figure 3.27 presents the top level architecture of NCO
+based OFDM module. The basic building blocks that have been designed and
+integrated are the QAM, and QPSK modulator/demodulator, intermediate
+memories to store the input sample and the modulated data, NCO, and
+control logic for clock and data synchronization.
+Figure 3.27 Top level architecture of NCO based OFDM module
+
+74
+In this section, the design of the modulator and NCO block for
+OFDM are presented. Various optimization techniques that have been adopted
+to improve the performances of OFDM for real time applications are also
+presented.
+3.7.1 Design of 16-QAM
+Quadrature Amplitude Modulator (QAM) is a kind of modulation
+where both amplitude shift keying and phase shift keying are used to transmit
+the message signal over a distance. The 16-QAM is a 16 state Quadrature
+amplitude modulation. Four In-phase and four Quadrature phase values are
+used, yielding 4 bits per symbol modulation. 16-QAM constellation consists
+of 16 points with 4 different amplitudes and 4 different phases. Each symbol
+is mapped to a particular amplitude and phase present in the constellation.
+The input to the QAM shown in Figure 3.28 is fed to the Serial-in
+Parallel-out (SIPO) block through the serial pin. The 4-bit parallel data is then
+passed on to the two Quad Phase shift keying (QPSK) blocks. The first QPSK
+block is fed with the two MSB bits of the SIPO block, whereas the second
+QPSK is fed with the outputs of two XNOR gates whose inputs are the four
+bits of the output from the SIPO block. The outputs of the QPSK blocks, 9-
+bits each, are then fed to the adder, where both of them are added to produce
+a 10-bit QAM output.
+Figure 3.28 QAM modulator
+
+75
+3.7.2 Design of modified NCO
+The design consists of an oscillator based on direct digital synthesis
+(DDS) techniques. DDS techniques are defined as a digital control method of
+generating multiple frequencies from a reference clock signal. This provides a
+system with great accuracy in terms of signal integrity. The core of the DDS
+scheme is the phase accumulator, which is basically a counter that increments
+its count value at every rising edge of the clock and represents the periodical
+characteristic of a sine wave. However, it is necessary to clarify that the
+increment is set by the Tuning Word signal, which has a word length of M
+bits. Thus, it is possible to vary the frequency by changing the Tuning Word
+value. The signal obtained from this stage becomes the memory address (M-
+bit word) of the lookup table. The NCO designed with a 32-bit tuning word,
+instead of 30-bit tuning word increases the range of frequency.
+3.7.3 FPGA implementation of NCO based OFDM
+Figures 3.29 and Figure 3.30 depict the hardware synthesized for
+QPSK and 16-QAM modules respectively. The RTL was synthesized in
+Xilinx ISE tool targeting SPARTAN 3 FPGA board. The QPSK designed in
+this section is a 4-QPSK system. Henceforth in this thesis, 4-QPSK will be
+referred as QPSK system. In QPSK systems the possible inputs fed to the
+system are 00 , 01 , 10 and 11 . The QPSK produces the output for the
+four possible inputs in terms of sine wave with constant amplitude but varying
+phases.
+
+76
+Figure 3.29 Synthesized hardware for QPSK
+The QPSK design consists of a look-up table (LUT) comprising of
+the values for the sine wave generation. The 8-bit sine wave was generated
+with the aid of the LUT with 256 entries. The same LUT was utilized for the
+generation of sine and cosine waves. The cosine wave generation was
+possible with the same LUT by starting the count from one-fourth in the table
+to obtain a 90 degree phase difference from the sine wave. The phase
+selection section determines the phase for the four possible inputs by selecting
+the pre-determined entries from LUT.
+The initial hurdle that was encountered due to the QPSK and QAM
+modules, depicted in Figure 3.30 and Figure 3.31 respectively are that their
+outputs were in the form of 9-bit and 10-bit data. The input to the QAM as
+shown in the Figure 3.30 is fed to XNOR and the first QPSK block. The first
+QPSK block is fed with the two MSB bits of the input, whereas the second
+QPSK is fed with the outputs of two XNOR gates. The first QPSK block is
+
+77
+used to choose one of the four quadrants, whereas the second QPSK with
+XNORed inputs chose the particular phase and amplitude point in the already
+chosen quadrant by the first QPSK. The outputs of the QPSK blocks, 9-bits
+each, are then fed to the adder where both of them are added to produce a 10-
+bit QAM output.
+Figure 3.30 Synthesized hardware for 16-QAM
+These modulated data were then multiplied with the subcarriers
+generated out of the NCO. The output of the NCO was 12-bit data, which
+when multiplied with 9-bit QPSK output gave rise to a 20-bit product. The
+20-bit product was later summed up with the remaining subcarriers to form a
+21-bit OFDM signal in the QPSK mode of operation. During the QAM mode
+of operation, the 10-bit QAM output was multiplied by 12-bit NCO output to
+generate a 21-bit product, which was later summed up to produce a 22-bit
+OFDM signal. This led to an unwanted scenario where the OFDM signal
+generated, in two available modes of modulation, had different amplitudes.
+This led to difficulties in recovering the modulated signals at the receiver
+section of the DF MIMO-OFDM module. To achieve the OFDM signal with
+same amplitudes in two modes of operation, the LSB of the OFDM signal
+generated in the QAM mode was trimmed. This was accompanied with data
+loss which was minimal since the LSB was trimmed. Figure 3.31 depicts the
+
+78
+synthesized hardware of the NCO block in Xilinx ISE tool targeted for the
+SPARTAN 3 FPGA board.
+The synthesized NCO, depicted in Figure 3.31, consists of the
+phase accumulator section, quantization section, and the LUT. The phase
+accumulator accumulates the tuning word fed to the NCO until the
+accumulator overflows. Once the accumulator, basically a counter, overflows,
+it starts the count again until the system is reset or the tuning word is changed.
+The value increments, in the accumulator, with every rising edge of the clock
+represent the periodical characteristic of a sine wave. The quantization section
+quantizes the 32-bit word, generated by the phase accumulator, into a 12-bit
+word which represents the address location of the LUT.
+Figure 3.31 Synthesized hardware of NCO
+
+79
+Figure 3.32 Hierarchical synthesized hardware for re-configurable DF
+MIMO-OFDM module
+Figure 3.32 depicts the complete and hierarchical hardware,
+synthesized by Xilinx ISE tool, of re-configurable DF MIMO-OFDM module.
+The transmitter section consists of the QPSK and QAM modulator sections
+along with the switching module, the NCO, cyclic prefix and adder section.
+The receiver section consists of QPSK and QAM demodulator, cyclic prefix
+removal section and the NCO. The QPSK and the QAM modulators form the
+initial section of the design to which the system input is fed. The modulation
+scheme is chosen based on the channel estimation scheme present in the DB
+section of the re-configurable MIMO-OFDM system. Once the modulation
+scheme is chosen, the input is passed through the selected modulator. The
+modulated data is then mapped onto the subcarriers generated by the NCO.
+The mapped subcarriers are then summed up. Then the 16-point cyclic prefix
+is added to the OFDM signal to prevent the multipath interference effects.
+
+80
+The generated OFDM signal is then fed to the receiver section for the
+recovery of the system input. Initially, the OFDM signal is fed to the cyclic
+prefix removal section. Once the prefix is attenuated from the OFDM signal,
+the modulated data is de-mapped from the subcarriers. The modulated data is
+de-mapped by multiplying the OFDM signal by subcarrier frequencies
+generated by the NCO. The obtained modulated data is then fed to the
+corresponding demodulator for the recovery of the system input.
+Thus the proposed OFDM module using NCO achieves the same
+functionality as that of OFDM with FFT. Various test signals have been used
+to validate the developed modules. The results obtained are compared with
+the reference model. The Simulink model developed is further modeled using
+Verilog HDL. The developed model is simulated using ModelSim and
+synthesized using Xilinx ISE for FPGA implementation. Virtex 5 FPGA is
+targeted for implementation of modified architecture. The implementation
+results of modified architecture are compared with the reference design
+reported by Shanmukha Swamy & Veena (2011 b) and are presented in
+Table 3.5 .
+Table 3.5 NCO based OFDM resource utilization
+FPGA Available NCO IFFT/FFT NCO
+Parameters resources ( Reference) (Reference) (Implemented)
+Slice
+69120 1014 1231 665
+Registers
+Slice FFs 1384 987 913 733
+Slice LUTs 69120 1328 971 822
+Bonded IOBs 640 56 4 44
+Max.
+248 MHz 212 MHz 356 MHz
+frequency
+
+81
+The relevance of the OFDM based systems is based on the fact that,
+these systems are immune to RF interferences, have high spectral efficiency,
+lower multipath distortion and support various modulation schemes for high
+data systems. The FPGA allows the rapid prototyping and implementation of
+the MIMO-OFDM system for its operational use. The modified NCO design
+utilized just 1% of the available slice on Virtex 5 Pro FPGA board, whereas
+the reference design requires 15% of it. Thus the modified NCO based OFDM
+design occupies 4 times less area, compared with the reference design. The
+maximum frequency achieved with modified NCO was two times faster than
+the reference design. The dynamic power of the modified NCO based
+architecture is 34 mW and leakage power of 8 W, which is 20% lower than
+the reference design.
+Implementation of OFDM module had encountered a few
+challenges in the initial stages. They were overcome with the methods
+proposed in this work. The major challenge that was encountered during this
+work was related to the frequency output that was generated out of the NCO.
+The designed NCO, initially, had a 10- bit sine wave generated out of it. The
+output sine wave was then multiplied with either the QPSK or the QAM
+outputs. At the receiver section of the digital front end OFDM module, the
+recovered modulated signal was encountering data loss. This prompted the
+NCO to be redesigned with a 212 entry LUT. The redesigned LUT had 12-bit
+sine wave generated out of it, leading to a spectrally better wave being
+generated. With the increase in sampling rate of the sine wave generated, the
+recovered wave was close to the input fed to the system. The basic building
+blocks of the OFDM module ,16-QAM, QPSK, NCO, adders and multipliers
+were designed. The NCO with 30-bit tuning word was required to generate
+higher frequency subcarriers. The LUT for the generation of the subcarriers
+was designed for 4096 locations instead of 1024 locations for a spectrally
+better subcarrier generation. The NCO design can be further tuned to
+
+82
+minimize carrier noise. Synchronization issues are one of the major
+challenges in NCO based OFDM design.
+3.8 SUMMARY
+Implementation of the re-configurable DF MIMO-OFDM module
+encountered a few challenges in the initial stages. The major challenge that
+was encountered during this project was related to the frequency output that
+was generated out of the NCO. The designed NCO, initially, had a 10-bit sine
+wave generated out of it. The output sine wave was then multiplied with
+either the QPSK or the QAM outputs. At the receiver section of the DF
+MIMO-OFDM module the recovered modulated signal encountered data loss.
+This prompted the NCO to be redesigned with a 212 entry LUT. The
+redesigned LUT had 12-bit sine wave generated out of it, leading to a
+spectrally better wave being generated. With the increase in sampling rate of
+the sine wave generated, the recovered wave was close to the input fed to the
+system. The basic building blocks of the re-configurable DF MIMO-OFDM
+module, 16-QAM, QPSK, NCO, adders, and multipliers, were designed in
+this chapter. The NCO with 30-bit tuning word was required to generate
+higher frequency subcarriers. The LUT for the generation of the subcarriers
+was designed for 4096 locations instead of 1024 locations for a spectrally
+better subcarrier generation.
+Recently Discrete Wavelet Transforms (DWT) and Inverse Discrete
+Wavelet Transforms (IDWT) have been adopted in OFDM. The next chapter
+discusses the design and analysis of optimized OFDM model based on
+DWT/IDWT.

@@ -1,0 +1,1036 @@
+68
+CHAPTER 3
+EVALUATION OF A SINGLE PHASE APLC
+3.1 INTRODUCTION
+Passive filter creates a low impedance path to divert the harmonic
+currents from the feeder to the filter path. Passive filters consisting of tuned
+LC filters or high pass filters are used to mitigate harmonics and normally,
+power capacitors are employed to improve the power factor of the utility.
+These conventional methods have the limitations of fixed compensation, large
+size and can also excite resonance conditions (Akagi 1996). Hence, several
+researchers have used shunt active power filters or Active Power Line
+Conditioners (APLC) as a viable alternative to compensate harmonics and to
+improve power factor.
+The purpose of an active power line conditioner is to compensate
+the utility line current waveform, so that, it approximates a sine wave in phase
+with the line voltage, when a nonlinear load is connected to the system.
+Cavallini & Montanari (1994), Dixon et al (1995), Hung (1998),
+Fang zeng peng (1998) and Po-TaiCheng et al (2000) have discussed the
+implementation of APLC. In these early APF designs, PWM based methods
+such as constant frequency control, sliding mode control, hysteresis control,
+and triangular waveform control are used to control the switches in the APF.
+The main shortcoming of this method is that, in order to obtain optimum
+results, relatively high switching frequencies are needed, which subsequently
+leads to high switching losses.
+
+69
+Yen-ju Wang & Robert M.O connell (2000) have used neural
+network techniques successfully to APLC control. They proposed an APLC
+consisting of neural network controller, a variable DC voltage source and DC
+to AC converter. Phumin Kirawanich & Robert M.O connell (2002) have
+designed fuzzy logic controller for the same APLC to mitigate THD and to
+improve power factor during both steady state and transient operating
+conditions. The same authors (2003) have developed hardware prototype for
+the proposed APLC based on frequency domain analysis to obtain desired
+compensation current and fuzzy PI controller. The APLC proposed by these
+researchers is used in this work.
+The requirements of harmonic free current waveforms and good
+power factor, under non sinusoidal voltage conditions, are contradictory to
+each other. Sincy George & Vivek Agarwal (2007) have formulated a single
+objective optimization problem with improvement in power factor as a
+objective subject to harmonics constraints. They proposed Lagrangian
+optimization for unbalanced load conditions. The same authors (2008)
+illustrate the active filter based PQ improvement which focuses on the
+reduction of THD and improvement of PF. The problem is complicated due to
+the presence of harmonics in current and voltage waveforms in the power
+system. Under these non sinusoidal supply conditions, an optimum
+performance is mandatory.
+Even in the optimization based APLC, a single objective function
+is considered to mitigate harmonics. The optimization of power factor, while
+reducing the harmonics, is not included. Harmonics are treated in a constraint
+where normally it is kept under the limit specified by IEEE standard 912. In
+practical situations, harmonics injecting loads are in abundance and definitely,
+the limit will be violated, if new additional nonlinear loads are installed.
+Hence, an attempt is to be made to compensate both power factor and
+
+70
+harmonics. In this work, the harmonics in the load current is estimated using
+DE-LS algorithm. Non dominated sorting genetic algorithm-II (NSGA-II) is
+used to optimize the compensation current to be produced by the APLC to
+optimize the power factor and THD subject to power quality constraints.
+Then, the output (compensation current) of APLC is controlled using
+conventional FFVS method and neural network. As the time taken by FFVS
+method is considerably large, it is not suitable for online operations. Hence, a
+high speed neural network controller and fuzzy logic controller are proposed.
+The FFVS method is used to obtain training samples for neural network
+because of its accuracy.
+The following sections brief the operation of APLC and soft
+computing techniques such as NSGA-II, Neural networks and Fuzzy logic
+technique used in this work.
+3.1.1 Operation of Active Power Line Conditioner
+Active Power Line Conditioners (APLCs) are capable of not only
+compensating harmonic current, but also compensate reactive power, negative
+sequence current and neutral wire current (zero sequence current). APLCs are
+also utilized to suppress voltage harmonics and voltage flickering, regulate
+load terminal voltages, balance voltages in a power system, and damp
+resonances. APLCs can be parallel (shunt) type, series type, and combination
+of both depending on the type of nonlinear loads and the required
+functionalities.
+The concept of the APLC is to detect or extract the unwanted
+harmonic components of a line current, and then to generate and inject a
+signal into the line in such a way to produce partial or total cancellation of the
+unwanted components. Active power filters could be connected either in
+series or in parallel to power systems. Therefore, they can operate as either
+
+71
+voltage sources or current sources. The shunt active filter is controlled to
+inject a compensating current into the utility system so that, it cancels the
+harmonic currents produced by the nonlinear load.
+The load current is nonlinear due to the nonlinear load. The series
+APLC is connected in series with the utility system through a matching
+transformer so that, it prevents harmonic currents from reaching the supply
+system or compensates the distortion in the load voltage. The series APLC is
+the "dual" of the shunt APLC. The APLC in this configuration is referred in
+the literature as the series voltage injection type, and it is suitable for
+compensating the load voltage in a weak AC system. It is controlled to insert
+a distorted voltage such that the load voltage is sinusoidal and is maintained at
+a rated magnitude.
+There are two fundamental approaches in APLC. One uses a
+converter, with an inductor to store up energy called current source converter.
+This energy is used to inject current of appropriate magnitude and frequency
+contents into the system. Another approach uses a capacitor as an energy
+storage element, called a voltage source converter. When the magnitude and
+the frequency of the ac output voltage or current are controlled by the pulse-
+width modulation of the inverter witches, such inverters are called PWM
+inverters.
+Active power line filtering can be performed in the time domain or
+in the frequency-domain. The correction in the time-domain is based on
+extracting the fundamental component of the distorted line current using a
+notch filter, finding the instantaneous error between the distorted waveform
+and its fundamental component, and compensating the deviation from the
+sinusoidal waveform by injecting the computed error into the line. The
+correction in the frequency-domain, on the other hand, is based on the
+extraction of the harmonic components from the line current. A distinct
+
+72
+advantage of the frequency-domain techniques is the possibility of selected
+harmonic elimination.
+Modern active filters or APLCs are superior in filtering
+performance, since the basic principle of the active filter is to precisely inject
+to the system voltage/current harmonics of nonlinear loads with same
+magnitude and opposite sign. Hence, they cancel each other and clean
+waveforms are obtained at the power line. They form effective solutions to
+many power quality problems. Depending on the APLC type, controllable
+reactive power compensation for power factor correction, voltage regulation,
+load balancing, voltage-flicker reduction, harmonic damping, harmonic
+isolation and/or their combinations could be provided.
+3.1.2 Non Dominated Genetic Algorithm- II (NSGA-II)
+It is a powerful general purpose optimization tool to solve
+optimizing problems which have two conflicting objectives. A sorting non-
+dominated procedure, where the entire individuals are sorted according to the
+level of non-domination, is adopted. Constraints are implemented using a
+modified definition of dominance without the use of penalty functions.
+Crowded comparison is the operator in which selections can be
+achieved considering ranking and crowding distance. Solutions are considered
+as part of a special rank or non-dominated level. The crowding distance is
+considered as an average distance between two points on both sides of
+selected solution point along each objectives function. Each objective
+function s boundary solution with largest and smallest values is assigned an
+infinity value. Figure 3.1 shows the major steps of ranking and sorting in
+NSGA-II algorithm. The flow chart for NSGA II is illustrated in Figure 3.2.
+
+73
+FFiigguurree 33..11 SStteeppss iinnvvoollvveedd iinn NNSSGGAA-II
+TTThhheee ppprrroooccceeessssss iiinnnvvvooolllvvveeeddd iiinnn ttthhhiiisss aaalllgggooorrriiittthhhmmm iiisss eeexxxppplllaaaiiinnneeeddd bbbrrriiieeeffflllyyy... TTThhheee
+pppooopppuuulllaaatttiiiooonnn iiisss iiinnniiitttiiiaaallliiizzzeeeddd aaasss uuusssuuuaaalll... AAAfffttteeerrr ttthhhaaattt,,, ttthhheee pppooopppuuulllaaatttiiiooonnn iiisss sssooorrrttteeeddd bbbaaassseeeddd ooonnn
+non-dddooommmiiinnnaaatttiiiooonnn iiinnntttooo eeeaaaccchhh fffrrrooonnnttt... TTThhheee fffiiirrrsssttt fffrrrooonnnttt bbbeeeiiinnnggg cccooommmpppllleeettteeelllyyy nnnooonnn-
+ddoommiinnaanntt sseett iinn tthhee ccuurrrreenntt ppooppuullaattiioonn aanndd tthhee sseeccoonndd ffrroonntt bbeeiinngg ddoommiinnaatteedd
+bbbyyy ttthhheee iiinnndddiiivvviiiddduuuaaalllsss iiinnn ttthhheee fffiiirrrsssttt fffrrrooonnnttt ooonnnlllyyy aaannnddd ttthhheee fffrrrooonnnttt gggoooeeesss sssooo ooonnn... EEEaaaccchhh
+iiinnndddiiivvviiiddduuuaaalll iiinnn eeeaaaccchhh fffrrrooonnnttt iiisss aaassssssiiigggnnneeeddd aaasss rrraaannnkkk (((fffiiitttnnneeessssss))) vvvaaallluuueeesss ooorrr bbbaaassseeeddd ooonnn fffrrrooonnnttt
+iiinnn wwwhhhiiiccchhh ttthhheeeyyy bbbeeelllooonnnggg tttooo... IIInnn aaaddddddiiitttiiiooonnn tttooo fffiiitttnnneeessssss vvvaaallluuueee,,, aaa nnneeewww pppaaarrraaammmeter called
+ccrroowwddiinngg ddiissttaannccee iiss ccaallccuullaatteedd ffoorr eeaacchh iinnddiivviidduuaall..
+LLLaaarrrgggeee aaavvveeerrraaagggeee cccrrrooowwwdddiiinnnggg dddiiissstttaaannnccceee wwwiiillllll rrreeesssuuulllttt iiinnn bbbeeetttttteeerrr dddiiivvveeerrrsssiiitttyyy iiinnn
+ttthhheee pppooopppuuulllaaatttiiiooonnn... PPPaaarrreeennntttsss aaarrreee ssseeellleeecccttteeeddd fffrrrooommm ttthhheee pppooopppuuulllaaatttiiiooonnn bbbyyy uuusssiiinnnggg bbbiiinnnaaarrryyy
+ttoouurrnnaammeenntt sseelleeccttiioonn bbaasseedd oonn tthhee rraannkk aanndd ccrroowwddiinngg ddiissttaannccee.. AAnn iinnddiivviidduuaall
+iiisss ssseeellleeecccttteeeddd iiinnn ttthhheee rrraaannnkkk iiisss llleeesssssseeerrr ttthhhaaannn ttthhheee ooottthhheeerrr ooorrr iiifff cccrrrooowwwdddiiinnnggg dddiiissstttaaannnccceee iiisss gggrrreeeaaattteeerrr
+ttthhhaaannn ttthhheee ooottthhheeerrr... TTThhheee ssseeellleeecccttteeeddd pppooopppuuulllaaatttiiiooonnn gggeeennneeerrraaattteeesss oooffffffsssppprrriiinnngggsss fffrrrooommm cccrrrooossssssooovvveeerrr
+aanndd mmuuttaattiioonn ooppeerraattoorrss.. TThhee ppooppuullaattiioonn wwiitthh ccuurrrreenntt ppooppuullaattiioonn and current
+ooffffsspprriinnggss iiss ssoorrtteedd aaggaaiinn bbaasseedd oonn nnoonn-ddoommiinnaattiioonn aanndd oonnllyy tthhee bbeesstt NN
+iiinnndddiiivvviiiddduuuaaalllsss aaarrreee ssseeellleeecccttteeeddd,,, wwwhhheeerrreee NNN iiisss ttthhheee pppooopppuuulllaaatttiiiooonnn sssiiizzzeee... TTThhheee ssseeellleeeccctttiiiooonnn iiisss bbbaaassseeeddd
+oonn rraannkk aanndd ccrroowwddiinngg ddiissttaannccee oonn tthhee llaasstt ffrroonntt..
+
+74
+Start
+Initialize
+population &
+gen = 0
+Obtain constraint
+satisfaction values and
+evaluate fitness
+Is No Identify non
+population dominated
+classified individuals
+?
+Obtain the
+Tournament selection front for all
+Reproduction individuals
+Crossover Select solution based on
+fronts & crowding
+distance calculation
+Gen=gen+1 Mutation
+Yes Is
+Gen < maxgen
+?
+No
+Stop
+Figure 3.2 Flow chart of NSGA-II
+3.1.3 Neural Networks
+A neural network is a system composed of neuron like processing
+elements and their interconnections. The processing elements are
+interconnected by gain coefficients called weights. Changing the weights of
+the elements will alter the behavior of the network. Training the neural
+
+75
+network means choosing the weights to achieve a desired input - output
+relationship. Figure 3.3 illustrates a three layer feed forward neural network
+with n inputs, m outputs and a single hidden layer.
+Figure 3.3 A single hidden layer feed forward neural network
+Many NN applications require the networks to solve diverse
+problems or to perform complex computations. To handle diverse problems or
+complex computations, the Multi Layer Perceptron (MLP) networks are
+introduced.
+MLPs are feed-forward NNs commonly trained in a supervised
+fashion with the error Back-Propagation (BP) algorithm. The BP algorithm is
+the generalization of the W-H learning algorithm to multi-layer networks. The
+algorithm consists of a forward pass and a backward pass. It is applied
+initially by passing an input signal, forward through the network in the
+direction towards the output until a set of the actual response is obtained from
+the network. The error signal is then generated based on the difference
+between the actual and the target response. Finally, the generated error signal
+is passed backwards through the hidden layers, in the direction towards the
+
+76
+inputs. During the forward pass, the synaptic weights of the network are
+fixed. It is during the backward pass that the synaptic weights are adjusted to
+adapt the network in producing desired outputs. The adaptation of a Back
+Propagation Network (BPN) with an arbitrary number of layers can be
+mathematically expressed as, W = X where is the learning rate,
+x is the input vector appearing at the input terminal of the weight and is a
+
+term associated with the error function, which is layer dependent. Lawrene
+Fausset (1994) provides the step by step algorithm of training of BPN. The
+basic BP algorithm is a gradient descent algorithm, which adjusts the network
+weights along the steepest descent direction of the error function (that is, the
+direction in which the error function decreases most rapidly is the negative of
+the gradient).
+3.1.4 Fuzzy Logic
+Fuzzy logic is one of the most successful applications of fuzzy set
+in which the variables are linguistic rather than numeric. Linguistic variables,
+defined as variables whose values are words in a natural language (such as
+large, small), may be represented by fuzzy sets. Fuzzy set is an extension of a
+crisp set where an element can only belong to a set (full membership) or not
+belong to all (no membership). Fuzzy sets allow partial membership, which
+means that an element may partially belong to more than one set.
+Knowledge base
+Decision
+Fuzzifier Defuzzifier
+making logic
+Plant
+Figure 3.4 A basic structure of fuzzy logic controller
+
+77
+The support of a fuzzy set A is the crisp set of all x X A (x) > 0.
+Hence, any element with membership value greater than zero in fuzzy set
+forms the support of that particular fuzzy set. If the support has only one
+element x , then the fuzzy set is called fuzzy singleton.
+0
+Fuzzy variables may be represented by various shapes of
+membership function such as triangular, trapezoidal, or a singleton.
+A Fuzzy Logic Controller (FLC) is based on a set of control rules
+(fuzzy rules) among linguistic variables. Usually, these rules are expression in
+the form of conditional statements (if - then statements).
+The structure shown in figure 3.4 consists of following four modules:
+a) Fuzzification - converts input data into suitable linguistic values.
+b) Knowledge Base - consists of a database with the necessary
+linguistic definitions (rule set).
+c) Decision Making Logic - the methodology used to decide what
+control action should be taken.
+d) Defuzzification - produces a non-fuzzy control action that
+represents the membership function of an inferred fuzzy control
+action.
+3.2. THE PROPOSED ACTIVE POWER LINE CONDITIONER
+(APLC)
+A single phase APLC proposed by Yen-ju Wang & Robert
+M.O connell (2000) is used in this work. The switching signals of this APLC
+are produced by three different strategies, FFVS, NN and FL techniques and
+the performances are compared. The reference signal used to produce the
+switching signals of the APLC is provided by multiobjective optimization
+algorithm NSGA-II.
+
+78
+3.2.1 SSyysstteemm oovveerrvviieeww
+TThhee AAPPLLCC iiss iilllluussttrraatteedd iinn FFiigguurree 33..55..
+Figure 3.5 Voltage type APLC
+BBaassiiccaallllyy,, iitt ccoonnssiissttss ooff ttwwoo pprriimmaarryy ccoommppoonneennttss,,
+ VVaarriiaabbllee DDCC vvoollttaaggee ssoouurrccee ((VVDDVVSS))
+ DC/AC ccoonnvveerrtteerr..
+VVV111,,, VVV222,,, aaannnddd VVV333 ooofff vvvaaarrriiiaaabbbllleee DDDCCC vvvooollltttaaagggeee sssooouuurrrccceee hhhaaavvveee vvvooollltttaaagggeee llleeevvveeelllsss
+ooofff 000...222,,, 000...444 aaannnddd 000...888 pppuuu,,, rrreeessspppeeeccctttiiivvveeelllyyy... TTThhhuuusss,,, ttthhhiiisss vvvaaarrriiiaaabbbllleee DDDCCC vvvooollltttaaagggeee sssooouuurrrccceee
+pprroovviiddeess eeiigghhtt lleevveellss ooff DDCC vvoollttaaggee VV ((00,, 00..22,, 00..44,, 00..66,, 00..88,, 11,, 11..22,,11..44 ppuu)) ffoorr
+d
+different switching ssseeeqqquuueeennnccceeesss aaannnddd aaa DDDCCC///AAACCC cccooonnnvvveeerrrttteeerrr aaappppppllliiieeesss aaa pppooosssiiitttiiivvveee ooorrr
+nnneeegggaaatttiiivvveee pppooolllaaarrriiitttyyy tttooo ttthhheee vvvaaarrriiiaaabbbllleee DDDCCC vvvooollltttaaagggeee... TTThhhuuusss,,, vvvooollltttaaagggeee VVV has fifteen
+AB
+ppoossssiibbllee ccoommbbiinnaattiioonnss ooff tthhee ffoouurr oonn-ooffff ccoonnttrrooll ssiiggnnaallss ssww,, dd , d , d as
+1 2 3
+ssshhhooowwwnnn iiinnn TTTaaabbbllleee 333...111... TTThhheeessseee fffooouuurrr cccooonnntttrrrooolll sssiiigggnnnaaalllsss cccooonnntttrrrooolll ttthhheee ttteeennn ssswwwiiitttccchhheeesss iiinnn ttthhheee
+AAPPLLCC.. TThhuuss,, iiff ssww == 11,, tthheenn ((SS ,S ) is ON & (S ,S )) iiss OOFFFF.. SSiimmiillaarrllyy,, iiff dd
+1 4 2 3 1
+= 1, then S == OONN && SS = OFF, if d = 1, then S == OONN && SS = OFF and
+d1 d2 2 d3 d4
+if d = 1, then S == OONN && SS = OFF.
+3 d5 d6
+
+79
+Table 3.1 Combinations for on-off control signals
+n 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+V (n) -1.4 -1.2 -1.0 -0.8 -0.6 -0.4 -0.2 0 0.2 0.4 0.6 0.8 1.0 1.2 1.4
+AB
+sw 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1
+d3 1 1 1 1 0 0 0 0 0 0 0 1 1 1 1
+d2 1 1 0 0 1 1 0 0 0 1 1 0 0 1 1
+d1 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1
+Because of the current voltage relationship at inductor L , the
+com
+switches provide a positive or negative slope to the compensation current i .
+com
+By permitting several levels of DC output voltage, the VDVS allows more
+precise tracking of an ideal or reference compensation current through the
+APLC. The value of this inductor is very crucial in the performance of the
+APLC s. If small value of inductor is selected, large switching ripples are
+injected into the supply currents, and a large value of inductance does not
+allow proper tracking of the compensating currents close to the desired
+values. An optimum selection of inductance is essential to obtain satisfactory
+performance of APLC.
+3.2.2 Ideal Line and Compensation Currents
+Under non sinusoidal supply conditions, unity power factor is
+achieved by making the source current identical in phase and of identical
+shape as that of voltage, in all the phases. When the source current is made to
+have the same shape as voltage, current THD may rise beyond the acceptable
+limit. To obtain perfect harmonic compensation, current drawn from the
+source needs to be a perfect sine wave. However, in that case, unity power
+factor is not realized. Hence, there is a need to optimize the power factor,
+satisfying power demand and current harmonic limit, apart from achieving a
+balanced source current in the system.
+
+80
+NSGA-II is used to optimize the nonlinear equation for apparent
+power and THD subject to equality and inequality constraints. Apparent
+power is considered as a function to be minimized, since power factor is the
+ratio of active to apparent power and active power supplied by a source to
+load is fixed constant. A non sinusoidal voltage supply is considered at the
+PCC. The purpose of an APLC is to compensate the utility line current
+waveform so that, it approximates a sine wave with power factor close to
+unity, when a nonlinear load is connected to the system. Initially, the load
+current I is estimated using DE-LS method. The desired or reference source
+L
+current i* (t) is obtained by solving the multi objective optimization problem
+s
+using NSGA-II.
+3.3 ESTIMATION OF REFERENCE CURRENT
+The first objective function is to minimize the THD in the source
+current. The frequency components in the supply current and supply voltage
+should be identical and the corresponding phase angles should be zero to
+make power factor unity. But in this case, the harmonic effect cannot be
+completely nullified. Hence, there is a need of optimum reference current
+generation to mitigate the harmonics and to improve the power factor.
+The desired source current should be calculated in such a way that,
+it should supply the constant active power demanded by the load. As active
+power remains constant, the only way to improve the power factor is to
+minimize the apparent power supplied from the source and it is considered to
+be the second objective function.
+Let, I = g V (3.1)
+pi i pi
+
+81
+Then, Objective function I:
+N
+ I 2
+pi
+MinimizeTHD2 = i=2 , and (3.2)
+I 2
+p1
+Objective function II:
+1 N N
+Minimize S2 = V 2 I 2 (3.3)
+pi pi
+4
+i=1 i=1
+1 N N
+S2 = V 2 g 2V 2 (3.4)
+pi i pi
+4
+i=1 i=1
+Subject to constraints,
+1 N
+Active power balance, P= V I (3.5)
+pi pi
+2
+i=1
+1 N
+P= g V 2 (3.6)
+i pi
+2
+i=1
+The other constraint of the problem is to keep Individual Harmonic
+Distortion (IHD) within Individual Harmonic Limit (IHL), which is 3%.
+I
+pi < IHL (3.7)
+I i
+p1
+The desired or reference source current for fundamental frequency
+of 50Hz under non sinusoidal supply is given by,
+N
+i* s(t) = I pi sin(100 it+ i ) (3.8)
+i=1
+Where is the phase angle of ith harmonic of estimated voltage.
+i
+The compensation current i* (t) to be injected by APLC is,
+com
+i* (t)=I (t) i* (t) (3.9)
+com L s
+
+82
+The optimization problem is solved using NSGA-II. A brief outline
+of NSGA-II flow chart is given in section 3.1.2. The algorithm used to solve
+the above problem using NSGA-II is given below:
+Step 1 Obtain the samples of load current and voltage at PCC.
+Step 2 Estimate the harmonics present in both the signals up to harmonic
+number=15 considering the odd harmonics only.
+Step 3 Initialize the optimizing parameters which are the conductance
+value relating voltage and current harmonics. The number of
+variables in this case is 7 which correspond to the 3rd, 5th, 7th, 9th,
+11th, 13th and 15th harmonics estimated in the load current and PCC
+voltage waveforms. The total number of population is taken as 50.
+Step 4 Obtain fitness value which is the square of THD and apparent
+power.
+Step 5 Evaluate the active power balance constraints and IHD constraint.
+Incorporate the constraints into objective function value by penalty
+less constraint handling methodology (Deb et al 2002).
+Step 6 The parents from the population are selected to the mating pool
+using Selection operator.
+Step 7 The parents in mating pool produce off spring using Cross over 
+and Mutation operators.
+Step 8 Compute fitness values, square of THD and apparent power for all
+offsprings.
+Step 9 Evaluate the active power balance constraints and IHD constraint.
+Incorporate the constraints into objective function value for all
+offsprings.
+Step 10 Add the population of the children to the parents and determine
+Non dominated solutions using the following steps 11 to 16.
+Step 11 Define a rank counter r=0.
+Step 12 The entire population is sorted according to the first objective
+function.
+
+83
+Step 13 Increase r=r+1.
+Step 14 The first solution of the population is in the present rank. The non
+dominated solutions with respect to it are obtained. All the
+solutions are checked with each other for non dominant
+characteristics. Finally, achieved non dominated solutions are
+given rank r.
+Step 15 The solutions in rank r are removed to different array and the
+remaining solutions are kept in population.
+Step 16 Repeat steps 12 to 16 until the remaining solutions become zero or
+empty.
+Step 17 Transform the solutions to the next generation according to the
+least rank values. Obtain crowding distance values, if the solutions
+to be transformed in a particular rank are higher than the archive in
+the new population.
+Step 18 Determine the next generation population using rank values and
+crowding distance calculation.
+Step 19 Repeat steps 6 to 18 until number of iterations reaches a maximum
+value.
+Step 20 Take the required non dominated solution to create the reference
+signal using the Equation 3.8.
+The task of the APLC is to produce an actual compensation current
+i (t) that will be closely track i* (t).
+com com
+3.4 ESTIMATION OF SWITCHING SIGNALS OF APLC
+A suitable strategy is required to estimate the switching signals of
+APLC. In this work, neural network and fuzzy logic techniques are used
+independently to obtain the switching states of APLC. Training data required
+for neural network controller are obtained by conventional Fixed Frequency
+with Variable Slope control (FFVS). The samples obtained from the same
+method are used to construct the rule base for fuzzy logic control.
+
+84
+3.4.1 Fixed Frequency with Variable Slope Control
+FFVS control techniqueis associated with the mathematical model
+of the system. For the proposed APLC in Figure 3.5, the estimation of the
+switching functions of APLC is obtained using the following Equations (3.10)
+and (3.11).
+I (T ) ={V - V (T )} T k + I (T ) (3.10)
+com n+1 AB s n L com n
+com
+Voltage across inductor L is,
+com
+V - V (T ) = L com {I (T ) - I (T )} (3.11)
+AB s n T com n+1 com n
+k
+For the APLC consisting of a 6 switch variable DC source and a
+full bridge DC/AC inverter, 15 different combinations of V can be
+AB
+produced by 4 control signals. The reference compensation current is sampled
+at a regular interval T . Then, at each sampling point, the above equation is
+k
+solved fifteen times for fifteen possible values of V The value of V (n)
+AB. AB
+and its associated signal set, that minimize the error between i and i *,are
+com com
+then chosen for that interval. Figure 4 shows the operation of FFVS
+technique. To obtain training samples for neural network controller, FFVS
+technique is used. The same is used to generate the rule base for fuzzy logic
+system. The switching frequency for FFVS method is 1.6 kHz.
+3.4.2 Neural Network based APLC
+The NN controller is designed to obtain the switching signals for
+the APLC. The neural network controller of the proposed APLC consists of a
+single hidden layer in a feed forward structure and controls the ON and OFF
+states of the switches in the variable DC supply and the DC/AC inverter.
+A single layer feed forward NN in Figure 3.3 is trained and used to
+generate the switching signals of APLC. The switching frequency of APLC is
+
+85
+fixed as 1600 Hz. For this switching frequency, the number of switching in a
+50 Hz signal is 1600/50=32. To obtain 32 switching patterns for a cycle, the
+output of NN is fixed as 32. The input of the NN consists of the sampled
+distorted load current and supply voltage at PCC. For this design of the NN
+controller, the hidden layer neurons and input neurons are also fixed as 32.
+The fully connected weight matrices W between hidden and output
+layers and V between input and hidden layers are initially created with small
+non zero random values. The neural network is implemented in software and
+trained off line using the FFVS control scheme. Back propagation algorithm
+is used for training. The training and testing data are obtained with the FFVS
+method with varying supply voltage and distorted load current patterns. These
+data are built up from a collection of 470 typical nonlinear load current
+waveforms. Back propagation training (algorithm adopted from Lawran
+Fousette 1994) produces optimum weight matrices for the neural network to
+be used in on line control. In this problem, the values of n = m = p = 32.
+These numbers are fixed based on number of switching to be given to APLC.
+The non linear load current is sensed with the switching frequency of 1.6 kHz.
+Thus, for a 50 Hz system, the samples produced are 1600/50=32. Hence, the
+number is fixed as 32. To produce the optimum weights for the net, the
+activation function used for back propagation training is bipolar sigmoidal
+function.
+3.4.3 Fuzzy Logic based APLC
+Fuzzification converts input data into suitable linguistic values.
+Each sensor input is compared to a set of possible linguistic variables to
+determine membership.
+Figure 3.6 shows the fuzzy variable quantization scheme used. It is
+composed of seven triangular shaped membership functions with the relevant
+
+86
+f : [-a, a] [0, 1]
+linguistic labels shown. The fuzzification function is given by
+and is applied to the variable I (T ) - I (T ) in order to approximate
+com n+1 com n
+their measurement uncertainties with values between 0.0 and 1.0. By
+analyzing the knowledge base of the proposed APLC, load considered and the
+samples created by FFVS technique, the value of a is taken as 45 in the
+considered system.
+Figure 3.6 Fuzzy variable quantization
+Fuzzy rule base consists of a database with the necessary linguistic
+definitions (rule set). Each rule has an antecedent statement with an associated
+fuzzy relation. Degree of membership for antecedent is computed.
+If (Antecedent), then (Consequence).
+It is known that,
+{I com ( T n+1 ) - I com (T n )} { V V s (
+
+n )} (3.12)
+Then,
+{I (T ) - I (T )} + V (T ) V (3.13)
+com n+1 com n s n 
+The variable to be determined is V .
+AB
+Let T = V - V (T ) (3.14)
+AB s n
+Then,
+I (T ) - I (T ) T (3.15)
+com n+1 com n
+
+87
+From the knowledge of the characteristics of the system, a singleton
+rule base is formed as in Table 3.2.
+Table 3.2 Fuzzy rule base
+NL -0.3
+NM -0.2
+NS -0.1
+ZE 0
+PS 0.1
+PM 0.2
+PL 0.3
+The one most often used defuzzification strategies is called the
+Center of Gravity Method in which the inferred (numerical) value of the
+control action is given by
+N
+ m T
+i i
+T = i=1 (3.16)
+N
+ m
+i
+i=1
+Where T are singletons of the control action set and m, are the corresponding
+i i
+degree of fulfillment. N is the number of effective rules.
+Then,
+V = T + V (T ) (3.17)
+AB s n
+3.5 RESULTS AND DISCUSSIONS
+The test system used in this work comprises of a two bus single
+phase system with an AC supply at one bus and nonlinear load at the second
+bus. Two load cases are discussed. To simulate high power load, power
+electronics based rectifier feeding DC motor drive with high power rating is
+taken as a load. For low power load, rectifier based RL circuit is used. The
+
+88
+voltage at the point of common coupling is made distorted with THD of about
+20.51% by adding third and fifth order harmonics to a fundamental frequency
+supply of 50 Hz. The load current I and the voltage at PCC are estimated
+L
+using DE-LS algorithm up to 15th order. The parameters used are the same as
+in section 2.5. NSGA-II is used to solve the above stated optimization
+problem and computes the reference source current i* (t) using Equation
+s
+(3.8). The genetic parameters of NSGA-II are as follows: Number of
+population = 50; Number of generations = 250; Simulated binary crossover
+with cross over index, c=5, and mutation index, m=20; Tournament
+
+selection and penalty less constraint handling method (Deb 2003) is adopted.
+The paretofront obtained for the sample case of 185A and 20A rms
+load current is shown in Figure 3.7 and Figure 3.8, respectively. The objective
+function I in the Figure 3.7 represents the square of THD and objective
+function II represents the normalized value of the square of apparent power
+delivered to the load.
+0.237
+0.236
+0.235
+0.234
+0.233
+0.232
+0.231
+0 0.002 0.004 0.006 0.008 0.01 0.012
+Objective function I
+Figure 3.7 Paretofront obtained from NSGA-II for 185 A
+II
+noitcnuf
+evitcejbO
+
+89
+x 10-3
+1.81
+1.8
+1.79
+1.78
+1.77
+1.76
+1.75
+1.74
+1.73
+0 0.002 0.004 0.006 0.008 0.01 0.012 0.014
+Objective function I
+Figure 3.8 Paretofront obtained from NSGA-II for 20 A
+From the paretofront obtained for various load cases considered
+from lower values of current to higher values of current, it is seen that the
+power factor can be better optimized, when THD value is about 2%. The
+objective function values are provided in Table 3.3 and Table 3.4 for those
+cases. As shown in Table 3.3 and Table 3.4, the algorithm gives optimal
+results at two different current levels.
+Table 3.3 Results obtained from paretofront for Case 1: 185 A
+S. No THD(%) Power factor
+1 0 0.97
+2 2 0.9836
+3 5 0.9896
+4 7 0.9915
+5 10 0.9951
+II
+noitcnuf
+evitcejbO
+
+90
+Table 3.4 Results obtained from paretofront for Case 1: 20 A
+S. No THD (%) Power factor
+1 0 0.972
+2 2 0.98
+3 5 0.9897
+4 7 0.992
+5 10 0.9961
+If the operating point is selected when THD is 0%, it leads to
+comparably very low power factor. If it is selected as 5%, the actual THD
+after compensation may rise beyond 5% due to the limitation in the ac side
+output voltage of APLC. Hence, from the population of NSGA-II, the
+operating point is selected, when THD is about 2%. The compensation
+current i*com(t) to be injected by APLC is calculated using Equation (3.9)
+and the switching states are obtained using Equations (3.10) and (3.11). The
+APLC output states are shown in Figure 3.9 and Figure 3.10 for two levels of
+current considered.
+The value of coupling inductor plays a dominant role in the
+generation of actual compensation current from APLC. The values selected
+for simulation is L=0.0075 H for low current load and L=1mH for high
+current load. They are obtained using Equation (3.10) and are fine tuned by
+trial and error method. Thus, the algorithm is validated for the various load
+conditions. Initially, in distorted load current conditions, the current is
+estimated and the reference is tracked by FFVS technique. Two observations
+are made. First, the reference is created without any optimization between
+harmonics mitigation and power factor improvement. Then, the reference is
+tracked by FFVS method and APLC produces the compensation current. The
+improvement in power factor and THD mitigation is obtained. Next, the same
+is done after applying the optimization algorithm. The results are shown in
+
+91
+Tables 3.5 and 3.6. Table 3.5 shows the variation in the THD and power
+factor level for non sinusoidal supply conditions, if the reference current is
+evaluated with and without optimization using NSGA-II for the line current of
+185A. From the results, it is seen that if the reference current is obtained after
+optimizing the objective functions, the tradeoff between THD and power
+factor is achieved. Similarly, the results are given for 20 A line current as
+shown in Table 3.6.
+Table 3.5 Results with and without optimization using NSGA-II for
+185A Load
+Source Current THD (%) Power factor
+Reference
+Before After Before After
+current
+Compensation Compensation Compensation Compensation
+Non
+12.3 0.8 0.8205 0.968
+optimized
+Optimized 12.3 2.4 0.8205 0.981
+Table 3.6 Results with and without optimization using NSGA-II for
+20A Load
+Source Current THD (%) Power factor
+Reference
+Before After Before After
+current
+Compensation Compensation Compensation Compensation
+Non
+26.19 1.1 0.731 0.970
+optimized
+Optimized 26.19 3.14 0.731 0.981
+From the results obtained, theoretically in non optimized case, the
+THD level after compensation is expected to have 0%. But, due to the
+limitation of the current injecting capability of the proposed APLC, the value
+is not equal to zero. Due to the same reason, the optimized THD is 3.14%
+instead of 2% which is the desired level of THD in this design.
+
+92
+1.5
+1
+0.5
+0
+-0.5
+-1
+-1.5
+0 0.002 0.004 0.006 0.008 0.01 0.012 0.014 0.016 0.018 0.02
+Time (s)
+Figure 3.9 APLC output states for 185A current
+Figure3.10 APLC output states for 20A current
+Figure 3.11 Comparison of reference and actual I for 185A
+com
+)up(
+CLPA
+fo
+setats
+tuptuO
+1.5
+1
+0.5
+0
+-0.5
+-1
+-1.5
+0 0.002 0.004 0.006 0.008 0.01 0.012 0.014 0.016 0.018 0.02
+time (s)
+)up(
+CLPA
+fo
+setats
+tuptuO
+200
+150
+100
+50
+0
+-50
+-100
+-150
+-200
+0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1
+time (s)
+)A(
+tnerruc
+noitasnepmoC
+ref
+actual
+
+93
+25
+20
+15
+10
+5
+0
+-5
+-10
+-15
+-20
+-25
+0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1
+time (s)
+Figure 3.12 Comparison of reference and actual I for 20A
+com
+The actual output current of the APLC is compared with the
+reference compensation current as shown in Figure 3.11 and Figure 3.12. The
+source current before and after compensation for 185 A and 20 A is shown in
+Figure 3.13 and Figure 3.14. The source current before compensation is
+distorted, but the compensated line current is almost sinusoidal. After
+injecting the compensation current through the APLC, the THD is reduced to
+about 2% from 13% and the power factor is improved from 0.82 to 0.9836.
+The harmonic spectrum of source current before and after compensation is
+shown in Figure 3.15 and Figure 3.16 for current value of 185 A. Similarly,
+the harmonic spectrum of current before and after compensation is shown in
+Figure 3.17 and Figure 3.18 for the line current of 20A.
+Figure 3.13 Source current before and after compensation (185A)
+)A(
+tnerruc
+noitasnepmoC
+ref
+actual
+250
+200
+150
+100
+50
+0
+-50
+-100
+-150
+-200
+-250
+0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1
+time (s)
+)A(
+tnerruc
+ecruoS
+before compensation
+after compensation
+
+94
+40
+30
+20
+10
+0
+-10
+-20
+-30
+-40
+0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1
+time (s)
+Figure 3.14 Source current before and after compensation (20A)
+Figure 3.15Harmonic spectrum before compensation with 185A load
+Figure 3.16 Harmonic spectrum after compensation with 185A load
+)A(
+tnerruc
+ecruoS
+before compensation
+after compensation
+300
+250
+200
+150
+100
+50
+0
+1 2 3 4 5 6 7 8
+Harmonic Index
+)A(
+tnerruc
+ecruoS
+250
+200
+150
+100
+50
+0
+1 2 3 4 5 6 7 8
+Harmonic index
+)A(
+tnerruc
+ecruoS
+
+95
+30
+25
+20
+15
+10
+5
+0
+1 2 3 4 5 6 7 8
+Harmonic Index
+Figure 3.17 Harmonic spectrum before compensation with 20A
+Figure3.18 Harmonic spectrum after compensation with 20A
+Then, by changing the load and supply characteristics, different
+data are generated using FFVS. Two cases, one with ANN based APLC and
+second with Fuzzy logic based APLC are designed.
+Case 1: In this case, the APLC output (compensation current) is generated
+using Neural network control technique. The conventional FFVS method is
+used to obtain the training samples for neural network because of its accuracy.
+For the design of neural network controller, the high current load is
+)A(
+tnerruc
+ecruoS
+30
+25
+20
+15
+10
+5
+0
+1 2 3 4 5 6 7 8
+Harmonic index
+)A(
+tnerruc
+ecruoS
+
+96
+considered. By using FFVS technique, 400 training data are computed and
+neural net is trained. Back propagation training is done and the convergence
+while training process is shown in Figure 3.19. The Neural network is trained
+for 2000 epochs and the Figure 3.19 gives a clear picture of convergence for
+entire 2000 epochs and for the first 50 epochs. For on-line operation, the
+APLC monitors both the source current and the load current. When it
+determines that the source current THD is higher than allowable limit, the
+well trained NN controller takes a number of equally spaced samples from
+one 50Hz cycle of the load current and PCC voltage and produces control
+signals for the 10 switches in the APLC. The graph representing the output
+states of NN controller for the sample case of 155A line current compared to
+FFVS method is shown in Figure 3.20.
+x 10-3
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0 500 1000 1500 2000
+Number of Epochs
+Figure 3.19 Convergence of NN controller while training process
+)up(
+rorrE
+egarevA
+x 10-3
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0 10 20 30 40 50
+Number of Epochs
+)up(
+rorrE
+egarevA
+
+97
+Figure 3.20 APLC output states of NN controller compared with FFVS
+control
+Case 2: For the design of Fuzzy logic controller, the high current load is
+considered. By using FFVS technique, 400 data are computed and fuzzy rule
+base is formed. The output states of Fuzzy controller for the sample case of
+160A line current compared to FFVS method is shown in Figure 3.21.
+Figure 3.21 Output states of fuzzy controller based APLC
+
+98
+300
+200
+100
+0
+-100
+-200
+-300
+0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1
+time (s)
+Figure 3.22 Distorted supply voltage waveform
+The samples of load current are given as input to Fuzzy controller
+and the output is AC side output voltage of APLC. Then, the output current of
+the APLC for the control signals are evaluated. Distorted supply voltage used
+in this work is shown in Figure 3.18.
+The numeric values of THD and power factor before and after
+compensation are given in Table 3.7 for the Fuzzy based APLC. It is evident
+from Table 6 and Table 4 that the compensation for harmonics and power
+factor is better, when APLC is controlled by NN based controller than fuzzy
+logic based method. Further, the time taken by NN based APLC is also
+considerably less and it is well suitable for online operations.
+Table 3.7 Results of NN and fuzzy logic based APLC
+THD (%) Power factor
+Before compensation 12.56 0.83
+After NN based compensation 2.5 0.981
+After Fuzzy logic based compensation 3.87 0.979
+From the results seen, NN controller seems to be perfectly trained as
+it provides the switching signals as FFVS technique. The performance of
+egatloV
+)V(
+
+99
+Fuzzy logic in this case is inferior to that of NN and it is due to the highly
+simple singleton model constructed. If the rule base of Fuzzy logic is
+improved, it may follow the switching signals exactly as FFVS technique.
+FFVS method is considered accurate for the estimation of APLC
+output states. The absolute error between the FFVS states and states obtained
+by NN and Fuzzy logic technique is calculated for all the current injecting
+time instants and the mean error is determined and converted to percentage to
+obtain Mean Absolute Percentage Error (MAPE). MAPE calculation is given
+in Equation 3.18.
+(cid:1)
+(cid:2)(cid:3)(cid:4) (cid:5)(cid:6)(cid:7)(cid:8)(cid:9) (cid:5)(cid:6) (3.18)
+ (cid:2)(cid:3)(cid:4)(cid:5)(cid:6) (cid:7)(cid:6) (cid:8)
+(cid:1)(cid:2)(cid:3)(cid:4) (cid:5) (cid:6) 100
+(cid:4)
+Where V is the state obtained using FFVS technique.
+ABref
+Similarly, MAPE is calculated for injected compensation current.
+Table 3.8 provides the comparison of the methods used.
+Table 3.8 Comparison of Mean Absolute Percentage Error
+Time for MAPE MAPE
+Control
+execution (In APLC output (In injected compensation
+technique
+(seconds) states) (%) current) (%)
+FFVS 0.1333 0 8.5
+Neural Network 0.0036 3.38 11.6
+Fuzzy 0.0938 6.98 14.5
+3.6 SUMMARY
+As harmonics have much adverse effects on the system and power
+factor needs to be maintained unity, a proper control strategy must be
+provided to mitigate the harmonics and to improve power factor. As a result, a
+flexible algorithm is proposed to limit the total and individual harmonic
+
+100
+distortion and to improve the power factor under non sinusoidal supply
+current conditions. The proposed APLC is controlled using neural network
+and fuzzy logic. Neural network is used to estimate compensation current in
+on line accurately and previously NSGA-II algorithm is used to optimize the
+estimated line current in off line. Exhaustive simulations are carried out with
+different load conditions. Based on the simulation results, it can be concluded
+that the proposed active power line conditioner performs satisfactorily for the
+compensation of harmonics and reactive power. It makes the line current
+waveform as close as possible to a sinusoid and improves the power factor
+actually by reducing the apparent power supplied by the utility.

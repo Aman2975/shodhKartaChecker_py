@@ -1,0 +1,1089 @@
+Effective Learning and Classification using Random Forest Algorithm
+CHAPTER 5
+PPrruunniinngg ooff RRaannddoomm FFoorreesstt CCllaassssiiffiieerrss
+Based on ensemble theory, pruning of ensemble is important for two reasons:
+efficiency and prediction performance [25]. Having a very large number of base
+classifiers in an ensemble adds a lot of computational overhead. Being an ensemble, the
+same applies to Random Forest classifier. Theoretical studies and empirical results have
+proved that beyond certain number of trees, adding more trees in the Random Forest does
+not improve accuracy [7] [43] [80]. Ongoing research in this direction tries to limit the
+number of trees in the Random Forest classifier and attempts to find optimal subset of the
+forest. The process of limiting the number of trees in Random Forest is called ''Pruning of
+Random Forest''. Pruning of Random Forest attempts to generate more effective Random
+Forest for both learning and classification.
+There is no fixed method or clear cut guideline for designing ensembles. Researchers
+follow Overproduce and Choose (also called Test and Select ) paradigm for designing
+ensembles [65]. In this approach, first a large set of candidate classifiers is generated in
+overproduce phase, and then a subset of these classifiers is generated which is the sub-
+ensemble that achieves optimal accuracy. For overproduce phase, techniques like bagging
+and boosting, which manipulate training set to generate large number of candidate
+classifiers, are used. In choose phase, to achieve optimal accuracy, the optimal subset can
+be selected by exhaustive enumeration. That is by generating and testing all possible
+subsets of desired size from the overproduced ensemble. But if N is the size of the set
+produced by overproduction phase, the number of possible subsets is equal to
+(cid:3015)
+(cid:3533) (cid:3435)(cid:3015)(cid:3439)
+(cid:3036)
+(cid:3036)(cid:2880)(cid:2869)
+which is too large.
+77
+
+Effective Learning and Classification using Random Forest Algorithm
+Hence, choose phase should apply different strategies to reduce computational
+complexity. There are two important issues associated with choose phase: selection
+criterion and selection method.
+Selection criterion can be filter based or wrapper based approach. The filter approach
+decides evaluation a priori and does not take into consideration the combination
+performance i.e. prediction performance of subset of ensemble. On the other hand, the
+wrapper approach does evaluation posteriori and takes into consideration the prediction
+performance of the subset of ensemble after adding or removing classifier(s). Kohavi in
+his work recommended using wrapper approach instead of filter approach for selecting
+the subset of classifiers in ensemble design [35].
+5.1 Selection Methods for Ensemble Design
+Following are the approaches for selection methods of choose phase in ensemble design.
+5.1.1 Methods based on heuristic rules
+This approach follows Choose the best strategy approach. It selects n classifiers
+from the overproduced ensemble, which have the highest classification accuracy. The
+size n is fixed a priori. The limitation of this approach is that it selects classifiers based on
+accuracy only and does not consider diversity among the base classifiers. Another
+heuristic method follows ''Choose the best in the class'' approach. For each class, it
+chooses the classifier that gives the highest accuracy.
+Heuristic rules reduce computational complexity as evaluation of different classifier
+subsets is not required, but they do not guarantee good results. It is a well known fact that
+to get better performance of an ensemble, the base classifiers are to be diverse. Hence,
+making use of diversity measures among the classifiers is a good alternative for choose
+phase. Diversity measures are based on prediction performance of classifiers and they are
+categorized into Pair-wise and Non pair-wise measures. Q Statistics, Correlation
+coefficient, Disagreement measure, and Double fault measure are pair-wise diversity
+measures, whereas Entropy measure, Kohavi-Wolpert variance, Measurement of
+78
+
+Effective Learning and Classification using Random Forest Algorithm
+interrator agreement, Measure of difficulty , Generalized diversity, and Coincident
+failure diversity are non pair-wise diversity measures [20][42]. Kappa error diagram is
+used to visualize the diversity and accuracy of an ensemble of classifiers [41].
+5.1.2 Methods based on search algorithms
+The search algorithms for choose phase use an evaluation function for assessing the
+performance of subsets of ensemble. Usually, the combination of diversity measure and
+accuracy assessed by combining function is used as evaluation criterion. Commonly used
+search algorithms are forward search, backward search, and tabu search. Forward and
+backward search are most commonly used for classifier selection. The forward search
+method [65] starts with selection of an empty set. Classifiers are added to the selected
+subset one by one. At each step, the added classifier is selected from the remaining
+classifiers such that the added classifier plus the already present classifiers in the selected
+subset give the best performance in terms of the criterion function. Backward search
+starts with full set of classifiers and tries to eliminate one classifier at a time in reverse
+way as that of forward search.
+5.1.3 Methods based on clustering of classifiers
+These methods first create a large set of independent but error-correlated classifiers
+and divide them into M clusters based on distance measure. They then generate the subset
+ensemble C*. To generate C* = {C , C , , C } at each iteration of clustering algorithm,
+1 2 M
+one classifier from each cluster is taken. This classifier is chosen such that it gives
+maximum average distance from all other clusters. For each candidate C*, the accuracy is
+calculated by combining these M classifiers by majority voting. The C* with highest
+accuracy is chosen as the final subset [28].
+5.1.4 Methods based on evolutionary algorithms
+Recently, Genetic Algorithms have become a popular choice for selection because
+they are inspired by natural selection and they operate by evolving generations of
+79
+
+Effective Learning and Classification using Random Forest Algorithm
+individuals that are successively more fit according to some fitness evaluation function
+[76].
+Figure 5.1 presents the scope pyramid for the Overproduce and Choose strategy for
+ensemble generation. In this pyramid, the scope reduces as we move in the upward
+direction. From the overproduced ensemble, subsets are created by following any of the
+above mentioned methods. Then evaluation function, which is usually based on accuracy
+or correlation / diversity, is applied. Then the accuracy of subset and accuracy of that of
+overproduced ensemble are compared, here accuracy is taken as the stopping criterion.
+Another stopping criterion can be fixed number of trees decided apriori. Once a subset is
+formed after verifying the stopping criterion, the subset is validated by using a validation
+dataset. After validation, a subset of ensemble is achieved. The process is repeated until
+the stopping criterion is reached.
+The pruning strategies based on Overproduce and Choose paradigm are categorized as
+Static pruning approaches because they first overproduce the forest to a fixed number.
+They then apply Choose strategy to select the best decision trees to be included in the
+Random Forest. The pruning strategies which do not overproduce the forest, but generate
+decision trees for direct inclusion in the forest based on certain criterion, are categorized
+as Dynamic pruning approaches.
+80
+
+Effective Learning and Classification using Random Forest Algorithm
+Subset
+Validation
+Stopping Criterion
+Reached ?
+No
+Yes
+Evaluation Function
+SubsetCreation
+Overproduce Ensemble
+Figure 5.1: Scope pyramid for Overproduce and Choose paradigm
+5.2 Static Pruning Approaches
+In [7], researchers have taken dependant and sequential approach to add decision trees
+in the forest, rather than the independent approach followed in the generation of classical
+Random Forests. The work in [7] tests whether a subset of individual trees is able to
+outperform the whole ensemble. This work did not aim to find an optimal subset. The
+selection criterion that it uses for decision trees is based on wrapper approach, in which
+classifiers are selected by optimizing the accuracy, i.e. minimizing the error rate of
+resulting subset of trees. It uses both Sequential Forward Search (SFS) and Sequential
+Backward Search (SBS) selection methods. Though these methods are sub-optimal (the
+sequential process makes each iteration depend on the previous one), and finally not all
+possible solutions are explored, they are preferred because they are fast and simple. The
+stopping criterion is based on convergence of accuracy. Experimental results show that
+81
+
+Effective Learning and Classification using Random Forest Algorithm
+many times 1/2 of the trees of the entire forest and sometimes even 1/6 of the trees of the
+entire forest give good results.
+Zhang and Wang in [80] tried to answer the question How large dose the Random
+Forest have to be? They showed that there are sub-forests of very small size which are
+representatives of the entire forest. In their method, a Random Forest is first generated by
+Overproduce strategy. Then selective removal of trees is done based on accuracy measure
+as follows: First the prediction accuracy of the forest is calculated. For this, for every tree
+T in the forest, the prediction accuracy of the forest that excludes T is calculated. Then the
+difference T between the prediction accuracies of the original forest and the forest
+without T is calculated. The tree with minimum T is the least important one and hence
+subject to removal [80]. This method is called by prediction approach. The other
+approach is based on similarity between two trees. It works on the idea that a tree can be
+removed if it is similar to other trees in the forest. It is called by similarity approach. It
+is based on correlation between the predicted outcomes of two trees. For each tree, the
+average of its similarities with all other trees is taken as its overall similarity. For
+simulation results, OOB error rates were considered. The work suggests that in
+comparison to by similarity method by prediction method gives better results.
+Latinnel, Debeir, and Decaestecker in [43] use McNemar nonparametric test of
+significance [34] for comparing two subsets of Random Forest. Given two algorithms
+(classifiers), the McNemar test compares the number of examples misclassified by A but
+not by B (denoted as M ), with the number of examples misclassified by B but not by A
+ab
+(denoted as M ). In this method, the forest is first overproduced to a fixed number, say
+ba
+200. Then at a time, two subsets of forest are considered. The two subsets may differ in
+size, may be completely disjoint, may have some common elements, or one may be
+completely contained by the other. If the two sets are C and C such that n > m, the
+m n
+McNemar test gives result d with a significance level p < 0.05. If d (m, n) = 0 then the two
+prediction sets do not differ. If d = 1 then C gives better performance than C ; so the
+n m
+process is repeated by increasing n. If d = -1 then the process is stopped because m is the
+82
+
+Effective Learning and Classification using Random Forest Algorithm
+minimum number of classifiers required to achieve performance as that of the large
+Random Forest.
+All these approaches use three data sets named training set, execution / validation set,
+and test set generated out of the original data set. This work concludes that size of
+optimal sub-forest is in the range of tens and some sub-forests can even perform better
+than the original forest in terms of prediction accuracy. In [8], researchers studied
+experimentally the strength and correlation in Random Forest and how to use the
+combination of strength and correlation for pruning the forest. Brieman [18] gave the
+upper bound on generalization error as:
+PE* (cid:2025)(cid:3365) (1-s2) / s2
+where s is average strength of individual base trees and (cid:2025)(cid:3365) is mean correlation among
+base trees.
+Hence, the lower is the ratio (cid:2025)(cid:3365) / s2, the better is the forest. They took the wrapper
+approach for classifier selection, and used Genetic Algorithm for selecting decision trees
+to be included in the forest. The selection procedure is carried out for fixed sizes of
+subsets such as 50, 100, 150 and 200. They concluded that a dynamic algorithm can be
+designed by a joint measure of maximizing strength and minimizing correlation.
+In [78], reducing the size of Random Forest and improving the performance is achieved
+based on the margin distribution on training set. In this work, margin distribution is
+considered as a performance evaluation metric rather than diversity measure for Random
+Forest classifier. The objective is to find the sub-ensemble with the maximum average
+margin or maximum minimum margin on the training set. The margin of the sample
+calculated over its OOB trees is defined as the OOB margin. The following four metrics
+are designed as the optimization objective: Mean Decrease in Margin (MeanD-M),
+Decrease in minimum margin (MinD-M), Mean Decrease in OOB margin (MeanD-OM),
+and Decrease in minimum OOB margin MinD-OM). The simulation study first grows the
+forest to 100 trees and then reaches to 20 trees with recursive elimination of base decision
+trees using backward elimination strategy. The work concludes that the average margin is
+better than the minimum margin in the pruning of Random Forest.
+83
+
+Effective Learning and Classification using Random Forest Algorithm
+5.3 Dynamic Pruning Approaches
+The dynamic pruning of Random Forest eliminates the overproduce phase. In their
+work, Tripoliti, Fotiadis, and Manis [70] determine the number of decision trees in
+Random Forest dynamically during the growing process of forest. The method is based
+on on-line curve fitting. The forest construction first starts with 10 trees. In each iteration,
+a new tree is added and tested if it is a best fit. For selection of best fit, eight polynomials
+are used. The termination of iterative process is based on predefined threshold for the
+fitted value and the accuracy curve. This method is affected by two thresholds; the first
+one is related to a difference between data and fitted curve and the second one is number
+of contiguous points satisfying the criterion of difference. These threshold values are
+determined heuristically.
+In Dynamic Random Forests [9], individual base trees are added in dependent manner
+rather than the independent approach taken by Breiman [18]. A new tree is added in the
+forest by taking into account the evaluation of the sub-forest already built and thus taking
+an adaptive approach. With this approach, an initial tree is generated in traditional way as
+it is done in the original Random Forest. For generating every next tree, the weights of
+training instances are modified (as is done in boosting), so that weights are increased for
+the wrongly classified instances by the initial tree and decreased for the correctly
+classified instances. This approach generates dependent trees and nullifies the original
+inherent parallel nature of Random Forest. Here, base trees are Random Trees rather than
+the Decision trees used by Breiman [18]. We developed a Taxonomy for Pruning of
+Random Forest, which is presented here in Figure 5.2 . In this, titles of papers are used
+along with the year of publication to address the specific work done. Also, Table 5.1
+shows comparison of all previous work related to pruning of Random Forest. We have
+chosen relevant parameters like overproduction, stopping criterion, choose strategy, etc.
+This comparison will be helpful to identify open research problems related to pruning of
+Random Forest.
+84
+
+Effective Learning and Claassification ussing Random Forest Algorithm
+Pruning of RRF
+Static Prunning Dynammic Pruning
+Limiting number of trees in RF
+(2001) [[43]
+Dynaamic construction of RF
+(2010) [70]
+On the selectionn of DTs in RF
+(2009) [7 ]
+Study of strength and DDynamic RF (2012) [9]
+correlation ((2009) [8]
+Search for smallest RF (2009)
+[80]
+Margin based ppruning of RF
+(2012) [78]
+Figure 55.2: Taxonomyy for Pruningg of Random FForest classiffier
+BBased on this literaturee survey rellated to Pruuning of Raandom Foreest classifierr, we
+iddentified the following research directions:
+1. Dynammic pruningg or dynamicc induction oof Random Forest. Thatt is, decidinng the
+generaation of inndividual treees dynamiically, ratheer than firsst generatinng an
+indiviidual tree andd then verifyying its incluusion in the fforest.
+2. Identiifying properr stopping crriteria for pruuning of Ranndom Forestt.
+3. Findinng optimal suubset of Ranndom Forestt.
+4. Measuuring diverssity of indivvidual base trees in RRandom Forrest and usiing it
+effectively for bettter inductionn of Randomm Forest.
+5. Devissing an optimmal evaluatioon function that will be based on both accuracyy and
+diverssity.
+BBased on the above idenntified researrch directionns, we decided to research for findinng an
+opptimal subseet of Randoom Forest cllassifier andd Diversity bbased generaation of Ranndom
+Forest to achiieve dynamic pruning.
+85
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 5.1: Comparison of Pruning Approaches for a Random Forest Classifier
+Pruning Over- Evaluation Choose Test Stopping Optimal Iterative
+Method * produce Criterion strategy used criterion subset process
+On selection of Yes Accuracy SFS --- Convergence Not Yes
+DTs in RF [7] SBS of accuracy guaranteed
+Search for Yes Accuracy, By --- Prediction Not Yes
+smallest RF Correlation Prediction, accuracy of guaranteed
+[80] By Forest
+Similarity
+Limiting Yes Accuracy Random McNemar Results of Not Yes
+number of trees selection non- McNemar guaranteed
+in RF [43] parametric test
+test
+Study of Yes Accuracy, Genetic --- Fixed number Not Yes
+strength and Correlation Algorithm of trees guaranteed
+correlation in (apriori)
+RF [8]
+Dynamic No Accuracy NA Curve Heuristic Not Yes
+construction of fitting Threshold guaranteed
+RF [70]
+Dynamic No Accuracy NA --- Fixed number Not Yes
+Random Forests of trees guaranteed
+[9] (apriori)
+Margin Yes Margin on Backward --- Fixed number Not Recursive
+Optimization training elimination of trees guaranteed algorithm
+based pruning data, (apriori)
+of RF[78] generalizati
+on error
+* Titles of papers are used to address the pruning methods as specific names are not given to the algorithms
+5.4 Optimal Subset of Random Forest Classifier
+Our objective is to find an optimal subset, having accuracy comparable but size much
+smaller than the original Random Forest. We show that the problem of selection of
+optimal subset of Random Forest follows the dynamic programming paradigm. Applying
+this approach to various UCI data-sets, corresponding subsets are obtained and studied.
+86
+
+Effective Learning and Classification using Random Forest Algorithm
+Dynamic Programming is an algorithm design method used when the solution to a
+problem can be viewed as the result of sequence of decisions. It solves problems by
+combining solutions to sub-problems. It is applicable when the sub-problems are not
+independent, that is, when sub-problems share sub-sub-problems. A Dynamic
+Programming algorithm [15] solves every sub-sub-problem just once and then saves its
+answer in a table, thereby avoiding the work of re-computing the answer every time the
+sub-problem is encountered.
+For dynamic programming to be applicable, the two key features that an optimization
+problem must have are [22]:
+1 Optimal Substructure: A problem exhibits optimal substructure, if an optimal
+solution to the problem contains within it, optimal solution to sub-problems.
+2 Overlapping Sub-problems: When a recursive algorithm revisits the same
+problem over and over again, it is said that the optimization problem has
+overlapping sub-problems.
+Hence, for the applicability of dynamic programming, the problem of finding an
+optimal subset of Random Forest should exhibit the above mentioned properties. The
+objective function for identifying the optimality of the set has been taken as its accuracy.
+Optimal Substructure: Suppose we have a Random Forest of n trees namely T ,T ,...,T .
+1 2 n
+Finding an optimal subset of size k entails finding an optimal subset of size k-1. For, if
+the subset of size k-1 is not optimal, then we can substitute a more optimal subset of size
+k-1 to yield a more optimal subset of size k, a contradiction.
+This property states that any subset of optimal set would be optimal among all the
+subsets of its size, the subset belonging to optimal set would have highest accuracy. In
+Figure 5.3, A(N) represents the entire forest of size N and B(K) represents an optimal
+87
+
+Effective Learning and Classification using Random Forest Algorithm
+Entire Random Forest A(N)
+Optimal Subset
+B(k)
+D(k1)
+C(k1)
+Figure 5.3: Subsets of Random Forest classifier
+subset of size K. Following the Optimal Substructure property, D has the highest
+accuracy among all the subsets of size k1 where k>k1.
+Overlapping Sub-problems: Let us assume, we have a Random Forest containing four
+elements namely T , T , T and T . Now to choose an optimal subset out of this forest,
+1 2 3 4
+some elements have to be removed. Consider figure 5.4, in which one tree of the forest is
+eliminated in each iteration. The cost of computing accuracy of the subset obtained after
+removing trees T then T is the same as that obtained by first removing T and then T In
+1 2 2 1.
+this process of finding the optimal subset, many subsets of Random Forest re-appear. The
+overlapping sub-problems have been marked with the same color.
+{T , T , T , T }
+1 2 3 4
+ T T T T
+1 2 3 4
+{T , T , T } {T , T , T } {T , T , T } {T , T , T }
+2 3 4 1 3 4 1 2 4 1 2 3
+ T T T T T T T
+2 3 4 1 3 4 1
+{T , T } {T , T } {T , T } {T , T } {T , T } {T , T } {T , T } 
+3 4 2 4 2 3 3 4 1 4 1 2 2 4
+Figure 5.4 overlapping sub-problems which are shown by same color
+88
+
+Effective Learning and Classification using Random Forest Algorithm
+We store the accuracy for each of the distinct subsets and later when the subsets re-
+appear, values can be simply looked up. In this way problem of finding optimal subset of
+Random Forest has been modelled using Dynamic Programming.
+As can be seen from the figure 2, at each stage the number of unique subsets obtained by
+removing trees can be expressed as NC where K is the size of subsets at that stage. Thus
+K
+total number of distinct subsets can be shown as,
+(cid:3015)(cid:2879)(cid:2869)
+(cid:3533) (cid:3435)(cid:3041)(cid:3439) = 2(cid:3015) -1
+(cid:3038)
+(cid:3038)(cid:2880)(cid:2869)
+using the formula for binomial expansion. A close look at the expression reveals that we
+have in fact enumerated Power-Set of size N (2N). The two subsets left out are the empty
+set, which is of no use, and the complete set, which represents the original Random
+Forest.
+Time Complexity
+The algorithm requires one to iterate through power-set of size N. Assuming a constant
+time for generating the subset S and calculating A since these hardly vary with the size of
+i i
+subset, the time complexity is O (2N. c) = O (2N).
+Space Complexity
+To avoid huge memory requirement for storing power-set, we use the algorithm based on
+binary counter for enumerating subsets one at a time. The subsets are evaluated
+simultaneously and those with favorable results are stored back onto the disk in the form
+of text-file. Space requirements vary linearly with the size of subset due to the number of
+trees contained in the set. Maximum space requirement while running turns out to be
+O (N) + c. Hence, the space complexity is O (N).
+Since there are no further constraints like minimum number of trees that need to be in the
+forest, our solution to the most optimal subset ends with selecting the subset with highest
+accuracy.
+89
+
+Effective Learning and Classification using Random Forest Algorithm
+We performed our experiments in Java using Weka machine learning library. Since
+the time-complexity is O (2N), the size of Random Forest (i.e. N) to be 15 to keep
+processing time within reasonable limits. For each dataset, (cid:4666)2(cid:2869)(cid:2873) (cid:3398)2(cid:4667) subsets of Random
+Forest were generated and 10-fold cross-validation was performed on each of these
+subsets. The resulting accuracy A(S) was compared with 10-fold cross-validated accuracy
+of the original Random Forest A(RF). The subset was stored if accuracy of the subset was
+greater than the original Random Forest, or if its size was less than that of Random
+Forest. Mathematically, it can be expressed as:
+((A(S) > A(RF)) || (( A(S) = = A(RF) && Size of S < Size of RF)))
+The datasets used for experimentation were taken from UCI Machine Learning
+repository. The results of the experimentation for 33 such datasets are summarized in
+Table 5.2. It contains accuracy of the original Random Forest, and that of its
+corresponding optimal subsets. Furthermore, it presents the minimum size for each
+optimal subset. It also lists the number of sub-optimal subsets having accuracy greater
+than the original Random Forest. Finally, we recorded the accuracy of Random Forest of
+size 300 to give an idea of how well the optimal subset fares in comparison to Random
+Forest of sizes normally used for these data-sets.
+The algorithm for finding the optimal subset is as follows:
+90
+
+Effective Learning and Classification using Random Forest Algorithm
+Algorithm 5.1 Optimal Subset
+Input:
+N: Number of trees the original Random Forest
+M: Number of attribute / features in the training dataset
+m: Total number of attributes of training data set
+I:Number of instances in the training dataset
+Output:
+Optimal subset
+Parameters:
+A: Accuracy (in percentage) of original Random Forest
+Si: ith subset
+A: Accuracy (in percentage) obtained from subset Si
+i
+n(Si) : number of elements in Si / Size of S
+i
+max-Accuracy: maximum accuracy recorded for subset S
+i
+min-Size: minimum size of Si
+// Set max-Accuracy and min-Size to arbitrarily large values.
+26. max_Accuracy =100
+27. min_Size=1000
+28. A Calculate accuracy of original RF
+29. P(N) Calculate power set of N elements
+30. for I = 1 to P(N)
+31. A Calculate accuracy of subset S
+i i
+32. if (A >A) or (A = A and n(Si) < N)
+i i
+33. Store S
+i
+34. If ((max-Accuracy < A ) ||(max-Accuracy = = A and min-Size > n(Si))
+i i
+35. Si = Si
+36. end if
+37. max-Accuracy=A
+i
+38. min-Size = n(Si)
+39. Output Si 
+40. end if
+41. end for
+42. end Algorithm
+91
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 5.2: Comparison of Random Forest (of size 15) and optimal subset
+Accurac No. of Subset Accuracy Min Size Minimum Accuracy
+DataSets y of RF with accuracy of Optimal of OOB Error of RF of
+of size >= accuracy of Subset Optimal Rate among Size 300
+15 RF of size 15 Subset the subsets
+Anneal 99.33% 13355 99.89% 7 0.0314 99.67%
+Audiology 78.32% 6923 83.18% 9 0.3269 80.53%
+Autos 85.37% 1108 87.74% 9 0.2656 85.37%
+Balance-Scale 81.12% 2441 82.09% 11 0.2103 80.96%
+Breast-Cancer 69.58% 7966 74.16% 6 0.3061 69.23%
+Credit-a 85.22% 3954 86.96% 8 0.193 85.51%
+Credit-g 75.2% 1118 76.80% 9 0.2872 77.30%
+Diabetes 74.35% 4440 76.31% 6 0.2669 75.13%
+Glass 77.57% 2478 80.90% 7 0.2923 77.57%
+Heart-Statlog 80.74% 3399 83.70% 8 0.233 81.11%
+Hepatitis 80.95% 11492 87.17% 6 0.2094 85.81%
+Hypothyroid 99.28% 959 99.44% 12 0.017 99.47%
+Ionosphere 93.16% 3683 94.89% 7 0.1114 93.16%
+Labor 89.47% 2969 91.67% 6 0.1325 87.72%
+Letter 95.33% 0 95.33% 15 0.1206 96.78%
+Lymph 79.05% 22165 87.047% 8 0.2387 85.81%
+Musk-2 92.08% 1132 98.71% 8 0.0332 99.15%
+Onehr 97.00% 29255 97.32% 3 0.0422 97.12%
+Segment 97.66% 1289 98.05% 10 0.0464 98.01%
+Sick 98.41% 3858 98.67% 7 0.022 98.54%
+Sonar 84.13% 2731 88.52% 9 0.2510 84.62%
+Soybean 91.36% 8640 93.99% 8 0.1442 93.70%
+Spambase 95.04% 632 95.39% 11 0.0845 95.72%
+Vehicle 76.60% 2374 78.02% 11 0.2878 75.18%
+Vote 96.09% 17829 97.23% 7 0.0533 96.55%
+Vowel 97.47% 59 97.78% 14 0.1404 98.59%
+92
+
+Effective Learning and Classification using Random Forest Algorithm
+Figure 5.5a and 5.5b show the plots of subset accuracy vs. subset size. Only subsets
+having accuracy greater than or equal to the original RF have been plotted. To ensure that
+accuracy plots of two subsets of same size do not overlap each other, they have been
+distributed randomly in the range between current subset size and next higher one. That
+is, accuracy measure corresponding to subset of size S is plotted in the range [S, S+1). It
+can be observed that there are multiple subsets of different sizes having accuracy higher
+than the original Random Forest of size 15 and that many of these have the same
+accuracy. The size of these subsets varies from one dataset to another. The optimal subset
+among these is the one with the highest accuracy. In some datasets, as in the case of
+Letter, there are no subsets having accuracy greater than the original Random Forest.
+This simply means that learning is insufficient and that more number of trees are required
+in the forest.
+Figure 5.6a and 5.6b show 3D plots of these subsets. The size of the sub-forest, its
+corresponding accuracy in percentage, and its corresponding OOB error rate are plotted
+on X, Y and Z axes respectively. As seen in the experimentation, the optimal subset (one
+with the highest accuracy) need not necessarily have the lowest OOB error rate. OOB
+error rate
+Spambase dataset
+Ionosphere dataset
+Figure 5.5a: Plots for subset accuracy (in percent) vs subset size
+93
+
+Effective Learning and Classification using Random Forest Algorithm
+Onehr dataset
+Lymph dataset
+Sick dataset Musk-2 dataset
+Figure 5.5b: Plots for subset accuracy (in percent) vs subset size
+94
+
+Effective Learning and Classification using Random Forest Algorithm
+Spambase dataset Ionosphere dataset
+Onehr dataset Lymph dataset
+Figure 5.6a: 3D plots showing size, accuracy (in percent) and OOB error of subsets
+95
+
+Effective Learning and Classification using Random Forest Algorithm
+Sick dataset Musk-2 dataset
+Figure 5.6b: 3D plots showing size, accuracy (in percent) and OOB error of subsets
+indicates the ability of the set to generalize lower is the OOB error rate, better is the
+generalization. Accordingly, depending on the requirement, the subset can be chosen
+satisfying the accuracy and generalization requirements. Such region containing various
+optimal and sub-optimal subsets can be identified easily in the 3D plot. It is the one
+surrounding the point where all the red lines meet; here accuracy is maximum, while
+OOB error rate is minimum. Choosing a set from this region would give us the ideal
+subset one which not only gives better performance, but also generalizes well.
+A keen observation of Figure 5.5a and 5.5b reveals that accuracy of subsets takes
+discrete values. This can be gauged from the fact that accuracy does not vary
+continuously over its entire range, but takes some discrete values, and these values differ
+from one dataset to another. The accuracy points when plotted on the graph form discrete
+bands. These discrete bands are thick (dense) and longer at the base, meaning that large
+number of subsets over wide range of sizes have less accuracy. As accuracy increases,
+these bands become narrow and sparse, indicating that few subsets have higher accuracy.
+Another important observation is that the subset with highest accuracy is not necessarily
+96
+
+Effective Learning and Classification using Random Forest Algorithm
+unique as can be seen in the graphs of Musk-2 and Sick. In these cases, the optimal
+subset is taken as the one with the least number of elements.
+Finally, to get an actual measure of performance of optimal subsets, we grew the size
+of Random Forest up to 300 trees and compared the performance. These results are also
+shown in table 5.2. It can be seen clearly that in most cases, accuracy of the optimal
+subset eclipses that of the Random Forest of size 300. Due to constraint in computing
+resources, the size of Random Forest for experimentation was limited to 15 in our
+experiment. A larger size would give more insight as regards the optimality and idealness
+of subsets. Since OOB error rate decreases exponentially with increase in subset size (as
+observed in Figure 5.6), study of Random Forests with size of around 20 or 25 trees can
+give subsets with better accuracy and generalization error rates.
+5.5 Diversity Based Dynamic Pruning of Random Forest Classifier
+The key idea in this approach is to generate only those trees which have maximum
+diversity (they are less correlated with each other). This is based on the principle that the
+generalization error of Random Forest reduces with increase in diversity among the base
+decision trees. To achieve this, we propose ranking of bootstrap datasets based on their
+diversity. As the approach is based on diversity of base classifiers, we also call it Diverse
+RF. To generate k base decision trees, k bootstrap sample sets are generated by randomly
+sampling the original training dataset with replacement. The k datasets are ranked based
+on their diversity with each other. To achieve this, for each column / attribute in the
+dataset, a consolidated value (V) for that column is generated by taking Root Mean
+Squared (rms) value for the column. The rms value is a statistical measure of magnitude
+of varying quantity. For a set of n-values it is computed as,
+(cid:2869)
+X = (cid:3495) (cid:4666)(cid:1876) (cid:2870) (cid:3397)(cid:1876) (cid:2870) (cid:3397) .(cid:3397) (cid:1876) (cid:2870) (cid:4667)
+rms (cid:2869) (cid:2870) (cid:3041)
+(cid:3041)
+X also represents the arithmetic mean and variance for a set of values as,
+rms
+X = (cid:1876) (cid:2870) (cid:3397)(cid:2026) (cid:2870)
+rms (cid:3051)
+97
+
+Effective Learning and Classification using Random Forest Algorithm
+where (cid:1876) is arithmetic mean and (cid:2026) is standard deviation. The nominal (categorical)
+(cid:3051)
+attributes are enumerated to the numerical values so as to compute the root mean squared
+value. That is, attribute age = {low, middle, high} is enumerated as {0, 1, 2}. Thus, a
+vector of values (V , V , ..., V ) is formed for each bootstrap dataset. Figure 5.7 shows a
+1 2 m
+bootstrap dataset in matrix form with m columns / attributes and n samples / instances. In
+the Figure, A , A , , A are attributes and t , t , ..., t are samples.
+1 2 m 1 2 n
+A A ... ... A
+1 2 m
+t
+1
+t
+2
+:
+:
+t
+n
+Figure 5.7: Bootstrap dataset D in matrix form
+i
+For a bootstrap dataset D , a vector is formed as {V , V , ......, V } where V is rms value
+1 1 2 m 1
+of column A , V is rms value of column A and so on. In this way, the vectors are
+1 2 2
+formed for all bootstrap datasets as shown below:
+For dataset D , {V , V , ......, V }
+1 1 2 m
+For dataset D , {V , V , ......, V }
+2 1 2 m
+...
+For dataset D , {V , V , ......, V }
+k 1 2 m
+On these vectors Euclidian distance formula is applied to find the distance between two
+vectors, which in turn will give the distance between two datasets. The Euclidian distance
+is computed as,
+d ( (cid:1876) ,(cid:1877)(cid:3364)) = (cid:3493) (cid:3015) (cid:4666)(cid:1876) (cid:3398)(cid:1877) (cid:4667)(cid:2870)
+E (cid:3038)(cid:2880)(cid:2869) (cid:3038) (cid:3038)
+98
+
+Effective Learning and Classification using Random Forest Algorithm
+A Distance matrix is formed to record the distances between a pair of bootstrap datasets.
+Figure 5.8 shows the Distance matrix.
+The diagonal entries in the matrix are not applicable. The last column in the matrix
+(Avg ) computes the average of each row, which is the average distance of bootstrap
+row
+dataset D from all other bootstrap datasets. The bootstrap datasets are ranked based on
+i
+this average distance. That is, the bootstrap dataset with the highest average distance is
+D D .. .. D Avg
+1 2 k row
+D x
+1
+D x
+2
+. x
+. x
+D x
+k
+Figure 5.8: Distance matrix
+given first rank and taken to generate the first tree in the Random Forest classifier. In this
+way, diverse decision trees are generated. The tree generation is such that only those trees
+which contribute to the maximum diversity in the forest are generated. Hence, there is no
+overproduction of trees, making the approach dynamic. Once the bootstrap dataset
+ranking is done, trees can be generated in parallel keeping inherent parallel nature of
+original Random Forest intact.
+To verify diversity of the trees generated by our approach, Q statistics measure of
+diversity [40][69] is used. It is a pair-wise measure which is computed as follows.
+Let Z = (Z , Z , ..., Z ) be a labeled data set. The output of classifier D can be represented
+1 2 N i
+as an N-dimensional binary vector Y = {y , ..., y }T , such that y =1 if D recognizes Z
+i 1,i N,i j,i i j
+correctly, otherwise it is 0; i=1,..., L.
+Consider two classifiers D and D , and a 2 X 2 table that summarizes their outputs as
+i k
+given below:
+99
+
+Effective Learning and Classification using Random Forest Algorithm
+D (Correct) 1 D (Wrong) 0
+K K
+D (Correct) 1 N11 N10
+i
+D (Wrong) 0 N01 N00
+i
+Here N = N00+ N01+ N10+ N11
+Taking a = N11 / N to be an estimate of probability of both classifiers being correct,
+b = N10 / N, and so on. Hence above table can be written as:
+D (Correct) 1 D (Wrong) 0
+K K
+D (Correct) 1 a b
+i
+D (Wrong) 0 c d
+i
+Note that a +b +c +d = 1
+Then Q statistics for the two classifiers (D and D ) is given as:
+i k
+(cid:1853)(cid:1856) (cid:3398)(cid:1854)(cid:1855)
+(cid:1843) (cid:3404)
+(cid:3036),(cid:3038) (cid:1853)(cid:1856) (cid:3397)(cid:1854)(cid:1855)
+If Q is 0, the two classifiers are statically independent. Practically, Q varies between
+i,k
+-1 and 1. Classifiers that identify the same instances correctly have positive values of Q,
+and those that make errors on different instances have negative values of Q.
+For a set of L classifiers, the averaged Q statistics of all pairs of classifiers is taken. The
+formula for this is:
+(cid:3013)(cid:2879)(cid:2869) (cid:3013)
+2
+(cid:1843) (cid:3404) (cid:3533) (cid:3533) (cid:1843)
+(cid:3028)(cid:3049) (cid:1838)(cid:4666)(cid:1838)(cid:3398)1(cid:4667) (cid:3036),(cid:3038)
+(cid:3036)(cid:2880)(cid:2869)(cid:3038)(cid:2880)(cid:3036)(cid:2878)(cid:2869)
+Figure 5.9 presents the system architecture for Diversity based dynamic pruning
+approach.
+100
+
+Effective Learning and Classification using Random Forest Algorithm
+Training Bootstrap Compute
+dataset samples Q
+statistics
+Diversity Rank Rank based Generate Generate
+calculation matrix of selection of decision Random
+bootstraps bootstraps trees Forest
+Figure 5.9: System architecture of diversity based dynamic pruning approach
+The experimentation was done using Weka machine learning tool. The datasets used
+were from UCI machine learning repository [3]. The number of trees in the original
+Random Forest was set to 100. This is as per the suggestion of Breiman [18] that fixing
+the number of trees to 100 is reasonable to reach the generalization error convergence for
+Random Forest. All experimentation was done by setting 10 fold cross validation mode.
+The accuracy of Random Forest was recorded by setting default nodesize and m
+try
+(number of attributes at each node split) values. For Dynamic pruning approach, accuracy
+was recorded by varying the number of trees from 5 to 100 in step size of 5. The accuracy
+values were compared with that of the original Random Forest for 100 trees. Table 5.3
+presents these readings. Figure 5.10 presents the comparative graphs for some of the
+datasets under experimentation.
+101
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 5.3: Comparison of size and accuracy of diversity based dynamically pruned
+Random Forest and the original Random Forest
+Random Forest Diversity based dynamic
+(100 trees) Pruning of Random Forest Reduction
+Datasets % Accuracy in size
+No of trees % Accuracy
+(%)
+66 %
+Audiology 79.6460 24 83.1858
+Breast cancer 69.5804 13 74.4755 87 %
+Car 94.7917 32 94.9653 68 %
+Credit-g 76.9000 14 79.0000 86 %
+Diebetes 75.9115 29 79.0365 71 %
+Ecoli 85.1190 14 86.9048 86 %
+Glass 78.0374 20 81.3084 80 %
+Hepatitis 84.5161 14 87.7419 86 %
+Ionosphere 93.7322 34 94.5869 66 %
+kr-vs-kp 99.3429 45 99.3116 55 %
+Musk1 96.2185 48 96.6387 52 %
+Segment 97.9221 14 98.0519 86 %
+Sonar 85.5769 26 89.4231 74 %
+Soybean 93.4114 41 94.4363 59 %
+Spambase 95.6749 27 95.9574 73 %
+Vehicle 76.4775 14 80.2600 86 %
+Vote 96.3218 44 96.7816 56 %
+Vowel 98.4848 21 98.2828 79 %
+Waveform5000 85.2400 27 86.4800 73 %
+102
+
+Effective Learning and Classification using Random Forest Algorithm
+76
+74
+72
+70
+68
+66
+64
+62
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+Figure 5.10: Comparison of Random Forest and Diversity based dynamic pruning approach for
+some of the datasets under experimentation
+103
+ycaruccA
+%
+Breast-cancer
+Original RF Accuracy(%) Diverse RF Accuracy(%)
+80
+75
+70
+65
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+ycaruccA
+%
+Diebetes
+Original RF Accuracy(%) Diverse RF Accuracy(%)
+85
+80
+75
+70
+65
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+ycaruccA
+%
+Glass
+Original RF Accuracy(%) Diverse RF Accuracy(%)
+
+Effective Learning and Classification using Random Forest Algorithm
+For the datasets under experimentation, Dynamic pruning approach achieves accuracy as
+that of the original Random Forest in less number of trees and the reduction in size
+achieved is in the range of 52% to 87%.
+These readings are also recorded in Table 5.3. Figure 5.11 shows the comparison between
+the size of the original Random Forest and that of the Diversity based dynamic pruning
+approach to achieve the same or greater accuracy as that of the original Random Forest.
+Additionally, for all datasets under experimentation, accuracy is increased as compared to
+the original Random Forest. This is because of the inclusion of trees having maximum
+diversity in the forest. Figure 5.12 presents these comparative results in the form of bar
+graph.
+120
+100
+80
+60
+40
+20
+0
+Figure 5.11: Reduction in size due to Diversity based dynamic pruning approach
+104
+seerT
+fo
+oN
+#No of trees in RF = 100 #No of trees after Pruning
+Datasets
+
+Effective Learning and Classification using Random Forest Algorithm
+120.0000
+100.0000
+80.0000
+60.0000
+40.0000
+20.0000
+0.0000
+Figure 5.12: Increase in accuracy due to Diversity based dynamic pruning approach
+To verify our experimentation of achieving diversity and to strengthen our results, Q
+statistics was also calculated for each dataset for different sizes of forest (varying from 5
+to 100). These calculations were done as per the formulae mentioned in the previous
+section. Figure 5.13 presents the results of Q statistics for 3 sample datasets (Audiology,
+Breast cancer and Credit-g) in the form of graph.
+105
+ycaruccA
+%
+RF Max Accuarcy(%) Diverse RF Max Accuracy(%)
+Datasets
+
+Effective Learning and Classification using Random Forest Algorithm
+0.9
+0.85
+0.8
+0.75
+0.7
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+Figure 5.13: Graphs showing Q statistics values for some of the datasets under experimentation
+From these graphs and the readings in Table 5.3, it can be observed that the maximum
+accuracy for Audiology is achieved for number of trees equal to 24 and the Q statistics in
+the graph is the lowest for number of trees equal to 24.
+Lowest Q statistics indicates that highest diversity is present among the base decision
+trees, hence justifying the approach of diversity based dynamic pruning. In similar way, it
+can be observed that the lowest Q statistics and maximum accuracy were achieved for
+Breast cancer dataset at 13 trees and for Credit-g dataset at 14 trees.
+106
+scitsitatS
+Q
+Breast-cancer
+0.7
+0.65
+0.6
+0.55
+0.5
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+scitsitats
+Q
+Audiology dataset
+0.75
+0.7
+0.65
+0.6
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+scitsitats
+Q
+Credit-g dataset
+
+Effective Learning and Classification using Random Forest Algorithm
+Figure 5.14 show different accuracy values and corresponding Q statistics values, plotted
+for Diversity based dynamic pruning approach, for some of the datasets. The graphs
+depict that as the accuracy values increase, the corresponding Q statistics values decrease.
+The decrease in Q statistics portrays the increase in diversity among the base trees of the
+Random Forest.
+Figure 5.14: Comparison of Q statistics and % Accuracy
+107
+
+Effective Learning and Classification using Random Forest Algorithm
+Additionally, the approach of diversity based dynamic pruning was tested for noisy data
+and the results were compared with that of the original Random Forest. The datasets with
+different noise levels (from 5% to 20%) were obtained from KEEL tool s site [84].
+Figure 5.15a and 5.15b show the graphs for comparison of the original Random Forest
+and the diversity based dynamic pruning approach on noisy data. The graphs show that
+both the algorithms are quite stable up to 10% noise level. As the noise increases,
+accuracy deteriorates for both. But the decrease in accuracy for the original Random
+Forest is more. Hence, diversity based approach is comparatively more robust to noise.
+90
+88
+86
+84
+82
+80
+5% 10% 15% 20%
+Figure 5.15a: Comparison of Random Forest and Diversity based dynamic pruning approach on
+noisy datasets
+108
+)%(
+ycaruccA
+Sonar dataset
+RF
+RF noise
+DRF
+DRF noise
+Level of noise in dataset
+95
+94
+93
+92
+5% 10% 15% 20%
+)%(
+ycaruccA
+Ionosphere dataset
+RF
+RF noise
+DRF
+DRF noise
+Noise level in dataset
+
+Effective Learning and Classification using Random Forest Algorithm
+82
+81
+80
+79
+78
+77
+76
+75
+5% 10% 15% 20%
+Figure 5.15b: Comparison of Random Forest and Diversity based dynamic pruning approach on
+noisy datasets
+109
+)%(
+ycaruccA
+Glass dataset
+RF
+RF noise
+DRF
+DRF noise
+Noise level in dataset
+98.1
+98
+97.9
+97.8
+97.7
+97.6
+5% 10% 15% 20%
+)%(
+ycaruccA
+Segment dataset
+RF
+RF noise
+DRF
+DRF noise
+Noise level in dataset
+96.2
+96
+95.8
+95.6
+95.4
+95.2
+95
+5% 10% 15% 20%
+)%(
+YCAruccA
+Spambase dataset
+RF
+RF noise
+DRF
+DRF noise
+Noise level in dataset
+
+Effective Learning and Classification using Random Forest Algorithm
+5.6 Case Study
+We tested the diversity based dynamic pruning approach for a case study of KDD
+2000 The Insurance Company Benchmark problem [87]. The problem statement is as
+follows:
+This data set is used in the CoIL 2000 Challenge. It contains information on customers
+of an insurance company. The data consists of 86 variables and includes product usage
+data and socio-demographic data derived from zip area codes. The data was collected to
+answer the following question: Can you predict who would be interested in buying a
+caravan insurance policy and give an explanation why?
+The data was supplied by the Dutch data mining company Sentient Machine
+Research and is based on a real world business problem. The training set contains over
+Table 5.4: Diversity based dynamic pruning approach on KDD 2000 dataset
+Number of trees
+10 20 30 40 50 60 70 80 90 100
+Original RF
+92.5627 92.4425 92.494 92.5112 92.5455 92.5112 92.494 92.5112 92.5283 92.5112
+Accuracy (%)
+Diverse RF
+93.473 93.5933 93.6276 93.4387 93.2841 92.5627 92.5627 92.5112 92.5283 92.5112
+Accuracy (%)
+Q statistics
+0.24408 0.23569 0.23869 0.24527 0.27658 0.27775 0.27834 0.27775 0.27804 0.27804
+(diverse RF)
+5000 descriptions of customers, including the information of whether or not they have a
+caravan insurance policy. A test set contains 4000 customers of whom only the
+organizers know if they have a caravan insurance policy.
+Table 5.5 shows accuracy (in percentage) and Q statistics values for the original Random
+Forest and the Diversity based dynamic pruning approach, for the number of trees
+varying from 5 to 100 in step of 5. Figure 5.16 shows the comparison of accuracy yielded
+by the original Random Forest and the diversity based dynamic pruning approach. Also,
+110
+
+Effective Learning and Classification using Random Forest Algorithm
+Figure 5.17 presents the readings for Q statistics for the Diversity based dynamic pruning
+approach.
+94
+93.5
+93
+92.5
+92
+91.5
+91
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+Figure 5.16: Comparison of Random Forest and Diversity based dynamic pruning approach for
+Insurance dataset
+Figure 5.17: Graph showing Q statistics values for Insurance dataset
+Table 5.5 shows the highest accuracy values (in percentage) and for the original
+Random Forest and the Diversity based dynamic pruning approach. Table 5.6 also shows
+that the 17 trees are used by Diversity based dynamic pruning approach to yield the
+111
+)%(
+ycaruccA
+Insurance dataset
+Original RF Accuracy(%) Diverse RF Accuracy(%)
+0.29
+0.28
+0.27
+0.26
+0.25
+0.24
+0.23
+0.22
+0.21
+5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100
+Number of trees
+scitsitatS
+Q
+Insurance dataset
+Q statistics(diverse RF)
+
+Effective Learning and Classification using Random Forest Algorithm
+maximum accuracy and hence, with our approach, 83% reduction is achieved in size of
+the Random Forest classifier.
+Table 5.5: Comparison of size and accuracy of diversity based dynamically pruned Random
+Forest and the original Random Forest for Insurance dataset.
+Dataset RF Diverse RF Diverse RF Reduction in size
+%accuracy trees %accuracy
+Insurance 92.5112 17 93.6276 83%
+112
+
+Effective Learning and Classification using Random Forest Algorithm
+5.7 Summary on Pruning of Random Forest Classifier
+We showed that the problem of finding an optimal subset of Random Forest falls
+under Dynamic Programming paradigm. Using the algorithm explained in Section 5.4,
+various optimal and sub-optimal subsets were obtained and studied for various datasets.
+A large number of subsets showed greater accuracy compared to the original Random
+Forest. Depending on the requirement of accuracy and generalization, an appropriate
+subset can be chosen from among these subsets. Performance of the optimal subset
+eclipses that of the Random Forest of size 300 in majority of the data-sets. Due to
+constraint in computing resources, the size of Random Forest for our experimentation
+was limited to 15. A larger size would give more insight as regards the optimality and
+idealness of subsets.
+We proposed Diversity based dynamic pruning approach for Random Forest classifier,
+which first ranks the bootstrap datasets based on their diversity and then generates the
+forest by inducing the maximum diverse base classifiers. This approach outperforms the
+original Random Forest for the datasets under experimentation. With this approach, size
+reduction is achieved in the range of 52% to 87%. Due to reduction in the size of Random
+Forest, efficiency is achieved both in terms of storage and time. Due to dynamic
+approach, dynamic pruning benefits both learning as well as classification of Random
+Forest. In addition to this, accuracy is also improved for the datasets under
+experimentation. This is because of inclusion of base classifiers with maximum diversity.
+The maximum improvement achieved in accuracy is 4.89%.
+We also presented a case study of KDD 2000 The Insurance Company Benchmark
+problem. Our Diversity based dynamic pruning approach achieved 83% reduction in size
+of the original Random Forest algorithm for this dataset, along with improvement in
+accuracy.
+113

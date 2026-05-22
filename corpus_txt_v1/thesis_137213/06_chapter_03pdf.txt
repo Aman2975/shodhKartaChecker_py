@@ -1,0 +1,1991 @@
+CHAPTER3
+Rectilinear Minimax Location Problem
+1.1 Problem Formulation
+Let S = {( ~ , bJ : i = 1, 2, ... , n} be a set of demand points in the two-dimensional
+Euclidean plane R2 . Assume I= { 1, 2, ... , n}. The problem we are going to consider here is the
+following:
+Minimize ft ~ y) (1)
+(x, y) E R2
+where , fl.x, y) = max [ wi ( lx- ~I + IY- bi I)+ g d (2)
+i E I
+In ( 1) wi denotes the weight assOciated with the i-th demand point and gi is the nonnegative
+constant which may be interpreted as the time required by the user i to prepare to go to the centre.
+The linear programming formulation ofthe problem (1) subject to the condition (2) can
+be written as [25]:
+Minimize z
+subject to
+x+y:s: ~+bi+(z-&)lwi
+x + y ~ Clj + bi - (z - gJ/wi
+-x + y < -a. + b. + (z - g. )/w
+- I I . I I
+where i E I.
+It is to be noted that for each demand point the linear programming model requires four
+inequality constraints. If there are n demand points then we have to consider four vectors each
+of which consists of 4n components. The algorithms we are going to develop will require only ,
+four vectors each containing n components. Consequently we can solve a class of problems having
+'
+a large number of demand points, which are difficult to solve by using the linear programming
+model. We have also shown that the present algorithms require much less computer CPU time
+to solve a weighted rectilinear minimax location problem than the linear programming method.
+In the next section we introduce some definitions and basic concepts which will be used
+53
+
+In the next section we introduce some definitions and basic concepts which will be used
+to develop our algorithms.
+1.2 Some Fundamental Concepts
+The following defmitions, properties and notation are provided for convenience.
+, Definition 1.2.1. The Euclidean distance of any point P(x, y) from another point P; (a;, b;) is
+denoted by ed(P, P;) and is defmed by
+Jcx- (y-
+ed (P, P;) = a)2 + b)2
+Definition 1.2.2. The generalized weighted rectilinear distance ofP(x, y) from any demand point
+P; (a;, b;) is denoted by rd(P, P;) and is defmed by
+rd(P, P; ) = W; ( I x - a ; I + I Y - b ; I) + g ;
+Definition 1.2.3. Given two demand points P; (a;, b;) and Pi (ai, b i ), and a point P(x, y) we
+defme the difference function, to be denoted by Ll(x, y; a;, b;; ai, bi ), in the following manner:
+Ll(x, y ; a;, b 1; ai, bi) = rd(P, P;)- rd(P, Pi)
+Definition 1.2.4. SR is the smallest rectangle containing all demand points, P(a;, bJ, in the x-y
+plane. The boundary asR ofSR consists ofthe four straight lines, viz.,
+x = max { a; } ; x =min { a; } ; y = max { b; } ; y = min { b; }
+iEI iEI iE! iEI
+Definition 1.2.5. The L-shaped path obtained by joining the points (a;, b;) to (a;, bi) to (ai, bi)
+ by straight line segments is denoted by L(P; , Pi).
+Definition 1.2.6. Consider the rectangle a pair of whose opposite vertices is
+P; (a;, b; ) and Pi (a i, bi)
+having sides are parallel to the coordinate axes. We denote this rectangle by R(P;, Pi) and its
+boundary by aR(P;, Pi).
+. . .
+.I
+Given a point P(x, y) the value of the objective :ftmction f(x, y) is given by (2). Consider . I
+another point Q(x + dx, y- dy) in the neighbourhood ofP(x, y).
+Definition 1.2.7.1ff(x, y) ~ f(x + dx, y + dy), the direction obtained by joining the line segment
+ from P to Q is said to be a descent direction.
+Definition 1.2.8. The locus ofP(x, y), for which
+D.(x, y; a; , b; ; ai, bi ) = 0,
+will be called an equipolygon corresponding to the demand points P; and Pi, and will be denoted
+54
+
+The equation ofthe equipolygon EP(Pi, Pi ) can be written as
+wi [ui (x- ai) +vi (y- bJ] + g i = wi [ui (x- ai) +vi (y- bi)] + g i
+where ~ and vk, (k = i, j), are given by
+1 if x > ak
+uk = 0 if x = ak
+{
+-1 if x < ak
+1 if y > bk
+vk = 0 if y = bk
+{
+-1 if y < bk
+We now mention some important properties, ofanequipolygon, which follow immediately
+.from the definition of the equipo1ygon. We will use these properties to develop of our algorithms.
+(Pl) Inclination of the edges of an equipolygon with x-axis
+Let u = ui + ui and v =vi +vi.
+The edge( s) of EP(Pi , Pi) for which u = 2 ~d v = -2 or u = -2 and v = 2, will be inclined at an
+angle of 45 with the positive direction of the axis ofx.
+When uand v are each equal to 2 or -2 the edges ofEP(Pi, Pi) will make an angle of 135 
+with the positive direction ofx-axis.
+For all other location of (x, y) the angle between the edges of EP(Pi, Pi) and x-axis
+measured in the counter clockwise sense are
+(w.u.- w.v.)}
+arctan 1 1 J J
+{
+(wivj-wjv)
+(P2) Number of edges of an equipolygon
+For the sake of definiteness let us assume that wi > wi and .::l(ai, bi; ai, bi; ai, bi) < 0.
+(i) If Ll (ai, bi; ai, bi; ai, bi) > 0 and Ll (ai , bi ; ai , bi ; ai , bi) > 0 then the equipolygon EP(Pi, P)
+will have four sides.
+In Figur~-1, A and B are demand points, ACBD is R (A, B) and PQMZ is the
+equipolygon corresponding to the demand points A and B with four sides.
+(ii) If Ll (ai, bi; ai, bi; ai, bi) > 0 and Ll (ai, bi; ai, bi; ai, bi) < 0
+or Ll (ai, bi; ai, bi; ai, bi) < 0 and Ll (ai, bi; ai, bi; ai, bi) > 0
+then the equipolygon EP(~i, Pi ) will have six sides.
+55
+
+In Figure-2, PQMNTL denotes the equipolygon, corresponding to the demand points A
+and B, having six sides.
+(iii) In all other situations number of sides of the equipolygon EP(P;, P;) will be eight.
+It is to be noted that for small values of g; and g i the equipolygon EP(P;, Pi) will have
+either four or six sides. In our subsequent discussions we assume that all g;'s are small.
+(P3) In cases (i) and (ii) mentioned above equipolygons EP(P;, Pi) are all closed and the point
+possessing greater weight lies within them.
+(P4) If~~ (a;, b;; a;, b;; a i bi) < 0, ~ (ai, bi; a;, b;; ai, bi) < 0 and W; = wi then the equipolygon
+is no longer closed. It then has three sides; one of them lies within R(P;, Pi) having inclination
+45 or 135 with the positive direction of the x-axis and the other sides are semi-infinite lines
+parallel to x and y axes depending on the values of g i , g i , Ia ; - aiJ and Ib ; - bi 1-
+Definition 1.2.9. The point of intersection of two or more equipolygons will be called a point
+of equality with respect to the intersecting equipolygons. The point common to the equipolygons
+EP(P;, P~) and EP(P;, PJ, i.e:, the point of equality ofEP(P;, Pi) and EP(P;, Pk) will be denoted
+by EQ(P;, Pi, Pk ).
+D.-------------~9
+z
+Figure- 1
+56
+
+M
+T
+L
+Figure- 2
+57
+
+,.
+An
+Efficient Algorithm for Rectilinear Minimax Location ,. I
+Problem
+2.1 Some Lemmas Related to the Problem
+In this section we are going to develop an algorithm of the problem (1) subject to the
+constraint (2), mentioned in section 1.1 of this chapter, based on the concept of dual feasibility
+technique. Elzinga and Heam[23] used this technique to solve a Euclidean minimax location I
+. i
+problem. Hearn and Vijoy explained this method in detail (see [29]). We now prove e
+following lemma which is directly related to our algorithm.
+Lemma 2.1.1. The equipolygon corresponding to two different demand points P (a b and
+1 1, 1)
+P: (a 2 , b~ having weights w 1 and w 2 respectively, and small response parameters g 1, g 2 intersects
+Proof. Since g and g are small it follows immediately from the defmition ofthe difference
+1 2
+function that
+d (ah b 1; a 1, b 1; ~. b~ = g 1- rd(P 1, P 2) < 0 (1)
+d (~. b 2; a 1, b 1; ~. b~ = rd(P 2, P 1)- g 2 > 0 (2)
+Consider the point P(a b Then, we have
+2, 1).
+d (~, b 1; a 1, b 1; ~. b~ = rd(P, P 1)- rd(P, P 2) (3)
+If the expression (3) is positive then the linear function
+F(x) = d(x, b 1; a 1, b 1; a 2, b~,
+has opposite signs at x = a and x = a and being continuous, must have one and only one zero
+1 2 ,
+at x =a where a lies between a and~- On the contrary expression (3) less than zero implies that
+1
+the linear function
+G(y) = d(a 2, y; a 1, b 1; ~. b 2),
+p p
+must vanish at y = where lies between b
+1
+and b 2 From the above discussion it follows that
+the equipolygon EP(P 1 , P ~ intersects either the boundary y = b 1 or x = a 2 of R(P 1, P 2). Similarly
+it can be proved that the equipolygon EP(P 1 ,' P 2) intersects either the boundary y = h2 or x = al
+of R(P P That is the equipolygon EPcP P intersects BR(P P exactly at two points
+, ). 1, 2) 1, 2)
+1 2
+provided R(P P is not a degenerate rectangle in which case we get only one point of
+, )
+1 2
+intersection.
+58
+
+The above lemma not only proves the existence of some p011ion of the equipolygon
+EP(P P within R(P P but also provides a method of finding the point of intersections of
+1, 2) 1, 2)
+EP(P P and aR(P P
+1, 2) 1, 2).
+It follows from the definition of the equipolygon and Lemma 2.1.1 that the inclination
+of the portion of equipolygon, for two demand points P; and Pi within R(P;, Pi), with the positive
+direction ofx-axis is either45 or 135".
+In figure 1, for the demand points A and B, ACBD denotes R(A, B) and PQ represents
+the portion ofEP(A, B) within R(A, B). The sides AC and DB are parallel to the axis ofx. The
+inclination ofPQ with the positive direction ofx-axis is 135".
+We now l!se these definitions, properties and Lemma 2.1.1 to develop our algorithm in
+the next section.
+2.2 Algorithm of the Problem
+We first note that the optimal solution of the minimax problem will occur on aR(P;, Pi)
+or within R(P;, Pi) for a given pair of demand points P;, Pi; because any movement from a point
+on EP(P;, P outside R(P;, Pj ), toward the nearest boundary aR(P;, Pi) and perpendicular to it,
+),
+1
+will cause the value of the objective function to decrease.
+Q
+D r---.:---------- 8
+A~--------~P----~c
+Figure-1
+59
+
+Algorithm. Rectilinear Minimax Location Problem
+Initial Step. Take any two demand points, say A(a b and B(a b Find the points of
+1, 1) 2,
+2
+).
+intersections ofEP(A, B) and 2R(A, B). Denote these points by P(u,; v 1) and Q(~, v
+2
+). Let d =
+rd(A, P) and go to Step 1.
+Step 1. If for all demand points i, both rd(P;, P) and rd(P;, Q) are less than or equal to d then
+stop; any point on the line segment PQ is a facility point
+Else go to Step 2.
+Step 2. If for some demand point P;, both rd(P;, P) and rd(P;, Q) are greater than d then A - P;
+and go to Step 3
+Else go to Step 4.
+Step 3. Find a demand point, say Pk, such that the generalized rectilinear distances of it from the
+points of intersections, P(u 1, v 1) and Q(~. v 2), ofEP(A, PJ and BR(A, PJ is greater than d. Let
+d = rd(A, P) and B- Pk; repeat Step 1.
+Step 4. If for some demand point P;, either dl = rd(P, P;) or d2 = rd(Q, P;) is greater than d then
+obtain the point of intersection ofEP(A, P;) with the line segment PQ. Let T(a, b) be this point.
+If d 1 > d, then P - T
+Else Q- T
+and go to Step 1.
+Remarks
+1. If we do not encounter Step3 of the algorithm then the optimum solution of the
+minimax problem can be obtained in a linear time. On the other hand, in the worst case, the
+complexity of the algorithm is 0( n 2 ).
+2. Points of intersection of the equipolygon EP(A, B) and BR(A, B) are given by the
+following expressions:
+Let the demand points A(a b and B(a b have weights w, and w respectively, and
+1
+,
+1
+) 2, 2) 2,
+small response parameters gp g If
+2 
+fl. (a b a b a b < 0,
+1
+,
+1
+; 1, 1; 2, 2)
+az,
+ll. (a2, b,; a,, b,; b2) > 0'
+then u, the x-coordinate ofthe point of intersection, is given by
+u = (w a + w a + kw lb b l + g g I (w + and v = b,
+1 1 2 2 2 1 - 2 1- 2 ) 1 W2 ),
+60
+
+where k =1 ifb 1 < b 2 and k = -1 if b 1 ~ b 2 
+On the other hand if
+then v, they-coordinate ofthe point of intersection, is given by
+v = (w,b 1 + w 2 b 2 + kw 2 la 1- a 21 + g~ - g 2 ) I (w 1 + w 2 ), and u = ~
+where k = 1 if a < a and k = -1 if a ~ ~ 
+1 2 1
+We now consider the following problem (see, [25]) to explain our algori~.
+Example 1. The four points with coordinates, associated weights and response parameters are:
+(3, 3, 2, 1), (3, 6, 3, 0), (6, 3, 4, 0) and (7, 8, 2, 0).
+In each pair of parentheses the first pair of numbers represents the coordinates of the demand
+points while the third and fourth numbers represent a weight and response paraineter of th~
+ ,
+demand point, respectively.
+In Initial Step we take the demand points (3, 3) and (3, 6). The corresponding coordinate~
+ of the points P and Q are (3, 4.6) and (3, 4.6). Follo..ying Steps 1 through 3 the demand points
+ for the next iterations are (6, 3) and (3, 3) and the coordinates of P and Q are ( 4.835, 3) and
+( 4.835, 3) respectively. Following Steps 1 through 3 the demand points for the next iterations are
+(3, 6) and (6, 3). Using Steps 1, 2 and 4 it follows that any point of the line segment joining the
+points (5.14, 4.71) and (5.54, 5.11) may be a facility point.
+In the next section we discuss the computational aspect of the algorithm for small as weli
+as large set of data points and compare the performance of the present algorithm with that of the
+simplex method.
+2.3 Computational Experience
+The PASCAL code ofthe present algorithm has been developed and programs run on a
+PC 486 DX2 66 MHz. As actual data is not readily available, we found it convenient to work
+with n data points generated by standard Turbo PAS CAL procedure Randomize and function
+R~mdom. Four sets of n real numbers each were generated-. two for the coordinates of the
+demand points, one for the associated weight and one for the response parameter.
+It is clear from the simplex formulation of the present problem, mentioned in Secti?n 1,
+that the dual simplex method [30] is most suitable for the present problem. This method requires
+the
+only three vectors for nonbasic variables and one vector for the right-hand side of constraint.
+61
+
+For n demand points each vector requires 4n components to be stored. In addition to this we inust
+have information about the index of the basic variables . This can be achieved by using a vector
+ .
+having 4n integer components.
+From the above discussion it follows immediately that the present algorithm is capable
+of solving problems having data points approximately _five times larger than the problem that can
+be solved by the dual simplex method. We can use T-transfomation (see Francis and White [25])
+for the details) to solve the generalized rectilinear minimax location problem. This method is
+very easy to implement in a computer. The present algorithm and T-transformation can solve
+problems having large number of data points. But T -transfomation method is not efficient from
+the computational point of view. We have developed Turbo PASCAL codes of the present
+algorithm, the dual simplex method and T-transformation. We have considered five sets
+containing 100, 200, 300, 400 and 500 data points distributed at random in a two dimensional
+Euclidean plane. Each of the above sets was randomly generated twenty five times. The CPU
+times oft he algorithms are given in Table 1, where the first column represents the number of data
+points and the second through fourth represent the average CPU times in seconds of the present
+algorithm, the simplex method and T -transformation.
+Table 1: Average CPU times for different algorithms.
+1 2 3 4
+100 0.04 0.08 0.55
+200 0.10 0.17 2.25
+300 0.13 0.25 4.95
+400 0.16 0.32 8,90
+500 0.20 0.43 13.90
+Table 2: Average CPU time in seconds for convergence
+Points 1000 1250 -1500 1750 2250 2000 2500
+Average time 0.44 0.57 0.73 0.91 1.25 1.08 1.32
+By keeping n fixed at 1000 the program was executed 25 times. The CPU time and the
+number of iterations required by the present algorithm to converge were recorded each time. The
+62
+
+number n was next incremented by 250 and this process was continued until n attained the value
+2500. The results have been summarized in Table 2. In the second row of the Table 2, the
+average time is expressed in sees.
+2.4 Conclusion
+In this paper w~ have studied an alternative algorithm to solve a weighted single facility
+rectilinear minimaX: location problem when-a small response parameter is added to the distance
+. ftmction. The algorithm in the worst case is 0 (n2 complex. The present algorithm is based on
+)
+the concept of equipolygon-which is the locus of a point such that the generalized weighted
+rectilinear distance of it from two demand points are equal- and the points of intersection, P and
+Q, of the equipolygon with the boundary of the smallest rectangle, through the two demand
+points, whose sides are parallel to the coordinate axes. We denote the generalized weighted
+rectilinear distance from either demand point by d. Whenever we get a demand point whose
+generalized weighted rectilinear distance from either P or Q is greater than d, we update the
+position ofP or Q. If for a demand point the generalized weighted rectilinear distance from both
+P and Q are greater than d then update the demand points. This process is continued until we
+ obtain the optimal solution. In each iteration the objective value either remains the same or
+strictly increases from one iteration to another. It is to be noted that whenever we update a pair
+of demand points the objective value strictly increases.
+For n given demand points the algorithm requires only four vectors each having n
+1
+components. But in simple.~ method we must know five vectors each ha~ing 4n co!Jlponents.
+Consequently, this algorithm can solve problems approximately five time~ larger than can be
+solved by the simplex method. When both the algorithms can be used, the present method
+requires less computer CPU time. It is worth mentioning that the idea of the present algorithm 
+can be used to solve the weighted rectilinear minimax location problem when weight function
+depends on the direction (see, [6] and [10]).
+2.5 Pascal Code of the Rectilinear Minimax Location Problem
+In this section we have included the Pascal program of the algorithm given in section 2.2.
+program L 1_m inimax( input, output, infile );
+{This programm uses concept of dual feasibility and properties of the spherical triangle to solve.
+a rectilinear minimax location problem}
+uses dos,crt;
+63
+
+'
+i!
+'I
+I.
+canst n=2500;
+type
+list=array [1..2500] ofreal;
+var
+infile:text;
+x,y,w,g:list; {These four vectors supply information regarding demand points}
+i,i1 ,k,k1,k2,1,11,m,m1 :integer;
+u1,u2,v1,v2,x1,y1,d0,dd:real;
+flag: boolean;
+hh,mm,ss,hs:word;
+procedure distance(var d:real;a,b:realjj:.integer);
+{ This procedure finds generalized weighted rectilinear distance of a demand point from a
+given point }
+begin
+d:=w[jj] *( abs( a-x[jj])+abs(b-y[jj]) )+g[jj];
+end; {end of the procedure distance} 
+procedure difference(v ar p :real;. a 1, b 1 :real; j 1 j2:integer) ;
+{This procedure obtains difference. of rectilinear distances of two differ~nt demand points
+from a given point}'
+var
+d1,d2:real;
+begin
+distance( d 1, a1,b 1,j 1) ;
+distance(d2,a1,b1,j2);
+p:=d1-d2
+end; {end of difference}
+procedure x_coordinate(var uu:real; jl,j2:integer);
+{this procedure obtains x-coordinate of the point of intersection of the equip~lygon,
+corresponding to two demand points, and minimum rectangle defined by these demand points}
+var
+al :integer;
+64
+
+begin
+ifx[j1]<x[j2] then a1:=1 else al:=-1;
+uu:=w[j 1] *x[j 1] +w[j2] *x[j2]+a1 *(w[j2] *abs(y[j 1] -y[j2])+g[j2]-g[j 1] );
+uu:=uu/(w[j1]+w[j2])
+end; {end of the procedure x_ coordinate}
+procedure y_ coordinate(v ar w:real; j 1 j2 :integer);
+{this procedure finds y-~oordinate of the point of intersection of the eqtiipolygon
+corresponding to two demand points, and minimum rectangle defined by these demand points}
+var
+a 1 :integer;
+begin
+ify[j1]<y[j2] then a1:=1 else al:=-1;
+w:=w[j 1] *y[j 1] +w[j2]*y[j2]+a1 *(g[j2]-g[j 1] -w[j 1] *abs(x[j 1] -x[j2]));
+w:=w/(w [j 1] +w[j2])
+end; {end of the procedure y_ coordinate}
+procedure coordinate(i 1, i2:integer);
+{this procedure finds coordinates of the point of intersection of the equipolygon,
+corresponding to two demand points, and minimum rectangle defined by these two demand
+points}
+var
+q 1, q2:real;
+begin
+difference( q 1,x[i2],y[i2],i1,i2);
+difference( q2,x[i 1] ,y[i2],i 1, i2);
+if q1 *q2<0 then
+begin
+x_coordinate(u2,i2,i1);v2:=y[i2]
+end
+else
+begin
+y_ coordinate(v2,i2,i 1);u2:=x[i 1]
+end;
+65
+
+difference( q 1, x[i 1] ,y[i:l ],i 1, i2);
+difference( q2,x[i2],y[i 1] ,i 1, i2);
+'
+:
+if q 1* q2<0 then
+begin
+x_ coordinate(ul,i1,i2);vl :=y[i1]
+end
+else
+begin
+y_ coordinate(v1,i 1,i2);ul:=x[i2]
+end
+end; {end of the procedure coordinate}
+procedure next(var u:real;i1,i2:integer);
+{This procedure detennines the rectilinear distance of a demand point from the point of ,
+intersection of the equipolygon defined by this point and another demand point and the
+smallest rectangle defined by these two demand points}
+var
+q1,q2:real;
+begin
+difference( q 1, x[i l],y[i 1] ,i 1, i2);
+difference( q2,x[i2],y[i 1] ,i 1, i2);
+if q1 *q2<0 then
+begin
+x_c oordinate(u,i 1, i2);u:=w[i 1] *abs(u-x[i 1] )+g[i 1]
+end
+else
+begin
+y_ coordinate(u,i 1,i2);u:=w[i2] *abs(u-y[i2])+g[i2]
+end
+end; {end of the procedure next}
+procedure l_m(var ll,mm:integer;a,b,al,bl:real;ii:integer);
+begin
+ll:=O;mm:=O;
+66
+
+ifx[ii]>(a+a1)/2 then 11:=-1
+else 11:=1;
+ify[ii]>(b+b1)/2 then mm:=-1
+ . ~
+else mm:=1
+end; {end of the procedure 1_m }
+procedure update;
+{This procedure finds the point of intersection of the equipolygons defined by the pair of
+1
+points i & k1 and k1 & k2}
+var
+p,r,s:real;
+procedure convex (varr1,z:real;c,a,b,a1,b1:real);{This sub-procedure determines the
+coordinates of the point dividing the line segment joining two given points in a given ratio}
+begin
+rl:=(c-a)/(b-a);
+z:=r1 *(b1-a1)+a1;
+end; {end of sub-procedure convex}
+begin {action block of update}
+r:=-1;s:=-1;
+if((u1<x[i]) and (x[i]<u2)) or ((u2<x[i]) and (x[i]<u1)) then
+convex(r,y1,x[i],u1,u2,v1,v2);
+if((v1 <y[i]) and (y[i]<v2)) or ((v2<y[i]) and (y[i]~v1)) .then
+i
+convex(s,x1,y[i]: v1, v2,u 1,u2);
+if(r>-1) and (s>-1) then
+begin
+ifr<s then
+begin
+difference(p,x[i],y 1, i,k 1) ;
+ifp<O then
+if (i1 =-1) then 1_m (ll,m1 ,xl,y[i],u2,v2,i)
+else l_m(ll,ml,x[i],yl,ul,vl,i)
+else {p>O}
+if(il=-1) then l_m(ll,m1,x[i],yl,ul,vl,i)
+67
+
+else l_m(ll,m1,x1,y[i],u2,v2,i)
+end {r<s}
+else {r>s}
+begin
+difference(p,x 1, y[i],i,kl);
+ifp<O then
+'f:
+:I
+if(i1=-1) then l_m(ll,m1,x[i],y1,u2,v2,i)
+else l_m(ll,m1,x1,y[i],u1,v1,i)
+. I . .
+else {p1>0}
+if(i1=-1) then l_m(l1,m1,x1,y[i],u1,v1,i)
+else l_m(ll,m1,x[i],y1,u2,v2,i)
+end
+end {end of r>-1 and s>-1 }
+else if r>-1 then
+begin
+difference(p,x[i],y 1, i,k 1) ;
+ifp<O then
+if(i1=-1) then l_m(ll,m1,x[i],y1,u2,v2,i)
+else l_m(ll,m1,x[i],yl,u1,v1,i)
+else {p>O}
+if (i 1= -1) then 1_.:_m (ll,m1,x[i],y1,u1,v1,i)
+. '
+l
+else l_m(ll,m1,x[i],y1,u2,v2,i)
+end
+else if s>-1 then
+begin
+difference(p,x1 ,y[i],i,kl );
+ifp<O then
+if(il=-1) then l_m(ll,ml,xl,y[i],u2,v2,i) l
+i
+else 1_m (ll,ml,x1,y[i],u1,v1,i)
+else {p>O}
+if(i1=-1) then l~m(ll,m1,x1,y[i],u1,v1,i)
+else 1_m (l1,m1,x[i],y1,u2,v2,i)
+68 .
+
+end
+else l_m(ll,ml,ul,vl,u2,v2,i);
+end; {end of procedure update}
+procedure test;
+var
+count:boolean;
+al,b l,p l,p2:real;
+procedure selection; {this procedure selects the next two demand points}
+var
+j:integer;
+begin
+j:=l; ! :
+' i
+while count and (j<=n) do
+begin
+if (j<>i) then
+begin
+next( dd,ij);
+if dd>dO then
+begin
+k:=j;count:=false
+end
+end;
+j:=j+l
+end {end of while}
+end; {end of sub-procedure selection}
+procedure newx_y(var a,b:real);
+{This sub-procedure obtains the new values of(ul,vl) or (u2,v2)}
+var
+c:real;
+begin
+c:=w[i]*(ll *(u 1-x[i])+ml *(vl-y[i]))-w[kl ]*(l*(u 1-x[kl ])+m*(vl-y[kl ]));
+c:=c+g[i]-g[kl ];
+69
+
+c:=c/(w[kl ]*(l*(u2-ul )+m*(v2-vl ))-w[i]*(ll *(u2-u 1) +ml *(v2-vl )))~
+a:=c*(u2-u 1) +ul;
+b:=c*(v2-vl)+vl
+end; {end of ne\vx_ y}
+begin {action block of test}
+i:=l;count:=true;
+coordinate(kl,k2);
+distance( dO,u 1, vi ,k 1) ;
+while (count) and (i<=n) do
+ .''I ~ _. 
+begin
+if(i<>kl) and (i<>k2) then
+begin
+difference(p 1, ul,v l,i,kl );
+{ pl>O implies 'distance ofthe point i from (ul,vl) is greate~ than that ofthe poipt kl}
+I .
+difference(p2, u2, v2,i,k 1) ;
+{ p2>0 implies distance of the point i from (u2,v2) is greater than that of the pointkl}
+if(pl>O) and (p2>0) then
+{This condition implies that we have to find two new demand points for the next
+iteration}
+begirt
+selection;k1 :=i;k2:=k;dO:=dd
+........
+end
+else if(p1>0) and (p2<0) then {This condition implies that we have to upgiade (ul?vl)}
+begin
+il :=l;update;l_m (l,rn,ul, vl,u2, v2,kl );
+newx_ y(a1,b 1) ;ul :=al ;v1 :=b 1
+end
+else if(pl<O) and (p2>0) then {This condition.implies that we have to upgrade (u2,'?)}
+begin
+i 1:=-1; update;!_m (l,m,ul,vl,u2,v2,kl);
+newx_ y(al,b l);u2:=al ;v2:=b 1
+end
+70
+
+end;{i<>kl and i<>k2}
+'I'
+i:=i+ 1 I
+end; {end of while}
+if ( count=true) then flag:=false
+end; {end of the procedure test}
+begin {main action block}
+ I
+clrscr; I
+assign(infile, 'file. dat');
+reset(infile) ;
+for i:=l ton do
+readln(infile, x[i], y[i], w[i],g[i]);
+gettime(hh,mm, ss,hs) ;
+writeln(hh,':',mm,':',ss, . ,hs);
+flag:=true;kl :=1 ;k2:=2;d0:=0;
+while flag do
+test;
+writeln('kl, k2 ',kl,' ',k2);
+write('Stretch extends from (',u2:2:2,', ',v2:2:2,') to ');
+writeln('( ',ul:2:2,', ,v1:2:2, ')');
+gettime(hh,mm, ss,hs) ;
+writeln(hh,':',mm,':',ss, . ,hs);
+close(infile)
+end.
+2.6 Pascal Program of the Dual Simplex Method for Rectilinear Minimax
+In this section we develop the Pascal program of the rectilinear minimax problem given
+ I
+I
+in section 1.1 ofthischapter.
+program lineannax(input,output,infile); {this program obtains the optimum solution of the
+rectilinear minimax location by Dual Sim~lex method }
+uses dos,crt;
+type list=array [1..2000] of real;
+list 1= array[ 1. . 500] of real;
+71
+
+list2=array[1..20 10 ] of integer;
+list3=array[1..3] ofinteger;
+list4=array[1..3] ofreal;
+mat=array [1..2000, 1..3] of real;
+var
+infile:text;
+x,y,w,g:list1; {these four vectors supply the information about the demand points}
+b:list;
+c:Iist4;
+ba:list2;
+nb:list3;
+a:mat;{from this matrix we get the informationabout the nonbasic variables}
+ij,k,i 1, j 1, n,m:integer;
+al,bl,u,x1,x2,x3,e:real;
+flag:boolean;
+i '
+hh,mm,ss,hs:word; '
+procedure index; {this procedure initializes the index of the basic variable}
+begin
+for i:= 1 to m do
+ba[i]:=i+3
+end; {end of the procedure index}
+procedure obj; {this procedure initializes the objective row}
+'.
+begin
+c[l ]:=O;c[2] :=O;c[3]:=-1
+end; {end of the procedure obj}
+!
+I
+procedure inirhs; { this procedure finds the initial value of the R.H. S} .
+var dl :real;
+begin
+for i:= 1 to n do
+begin
+k:=4*(i-1)+ l;dl :=g[i]/w[i];
+b[k] :=x[i]+y[i} d 1; b[k+ 1] :=x[i]-y[i]-d 1;
+72
+.\
+
+b[k+2] :=-x[i]+y[i]-d1 ;b[k+3 ] :=-x[i]-y[i]-d 1;
+end
+end; { end of the procedure inirhs}
+. I
+procedure inimat; {this procedure initializes the nonbasic constrained matrix}
+var
+dl :real;
+begin
+for i:=l ton do
+begin I ,
+.; I
+j:=4*(i-l )+I;
+dl:=-1/w[i];
+aU, 1]:=I;aU+1 , I]:=I;a[j+2, 1]:=-I;aU+3, 1]:=-1;
+aU,2]:=1 ;aU+ 1,2]:==-1 ;aU+2,2] :=l;aU+3 ,2]:=-1;
+aU,3]:=dl;aU+I,3]:=dl;aU+2,3]:=dl;aU+3,3]:=dl;
+end;
+end; {end. of the procedure matrix}
+procedure rhs; {this procedure determines which row will be the next pivoting row}
+var
+1 i
+'.
+mx:real;
+begin
+mx:=O;il:=O; {il det,~rmines a pivot row}
+. , I
+for i:=l tom do
+ifb[i]<mx then
+begin
+mx:=b[i];il :=i;
+end;
+if mx=O then flag:=false {t iag=false implies optimal solution of the problem}
+end; {end of rhs}
+procedure nextbasic; {this procedure obtains a basic index for the next entering basic
+variable}
+var
+d 1, d2:real;
+73
+
+count:boolean;
+begin
+count:=truej := 1; d 1: =21 00. Oj 1 :=0; {j 1 detennines the next entering variable}
+while G<=3) and count do
+begin
+if a[i 1j ]<O then
+begin
+if c[j]=O then
+begin
+count:=falsej 1 :=j
+end
+else
+begin
+d2:=c[j]/a[i1j];
+if d2<d1 then
+begin
+d 1: =d2j 1: =j
+end
+end
+end;
+j:=j+ 1
+end; {end of while}
+end; {end of procedure nextbasic}
+f
+procedure update; {this procedure updates matrix, objective row and R.H.S of the
+constraints}
+var
+d1,d2:real;
+begin
+d1 :=1/a[i1j1];
+b[i1]:=b[i1]*d1; {updates an ilth element ofthe R.H.S}
+u:=u-b[il]*c01]; {updates objective val~e}
+for j:=l to 3 do {updates an ilth nonbasic row ofthe matrix}
+74
+
+a[i lj]:=a[i lj]*d I;
+for i:=l tom do {updates RH.S}
+if (i<>i 1) then
+b[i]:=b[i]-b[i 1] *a[i,j I];
+for i:=l tom do {updates the nonbasic coefficient matrix}
+I
+f I
+if (i<>i I) then ''
+! '
+begin
+d2:=a[i,jl];
+for j:=l to 3 do
+ifj<>ji then
+a[ij] :=a[ij]-d2 *a[i lj];
+end;
+d2:=c[jl];
+for j := 1 to 3 do {update an objective row}
+ifj<>j 1 then
+c[j]:=c[j]-d2*a[i l,j];
+c[jl]:=-dl *d2;
+for i:=I tom do
+if i<>i 1 then
+a[ij 1] :=-a[ij 1] *d I;
+a[il,jl]:=dl;
+j :=nb[j 1] ;nb[j I] :=ba[i 1] ;ba[i 1] :=j;
+end; {end of update}
+I
+procedure alterG:integer);{this procedJre obt~s alternative optimum}
+var di,d2:real;
+begin
+dl :=2245.0;k:=0;
+fori:= 1 to m do
+if a[ij]>O then ! i
+begin
+d2:=b[i]/a[i,j];
+if d2<dl then
+75 .
+
+begin
+d 1: =d2;k:=i
+end
+end;
+b[k] :=b[k] /a[k,j];
+for i:=l to mdo
+ifi<>k then
+b[i] :=b[i]-b[k] *a[ij]
+end; {end of alter}
+procedure solution; {this procedure obtains the optimal solution}
+begin
+for i:=l tom do
+begin ''
+ifba[i]=l then xl:=b[i];
+ifba[i]=2 then x2:=b[i];
+ifba[i]=3 then x3:=b[i]
+end
+end;
+begin {main action block}
+clrscr;
+! :
+'i :
+assign(infile,'file.dat'); {this file contains coordinates ofthe demand points}
+reset(infile) ;
+writeln('supply the value of no. of points');
+readln(n);
+for i:=l ton do
+readln(infile,x[i],y[i],w[i],g[i]);
+gettime(hh,mm,ss,hs) ;
+writeln(hh,':',mm,':',ss,'.',hs)~
+i 1 :=Oj 1 :=O;u:=O;nb[l J:=1 ;nb[2]:=2;nb[3]:=3;e:=0.0000005;
+flag:=t:rue;
+m:=4*n;
+index;
+76
+
+obj;
+inirhs;
+inimat;
+while flag do
+begin
+''
+rhs;
+if flag=true then
+begin
+nextbasic;
+I 
+update;
+'
+end
+end; {end of while}
+writeln('value of the objective= ',u:2:2);
+solution;
+writeln('c[l], c[2], c[3] ',c[l],' ',c[2],' ', c[3]);
+write('stretch extends from (',x1:2:2,', ',x2:2:2,')');
+if abs(c [2])<e then alter(2)
+else ifabs(c[l])<e then alter(l)
+else if abs( c[3])<e then alter(3);
+solution;
+write(' to (',xl :2:2,' , ',x2:2:2, ')');
+writeln(' ');
+gettime(hh,mm,ss,hs) ;
+writeln(hh,':',mm,':',ss,'.',hs);
+close(infile)
+end. {end of action block}
+2. 7 Pascal Program ofT- transform
+I
+In this section we give the Pascal code of the .T -transform of the problem given iii 
+section 1. 1 of this chapter.
+program t _ transform(input, output,irifile) ;
+{Francis and White [25] have discussed, in detail, the algorithm ofthis program}
+77
+
+uses crt,dos;
+const n=200;
+type
+list=array[1..2500] of real;
+var
+in:file:text;
+x,y, w,g:list;
+i,j,p l,p2,q l,q2:integer;
+z,zl,z2,r,rl,r2,s,xl,x2,sl,s2,ml,m2:real;
+flag: boolean;
+'
+' '
+hh,mm,ss,hs:word;
+procedure max(var il,i2:integer;var m:real;al,bl:real);
+var
+a:real;
+begin
+a:=(w[i]*wO]*abs(al-bl)+w[i]*gO]+wO]*g[i])/(w[i]+wO]);
+ifa>m then
+begin
+.
+m:=a;il :=i;i2:=j
+'
+j
+end
+end; {end of the procedure max} ! .
+procedure stretch I (var: nl ,n2:real;k:integer);
+{this procedure determines the maximum_ and minimum of two given sets}
+var a,b,al,bl:real;
+begin
+nl :=-11 OO.OO;n2:=maxint;
+for i:=l ton do
+begin
+al :=k*x[i]+y[i];b 1 :=z-g[i];
+a:=al-b 1/w[i];
+b:=al +b 1/w[i];
+if a>nl then nl:=a;
+78
+
+ifb<n2 then n2:=b
+end
+end; {end of procedure stretch 1 }
+begin {begin of main action block}
+clrscr;
+assign(infile, 'file. dat');
+reset(infile) ;
+for i:=1 ton do
+readln(infile, x[i] ,y[i], w[i] ,g[i]);
+gettime(hh,mm,ss,hs);
+writeln(hh:2,': ',mm:2,':',ss:2,'.',hs);
+p 1 :=O;p2:=0;q 1 :=_oO;q2:=0;z1 :=O;z2:=0;
+for i:=1 to n-1 do
+begin
+r1 :=x[i]+y[i];
+s1 :=-x[i]+y[i];
+for j:=i+ 1 ton do
+begin
+r2:=xOJ+yOJ;
+max(p 1,p2,z1,r1,r2);
+s2:=-xOJ+yOJ;
+max(q 1,q2,z2,s1,s2);
+end {end ofj loop}
+end; {end of i loop}
+ifzl>z2 then z:=z1
+else z:=z2;
+r1 :=x[pl]+y[pl];r2:=x[p2]+y[p2];
+ m 1: :zw[p 1] *r1 + w[p2] *r2;
+m2:=g[p 1] -g[p2];
+x1 :==w[p 1] +w[p2];
+if(rl<=r2) then r:=(m1-m2)/xl
+else t:=(ml+m2)/xl;
+79
+
+s 1: =-x[q 1] +y[q I ];s2:=-x[q 2]+y[ q2];
+ml :=w[ql]*sl +w[q2]*s2~:
+m2:=g[q1]-g[q2];
+xl:=w[qi]+w[q2];
+if(si<~s2) thens:=(ml-ni2)/xi
+else s:=(ml+m2)/xl;
+if z I =z2 then
+begin
+xi :=(r-s)/2;x2:=(r+s)/2;
+writeln('the coordinates ofthe required unique facility point are:');
+writeln('( ',xi :2:2,', ',x2:2:2,')')
+end
+else if (zl>z2) then
+ .
+begin
+stretchl(sl,s2,-1);
+xi:=(r-si)/2;x2:=(r+si)/2~
+. .1
+write('the stretch extends from (',xi :2:2,' , ',x2:2:2, ') to ');
+xl :=(r-s2)/2;x2:=(r+s2)/2;
+writeln('(',xl :2:2,', ',x2:2:2,')')
+end
+else
+begin
+stretchl(rl,r2, 1);
+writeln(' math ',rl:2:2,' ',r2:2:2); xl:=(rl-s)/2;x2:=(s+rl)/2;
+write('the stretch extends from (',xl :2:2,' , ',x2:2:2, ') to ');
+xl :=(r2-s}/2;x2:=(s+r2)/2;
+writeln('(',xl :2:2,', ',x2:2:2,'}')
+end;
+gettime(hh,mm,ss,hs);
+writeln(hh:2,': ',mm:2, ':',ss:2, '. ',hs);
+close(infile)
+end. {end of the action block}
+80
+
+Solution for Weighted Rectilinear Minimax Problem
+3.1 Background
+In this section we introduce some basic concepts which will be needed for the solution of
+the problem. The following lemmas are directlyrelated to the algorithm mentioned in section 3.2.
+Lemma 3.1.1 .. For any two demand points P; (<lj, b;) and Pi (a_;, bi) the following results hold.
+(a) Ifw; > wi and .1(<lj, b;; a;, b;; a;, bi) > 0 then there exists no point P(x, y) in the x-y plane such
+that rd(P, P;) = rd(P, Pi). ; I
+(b) If w; > wi and .1 (a;, b; ; <lj, b;; a;, b) < 0 then the locus of the point ( x, y) satis~ng
+.1(x, y; a;, bi; ~. bi) = 0
+will be a closed polygon.
+Proof. .1(a;, b;; a;, b;; a_;, bi) > 0 implies that
+g . > rd (P- P-) (1)
+1 1' J
+The inequality ( 1) , the condition W; > wi and triangle inequality imply that
+rd(P, Pi ) ~ wi (I x - a; I + IY - b; I) + rd(P;, P)
+< g + wi( I x - a; I + I y -b; !)
+< rd (P, P;)
+This establishe's the result given in (a).
+Again w; > wi and definition 1.2.3 imply
+lim .1(x, b;; a;' b;; a;,, b) ~ 00 (2)
+lxl
+~ oo .
+Since ~(x, b; ; <lj, b;; a;, bi) is a linear function of x, it follows from conditions (b) of
+Lemma 3 .1.1 and relation (2) that
+.1 (a~> b;; a;, b;; ai, b) = 0
+and .1 ( a 2, b; ; a;, b; ; a; , b) = 0
+a;,
+where a; < a; < Ui In other words .1(x, b;; b;; a;, bj) has exactly two different zeros. Similarly
+1
+P P2 P1 P2 
+it follows that .1(a;, y; <lj, b;; aj, bj) vanishes at and where < b; <
+1
+a;,
+Again by virtue of definition 1.2.3 and continuity of .1(x, y; <lj, b;; bi) we get the
+following results:
+(i) if p E (p , p ) then Ll(x, p; a,, b;; a;, b)= 0 exactly at two values ofx lying in (a 1, U2).
+1 2
+(ii) if p tE (p , P ) then .1(x, p; a,, b;; aj, b) * 0 for all x.
+1 2
+81
+
+(P P
+(iii) if a E (a 1, a~) then L\(a, y; ai, bi; aj, bj) = 0 exactly at two values ofy lying in 1, 2).
+*
+(iv) if a ([ (ab a~) then L\(a, y; ~. bi; <l_j, bj) 0 for ally.
+Results (i) through (iv) prove the last part of Lemma 3.1.1. 0
+Lemma 3.1.2. Let A( a, b) E R2 be any point such that rd(A, Pi):> rd(A, J>j) and L\(~, bi; ~ ,bi;
+a_;, b)< 0 for a pair of demand points Pi, Pj. Then there exists a point P(x, y) E L(Pi, A) such that
+rd(P, PJ = rd(P, Pj ).
+Proof. The proof of Lemma 3.1.2 follows immediately from the <;:ontinuity of the distance function
+0
+Consider a point P on an edge of the equipolygon EP(Pi, Pj ). A diamond [24] through P
+with centre at either.Pi or Pj is drawn. Let Q be a point on the edge of the equipolygon, in which
+P lies. If Q is not outside the diamond then the direction from P to Q is the direction of descent
+.
+.
+at P. In Figure 1, D D 0 D denotes the diamond corresponding to the demand point A, PQ is
+1 2 3 4
+the direction of descent at P.
+We can easily calculate the direction of descent at any point P if we use P( 1) .
+We now use these definitions, properties and lemmas to develop our algorithm in section
+3.2.
+3.2 Solution of the Problem
+We first note that the optimal solution of the minimax problem will occur on c3R(Pi, Pj)
+or within R(Pi, Pj ) for a given pair of demand points Pi> Pj; because any movement from a point
+on EP(Pi , Pj ) perpendicular to and toward the nearest boundary c3R(Pi , Pj ) and outside the
+rectangle will cause the value ofthe objective function to. decrease.
+Figure - 1
+82
+
+We take a point P, which is not optimal, on EP(Pi ~ Pj) such that rd(P, PJ ~ rd(P, Pi) for
+all demand points P~;( k *- i or j ). We next continue moving away from this point in the direction
+'
+of descent until optimality is reached. Otherwise we leave the current EP(Pi , Pj ), choose the edge
+of another equipolygon first of all encountered, being determined by a well-defined selection rule,
+and repeat the above procedure. It follows from (Pl ), that corresponding to every nonoptimal
+point, on art equipolygon, there exists at least one direction of movement such that the objective
+will monotonically decrease (see, Figures 1 and 2 of section 1.2).
+Selection Criterion. Consider the three distinct demand points Pi Pj and Pk and assume that the
+point of equality EQ(Pi, Pj, P~;) is not optimal. To determine whether the direction of next
+movement is along the descent direction ofEP(Pj, PJ or EP(Pi, P~;) from EQ(Pi, Pj, PJ, we must
+know which way the objective value decreases. With this end in view, let us draw lines through
+EQ(Pi, Pj, P~;) parallel to the coordinate axes. These lines will divide the x-y plane into four
+quadrants. Since the equipolygons EP(Pi> Pj) and EP(Pi, Pk) intersect at EQ(Pi, Pj, PJ it follows
+from (Pl) that not all three demand points, Pi> Pj and Pk are located in the same quadrant with
+respect to EQ(Pi , Pj, PJ-rather any two of them are in one quadrant and the remaining one in an
+adjacent quadrant. From the properties ofthe equipolygon one has the following selection rule:
+SC: From points belonging to the same quadrant drop the point having a greater weight.
+Using this selection criterion we can state our algorithm as follows:
+Algorithm. Rectilinear Minimax Location Problem
+Initial Step. Take any point Q, say a vertex ~f SR, as initial point. Let~ E S be such that
+rd (A, Q) =max { rd (Pi, Q): i E I}
+If rd ( A, Q) ~ rd ( Pi, A) for all i E I then A is the required facility point, stop.
+Else find a point PE L( A, Q) such that
+rd ( B, P) = rd (A, P), BE S and ed (Q, P) is a minimum; go to Step 1.
+Step l. If P E 2R(A., B) then go to Step 4.
+Else find the vertex V adjacent to the edge ofEP(A, B), which goes through P, situated
+in the descent direction with respect to P and go to Step 2.
+Step 2. If rd(A, V) <-: rd(Pi, V) for all i E I then P ~ V and repeat Step 1.
+Else find a point CE S such that rd(A, Q) = rd(C, Q) where Q lies on the line se~ent
+PV and ed(P, Q) is a minimum. P ~ Q and go to Step 3.
+Step 3. If neither R(A., C)u 2R(A, C) nor R(B, C)u ClR{B, C) contains P then use SC to find the
+83
+
+two points for the next iteration, denote these points by A, B and go to step 1~
+If PE R(A, C)u aR(A, C) then B ~ C otherwise A~ C and go to Step 4.
+Step 4. Denote the points ofintersection ofEP(A, B) and cR(A, B) by T and T .
+1 2
+If rd(A, T ) ~ rd (Pi, T ) for all i E Ithen Q ~ T and go to Step 6
+1 1 1
+Else if rd(A, T
+2
+) ~ rd (Pi, T
+2
+) for all i E I then Q ~T2 and go to Step 6
+Else go to Step 5.
+Step 5. Find a point PiE S such that rd(A, Q) = rd (Pi, Q) and ed(P, Q) is a minimum where Q
+lies on either P T or P T ; go to Step 6.
+1 2
+Step 6. Any point on the line segment PQ is a facility point.
+Remarks
+1. If the point of equality is nonoptimal then from the selection criteria we conclude that
+the objective value of the function will strictly decrease in the next iteration. Hence for a
+nonoptimal point the same edge of a given equipolygon cannot appear in any two iterations. It is
+also to be noted that the number of sides of the equipolygon is finite. Consequently in the worst
+case the number of arithmetic operations needed to get the optimal solutie>n is O(n2
+).
+2. Ifthe number of demand points is n, then for a computational purpose we have to .store 
+four vectors each having n components.
+W.e now apply our algorithm to solve the following problem [25] :
+Example 1. The four points with coordinates, associated weights and response parameters are
+given by:
+_(3, 3, 2, 1), (3, 6, 3, 0), (6, 3, 4, 0) and(7, 8, 2, 0).
+Within each pair of parentheses the first pair of numbers represents the coordinates of the demand
+point while the third and fourth numbers represent the weight and response parameter or the
+demand points, respectively.
+The point P(7, 3) E oSR is taken as an initial approximation. The rruiximum weighted 
+rectilinear distance occurs for the demand point A(3, 6). The point Q(24/5, 3) E L(A, P) is
+~t1idi~ant from A and another demand point B(7, 8}. Following Step 1, we get the generalized
+weighted rectilinear distance of updated P(33/7, 36/7) from each of A(3, 6), B(7, 8) and C(6, 3)
+to be equal. Using SC we retain (7, 8) and (6, 3) for the next iteration. By Step1, P now becomes
+P(155/28, 143/28) whose generalized weighted rectilinear distance from (7,_ 8), (6, 3) and (3, 3)
+are equal. Since the point ( 155/28, 143/28) satisfies optimality c~mdition, by steps 3 and 4 we find
+84
+
+that any point on the line segment joining (36/7, 33/7) and (155/28, 143/28) is a facility point.
+In the next section we will compare the performances ofthe present algorithm with the
+Simplex Method.
+3.3 Computational Experience
+The PASCAL code ofthe present algorithm has been developed and the program run on
+a PC 486 DX2 66 :MHz. As actual data is not readily available, we found it convenient to work
+with ndata points generated by standard Turbo PASCAL (Borland) procedure Randomize and
+function Random. Four sets ofn real numbers each were generated- tWo for the coordinates of
+ the demand point, one fo~ the associated weight and one for the response parameter.
+It is clear from the simplex formulation of the present problem, mentioned in Section 1. 1
+that the dual simplex method [30] is most suitable for the present problem. This method requires.
+only three vectors for nonbasic variables and one vector for the right-hand side of each constraint.
+For n demand points each vector requires 4n components to be stored. In addition to this we must
+have information about the index of the basic variables. This can be achieved by using a vector
+having 4n integer components.
+ From the above discussion it follows immediately that the present algorithm is capable of
+solving problems having data points approximately five times larger than the problem that can be
+solved by the dual simplex method. We have developed PASCAL code of the dual simplex
+method. We have considered five sets containing 100, 200, 300, 400 and 500 data points
+distributed at random. Each of the above sets was randomly generated tWenty five times. The
+average times ofboth algorithms are given in Table 1.
+Table 1: CPU time for convergence of the present algorithm and the simplex method
+Data points CPU time for present CPU time for Dual
+Algorithm (in sees.) Simplex Method (in sees)
+100 0.00 0.08
+200 0.05 0.16
+.. -- --- - - --- - -"
+300 0.10 0.32
+400 0.15 0.48
+500 0.20 0.56
+85
+
+Keeping n fixed at 10 00 the program was executed 25 times. The CPU time and the
+number of iterations required by the present algorithm to converge were recorded each time. The
+number n was incremented by 250 and this process was continued until n attained the value 2500.
+The results have been summarized in Tables 2 and 3. The first column of Table 2 represents the
+number of iterations whereas the second through the eighth column show the frequency of
+convergence in t~enty-five runs of the program for the same n. Table 3 shows the average and
+the maximum time in seconds for the data in Table 2
+Table 2: The number of iterations required to converge
+No. of Points 1000 1250 1500 1750 2000 2250 2500
+1 15 16 .14 18 16 12 14
+2 9 9 10 7 8 12 9
+3 1 0 1 0 1 1 2
+In Table 3 the first row represents the number of data points. The. second row. denotes the
+average CPU time in seconds to converge and the third row denotes the maximum CPU time in .
+seconds corresponding to these data points ..
+Table 3: Maximum and average CPU time in seconds for convergence
+Points 1000 1250 1500 1750 2000 2250 2500
+Average time 0.16 0.19 0.23 0.26 0.30 0.35 0.38
+Maximum time 0.22 0.27 0.28 0.33 0.44 0.49 0.55
+3.4 Conch.ision
+In this paper we have developed an alternative algorithm to solve a weighted rectilinear
+minimax facility location problem when a small response parameter is added to the distance
+function. The algorithm is based on the concept of equipolygon, which is the locus of a point such
+that the generalized-weighted rectilinear distance of it from two given deman~ points are equal.
+Ifw e find a point P on the edge of the equipolygon defined by two demand points A and B such
+that rd (A, P) ;e: rd (P, PJ for all i E I, then we call this condition primal feasibility. We now move
+along the edge of this equipolygon such that the primal feasibility is satisfied and the value of
+ . rd(A, P) decreases monotonically. During this movement we may either reach the boundary of
+86
+
+R(A, B) or get a point Q on EP(A, B) such that rd (A, Q) = rd (Q, PJ In'the former case we get
+the optimal solution and in the latter case we use SC to choose two demand points, from among
+the three, for the next iteration and repeat this process until the optimal solution is attained. For
+n given demand points the algorithm requires only four vectors each having n components. But
+in simplex method we must have complete information about five vectors having 4n components
+each. Consequently, this algorithm can solve problems approximately five times larger than those
+which can be solved by the simplex method. When both methods can solve a problem, the present
+method requires less computer CPU time. It is worth mentioning that the idea of the preseljlt
+algorithm can be used to,solve the weighted rectilinear minimax locatioq. problem' when weight
+function depends on the direction ([6], [10]).
+Comparing Table 3 of section 3.3 and Table 2 of section 2.3 we see that the present
+algorithm is fac;ter than the algorithm given in section 2.2. The reason is- the algorithm given in
+section 3.2 depends on unidirectional search technique whereas the algorithm given in 2.2 depends
+on a bidirectional search.
+3.5 Pascal Code of the Algorithm
+In this section we are going to develop the Pascal code of the algorithm given in section
+3.2.
+program minimax (input, output,infile);
+{this program uses the concept of primal feasibility to determine the optimum solution of the
+rectilinear minimax location problem}
+uses crt,dos;
+const n=500;
+type list= array[1..2500] ofreal;
+var
+infile,outfile:text;
+x,y,w,g:Iist;
+{these four vectors give the coordinates, weights and response parameters of the demand points}
+ic,l,m,l1 ,l2,m 1, m2,i,i 1, i2,i3 :integer;
+e,md,dis,dist,u 1, v1 ,u2,v2,x1 ,x2,y1 ,y2,p,f:real;
+87
+
+flag :boolean;
+hh,mm, ss,hs:word;
+procedure maximum(var xmax,ymin :real);
+{this procedure finds the maximum and minimum oftwo sets}
+begin
+xmax := x[l]; ymin := y[l];
+for i := 2 to n do
+begin
+ifxmax <x[i] then xmax := x[i];
+if ymin > y[i] then ymin:= y[i]
+end;
+end; {end of procedure maximum}
+procedure distancel(xmax,ymin :real); {this procedure determiries the minim,um weighted
+rectilinear distance of a s-et from a given point}
+var maxd, d : real;
+begin
+maxd:=-maxint;
+for i := 1 to n do
+begin
+d := w[i]*(( xmax -x[i])+(y[i] - ymin)) + g[i];
+if maxd < d then
+begin
+maxd := d; il := i;
+end
+end
+end; {end of the procedure distance 1}
+procedure differ(var fll :real;tl,t:integer;a,b:real);
+{this procedure finds the difference of generalized distances of a point from two _given points}
+var fl,f2: real;
+begin
+fl.:= w[tl]*(abs(x[tl]-a)+abs(y[tl]-b)) + g[tl];
+88
+
+f2:= w[t]*(abs(x[t]-a)+abs(y[t]-b)) + g[t];
+fll :=fl-f2;
+end; {end of the procedure differ}
+procedure value (var ull :real;ymin:real); '
+var k: real;
+begin
+k:= (w[il]*(x[il]- y[il]))- (w[i]*(x[i]-y[i])) + g[i]-g[il];
+ull:= (k/(w[il]-w[i])) +ymin
+end ; {end of the procedure value}
+procedure product(var k:real;al,a2,bl,b2:real);
+var kl,k2:real;
+begin
+differ(kl,i l,i2,al ,a2);
+differ(k2,il,i2,bl,b2);
+k:=kl *k2
+end; { end of the procedure product}
+procedure maxmin(var xmax, xmin:real; xl,x2:real);
+begin
+if x 1< x2 then
+begin
+xmax:= x2; xmin:= xl
+end
+else
+begin
+xmax:= xi; xmin:= x2
+end;
+end; {end of the p~ocedure maXmin}
+procedure findlm(var ll,mm: integer; a,b,x,y:real);
+begin
+11:=0; mm:=O;
+ifx>a then 11:=1;
+ifx<a then 11:= -1;
+89
+
+if y>b then mm:= I;
+ify<b then mm:=-I;
+end; {end of the procedure findlm}
+procedure lmsum;
+begin
+1:=11+12; m:=ml+m2
+end;
+procedure xx(var uu:real; vy: real);
+var nl,n2:real;
+begin
+nl:=w[i2]*m2*(vy-y[i2]}:w[il]*mi *(vy- y[il])+g[i2]-g[ii];
+n2:= 11 *w[i1]*x[i1]-12*w[i2]*x[i2]; 
+uu:= (n1+n2) /(w[i1]*11-w[i2]*12)
+end; { end of the procedure xx}
+procedure yy(var w :real;ux:real);
+var n1,n2:real;
+begin
+I
+n1 := w[i2]*12*(ux-x[i2])-w[il]*ll *(u?c-x[il]);
+n2:= ml *w[il]*y[il]-m2*w[i2]*y[i2]+g[i2]-g[il];
+w:=(nl +n2)/(w[il]*ml-w[i2]*m2)
+end; { end of the ~rocedure yy}
+procedure finduv; {this procedure determines the point (u, v) for the next iteration}
+var k,uu,w,u,v:real;
+begin
+maxmin(x2,x1,x[i1],x(i2]);
+maxmin(y2,y1,y[ii],y[i2]);
+findlm(ll ,ml ,x[i 1] ,y[i I ],u I, v 1) ;
+findlm(l2,m2,x[i2],y[i2],u 1, v 1) ;
+lmsum;
+uu:=maxint; w:=maxint;
+if (1=2) and (m=-2) then {zone 7}
+begin
+90
+
+! I
+product(k,x1,y1,x2,y1);
+ifk<O then uu:=x2 else vv:=y1
+end;
+. I
+if(l=O) then {zone 4& 6}
+begin
+if ( m=-2) then {z one-4}
+begin
+product(k,x 1, y 1, x2,y 1) ;
+ifk<O then vv := y1
+else.
+ifw[i1] > w[i2] then uu := x[i2]
+else uu := x[i1]
+end
+else .{zone-6}
+begin
+product(k,x 1, y2,x2,y2);
+if k<O then vv := y2
+else
+ifw[il] > w[i2] then uu := x[i2]
+else uu := x[i 1]
+end 
+end; {end of zo11e 4 & 6}
+if(m=O) then {zone 2 & 8}
+begin
+if(l=-2) then {zone-2}
+begin
+product(k,x1,y1,x1,y2);
+ifk<O then uu ::::: xl
+else
+ifw[il] > w[i2] then vv := y[i2]
+else vv := y[il]
+end
+91
+
+else {z one-8}
+begin
+product(k,x2,y 1, x2,y2);
+if k<O then uu := x2
+else
+ifw[i1] > w[i2] then vv := y[i2]
+else vv := y[i 1]
+end
+end; {end of zone 2 & 8}
+if((m=l) or (m= -1)) then
+begin
+if (I= -2) then uu:= x1
+else
+if(l=2) then uu:=x2;
+product(k, uu,y2, uu,y 1) ;
+ifk<O then
+if(ml=O) then ml:=-m else m2:=-m
+else
+if(m1=0) then ml:=m else m2:=m
+end;
+if(( 1=1) or (I= -1)) then
+begin
+if(m=2) then vv:=y2
+else
+if(m=-2) then vv:= yl;
+product( k,xl,vv,x2,vv);
+ifk<O then
+if (11 =0) then 11 :=-1 else 12:=-1
+else
+if (11 =0) then 11 :=1 else 12:=1
+end; .
+ifuu = ma.xint then xx( uu,vv) else yy(vv,uu);
+92
+
+u2:=uu; v2:=w
+end; {end of finduv}
+procedure test(a1,b1,a2,b2:real); 
+var xm,ym,p1,p2,p3,p4:real;.
+begin
+xm:= (a1+a2)/2; ym:= (b1+b2)/2;
+findlm(l2,m2,x[i},y[i];xm,ym);
+pi :~[il]*(ll *(x[il]-ul)+ml *(y[il]-vl))-g[il];
+p2:~[i]*(l2*(x[i]-ul)+m2*(y[i]-vl))-g[i];
+I
+1
+p4:=(w[il]*(l_l *(u2-ul)+ml *(v2-vl))-w[i]*(l2*(u2-u1)+m2*(v2-v1)));
+p3:=(p1-p2)/p4;
+if (p3>0) th~n
+begin
+p:=p3; i3:=i
+end
+end; { end of the procedure test}
+procedure convex; {this procedure obtains the point of intersection of two equipolygons}
+var xt,yt,r,q:real;
+begin
+p:=maxint;i3 :=maxint;
+v
+findlm(l1 ,m 1, x[i 1] ,y[i 1] ,u 1, 1) ;
+fori:= 1 to n do
+begin
+if((i<>il) and (i<>i2)) then
+begin
+differ(f,i1 ,i,u2,v2);
+iff<O then
+begin
+ifu2=ul then r:=maxint else r:= (x[i] - ul)/(u2-ul);
+ifv2=vl then q:=maxint else q:= (y[i]-vl)/(v2-v1);
+xt:=q *(u2-u 1) +u1; yt:=r*(v2-v1 )+vl;
+if(( r>=O) and (r<=l)) then
+93
+
+begin
+if((q>=O)and(q<=1)) then
+begin
+ifr>q then
+begin
+differ(f,i 1, i,xt,y[i]);
+if f<O then test(u 1, v 1, xt,y[i])
+else
+begin
+differ(f,i 1, i,x[i],yt);
+iff<O then test(xt,y[i],x[i],yt)
+else
+begin
+differ(f,i1,i,u2,v2);
+iff<O then test(x[i],yt,u2,v2)
+end
+end
+end { r>q}
+else {q>r}
+begin
+differ( f,i 1, i,x[i],yt );
+iff<O then test(u1,v1,x[i],yt)
+else
+begin
+differ(f,i 1, i,xt,y[i]);
+iff<O then test(x[i],yt,xt,y[i])
+else
+begin
+differ(f,i 1, i, u2, v2);
+iff<O then test(xt,y[i],u2:v2)
+end
+end
+94
+
+end {end of else q>r}
+end {q lies between 0 and 1 }
+else { q does not lie in 0 and 1 }
+begin
+differ( :i 1, i,x[i],yt) ;
+iff<O then test(ul,vl,x[i],yt)
+else
+begin
+differ(f,i 1, i,u2,v2);
+iff<O then test(x[i],yt,u2,v2)
+end
+end {q does not lies between 0 and 1}
+end {r lies between 0 and 1 }
+else {r does not lies between 0 and jl}
+begin
+if ( ( q>=O)and( q<= 1)) then
+begin \
+differ(t:i 1, ~xt,y[i]);
+iff<O then test(ul,vl,xt,y[i])
+else
+begin
+differ(f,i1,i,u2, v2);
+iff<O then test(xt,y[i],u2,v2)
+end
+end
+else
+begin
+differ(f,il,i,u2,v2);
+iff<O then test(ul,vl,u2,v2)
+end
+end; {q and r both. does not lie}
+u2:=ul *(1-p)+u2*p; v2:= vl *(1-p)+v2*p;
+95
+
+end {f<O}
+end {i<>i1 and i<>i1}
+end ; {for loop}
+u l:=u2;v 1: =v2
+end; {end of the procedure convex}
+procedure initial(var ymin: real);
+var xmax:real;
+begin
+maximum(xmax, ymin);
+distance1(xmax, ymin);
+i2:=0; u1:= xmax; v1:=ymin; u2:=x[i1];v2:=ymin;
+convex;
+if i3=maxint then
+begin
+u1 := x[i1]; u2:= x[i1]; v2:=y[i1];
+convex;
+vl:=v2;
+end
+else ul:=u2;
+i2:= i3;
+end; { end of the procedure initial}
+procedure selection; {this procedure selects the two points for the next iteration}
+begin
+findlm(ll ,m 1, x[i1 ],y[i1 ],u1, v 1) ;
+findlm(l2,m2,x[i2],y[i2],u1,v1);
+.,
+if(ll=l2) and (m1=m2) then
+if (w [i 1] <w[i2]) then
+i2:=i3 else il
+:~i3
+else
+begin
+findlm(l2,m2,x[i3],y[i3],u1,v1 );
+if (11 =12) and (m1 =m2) then i1 :=i3 else i2:=i3;
+96
+
+end
+end; { end of the procedure selection}
+procedure rectangle(x1,x2,y1,y2,a,b:real);
+begin
+findlm(l1,m1,x1,y1,a,b);
+findlm(l2,m2,x2,y2,a,b );
+lmsum;
+if((l=O) and (m=O)) then flag:= false;
+end; {end of the procedure rectangle}
+procedure interchange(var cl,c2:integer); {this procedure swaps two numbers}
+var c:integer;
+begin
+c:=cl; cl:=c2; c2:=c
+end; { end of the procedure interchange}
+procedure stretch; {Procedure to find a line segment on which the optiD:ai solutions lie}
+var 1,m:integer;
+fl,f2,f3,f4:real; 
+begin
+maxmin(xl,x2,x[il],x[i2]); maxmin(yl,y2,y[i1],y[i2]);
+find1m(l1 ,m 1, x[i 1] ,y[i 1] ,u 1, v 1) ; findlm(l2,m2,x[i2],y[i2],u 1, v1 );
+1:=11 +l2;m:=m1 +m2;u2:=maxint;
+differ(fl,i l,i2,x1,y1 ); differ(f2,i1,i2,x2,y1 );
+differ(f3,i1,i2,x2,y2); differ(f4,i1,i2,x1,y2);
+if(l=O) and (m=O) then
+begin
+i
+I
+1
+if (fl *f2<0) then
+begin
+v2:=yl~ xx(u2,v2)~
+differ(f,i1,i3,u2,v2);
+if t>O then convex
+else u2 :=maxint
+end;
+97
+
+if(f2*f3<0) and (u2=maxint) then
+begin
+u2:=x2; yy(v2,u2);
+differ (f,il,i3,u2,v2);
+if t>O then convex
+else u2 := maxint
+end;
+if(f3*f4<0) and (u2=maxint) then
+begin
+v2:=y2; xx(u2,v2);
+differ(f,i 1, i3,u2, v2);
+.
+''
+if f>O then convex
+else u2:= maxint
+end;
+if u2=maxint then
+begin
+u2:=xl; yy(v2,u2)
+end
+end {( h,k) inside the rectangle}
+else
+begin
+if (m=-1) then
+il
+begin
+if(f2*f3<0) then
+u2:=x2
+else
+if(f3*f4<0) then v2:=y2 else u2:=xl
+end
+else
+if (1= 1) then
+begin
+if(fl* 2<0) then v2:=yl
+98
+
+else
+if(f3*f4<0) then v2:=y2 else if(fl *f4<0) then u2:=x1.
+end
+else
+if(m=1) then
+begin
+if(fl * 2<0) then v2:=y1
+else
+if (f2*f3<0) then u2:=x2 else u2:=x1
+end
+else
+begin
+if(fl *f2<0) then v2:=y1
+else
+if(f2*f3<0) then u2:=x2 else v2:=y2
+end;
+ifu2=maxint then yy(v2,u2) else xx(u2,v2);
+convex
+i
+end
+!' I'
+end; {end of the procedure stretch}
+begin {main action block}
+clrscr;
+assign(infile, 'file.dat');
+reset(infile);
+: '
+for i := 1 to n do
+readln(infile,x[i], y[i], w[i], g[i]);
+gettime(hh,mm,ss,hs) ;
+:. l: 
+writeln(hh, ':',mm,':',ss,'.',hs);
+';,
+i3 :=O;ic:=O;i 1 := 1; i2:=2;
+initial (v1);
+flag:=true;
+rectangle(x[i 1] ,x[i2],y[i 1] ,y[i2],u 1, v 1) ;
+. 99
+
+if flag=false then i3 :=maxint;
+while flag do
+begin
+if (i3=maxint) then flag:= false
+else
+begin
+finduv;
+convex;
+if (i3 <>maxint) then 
+begin
+rectangle(x[i 1] ,x[i3 ],y[i 1] ,y[i3 ],u 1, v1 );
+I i
+ifflag=false then interchange (i2,i3) I
+I
+I
+else
+begin
+rectangle ( x[i2],x[i3 ],y[i2],y[i3 ], u 1, v 1) ;
+if flag=false then interchange(i 1, i3)
+else
+selection
+end
+end
+I
+end; I
+!l
+ic := ic+ 1;
+end; {end of while}
+writeln('no. of iterations= ',ic);
+write('the stretch extends from (',u1:5:2,',',v1:5:2,') ');
+stretch;
+writeln('to (', u 1 :5: 2,', ', v 1:5 :2,')~;
+gettime(hh,mm, ss,hs) ;
+writeln( hh, ':',mm,':',ss,'.',hs);
+close(infile) ;
+end. { end of action block}
+100
+
+Minimax Location For An Arbitrary Shaped Constrained Region
+Using The Rectilinear Norm
+4.1. Introduction.
+The town of Coach Behar in the northern part of the state of West Bengal has been
+plagued by housing problems as a result ofinflux of people in search ofliving. The population,.
+7o,ooo
+which was a meagre 34,000 according to the 1941 census report, rose to a little over in
+1991. The total municipal area covers 3.2 square miles. The economy of the region depends
+largely on timber and tobacco. The district is strategically important owing to its having a
+common international boundary with Bangladesh. North Bengal, and the whole of North East for
+that matter, receive heavy rainfall from May to October making the area perpetually, in danger of
+floodiQg. During floods, the only communi~ations link between the waterlogged region and the
+- ! . . . 
+rest of the country lies through Cooch Behar. Recent floods have seen Alipurduar and the North
+Eastern states cut off from the rest of India, when flood operations had to be routed through
+Cooch Behar, emphasizing once again the crucial importance of the town owing to its strategic
+location. Coupled with this there is also economic backwatdness of the region which calls f~r
+adopting strict security measures. In view of these the Government has over the years stepped up
+developmental activities. But scarcity of rented dwelling houses hinders these effort~ despite
+substantial spending by the Government on this objective. Although it is an old town, it is well- 
+planned, a fact borneout by nicely laid out road network extending east-west or north-south. The
+present research was motivated by an actual problem that seeks to meet the growing demand for
+accommodation. As there is no vacant space left within the municipal limits this problem can be
+effectively tackled by building a housing complex outside the periphery of the town. Our problem
+thus reduces to a minimax location problem under the rectilinear norm which consists in
+minimizing the maximum rectilinear distance of the set of demand points from the coml>lex
+situated outside a given irregular shaped region. 
+Although we have devised .a solution for acute housing problems in Cooch;Behar, this
+,. il
+'I
+model is applicable to other problems such as locating a hospital for infectious diseases or: an ~ ~ :
+explosive factory so as to mainUiin a safe distance from existing location points, thereby reducing ,
+. . !
+the hazardous effects accoll)panying such establishments to a minimum.
+This article appeared in Asia-Pacific Journal of Operation Research Vol 11, 207-216, 1994.
+101
+
+4.2. Problem Formulation and Basic Concepts
+Assume that the set G is' defined by
+G = { gi I i = 1, 2, 3; ... , n}
+where gi = ( ai, b i ) are the existing demand points in R 2 . Also assume that the new facility point
+is to be located at T = (x, y) in such a wax that the maximum rectilinear distance between T and
+I .
+the set G is a minimum, subject to the restriction that T is constrained to lie outside or on the
+boundary of a region E c R 2 of arbitrary shape. The rectilinear distance between T and any point gi
+is given by
+I I +I I
+d(T, g)= x- ai y- bi
+The problem to be considered here is the following:
+_Min Max d(T, g) I I I ,
+T$E 1~i~n
+where T may lie on o~, the boundary of~-
+Before working out the algorithm of this problem let lis construct a rectangle (see Elzinga
+and Hearn [23], Francis [24]) A ~~A4 enclosing G by drawing lines ~(x, y) = 0, iF 1, 2,
+1
+3, 4, where
+f (:x, y) = x + y- min{ ai + bJ
+1
+i
+fix, y) = x + y -max{ ai + bJ
+i
+f (x, y) = -x + y- min{ -ai + bJ
+3
+i
+f 4 (x, y) = -x + y- m~x{ -ai + bJ ,.
+I ~I r
+I
+The vertices Ai =(xi, y), i = 1, 2, 3, 4 are obtained by soiving the following pairs of equations:
+f = 0 = f . f = 0 = f . f' = 0 = f . .r' = 0 = f
+I 3' 1 4' "1 4' "1 3"
+Let the perpendicular bisector ofthe longer sides ofthe rectangle A ~~A4 terminated
+1
+by the horizontal and vertical lines drawn through the extremities of the sides be denoted by KQ,
+K having a greater ordinate than Q (see Figure 1). .
+Before proceeding, let us introduce the concept of a dominating side. For a point Pin the
+xy-plane, a side of A ~ ~ A is said to be dominating if the rectilinear distance ofP from any
+1 4
+point is greater than that of any other point on the remaining sides. With reference to Figure 1,
+let P belong to the cone having vertex at Q and ~Q, ~Q as extreme directions. For the point
+P, ~ ~ will clearly be the dominating side.Let the regions corresponding to the dominating sides
+102
+
+be denoted by Li, i = 1, 2, 3, 4, where
+L ={(x,y):x>x ,y>y and bounded below by KQ)
+1 1 2
+={
+L (x, y): x ~ x , y > y }.
+2 1 4
+L = { (x, y): x s: x:, y s y_ and bounded above by KQ }.
+3 1
+L ={ ( x, y): x > x_,, y s y }.
+4 2
+when f = 0 represents the smaller side, and
+1
+L = {(x, y):x :> x , y ~ yz),
+1 1
+={ ( Q},
+L x, y) : x ~ x , y >-: y an d bounded be I ow by K
+2 1 4
+L ={ (x, y):x s: x , y s: y },
+3 3 4
+L ={(x,y):x>-x ,ys:y and bounded above by KQ},
+4 3 2
+when f = 0 denotes the longer side.
+1
+We next define Ri = l;i.na~, i == 1, 2, 3, 4. Assume that each Ri consists of piecewise ,
+smooth curves gi}x, y).= 0, j = 1, 2, ... , k(i). Calculate
+=
+mi Min l~(x, y)J: then
+(x.y)f R;
+=
+minimum {mi:i 1, 2, 3,'4}
+will give the required solution. _
+A,
+Figure - 1
+103
+
+'
+I
+. '
+.
+:
+I
+For two given points B =(up v ) and B = (u , v ), let us define
+1 1 2 2 2
+a =min{u ,u },
+1 1 2 '
+'I
+a =max {up~},
+2
+PI
+=min {vi' v2},
+P
+=max {vi' v
+}.
+2 2
+We next define the following regions:
+sl = {Cx, y)lx ~ al' Y ~ P2},
+Pd,
+S 2 = {Cx, y)/x ~ a 2 , y ~
+S 3 = {Cx, y)/x ~ al' y ~ P 1 },
+a P
+~ S 4 = {Cx, y)/x ~ 2, y ~ 2}-
+The proof of the following lemma is obvious.
+Lemma:
+(a) If B B is a straight line segment inclined at an angle of 4 5 with the x-axis where
+1 2
+B =(up v ) and B = (~, v ),
+1 1 2 2
+then the rectilinear distance of P E S u S from B B is a constant.
+1 2 1 2
+Ijwe draw a line segment 1-E S u S through P parallel to B B then the rectilinear
+1 2 1 2
+distance ofa ny point to I from B B is the same.
+1 2
+(b) If, on the other hand, B B make an angle of 13 5 with the x-axis, then the above
+1 2
+1
+properties will holdf or any point Plying in the region S u S .
+3 4
+As a consequence of the above lemma, the rectilinear distance of any point lying on ~ A
+4
+in Figure I from any point of ~ A is a constant.
+1
+It maybe noted that the optimum cannot occur at a point outside the constrained r~gion.
+For, ifwe move from this point towards the boundary of the region in a direction perpendicular
+to the domimiting side corresponding to this point, the objective value continuously diminishes.
+Thus, our problem is reduced to' the search for optimum on the boundary of the constrained
+region. Now, the rectilinear distance function is continuous and positive everywhere. Therefore,
+by a well-known theorem due to Weierstrass, there exists a global minimum of the objective
+function. In the discussion that follows we outline a method to obtain this minimum.
+104
+
+4.3. Algorithm
+Step 1. If KQ n ~c then any point E K Q n ~c is a required solution.
+Elsei ~ 0, M ~ oo, S = 0 and go to Step 2
+0
++
+Step 2. i ~ i I.
+If i > 4 then go to Step 3.
+Else let
+mi =min{ l~(x, y) I :~ix, y) O,j = I, 2, ... ,k(i)};
+=;
+S = {(x ' y) . m. I =If I (x , y )I ' gij = 0 , an d J = 1' 2 , ... , k(" 1 ) } '
+If m. < M then M .... m. S ~ S
+I I' 0
+Else if m. = M then S ~ S uS
+I 0
+Repeat Step 2.
+Step 3. Optimal distance isM and S is the set of optimal solution points.
+0
+Remarks.
+1. If Ri is convex then it will be sufficient to calculatemi for just two points which are respectively
+=
+the points of intersection of each of gi 0 and gik(i) i= 0 with the boundary of Li.
+1
+2. Step 1 of the algorithm discuses the unconstrained version of the present problem.
+3. Steps 2 and 3 determine the solution in the constrained case.
+4.4. Numerical Examples
+To obtain the solution of the problem, either explicit analytic equations representing the
+case,
+boundary or the coordinates of the points lying on the boundary are given. In the latter an
+approximate equation of the boundary of the region can be obtained. The usual procedure is to
+approximate the given boundary curve by a polynomial. In practical problems, interpolating
+iJ
+polynomials are not suitable for use as an approximation (see, Prenter [47]). For example, order '
+to obtain a good approximation to a function ftx) by an interpolating polynomial of degree n, it
+may be necessary to use a fairly large value of n. Unfortunately, polynomials of high degree often
+!
+have a marked oscillatory behaviour which is undesirable in approximating functions, which
+should be reasonably smooth. Again, computational problems arise when the n~mber of data
+.
+'
+points is large. For instance, given 100 data points(xi'y 1 ), (JS,Y 2), ... , (x 100 ,Y 100) it is difficult
+105
+
+2to find the 99th-degree polynomial P(x) such that P(x) = yi, i = 1, 2, ... 100. Moreover, a high
+degree polynomial is not suitable for obtaining the solution to our problem. For this reason we
+approximate the boundary curve by the piecewise Lagrangian polynomial of mth degree, where
+m = 1, 2. This method is very effective and we can easily implement this concept to determine the
+minimum of the objective function subject to the constraints. In Problem 1, we use a piecewise
+linear function to approximate the boundary to obtain the optimal solution by applying our
+algorithm. In Problem 2 we ~pply a combination of linear and a quadratic approximations to
+obtain the optimal solution. ,
+Problem I. Let .E be a bounqed convex region defined by the following set of inequalities:
+0)
+x- y ~ 3~
+-2x- 3y ~ 90, (ii)
+X ~ -30, (iii)
+-X+ 4y ~ 150, (iv)
+7x + Sy s; 270, (v)
+llx-Sy s:270. (vi)
+Suppose that the set G comprises the following points:
+PI = ( -9, 8), p = (-15 -8) p3 = (22, 5), p4 = ( 17, 20),
+2 ' '
+P = ( 10, 0), p6 ;:::: ( 3, 4), p = ( -5 -9) P = (-16, -4),
+5 7 ' ' 8
+P = ( 12, 4), Pio = (-10, 17), P = ( 1, 14), P = ( -7, 6),
+9 11 12
+= =
+pl3 (-14, 3), . pl4 = ( 12, 24), PIS (-1, 1), pl6= ( 0, -13).
+Here KQ is given by the line segment joining K= (-3, 10) and Q = (5, 2) and lies wholly
+l.
+within the region .E. Starting froin the point (20, -1 0), we move along the boundary of the active
+x-
+constraint given by the equation y = 30 and by Step 2 of our algorithm we obtain Table 1. The
+first, second and third columns of Tables 1 and 2 represent.active constraint, minimum objective ~,
+value and coordinates of the point at which minimum occurs, respectively.
+Table I. 1
+(i) 57.00 Any point ofthe segment joining (20, -10), (5, -25)
+(ii) 67.00 ( 0.00, -30.00)
+(iii) 77.00 (- 30.00, -1 0.00)
+(iv) 56.75 ( -3.00, 36.75)
+~
+(v) 65.00 ( 30.00, 12.00)
+(vi) 50.45 ( 25.45, 2.00)
+106
+
+From Step 3 we conch.lde that the required facility point is (25.45, 2.00) and the
+corresponding objective -value is 50.45.
+Problem 2. Let~ be a nonconvex region defined by the following set of inequalities:
+y2 ~ 4(x- 5y -30) (i)
+2x + 3y :s; 60 (ii)
+-x + 5y .s 100 (iii)
+~9x + y .s 240 (iv) ,
+, -x - 4y .s 150 (v)
+19x -24y s 650 (vi)
+Suppose the set G comprises the following points:
+P = (-5, II), P = (-10, -5), P = ( 8, -4), p4 = ( 5, 5),
+1 2 3
+P = ( 0, 0), P = ( 1, -5), P = (-10, -1), p = ( -5 -7)
+5 6 7 8 ' ' ~ I
+p9 = ( -5, 0), P 10 = (-10, 4), PH= ( 3, '6), p12 = ( 2, -9). ' '
+Here KQ is given by the line segment joining K = (-1.5, 0.5) and Q =.(-3.0, -1.0), which ,
+lies wholly within the region lJ. Starting from the point (14, -16) we move along the boundary
+of the active constraint given by the equation 19x - 24y = 650 and -by Step 2 of qur algorithm we
+obtain Table 2:
+Table 2.
+(i) ':~: 30.00 ( 6.00, -8.00)
+(ii) ' 35.00 ( 0.00, 20.00)
+(' .. )
+111-\ 33.20 ( -1.50, I9. 70)
+(iv) 37.78 (-26.78, -1.00)
+(v) 55.00 (-10.00, -35.00)
+(vi) 42.46 ( -3.00, -29.46)
+From Step3 we conclude that the required facility point is (6.00, -8.00) and the_
+corresponding objective value is 30.00.
+107 '
+
+4.5. Summary
+The problem we have studied is:
+Minimize f( x, y)
+where ( x, y) lies outside or on the boundary of a given region and
+f(x, y) =maximum {IX:- ail + IY-bd : i E I }.
+To solve this problem we used the concept of the dominating side. We have enclosed all the
+at'
+demand points by the smallest rectangle whose. sides are inclined an angle of 4 so or 13 S0 with
+the positive direction of the x-axis. By drawing v~rtical an~ horizontal lines suitably through the
+angular points of the above rectangle, the whole space may be divided into four zones, the
+characteristic property of each of which is that there is a unique dominating side corresponding
+to every zone. Since the minimum objective value occurs on the boundary, our problem reduces
+to finding the minimum of the objective on the portion of the boundary lying in a particular region.
+Since the rectilinear distance function is positive everywhere artd continuous, a minimum must
+exist and be attainable.
+The algorithm is divided ihto two parts. The first deals with the unconstrained case while
+the second part deals with the conStrained case. In the constrained case, we obtain the minimum
+corresponding to each dominating side; the minimum among all these will be the actual global
+1
+minimum. If the boundary cunie has a complex mathematical form, or if its matheMatical
+specification is not known explicitly, we replace the boundary curve by a piecewise smooth
+polynomial of degree at most two.
+Although the solution procedure here pertains to the case with equal weights, it gives us
+insight into an analogous problem when the weights ass~ciated with the demand points are
+unequal or where responSe time has to be considered.
+108

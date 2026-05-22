@@ -1,0 +1,345 @@
+53
+CHAPTER 3
+FUZZY PID SUPERVISED ONLINE RADIAL BASIS FUNCTION
+NEURAL NETWORK BASED SPEED CONTROLLER FOR
+BRUSHLESS DC MOTOR
+3.1 INTRODUCTION
+In this chapter, fuzzy PID supervised online Radial Basis Function Neural
+Network (RBFNN) based speed controller for Brushless DC motor is presented. The
+fuzzy PID controller is acting as supervisor for online RBFNN controller. The overall
+speed control system is created using MATLAB/ Simulink toolbox. Dynamic speed
+response for varying loading and varying set speed condition are analyzed for
+Brushless DC motor with conventional PID controller and fuzzy PID supervised
+online RBFNN controller. For effective comparison of controllers, the following
+control system performance parameters such as rise time, peak overshoot, recovery
+time, steady state error, integral of absolute error and integral of time multiplied
+absolute error of speed response are measured and analyzed for the above considered
+controllers.
+3.2 DESIGN APPROACH OF FUZZY PID SUPERVISED ONLINE
+RADIAL BASIS FUNCTION NEURAL NETWORK CONTROLLER
+The structure of fuzzy PID supervised online RBFNN based speed
+controller for Brushless DC motor is shown in Figure 3.1. Rotor position sensor and
+speed sensor used to measure the actual rotor position and the speed of the motor. The
+speed error (e) is obtained by comparing reference speed with actual speed. The rate
+of change of speed error ((cid:507)e) is produced by differentiating the speed error. The e and
+(cid:507)e are the input to the online RBFNN controller. This controller also receives the
+supervised error (e ) by comparing the fuzzy PID supervised algorithm output (U )
+s F
+and output of the online RBFNN controller (U ). Based on this supervised error, the
+a
+
+54
+parameter of online RBFNN is updated in the network. The switching logic and pulse
+width modulation (PWM) inverter receives the signal from the controller and rotor
+position sensor. The switching logic circuit provides the PWM signal for inverter
+based on controller output and rotor position. The speed of the motor is controlled by
+controlling the DC bus voltage by means of triggering the switches in the PWM
+inverter.
+Figure 3.1 Fuzzy PID supervised online RBFNN based speed controller for
+Brushless DC motor
+3.3 DEVELOPMENT OF FUZZY PID SUPERVISED ALGORITHM
+In this section, the development of fuzzy PID supervised algorithm is
+presented for online RBFNN. Figure 3.2 shows the basic block diagram for fuzzy
+supervised PID algorithm. In this figure, fuzzy tuner is providing the gain values for
+the PID controller with respect to the speed error and rate of change of error.
+
+55
+Figure 3.2 Block Diagram for fuzzy PID supervised algorithm
+Fuzzy tuner for PID controller is modeled by mamdani fuzzy inference
+system. Figure 3.3 shows the structure of fuzzy tuner for PID controller. It has two
+inputs i.e., speed error (e) and the rate of change of error ((cid:507)e) and three outputs (K ,
+p
+K, and K ). Each input has five membership functions with bell shape norm and
+i d
+outputs have five membership functions with gaussian norm.
+Figure 3.3 The structure of fuzzy tuner for PID controller
+Distribution of input membership function is shown in Figure 3.4. The
+universal bell shaped membership function is expressed by equation (3.1) as,
+
+56
+(3.1)
+(cid:2869)
+(cid:3118)(cid:3277)(cid:3117)
+(cid:1858)((cid:1876)(cid:482)(cid:1853)1,(cid:1854)1,(cid:1855)1) = (cid:3299)(cid:3127)(cid:3278)(cid:3117) (cid:3)(cid:3)(cid:3)
+(cid:2869)(cid:2878)(cid:4698) (cid:3276)(cid:3117) (cid:4698)
+Figure 3.4 Distribution of input membership functions for error (rpm) and
+rate of change of error (rev/s2)
+The universal bell shaped function depends on three parameters a1, b1 and
+c1 where a1 denotes the half width, b1 controls the slopes at the intersecting points
+and c1 determines the centre of the corresponding membership function. The input
+range for error and rate of change error are from -1500 to 1500 and distributed with
+five bell shaped membership functions denoted by Negative Big (NB), Negative Small
+(NS), Zero (Z), Positive Small (PS) and Positive Big (PB).
+Similarly each output is distributed with five gaussian shaped membership
+functions. Gaussian membership function has been used to ease the design task. The
+gaussian membership function has been widely used with mamdani fuzzy inference
+system and has shown good performance in many applications. Besides, the use of
+gaussian membership function ensures that the whole output space is covered by fuzzy
+rules and avoids the zero firing strength problems. The generalized gaussian function
+is expressed in the equation (3.2) as,
+(3.2)
+(cid:3127)(cid:4666)(cid:3299)(cid:3127)(cid:3278)(cid:3118))(cid:3118)
+(cid:3118)(cid:3345)(cid:3117)(cid:3118)
+(cid:1858)((cid:1876)(cid:482)(cid:2026)1,(cid:1855)2) (cid:3404) (cid:1857)
+
+57
+Where, c2 and (cid:305)1 represents the center and width of the membership
+function. Five gaussian membership functions are denoted by Small (S), Medium (M),
+Big (B), Very Big (VB), Very-Very Big (VVB). The range of proportional gain is
+from 0 to 5, integral gain ranges from -1 to 1, and derivative gain ranges from -1 to 0.
+Totally 25 rules are created for fuzzy tuner and few rules are described in equation
+(3.3) as,
+(cid:1870)(cid:1873)(cid:1864)(cid:1857)(cid:3)1:(cid:1861)(cid:1858)(cid:3)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1840)(cid:1828)(cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:959)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1840)(cid:1828)(cid:3)(cid:1872)(cid:1860)(cid:1857)(cid:1866)(cid:3)((cid:1837)(cid:1868)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1848)(cid:1848)(cid:1828))((cid:1837)(cid:1861)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1848)(cid:1848)(cid:1828))((cid:1837)(cid:1856)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1845))
+(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:1709)
+(3.3)
+(cid:1870)(cid:1873)(cid:1864)(cid:1857)(cid:3)25:(cid:3)(cid:1861)(cid:1858)(cid:3)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1842)(cid:1828)(cid:3)(cid:1853)(cid:1866)(cid:1856)(cid:3)(cid:959)(cid:1857)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1842)(cid:1828)(cid:3)(cid:1872)(cid:1860)(cid:1857)(cid:1866)(cid:3)((cid:1837)(cid:1868)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1845)(cid:3))((cid:1837)(cid:1861)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1845))((cid:1837)(cid:1856)(cid:3)(cid:1861)(cid:1871)(cid:3)(cid:1848)(cid:1828))
+Table 3.1 Rule base of fuzzy tuner
+)e(
+rorre
+deepS
+Rate of change of error ((cid:507)e)
+K NB NS Z PS PB
+p
+NB VVB VVB VVB VB B
+NS VVB VVB VB VB B
+Z VB VB B PS PS
+PS B M M M M
+PB M M S S S
+)e(
+rorre
+deepS
+Rate of change of error ((cid:507)e)
+K NB NS Z PS PB
+i
+NB VVB VB B B B
+NS VVB VB VB B M
+Z B M S S S
+PS B B M S S
+PB M S S S S
+)e(
+rorre
+deepS
+Rate of change of error ((cid:507)e)
+K NB NS Z PS PB
+d
+NB S S M M VB
+NS S S S S M
+Z S S S M VB
+PS M M M VB S
+PB S S S M VB
+The overall rule base for fuzzy tuner is shown in Table 3.1. The fuzzy
+system utilizes the centroid defuzzification method. Centroid defuzzification provides
+the center of area under the curve. This is the most commonly used technique and it is
+very accurate. It is described by the equation (3.4) as,
+
+58
+(3.4)
+(cid:1516)(cid:3091)(cid:3002)((cid:3051))(cid:3)(cid:3051)(cid:3)(cid:3031)(cid:3051)
+The outpu(cid:1859)t(cid:1853) o(cid:1861)f(cid:1866) (cid:3038) th (cid:3043) e ,(cid:3038) f (cid:3036) u ,(cid:3028) z (cid:3041) z (cid:3031) y (cid:3)(cid:3038) t (cid:3031) un=er i(cid:1516)s (cid:3091)t(cid:3002)h(e(cid:3051)n) (cid:3031)m(cid:3051)ultiplied with PID controller and it
+provides the supervised control signal (U ) to the online RBFNN.
+F
+3.4 DEVELOPMENT OF ONLINE SUPERVISED RADIAL BASIS
+FUNCTION NEURAL NETWORK
+In general, RBFNN combines the interpolation and approximation theory.
+The radial basis function neural network is similar to feed forward networks such as
+back propagation and multilayer perceptron. The radial basis function neural network
+aids in function approximation, classification, and modeling of dynamic systems.
+Figure 3.5 Architecture of four receptive field radial basis function neural
+network
+In this section, development of online supervised radial basis function
+neural network is described. Figure 3.5 shows the architecture of four receptive field
+radial basis function neural network. The RBFNN consists of three layers with
+entirely different roles. The input layer is made up of nodes that connect the network
+to its environment. The second layer is the hidden layer of neurons. At the input of
+each neuron, the distance between the neuron center and the input vector is calculated.
+By applying the radial basis function (gaussian function) to this distance, the output of
+
+59
+the neuron is formed. The last layer is the output layer. It is linear and supplies the
+response of the network to the activation pattern.
+The activation level of ith receptive field unit (or hidden layer) is expressed
+in the equation (3.5) as,
+(3.5)
+(cid:1313)(cid:3051)(cid:2879)(cid:3048)(cid:3284)(cid:1313)
+Where, x(cid:1875) i (cid:3036) s =a (cid:1844)m (cid:3036)(u(cid:1876)lt)id=im(cid:1844)en (cid:3036) s(cid:4672)ion(cid:3097)al(cid:3284) in(cid:4673)p,ut(cid:1861) v=ec1to,2r,, (cid:1710)u ,is(cid:1834) 1a vector with same
+i
+dimension as x, H1 is the number of radial basis functions or receptive field units, (cid:86) is
+i
+spread width of the centre in ith hidden layer, and R(x) is the ith radial basis function
+i
+with a single maximum at the origin. There are no connection weights between the
+input layer and the hidden layer. Typically, R(x) is a gaussian function and it is
+i
+expressed in the equation (3.6) as,
+(3.6)
+(cid:3118)
+(cid:1313)(cid:3051)(cid:2879)(cid:3048)(cid:3284)(cid:1313)
+Thus, the (cid:1844) a (cid:3036) c ( t (cid:1876) iv ) a = tio (cid:1857) n (cid:1876) l (cid:1868) ev (cid:3436) e (cid:3398) l of (cid:2870)r(cid:3097)a(cid:3284) (cid:3118) dia (cid:3440) l basis function w computed by the ith
+i
+hidden unit is maximum when the input vector x is at the centre u of that unit.
+i
+The output of an RBFNN can be computed by weighted average method.
+The final output is the weighted average of the value associated with each receptive
+field which is expressed in the equation (3.7) as,
+(3.7)
+(cid:3257) (cid:3257)
+(cid:963)(cid:3284)(cid:3128)(cid:3117)(cid:3030)(cid:3284)(cid:3050)(cid:3284) (cid:963)(cid:3284)(cid:3128)(cid:3117)(cid:3030)(cid:3284)(cid:3019)(cid:3284)((cid:3051))
+Where, c (cid:1847) i (cid:3028) s ( (cid:3051) th ) e = we(cid:963)i (cid:3257) (cid:3284)g(cid:3128)h(cid:3117)t(cid:3050) o(cid:3284)f = the(cid:963) o (cid:3257) (cid:3284)(cid:3128)u(cid:3117)tp(cid:3019)u(cid:3284)(t(cid:3051) )la (cid:3) yer to the hidden layer. After the
+i
+initialization of the initial centre (u) and spread of centre ((cid:86)) of the receptive field of
+i i
+the radial basis function neural networks, the whole architecture is adjusted through a
+further optimization procedure i.e., supervised learning using gradient descent and
+fuzzy PID supervised algorithms.
+
+60
+For developing the controller, the first step is to develop an objective
+function as given in the equation (3.8). The objective function is implemented using
+a gradient-descent procedure that represents a generalization of the least means
+squares algorithm. Least Mean Squares (LMS) algorithm is widely used to determine
+the transfer function of an unknown system. By using inputs and outputs of that
+system, the LMS algorithm is applied in an adaptive process based on the minimum
+mean squares error.
+(3.8)
+(cid:2869)
+(cid:3015) (cid:2870)
+Where, N(cid:1831) is= th(cid:2870)e (cid:3)n(cid:963)u(cid:3043)m(cid:2880)b(cid:2869)e(r(cid:1847) o(cid:3007)f(cid:3043) tr(cid:3398)ain(cid:1847)i(cid:3028)ng(cid:3043) )data, U and U are the actual and target
+a F
+output values respectively, if a network with differentiable active functions are
+considered, then the necessary condition for minimal error is that its derivatives with
+respect to the parameters centre (u), spread width ((cid:86)), and output weights c should
+i i i
+vanish.
+An iterative procedure for finding a solution to this problem is gradient
+descent. Here, the full parameter set U= (u, (cid:86), c) is moved by a small distance (cid:75) in
+i i i
+the direction in which E decreases most rapidly, i.e. in the direction of the negative
+gradient -(cid:146)E and it is expressed in the equation (3.9) as,
+(3.9)
+(cid:3047)(cid:2878)(cid:2869) (cid:3047) (cid:3047)
+For the RBFNN, for the gaussian basis function, the adaption rules or the
+(cid:1847) = (cid:1847) (cid:3398) (cid:2015)(cid:1487)(cid:1831)((cid:1847) )
+network parameters are expressed in the following equations (3.10) to (3.12) as,
+(cid:75) (3.10)
+(cid:3105)(cid:3006)((cid:3047))
+(cid:1855)(cid:3036)((cid:1872) + 1) = (cid:1855)(cid:3036)((cid:1872)) (cid:3398) (cid:3105)(cid:3030)(cid:3284)((cid:3047))
+(cid:75) (3.11)
+(cid:3105)(cid:3006)((cid:3047))
+(cid:1873)(cid:3036)((cid:1872) + 1) = (cid:1873)(cid:3036)((cid:1872)) (cid:3398) (cid:3105)(cid:3048)(cid:3284)((cid:3047))
+(cid:75) (3.12)
+(cid:3105)(cid:3006)((cid:3047))
+Where, t (cid:2026) is (cid:3036)( t (cid:1872) he + c 1 ur ) re = nt (cid:2026) i (cid:3036) te ( r (cid:1872) a ) ti (cid:3398) on an(cid:3105)d(cid:3097) (cid:3284)((cid:75)(cid:3047) )is the learning rate or step size of the
+learning algorithm.
+
+61
+3.5 SIMULATION RESULTS AND DISCUSSION
+In order to validate the effectiveness of fuzzy PID supervised online
+RBFNN controller, simulink model is created with MATLAB/Simulink toolbox.
+Speed response is obtained for varying load conditions and varying set speed
+conditions of the Brushless DC motor with online RBFNN and conventional PID
+controller. Following performance parameter such as rise time, settling time, recovery
+time, peak overshoot, steady state error, integral of absolute error (IAE), and integral
+of time multiplied absolute error (ITAE) are measured and analyzed for above
+considered controllers. The specification for the Brushless DC motor are follows,
+nominal power-50 watts, rated current-2.5 amps, input voltage-28 V DC, rated speed-
+1500 rpm, rated torque- 0.38 Nm.
+Figure 3.6 Simulink model of fuzzy PID supervised algorithm
+Figure 3.6 shows a simulink model of fuzzy PID supervised algorithm and
+Figure 3.7 shows the simulink model of the fuzzy PID supervised online radial basis
+function neural network controller.
+
+62
+Figure 3.7 Simulink model of fuzzy PID supervised online radial basis
+function neural network controller
+3.5.1 Speed response for varying load condition
+In this section, simulated speed response of the Brushless DC motor for
+varying load conditions are described for two cases. For case 1, the load is varied from
+no load to full load at 0.2 Sec. For case 2, the load is varied from full load to no load
+at 0.4 Sec. Results of simulation of varying load condition with PID and fuzzy PID
+supervised online RBFNN controllers are shown in Figure 3.8. The control system
+performance parameters are measured and tabulated in Table 3.2.
+From the simulation result of case1, it has been observed that the fuzzy PID
+supervised online RBFNN controller has reduced peak overshoot compared to the
+conventional PID controller. The steady state error with the fuzzy PID supervised
+online RBFNN controller has reduced drastically when compared with PID controller.
+The IAE and ITAE values of fuzzy PID supervised online RBFNN controller are
+lower than the PID controller with minimum oscillation. Smoothness of the control
+action with proposed controller is justified with minimum oscillation obtained. The
+
+63
+result also reveals that the disturbances are also compensated fairly well with the
+fuzzy PID supervised online RBFNN controller.
+Figure 3.8 Speed response of Brushless DC motor for varying load
+condition
+Table 3.2 Control system performance parameters for varying load
+conditions
+Rise time Peak over Steady State IAE ITAE
+(Sec) shoot (%) error (rpm) x 10-2 x 10-4
+Controller
+Case Case Case Case Case Case Case Case Case Case
+1 2 1 2 1 2 1 2 1 2
+PID 0.04 - 2.6 1.46 12 15 9.0 9.8 3.14 3.68
+Fuzzy PID
+supervised
+0.035 - 1.5 0.33 0.5 3.5 4.2 5.3 1.13 1.66
+online
+RBFNN
+For case2, the overshoot in the speed response of the motor has been
+reduced from 1.46 % using PID controller to 0.33 % using fuzzy PID supervised
+online RBFNN controller. The steady state error of the speed response of the motor
+also has been reduced to minimum using fuzzy PID supervised online RBFNN
+controller. In addition, integral criteria, IAE and ITAE are considered because they
+
+64
+respectively reflect the transient and steady state characteristics of the speed control
+system. The values of error integral criteria obtained for both cases are provided in
+Table 3.2 which indicates that the error in fuzzy PID supervised online RBFNN
+controller is minimum compared to PID controller which shows the superiority of the
+online RBFNN controller.
+3.5.2 Speed response for varying set speed condition
+In this section, effectiveness of fuzzy PID supervised online RBFNN
+controller is described with varying set speed conditions. Two cases are considered. In
+case 1, the set speed is varied from 1500 rpm to 1000 rpm at 0.2 Sec and in case 2, the
+set speed is varied from 1000 rpm to 1500 rpm at 0.4 Sec. Result of simulation under
+varying set speed conditions under PID and fuzzy PID supervised online RBFNN
+controller is shown in Figure 3.9.
+Figure 3.9 Speed response of Brushless DC motor for varying set speed
+condition
+The comparison of the fuzzy PID supervised online RBFNN controller
+according to the performance measures used is given in Table 3.3. As a results
+obtained for both cases, fuzzy PID supervised online RBFNN controller improves the
+
+65
+transient performance for set speed variations. Peak overshoot and the steady state
+error are decreased. In addition, IAE, and ITAE values show the performance
+improvement capacity of the fuzzy PID supervised online RBFNN controller. With
+the fuzzy PID supervised online RBFNN controller, the set speed tracking
+performance is improved with small steady error and less overshoot as it compared to
+the PID control structure. From these analyses, it is evident that, all vital performances
+of the system are in favour of the fuzzy PID supervised online RBFNN controller.
+Table 3.3 Control system performance parameters for varying set speed
+conditions
+Recovery Peak over Steady State IAE ITAE
+time (Sec) shoot (%) error (rpm) x 10-2 x 10-4
+Controller
+Case Case Case Case Case Case Case Case Case Case
+1 2 1 2 1 2 1 2 1 2
+PID 0.30 0.50 3.5 3.2 15 17 1.66 1.77 1.93 1.65
+Fuzzy PID
+supervised
+0.22 0.43 2.0 1.5 8 0.5 1.07 1.16 0.97 0.92
+online
+RBFNN
+3.6 SUMMARY
+Fuzzy PID supervised online RBFNN based speed controller for Brushless
+DC motor has been presented. The overall control system has been created and
+simulated using MATLAB/Simulink. Effectiveness of the fuzzy PID supervised
+online RBFNN controller is analyzed and compared with conventional PID controller.
+The performance of the motor is simulated for different operating conditions with the
+proposed controller to suit the real time environment. In order to present a reasonable
+comparison, several performance measures such as peak overshoot, steady state error,
+rise time, recovery time, integral absolute error, and integral time absolute error are
+used. The results obtained from the simulations clearly reveal the drastic improvement
+on performance with proposed controller. It is ascertained that, the fuzzy PID
+supervised online RBFNN controller perform very well under all operating conditions
+than the conventional PID controller.

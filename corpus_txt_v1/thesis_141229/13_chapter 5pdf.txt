@@ -1,0 +1,361 @@
+88
+CHAPTER 5
+FEATURE SELECTION USING MODIFIED ARTIFICIAL
+BEE COLONY ALGORITHM
+This chapter introduces the concept of ABC algorithm and
+enhances the basic ABC for feature selection. It also details the results of
+enhanced feature selection algorithm with the existing feature selection
+algorithms.
+5.1 INTRODUCTION
+Breast cancer has different signs of abnormalities. One type of
+feature is not enough to identify all these abnormalities and classify them into
+different category. So, it is necessary to extract different type of possible
+features which are expected to be successful in diagnosing ROI in
+mammogram. Feature extraction step is responsible for extracting all the
+possible features in diagnosing ROI in mammogram, without considering the
+drawback of the extreme dimensionality of the feature space.
+The extracted feature space appears very large and complex due to
+wide diversity of the normal tissues and the different signs of abnormalities.
+Naturally, the performance of classification should increase with the large
+number of features. However, the higher dimension feature space may consist
+of relevant as well as irrelevant and redundant features. So, the learning
+algorithm employed is slowed down unnecessarily due to learning of
+redundant and irrelevant information while experiencing lower prediction
+accuracies. As a result, it is necessary to have the feature selection in CAD
+
+89
+system to select the subset of features that represent the whole set without
+losing any information. A good feature selection method may not only
+improve the performance of the final classifier but also reduce the
+computational complexity.
+5.1.1 Characteristics of Feature Selection Algorithms
+Feature selection algorithms perform a search through the space of
+feature subsets, and, as a consequence, must address the basic issues such as
+selection of starting point, search organization, evaluation strategy and
+stopping criteria that affect the nature of the search (Ruiz et al 2002).
+Selecting a point in the feature space from which to begin the
+search can affect the direction of the search. In forward search space, the
+search begins with no features, and the features are added successively. On
+the contrary, in backward search space, the search can begin with all the
+features and the features are removed successively. Another way of search is
+to begin anywhere in the middle and move outwards from this point.
+An exhaustive search of the feature subspace is prohibitive for all,
+but a small initial number of features. With initial features, there exist
+possible subsets. Heuristic search strategies are more feasible than exhaustive
+ones and can give good results although they do not guarantee the finding of
+the optimal subset.
+The feature subsets are evaluated either by using filter approach or
+by using wrapper approach. This filter approach operates independently of
+any learning algorithm and undesirable features are filtered out of the data
+before beginning learning. This algorithm uses heuristic approach based on
+general characteristics of the data to evaluate the merit of feature subsets. The
+wrapper approach uses an induction algorithm along with a statistical
+
+90
+resampling techniques cross validation to estimate the final accuracy of the
+feature subsets.
+A feature selector must decide when to stop searching through the
+space of feature subsets. Depending on the evaluation strategy, a feature
+selector might stop adding or removing the features when none of the
+alternatives improve the merit of the current feature subsets.
+Many feature selection algorithms involve heuristic or random
+search strategies in order to reduce the computing time. For a large number of
+features, heuristic search is often used to find the best subset of features.
+However, accuracy of the classification results by the final feature subset is
+often decreased.
+ABC algorithm proposed by Karaboga (2005) is one approach that
+is used to find an optimal solution in numerical optimization problems. Since
+its proposal, ABC has been proved to be successful in solving optimization
+problems in numerous application domains (Karaboga et al 2012). ABC is
+also proved to give promising and enhanced results in the areas where GA,
+ACO, PSO, Differential Evolution (DE) algorithm and evolution strategies
+have given already (Karaboga et al 2009).
+5.2 ARTIFICIAL BEE COLONY OPTIMIZATION
+ABC algorithm simulates the intelligent foraging behavior of honey
+bee swarms. In the ABC algorithm, the colony consists of three groups of
+bees: employed bees, onlookers and scouts. It is assumed that there is only
+one employed bee for each food source. So the number of employed bees is
+equal to the number of food sources. The quality of the food source is called
+its fitness value and is associated with its position.
+
+91
+Employed bees go to their food source and come back to hive and
+dance in this area. A bee waiting in the dance area for making a decision to
+choose a food source is called onlooker bee. The other kind of bee is scout
+bee that carries out random search for discovering new food sources. The
+position of the food source represents a possible solution to the optimization
+problem and the nectar amount of a food source corresponds to the quality or
+fitness of the associated solution calculated by Equation (5.1).
+(5.1)
+An artificial onlooker bee selects a food source depending on the
+probability value associated with that food source p calculated using
+i
+Equation (5.2).
+(5.2)
+where SN is the number of food sources equal to the number of employed
+bees, and fit is the fitness of the solution given in Equation (5.1). An
+i
+employed bee produces a modification on the position of the food source in
+her memory depending on local information or visual information and finds a
+neighboring food source, and then evaluates its quality. In ABC, finding a
+neighboring food source is defined in Equation (5.3).
+(5.3)
+in Equation (5.3) j { 1,2,...D} and k {1,2,...SN} are randomly chosen
+indexes that have to be different from i. is a uniformally distributed
+random number between [-1,1]. It controls the production of neighbor food
+sources around z and represents the comparison of two food positions visible
+i,j
+to a bee. The food source in which the nectar is abandoned by the bees is
+
+92
+replaced with a new food source by the scouts. It can be assumed that the
+abandoned source is z and j {1, 2, . . . , D}. Then the scout discovers a new
+i
+food source to be replaced with z. This operation can be defined as in
+i
+Equation (5.4).
+(5.4)
+After producing the source position v of each candidate, the
+i,j
+quality of each candidate is evaluated by the artificial bee, and its
+performance is compared with that of its old one. If the new food source has
+equal or better nectar than the old source, it is replaced with the old one in the
+memory. Otherwise, the old one is retained in the memory. A general
+pseudocode for ABC optimization approach is shown in Algorithm 5.1.
+Algorithm 5.1. Artificial bee colony optimization
+Step 1 : Initialization phase
+Step 2 : Repeat
+Step 3 : Employed bees phase
+Step 4 : Onlooker bees phase
+Step 5 : Scout bees phase
+Step 6 : Memorize the best solution achieved so far
+Step 7 : until (cycle=maximum cycle number)
+
+93
+5.3 MODIFIED ARTIFICIAL BEE COLONY BASED FEATURE
+SELECTION (MABCFS)
+In ABC algorithm, the employed bees explore the new food source
+and communicate this information to the onlooker bees while the onlooker
+bees exploit the food sources which are explored by the employed bees. The
+search equation proposed in ABC algorithm is good at exploration, but poor
+at exploitation, which would affect the convergence speed of the algorithm;
+while producing a new solution, v, changing only one parameter of the parent
+i
+solution results in a slow convergence rate (Karaboga 2005). In order to
+improve the exploitation ability of the ABC algorithm, the global best
+solution is considered in the modified search equation (Kong et al 2013). The
+search Equation (5.3) in ABC algorithm is modified and defined in Equation
+(5.5).
+(5.5)
+where k {1,2, . SN} is a random selected index which is different from i,
+j { 1,2,...D} is a random selected index, w is the jth element of the global
+j
+best solution, [-1,1] and [0,1.5] are both uniformly distributed
+random numbers.
+DE is a population based algorithm whose main strategy is to
+generate a new position for an individual by calculating vector differences
+between the other randomly selected members in the population. Differential
+evolution/current-to-rand/1 is a variant DE mutation strategy, which can
+effectively maintain population diversity according to the randomness of the
+search equation. Based on this mutation strategy, a new search equation in
+employee bee stage is proposed as follows.
+(5.6)
+
+94
+The main steps of the algorithm are given below
+Algorithm 5.2. MABCFS
+Input : Total m features f i=1,2,...m
+i
+Output : The best n features f i=1,2,...n where n m
+i
+Step 1 : Initialize the population with m features. Cycle=1; trail=0; Submit
+i
+the feature subset of food sources to the classifier and use accuracy
+as fitness.
+Step 2 : Repeat
+Step 3 : Search the new food source for employed bee using Equation (5.6)
+and evaluate its quality.
+Step 4 : Apply a greedy selection process and select the better solution
+between the new food source and the old one.
+Step 5 : If a solution does not improve trail=trail+1 otherwise trail=0.
+i i i
+Step 6 : Place the onlooker bees on the food sources depending on their
+nectar amounts. Onlooker bees collect information about the fitness
+of food sources visited by employed bees and choose food sources
+with either better probability of exploration or better fitness using
+Equation (5.5). Once the onlooker bees choose the food source to be
+explored, they become employed bees.
+Step 7 : If a solution does not improve trail=trail+1 otherwise trail=0.
+i i i
+Step 8 : If max(trail)>limit,replace this food source with a new food source
+i
+produced and memorize the best food source found so far (f )
+i=1,2,n
+Cycle=cycle+1
+Step 9 : until (cycle=Maximum Cycle Number)
+
+95
+5.4 EXPERIMENTAL ANALYSIS
+5.4.1 Experimental Dataset
+The same MIAS and DDSM datasets are considered for evaluating
+the proposed feature selection methodology. In this method also, a
+combination of features namely multiscale surrounding region dependence
+method features, multifractal dimension features, Gabor features, directional
+features and morphological features are extracted from the suspicious region
+of the mammogram images. Table 5.1 presents a description of the features
+used in this study.
+Table 5.1 List of features
+Feature No. Type of features Feature description
+F to F MSRDM features HWS, VWS, DWS and GWS
+1 64
+F to F Multifractal features HD, FD, ED and CD
+65 68
+F Gabor energy features Gabor energy features
+69
+F to F Directional features First order moment, second order
+70 74
+angular moments, entropy, dominant
+orientation and circular variance
+F to F Morphological features Seven Hu s moment, area, average
+75 85
+density, eccentricity, and stretch
+5.4.2 Results and Discussion
+The performance of the proposed MABCFS is compared with GA
+(Babaoglu et al 2010), PSO (Yun et al 2011) and ABC. The control
+parameters of GA used in this study are: population size is 10, mutation rate
+is 0.05, single point crossover with the rate of 0.25, number of generation is
+20, reporting frequency is 20 and selection method is roulette wheel selection.
+
+96
+The control parameters of PSO used in this study are: population size is 10,
+the maximum velocity is 20, number of generation is 20 and reporting
+frequency is 25.
+The features selected by the different feature selection algorithms
+and the execution time of each feature selection algorithms in seconds are
+presented in Table 5.2.
+Table 5.2 Summary of feature selection
+No. of
+Time
+Methods features Selected Features
+(in sec)
+selected
+GA F -F , F , F , F -F , F , F , F -F ,
+1 4 7 11 13 20 23 27 32 36
+50 65
+F , F , F -F , F ,F -F
+39 43 48 52 55 65 85
+PSO F -F , F -F , F -F , F -F , F -F ,
+1 4 7 8 11 20 23 24 27 28
+56 62
+F -F , F -F , F , F -F , F , F -F
+32 36 39 40 43 47 52 63 65 85
+ABC F -F , F -F , F -F , F -F , F -F ,
+1 4 13 20 31 36 47 52 63 64
+45 55
+F -F , F , F -F
+65 78 80 82 85
+MABCFS F -F , F -F , F -F , F -F , F , F -
+1 4 13 20 31 36 47 52 63 65
+42 46
+F , F ,F -F
+76 78 82 85
+From Table 5.2 it is observed that, out of 85 features GA, PSO and
+ABC select 50, 56 and 45 features respectively whereas the proposed
+MABCFS selects only 42 features for the images from MIAS and DDSM
+datasets. The convergence time of GA, PSO, ABC is 65 seconds, 62 seconds,
+55 seconds whereas the convergence time of the proposed MABCFS is only
+46 seconds. Subsequently, 10 fold cross validation is done based on the
+selected features, and the classification results can be found in Table 5.3.
+
+97
+Table 5.3 Classification accuracy (%) of various feature selection
+methods
+Using all Proposed
+Dataset GA PSO ABC
+feature (MABCFS)
+MIAS 94.72 95.34 95.96 97.52 98.44
+DDSM 93.75 95.04 94.82 96.33 97.19
+From Tables 5.2 and 5.3, it is observed that MABCFS selects the
+smallest number of features while maintaining the high accuracy of
+classification when compared to GA, PSO and ABC. It is also observed that,
+the convergence time of the proposed MABCFS is lesser when compared to
+GA, PSO and ABC.
+60
+56
+50
+50
+45
+42
+s40
+e
+r
+u
+t
+a
+e F30
+f
+o
+.o
+N20
+10
+0
+GA PSO ABC MABCFS
+Figure 5.1 Number of features selected by GA, PSO, ABC and
+MABCFS
+
+98
+99
+98
+y
+97
+c GA
+a
+r
+u
+c96 PSO
+c
+A
+n
+ABC
+o ita 95 MABCFS
+c
+if
+is94
+s
+a
+lC
+93
+MIAS Dataset DDSM Dataset
+Figure 5.2 Comparison of classification accuracy of the features
+selected by GA, PSO, ABC and MABCFS
+From Figures 5.1 and 5.2 it is observed that the proposed MABCFS
+selects optimum number of features which is 42 and produces the better
+classification accuracy of 98.44% and 97.19% for MIAS and DDSM dataset
+respectively.
+In PSO, a new position vector is calculated using the particle s
+current and best solution and the swarm s best solution whereas in MABCFS,
+the new solution vector is calculated using the employed bee s current
+solution and randomly chosen solution. While GA employs crossover
+operators to produce new or candidate solutions from the present one,
+MABCFS used Equation (5.6) to produce candidate solutions. Furthermore,
+PSO and GA have more control parameters than MABCFS. The new search
+mechanism in MABCFS can balance the exploration and exploitation
+capabilities quite well, which can both maintain the diversity and improve the
+convergence speed.
+
+99
+It is observed from Tables 5.2 and 5.3 that the performance of
+MABCFS is good in terms of local and global optimization due to the
+selection schemes and the neighboring production mechanism. MABFS is
+found to balances exploration and exploitation efficiently than ABC.
+5.5 SUMMARY
+Image feature selection is an important task, which can
+significantly affect the performance of image classification. This chapter has
+presented MABCFS based on ABC optimization. The MABCFS algorithm
+guides its search by incorporating classifier performance and feature set size
+into the heuristic function, and selects a small feature set with high
+classification accuracy. The experimental results on the two well-known
+mammogram image datasets have shown that the proposed MABCFS
+algorithm can obtain higher processing speed as well as better classification
+sensitivity and specificity using a smaller feature set than the other related
+methods.

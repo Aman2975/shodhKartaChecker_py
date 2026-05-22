@@ -1,0 +1,634 @@
+154
+CHAPTER 6
+PERFORMANCE ANALYSIS OF DWT-IDWT BASED MB-
+OFDM FOR PLCS
+6.1 INTRODUCTION
+Ultra Wide Band (UWB) is gaining popularity in modern
+communication technologies. It can provide very high data rates using a very
+wide frequency range of 500 MHz. It also offers a number of other
+advantages, including low-interference with coexisting systems as well as
+robustness against multipath and simple implementation (FCC Report and
+Order 2007). Strict radiation limits and availability of unlicensed spectrum
+worldwide have enhanced its usage for commercial as well as domestic
+applications (Ofcom Regulations 2007). The advantage of using UWB
+signals over OFDM signals for PLC applications is outlined by Mekuria &
+Hirsch (2007). The wireless mode of this technology suffers from short
+transmission distances and signal attenuations while passing through the
+walls. The wired UWB can effectively overcome these drawbacks as well as
+the problem of limited transmission rates of the power lines.
+It is, therefore, a viable approach for in-home power-line networks
+guaranteeing high data rates. Encouraging results in UWB pulse transmission
+have been obtained by Mekuria & Hirsch (2007) at frequencies below 100
+MHz. Impulse modulations and receiver algorithms for multiuser power-line
+communication (PLC) have been discussed by Tonello et al (2007). Chen et
+al (2009a,2009b) have studied the UWB communication over an indoor PLC
+
+155
+channel covering a very wide frequency spectrum of 50 MHz 500 MHz.
+Studies indicate that the power line provides a promising communication
+channel in the 50 550 MHz frequency range (Chen et al 2010). It has been
+shown that this 528-MHz bandwidth can enable data transmission at rates of
+up to a gigabit per second even when the available signal power is very low.
+The physical-layer (PHY) data transmission has been simulated using the
+WiMedia multiband orthogonal frequency-division multiplexing (MB-
+OFDM) standard for the UWB wireless personal-area network (WPAN).
+It has resulted in the transmission data rate of up to 200 Mb/s. As
+the speed of MB-OFDM is limited by FFT and IFFT, in order to improve the
+speed, FFT can be replaced by NCO/DWT. Use of many other techniques
+such as NCO-OFDM and wavelet OFDM in multiband OFDM for power line
+communication has not been explored to its best. MB-OFDM signals uses
+eight different PHY data rates, including 53.3, 80, 106.6, 160, 200, 320, 400,
+and 480 Mb/s. OFDM signal is transmitted in the RF range of 3168 3696
+MHz (with a center frequency of 3432 MHz in the channel). Indoor LV cables
+prefer a frequency range up to 578 MHz; therefore, it is necessary to convert
+the RF signal into a UWB power-line frequency range of 50 578 MHz. This
+has been achieved by designing the frequency down converter and the
+frequency up converter circuits. However, these down converters and up
+converters are external to the MB-OFDM and are to be integrated with MB-
+OFDM system.
+On the other hand, modulation techniques typically used are binary
+phase shift keying, Quadrature Phase Shift Keying (QPSK), Quadrature
+Amplitude Modulation (QAM), 16-QAM, 64-QAM etc., OFDM, which is
+often used for high-speed PLC, is one type of digital modulation technique in
+which baseband signals are modulated by QAM (quadrature amplitude
+modulation), and signals called sub carriers are converted by FFT (Fast
+
+156
+Fourier Transform) or Discrete Wavelet Transform (DWT). Ur Rehman et al
+(2012) demonstrated that a transmission data rate of up to gigabits per second
+can be achieved in home networking scenarios with UWB systems .
+Theoretical analysis on the gains offered by a reconfigurable multiple-
+input multiple-output (MIMO) system was discussed by Alfred Grau et al
+(2008) using orthogonal space-time block codes (OSTBCs) and have
+compared performances of DWT-OFDM and FFT-OFDM. The model for
+DWT-OFDM includes zero-padding and vector transpose for transmitting the
+OFDM signal. It is shown that bior 5.5 is superior among all. It outperforms
+FFT and Daubechies by about 2 dB and bior 3.3 by 8 dB at 0.001 BER. Saad
+et al (2010) in their work proposed simpler hardware implementation of DWT
+with less noise effect. Their work discusses the results of the software
+reference model with respect to UWB systems. In this chapter performance of
+the FFT, DWT and MB-OFDM are analyzed. Further, for broadband
+communication, UWB-multiband OFDM is used.
+In this work, the performance analyses of UWB multiband OFDM
+for various modulation schemes are analyzed. A novel architecture for MB-
+OFDM for PLC is designed and developed, that can be used over power line
+achieving higher data rate.
+6.2 MULTI BAND OFDM SYSTEM ARCHITECTURE
+The FCC liberated the airwaves and laid the regulatory framework
+for the unlicensed use of approved UWB devices over the 3.1 10.6 GHz
+bands. Government-approved, UWB systems, by transmitting very low power
+signals across several Gigahertz of the frequency band will share a band of
+spectrum with an array of privately licensed, government owned and
+unlicensed radio systems. According to the FCC s definition, a UWB device
+is any device where the fractional bandwidth is greater than 20% of its center
+frequency or the minimum bandwidth limit is 500 MHz.
+
+157
+Important feature of UWB network is very low self interference,
+along with the wide bandwidth, thereby, large number of UWB terminals can
+be operated in a given area, either cooperatively as independent links or as
+part of ad hoc network. The use of narrow pulses makes UWB very tolerant to
+multipath. Reflected pulses will not generally overlap, so will not interfere. It
+can provide accurate (<1cm) range information. When used in duplex link,
+accurate round trip delay and hence range is possible by the process of
+acquiring tight time synchronization. Position can be determined using
+multiple fixed sources and even orientation can be ascertained by using
+multiple antennas.
+One approach to design an UWB system based on OFDM is, to
+combine the modulation technique with a multibanding approach (Masood Ur
+Rehman et al 2012) in which the spectrum is divided in to several sub-bands,
+whose bandwidth is approximately 500 MHz. The transmitted OFDM
+symbols are time-interleaved across the sub-bands. An advantage of this
+approach is that the average transmitted power is the same as a system
+designed to operate over the entire bandwidth. Other advantages of
+multibanding include processing the information over much smaller
+bandwidth (approximately 500 MHz), which reduces cost and power
+consumption, improving worldwide compliance and spectral flexibility. An
+example of a multiband OFDM transmitter and receiver ( Batra et al 2004) is
+shown in Figure 6.1 and Figure 6.2.
+The transmitter and receiver architectures for a multiband OFDM
+system are very similar to that of a conventional wireless OFDM system. The
+main difference is that the multiband OFDM system uses a time frequency
+kernel to specify the center frequency for the transmission of each OFDM
+symbol.
+
+time frequency kernel to specify the center frequency for the transmission of each
+158
+OFDM symbol.
+Scrambler Convolutiona Puncturer Bit Constellation IFFT/
+DAC
+Input data l Encoder Interleaver Mapping Prefix
+Time-frequency kernel
+Figure 6.1 Transmitter architecture for a multiband OFDM System
+Figure 6.1 Transmitter architecture for a multiband OFDM System
+Figure 6.1 Transmitter architecture for a multiband OFDM System
+Time-frequency kernel
+Output Data
+Viterbi
+LNA LPF VGA ADC FFT Deinterleaver Descrambler
+Decoder
+Output Data
+Viterbi
+LPF VGA ADC FFT Deinterleaver Descrambler
+Decoder
+Time-frequency kernel
+Figure 6.2 Receiver architecture for a multiband OFDM
+Figure 6.2 Receiver architecture for a multiband OFDM System
+Frequency
+(MHz)
+9.5 ns Guard Interval for Tx/Rx
+3168
+Channel 1 60.6 ns
+3696
+Channel 2 312.5 ns
+4224
+Channel 3
+4752
+Period = 937.5 ns
+Figure 6.3 Time-frequency coding for the multiband OFDM System
+Figure 6.3 shows the realization of a time frequency code, where the several
+OFDM symbols are transmitted on several sub-bands like OFDM Symbol1 on
+
+159
+sub-band 1, OFDM Symbol2 on sub-band 2 and so on. In practice, the time 
+frequency code can be quite different and much longer in length.
+The time frequency codes are used not only to provide frequency
+diversity in the system, but also to provide multiple accesses. From Figure
+6.3, it is also apparent that a guard interval (9.5 ns) is appended to each
+OFDM symbol and that a CP is inserted before each OFDM symbol. The
+guard interval ensures that only a single RF transmit and RF RX chain is
+needed for all channel environments and all data rates and that there is
+sufficient time for the transmitter and receiver to switch between the different
+center frequencies.
+6.3 MB OFDM UWB FOR POWER LINE COMMUNICATIONS
+MB OFDM UWB signals are very complex and hence generation
+of signals also leads to complexity. The MB OFDM UWB generation that has
+two parts, the first part generates MB OFDM UWB the second part down
+converts the generated signal to 50-578 MHz using discrete components of
+digital down converters. As the down converter is external to MB OFDM
+UWB flexibility in system adaptability is affected. The 128 subcarrier OFDM
+system covers a very wide frequency band while the power-line channel
+exhibits frequency-selective fading. It causes degradation of system
+performance. The existing MB OFDM UWB system does not support
+adaptive modulation and power control. In this work an integrated system that
+integrates MBOFDM UWB with digital down converter is designed and
+modeled for PLCs. Figure 6.4 shows the proposed MB-OFDM UWB system
+with digital down converter and up converter at the transmitter and receiver.
+The UWB signals generated with carrier frequencies fc = [3939 3978 4017
+4056 3900 4094 7878 7956 8034 8112 7800 8190] MHz are down converted
+to frequencies f [53.3, 80, 106.6, 160, 200, 320, 400, 480, 528] MHz. It has
+plc =
+been shown that this 528-MHz bandwidth can enable data transmission at
+
+160
+rates of up to a gigabit per second even when the available signal power is
+very low ( Chen et al, 2009 & 2010). In this work, the MB-OFDM UWB
+signals are down converted to 528 MHz using the direct digital synthesizer
+that generates the local oscillator signal to translate the central frequency fc to
+fplc.
+The input data are channel encoded, punctured, mapped using
+GMSK and modulated using IFFT to produce an OFDM signal which is
+multiplied by time frequency kernel (fc) to generate UWB signals which is
+down converted using a direct digital synthesizer (LO) to produce fplc for
+transmission over power line. On the receiver side, the digital up converter
+along with a direct digital synthesizer is used to up convert the data to UWB
+and is demodulated using FFT demodulator, depuncturer and a Viterbi
+decoder to produce the output data. The received data is used to compute Bit
+Error Rate (BER) to evaluate the performance of the MB-OFDM UWB
+system.
+side band signal is up converted using LO generated using the DDS.
+Power
+Input Conv. Puncture/ Modulation IFFT Multiplier Digital down Line
+Data Encoder Bit interleave or mapping Cyclic prefix converter (f )
+plc
+Time-frequency Direct digital
+kernel (fc) synthesizer (LO)
+Error BER
+Power
+Output Viterbi Depuncture/ De-modulation FFT Multiplier Digital up Line
+Data decoder Bit interleave or mapping Cyclic prefix converter (f )
+plc
+Time-frequency Direct digital
+kernel (fc) synthesizer (LO)
+Figure 6.4 Proposed MB OFDM UWB with DDC and DUC for PLCs
+
+161
+The UWB frequency of fc (3939 MHz) is converted to fplc (528
+MHz) by using the LO (4467 MHz) by using the expressions fplc = fc*LO =
+fc+LO and fc-LO. The lower side band fc-LO is filtered using the band pass
+filter and is transmitted over PLC. At the receiver, the lower side band signal
+is up converted using LO generated using the DDS.
+The upper side band is filtered and is taken through the UWB
+system to obtain the output data. The next section discusses the design and
+modeling of the proposed MB-OFDM UWB system with Digital Down
+Converter (DDC) and Digital Up Converter (DUC) for PLC.
+6.4 DESIGN AND MODELLING OF MB OFDM UWB SYSTEM
+FOR PLC
+The MB-OFDM UWB system consists of a data Scrambler,
+Convolution Encoder, puncture, IFFT, GMSK Modulation, DAC, Channel,
+LPF, ADC, demodulation, Viterbi Decoder, Deinterleaver, and Descrambler.
+The DDC, DUC, and DDS are interfaced to generate the UWB signals for the
+PLC system.
+6.4.1 Data Scrambler
+Scrambler shall be employed to support cryptography. The stream
+of downlink packets shall be randomized by modulo-2 addition of the data to
+the output of the pseudo-random binary sequence (PRBS) generator as
+illustrated in Figure 6.5 to decrease the Hamming distance between two
+strings of bits (Mekuria et al 2007). The scrambler is used to uniformly
+redistribute the zeros and ones over the data input.
+
+162
+Unscramble Scramble
+data S(r) data V(r)
+X(r) D X(r-1) D X(r-13) D X(r-14) D X(r-15)
+Figure 6.5 Realization of the randomizer linear feedback shift registers
+Table 6.1 Scrambler seed selection
+Seed Identifier Seed Value
+0,0 0011 1111 1111 111
+0,1 0111 1111 1111 111
+1,0 1011 1111 1111 111
+1,1 1111 1111 1111 111
+The initialization sequence is given by Equation (6.1)
+where xi represents the binary initial value of the output of the kth delay
+n-k
+element. The scrambled data bits v , are obtained from unscrambled input bits
+n
+s , by XOR operation,as in Equation (6.2).
+n
+where s represents the unscrambled data bits. The initialization vector is
+n
+determined from the seed identifier as given in Table 6.1. Figure 6.6 presents
+the results of scrambling. The side-stream de-scrambler at the receiver shall be
+
+163
+initialized with the same initialization vector, xinit, used in the transmitter
+scrambler.
+Figure 6.6 Input data and scrambled output data
+6.4.2 Forward error correction coding and interleaving
+The convolutional encoder is one type of Linear Error Control
+Codes used to encode data The decoder corrects the errors introduced in the
+channel due to nois. Rate and constraint length are the important
+characteristics of a convolutional encoder. Rate of the code equals k/n, when
+k data bits are shifted in for every n encoded bits shifted out .The constraint
+length of the code equals k (m+1),if the maximum degree of the generator
+polynomials is m. Figure 6.7 (a) shows the convolutional encoder and
+Figure 6.7 (b) shows the Viterbi decoder architecture for hard decision logic
+(www.mathworks.in).
+
+164
+Figure 6.7 (a) Convolution encoder with a rate 3/2 (b) Hard decision
+Viterbi Decoder
+The encoder has two inputs, so the encoder's constraint length is a
+vector of length 2. Vector elements represent the number of bits stored in
+each shift register, including the current input bits. A constraint length of [5 4]
+is obtained by counting the memory spaces in each shift register in the
+diagram and adding one for the current inputs. Figure 6.8 shows the
+convolutional encoder and the Viterbi Decoder output of the first 20 bits.
+
+165
+Figure 6.8 Convolution encoder and Viterbi Decoder output
+6.4.3 Bit Interleaving
+To provide robustness against burst errors, the coded and padded
+bit stream shall be interleaved prior to modulation. The bit interleaving
+operation is performed in two stages, first symbol interleaving, to permit the
+bits across 6 consecutive MB OFDM symbols. Secondly, the intra-symbol
+tone interleaving, that permits the bits across the data subcarriers. An MB
+OFDM symbol exploits frequency diversity across subcarriers and provides
+robustness against narrow-band interference.
+6.4.4 IFFT
+The MB OFDM symbols are generated by an IFFT operation with
+128 points. An advantage of IFFT is that it saves the number of bank
+modulator. The idea behind IFFT is to generate orthogonality between MB
+OFDM symbols by multiplying different symbols with different frequency
+carriers, then sum those signals into one signal to transmit it to the channel.
+Figure 6.9 shows the OFDM using IFFT. Input symbols from mapper [C , C ,
+1 2
+C C ] that consists of phase-frequency information is multiplied by
+3 N
+orthogonal carriers of frequencies f to f and are combined to form an
+1 N
+OFDM signal. At the receiver, orthogonal carriers are used to extract
+symbols from the received OFDM signal.
+
+166
+Cos (W1)
+-Cos (W1)
+C
+1
+C 
+1
+Cos (W2)
+-Cos (W2)
+C
+2
+ Channel C 2
+Cos (WN)
+-Cos (WN)
+C
+N
+C 
+N
+Figure 6.9 Multi carrier modulation using IFFT
+Figure 6.10 IFFT and FFT output
+Sub-carriers modulation is performed during the IFFT process. In
+this work Gaussian Minimum Shift Key modulation is used. The advantage of
+GMSK over other modulation techniques is that it has phase continuity. In
+MB approach, the spectrum is divided into 14 bands (each with a bandwidth
+equal to 528 MHz), and devices are allowed to statically or dynamically select
+the bands to be used for transmission. The entire spectrum is divided into 4
+distinct groups. Other groups have been reserved for future use. Figure 6.10
+shows time-frequency coding for the MB OFDM system, where the first
+OFDM symbol is transmitted on sub-band 1, the second OFDM symbol is
+
+167
+transmitted on sub-band 3, the third OFDM symbol is transmitted on sub-
+band 2 and the fourth OFDM symbol is transmitted on sub-band 4. [Masood
+Ur Rehman et al, 2012). The Time Frequency Kernel switches the center
+frequencies between three bands as shown in Figure 6.11. The receiver
+consists of LPF, ADC, Demodulation FFT, Deinterleaver, Viterbi decoder,
+and descrambler. Figure 6.11 shows the MB-OFDM UWB channel output and
+the filtered channel output at the receiver.
+Figure 6.11 Channel output and LPF output at the receiver
+Figure 6.12 Power Spectral Density of Input and Output Data
+
+168
+Figure 6.12 shows the power spectral density of input signal. The
+input signal consists of DC component and hence the PSD is at its peak at
+zero frequency. The observation shows that the spectrum lies from 0dB to -20
+dB. The power spectral density of the output of the transmitter is limited
+between -15dB and -42 dB as IEEE 802.15 standard to prevent interfering
+with other devices. As the UWB systems use unlicensed spectrum, it has less
+power compared to other devices by taking the PSD of the output.
+The PSD of all harmonics is less than 15dB, compared with the
+message signal. The normalized frequency is plotted against power spectral
+magnitude. The input signal is modulated using multiband OFDM technique
+and is transmitted to Noisy Channel. The received signal is demodulated and
+the message is extracted. The output message is demodulated and is compared
+with input PSD. From the comparison results shown, it is found that the PSD
+resembles in both cases, thus ensuring the reconstruction capabilities of
+MIMO OFDM. Figure 6.13 shows the SNR vs BER performances of MB
+OFDM UWB. For SNR between -10 dB and 5 dB, BER lies between 10 x10-3
+to 3x10-3 , thus the BER remains constant for SNR with 15dB variation.
+Figure 6.13 BER vs SNR for MB-OFDM UWB
+
+169
+6.5 DWT/IDWT BASED MB-OFDM UWB SYSTEM FOR PLC
+Bandwidth is a precious commodity, in any communication system
+and service contributors are continually facing the challenge of
+accommodating more users within a limited allocated bandwidth. In recent
+years researches and literatures indicate that discrete wavelet transform based
+OFDM (DWT-OFDM) has gained popularity due to high performance gains
+of the system. DWT-OFDM provides performance gains due to superior
+spectral containment properties of wavelets. So selecting suitable wavelet
+basis for a better performance, OFDM system is a hot area to be explored. To
+this end, performance of Bit Error Rate (BER) as a function of Signal-to-
+Noise Ratio (SNR) and simulation processing time is used as a measure of
+performance. Many researches have proved that DWT based OFDM is better
+than FFT based OFDM. The basic block diagram for wavelet based OFDM
+transmitter and receiver is as shown in Figure 6.14 and Figure 6.15. At the
+transmitter, the information bit sequence is subjected to space time encoding
+and then the bits are mapped to symbols. The symbol sequence is converted to
+parallel format and IDWT is applied and then the sequence is once again
+converted to the serial format. At the receiver, the sequence is converted to
+parallel format and then DWT (DWT-OFDM demodulation) operation is
+applied. The output is then serialized and symbol de-mapping is done to get
+back the coded bit sequence.
+Figure 6.14 Wavelet based OFDM Transmitter (Batra et al 2004)
+
+170
+Figure 6.15 Wavelet based OFDM Receiver (Batra et al 2004)
+Figure 6.15 Wavelet based OFDM Receiver (A. Batra,et al 2004)
+Power
+Input Conv. Puncture/ Modulation IDWT Multiplier Digital down Line
+Data Encoder Bit interleave or mapping converter (f )
+plc
+Time-frequency Direct digital
+kernel (fc) synthesizer (LO)
+Error BER
+Power
+Output Viterbi Depuncture/ De-modulation DWT Multiplier Digital up Line
+Data decoder Bit interleave or mapping converter (f )
+plc
+Time-frequency Direct digital
+kernel (fc) synthesizer (LO)
+FiguFrieg u6r.1e6 6 .P16r oPproospeodse Dd WDWTT b baasseedd MMBB--OOFFDDMM U UWWBB fo fro PrL PCLsC s
+Figure 6.16 shows the proposed MB-OFDM architecture with
+DWT for orthogonal modulation and demodulation.
+6.5.1 DWT and IDWT
+The basic building blocks shown in Figure 4.11 is used as a macro
+that computes the high pass and low pass outputs based on the filter
+coefficients shown in Table 4.2 (Abdullah et al 2009). Sub-carriers
+modulation is performed after the IDWT process. In this work Gaussian
+Minimum Shift Key modulation is used, the advantage of GMSK over other
+modulation techniques is that it has phase continuity. In MB approach, the
+
+171
+spectrum is divided into 14 bands (each with a bandwidth equal to 528 MHz),
+and devices are allowed to statically or dynamically select the bands to be
+used for transmission. The receiver consists of LPF, ADC, Demodulation
+DWT, Deinterleaver, Viterbi decoder, and descrambler. Figure 6.17 shows
+the MB OFDM UWB channel output and the filtered channel output at the
+receiver.
+Figure 6.17 Channel output and LPF output at the receiver
+Figure 6.18 Power Spectral Density of Input and Output Data
+
+172
+Figure 6.18 shows the power spectral density of the input data
+which means the power of the signal before transmitting it. The observation
+shows that the spectrum lies from 0 dB to -20 dB. The power spectral density
+of the output of the transmitter is limited between-15db and-42 db as IEEE
+802.15 standard to prevent interference with other devices because UWB use
+unlicensed spectrum, so that it has less power compared to other devices by
+taking the PSD of the output. The PSD of all harmonics is less than 15dB
+compared to the message signal. The normalized frequency is plotted against
+power spectral magnitude. The input signal is modulated using multiband
+OFDM technique and is transmitted to Noisy Channel. The received signal is
+demodulated and the message is extracted. The output message is
+demodulated and compared with input PSD. From the comparison results
+shown, it is found that the PSD resembles in both cases, thus ensuring the
+reconstruction capabilities of MIMO OFDM. Figure 6.19 shows the SNR vs
+BER performances of MB OFDM UWB. For SNR between -10 dB and 5 dB,
+BER varies between 6.6x10-3 to 5.9x10-3 , thus the BER remains constant for
+SNR with 20 dB variation.
+
+173
+Figure 6.19 BER vs SNR for MB-OFDM UWB
+6.6 DESIGN OF DDC AND DUC FOR MB-OFDM UWB
+In a PLC system, the power line is used to establish
+communication. The digital device, DUC modulates the audio signal to a
+radio frequency for better transmission. The output of the DUC is converted
+to an analog signal and superimposed on the existing power line.
+DDC as a part of the receiver has its objective opposite to that of
+DUC. DDC converts the radio frequency signal back to an audio signal.The
+block diagram of the DUC core is shown in Figure 6.20 (Cyril Prasanna Raj
+and Subash, 2007). The baseband signal is translated to the desired channel
+using the DDS and mixer comprising the multipliers. The sample rate is
+adjusted to match the channel bandwidth. This is performed by the multistage
+multi-rate filter consisting of cascaded integrator comb filter interpolator.
+The full precision output of one stage is carried forward for processing by
+
+174
+next stage. This will generate more number of bits at the output. Hence the
+full precision results of one stage would be reduced before it is processed.
+This is done by using Bias-free convergent rounding. This will be inserted
+after each CIC filter and mixer.
+Input signal
+50-578MHz CIC CIC Up converted
+4 2 Signal
+DDS
+Figure 6.20 DUC block diagram
+Up converted
+Signal
+Output signal
+Input signal To PLC
+50-578MHz
+3939-8190 MHz
+CIC CIC
+4 2
+DDS
+4460-5100 MHz
+Figure 6.21 DDC block diagram
+The input to the DUC is an AF composite signal ranging in
+frequency from 50-578 MHz. The composite signal comprises of Speech,
+Data, Tele-protection, and Pilot. The 8-bit sampled composite digitized input
+signal is fed to the series of two stages CIC interpolation filters. A CIC filter
+up-samples the output by a factor of 8. The up-sampled signal is now given to
+the multiplier as the first input. Variable DDS is used to generate carrier
+frequencies in the range of 4460 5100 MHz given as a second input to the
+multiplier.
+
+175
+Input signal
+P stage CIC CIC coarse Polyphase Polyphase
+*
+dwn sampler gain decimator decimator
+Tuning
+Frequency
+DDS
+Phase offset
+Figure 6.22 Modified DDC for MB-OFDM
+This multiplier output is the up-converted signal. This DUC output
+is given as an input for DDC. The block diagram of the DDC Core is shown
+in Figure 6.21 (Cyril Prasanna Raj and Subash, 2007). The desired channel is
+translated to baseband using the digital mixer comprising the multipliers and a
+direct digital synthesizer (DDS).
+In order to generate precise MB-OFDM signal in the given range of
+sub carrier frequencies, a modified DDC is proposed in this work, that
+consists of two stages of CIC and two stages of PFIR as shown in Figure 6.22.
+The sample rate of the signal is then adjusted to match the channel
+bandwidth. Matching of channel bandwidth is achieved using a multi-stage,
+multi-rate filter consisting of the cascaded integrator comb (CIC) filter and
+decimator. The full precision of a processing stage, i, may be carried forward
+for processing by stage i+1. Typically this would not be the case, and the full
+precision results of one stage would be reduced before it is processed by a
+subsequent stage. Bias-free convergent rounding is employed in this process.
+Figure 6.23 shows the Simulink modelling of Digital Up Converter. The
+output of the sine wave block is taken as the input for the CIC interpolation
+filter. The block parameters of CIC interpolation are, Interpolation factor of 8,
+
+176
+Differential delay (M) of 1 and the number of sections of 3. The magnitude
+and phase response of the CIC interpolation FIR filter is shown in
+Figure 6.24.
+Compensation filter is a type of FIR filter used to compensate for
+loses in CIC filter in the typical interpolation filtering applications. A
+reasonably flat pass band and narrow transition region filter performance is
+required to compensate those losses. These desirable properties are not
+provided by the CIC filters alone, with their drooping pass band gains. The
+magnitude and phase response of the CIC interpolation FIR filter is shown in
+Figure 6.25.
+Figure 6.23 Simulink modeling of DUC
+
+177
+Figure 6.24 Magnitude and Phase response of CIC interpolation filter
+Figure 6.25 Magnitude and Phase response of CIC compensation filter
+The decimal values at the output of DDC in Simulink are taken.
+For these values, FFT (Fast Fourier Transformation) is calculated as in
+Equation (6.3).
+
+178
+FFT is calculated in MATLAB using Equation (6.4) and is
+expressed in decibel using Equation (6.5) and is plotted as shown in Figure
+6.26.
+Figure 6.26 FFT spectrum of PLC output
+
+179
+Signal to noise ratio is calculated from Equation (6.4). From the
+Figure 6.26, SNR is given by Equation (6.7) and total harmonic distortion
+(THD)is calculated as in Equation (6.8).
+From the THD value, it is found that the harmonic component is
+not very dominant in the UWB system over PLC. The major challenges are
+the down conversion of 3939 MHz, center frequency to 528 MHz component
+as per PLC requirement. The down conversion leads to harmonics and sub
+components that need to be filtered using suitable filters that introduce
+minimum harmonics. On the other hand, at the receiver side, the digital up
+converter needs to up convert the signal from 528 MHz to 3939 MHz, which
+again introduces harmonics and sub components. The challenges in down
+conversion and up conversion are addressed in this work by optimum design
+of CIC filters and PFIR filters. The frequency band for PLC between 50 MHz
+to 578 MHz need to be reconfigurable, hence there is a need for
+reconfigurable DDC which needs to be designed as LO module.
+6.7 PERFORMANCE OF DWT BASED MB-OFDM UWB IN
+AWGN CHANNEL
+The simulation result for DWT based MB-OFDM UWB system is
+calculated and shown in Figure 6.27, which gives the BER performance of
+DWT based MB-OFDM UWB in AWGN channel over FFT , based MB-
+OFDM UWB.
+
+180
+Figure 6.27 BER plot for 16-QAM FFT/DWT MB-OFDM UWB system
+From the BER plot above, it is seen that DWT (Haar) outperformed
+FFT-MB-OFDM UWB system by nearly 1.5 dB for a 16-QAM modulation
+scheme for the same BER of 0.001.
+6.8 PERFORMANCE ANALYSIS OF MB-OFDM UWB SYSTEM
+In this section, software reference model for MB-OFDM UWB is
+designed and modeled using FFT/DWT. Performances of MB-OFDM UWB
+system in terms of BER are compared for various MB-OFDM UWB systems
+with AWGN channel with SNR of 10dB. Table 6.2 shows the comparison of
+BER performances when using QPSK and Mary QAM in FFT and DWT
+based MB-OFDM UWB systems. From the results it is found that DWT
+based MB-OFDM UWB performs better and is thus recommended for noisy
+channel with multipath fading.
+
+181
+Table 6.2 Comparison of BER performance with QPSK & M-ary
+QAM MB-OFDM UWB
+Modulation
+FFT-OFDM (BER) DWT-OFDM (BER)
+Technique
+QPSK 0.003397 0.001627
+8-QAM 0.1248 0.08964
+16-QAM 0.2618 0.1899
+32-QAM 0.496 0.4206
+64-QAM 0.6986 0.635
+128-QAM 0.7812 0.7010
+6.9 SUMMARY
+In this chapter, the MB-OFDM UWB system is integrated with
+digital down converter at the transmitter and digital up converter at the
+receiver to design an integrated system that can be used to transmit data over
+power line. The designed system supports data rate in the range of 50Mbps to
+500Mbps, the input data is translated to UWB frequency in the range between
+3939 MHz - 8190 MHz and is further down converted to the range 50 MHz -
+578 MHz for the power line requirement. The system is modeled using
+Matlab and Simulink. The interfaced system is simulated for various test
+cases of input data. BER performance is estimated and is found to be 10-3.
+IFFT modulator is replaced with IDWT modulator in the OFDM and a MB-
+OFDM UWB system is redesigned for PLC system. The DWT based
+MBOFDM UWB system is integrated with digital down converter at the
+transmitter and digital up converter at the receiver to define an integrated
+system that can be used to transmit data over power line. The digital up
+converter and down converter are designed using CIC and PFIR filters to
+minimize harmonic distortion, THD is found to be equal to 1.2. The design is
+suitable for power line communication; FPGA implementation of the
+proposed system would provide detailed information on hardware
+
+182
+complexities and feasibility for real time applications. In this work, the
+integrated system modeled using Matlab and Simulink achieves BER of 10-3
+and THD of 1.2. Rate 2/3 Convolutional encoder, scrambler, bit interleaver,
+GMSK modulator and IFFT have been used to generate MB-OFDM. Time-
+frequency kernel with frequency translation achieves UWB. DDC consisting
+of CIC and CFIR is used to downlink the UWB signal as compatible with
+PLC.
+Next Chapter provides the gist of various findings of the research
+work and highlight the areas for further research.

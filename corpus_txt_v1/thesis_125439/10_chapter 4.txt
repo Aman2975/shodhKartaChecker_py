@@ -1,0 +1,236 @@
+Chapter 4
+EXPERIMENTATION
+4.1 INTRODUCTION
+In this chapter the various benchmarks of SPECjvm2008 and their workloads are
+discussed. The metrics that influence garbage collection are also explained in this
+chapter. The hardware and software that is used in the current study is elaborated.
+4.2 BENCHMARKS
+4.2.1 SPEC -The Standard Performance Evaluation Corporation (SPEC) is a non-
+profit corporation formed to establish, maintain and endorse a standardized set of
+relevant benchmarks that can be applied to the newest generation of high-performance
+computers [23].
+4.2.2 SPECjvm2008
+It is a benchmark suite, containing several real life applications and benchmarks
+focusing on core java functionality. The main purpose of SPECjvm2008 is to measure
+the performance of a Java Runtime Environment (JRE). The SPECjvm2008 workload
+mimics a variety of common general purpose application computations. These
+characteristics reflect the intent that this benchmark will be applicable to measuring
+basic Java performance on a wide variety of both client and server systems. SPEC
+also finds user experience of Java important, and the suite therefore includes startup
+benchmarks and has a required run category called base, which must be run without
+any tuning of the JVM to improve the out of the box performance. The highlights of
+SPECjvm2008 benchmark suite are as follows: SPECjvm2008 leverages real life
+applications (like derby, sunflow, and javac) and area-focused benchmarks (like xml,
+serialization, crypto, and scimark).
+It also measures the performance of the operating system and hardware in the
+context of executing the JRE. The various benchmarks in SPECjvm2008 are as under:
+1. Startup 7. Scimark.large
+2. Compiler 8. Scimark.small
+
+Chapter 4: Experimentation 30
+3. Compress 9. Serial
+4. Crypto 10. Sunflow
+5. Derby 11. Xml
+6. MPEGaudio
+4.2.2.1 Startup
+This benchmark measures JVM startup time of each workload by starting each
+one of them with a new instance of JVM. Startup benchmark is single-threaded. When
+a new JVM is launched for each workload with in this benchmark, only default JVM
+parameters are used. Each startup benchmark runs the suite with the single
+benchmark.
+Startup workloads names
+1. startup.helloworld 10. startup.scimark.lu
+2. startup.compiler.compiler 11. startup.scimark.monte_carlo
+3. startup.compiler.sunflow 12. startup.scimark.sor
+4. startup.compress 13.startup.scimark.sparse
+5. startup.crypto.aes 14. startup.serial
+6. startup.crypto.rsa 15. startup.sunflow
+7. startup.crypto.signverify 16. startup.xml.transform
+8. startup.mpegaudio 17. startup.xml.validation
+9. startup.scimark.fft
+4.2.2.2 Compiler
+This benchmark uses the OpenJDK front end compiler to compile a set of
+.java files. This benchmark has two workloads:
+1) compiler.compiler and 2) compiler.sunflow
+The compiler.compiler workload measures the compilation time for the
+OpenJDK compiler. The compiler.sunflow workload measures the compilation time
+of the sunflow benchmark. To evaluate the performance of the compiler the input data
+is stored in memory or cache. This benchmark uses its own File manager to deal with
+
+Chapter 4: Experimentation 31
+memory rather than with disk and file system operations. '-proc:none' option is used to
+make this benchmark 1.5 compatible.
+4.2.2.3 Compress
+This benchmark is taken from Specjvm98. It compresses and decompresses
+data using a modified Lempel-Ziv method (LZW). Basically it finds common
+substrings and replaces them with a variable size code. The input data is increased
+from 90KB to 3.36MB. In this benchmark data is buffered to minimize the impact of
+I/O. Its algorithm uses internal tables (~ 67KB in size) and pseudo-random access
+based on input data. This workload exercises Just-in-time compiling, inlining, array
+access and cache performance as the JVM generates and handles mixed length data
+accesses.
+4.2.2.4 Crypto
+This benchmark contains three different workloads representing three different
+important areas of cryptography. These workloads are:
+crypto.aes
+crypto.rsa
+crypto.signverify
+1. The crypto.aes workload encrypt and decrypt using the AES and DES
+protocols, using CBC/PKCS5Padding and CBC/NoPadding. The input data
+size is 100 bytes and 713 KB.
+2. The crypto.rsa workload encrypt and decrypt using the RSA protocol, using
+input data of size 100 bytes and 16 KB.
+3. The crypto.signverify workload sign and verify using MD5withRSA,
+SHA1withRSA, SHA1withDSA and SHA256withRSA protocols. Input data
+size of 1 KB, 65 KB and 1 MB.
+4.2.2.5 Derby
+
+Chapter 4: Experimentation 32
+This benchmark is replacement to the SPECjvm98 db benchmark. It is more
+capable and close to real application. This benchmark uses an open-source database
+written in pure Java. The purpose of this benchmark is to stress the BigDecimal
+library. The focus of this benchmark is on BigDecimal computations (based on telco
+benchmark).
+4.2.2.6 MPEGaudio
+This benchmark is very similar to the SPECjvm98 mpegaudio. This
+benchmark decodes mp3 audio files using Jlayer, a LGPL mp3 library. It does huge
+amount of floating point computations. Input data were taken from SPECjvm98.
+4.2.2.7 Scimark
+This benchmark was developed by National Institute of Standard Technology
+(NIST) and is widely used by the industry as a floating point benchmark. Each of the
+subtests (fft, lu, monte_carlo, sor, sparse) were incorporated into SPECjvm2008.
+There are two versions of this test, one with a "large" dataset (32Mbytes)
+which stresses the memory subsystem and a "small" dataset which stresses the JVMs
+(512Kbytes).
+Scimark workload names
+1. scimark.fft.large 5.scimark.fft.small
+2. scimark.lu.large 6. scimark.lu.small
+3. scimark.sor.large 7. scimark.sor.small
+4. scimark.sparse.large 8. scimark.sparse.small
+9. scimark.monte_carlo
+4.2.2.8 Serial
+This benchmark serializes and deserializes primitives and objects, using data
+from the JBoss benchmark. The benchmark has a producer-consumer scenario where
+serialized objects are sent via sockets and deserialized by a consumer on the same
+system. The benchmark heavily stress the Object.equals() test.
+4.2.2.9 Sunflow
+
+Chapter 4: Experimentation 33
+This benchmark tests graphics visualization using an open source, internally
+multi-threaded global illumination rendering system. The sunflow library is threaded
+internally, i.e. it's possible to run several bundles of dependent threads to render an
+image. The number of internal sunflow threads is required to be 4 for a compliant run.
+It is however possible to configure in property
+specjvm.benchmark.sunflow.threads.per.instance, but no more than 16, per sunflow
+design. The benchmark harness will use half the number of benchmark threads by
+default, i.e. it will run as many sunflow benchmark instances in parallel as half the
+number of hardware threads. This can be configured in
+specjvm.benchmark.threads.sunflow.
+4.2.2.10 Xml
+This benchmark has two workloads: XML.transform and XML.validation.
+XML.transform exercises the JRE's implementation of javax.xml.transform
+(and associated APIs) by applying style sheets (.xsl files) to XML documents. The
+style sheets and XML documents are several real life examples that vary in size (3KB
+to 156KB).
+XML.validation exercises the JRE's implementation of javax.xml.validation
+(and associated APIs) by validating XML instance documents against XML schemata
+(.xsd files). The schemata and XML documents are several real life examples that
+vary in size (1KB to 607KB).
+4.3 EXPERIMENTATION
+Hardware and Software
+The Processor used in current research is Intel(R) Core(TM) Duo CPU T2250
+@ 1.73GHz. 32 bit system with 2038 megabyte RAM. The operating System used
+Microsoft Windows XP Professional Version 2002 Service Pack 2. Java used for
+performing the tests is jdk1.7.0_04, Ergonomics machine class is client. JVM name is
+JavaHoTSpot(TM) Client VM.
+All the eleven benchmarks available in SPECjvm2008 are studied in real
+JVM. No simulators are being used in the experimentation. All the eleven benchmarks
+specified in the SPECjvm2008 are executed over a wide range of heap size varying
+
+Chapter 4: Experimentation 34
+from 20 mb to 400 mb with an increment of 20 mb size. To get more accurate value
+each of the benchmark is executed 10 times in a fixed heap size and the arithmetic
+mean is obtained. This is repeated for all the Garbage collectors in JDK 1.7.0_04.
+4.3.1 METRICS INFLUENCING GARBAGE COLLECTION
+1. Number of minor/major collections
+2. Average time taken by these collections
+3. Application execution time
+4. Throughput
+5. Garbage collection time and
+6. Memory reclaimed after minor/major collection.
+4.3.1.1 Number of Minor/Major Collections
+It is defined as the number of times the application becomes unresponsive
+because the GC is running. It is one of the parameter which affects the performance of
+the application. Ideally this number should be as small as possible so that application
+is stopped for smaller number of times. The CPU is intended for the execution of
+application.
+4.3.1.2 Average Time Taken by Each Collection
+It is defined as the time interval during which GC is running. This time is
+proportional to the number of collections. If the number of collections are less then
+pause time is more and vice-versa.
+4.3.1.3 Application Execution Time
+It is defined as the time interval during which the application is executing. It is
+defined as the sum of time taken by the application and garbage collection time. This
+metric should be as small as possible.
+4.3.1.4 Throughput
+
+Chapter 4: Experimentation 35
+It is the percentage of total time not spent in garbage collection. It should be as high
+as possible.
+4.3.1.5 Garbage Collection Time
+It is defined as the time spent in collecting the garbage. During garbage collection the
+application is stopped and the garbage collector is running.
+4.3.1.6 Memory Reclaimed After Each Collection
+It is defined as the memory which is reclaimed from dead objects after minor or major
+collection.
+4.3.2 ALLOCATION OF HEAP
+Figure 3.1 Allocation of heap among various generations
+Here initial and maximum heap size is fixed to 20 mb. By fixing the size to same
+value we get more accurate results.
+Suppose -Xms=-Xmx=20m= 20 * 1024 =20480K
+The division of memory among various generations is as follows:
+eden space = 5504K , from space = 640K, to space = 640K
+Old generation = 13696K
+Total available space= eden + Survivor space + Old=5540+640+13696 = 19840K
+i.e. total available space is equal to Total space minus one of the survivor space.
+
+Chapter 4: Experimentation 36
+Size of permanent generation is fixed by JVM to 12M = 12288K
+How to calculate various metrics?
+Minor collections are of these types
+[GC 15363K->11974K(19840K), 0.0034979 secs]
+[GC 8027K->4657K(19840K), 0.0038376 secs]
+[GC 9342K->4687K(19840K), 0.0015164 secs]
+Number of Minor/ Major collections are found by counting the collections.
+Major collections are of these types
+[Full GC 5589K->2792K(19840K), 0.0266495 secs]
+[Full GC 2902K->2351K(19840K), 0.0175299 secs]
+Average time taken by Minor collection= (0.0034979+0.0038376+0.0015164) / 3=
+0.0029506
+Average time taken by Major collection=(0.0266495+0.0175299)/2= 0.0220897
+Application execution time = Application time + Total Garbage collection time
+Throughput= Application time/(Application time + TotalGarbage Collection time) *
+100
+[GC 8027K->4657K(19840K), 0.0038376 secs]
+Memory Reclaimed after minor collection= (8027- 4657) / 8027 *100 = 3370 /
+8027 * 100 = 41.9833 %
+That means 42% (approx.) of memory is reclaimed after minor collection.
+[Full GC 5589K->2792K(19840K), 0.0266495 secs]
+Memory Reclaimed after major collection = (5589- 2792 ) / 5589 *100 = 2797 /
+5589 * 100 = 50.0447 %
+That means 50% (approx.) of memory is reclaimed after major collection.
+
+Chapter 4: Experimentation 37
+Example of output at Xms=-Xmx=20m
+Application time: 0.1165070 seconds
+[GC 8027K->4657K(19840K), 0.0038376 secs]
+Application time: 0.1173113 seconds
+[GC 9342K->4687K(19840K), 0.0015164 secs]
+[GC 10190K->6803K(19840K), 0.0029442 secs]
+Application time: 0.0556660 seconds
+[GC 11499K->6799K(19840K), 0.0008613 secs]
+[Full GC 5589K->2792K(19840K), 0.0266495 secs]
+Application time: 0.0003391 seconds
+[Full GC 2902K->2351K(19840K), 0.0175299 secs]
+[GC 15363K->11974K(19840K), 0.0034979 secs]
+Figure 3.2 Result of output using C program

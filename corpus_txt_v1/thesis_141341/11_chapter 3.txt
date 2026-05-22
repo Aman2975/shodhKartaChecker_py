@@ -1,0 +1,790 @@
+50
+CHAPTER 3
+DESPECKLING AND SEGMENTATION
+3.1 INTRODUCTION
+Today ultrasound medical imaging is a common method for
+diagnosis over the other imaging modalities like PET, MRI and CT due to its
+low cost and availability. Ultrasound imaging is considered to be noninvasive
+among the currently available medical imaging modalities and is practically
+harmless to the human body, portable, accurate, and cost-effective. These
+features have made the ultrasound imaging the most prevalent diagnostic tool.
+Medical ultrasound images are often corrupted by noise during acquisition
+and transmission. However, the main disadvantage of medical
+ultrasonography is the poor quality of images, which are affected by
+multiplicative speckle noise. It tends to degrade the resolution and contrast of
+ultrasound images thus may lead to eliminating some useful and important
+diagnostic information.
+3.2 SPECKLE NOISE
+The radiations scattered from the surface with a roughness of the
+order of a wavelength produce inference patterns called speckle. Hence, the
+reduction of speckle noise is necessary in order to visualize the fine details of
+US scan image. These noises corrupt the image and often lead to incorrect
+diagnosis. Each of these medical imaging devices is affected by different
+types of noise. Speckle is a complex phenomenon which degrades image
+
+51
+quality with a backscattered wave appearance which originates from many
+microscopic diffused reflections that pass through internal organs. The
+speckle makes it more difficult for the observer to discriminate fine detail of
+the images in diagnostic examinations. Thus denoising or reducing this
+speckle noise from a noisy image has become the predominant step in medical
+image processing.
+In recent years, there has been a fair amount of research on wavelet
+thresholding and threshold selection for signal and image denoising because
+wavelet provides an appropriate basis for separating noisy signal from the
+image signal. Two threshold operators used while denoising are soft
+thresholding and hard thresholding. Soft thresholding is more frequently used
+because it reduces the abrupt sharp changes and provides an image whose
+quality is not affected.
+Speckle noise model
+The mathematical expression for the speckle noise model used for
+the ultrasound image is:
+( ) ( ) ( ) (3.1)
+Where g is the observed intensity of the image and f is the noise-free intensity
+and u is the noise. Within homogenous regions, this model offers a good
+approximation. Also, the additive model transforms into the multiplicative
+one by taking the exponentiation that is clear through this example.
+log (g) = log (f u) = log (f) + log (u) (3.2)
+By considering the additive model of a noise as
+g = f + u (3.3)
+
+52
+eg ef u ef.eu (3.4)
+The presence of speckle noise in images tends to reduce the image
+resolution and contrast, thus disgrace the image quality. There are many
+methods that are based on different thresholding techniques for speckle noise
+reduction. The goal of an image de-noising algorithm is to recover the clean
+image from its noisy version by removing noise and retaining as much as
+possible the image information.
+Speckle noise pattern
+Speckle noise is a granular noise that inherently exists and degrades
+the quality of the active radar and SAR images. It arises from random
+variations in the strength of the backscattered waves from objects and is seen
+mostly in RADAR and US imaging. Speckle noise is defined as multiplicative
+noise, having a granular pattern, and it is the inherent property of ultrasound
+image and SAR image.
+A speckle pattern shown in Figure 3.1 is a random intensity pattern
+produced by the mutual interference of a set of wave-fronts. This
+phenomenon has been investigated by scientists since the time of Newton, but
+speckles have come into prominence since the invention of the laser and have
+now found a variety of applications.
+Figure 3.1 Speckle pattern
+
+53
+3.3 SPECKLE REDUCTION
+In carotid artery images, multiplicative speckle noise reduces both
+image contrast and detail resolution, degrades tissue texture, reduces the
+visibility of small low-contrast lesions and makes continuous structures
+appear discontinuous. It is caused by the interference between ultrasound
+waves reflected from microscopic scattering through the tissue. The
+backscattered echoes from random tissue in-homogeneities in ultrasound
+imaging and objects in RADAR imaging undergo constructive and destructive
+interferences resulting in mottled B-scan image. Speckle degrades the quality
+of ultrasound images thereby reducing the ability of a human observer to
+discriminate the fine details for diagnostic examinations. Also reducing the
+image contrast and masking the real boundaries of the tissue leads to decrease
+in the efficiency of further image processing such as edge detection,
+automatic segmentation and registration techniques. Therefore, important
+filtering techniques are needed for reduction of speckle noise. Speckle
+reduction techniques include:
+ Anisotropic filtering
+ Frost filter
+ Lee filter
+ Kuan filter
+ Wavelet based filtering
+ Bayes-shrink filter
+ Wavelet based Speckle Denoising
+ Mean filter
+
+54
+3.3.1 Anisotropic Diffusion Filter
+In anisotropic diffusion, the main motto is to encourage
+smoothening within the region in preference to the smoothening across the
+edges. This filter is based on the Probability density function (PDF) point of
+view and takes advantage of the locality and anisotropy of certain differential
+equations. Among all differential operators, the diffusion class is the most
+widely applied in current image analysis. It is well-known that linear
+homogeneous diffusion may smooth out noise successfully, but is it can also
+blur out significant sharp details of images, e.g. edges. Therefore, anisotropic
+diffusion has attracted much attention from researchers. It is found that
+operators of this class are capable of smoothing images without crossing the
+boundaries between their homogeneous regions. One choice is to use the
+following anisotropic smoothing filter.
+( )
+0, - , - 1
+
+(3.5)
+Here I (x, y, t) represents the image to be filtered, which is now
+considered to be a function of two spatial coordinates x and y, as well as of
+time t. In can be shown, that the above equation involving only first and
+second spatial derivatives of the image I defines the affine geometric heat
+flow, under which the level sets of I undergo affine curve shortening.
+Moreover, such diffusion process has the desirable characteristics of
+preserving edges while exhibiting numerical stability and straightforward
+computation. Note that the time discretization step and the number of
+iterations were used as parameters of the non-linear smoothing, and they were
+adjusted so as to achieve the best possible visual results.
+
+55
+3.3.2 Frost Filter
+The Frost filter is an adaptive radar filter that incorporates the local
+image statistics in the filtering process, assuming a negative exponential
+distribution for the speckle noise. The filter performs a weighted average of
+the cell values in the filter window, with the weights for each cell being
+determined from the local statistics to minimize the mean square error of the
+signal estimate. The filter weight for a cell is a negative exponential function
+of the noise standard deviation and also decrease with distance from the
+center cell. The center cells are weighted more heavily as the variance in the
+filter window increases. The filter, therefore, smoothes more in homogeneous
+areas but provides a signal estimate closer to the observed value of the center
+cell in heterogeneous areas. The Frost filter has no user-defined parameters.
+3.3.3 Lee Filter
+The Lee filter uses a least-squares approach to estimate the true
+signal strength of the center cell in the filter window. The measured value in
+that cell, the local mean brightness of all cells in the window, and a gain
+factor is calculated from the local variance and the noise standard deviation.
+The filter assumes a Gaussian distribution for the noise values and calculates
+the local noise standard deviation for each filter window. The Lee filter
+calculation produces an output value close to the local mean for uniform areas
+and a value close to the original input value in higher contrast regions. More
+smoothing occurs in the more uniform areas while maintaining edges and
+other fine detail. The Lee filter has no user-defined parameters.
+3.3.4 Kuan Filter
+The Kuan Adaptive Noise Smoothing filter uses a minimum mean
+square error calculation to estimate the value of the true signal for the center
+
+56
+cell in the filter window from the local statistics. It is similar in approach to
+the Lee filter but makes simplifying assumptions in the calculations. The
+Adaptive Noise Filter calculates the signal estimate from the local mean and
+variance, and the noise standard deviation assumed to be constant for the
+entire image; it assumes a Gaussian distribution for the speckle noise. Kuan
+filter has no user-defined parameters.
+3.3.5 Wavelet Domain Noise Filter
+Recently there has been significant investigations in medical
+imaging area using the wavelet transform as a tool for improving medical
+images from noisy data. Wavelet denoising attempts to remove the noise
+present in the signal while preserving the signal characteristics, regardless of
+its frequency content. As the DWT corresponds to basis decomposition, it
+provides a non-redundant and unique representation of the signal. Properties
+of the DWT that make it attractive for denoising are:
+ Multiresolution - image details of different sizes are
+analyzed at the appropriate resolution scales.
+ Sparsity - the majority of the wavelet coefficients are small
+in magnitude.
+ Edge detection - large wavelet coefficients coincide with
+image edges.
+ Edge clustering - the edge coefficients within each sub-band
+tend to form spatially connected clusters.
+During two level of decomposition of an image using a scalar
+wavelet, the two-dimensional data is replaced with four blocks. These blocks
+correspond to the sub bands that represent either low pass filtering or high
+pass filtering in each direction. The procedure of wavelet decomposition
+
+57
+consists of consecutive operations on rows and columns of the two
+dimensional data. The wavelet transformation first performs one step of the
+transform on all rows. This process yields a matrix where the left side
+contains down-sampled low pass coefficients of each row, and the right side
+contains the high pass coefficients. Next, one step of decomposition is applied
+to all columns; this results in four types of coefficients, LL LH HL and
+1, 1, 1
+HH . As shown in Figure 3.2, in the top left, LL coefficients are placed that
+1 1
+is used for further decomposition in to LL LH HL and HH .
+2, 2, 2 2
+LL HL
+2 2
+HL
+1
+LH HH
+2 2
+LH HH
+1 1
+Figure 3.2 Image decomposition using 2D DWT
+Universal threshold value is given by
+ (3.6)
+There are two thresholding functions frequently used, i.e., hard
+threshold and soft threshold. Hard threshold is described by the equation,
+( ) (| | ) (3.7)
+where w is a wavelet coefficient and T is the threshold. Soft threshold is
+described by the equation
+( ) ( ( ) ) (| | ) (3.8)
+
+58
+where sgn(x) is the signum function of x. The parameter noise variance is
+given by
+0
+| |
+1 (3.9)
+3.3.6 Bayes-shrink Filter
+The goal of Bayes-shrink method is to minimize the Bayesian risk.
+It uses soft thresholding and is sub-band dependent which means that
+thresholding is done at each band of resolution in the wavelet decomposition.
+Like the Sure Shrink procedure, it is smoothness adaptive.
+Bayes threshold t is defined as,
+B
+(3.10)
+where is the noise variance and is the signal variance without noise.
+3.3.7 Median Filter
+Median filtering is a nonlinear operation often used in image
+processing to reduce "salt and pepper" noise. It simultaneously reduces noise
+and preserves edges. Median filtering is similar to using an averaging filter, in
+that each output pixel is set to an average of the pixel values in the
+neighborhood of the corresponding input pixel. However, with median
+filtering, the value of an output pixel is determined by the median of the
+neighborhood pixels, rather than the mean. The median is much less sensitive
+than the mean to extreme values (called outliers). Median filtering is;
+therefore, better able to remove these outliers without reducing the sharpness
+of the image but all the pixel values are replaced by the median of the
+neighborhood.
+
+59
+3.3.8 Wavelet Bayes method
+Wavelet Bayes method is a linear forward DWT followed by Bayes
+thresholding. The approximation image is Bayes thresholded and inverse
+DWT is taken to get the denoised image.
+3.3.9 Nonlinear Mean Filter
+Conventional speckle suppression methods are based on arithmetic
+mean filter, geometric mean filter and median filtering. These filters can
+reduce speckle, but it does not preserve useful details such as edges of the
+image properly. Although low-pass filtering is a common technique to reduce
+speckle noise, this technique is not applicable for ultrasound images. Since
+low-pass filters often blur the edges and cause loss of details in low contrast
+border regions, it makes the image unsuitable for segmentation. An alternative
+method of filtering speckle using non-linear mean filter is proposed.
+Various filters have been proposed for speckle reduction whereas
+removing the speckle noise may remove useful information in the image such
+as small lesions or artefacts, plaque or calcifications and smoothes out edges.
+Therefore, nonlinear mean filtering an algorithm is proposed to detect the
+speckled pixel using neighbourhood pixel information and replaces only that
+pixel. Any speckled pixel will have a maximum deviation from its closest
+neighbours. Hence, a pixel whose deviation is greater than the mean in the
+3x3 neighbourhood is considered to be the speckled pixel and is replaced by
+the mean. The pseudo code of the proposed method explains the algorithm.
+Considering an image I of size MxN, the threshold value (T) is computed in a
+neighborhood about a pixel point(x,y) in square window of size n x n centered
+at (x,y) as follows:
+
+60
+( )
+ ( )
+( )
+Where n is odd, x= 0 to M-1 and y= 0 to N-1. For all s, t= - (n-1)/2 to (n-1)/2
+If | ( ) ( |
+then I(x,y)= T
+else I(x,y)= I(x,y)
+End
+The proposed method of speckle reduction eliminates only the
+speckled pixels without affecting the good pixels. The performance of the
+proposed method studied for longitudinal sectional images of the carotid
+artery for symptomatic and asymptomatic subjects are shown in Table 3.1 and
+Table 3.2. The denoising is performed as a preprocessing step before
+segmentation of the longitudinal sections of the carotid artery for finding the
+plaque region. To validate the performance of the denoising filter,
+segmentation by two methods namely active contour method and kernel fuzzy
+c-means clustering method were studied. As the plaque portions need not be
+altered in property by the denoising filter, the performance metrics of the
+filter were evaluated and found to better than few conventional filters.
+3.4 ESTIMATION OF STATISTICAL PARAMETERS
+The parameters that are used in the filter performance evaluation
+are:
+ Signal to Noise Ratio (SNR)
+ Root Mean Square Error (RMSE)
+ Peak Signal to Noise Ratio (PSNR)
+
+61
+ Efficient Number of Looks(ENL)
+ Structural similarity index(SSIM)
+SNR
+SNR compares the level of desired signal to the level of
+background noise. Higher is the ratio, lesser will be the obstructive
+background noise. Brighter regions have a stronger signal due to more light,
+resulting in higher overall SNR. SNR in decibel is given by,
+( ) ( )
+where is the variance of the noise-free image and 2 is the variance of
+e
+the error between the original (noisy) and denoised image.
+RMSE
+Mean square error (MSE) is given by
+, ( ) ( )-
+ ( )
+ ( )
+where g is the original (noisy) image, f is the denoised image and N is the size
+of the image. RMSE is an estimator in many ways to quantify the amount by
+which a noisy image differs from noiseless image.
+PSNR
+
+62
+PSNR is the ratio between possible power of a signal and the power
+of corrupting noise that affects the fidelity of its representation. PSNR in
+decibels is easily defined from RMSE as given below
+( ) ( )
+Higher PSNR value provides higher image quality.
+ENL
+ENL is the square of the ratio of Mean of the image to the standard
+deviation of the image
+. / ( )
+Higher the ENL the performance of the filter is good.
+SSIM
+The Structural Similarity (SSIM) index is a novel method for
+measuring the similarity between two images. The SSIM index can be viewed
+as a quality measure of one of the images being compared provided the other
+image is regarded as of perfect quality. The SSIM index value is
+approximately needed to be unity. The filter for which the SSIM value is
+approximately equal to unity, the filter is suggested as good.
+3.4.1 Despeckling Filters Performance
+Many filtering techniques are available to reduce the speckle noise.
+The filter having high PSNR, low MSE, high ENL and SSIM approximately
+equal to unity can reduce the speckle noise effectively. In this chapter,
+performance comparison of the filters such as Wavelet filter, Anisotropic
+
+63
+diffusion, Lee filter, Frost filter, Kuan filter, Median filter , BayesShrink,
+Wavelet Bayes, Hybrid Median, Relaxed Median, Mean, Nonlinear mean
+filters were presented.
+After the filtering process, the performance of the filters is
+evaluated using the statistical parameters by considering the original input
+image with the output image from the filters. A filter is said to be good, when
+the PSNR value is high with low MSE value, high ENL value and with SSIM
+approximately equal to unity.
+3.4.2 Results of Filters
+Experiment is carried out by taking US scan images of carotid
+artery having plaque. The US scanning of the carotid artery can be carried out
+in two views viz., cross-sectional view and longitudinal sectional view. The
+longitudinal sectional view of the carotid artery images is preferred for plaque
+segmentation and plaque analysis. Figure 3.3(a) and Figure 3.3(b) presents the
+longitudinal sectional view of the carotid US images of symptomatic and
+asymptomatic plaque subjects respectively.
+a) Symptomatic subject b) Asymptomatic subject
+Figure 3.3 Longitudinal sectional views of plaque subjects
+
+64
+The acquired images are filtered by the filters under study. In the
+case of Wavelet, Bayes-shrink and Wavelet Bayes methods, thresholding of
+the noisy image is performed before the filtering process. The statistical
+parameters such as PSNR, MSE, ENL and SSIM are calculated for the output
+images of all the filters by comparing with the original input image.
+a b c d
+e f g h
+i j k l
+m n o p
+Figure 3.4 Results of filters for symptomatic subject a) Original image
+b) Wavelet c) Anisotropic Diffusion d) Fourth Order PDEs
+e) Lee f) Frost g) Kuan h) Median i) Bayeshrink j) Wavelet
+Bayes k) CNLM l) Mean m) Wiener n) Relaxed Median o)
+Hybrid Median and p) Nonlinear mean
+
+65
+The resultant filtered images of symptomatic subject obtained from various
+filters are shown in Figure 3.4.
+Table 3.1 Performance of filters for symptomatic subject
+Filter Type PSNR MSE SSIM ENL
+Wavelet 32.11 25.50 1.00 0.67
+Anisotropic Diffusion 46.17 0.00 1.00 0.68
+Fourth Order PDEs 35.10 12.79 1.00 0.70
+Lee 36.25 9.82 1.00 0.71
+Frost 31.34 30.47 1.00 0.73
+Kuan 36.25 9.82 1.00 0.71
+Median 37.13 8.03 1.00 0.69
+Bayes shrink 48.90 0.53 1.00 0.66
+Wavelet Bayes 61.20 0.03 1.00 0.68
+CNLM 46.17 0.00 1.00 0.68
+Mean 26.86 85.39 1.00 0.71
+Wiener 46.17 0.00 1.00 0.68
+Relaxed Median 36.34 9.63 1.00 0.69
+Hybrid Median 22.35 241.25 1.00 0.70
+Nonlinear mean 143.31 0.00 1.00 0.68
+The filtered images from various filters are compared with the
+original images shown in Figure 3.3a. The corresponding statistical
+parameters PSNR, MSE, ENL and SSIM values obtained for the output
+images for symptomatic subject are given in Table 3.1. Similarly the resultant
+filtered images of asymptomatic subject obtained for various filters are shown
+in Figure 3.5.
+
+66
+a b c d
+e f g h
+i j k l
+m n o p
+Figure 3.5 Results of filters for asymptomatic subject a) Original image
+b) Wavelet c) Anisotropic Diffusion d) Fourth Order PDEs
+e) Lee f) Frost g) Kuan h) Median i) Bayes shrink j) Wavelet
+Bayes k) CNLM l) Mean m) Wiener n) Relaxed Median o)
+Hybrid Median and p) Nonlinear mean
+The PSNR, MSE, ENL and SSIM values corresponding to the
+output images for asymptomatic subject are given in Table 3.2. The images do
+not show much difference visually after despeckling, their performance
+metrics show that the proposed nonlinear filter performed better in terms of
+PSNR. Hence the images after filtering do not lose their fine details like
+plaque characteristics that are important during feature extraction and
+classification.
+
+67
+Table 3.2 Performance of filters for asymptomatic subject
+Filter Type PSNR MSE SSIM ENL
+Wavelet 34.18 12.05 1.00 0.67
+Anisotropic Diffusion 44.99 0.00 1.00 0.69
+Fourth Order PDEs 38.11 4.87 1.00 0.71
+Lee 38.99 3.98 1.00 0.72
+Frost 33.34 14.62 1.00 0.75
+Kuan 38.99 3.98 1.00 0.72
+Median 40.22 3.00 1.00 0.70
+Bayes shrink 50.11 0.31 1.00 0.66
+Wavelet Bayes 62.20 0.02 1.00 0.68
+CNLM 44.99 0.00 1.00 0.69
+Mean 30.37 28.95 1.00 0.71
+Wiener 44.99 0.00 1.00 0.69
+Relaxed Median 39.70 3.38 1.00 0.70
+Hybrid Median 22.27 186.87 1.00 0.70
+Nonlinear mean 89.69 0.00 1.00 0.69
+From Table 3.1 and Table 3.2 it was found that the nonlinear mean
+filter perform better compared with the existing filters with maximum PSNR
+of 143 and minimum PSNR of 89.69 with minimum MSE and it is validated
+by the segmentation methods.
+3.5 CAROTID PLAQUE SEGMENTATION
+Segmentation is partitioning an image into meaningful objects by
+defining boundaries between features in an image based on some constraint.
+More specifically, the segmentation problem is defined as sufficiently
+partitioning an image into non-overlapping regions. Let F denote the set of all
+pixels and P be the homogeneity predicate defined on groups of connected
+
+68
+pixels. Then, segmentation is partitioning of the set F into a distinct set of
+connected subsets or regions (S , S , S ) such that:
+1 2 n
+ with (3.16)
+Homogeneity predicates are based on image intensity, color,
+texture, etc. Medical images are characterized by faded features utilizing a
+narrow distribution of gray levels.
+Image segmentation plays the crucial role in many medical image
+processing applications. With the increase in size and number of images,
+the use of computers in processing medical images and analyzes has
+become necessary. In biomedical imaging, segmentation algorithms play
+a vital role in applications such as the tissue volumes quantification,
+study of anatomical structure, diagnosis and computer-integrated
+surgery. Outlining or segmenting organs, and specifically the carotid
+artery or plaque is an important task in the treatment of the subject under
+investigation. However, manual outlining is tedious, time-consuming
+and suffers from intra- and inter-observer variability. New techniques
+are, therefore, needed for accomplishing the above tasks.
+3.6 IDENTIFICATION OF REGION OF INTEREST
+Segmentation is a subject of on-going investigation, and
+conclusively it cannot be stated that the problem has been solved. For the goal
+of detecting the plaque borders in the carotid artery, it is necessary to obtain
+complete segmentation of the image. From the segmented image, the plaque
+portion is discriminated from the vessel wall and blood lumen area using the
+plaque borders.
+In this section, plaque segmentation from ultrasound images of the
+carotid artery is focused by utilizing active contours and kernel fuzzy c-means
+
+69
+clustering methods. Though image segmentation has an important role in the
+field of pattern identification the foremost goal is to partition image under
+study into homogeneous regions with respect to one or more features. A
+popular approach to untested pattern recognition is clustering. The fuzzy c-
+means algorithm has been utilized in disciplines such as medical imaging,
+pattern recognition, bioinformatics, and data mining.
+Active contours are extensively used for image segmentation. A
+number of alternative approaches such as, geometric deformable models,
+geometric active contours, discrete dynamic contour and level sets have been
+proposed. When the exact shape of an object is unknown or is impossible to
+parameterize it, techniques that can evolve the target solution or adapt their
+result to the image are used.
+3.6.1 Active Contour method
+Active contour also called snake is a framework for delineating on
+object outline from possibly noisy 2D image. Active shape models encompass
+a variety of forms, principally snakes, deformable templates, and dynamic
+contours. Snake is a mechanism for bringing a certain degree of prior
+knowledge on low-level image interpretation. Rather than expecting desirable
+properties such as continuity and smoothness to emerge from image data,
+those properties are imposed from the start. Specifically, an elastic model of a
+continuous, flexible curve is imposed upon and matched to the image. By
+varying elastic parameters, the strength of prior assumptions can be
+controlled. Prior modeling can be made more specific by constructing
+assemblies of flexible curves in which a set of parameters controls kinematic
+variables, for instance, the sizes of various subparts and the angles of hinges
+that join them. Such a model is known as a deformable template and is a
+powerful mechanism for locating structures in the image. This framework
+
+70
+attempts to minimize an energy associated to the current contour as a sum of
+the internal and external energy.
+At the object boundary position, the external energy of the
+snake is supposed to be minimal. A straightforward approach is to give
+low values when the gradient around the contour position attains its
+peak value. When the shape of the snake is relevant to the shape of the
+object considerably, the internal energy is minimal. The straightforward
+approach grants high energy to elongated contours and to bended
+curvature contours, considering the shape as regular and smooth as
+possible. A snake that is initialized near the target gets refined
+iteratively and gets attracted towards the salient contour.
+ ( ( )) ( )
+ ( ( ( )) ( ( )) ( ( ))) ( )
+where, represents the internal energy of the spline due to bending,
+denotes the image forces acting on spline, serves as external
+constraint forces introduced by the user. The combination of and
+can be represented as that denote the external energy acting on the
+spline.
+( ( )| ( )| ( )| | )
+( )
+( ) ( ) ( ) ( ) 
+( )
+
+71
+The first-order term and the second-order term makes the
+snake act similar to a membrane and thin plate respectively. Larger
+values of (s) will increase the internal energy of the snake, whereas
+smaller values of (s) will make the internal energy function insensitive
+to the amount of stretch. Similarly, larger values of (s) will increase the
+internal energy of the snake. Meanwhile smaller values of (s) will
+make the function insensitive to curves in the snake. One difficulty with
+the snake segmentation algorithm is its sensitivity to noise due to its
+local neighborhood action. Also, the snake algorithm can end up in an
+oscillatory position where the contour simply jumps between two
+equally attractive energy minima. One solution in resolving this
+difficulty is by increasing the size of the snake neighborhood.
+3.6.2 Fuzzy C-Means Clustering
+Segmentation of ultrasound image data using fuzzy technique
+involves realizing the conventional fuzzy C-Means (FCM) algorithm by
+modifying its objective function using kernel-induced distance metric
+and spatial penalty on the membership functions. Initially, the original
+Euclidean distance in the conventional FCM is replaced by kernel-
+induced distance, and the corresponding algorithm is derived called the
+KFCM algorithm. KFCM is shown to be more robust than FCM. Later a
+spatial penalty is added to the objective function to compensate for the
+intensity inhomogeneities of the ultrasound image. It also allows the
+labeling of a pixel to be influenced by its neighbors in the US image.
+The term acts as a regularizer and has a coefficient ranging from zero to
+one.
+
+72
+3.6.2.1 FCM Clustering Algorithm
+Given a data
+* + ( )
+the original FCM algorithm partitions the data X into c fuzzy subsets by
+minimizing the following objective function given in Equation (3.22).
+c n 2
+J U,V um x v (3.22)
+m ik i i
+i 1 k 1
+where c is the number of clusters and n is the number of data points,
+is the member of in class i, satisfying m is the quantity
+controlling clustering fuzziness and v is set of control cluster centers or
+prototypes .
+The function is minimized by the famous alternate iterative
+algorithm. The original FCM uses the squared norm to measure
+inner product with appropriate kernel function; it can only be
+effective in clustering spherical clusters. Many algorithms resulted
+from the FCM to cluster more general dataset. Those algorithms are
+realized by replacing the squared norm in Equation 3.22, with other
+similarity trials.
+To restore the original Euclidean norm metric used in FCM,
+kernel-based fuzzy c-means algorithm adopts a kernel-induced metric in
+the data space. One can perform a nonlinear mapping to a high
+dimensional feature space by replacing the inner product with an
+appropriate 'kernel' function, without increasing the number of
+parameters.
+
+73
+3.6.2.2 Kernel fuzzy C-Means Clustering
+Define a nonlinear map ( ) , where represents
+the data space, and F denotes the transformed feature space with higher even
+infinite dimensions. KFCM minimized the following objective function:
+( ) ( ) ( ) ( )
+where
+ ( ) ( ) * ( ) ( ) ( )+ ( )
+where ( ) ( ) ( ) is an inner product of the kernel function. If
+the Gaussian function is adopted as a kernel function,
+
+( ) ( ) ( )
+and then ( ) according to Equation (3.24), Equation (3.23) can be
+rewritten as
+( ) ( ( )) ( )
+Minimizing Equation (3.27) under the constraint of we have
+( ( ))( )
+( )
+ ( ( ( )))( )
+ ( )
+( )
+ ( )
+
+74
+Now the Gaussian kernel function is utilized for straightforwardness. If
+additional kernel functions are used, there will be corresponding
+modifications in equations (3.27) and (3.28). In fact, as kernel-induced new
+metric in the data space equation (3.24) can be analyzed, this is defined as the
+following:
+ (x) (y) 2(1 k(x,y)) (3.29)
+It can also be proven that k(x,y) defined in equation 3.25 is a
+metric in the original space and takes as the Gaussian kernel function.
+According to Equation (3.28), the data point is capable with an additional
+weight, ( ) which measures the similarity between and When
+is an outlier i.e., is far from the other data points, then ( ) will
+be very small. Hence, the weighted sum of data points shall be stronger. The
+KFCM algorithm is as follows:
+Step 1: Select initial class prototype * +
+Step 2: Update all memberships with Equation (3.27)
+Step 3: Obtain the cluster prototypes in the forms of weighted average with
+Equation (3.28)
+Step 4: Repeat step 2-3 till termination. The termination criterion is
+
+where is the Euclidean norm. Here V is the vector of cluster centers &
+is a small number that can be set by user (here ). The despeckled
+image pixels are grouped into clusters using KFCM. The entire image is
+partitioned in to clusters based on similarity criteria of pixels. Increasing the
+number of clusters resulted in over-segmentation whereas reducing the cluster
+number resulted in improper segmentation of the images under study.
+
+75
+3.7 CUBIC SPLINE INTERPOLATION
+Cubic spline interpolation is a technique to interpolate between
+known data points. The interpolation method combines the non-overshooting
+behavior of linear interpolation with the smooth curve characteristics of spline
+interpolation. In cubic spline interpolation, the curve is relatively smooth and
+never overshoots the intermediate values. The interpolated values can be
+calculated directly without solving a system of equations. The actual
+parameters for each of the cubic spline equations can still be calculated and
+permits analytical integration of the data.
+The cubic spline interpolation is an efficient method for marking the
+carotid plaque borders. This method provides better visualization of the
+morphology of the lesion in the arterial wall with realistic acoustic intensity
+distribution. In particular, the longitudinal half cut view of the arterial
+structure demonstrated excellent continuity between original images with
+respect to both geometry and acoustic intensity.
+By marking few points on the borders of the plaque in the US images
+segmented using KFCM method, the plaque boundary is drawn by spline
+interpolation. The binary mask for plaque region is generated using the spline
+boundary to segment out only the plaque for further analysis.
+3.8 RESULTS AND DISCUSSION
+The presence of echogenic (fibrous and calcified tissue) and anechoic
+(blood, lipids) materials within the plaque region determines the appearance and
+spatial distribution of gray levels in ultrasound images. They can be quantified
+using image echogenicity and texture analysis, respectively. In order to study the
+distribution of gray levels in symptomatic and asymptomatic plaque images, the
+ROI is identified and separately analyzed using KFCM clustering and
+
+76
+segmentation is validated by active contour method. For segmentation, the original
+ultrasonic image was partitioned into sub-images by KFCM clustering.
+The segmented images in Figure 3.6 shows the active contour
+based, and KFCM based segmentation results of the longitudinal section of
+the symptomatic subject respectively that is given in Figure 3.3a. The results
+of KFCM for symptomatic plaque subject shown in Figure 3.6 shows that the
+extension of the plaque portion is clearly visible in the lumen area thereby
+narrowing blood flow in the artery. The segmented images in Figure 3.7
+shows the active contour based, and KFCM based segmentation results of the
+longitudinal section of asymptomatic subject that is given in Figure 3.3b.
+a) Active contour of plaque b) Heterogeneity of plaque under 4
+clusters
+c) Heterogeneity of plaque under 8 clusters
+Figure 3.6 KFCM Segmentation results of symptomatic subject
+
+77
+a) Active contour output b) Homogeneity of plaque under 4
+clusters
+c) Homogeneity of plaque under 8 clusters
+Figure 3.7 KFCM Segmentation results of asymptomatic subject
+The experimental results clearly depicted that the plaque segmentation
+in the far wall of the carotid artery is better in KFCM based method than the
+active contour based method of segmentation. It is also clear that the KFCM
+based segmentation of the artery shows breaks in the intima layer due to the
+presence of plaque materials that leads to atherosclerosis. The symptomatic
+plaque shows heterogeneous property whereas the asymptomatic plaque
+shows homogeneous property. It is observed that increasing the number of
+clusters results in over-segmentation and reduced number of clusters leads to
+
+78
+poor segmentation. Therefore, KFCM clustering of gray levels is used with 4
+clusters and 8 clusters.
+The results of KFCM for asymptomatic plaque subject shown in Figure
+3.7 clearly indicates that the plaque can be easily identified and marked using
+cubic spline interpolation as shown in Figure 3.8 by an expert for further
+analysis. For extracting out the ROI from the longitudinal image, borders of
+the plaque are marked with few points and connected using spline method.
+a) Plaque (ROI) marked b) Binary mask for ROI
+c) Extracted out ROI d) ROI for analysis
+Figure 3.8 ROI extractions in symptomatic subject
+
+79
+Binary mask corresponding to the points marked using cubic spline
+interpolation is generated and used in cropping the ROI from the denoised
+plaque images for further plaque region analysis, feature extraction and
+classification. Figure 3.8(a) and Figure 3.9(a) shows the marked plaque using
+cubic spline interpolation method for symptomatic and asymptomatic cases
+respectively. For plaque feature extraction, only the plaque portions have to
+be cropped out from the denoised image with the guidance of the
+segmentation algorithms. The binary mask generated for the marked plaque,
+the extracted ROI for symptomatic subject are shown in the Figures 3.8(b)
+and 3.8(c) respectively. The ROI analysis is carried out using the image
+shown in Figure 3.8(d).
+a) Plaque (ROI) marked b) Binary mask for ROI
+c) Extracted out ROI d) ROI for analysis
+Figure 3.9 ROI extractions in asymptomatic subject
+
+80
+Similarly, the binary mask generated for the marked plaque, the
+extracted ROI for symptomatic subject are shown in the Figures 3.8(b) and
+3.8(c) respectively. The ROI analysis is carried out using the image shown in
+Figure 3.8(d).
+The plaque echogenicity and homogeneity properties were studied by KFCM
+clustering of gray levels in the ROI using 4 clusters and 8 clusters. The
+resultant image is analyzed using different layers of segmented output for
+symptomatic and asymptomatic subjects. KFCM with 8 clusters resulted in
+images shown in Figure 3.10 for symptomatic and asymptomatic subjects.
+a) Symptomatic plaque b) Asymptomatic plaque
+Figure 3.10 Image showing plaque property using 8 clusters
+The images clearly show the inner layers where the symptomatic
+plaque is heterogeneous and the asymptomatic plaque is homogeneous. In
+other words, region inside the asymptomatic plaque is more uniform than
+symptomatic plaque. From the Figure 3.11, the results of KFCM
+segmentation with 4 clusters can be seen. It also exhibited the heterogeneous
+property of symptomatic plaque that is vulnerable.
+
+81
+a) Symptomatic plaque b) Asymptomatic plaque
+Figure 3.11 Image showing plaque property using 4 clusters
+a) Symptomatic plaque b) Asymptomatic plaque
+Figure 3.12 Image showing outer layer of plaques
+The different layers of the results of KFCM are analyzed to validate the
+identification. The images shown in Figure 3.12 and Figure 3.13 depict the outer
+and inner layers of plaque where the heterogeneity is clearly visible. The
+symptomatic plaque that is heterogeneous in intensity distribution in the inner
+region is exhibited by the small white circles whereas for asymptomatic case, the
+inner region do not show discontinuities in the intensity distribution.
+
+82
+a) Symptomatic plaque b) Asymptomatic plaque
+Figure 3.13 Image showing inner layers of plaques
+a) Symptomatic Subject b) Asymptomatic Subject
+Figure 3.14 Segmented plaques by active contour method
+The results of KFCM clustering are compared with the contour method
+used to fit the borders of homogeneous regions. The regions clearly depicted
+the uniformity in the ROI of asymptomatic subject and non-uniformity in the
+ROI of the symptomatic subject and given in Figure 3.14. From the
+segmented results, the plaque property can be visually observed for any size
+of the plaque. The multiresolution analysis of plaque is further carried out by
+statistical feature extraction.
+3.9 CONCLUSION
+The presence of random speckle noise caused by the interference of
+reflected ultrasound wave makes computer-aided image processing and
+interpretation a difficult task. Images are filtered by various filters like
+
+83
+Wavelet, Lee, Kuan, Frost, Median, Bayes shrink, Wavelet Bayes, and
+Nonlinear mean filter. The results are formulated in terms of statistical
+parameters like PSNR, MSE, ENL and SSIM. It was observed from the
+experimental results that the proposed nonlinear mean filter performed better
+in removing speckle noise without affecting the fine details and is validated
+by the segmentation algorithm. The KFCM algorithm is used for segmenting
+the carotid artery plaque region. The results confirmed that the combination
+of proposed nonlinear mean filtering and KFCM based segmentation can
+segment the plaque region from the lumen area in the longitudinal sections of
+the carotid artery. The algorithm helps the expert to mark the plaque borders
+for further analysis. The method has the advantage of automation with a
+reduced number of iterations. The results are validated using active contour
+based methods, and the ROI is separated out using spline interpolation
+method. KFCM is applied on symptomatic and asymptomatic plaque regions
+for ROI analysis. The results clearly depicted the properties of symptomatic
+and asymptomatic plaque and can be used as an added feature for
+classification.

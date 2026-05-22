@@ -1,0 +1,2362 @@
+49
+CHAPTER 3
+KINEMATIC ANALYSIS AND TRAJECTORY
+GENERATION
+A detailed modelling, analysis and trajectory generation
+methodology formulated in this investigation are presented in this chapter. In
+addition, the theoretical formulations involved in the computation of various
+joint space and Cartesian space parameters for trajectory generation of
+DMDM manipulator are also discussed. The work space analysis and
+methodology formulated for calculating the cloud points of the work space of
+DMDM manipulator is presented.
+3.1 BRIEF DESCRIPTION OF UGV AND DMDM
+MANIPULATOR
+The mine detection unmanned vehicle is controlled from a base
+station through wireless local area network (WLAN) up to a distance of five
+kilometres. A manned tracked vehicle is converted in to an UGV by
+incorporating drive-by-wire and wireless communication systems. This
+enables the UGV to carryout mine the detection mission in unmanned mode.
+This UGV also comprises of remotely controllable manipulator arms fitted on
+to the vehicle to carry the Ground Penetrating Radar (GPR) which detects the
+buried land mines under the ground. The vehicle has to detect the mine and
+mark the mine location and pave way for the other vehicles and troops to
+proceed further. A Dual arm Mine Detection Mobile (DMDM) manipulator
+configuration for uneven and undulated terrain application carries the ground
+
+50
+penetrating radar (GPR) as shown in Figure 3.1. Precise control is required to
+deploy the arm for hazardous mission from folded condition and to maintain
+the constant gap between the ground and sensor after deployment.
+(a)
+(b)
+Figure 3.1 (a) Base vehicle controlling the (b) UGV with DMDM
+manipulator and GPR
+
+51
+Single arm has five joints namely turret (revolute R), back arm (R),
+fore arm (R), linear joint (L) and roll joint (R). Two such serial arms are
+combined at the endeffector to carry the GPR for mine detection purpose.
+This configuration is termed as DMDM manipulator and fitted on to the UGV
+as in Figure 3.1(b).
+Figure 3.2 Folded condition of DMDM manipulator
+Figure 3.3 Deployed condition of DMDM manipulator
+
+52
+Figure 3.4 Side scanning in straight line trajectory
+The mine detection sensor Ground penetrating Radar (GPR) is
+utilized for mine detection purpose. The DMDM arm has to be deployed from
+folded condition as in Figure 3.2 to mission position for mine detection role as
+in Figure 3.3. The position of the each link can be continuously monitored by
+the respective encoder in each joint and these will facilitate to control the
+corresponding actuator accurately. The mine detection system has to be
+arranged in such a way to form a rectangular matrix of array to cover the
+whole width of the vehicle. The rectangular array sensor is held by DMDM
+manipulator as shown in Figure 3.3. This research work discusses on
+unmanned ground vehicle carrying manipulator robotic arm, to be used for the
+landmine detection tasks on an uneven and undulated terrain. A detailed
+kinematic and dynamic analysis, trajectory planning and control of custom
+designed DMDM manipulator for mobile application are presented in this
+chapter.
+It exhaustively elaborates on kinematic, dynamic analysis with
+MATLAB modelling and simulation, trajectory planning and control. This
+focuses on algorithms to control the unmanned mobile manipulator for
+position control during deployment, folding and side scanning operations.
+
+53
+Once the mine is detected the GPR has to scan on both sides of the
+UGV by maintaining a straight line trajectory parallel to the width of the
+UGV as in Figure 3.4. An exhaustive formulation of kinematic analysis based
+NIM algorithm with MATLAB modelling and simulation, for required
+trajectory generation is presented in forth coming sections..
+3.2 KINEMATIC MODELLING AND ANALYSIS
+The methods of modelling and controlling manipulators are based
+upon kinematics that describes the manipulator movement without
+considering the kinetic forces and torques that support motion. In forward
+kinematics (FK), the position and orientation of an end-effector are
+determined for a given set of joint variables, which is used to mathematically
+model the kinematic structure of manipulators. In inverse kinematics (IK),
+joint variables are found in a given end-effector position and orientation
+which is used for motion control. The inverse kinematics problem is, by far,
+the more complex and challenging aspect of modelling and control.
+Several methods have been devised for the purpose of solving IK
+problems in robotics. Due to the intractability of closed-form analytical IK
+solutions for redundant manipulation, most of these methods are numerical.
+These methods include machine learning, artificial intelligence, cyclic
+coordinate descent, resolved rate control and several Jacobian-based methods
+such as Jacobian transpose, Jacobian pseudo-inverse, and damped least
+squares variants of the generalized pseudo-inverse solution.
+This analysis focuses primarily on the Jacobian-based methods of
+IK solutions for manipulator motion control. It presents the Denavit-
+Hartenberg conventions used to model the kinematic structure of manipulator
+morphologies, the mathematical derivation of the manipulator Jacobian
+matrix that is used to relate joint space motion to task space motion, various
+
+54
+numerical and geometry methods used trajectory generation is discussed
+exhaustively.
+3.3 NUMERICALLY ITERATIVE METHOD (NIM) ALGORITHM
+3.3.1 Manipulator Kinematic Modelling
+Kinematic chains are multi-body systems containing several rigid
+objects, called links, which are connected by joints. These joints can be
+simple revolute or prismatic joints, or they can be more complex and
+articulate, such as a spherical or ball-and-socket joint. Kinematic chains can
+be classified under three different topologies: serial chains, branched chain,
+and parallel chain linkages. The single arm manipulator considered here
+belongs to the serial chain class. Each joint in a serial chain connects only two
+links, such that an n-joint serial chain has links. The motion of serial
+chain linkages is typically described by the motion of special points, called
+n + 1
+end-effectors, which are assigned target positions. The control of serial chain
+linkage motion to satisfy these target positions is heavily dependent upon the
+kinematic structures of the links and joints that connect the base of the chain
+to the end-effector. As such, the mathematical modelling of the serial chain s
+kinematic structure and formulation of the Jacobian matrix describing end-
+effector velocities in terms of joint-space velocities are critical steps in the
+development of numerical motion control schemes.
+3.3.2 Kinematic Structure Representation
+Kinematic modelling for serial manipulation is done using forward
+kinematics, where the position and orientation of an end-effector are
+determined by a given set of joint variables and a geometric description of the
+linkage structure. This geometric description is formulated using an analytical
+approach, where the rigid bodies in the linkage are modelled as
+
+55
+transformations between two Cartesian coordinate frames. The right-handed
+coordinate system is the default Cartesian coordinate system in robotics
+comprises of an origin, a point in space represented by the coordinate vector,
+and a set of three orthogonal vectors representing the X, Y, and Z axes as in
+Figure 3.5 (a). In manipulator models, these coordinate frames usually
+coincide with the motion axis of a joint. The positive rotation is counter
+clockwise about the axis of rotation
+The coordinate transformation gives the position and orientation of
+a frame B with respect to a frame A as shown in Figure 3.5 (b).
+(a)
+(b)
+Figure 3.5 (a) Right-handed coordinate system (b) Spatial coordinate
+transform between two frames
+
+56
+A 3D transformation between two coordinate frames can be
+represented mathematically by a homogenous transformation matrix ,
+given by
+4 4 (cid:1846)
+(cid:1844) (cid:1842)
+(cid:1846) (cid:3404) (cid:4674) (cid:4675)
+0 1
+where is a rotation matrix, is the zero matrix, and is a
+translation vector. The translation vector represents the magnitudes of
+(cid:1844) 3 3 0 1 3 (cid:1842)
+displacements along the X, Y, and Z axes.
+3 1 (cid:1842)
+(cid:1842)(cid:3051)
+(cid:1842) =
+(cid:4686)(cid:1842)(cid:3052)
+(cid:4687)
+(cid:1842)(cid:3053)
+For a coordinate transformation that only involves translations, the
+homogenous transformation can be written as
+(cid:1835) (cid:1842)
+(cid:1846)(cid:1870)(cid:1853)(cid:1866)(cid:1871) (cid:3404) (cid:4674) (cid:4675)
+0 1
+where I is a identity matrix. The rotation matrix can represent a
+simple angular displacement about a single coordinate frame axis, given by,
+3 3 (cid:1844)
+1 0 0 cos(cid:2038) 0 sin(cid:2038) cos(cid:2016) (cid:3398)sin(cid:2016) 0
+(cid:1844)(cid:3051)(cid:481)(cid:3080) = (cid:3429)0 cos(cid:2009) (cid:3398)sin(cid:2009)(cid:3433)(cid:481)(cid:1844)(cid:3052)(cid:481)(cid:3109) = (cid:3429) 0 1 0 (cid:3433)(cid:481)(cid:1844)(cid:3053)(cid:481)(cid:3087) = (cid:3429)sin(cid:2016) cos(cid:2016) 0(cid:3433)
+0 sin(cid:2009) cos(cid:2009) (cid:3398)sin(cid:2038) 0 cos(cid:2038) 0 0 1
+or it can represent an arbitrary rotation composed of several angular
+displacements about any or all of the axes. When a coordinate transformation
+is comprised only of a rotation, the homogenous transformation matrix can be
+written as
+(cid:1844) 0
+(cid:1844)(cid:1867)(cid:1872) (cid:3404) (cid:4674) (cid:4675)
+0 1
+
+57
+3.3.3 Denavit Hartenberg Modelling
+-
+The homogenous transformation matrix for a given coordinate
+transformation can be constructed by any number of independent rotations
+and translations. In order to standardize the representation of coordinate
+transforms and limit the complexity involved in specifying and interpreting
+kinematic structures, Denavit and Hartenberg devised the DH parameter
+convention. This convention allows as given in Equation 3.1, the specification
+of a forward coordinate transformation using only four parameters , , ,
+and , generally named the joint angle, link length, joint offset, and link
+(cid:2016)(cid:3036) (cid:1853)(cid:3036) (cid:1856)(cid:3036)
+twist, respectively, where subscript denotes the associated link and joint.
+(cid:2009)(cid:3036)
+(cid:1861)
+The joint angle from the axis to the axis about the
+axis
+(cid:2016)(cid:3036) = (cid:1876)(cid:3036)(cid:2879)(cid:2869) (cid:1876)(cid:3036)
+(cid:1878)(cid:3036)(cid:2879)(cid:2869)
+The distance from the origin of the coordinate
+(cid:3047)(cid:3035)
+frame to the intersection of the axis with the axis
+(cid:1853)(cid:3036) = ((cid:1861) (cid:3398) 1)
+along the axis
+(cid:1878)(cid:3036)(cid:2879)(cid:2869) (cid:1876)(cid:3036)
+(cid:1878)(cid:3036)(cid:2879)(cid:2869)
+The offset distance from the intersection of the axis with
+the axis to the origin of the frame along the axis
+(cid:1856)(cid:3036) = (cid:1878)(cid:3036)(cid:2879)(cid:2869)
+(cid:3047)(cid:3035)
+(cid:1876)(cid:3036) (cid:1861) (cid:1876)(cid:3036)
+The offset angle from the axis to the axis about the
+axis
+(cid:2009)(cid:3036) = (cid:1878)(cid:3036)(cid:2879)(cid:2869) (cid:1878)(cid:3036) (cid:1876)(cid:3036)
+(cid:3036)(cid:2879)(cid:2869)
+(cid:3)(cid:1827)(cid:3036) (cid:3404) (cid:1844)(cid:1867)(cid:1872)(cid:3053)(cid:3284)(cid:481)(cid:3087)(cid:3284) (cid:3)(cid:1846)(cid:1870)(cid:1853)(cid:1866)(cid:1871)(cid:3053)(cid:3284)(cid:481)(cid:3031)(cid:3284) (cid:3)(cid:1846)(cid:1870)(cid:1853)(cid:1866)(cid:1871)(cid:3051)(cid:3284)(cid:481)(cid:3028)(cid:3284) (cid:3)(cid:1844)(cid:1867)(cid:1872)(cid:3051)(cid:3284)(cid:481)(cid:3080)(cid:3284)
+cos(cid:2016)(cid:3036) (cid:3398)sin(cid:2016)(cid:3036) 0 0 1 0 0 0 1 0 0 (cid:1853)(cid:3036) 1 0 0 0
+sin(cid:2016)(cid:3036) cos(cid:2016)(cid:3036) 0 0 0 1 0 0 0 1 0 0 0 cos(cid:2009)(cid:3036) (cid:3398)sin(cid:2009)(cid:3036) 0
+= (cid:3430) (cid:3434)(cid:3430) (cid:3434)(cid:3430) (cid:3434)(cid:3430) (cid:3434)
+0 0 1 0 0 0 1 (cid:1856)(cid:3036) 0 0 1 0 0 sin(cid:2009)(cid:3036) cos(cid:2009)(cid:3036) 0
+0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1
+(3.1)
+cos(cid:2016)(cid:3036) (cid:3398)cos(cid:2009)(cid:3036) sin(cid:2016)(cid:3036) sin(cid:2009)(cid:3036) sin(cid:2016)(cid:3036) (cid:1853)(cid:3036) cos(cid:2016)(cid:3036)
+sin(cid:2016)(cid:3036) cos(cid:2009)(cid:3036) cos(cid:2016)(cid:3036) (cid:3398)sin(cid:2009)(cid:3036) cos(cid:2016)(cid:3036) (cid:1853)(cid:3036)sin(cid:2016)(cid:3036)
+(cid:3404) (cid:3430) (cid:3434)
+0 sin(cid:2009)(cid:3036) cos(cid:2009)(cid:3036) (cid:1856)(cid:3036)
+0 0 0 1
+
+58
+The robot links has been assigned names for easy identification as
+tabulated in Table 3.1. and D-H parametersand coordinate frames are given
+in Table 3.2, 3.3 and Figure 3.6 with link parameters on right and left arm of
+DMDM manipulator.
+Table 3.1 Link Names and Joint types
+Joint Name Joint Type
+0 Base -
+1 Turret Revolute
+2 Back arm Revolute
+3 Fore Arm Revolute
+4 Fore Arm Prismatic
+5 Wrist Revolute
+Figure 3.6 Coordinate frames of the dual arm Joints without hinge joint
+Figure 3.6 shows the co-ordinate frames of DMDM manipulator
+without the hinge joint.
+
+59
+Table 3.2 D-H table for Right Arm
+Range in Degrees
+Joint (* in mm)
+(cid:2752)(cid:1809)( ) (cid:1804)(cid:1809)((cid:1813)(cid:1813)) (cid:1801)(cid:1809)((cid:1813)(cid:1813)) (cid:2745)(cid:1809)( )
+1 192.9 0 -90 (cid:1817) -(cid:1813)40(cid:1809)(cid:1814) (cid:1817) 4(cid:1813)0(cid:1801) (cid:1824)
+2 90+ q(cid:2869) 0 1123 0 -175 0
+3 q(cid:2870) -142 0 -90 -250 15
+4
+q
+0(cid:2871) 0 0 -200 200*
+5 11 1 3 7 3 0 + .5 q(cid:2872) -529 90 -40 40
+90+ q(cid:2873)
+Table 3.3 D-H table for Left Arm
+Range in Degrees
+Joint (* in mm)
+(cid:2752)(cid:1809)( ) (cid:1804)(cid:1809)((cid:1813)(cid:1813)) (cid:1801)(cid:1809)((cid:1813)(cid:1813)) (cid:2745)(cid:1809)( )
+1 192.9 0 -90 (cid:1817) -(cid:1813)40(cid:1809)(cid:1814) (cid:1817) 4(cid:1813)0(cid:1801) (cid:1824)
+2 90+ q(cid:2869) 0 1123 0 -175 0
+3 q(cid:2870) -142 0 -90 -250 15
+4
+q
+0(cid:2871) 0 0 -200 200*
+5 11 1 3 7 3 0 + .5 q(cid:2872) -529 90 -40 40
+90+ q(cid:2873)
+3.3.4 Kinematic Equations for Manipulators
+Once the DH transformations of a manipulator s links have been
+defined, calculating the forward kinematics to find the position of the end-
+effector is a matter of sequentially right-multiplying the transformation
+matrices of its links as given in Equation 3.2.
+
+60
+(3.2)
+(cid:2868) (cid:2868) (cid:2869) (cid:3036)(cid:2879)(cid:2869)
+(cid:3)(cid:1846)(cid:3036) (cid:3404) (cid:3)(cid:1827)(cid:2869) (cid:3)(cid:1827)(cid:2870)(cid:1710) (cid:3)(cid:1827)(cid:3036)
+(cid:3036)
+(cid:3037)(cid:2879)(cid:2869)
+(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3)(cid:3404) (cid:3537) (cid:3)(cid:1827)(cid:3037)
+(cid:3037)(cid:2880)(cid:2869)
+For
+(cid:1861) = 1,2,(cid:1710)(cid:481)(cid:1866)
+3.4 MANIPULATOR CONTROL: INVERSE KINEMATICS
+Analytical methods or closed form solutions exist only for very
+simple robotic manipulators with few degrees of freedom (DoF). The number
+of non-linear equations increases with the DoFs. However the solutions can
+be found by direct resolution of the non-linear equations. These methods are
+fast and accurate hence advantageous for real-time applications. In order to
+overcome the problems due to the hyper redundancy nature of the DMDM
+manipulator more sophisticated methods were approached.
+3.4.1 Numerical Iterative Methods
+Evangelos Papadopoulos (2000) framed the kinematics of a two
+link mobile manipulator by eliminating the tracking error. To solve the
+inverse kinematics problem for DMDM manipulator motion control, an
+iterative numerical algorithm is framed. This algorithm solves the inverse
+kinematics problem by using a sequence of steps leading to incrementally
+better solution for the joint values. The goal is to minimize the error ,
+between the current and desired pose (position and orientation) of the end
+(cid:4666)(cid:959)(cid:1857))
+effector. Iterative methods of inverse kinematics are based upon the well-
+established Jacobian technique. Here the amount of incremental change in
+joint angle in each iteration and jacobian is defined by the relation as
+given in Equation 3.3,
+(cid:959)(cid:1869) (cid:1836)
+(3.3)
+(cid:2879)(cid:2869)
+(cid:959)(cid:1869) (cid:3404) (cid:1836) (cid:959)(cid:1857)
+
+61
+3.4.2 Computational Algorithm for Joint Parameters of DMDM
+Manipulator
+The steps involved in the computational algorithm are as follows:
+1. To set the maximum no. of iterations , error tolerance
+value and initialize the iteration count
+(cid:1785)(cid:1813)(cid:1801)(cid:1824)
+(cid:1820)(cid:1815)(cid:1812) (cid:1785) (cid:3404) (cid:2777)
+2. To determine the end-effectors current pose using forward
+kinematics:
+(cid:1805)(cid:1803)(cid:1821)(cid:1818)(cid:1818)(cid:1805)(cid:1814)(cid:1820)
+3. To calculate the pose error:
+(cid:959)(cid:1805) (cid:3404) (cid:1805)(cid:1807)(cid:1815)(cid:1801)(cid:1812) (cid:3398)(cid:1805)(cid:1803)(cid:1821)(cid:1818)(cid:1818)(cid:1805)(cid:1814)(cid:1820)
+4. To find the Jacobian matrix with respect to base coordinate
+frame using the current joint angles:
+(cid:1784)
+5. To calculate the Inverse Jacobian:
+(cid:2879)(cid:2778)
+(cid:1784)
+6. To compute change in joint values:
+(cid:2879)(cid:2778)
+(cid:959)(cid:1817) (cid:3404) (cid:1784) (cid:959)(cid:1805)
+7. To update the estimated solution:
+(cid:1817) (cid:3404) (cid:1817)(cid:3397) (cid:959)(cid:1817)
+8. To compute the error by normalizing the change in joint
+values:
+(cid:1805)(cid:1818)(cid:1818)(cid:1815)(cid:1818) = (cid:1313)(cid:959)(cid:1817)(cid:1313)
+9. To check if the computed joint values are within the joint
+range limits:
+(cid:1817)(cid:1813)(cid:1809)(cid:1814), (cid:2191)(cid:2188)(cid:3)(cid:2199) (cid:3407) (cid:1817)(cid:1813)(cid:1809)(cid:1814)
+(cid:1817) (cid:3404) (cid:3421)(cid:1817)(cid:1813)(cid:1801)(cid:1824), (cid:2191)(cid:2188)(cid:3)(cid:2199) (cid:3408) (cid:1817)(cid:1813)(cid:1801)(cid:1824)
+(cid:1817), (cid:2197)(cid:2202)(cid:2190)(cid:2187)(cid:2200)(cid:2205)(cid:2191)(cid:2201)(cid:2187)
+10. Increase the iteration count:
+(cid:1785) (cid:3404) (cid:1785) (cid:3397) (cid:2778)
+11. If continue, else break the operation.
+(cid:1785) (cid:3407) (cid:2167)(cid:1813)(cid:1801)(cid:1824)
+12. If then restart at step 2.
+(cid:1805)(cid:1818)(cid:1818)(cid:1815)(cid:1818)(cid:3) (cid:3408) (cid:3)(cid:2202)(cid:2197)(cid:2194)
+
+62
+The efficiency and robustness of the algorithm depends upon the
+choice of the manipulator configuration and the method used for Jacobian
+matrix inversion.
+3.4.3 Pose Error Calculation
+The difference between the goal pose and the current pose is given
+by the relation,
+(cid:959)(cid:1857) (cid:3404) (cid:1857)(cid:3034)(cid:3042)(cid:3028)(cid:3039) (cid:3398) (cid:1857)(cid:3030)(cid:3048)(cid:3045)(cid:3045)(cid:3032)(cid:3041)(cid:3047)
+(cid:1866)(cid:3051)(cid:3034) (cid:1867)(cid:3051)(cid:3034) (cid:1853)(cid:3051)(cid:3034) (cid:1868)(cid:3051)(cid:3034)
+(cid:1741) (cid:1866)(cid:3052)
+(cid:3034)
+(cid:1867)(cid:3052)
+(cid:3034)
+(cid:1853)(cid:3052)
+(cid:3034)
+(cid:1868)(cid:3052)
+(cid:3034)
+(cid:1744)
+(cid:1857)(cid:3034)(cid:3042)(cid:3028)(cid:3039) = (cid:1742) (cid:1745)
+(cid:1742)(cid:1866)(cid:3053)(cid:3034) (cid:1867)(cid:3053)(cid:3034) (cid:1853)(cid:3053)(cid:3034) (cid:1868)(cid:3053)(cid:3034)
+(cid:1745)
+(cid:1743) 0 0 0 1 (cid:1746)
+(cid:1866)(cid:3051)(cid:3030) (cid:1867)(cid:3051)(cid:3030) (cid:1853)(cid:3051)(cid:3030) (cid:1868)(cid:3051)(cid:3030)
+(cid:1866)(cid:3052)
+(cid:3030)
+(cid:1867)(cid:3052)
+(cid:3030)
+(cid:1853)(cid:3052)
+(cid:3030)
+(cid:1868)(cid:3052)
+(cid:3030)
+(cid:1857)(cid:3030)(cid:3048)(cid:3045)(cid:3045)(cid:3032)(cid:3041)(cid:3047) (cid:3404) (cid:3430) (cid:3434)
+(cid:1866)(cid:3053)(cid:3030) (cid:1867)(cid:3053)(cid:3030) (cid:1853)(cid:3053)(cid:3030) (cid:1868)(cid:3053)(cid:3030)
+0 0 0 1
+(cid:959)(cid:1846)
+(cid:959)(cid:1857) (cid:3404) (cid:4674) (cid:4675)
+(cid:959)(cid:1844)
+Differential translation, the translation with respect to the current
+position can be obtained by the difference between the position vectors of
+goal and the current.
+(cid:1868)(cid:3051)(cid:3034) (cid:3398) (cid:1868)(cid:3051)(cid:3030)
+(cid:1868)(cid:3052) (cid:3034) (cid:3398) (cid:1868)(cid:3052) (cid:3030)
+(cid:959)(cid:1846) = (cid:4686) (cid:4687)
+(cid:1868)(cid:3053)(cid:3034) (cid:3398) (cid:1868)(cid:3053)(cid:3030)
+Differential rotation, the rotation with respect to the current
+orientation has many equivalent representations. A common and important
+one is the 3 3 orthogonal rotation matrix R, where R-1 = RT and RTR = RRT =
+I, the 3 3 identity matrix.
+
+63
+(cid:3021)
+(cid:959)(cid:1870) (cid:3404) (cid:1844)(cid:3034)(cid:1844)(cid:3030) (cid:3398) (cid:1835)
+The differential rotation matrix obtained by is a skew matrix
+(cid:959)(cid:1870)
+(cid:3021)
+(cid:1866)(cid:3051)(cid:3034) (cid:1867)(cid:3051)(cid:3034) (cid:1853)(cid:3051)(cid:3034) (cid:1866)(cid:3051)(cid:3030) (cid:1867)(cid:3051)(cid:3030) (cid:1853)(cid:3051)(cid:3030)
+1 0 0
+(cid:959)(cid:1870) = (cid:4686)
+(cid:1866)(cid:3052)
+(cid:3034)
+(cid:1867)(cid:3052)
+(cid:3034)
+(cid:1853)(cid:3052)
+(cid:3034) (cid:4687)(cid:1499)(cid:3429)
+(cid:1866)(cid:3052)
+(cid:3030)
+(cid:1867)(cid:3052)
+(cid:3030)
+(cid:1853)(cid:3052)
+(cid:3030)(cid:3433) (cid:3398) (cid:3429)0 1 0(cid:3433)
+(cid:1866)(cid:3053)(cid:3034) (cid:1867)(cid:3053)(cid:3034) (cid:1853)(cid:3053)(cid:3034) (cid:1866)(cid:3053)(cid:3030) (cid:1867)(cid:3053)(cid:3030) (cid:1853)(cid:3053)(cid:3030)
+0 0 1
+(cid:959)(cid:1870)(cid:2869)(cid:2869) (cid:959)(cid:1870)(cid:2869)(cid:2870) (cid:959)(cid:1870)(cid:2869)(cid:2871)
+(cid:959)(cid:1870) (cid:3404)
+(cid:3429)(cid:959)(cid:1870)(cid:2870)(cid:2869) (cid:959)(cid:1870)(cid:2870)(cid:2870) (cid:959)(cid:1870)(cid:2870)(cid:2871)
+(cid:3433)
+(cid:959)(cid:1870)(cid:2871)(cid:2869) (cid:959)(cid:1870)(cid:2871)(cid:2870) (cid:959)(cid:1870)(cid:2871)(cid:2871)
+The skew matrix is converted into vector in and is found
+using Equation 3.4.
+(cid:959)(cid:1844) (cid:959)(cid:1857)
+(cid:959)(cid:1870)(cid:2871)(cid:2870) (cid:3398) (cid:959)(cid:1870)(cid:2870)(cid:2871)
+1
+(cid:959)(cid:1844) =
+(cid:3429)(cid:959)(cid:1870)(cid:2869)(cid:2871) (cid:3398)(cid:959)(cid:1870)(cid:2871)(cid:2869)
+(cid:3433)
+2
+(cid:959)(cid:1870)(cid:2870)(cid:2869) (cid:3398)(cid:959)(cid:1870)(cid:2869)(cid:2870)
+(cid:1868)(cid:3051)(cid:3034) (cid:3398)(cid:1868)(cid:3051)(cid:3030)
+(cid:1741) (cid:1868)(cid:3052)
+(cid:3034)
+(cid:3398)(cid:1868)(cid:3052)
+(cid:3030)
+(cid:1744)
+(cid:1742) (cid:1745) (3.4)
+(cid:1868)(cid:3053)(cid:3034) (cid:3398)(cid:1868)(cid:3053)(cid:3030)
+(cid:1742) (cid:1745)
+(cid:959)(cid:3045)(cid:3119)(cid:3118)(cid:2879)(cid:959)(cid:3045)(cid:3118)(cid:3119)
+(cid:1742) (cid:1745)
+(cid:959)(cid:1857) = (cid:2870)
+(cid:1742) (cid:959)(cid:3045)(cid:3117)(cid:3119)(cid:2879)(cid:959)(cid:3045)(cid:3119)(cid:3117) (cid:1745)
+(cid:1742) (cid:2870) (cid:1745)
+(cid:1742)
+(cid:959)(cid:3045)(cid:3118)(cid:3117)(cid:2879)(cid:959)(cid:3045)(cid:3117)(cid:3118)
+(cid:1745)
+(cid:1743) (cid:2870) (cid:1746)
+3.4.4 Jacobian Matrix Formulation
+The Manipulator Jacobian matrix is the matrix as given in
+Equation 3.5, of all first-order partial derivatives of the homogeneous
+transformation matrix with respect to joint variables vector, it describes end-
+effector velocity in terms of joint space velocity. The forward velocity
+equation
+
+64
+(cid:1856)(cid:1876)
+(cid:1856)(cid:1869)(cid:2869)
+(cid:1741)
+(cid:1856)(cid:1877)
+(cid:1744) (cid:1741) (cid:1856)(cid:1869)(cid:2870) (cid:1744) (3.5)
+(cid:1742) (cid:1745) (cid:1742) (cid:1745)
+(cid:1856)(cid:1878) (cid:1844)(cid:1867)(cid:1854)(cid:1867)(cid:1872) (cid:1856)(cid:1869)(cid:2871)
+(cid:1742) (cid:1745) (cid:3404) (cid:3428) (cid:3432)(cid:1742) (cid:1745)
+(cid:1742)(cid:2012)(cid:1876)(cid:1745) (cid:1836)(cid:1853)(cid:1855)(cid:1867)(cid:1854)(cid:1861)(cid:1853)(cid:1866)(cid:3)(cid:1839)(cid:1853)(cid:1872)(cid:1870)(cid:1861)(cid:1876) (cid:1742)(cid:1856)(cid:1869)(cid:2872)
+(cid:1745)
+(cid:1742)(cid:2012)(cid:1877)(cid:1745) (cid:1742) (cid:1709) (cid:1745)
+(cid:1743)(cid:2012)(cid:1878)(cid:1746) (cid:1743)(cid:1856)(cid:1869)(cid:3041)(cid:1746)
+(cid:1874) (cid:1836)(cid:3049)
+(cid:4674) (cid:4675) (cid:3404) (cid:3428) (cid:3432)(cid:959)(cid:1869)
+(cid:2033) (cid:1836)(cid:3104)
+(3.6)
+(cid:959)(cid:1857) (cid:3404) (cid:1836)(cid:959)(cid:1869)
+Equation 3.6, is comprised of a joint value vector , the Jacobian
+matrix which is a function of , joint velocity vector , and task space
+(cid:1869)
+end-effector velocity .
+(cid:1836) (cid:1869) (cid:543)(cid:1869)
+(cid:543)(cid:1857)
+The Jacobian matrix is a matrix, with being the number
+of manipulator joints, where the top three rows relate joint velocities to
+6 (cid:1866) (cid:1866)
+linear task space velocity, and the bottom three rows relate joint
+(cid:1836)(cid:3049)
+velocities to angular task space velocity.
+(cid:1836)(cid:3104)
+3.4.4.1 Calculation of the Jacobian
+The homogeneous transformation matrix of end-effector with
+respect to base frame is given by
+(cid:1866)(cid:3051) (cid:1867)(cid:3051) (cid:1853)(cid:3051) (cid:1868)(cid:3051)
+(cid:2868) (cid:1866) (cid:1867) (cid:1853) (cid:1868) (cid:1866)(cid:3052) (cid:1867)(cid:3052) (cid:1853)(cid:3052) (cid:1868)(cid:3052)
+(cid:3)(cid:1846)(cid:3041) (cid:3404) (cid:4674) (cid:4675) = (cid:4686) (cid:4687)
+0 0 0 1
+(cid:1866)(cid:3053) (cid:1867)(cid:3053) (cid:1853)(cid:3053) (cid:1868)(cid:3053)
+0 0 0 1
+3.4.4.2 Vector cross product method
+This method was conceived by Daniel Whitney (1972) and it
+computes the Jacobian with respect to base coordinate frame.
+
+65
+(cid:3021)(cid:3116) (cid:3021)(cid:3116)
+(cid:959)(cid:1857) (cid:3404) (cid:1836) (cid:959)(cid:1869)
+or simply
+(cid:959)(cid:1857) (cid:3404) (cid:1836)(cid:959)(cid:1869)
+(cid:1874) (cid:1836)(cid:3049)
+(cid:4674) (cid:4675) (cid:3404) (cid:3428) (cid:3432)(cid:959)(cid:1869)
+(cid:2033) (cid:1836)(cid:3104)
+(cid:1836)(cid:3049) (cid:1836)(cid:3049)(cid:3117) (cid:1836)(cid:3049)(cid:3118) (cid:1710) (cid:1836)(cid:3049)(cid:3289)
+(cid:1836)((cid:1869)) (cid:3404) (cid:3428) (cid:3432) (cid:3404) (cid:3428) (cid:3432)
+(cid:1836)(cid:3104) (cid:1836)(cid:3104)(cid:3117) (cid:1836)(cid:3104)(cid:3118) (cid:1710) (cid:1836)(cid:3104)(cid:3289)
+The column of the Jacobian represents the contribution of the
+(cid:3047)(cid:3035)
+joint to the linear and angular velocity of the end-effector. In the case of a
+(cid:3)(cid:1861)
+(cid:3047)(cid:3035)
+revolute joint, a column of the Jacobian is given
+(cid:3)(cid:1861)
+(3.7)
+(cid:2868) (cid:2868) (cid:2868)
+(cid:1836)(cid:3049)(cid:3284) (cid:3)(cid:1853)(cid:3036)(cid:2879)(cid:2869) ( (cid:3)(cid:1868)(cid:3041) (cid:3398) (cid:3)(cid:1868)(cid:3036)(cid:2879)(cid:2869))
+(cid:3428) (cid:3432) (cid:3404) (cid:3428) (cid:2868) (cid:3432)
+(cid:1836)(cid:3104)(cid:3284) (cid:3)(cid:1853)(cid:3036)(cid:2879)(cid:2869)
+In the case of a prismatic joint, a column of the Jacobian is given as
+in Equation 3.8.
+(3.8)
+(cid:1836)(cid:3049)(cid:3284) (cid:2868)
+(cid:3)(cid:1853)(cid:3036)(cid:2879)(cid:2869)
+(cid:3428) (cid:3432) (cid:3404) (cid:3428) (cid:3432)
+(cid:1836)(cid:3104)(cid:3284)
+0
+where,
+is the joint s motion axis vector
+(cid:2868) (cid:3047)(cid:3035)
+(cid:3)(cid:1853)(cid:3036)(cid:2879) i (cid:2869) s the en(cid:1861)d-effectors origin
+(cid:2868)
+(cid:3)(cid:1868)(cid:3041)
+is the joint s origin
+(cid:2868) (cid:3047)(cid:3035)
+(cid:3)(cid:1868) i (cid:3036) s (cid:2879) t (cid:2869) he (cid:1861) vector of zeros
+0 3 1
+
+66
+3.4.5 Jacobian Matrix Inversion Methods
+The inverse Jacobian can be easily calculated only when it is a
+square matrix. In case of the non-square matrix, the inverse can be calculated
+using Moore-Penrose method. This slightly modifies the above relation to the
+following,
+(3.9)
+(cid:2878)
+(cid:959)(cid:1869) (cid:3404) (cid:1836) (cid:959)(cid:1857)
+Where,
+= Jacobian pseudo-inverse
+(cid:2878)
+(cid:1836)
+3.4.5.1 Moore penrose pseudo-inverse
+In this case of DMDM manipulator, the Jacobian matrix is a non-
+square and the inverse is found by using the pseudo-inverse methods. There
+are several methods used to compute or approximate the Jacobian inverse,
+such as Jacobian Transpose, Jacobian Pseudo-Inverse and Damped Least
+Squares (DLS) as formulated by Moore Penrose.
+3.4.5.2 Singular value decomposition
+The singular value decomposition (SVD) emulated by Golub
+(1965) provides a powerful method for analyzing the pseudo-inverse and the
+damped least squares method.
+3.4.5.3 Jacobian transpose
+The Jacobian transpose method of inverse kinematics uses Jacobian
+transpose ( instead of Jacobian inverse as it is computationally least
+(cid:3021)
+expensive.
+(cid:1836) )
+
+67
+(3.10)
+(cid:3021)
+(cid:959)(cid:1869) (cid:3404) (cid:2009)(cid:1836) (cid:959)(cid:1857)
+For some appropriate scalar (step size gain)
+(cid:2009)
+(cid:3021)
+(cid:1731)(cid:959)(cid:1857)(cid:481)(cid:1836)(cid:1836) (cid:959)(cid:1857)(cid:1732)
+(cid:2009) = (cid:3021) (cid:3021)
+(cid:1731)(cid:1836)(cid:1836) (cid:959)(cid:1857)(cid:481)(cid:1836)(cid:1836) (cid:959)(cid:1857)(cid:1732)
+The major drawbacks of using this method are scaling problems.
+Due to the fact that the Jacobian transpose inherently causes proximal joints
+to take disproportionately large steps, the IK solution does not minimize the
+norm of joint value set . Because the solution is not minimum norm,
+convergence is much slower than that achieved with inversion methods.
+(cid:1869)
+3.4.5.4 Jacobian pseudo-inverse
+The matrix pseudo-inverse emulated by Golub (1965) is one of the
+most common ways of dealing with non-square and rank-deficient Jacobian
+matrices. The pseudo-inverse is given by,
+(cid:2878) (cid:3021) (cid:2879)(cid:2869) (cid:3021)
+(cid:1836) = ((cid:1836) (cid:1836)) (cid:1836)
+It solves the IK problem in a least squares sense, minimizing the
+magnitude of the joint angle change required to achieve an end-effector
+posture. This property is very useful as the minimization of joint velocity
+requirements tends to reduce kinetic motion requirements, like force and
+torque, and kinematic motion requirements such as motion duration. The
+computational cost of the pseudo-inverse calculation is large compared to
+standard inversion method used for square matrices. The pseudo-inverse
+performs well in general, but suffers when close to singularity points, where
+the Jacobian loses rank. In these cases, the pseudo-inverse will lead to very
+large joint angle changes regardless of the step size used. These issues can be
+handled using singular value damping and by creating path motion paths that
+keep the manipulator in question from assuming singular configurations.
+
+68
+3.4.5.5 Damped least squares
+The damped least squares (DLS) inverse or Levenberg-Marquardt
+method, is a variation of the pseudo-inverse that limits the effect of kinematic
+singularities, reductions in rank of the Jacobian matrix to less than full. The
+other methods tend to oscillate at high amplitude near singularities as the
+algorithms try in vain to converge on unreachable targets. The DLS method
+compensates for these singularity problems by introducing a damping
+constant . Hence it is a numerically stable method of selecting . The joint
+limit avoidance task is formulated by David Lim (1997) as an inequality
+(cid:2019) (cid:959)(cid:1869)
+constraint that is activated only when the joint is within its soft limit, and
+is inactive otherwise. Maciejewski (1988) presents on determining an
+appropriate damping factor if hard constraints on maximum allowable end
+effector error exists. Hence the damped least-squares criterion is based on
+(cid:2019)
+finding the solution that minimizes the sum of tracking error and
+joint velocities .
+(cid:1836)(cid:959)(cid:1869) (cid:3398)(cid:959)(cid:1857)
+(cid:959)(cid:1869)
+Final DLS solution is as given in Equation 3.11.
+(3.11)
+(cid:3045)
+(cid:3097)(cid:3284)
+(cid:3021)
+(cid:959)(cid:1869) (cid:3404) (cid:4672)(cid:963)(cid:3036)(cid:2880)(cid:2869) (cid:3097)(cid:3284) (cid:3118) (cid:2878)(cid:3090) (cid:3118) (cid:1874)(cid:3036)(cid:1873)(cid:3036) (cid:4673)(cid:959)(cid:1857)
+Where , , are singular values and column vectors from the SVD of
+(cid:2026)(cid:3036) (cid:1873)(cid:3036) (cid:1874)(cid:3036) (cid:1836)
+3.5 FORWARD AND INVERSE KINEMATICS
+3.5.1 Manipulability of DMDM Arm
+The forward kinematics for deployment and folding trajectory of
+single arm with 5 DoF was manipulable but the desired trajectory of straight
+line path was unattainable for the same. In case of dual-arm cooperative mode
+it was completely unmanipulable. This condition was suppressed when the
+
+69
+free joint (hinge pin) was considered as a revolute joint in case of single arm
+but the problem still persisted in dual-arm. The problem was taken care when
+the hinge joint was considered as a revolute joint for aiding the orientation of
+end-effector in the simulation. Figures 3.7 and 3.8 shows the joints and links
+of single arm of dual arm manipulator and its coordinate frames. Figure 3.9
+shows DMDM manipulator with hinge joint and Figure 3.10 shows the
+co-ordinate frames of DMDM manipulator with the hinge joint.
+Figure 3.7 Left arm of DMDM manipulator
+The forward kinematics of dual-arm works in co-existence with
+inverse kinematics, for instance when the joint values of right arm is changed,
+the end-effector pose of the right arm is supplied as the input to the inverse
+kinematics of the left arm and its corresponding joint values are calculated,
+hence the dual-arm cooperative motion is attained. Due to the uncertainty of
+existence of solution by inverse kinematics for the arm when the joint value
+of the other arm is changed makes forward kinematics a bit complicated.
+
+70
+Figure 3.8 Schematic representation of single arm axial frame
+Figure 3.9 DMDM manipulator with hinge joint
+However the kinematic equation from the forward kinematics has been
+used for different purposes like computing the manipulator Jacobian
+symbolically, plotting graphical manipulator in the MATLAB simulator and
+estimating DMDM manipulator workspace. The D-H tables for both the arms
+with the hinge joints configuration are tabulated below in Table 3.4 and 3.5.
+Hinge and GPR are only passive Joints hence are uncontrollable but
+required joint angles obtained from simulation.
+q(cid:2874),q(cid:2875)
+
+71
+Figure 3.10 Axial frames of DMDM manipulator
+Table 3.4 D-H table for Right Arm with the hinge joint
+Range
+Joint
+1 (cid:2752)(cid:1809)( ) (cid:1804)(cid:1809)1(9(cid:1813)2.(cid:1813)9 ) (cid:1801)(cid:1809)((cid:1813)0 (cid:1813)) (cid:2745)-(cid:1809)9(0 ) -40 40
+(cid:1817)(cid:1813)(cid:1809)(cid:1814) (cid:1817)(cid:1813)(cid:1801)(cid:1824)
+2 0 1123 0 -175 0
+90+q(cid:2869)
+3 -142 0 -90 -250 15
+q(cid:2870)
+4 0 0 0 -200 200
+q(cid:2871)
+5 105 0 90 -40 40
+1133+q(cid:2872)
+6 0 65.5 90 -15 15
+90+ q(cid:2873)
+7 -529 0 0 -15 15
+90+ q(cid:2874)
+q(cid:2875)
+Table 3.5 D-H table for Left Arm with the hinge joint
+Range
+Joint
+1 (cid:2752)(cid:1809)( ) (cid:1804)(cid:1809)1(9(cid:1813)2.(cid:1813)9 ) (cid:1801)(cid:1809)((cid:1813)0 (cid:1813)) (cid:2745)-(cid:1809)9(0 ) -40 40
+(cid:1817)(cid:1813)(cid:1809)(cid:1814) (cid:1817)(cid:1813)(cid:1801)(cid:1824)
+2 0 1123 0 -175 0
+90+ q(cid:2869)
+3 -142 0 -90 -250 15
+q(cid:2870)
+4 0 0 0 -200 200
+q(cid:2871)
+5 105 0 90 -40 40
+1133+q(cid:2872)
+6 0 65.5 90 -15 15
+90+q(cid:2873)
+7 -529 0 0 -15 15
+90+q(cid:2874)
+q(cid:2875)
+
+72
+3.5.2 Transformation Matrices, Wrist Position Vector and Jacobian
+for DMDM Manipulator
+The wrist point vector found and given in Equation 3.20 and 3.21
+with respect to the reference coordinate frame of each of the arm has been
+calculated by substituting the D-H parameters tabulated in Table 3.4 & 3.5 for
+right and left arm respectively in the homogeneous transformation matrix, and
+then multiplying the resulting matrices in the order of transformations. The
+resulting matrix is a matrix, whose left upper partition matrix
+gives the rotational matrix from the reference frame to the wrist point. The
+4 4 3 3
+right upper matrix gives the position vector of the robot's wrist point
+with respect to the robot's reference frame.
+4 1
+Transformation matrices of each joint,
+Joint 1:
+(3.12)
+(cid:3398)(cid:1845)(cid:2869) 0 (cid:3398)(cid:1829)(cid:2869) 0
+(cid:2868) (cid:1829)(cid:2869) 0 (cid:3398)(cid:1845)(cid:2869) 0
+(cid:3)(cid:1846)(cid:2869) (cid:3404) (cid:3430) (cid:3434)
+0 (cid:3398)1 0 (cid:1856)(cid:2869)
+0 0 0 1
+Joint 2:
+(3.13)
+(cid:1829)(cid:2870) (cid:3398)(cid:1845)(cid:2870) 0 (cid:1853)(cid:2870)(cid:1829)(cid:2870)
+(cid:2869) (cid:1845)(cid:2870) (cid:1829)(cid:2870) 0 (cid:1853)(cid:2870)(cid:1845)(cid:2870)
+(cid:3)(cid:1846)(cid:2870) (cid:3404) (cid:3430) (cid:3434)
+0 0 1 0
+0 0 0 1
+Joint 3:
+(3.14)
+(cid:1829)(cid:2871) 0 (cid:3398)(cid:1845)(cid:2871) 0
+(cid:2870) (cid:1845)(cid:2871) 0 (cid:1829)(cid:2871) 0
+(cid:3)(cid:1846)(cid:2871) (cid:3404) (cid:3430) (cid:3434)
+0 (cid:3398)1 0 (cid:1856)(cid:2871)
+0 0 0 1
+
+73
+Joint 4:
+(3.15)
+1 0 0 0
+(cid:2871)
+0 1 0 0
+(cid:3)(cid:1846)(cid:2872) (cid:3404) (cid:3430) (cid:3434)
+0 0 1 (cid:1856)(cid:2872) (cid:3397)(cid:1869)(cid:2872)
+0 0 0 1
+Joint 5:
+(3.16)
+(cid:3398)(cid:1845)(cid:2873) 0 (cid:1829)(cid:2873) 0
+(cid:2872) (cid:1829)(cid:2873) 0 (cid:1845)(cid:2873) 0
+(cid:3)(cid:1846)(cid:2873) (cid:3404) (cid:3430) (cid:3434)
+0 1 0 (cid:1856)(cid:2873)
+0 0 0 1
+Joint 6:
+(3.17)
+(cid:3398)(cid:1845)(cid:2874) (cid:882) (cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2874)
+(cid:2873) (cid:1829)(cid:2874) 0 (cid:1845)(cid:2874) (cid:1853)(cid:2874)(cid:1829)(cid:2874)
+(cid:3)(cid:1846)(cid:2874) (cid:3404) (cid:3430) (cid:3434)
+0 1 0 0
+0 0 0 1
+Joint 7:
+(3.18)
+(cid:1829)(cid:2875) (cid:3398)(cid:1845)(cid:2875) 0 0
+(cid:2874) (cid:1845)(cid:2875) (cid:1829)(cid:2875) 0 0
+(cid:3)(cid:1846)(cid:2875) (cid:3404) (cid:3430) (cid:3434)
+0 0 1 (cid:1856)(cid:2875)
+0 0 0 1
+The homogeneous transformation matrix is given by Equation 3.19.
+(3.19)
+(cid:2868) (cid:2868) (cid:2868) (cid:2869) (cid:2870) (cid:2871) (cid:2872) (cid:2873) (cid:2874)
+(cid:3)(cid:1846)(cid:2875) = (cid:3)(cid:1846)(cid:2868) (cid:1499) (cid:3)(cid:1846)(cid:2869) (cid:1499) (cid:3)(cid:1846)(cid:2870) (cid:1499) (cid:3)(cid:1846)(cid:2871) (cid:1499) (cid:3)(cid:1846)(cid:2872) (cid:1499) (cid:3)(cid:1846)(cid:2873) (cid:1499) (cid:3)(cid:1846)(cid:2874) (cid:1499) (cid:3)(cid:1846)(cid:2875)
+The wrist point vector is first three elements of the fourth column
+of the final homogeneous transformation matrix and is given in
+Equation 3.20.
+(3.20)
+(cid:2868)
+(cid:1842) (cid:3404) (cid:3)(cid:1846)(cid:2875)(1:3,4)
+
+74
+(cid:1853)(cid:2870)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:3398)(cid:1856)(cid:2871)(cid:1845)(cid:2869)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)
+(cid:1741) (cid:1744)
+(cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2873)(cid:1829)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2873)(cid:1845)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874)(cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)
+(cid:1745)
+(cid:1742)(cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)(cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:1868)(cid:3051)
+(cid:1742)
+(cid:1742) (cid:1853)(cid:2870)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:3397)(cid:1856)(cid:2871)(cid:1829)(cid:2869)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)
+(cid:1745)
+(cid:1745) (3.21)
+(cid:1842)(cid:3404)(cid:3429)(cid:1868)(cid:3052) (cid:3433)(cid:3)=(cid:1742)
+(cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2873)(cid:1829)(cid:2874)(cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2873)(cid:1845)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874)
+(cid:1745)
+(cid:1868)(cid:3053)
+(cid:1742)(cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874)(cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)
+(cid:1745)
+(cid:1742)(cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)(cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)(cid:3398)(cid:1853)(cid:2868) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:1742) (cid:1856)(cid:2868)(cid:3397)(cid:1856)(cid:2869)(cid:3398)(cid:1853)(cid:2870)(cid:1845)(cid:2870)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:3397)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2870)(cid:1845)(cid:2871) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874)(cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874)(cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874)(cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)(cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)
+(cid:1745)
+(cid:1743)(cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)(cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:1746)
+Jacobian of Wrist Point Vector
+The Jacobian of the wrist point vector is calculated by partially
+differentiating the wrist vector given Equation 3.21 with respect to
+(cid:1842)
+independent variables , , , , , and . The Jacobian of all the
+joints of DMDM manipulator is given in
+(cid:1869)(cid:2869) (cid:1869)(cid:2870) (cid:1869)(cid:2871) (cid:3)(cid:1869)(cid:2872) (cid:1869)(cid:2873) (cid:3)(cid:3)(cid:1869)(cid:2874) (cid:1869)(cid:2875)
+Equati (cid:1836) o(cid:2869)n, 3. (cid:1836) 2(cid:2870)2 (cid:481) . (cid:1836)(cid:2871)(cid:481) (cid:1836)(cid:2872), (cid:1836)(cid:2873)(cid:481) (cid:1836)(cid:2874)(cid:3)(cid:3028)(cid:3041)(cid:3031)(cid:3) (cid:1836)(cid:2875)
+(3.22)
+(cid:1836) =
+(cid:4670)(cid:1836)(cid:2869) (cid:1836)(cid:2870) (cid:1836)(cid:2871) (cid:1836)(cid:2872) (cid:1836)(cid:2873) (cid:1836)(cid:2874) (cid:1836)(cid:2875)]
+The Jacobian of joint 1 is obtained as,
+(cid:3398)(cid:1853)(cid:2870)(cid:1845)(cid:2869)(cid:1829)(cid:2870) (cid:3398)(cid:1856)(cid:2871)(cid:1829)(cid:2869)+(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)+(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)
+(cid:1741) (cid:1744)
+(cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)
+(cid:1745)
+(cid:1741)
+(cid:2034)(cid:1868)(cid:3051)
+(cid:1744) (cid:1742)(cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:1745)
+(cid:1742)
+(cid:2034)(cid:1869)(cid:2869)
+(cid:1745) (cid:1742) (cid:1745)
+(cid:1742)(cid:2034)(cid:1868)(cid:3052) (cid:1745) (cid:1742) (cid:1853)(cid:2870)(cid:1829)(cid:2869)(cid:1829)(cid:2870) (cid:3398)(cid:1856)(cid:2871)(cid:1845)(cid:2869) (cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871) (cid:1745)
+(cid:1836)(cid:2869) = =
+(cid:1742) (cid:2034)(cid:1869)(cid:2869)(cid:1745) (cid:1742) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874) (cid:1745)
+(cid:1742) (cid:2034)(cid:1868)(cid:3053) (cid:1745) (cid:1742) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874)(cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:1745)
+(cid:1742) (cid:1745) (cid:1742) (cid:1745)
+(cid:1743)(cid:2034)(cid:1869)(cid:2869)(cid:1746)
+(cid:1742)
+(cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)
+(cid:1745)
+(cid:1742) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:1743) 0 (cid:1746)
+
+75
+The Jacobian of joint 2 is obtained as,
+(cid:3398)(cid:1853)(cid:2870)(cid:1829)(cid:2869)(cid:1845)(cid:2870)+(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)
+(cid:1741) (cid:1744)
+(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)(cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874)
+(cid:1745)
+(cid:2034)(cid:1868)(cid:3051) (cid:1742) (cid:1745)
+(cid:1741) (cid:1744)
+(cid:2034)(cid:1869)(cid:2870) (cid:1742) (cid:1745)
+(cid:1742)
+(cid:1742)
+(cid:2034)(cid:1868)(cid:3052)
+(cid:1745)
+(cid:1745) (cid:1742)(cid:3398)(cid:1853)(cid:2870)(cid:1845)(cid:2869)(cid:1845)(cid:2870) +(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871) (cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871) (cid:1745)
+(cid:1836)(cid:2870) =
+(cid:1742)
+(cid:1742) (cid:2034)(cid:1869)(cid:2870)
+(cid:1745)
+(cid:1745) =
+(cid:1742)
+(cid:1742)
+(cid:3397)
+(cid:3398)
+(cid:1853)
+(cid:1853)
+(cid:2874)
+(cid:2874)
+(cid:1845)
+(cid:1845)
+(cid:2869)
+(cid:2869)
+(cid:1845)
+(cid:1829)
+(cid:2870)
+(cid:2870)
+(cid:1845)
+(cid:1845)
+(cid:2871)
+(cid:2871)
+(cid:1829)
+(cid:1845)
+(cid:2874)
+(cid:2873)(cid:1845)
+(cid:3398)
+(cid:2874)(cid:3398)
+(cid:1853)(cid:2874)
+(cid:1853)
+(cid:1845)(cid:2869)
+(cid:2874)
+(cid:1829)
+(cid:1845)(cid:2869)
+(cid:2870)
+(cid:1845)
+(cid:1829)
+(cid:2870)
+(cid:2871)
+(cid:1829)
+(cid:1829)
+(cid:2871)
+(cid:2874)
+(cid:1845)
+(cid:3397)
+(cid:2873)(cid:1845)
+(cid:1856)
+(cid:2874)
+(cid:2875)
+(cid:3397)
+(cid:1845)(cid:2869)
+(cid:1856)
+(cid:1845)
+(cid:2875)
+(cid:2870)
+(cid:1845)
+(cid:1845)
+(cid:2869)
+(cid:2871)
+(cid:1829)
+(cid:1845)
+(cid:2870)
+(cid:2874)
+(cid:1845)
+(cid:3398)
+(cid:2871)(cid:1845)
+(cid:1856)
+(cid:2873)
+(cid:2875)
+(cid:1829)
+(cid:1845)
+(cid:2874)
+(cid:2869)
+(cid:3397)
+(cid:1829)(cid:2870)
+(cid:1856)
+(cid:1829)
+(cid:2875)
+(cid:2871)
+(cid:1845)
+(cid:1845)
+(cid:2869)
+(cid:2874)
+(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)
+(cid:1745)
+(cid:1745)
+(cid:2034)(cid:1868)(cid:3053) (cid:1742) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:1743)(cid:2034)(cid:1869)(cid:2870)(cid:1746) (cid:1742) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:3398)(cid:1853)(cid:2870)(cid:1829)(cid:2870) +(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2870)(cid:1829)(cid:2871) +(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2870)(cid:1845)(cid:2871)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)
+(cid:1745)
+(cid:1743)(cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874) (cid:1746)
+The Jacobian of joint3 is obtained as,
+(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871) (cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)
+(cid:1741) (cid:1744)
+(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874)(cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)(cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)
+(cid:1745)
+(cid:2034)(cid:1868)(cid:3051) (cid:1742) (cid:1745)
+(cid:1741) (cid:1744)
+(cid:2034)(cid:1869)(cid:2871) (cid:1742) (cid:1745)
+(cid:1742)
+(cid:1742)
+(cid:2034)(cid:1868)(cid:3052)
+(cid:1745)
+(cid:1745) (cid:1742)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:3398)(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871) (cid:1745)
+(cid:1836)(cid:2871) =
+(cid:1742)
+(cid:1742) (cid:2034)(cid:1869)(cid:2871)
+(cid:1745)
+(cid:1745) =
+(cid:1742)
+(cid:1742)
+(cid:3398)
+(cid:3398)
+(cid:1853)
+(cid:1853)
+(cid:2874)
+(cid:2874)
+(cid:1845)
+(cid:1845)
+(cid:2869)
+(cid:2869)
+(cid:1829)
+(cid:1829)
+(cid:2870)
+(cid:2870)
+(cid:1845)
+(cid:1829)
+(cid:2871)
+(cid:2871)
+(cid:1845)
+(cid:1829)
+(cid:2873)
+(cid:2874)
+(cid:1845)
+(cid:3397)
+(cid:2874)(cid:3398)
+(cid:1853)(cid:2874)
+(cid:1853)
+(cid:1845)
+(cid:2874)
+(cid:2869)
+(cid:1845)
+(cid:1845)
+(cid:2869)
+(cid:2870)
+(cid:1845)
+(cid:1845)
+(cid:2870)
+(cid:2871)
+(cid:1829)
+(cid:1829)
+(cid:2871)
+(cid:2874)
+(cid:1845)
+(cid:3398)
+(cid:2873)(cid:1845)
+(cid:1856)
+(cid:2874)
+(cid:2875)
+(cid:3397)
+(cid:1845)(cid:2869)
+(cid:1856)
+(cid:1829)
+(cid:2875)
+(cid:2870)
+(cid:1845)
+(cid:1829)
+(cid:2869)
+(cid:2871)
+(cid:1829)
+(cid:1845)
+(cid:2870)
+(cid:2874)
+(cid:1845)
+(cid:3397)
+(cid:2871)(cid:1845)
+(cid:1856)
+(cid:2873)(cid:1829)
+(cid:2875)(cid:1845)
+(cid:2874)
+(cid:2869)
+(cid:3397)
+(cid:1845)(cid:2870)
+(cid:1856)
+(cid:1845)
+(cid:2875)
+(cid:2871)
+(cid:1845)
+(cid:1845)
+(cid:2869)
+(cid:2874)
+(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)(cid:1745)
+(cid:1745)
+(cid:2034)(cid:1868)(cid:3053) (cid:1742) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:1743)(cid:2034)(cid:1869)(cid:2871)(cid:1746) (cid:1742) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1829)(cid:2870)(cid:1845)(cid:2871)+(cid:3435)((cid:1856)(cid:2872)(cid:3397)(cid:1869)(cid:2872))(cid:3397)(cid:1856)(cid:2873)(cid:3439)(cid:1845)(cid:2870)(cid:1829)(cid:2871)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874)
+(cid:1745)
+(cid:1743)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:1746)
+The Jacobian of joint 4 is obtained as,
+(cid:2034)(cid:1868)(cid:3051)
+(cid:1741) (cid:1744)
+(cid:2034)(cid:1869)(cid:2872)
+(cid:1742) (cid:1745) (cid:3398)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871) (cid:3398) (cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)
+(cid:1742)(cid:2034)(cid:1868)(cid:3052)
+(cid:1745)
+(cid:1836)(cid:2872) = (cid:3404) (cid:3429)(cid:3398)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871) (cid:3398) (cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871) (cid:3433)
+(cid:1742)
+(cid:1742) (cid:2034)(cid:1869)(cid:2872)
+(cid:1745)
+(cid:1745)
+(cid:1845)(cid:2870)(cid:1845)(cid:2871) (cid:3398) (cid:1829)(cid:2870)(cid:1829)(cid:2871)
+(cid:2034)(cid:1868)(cid:3053)
+(cid:1742) (cid:1745)
+(cid:1743)(cid:2034)(cid:1869)(cid:2872)(cid:1746)
+
+76
+The Jacobian of joint 5 is obtained as,
+(cid:2034)(cid:1868)(cid:3051) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2873)(cid:1845)(cid:2874)
+(cid:1741)
+(cid:2034)(cid:1869)(cid:2873)
+(cid:1744) (cid:1741) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:1744)
+(cid:1742) (cid:1745) (cid:1742) (cid:1745)
+(cid:1742)(cid:2034)(cid:1868)(cid:3052)
+(cid:1745) (cid:1742) (cid:1745)
+(cid:1836)(cid:2873) = = (cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2873)(cid:1845)(cid:2874)
+(cid:1742) (cid:2034)(cid:1869)(cid:2873)(cid:1745) (cid:1742) (cid:1745)
+(cid:1742) (cid:1745) (cid:1742)
+(cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2873)(cid:1829)(cid:2874)
+(cid:1745)
+(cid:2034)(cid:1868)(cid:3053)
+(cid:1742) (cid:1745) (cid:1742) (cid:1745)
+(cid:1743)(cid:2034)(cid:1869)(cid:2873)(cid:1746) (cid:1743)(cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2873)(cid:1829)(cid:2874)(cid:1746)
+The Jacobian of joint 6 is obtained as,
+(cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874)
+(cid:1741) (cid:1744)
+(cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)
+(cid:1742) (cid:1745)
+(cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874)
+(cid:2034)(cid:1868)(cid:3051) (cid:1742) (cid:1745)
+(cid:1741) (cid:1744) (cid:1742) (cid:1745)
+(cid:1742)
+(cid:2034)(cid:1869)(cid:2874)
+(cid:1745) (cid:1742) (cid:1745)
+(cid:1742)(cid:2034)(cid:1868)(cid:3052) (cid:1745) (cid:1742)(cid:1856)(cid:2875)(cid:1829)(cid:2869)(cid:1829)(cid:2873)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1829)(cid:2869)(cid:1829)(cid:2873)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:1745)
+(cid:1836)(cid:2874) = =
+(cid:1742) (cid:2034)(cid:1869)(cid:2874)(cid:1745) (cid:1742)(cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:1745)
+(cid:1742) (cid:2034)(cid:1868)(cid:3053) (cid:1745) (cid:1742) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2869)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:1745)
+(cid:1742) (cid:1745) (cid:1742) (cid:1745)
+(cid:1743)(cid:2034)(cid:1869)(cid:2874)(cid:1746) (cid:1742) (cid:1745)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2874)(cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1829)(cid:2871)(cid:1829)(cid:2874) (cid:3397)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1845)(cid:2871)(cid:1829)(cid:2874) (cid:3398)(cid:1853)(cid:2874)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874)
+(cid:1745)
+(cid:1743)(cid:3398)(cid:1853)(cid:2874)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1829)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1829)(cid:2870)(cid:1845)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:3398)(cid:1856)(cid:2875)(cid:1845)(cid:2870)(cid:1829)(cid:2871)(cid:1845)(cid:2873)(cid:1845)(cid:2874) (cid:1746)
+The Jacobian of joint 7 is obtained as,
+(cid:2034)(cid:1868)(cid:3051)
+(cid:1741) (cid:1744)
+(cid:2034)(cid:1869)(cid:2875)
+(cid:1742) (cid:1745)
+(cid:1742)(cid:2034)(cid:1868)(cid:3052)
+(cid:1745)
+0
+(cid:1836)(cid:2875) = (cid:3404) (cid:3429)0(cid:3433)
+(cid:1742) (cid:2034)(cid:1869)(cid:2875)(cid:1745)
+(cid:1742) (cid:1745) 0
+(cid:2034)(cid:1868)(cid:3053)
+(cid:1742) (cid:1745)
+(cid:1743)(cid:2034)(cid:1869)(cid:2875)(cid:1746)
+3.6 TRAJECTORY GENERATION THROUGH NIM
+ALGORITHM
+The goal of motion planning of a robot is to generate a function
+depending on the robot task according to which a robot will move. The point-
+
+77
+to-point and continuous-path motion are the general types of motions for
+which the trajectory planning algorithm computes the inputs for the motion
+controller to generate the desired trajectory.
+A trajectory is a function of time such that and
+. In this case, represen
+(cid:1869)
+t
+(cid:4666)
+s
+(cid:1872)(cid:4667)
+th
+(cid:3)
+e amount
+(cid:1869)
+o
+(
+f
+(cid:1872)
+(cid:2868)ti
+)
+m
+(cid:3404)
+e
+(cid:1869)
+ta(cid:3036)(cid:3041)k(cid:3036)e(cid:3047)n to
+e
+(cid:1869)
+x
+(cid:3435)
+e (cid:1872)(cid:3033)c
+(cid:3439)
+ut
+(cid:3404)
+e t
+(cid:1869)
+h(cid:3033)e(cid:3036) (cid:3041)tr(cid:3028)a(cid:3039)jectory. Since th (cid:1872)(cid:3033)e
+(cid:3398)
+tra
+(cid:1872)
+j(cid:2868)ectory is parameterized by time, velocities
+and accelerations are computed along the trajectories by differentiation.
+The trajectory planning can be done either in
+(cid:120) Joint space: Joint positions, velocities and accelerations
+(cid:120) Cartesian space: The end-effectors positions, orientations and
+their time derivatives.
+The Cartesian space trajectory is usually preferred for its natural
+description of the task. However the control action on the robot is carried in
+the joint space. For DMDM manipulator trajectories for both task and joint
+spaces are studied.
+3.6.1 Joint Space Trajectory
+For a point-to-point motion in Joint Space, the task is to plan a
+trajectory from to , i.e., the path is specified by its initial and final
+position, while (cid:1869) ( s (cid:1872) a(cid:2868)t ) isfyi (cid:1869) n (cid:3435) g (cid:1872) (cid:3033)(cid:3439) other specified constraints like velocity and
+acceleration at the endpoints.
+at time the joint variable satisfies
+(cid:1872)(cid:2868)
+Initial position
+(cid:1869)(cid:4666)(cid:1872)(cid:2868)(cid:4667)(cid:3)(cid:3404)(cid:3)(cid:1869)(cid:2868)
+Initial velocity
+(cid:1869)(cid:4662)(cid:4666)(cid:1872)(cid:2868)(cid:4667)(cid:3)(cid:3404)(cid:3)(cid:1874)(cid:2868)
+
+78
+Initial acceleration
+(cid:1869)(cid:4663)(cid:4666)(cid:1872)(cid:2868)(cid:4667)(cid:3)(cid:3404)(cid:3)(cid:2009)(cid:2868)
+to attain the values at
+(cid:1872)(cid:3033)
+Final position
+(cid:1869)(cid:4666)(cid:1872)(cid:3033)(cid:4667)(cid:3)(cid:3404)(cid:3)(cid:1869)(cid:3033)
+Final velocity
+(cid:1869)(cid:4662)(cid:4666)(cid:1872)(cid:3033)(cid:4667)(cid:3)(cid:3404)(cid:3)(cid:1874)(cid:3033)
+Final acceleration
+(cid:1869)(cid:4663)(cid:4666)(cid:1872)(cid:3033)(cid:4667)(cid:3)(cid:3404)(cid:3)(cid:2009)(cid:3033)
+One way to generate a smooth curve between two points is by a
+polynomial function of .
+(cid:1872)
+3.6.2 Cubic Polynomial
+In order to generate a trajectory between two coordinates, it is
+specified by the start and end velocities for the trajectory. In this case, there
+are four constraints (one each for initial and final positions, initial and final
+velocities). It requires a polynomial with four independent coefficients that
+can be chosen to satisfy these constraints, thus a cubic trajectory of the form
+given in Equation 3.23 is considered,
+(3.23)
+(cid:2870) (cid:2871)
+(cid:1869)((cid:1872)) (cid:3404) (cid:1853)(cid:2868) (cid:3397) (cid:1853)(cid:2869)(cid:1872) (cid:3397) (cid:1853)(cid:2870)(cid:1872) (cid:3397) (cid:1853)(cid:2871)(cid:1872)
+Using the initial and final constraints of position, velocity and
+taking the appropriate number of derivatives obtain the following equations
+obtained.
+(cid:2870) (cid:2871)
+(cid:1869)(cid:2868) (cid:3404) (cid:1853)(cid:2868) (cid:3397)(cid:1853)(cid:2869)(cid:1872)(cid:2868) (cid:3397)(cid:1853)(cid:2870)(cid:1872)(cid:2868) (cid:3397)(cid:1853)(cid:2871)(cid:1872)(cid:2868)
+(cid:2870)
+(cid:1874)(cid:2868) (cid:3404) (cid:1853)(cid:2869) + 2(cid:1853)(cid:2870)(cid:1872)(cid:2868) +3(cid:1853)(cid:2871)(cid:1872)(cid:2868)
+(cid:2870) (cid:2871)
+(cid:1869)(cid:3033) (cid:3404) (cid:1853)(cid:2868) (cid:3397)(cid:1853)(cid:2869)(cid:1872)(cid:3033) (cid:3397) (cid:1853)(cid:2870)(cid:1872)(cid:3033) (cid:3397) (cid:1853)(cid:2871)(cid:1872)(cid:3033)
+
+79
+(cid:2870)
+(cid:1874)(cid:3033) (cid:3404) (cid:1853)(cid:2869) + 2(cid:1853)(cid:2870)(cid:1872)(cid:3033) +3(cid:1853)(cid:2871)(cid:1872)(cid:3033)
+This can be written as
+(cid:2870) (cid:2871)
+(cid:883) (cid:1872)(cid:2868) (cid:1872)(cid:2868) (cid:1872)(cid:2868) (cid:1853)(cid:2868) (cid:1869)(cid:2868)
+(cid:1741) (cid:2870)(cid:1744)
+(cid:1742)0 1 2(cid:1872)(cid:2868) (cid:885)(cid:1872)(cid:2868) (cid:1745) (cid:1853)(cid:2869) (cid:1874)(cid:2868)
+(cid:2870) (cid:2871)
+(cid:1742) (cid:883) (cid:1872)(cid:3033) (cid:1872)(cid:3033) (cid:1872)(cid:3033) (cid:1745)
+(cid:3430) (cid:1853)(cid:2870)(cid:3434) (cid:3404) (cid:3430) (cid:1869)(cid:3033)(cid:3434)
+(cid:1743)
+(cid:1742)
+0 1 2 (cid:1872)(cid:3033) (cid:885)(cid:1872)(cid:3033)
+(cid:2870)
+(cid:1746)
+(cid:1745) (cid:1853)(cid:2871) (cid:1874)(cid:3033)
+(cid:1839) (cid:1499) (cid:1853) (cid:3404) (cid:1854)
+(cid:1853) (cid:3404) (cid:1861)(cid:1866)(cid:1874)((cid:1839)) (cid:1499)(cid:1854)
+The position, velocity and acceleration trajectory
+(cid:2870) (cid:2871)
+(cid:1869)(cid:1856) (cid:3404) (cid:1853)(1) (cid:1499) (cid:1855) (cid:3397) (cid:1853)(2) (cid:1499) (cid:1872) (cid:3397) (cid:1853)(3) (cid:1499)(cid:1872) (cid:3397)(cid:1853)(4) (cid:1499)(cid:1872)
+(cid:2870)
+(cid:1874)(cid:1856) (cid:3404) (cid:1853)(2) (cid:1499)(cid:1855) +2 (cid:1499)(cid:1853)(3) (cid:1499)(cid:1872) +3(cid:1499)(cid:1853)(4) (cid:1499)(cid:1872)
+(cid:2009)(cid:1856) = 2(cid:1499)(cid:1853)(3) (cid:1499)(cid:1855) +6(cid:1499)(cid:1853)(4) (cid:1499)(cid:1872)
+Where,
+Linear increase in time from to
+(cid:1872) = (cid:3)(cid:1872)(cid:2868) (cid:3)(cid:1872)(cid:3033)
+Ones of size of
+(cid:1855) = (cid:3)(cid:1872)
+3.6.2.1 Drawbacks of cubic polynomial trajectory
+The cubic trajectory gives continuous positions and velocities at the
+start and finish points times but discontinuities in the acceleration. The
+derivative of acceleration is called the jerk. A discontinuity in acceleration
+leads to an impulsive jerk, which may excite vibrational modes in the
+manipulator and reduce tracking accuracy.
+
+80
+3.6.3 Quintic Polynomial
+Bazaz & Tondu (1999) proposed a 3-Cubic Linear Segment with
+Trapezoidal Transition (3CLSTT) trajectory to dynamically balance the
+position trjaectory. To overcome the drawbacks of cubic trajectory, the
+constraints on the acceleration are also specified along with the position and
+velocity. In this algorithm six constraints, one each for initial and final
+configurations, initial and final velocities, and initial and final accelerations
+are considered. As given in Equation 3.24 a fifth order polynomial is
+formulated.
+(3.24)
+(cid:2870) (cid:2871) (cid:2872) (cid:2873)
+(cid:1869)((cid:1872)) (cid:3404) (cid:1853)(cid:2868) (cid:3397) (cid:1853)(cid:2869)(cid:1872) (cid:3397) (cid:1853)(cid:2870)(cid:1872) (cid:3397) (cid:1853)(cid:2871)(cid:1872) (cid:3397) (cid:1853)(cid:2872)(cid:1872) (cid:3397) (cid:1853)(cid:2873)(cid:1872)
+Using the initial and final constraints of position, velocity and acceleration
+and taking the appropriate number of derivatives we obtain the following
+equations,
+(cid:2870) (cid:2871) (cid:2872) (cid:2873)
+(cid:1869)(cid:2868) (cid:3404) (cid:1853)(cid:2868) (cid:3397)(cid:1853)(cid:2869)(cid:1872)(cid:2868) (cid:3397)(cid:1853)(cid:2870)(cid:1872)(cid:2868) (cid:3397)(cid:1853)(cid:2871)(cid:1872)(cid:2868) (cid:3397) (cid:1853)(cid:2872)(cid:1872)(cid:2868) (cid:3397) (cid:1853)(cid:2873)(cid:1872)(cid:2868)
+(cid:2870) (cid:2871) (cid:2872)
+(cid:1874)(cid:2868) (cid:3404) (cid:1853)(cid:2869) + 2(cid:1853)(cid:2870)(cid:1872)(cid:2868) +3(cid:1853)(cid:2871)(cid:1872)(cid:2868) +4(cid:1853)(cid:2872)(cid:1872)(cid:2868) +5(cid:1853)(cid:2873)(cid:1872)(cid:2868)
+(cid:2870) (cid:2871)
+(cid:2009)(cid:2868) = 2(cid:1853)(cid:2870) + 6(cid:1853)(cid:2871)(cid:1872)(cid:2868) + 12(cid:1853)(cid:2872)(cid:1872)(cid:2868) + 20(cid:1853)(cid:2873)(cid:1872)(cid:2868)
+(cid:2870) (cid:2871) (cid:2872) (cid:2873)
+(cid:1869)(cid:3033) (cid:3404) (cid:1853)(cid:2868) (cid:3397)(cid:1853)(cid:2869)(cid:1872)(cid:3033) (cid:3397) (cid:1853)(cid:2870)(cid:1872)(cid:3033) (cid:3397) (cid:1853)(cid:2871)(cid:1872)(cid:3033) (cid:3397)(cid:1853)(cid:2872)(cid:1872)(cid:3033) (cid:3397)(cid:1853)(cid:2873) (cid:1872)(cid:3033)
+(cid:2870) (cid:2871) (cid:2872)
+(cid:1874)(cid:3033) (cid:3404) (cid:1853)(cid:2869) + 2(cid:1853)(cid:2870)(cid:1872)(cid:3033) +3(cid:1853)(cid:2871)(cid:1872)(cid:3033) +4(cid:1853)(cid:2872)(cid:1872)(cid:3033) +5 (cid:1853)(cid:2873)(cid:1872)(cid:3033)
+(cid:2870) (cid:2871)
+(cid:2009)(cid:3033) = 2(cid:1853)(cid:2870) +6(cid:1853)(cid:2871)(cid:1872)(cid:3033) +12(cid:1853)(cid:2872)(cid:1872)(cid:3033) +20(cid:1853)(cid:2873)(cid:1872)(cid:3033)
+Which can be written as
+(cid:2870) (cid:2871) (cid:2872) (cid:2873)
+(cid:1741)
+(cid:883) (cid:1872)(cid:2868) (cid:1872)(cid:2868) (cid:1872)(cid:2868)
+(cid:2870)
+(cid:1872)(cid:2868)
+(cid:2871)
+(cid:1872)(cid:2868)
+(cid:2872) (cid:1744)
+(cid:1853)(cid:2868) (cid:1869)(cid:2868)
+(cid:1742)
+0 1 2(cid:1872)(cid:2868) (cid:885)(cid:1872)(cid:2868) (cid:886)(cid:1872)(cid:2868)
+(cid:2870)
+(cid:887)(cid:1872)(cid:2868)
+(cid:2871)(cid:1745)
+(cid:1741) (cid:1853)(cid:2869)(cid:1744) (cid:1741) (cid:1874)(cid:2868)(cid:1744)
+(cid:1742)0 0 2 (cid:888)(cid:1872)(cid:2868) 12(cid:1872)(cid:2868) 20(cid:1872)(cid:2868) (cid:1745) (cid:1742) (cid:1853)(cid:2870)(cid:1745) (cid:1742) (cid:2009)(cid:2868)(cid:1745)
+(cid:1742)(cid:883) (cid:1872)(cid:3033) (cid:1872)(cid:3033) (cid:2870) (cid:1872)(cid:3033) (cid:2871) (cid:1872)(cid:3033) (cid:2872) (cid:1872)(cid:3033) (cid:2873) (cid:1745) (cid:1499)(cid:1742) (cid:1853)(cid:2871) (cid:1745) = (cid:1742) (cid:1869)(cid:3033) (cid:1745)
+(cid:1742) (cid:1745) (cid:1742) (cid:1745)
+(cid:1742)
+0 1 2(cid:1872)(cid:3033) (cid:885)(cid:1872)(cid:3033)
+(cid:2870)
+(cid:886)(cid:1872)(cid:3033)
+(cid:2871)
+(cid:887)(cid:1872)(cid:3033)
+(cid:2872) (cid:1745) (cid:1742)(cid:1853)(cid:2872)
+(cid:1745) (cid:1742)
+(cid:1874)(cid:3033)
+(cid:1745)
+(cid:1742) (cid:2870) (cid:2871)(cid:1745) (cid:1743)(cid:1853)(cid:2873)(cid:1746) (cid:1743)(cid:2009)(cid:3033) (cid:1746)
+(cid:1743)0 0 2 (cid:888)(cid:1872)(cid:3033) 12(cid:1872)(cid:3033) 20(cid:1872)(cid:3033) (cid:1746)
+
+81
+(cid:1839) (cid:1499) (cid:1853) (cid:3404) (cid:1854)
+(cid:1853) (cid:3404) (cid:1861)(cid:1866)(cid:1874)((cid:1839)) (cid:1499)(cid:1854)
+The position, velocity and acceleration trajectories obtained using
+quintic polynomial are given in Equations 3.25 to 3.27,
+(3.25)
+(cid:2870) (cid:2871) (cid:2872) (cid:2873)
+(cid:1869)(cid:1856) (cid:3404) (cid:1853)(1)(cid:1499)(cid:1855) (cid:3397)(cid:1853)(2)(cid:1499)(cid:1872)(cid:3397)(cid:1853)(3)(cid:1499)(cid:1872) (cid:3397)(cid:1853)(4)(cid:1499)(cid:1872) (cid:3397)(cid:1853)(5)(cid:1499)(cid:1872) (cid:3397)(cid:1853)(6)(cid:1499)(cid:1872)
+(3.26)
+(cid:2870) (cid:2871) (cid:2872)
+(cid:1874)(cid:1856) (cid:3404) (cid:1853)(2)(cid:1499)(cid:1855)+2(cid:1499)(cid:1853)(3)(cid:1499)(cid:1872)+3(cid:1499)(cid:1853)(4)(cid:1499)(cid:1872) +4(cid:1499)(cid:1853)(5)(cid:1499)(cid:1872) +5(cid:1499)(cid:1853)(6)(cid:1499)(cid:1872)
+(3.27)
+(cid:2870) (cid:2871)
+(cid:2009)(cid:1856) = 2(cid:1499)(cid:1853)(3)(cid:1499)(cid:1855) +6(cid:1499)(cid:1853)(4)(cid:1499)(cid:1872)+12(cid:1499)(cid:1853)(5)(cid:1499)(cid:1872) +20(cid:1499)(cid:1853)(6)(cid:1499)(cid:1872)
+3.6.4 Linear Segment Parabolic Blend (LSPB)
+Generator of a 3 DoF manipulator. For applications with many via-
+points, it is found from numerically iterative algorithm that the easiest
+solution is to set up independent LSPB trajectories between adjacent via
+points and then to connect them one by one to form the whole sample
+trajectory sequence.
+Linear segment parabolic blend (LSPB) is an appropriate joint
+space trajectory generation method when a constant velocity is desired along
+a portion of the path. In LSPB trajectory the velocity is initially ramped up 
+to its desired value and then ramped down when it approaches the goal
+position. To achieve this we specify the desired trajectory in three parts. The
+first part from time to time is a quadratic polynomial. This results in a
+linear ramp velocity, V . At time , called the blend time, the trajectory
+(cid:1872)(cid:2868) (cid:1872)(cid:3029)
+switches to a linear function. This corresponds to a constant velocity. Finally,
+(cid:1872)(cid:3029)
+at time the trajectory switches once again to a quadratic polynomial so
+that the
+(cid:1872)
+(cid:3033)ve
+(cid:3398)
+lo
+(cid:1872)
+c(cid:3029)ity is linear. The blend time is chosen that the position curve
+is symmetric.
+(cid:1872)(cid:3029)
+
+82
+The portion of the trajectory between and is found by
+symmetry considerations. The complete LSPB (cid:1872)(cid:3033) (cid:3) (cid:3398) tra (cid:1872) j(cid:3029)ectory (cid:1872) (cid:3033)(cid:3)is given in
+Equation 3.28.
+(cid:3028) (cid:2870)
+(cid:1869)(cid:2868) + (cid:2870)(cid:1872) (cid:882) (cid:3409) (cid:1872) (cid:3409) (cid:1872)(cid:3029) (3.28)
+(cid:1747)
+(cid:3044)(cid:3281)(cid:2878)(cid:3044)(cid:3116)(cid:2879)(cid:3023)(cid:3047)(cid:3281)
+(cid:1750)
+(cid:1869)((cid:1872)) = (cid:2870) (cid:3397) (cid:1848)(cid:1872) (cid:1872)(cid:3029) (cid:3407) (cid:1872) (cid:3409) (cid:1872)(cid:3033) (cid:3398)(cid:1872)(cid:3029)
+(cid:3118)
+(cid:1748) (cid:3028)(cid:3047)(cid:3281) (cid:3028) (cid:2870)
+(cid:1750) (cid:1869)(cid:3033) (cid:3398) (cid:2870) (cid:3397)(cid:1853)(cid:1872)(cid:3033)(cid:1872) (cid:3398) (cid:2870)(cid:1872) (cid:1872)(cid:3033) (cid:3398) (cid:1872)(cid:3029) (cid:3407) (cid:1872) (cid:3409) (cid:1872)(cid:3033)
+(cid:1749)
+3.6.5 Cartesian Space Trajectory
+A joint space trajectory planning algorithm generates a time
+sequence of values for the joint variables so that the manipulator is taken
+from the initial to the final configuration, eventually by moving through a
+(cid:1869)(cid:4666)(cid:1872))
+sequence of intermediate configurations. The resulting end-effector motion is
+not easily predictable, in view of the nonlinear effects introduced by direct
+kinematics. Whenever it is desired that the end-effector motion follows a
+geometrically specified path in the Cartesian space, it is necessary to plan
+trajectory execution directly in the same space. Planning can be done either
+by interpolating a sequence of prescribed path points.
+3.6.6 Interpolation
+Interpolation is a method of constructing new data points within the
+range of a discrete set of known data points. Interpolation adds smoothness to
+the movements, which are extremely desirable. In general the starting and
+ending positions are known, while the transition between these positions is to
+be computed. All of these can be converted to interpolation from 0 to 1..
+Values between 0 and 1 have some rather interesting properties, including the
+fact that when any value between 0 and 1 is multiplied with another value
+between 0 and 1 will result in a value between 0 and 1.
+
+83
+3.6.6.1 Position of waypoints
+Bezier (1972), Bezier curve is used to find the positions of the
+waypoints. A Bezier curve is a type of spline: a curve defined by control
+points. Bezier curves can be defined algebraically by parametric polynomial
+equations. A linear, or first-order, Bezier curve, is the simplest, and is used for
+constructing straight line path. Begin with a parameter, , which varies from 0
+to 1. We represent as a point on a line segment. However far is along the
+(cid:1872)
+segment, construct a point at that same distance ratio from to . That
+(cid:1872) (cid:1872)(cid:3)
+point will trace out the B zier curve from to , in this case a line
+(cid:1868)0 (cid:1868)1
+segment.
+(cid:1868)0 (cid:1868)1
+(3.29)
+(cid:1842)(cid:3) (cid:3404)(cid:3)((1 (cid:3398) (cid:1873)(cid:4667) (cid:1499)(cid:1868)0) +((cid:1873) (cid:1499)(cid:1868)1)
+Where
+is the trajectory between 0 and 1 for time using LSPB
+(cid:1873) (cid:1872)(cid:3) (cid:3)
+3.6.6.2 Gimbal lock and Quaternions
+As the DMDM manipulator is combination of two serial arms
+functioning as cooperative manipulator with common payload GPR, gimbal
+Lock and Quaternions are used in finding the way points. Gimbal lock is the
+loss of one DoF that occurs when the axes of two of the three gimbals used
+for spatial rotations are aligned in the same plane. This concept is similar to
+the singular configuration of the planar manipulator where joints aligned such
+that they impart the same motion at the end-effector, effectively reducing
+those joints to one DoF. This methodology uses advantages of serial and
+parallel manipulator combination DMDM manipulator. Gimbal lock problems
+often arise when using trigonometric rotation matrices to compute the inverse
+kinematics for angular velocity. One of the most salient examples of these
+
+84
+problems occurs when the difference between the end-effector orientation and
+the target rotation, both of which are represented by a rotation matrix, must be
+found. If a gimbal locked rotation matrix is one of these matrices, then the
+difference between orientations will be non-unique since one of the three
+angles is represents the lost DoF and can be chosen arbitrarily. This arbitrary
+angle selection leads to an arbitrary angular difference between the end-
+effector and target, which could lead to incorrect postures and very erratic
+joint motions.
+An alternate method of rotation representations immune to gimbal
+lock problems is quaternion representation, Ken Shoemake (1985) has
+transmuted the quaternion into a matrix, to be used in rotating a list of
+object vectors for rendering. Quaternions are non-commutative tuples
+comprised of four numbers
+(3.30)
+(cid:1869) = [(cid:1875),((cid:1876)(cid:481)(cid:1877)(cid:481)(cid:1878))]
+Where
+is a real number
+(cid:1875) are complex numbers
+(cid:1876)(cid:481)(cid:1877)(cid:481)(cid:1878)
+An orientation in 3D space can be written as a unit quaternion,
+(3.31)
+(cid:3044)
+(cid:1869)(cid:3048)(cid:3041)(cid:3036)(cid:3047) = (cid:1313)(cid:3044)(cid:1313)
+The unit quaternion can be used to represent rotation in 4D space
+on the surface of a unit sphere. This 4D representation can be summed,
+rotated and inverted without the singularity issues that occur in 3D. To
+perform 3D operations in 4D space, a 3X3 rotation matrix must first be
+converted to quaternion notation.
+
+85
+3.6.6.3 Orientation of waypoints
+To obtain the work space of DMDM manipulator the orientation of
+the waypoints has been found using Spherical Linear Interpolation (SLERP).
+A formula presented in Ken Shoemake (1985) for spherical linear
+interpolation from to with parameter moving from 0 to 1, can be
+obtained from the 4-D geometry.
+(cid:1869)(cid:2869) (cid:1869)(cid:2870) (cid:1873)
+(3.32)
+(cid:2929)(cid:2919)(cid:2924)(cid:4666)(cid:2869)(cid:2879)(cid:3048)(cid:4667)(cid:3087) (cid:2929)(cid:2919)(cid:2924)(cid:3048)(cid:3087)
+(cid:1871)(cid:1864)(cid:1857)(cid:1870)(cid:1868)((cid:1869)(cid:2869)(cid:481)(cid:1869)(cid:2870)(cid:482)(cid:1873)) = (cid:2929)(cid:2919)(cid:2924)(cid:3087) (cid:1869)(cid:2869) + (cid:2929)(cid:2919)(cid:2924)(cid:3087) (cid:1869)(cid:2870)
+Where
+(cid:2879)(cid:2869)
+(cid:2016) = cos ((cid:1869)(cid:2869) (cid:942)(cid:1869)(cid:2870))
+Figure 3.12 shows the flow chart of inverse kinematics using NIM
+algorithm. It focuses on iterative process in getting trajectory using forward
+and inverse kinematic through iteration and closed loop algorithm. It presents
+use of inverse Jacobins methods for finding joint velocity vector .
+(cid:543)(cid:1869)
+3.7 TRAJECTORY FOR DEPLOYMENT FORWARD
+KINEMATICS USING NIM
+Manipulator arm Folding is performed as shown in Figure 3.16 and
+3.17 when the mine detection process is halted. The arm is retrieved from
+folded home position and deployment is performed when the mine detection
+process is initialized, here the arm is deployed from its home position to the
+ready position with 300mm clearance from the ground as shown in
+Figure 3.11 and 3.13. The folding and deployment operations are carried with
+maximum velocity of 4 /sec for revolute joints and 5mm/sec for prismatic
+joints to meet the power requirement of the actuating Brushless DC motor
+(BLDC).
+
+86
+Table 3.6 Joint values of DMDM Manipulator for deployment
+Joint Values
+Joint Initial Final
+Turret 0 0 
+Shoulder -175 0 
+Elbow 0 15 
+Forearm 0 mm 0 mm
+Wrist 0 0 
+Sensor 0 0 
+Figure 3.11 DMDM manipulator initial position of deployment
+Table 3.6 shows the initial and final position of joint values of
+DMDM manipulator during deployment using NIM algorithm. Table 3.7
+shows the initial and final position of joint values of DMDM manipulator
+during folding using NIM algorithm.
+
+87
+Figure 3.12 Flow chart for kinematic analysis using Numerically
+Iterative Method (NIM) algorithm
+
+88
+Figure 3.13 DMDM manipulator final position of deployment
+3.7.1 Generation of Straight Line Trajectory After Deployment
+The inverse kinematics approach to obtain the desired straight line
+trajectory after the deployment to desired Cartesian co-ordinate was only
+attained when the above mentioned modification were made to the dual arm
+as discussed in the manipulability of DMDM manipulator. The various
+methods for computing inverse kinematics like Jacobian transpose, Jacobian
+pseudo-inverse and Damped least-squares are implemented to verify the
+different cases of straight line motion by moving both the arms in a dual-arm
+cooperative mode form their end-effectors common origin to 750mm on the
+either side and also for various ground clearance from the sensor in the range
+of 300 to 500 mm. The straight line trajectory is obtained from Cartesian
+space trajectory by computing the intermediate waypoint between the end-
+effectors initial pose to the either ends (final pose) and combining them to
+get a straight line swing as depicted in Figure 3.14 and 3.15.
+
+89
+Figure 3.14 Final position on LHS of straight line trajectory
+Figure 3.15 Final position on RHS of straight line trajectory
+
+90
+3.7.2 Generation of Trajectory for folding
+Table 3.7 Joint values for folding
+Joint Values
+Joint Initial Final
+Turret 0 0 
+Shoulder 0 -175 
+Elbow 0 0 
+Forearm 0 mm 0 mm
+Wrist 0 0 
+Sensor 0 0 
+Figure 3.16 Initial position of folding
+Figure 3.17 Final position of folding
+
+91
+3.7.3 Workspace Analysis
+Volume of space which can be reached by the end-effector is the
+workspace of the robot. There are two types of workspace,
+1. Reachable Workspace - Volume of space where the end-
+effector can reach in at least one orientation.
+2. Dexterous Workspace - Volume of space where the end-
+effector can attain different orientations. The dexterous
+workspace is a subspace of the reachable workspace.
+A manipulator with less than 6 Degrees of Freedom (DoF) cannot
+take any arbitrary position and orientation in space. The workspace is
+characterized by the manipulator geometry and the mechanical joint limits.
+For an n-DoF manipulator, the reachable workspace is the geometric locus of
+the points that can be achieved by considering the direct kinematics equation.
+Among various methods Jacobian rank deficiency method is used to find
+workspace and for workspace trajectory the numerically iterative algorithm
+method discussed above has been used.
+3.7.4 Jacobian Rank Deficiency Method
+The method is applicable to kinematic chains that can be modeled
+using the Denavit-Hartenberg representation for serial kinematic chains. This
+method is based upon analytical criteria for determining singular behavior of
+the mechanism. By manipulating the Jacobian of the DMDM manipulator by
+the row rank deficiency condition, the singularities are computed. Then these
+singularities are substituted into the constraint equations to parameterize
+singular surfaces. The boundary conditions of the joints are substituted to
+obtain the other set of singularities. These singularities are substituted in the
+point wrist vector Equation 3.21 to obtain the range of motion of the DMDM
+
+92
+manipulator wrist in three dimensional space, which is the workspace of the
+DMDM manipulator. These singularities are plotted in MATLAB to develop
+all the surfaces enveloping the workspace of the DMDM manipulator.
+3.7.5 Workspace Analysis Methodology
+In order to analytically find expressions for the boundary surfaces
+of manipulators, it is necessary
+1. To develop a set of analytical criteria to obtain the positioning
+of the end effector in terms of generalized coordinates.
+2. To determine the boundary surfaces due to singularities
+associated with the set, and
+3. To determine the subset of these surfaces due to joint limits
+and it is combined all the surfaces to develop the workspace
+3.7.6 Workspace Calculation
+The workspaces of the each of the arm is calculated individually
+and are then plotted together, the volume common to both the arm is the work
+volume of the double arm. As suggested earlier the dual-arm straight line
+mine detection operation was possible only with the modified DMDM
+manipulator by improving the dexterity at the wrist joint. For dual arm work
+space was found using Pappus-Guldinus theorem.
+3.7.6.1 Rank-deficiency singularity set
+The determinant of the Jacobian found as discussed in 3.7.4 is
+calculated by applying Rank-deficiency condition. First the Jacobian is
+checked for columns and rows with all elements equal to zero, if this
+
+93
+condition occurs then the corresponding joint variable and coordinate axis
+respectively is ignored during singularity calculation.
+is a zero column matrix and hence it is ignored, the Jacobian
+matrix is a non-square matrix,
+(cid:1836)(cid:2875)
+3 6
+(3.33)
+(cid:1836) = [(cid:1836)(cid:883) (cid:1836)(cid:884) (cid:1836)(cid:885) (cid:1836)(cid:886) (cid:1836)(cid:887) (cid:1836)6]
+The square sub-Jacobians of the above matrix are determined and
+presented in Equation 3.22. The number of sub-Jacobians and the
+combination of the columns are given by finding the combinations of number
+of columns ( ) and number of rows ( ) of the Jacobian without
+repetition. The number of sub-Jacobians found is 20.
+(cid:1836)(cid:3040) = 6 (cid:1836)(cid:3041) = 3
+3.7.6.2 Cloud points of DMDM manipulator
+In order to obtain the cloud points for the true double arm
+configuration, the intersecting cloud points of the individual arms are only
+extracted. As discussed previously that these cloud points are extracted from
+the singular surface only and the points between the surfaces are not
+computed, hence the possibility of intersection of the points are very less. To
+overcome this, the decimal accuracy of the points is reduced by rounding off
+to 1 decimal point from the original 3 decimal points.. The cloud points of the
+DMDM manipulator workspace are only the points extracted by an
+unorthodox method. The results of the trajectory generation for different
+requirements using numerically iterative method based on LSPB and work
+space analysis are discussed in forthcoming sections.
+3.8 RESULTS AND DISCUSSION
+Detailed simulation results of DMDM manipulator trajectory
+generation from this investigation is presented in this chapter. In addition,
+workspace analysis of DMDM manipulator is also discussed.
+
+94
+3.8.1 Scope and Objective
+MATLAB simulation based on numerically iterative method (NIM)
+algorithm adopted in the present work to generate the three trajectories for the
+following,
+1. To reach the Cartesian co-ordinate for deploying
+2. To reach the Cartesian co-ordinate after deploying the end
+effector to reach the extremes on left and right side on the
+frontal terrain surface.
+3. To fold back the manipulator such that the mine detection
+sensor reaches home position
+3.8.2 Results of Forward Kinematics for Deployment
+The forward kinematics without passive hinge joint configuration
+was manipulatable in case of single arm only, but the desired straight line
+trajectory for the same was unattainable in the simulation. In case of DMDM
+manipulator configuration it was completely unmanipulable. As discussed
+earlier this condition was suppressed when the free joint (hinge pin) was
+considered as a revolute joint. Deployment is performed when the mine
+detection process is initialized, and the arm is deployed from its home
+position to the mission position with 300mm clearance of GPR from the
+ground. The MATLAB based deployment of DMDM manipulator using
+simulation is as in Figure 3.18 and 3.19. The simulation result shows the
+angular displacement of back arm was completed by the forward kinematics
+of the DMDM manipulator from initial position to final position travel. It is
+observed from joint parameters that for an angular displacement of 175o the
+angular velocity of the back arm joint ranges from 0 to 4o/s and the angular
+acceleration of the joint varies from -0.18 to 0.18o/s2. The Cartesian
+
+95
+co-ordinate of the end effector after deployment as in Figure 3.19 is given
+Table 4.1. This table tabulates the normal, orientation, approach and position
+vector. This is represented in MATLAB simulation as given in Figure 3.20.
+(a)
+(b)
+(c)
+Figure 3.18 Joint space trajectory of back arm during deployment
+(a) angular displacement, (b) angular velocity and
+(c) angular acceleration
+
+96
+Initial position F i nal position
+Figure 3.19 Initial and final position during deployment
+Table 3.8 Cartesian co-ordinates of the end effector after deployment
+Rotation matrix in radians Position vector
+in m
+Normal Orientation Approach
+0 1 0 1.123
+0 0 -1 0.0
+-1 0 0 -1.0546
+0 0 0 1
+Figure 3.20 MATLAB simulation output after deployment
+
+97
+3.8.3 Results of Inverse Kinematics for Straight Line Cartesian
+Trajectory
+The inverse kinematics approach to obtain the desired straight line
+trajectory has only attained after the consideration of the passive hinge joint
+one additional DoF to single arm which was with 5 DoF in MATLAB. The
+various methods for computing inverse kinematics like Jacobian transpose,
+Jacobian pseudo-inverse and damped least-squares are implemented to obtain
+straight line motion. The MATLAB simulation is carried out using NIM
+algorithm to generate the trajectory of the DMDM manipulator end-effector to
+move from initial Cartesian co-ordinates pose given in Table 3.8 to RHS
+extreme 750mm Cartesian co-ordinates pose given in Table 3.9 and to LHS
+extreme 750mm Cartesian co-ordinates pose given in Table 3.10. The straight
+line trajectory is obtained by computing the intermediate waypoints between
+the end-effectors initial pose to the either ends (final pose) and combining
+them to get a straight line trajectory.
+The algorithm formulation is as below and framed based on the
+methodology discussed in previous sections numerically iterative trajectory
+generation. (MATLAB Code is given in APPENDIX I).
+The MATLAB model is formulated using
+a. Kinematic D_H parameters of all seven joints
+i. Turret
+ii. Back arm
+iii. Fore arm
+iv. Linear
+v. Roll,
+
+98
+vi. Hinge and
+vii. End effector
+b. Modelling of connecting links using kinematic parameter
+c. Modelling of right arm and left arm based on the modelled
+link
+d. Model of DMDM manipulator
+e. Input of current position after deployment
+f. Formulation of inverse kinematics to obtain joint values for
+instantaneous task space
+g. Formulation of forward kinematics to obtain instantaneous
+task space based on LSPB for line segments
+h. Step f and g iteration using different inverse Jacobian methods
+i. In the algorithm three methods like Jacobian transpose,
+pseudo inverse and DLS are used to calculate inverse Jacobian
+j. From inverse Jacobian desired joint angles are found for given
+final position of end effector
+Table 3.9 Cartesian frame co-ordinates of the end effector for 0.75m
+movement on RHS
+Rotation matrix in radians Position vector
+in m
+Normal Orientation Approach
+0 1 0 1.123
+0 0 -1 -0.750
+-1 0 0 -1.0546
+0 0 0 1
+
+99
+Table 3.10 Cartesian frame co-ordinates of the end effector for 0.75m
+movement on LHS
+Rotation matrix in radians Position vector
+in m
+Normal Orientation Approach
+0 1 0 1.123
+0 0 -1 0.750
+-1 0.18673 0 -1.0546
+0 0 0 1
+3.8.4 Singularity Analysis of Inverse Kinematics
+Simulation carried out for straight line trajectory of DMDM
+manipulator with back arm link length of 1123mm (1.123m), and the method
+used to determine the inverse Jacobian in the inverse kinematics algorithm as
+Jacobian Transpose (JT) and Damped least square (DLS) for scanning of
+750mm on RHS and LHS. The joint/link offset parameter of link 3 between
+back arm joint and fore arm joint in real hardware for right arm is 142 mm
+and for left arm it is 166 mm. This due to constraint in the provisioning of the
+fore arm joint motor and linear joint motor in the same envelop. Since same
+joint offset is not possible in real hardware simulation results are presented as
+per D-H parameters of final configuration found from the kinematic study.
+The observations made from the simulation results for right arm
+joint space right hand side is that the maximum angular displacement required
+by the turret joint is 35o through DLS method but same with JT method is
+35.5o. This validates that the DLS method is a numerically stable method of
+selecting required joint angle ( . JT method completes the Cartesian space
+with 2.7% more angular displacement, it attains singularity if the angular
+(cid:959)(cid:1869))
+displacement is not increased by 2.7% compared to turret joint angular
+
+100
+displacement achieved by DLS method, to reach the desired end effector
+co-ordinate. These results are given in Tables 3.11 and 3.12. From the
+Figures 3.23 and 3.24 it has been observed that the difference in joint angles
+of right and left arms vary by 2o magnitude if the joint offset of link 3 is
+different (142 and 166 for right and left arm respectively).
+Table 3.11 Joint angles of Right arm in NIM- JT method
+Linear
+Joint angles in degrees for 750mm on RHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian Turret Back Fore Roll joint Hinge End
+space mm (J1) arm (J2) arm (J3) (J5) pin (J6) effector (J7)
+75.00 0.00 -6.44 6.08 0.00 0.00 -0.36
+150.00 1.08 -6.42 6.19 1.08 0.00 0.07
+225.00 4.33 -6.38 6.42 4.33 0.02 1.25
+300.00 9.72 -6.41 6.48 9.72 0.06 2.80
+375.00 16.06 -6.62 6.04 16.06 -0.09 3.99
+450.00 22.13 -7.00 5.05 22.12 -0.62 4.56
+525.00 27.82 -7.53 3.57 27.78 -1.69 4.67
+600.00 32.23 -8.07 1.99 32.11 -3.04 4.53
+675.00 34.72 -8.43 0.92 34.52 -4.04 4.40
+750.00 35.52 -8.56 0.54 35.29 -4.41 4.35
+J4 Linear joint is separately discussed in forthcoming sections and in
+experimental results for maintaining the ground clearance
+
+101
+Figure 3.21 JT based trajectory of right arm joint angular displacement
+Table 3.12 Joint angles of Right arm in NIM- DLS method
+Linear
+Joint angles in degrees for 750mm on RHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75.00 0.00 -6.32 5.97 0.00 0.00 -0.35
+150.00 1.06 -6.30 6.07 1.06 0.00 0.08
+225.00 4.26 -6.26 6.30 4.26 0.02 1.24
+300.00 9.58 -6.29 6.36 9.58 0.05 2.76
+375.00 15.82 -6.50 5.93 15.82 -0.08 3.94
+450.00 21.80 -6.87 4.96 21.80 -0.61 4.50
+525.00 27.41 -7.39 3.49 27.37 -1.67 4.60
+600.00 31.76 -7.92 1.93 31.63 -2.99 4.47
+675.00 34.21 -8.27 0.87 34.01 -3.98 4.33
+750.00 35.00 -8.39 0.50 34.76 -4.34 4.29
+
+102
+Table 3.11 shows the results obtained in the simulation for JT
+scheme of NIM algorithm with the back arm length of 1123 mm. It is clearly
+established from the Figure 3.21 that to obtain 750 straight line trajectory all
+the four rotary joints are simultaneously controlled with range of values from
+0o to 35.5o. The turret and roll joints are dominating the trajectory while two
+joints namely back arm joint and fore arm joints are varying in magnitude of
+2.1o and 5.5o respectively. Hinge joint is passive joint but freely rotates with
+the end effector both with magnitude of 4o approximately.
+It is observed from Figures 3.22 and 3.23 that while using DLS
+method for trajectory generation, the joint space angular displacements of
+turret joints are less compared to that obtained from JT method for right arm
+and left arm of DMDM manipulator.
+Figure 3.22 Joint angular displacements of right arm turret
+It is also observed that from Figure 3.24 (a) and (b) is that while
+using DLS method for trajectory generation, the joint space angular
+displacements of roll joints are less compared to that obtained from JT
+method for right arm and left arm of DMDM manipulator.
+
+103
+Figure 3.23 Joint angular displacements of left arm turret
+(a)
+(b)
+Figure 3.24 Joint angular displacements (a) of left arm roll joint (b) of
+right arm roll joint
+
+104
+Simulation carried out for straight line trajectory of DMDM
+manipulator with back arm link length of 1123mm (1.123m), and the method
+used to determine the inverse Jacobian in the inverse kinematics algorithm as
+Jacobian Transpose (JT) and Damped least square (DLS) as in Tables 3.13
+and 3.14.
+Table 3.13 Joint angles of Right arm in NIM- JT method
+Linear
+Joint angles in degrees for 750mm on LHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75.00 -3.06 -6.73 5.88 -3.06 0.12 6.68
+150.00 -9.06 -7.07 4.79 -9.05 0.41 4.78
+225.00 -14.82 -7.56 3.28 -14.78 1.12 2.40
+300.00 -20.22 -8.16 1.42 -20.09 2.32 -0.29
+375.00 -24.65 -8.78 -0.45 -24.37 3.80 -2.80
+450.00 -28.05 -9.32 -2.11 -27.59 5.28 -4.89
+525.00 -30.56 -9.76 -3.47 -29.90 6.59 -6.50
+600.00 -32.27 -10.08 -4.47 -31.45 7.60 -7.64
+675.00 -33.27 -10.27 -5.08 -32.34 8.23 -8.31
+750.00 -33.60 -10.34 -5.28 -32.63 8.45 -8.54
+The observations made from the simulation results for right arm
+joint space for scanning of 750mm left hand side is that the maximum angular
+displacement required by the turret joint is 32o through DLS method but same
+with JT method is 33.2 o. This validates that the DLS method is a numerically
+stable method of selecting required joint angle ( . JT method completes
+(cid:959)(cid:1869))
+
+105
+the Cartesian space with 3.6% more angular displacement, it attains
+singularity if the angular displacement is not increased by 3.6% compared to
+turret joint angular displacement achieved by DLS method, to reach the
+desired end effector co-ordinate.
+Table 3.14 Joint angles of Right arm in NIM- DLS method
+Linear
+Joint angles in degrees for 750mm on LHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75.00 -3.02 -6.54 5.71 -3.01 0.12 6.59
+150.00 -8.93 -6.87 4.63 -8.91 0.41 4.72
+225.00 -14.60 -7.35 3.13 -14.56 1.11 2.37
+300.00 -19.92 -7.94 1.29 -19.79 2.29 -0.29
+375.00 -24.29 -8.54 -0.56 -24.01 3.74 -2.76
+450.00 -27.64 -9.07 -2.20 -27.18 5.21 -4.82
+525.00 -30.11 -9.50 -3.55 -29.46 6.50 -6.41
+600.00 -31.79 -9.81 -4.54 -30.99 7.49 -7.54
+675.00 -32.78 -10.00 -5.14 -31.87 8.12 -8.20
+750.00 -33.10 -10.06 -5.34 -32.15 8.33 -8.42
+Simulation carried out for straight line trajectory of DMDM
+manipulator with back arm link length of 1123mm (1.123m), and the method
+used to determine the inverse jacobian in the inverse kinematics algorithm as
+Jacobian Transpose (JT) and Damped least square (DLS) as in Table 3.15
+and 3.16.
+
+106
+Table 3.15 Joint angles of Left arm in NIM-JT method
+Linear
+Joint angles in degrees for 750mm on RHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75.00 0.00 -6.44 6.08 0.00 0.00 -0.36
+150.00 1.08 -6.50 5.96 1.08 0.00 -0.23
+225.00 4.29 -6.69 5.51 4.29 -0.07 0.04
+300.00 9.53 -7.09 4.46 9.52 -0.38 0.14
+375.00 15.56 -7.70 2.78 15.51 -1.23 -0.20
+450.00 21.21 -8.42 0.69 21.06 -2.65 -0.85
+525.00 26.44 -9.21 -1.72 26.06 -4.65 -1.65
+600.00 30.46 -9.90 -3.91 29.78 -6.71 -2.30
+675.00 32.72 -10.31 -5.29 31.81 -8.08 -2.66
+750.00 33.44 -10.45 -5.76 32.45 -8.56 -2.78
+The observations made from the simulation results for left arm joint
+space for scanning of 750mm right hand side is that the maximum angular
+displacement required by the roll joint is 31.9o through DLS method but same
+with JT method is 32.9o. This validates that the DLS method is a numerically
+stable method of selecting required joint angle ( . JT method completes the
+Cartesian space with 3% more angular displacement, it attains singularity if
+(cid:959)(cid:1869))
+the angular displacement is not increased by 3% compared to turret joint
+angular displacement achieved by DLS method, to reach the desired end
+effector co-ordinate.
+
+107
+Table 3.16 Joint angles of Left arm in NIM- DLS method
+Linear
+Joint angles in degrees for 750mm on RHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75.00 0.00 -6.32 5.97 0.00 0.00 -0.35
+150.00 1.06 -6.37 5.85 1.06 0.00 -0.22
+225.00 4.22 -6.56 5.40 4.23 -0.07 0.04
+300.00 9.39 -6.96 4.37 9.38 -0.38 0.14
+375.00 15.33 -7.56 2.71 15.28 -1.21 -0.19
+450.00 20.90 -8.26 0.65 20.75 -2.61 -0.84
+525.00 26.05 -9.04 -1.74 25.68 -4.58 -1.63
+600.00 30.01 -9.70 -3.91 29.34 -6.61 -2.27
+675.00 32.23 -10.10 -5.28 31.34 -7.97 -2.63
+750.00 32.95 -10.24 -5.74 31.97 -8.44 -2.74
+Simulation carried out for straight line trajectory of DMDM
+manipulator with back arm link length of 1123mm (1.123m), and the method
+used to determine the inverse Jacobian in the inverse kinematics algorithm as
+Jacobian Transpose (JT) and Damped least square (DLS) as in Table 3.17
+and 3.18.
+The observations made from the simulation results for left arm joint
+space for scanning of 750mm left hand side is that the maximum angular
+displacement required by the roll joint is 34.9o through DLS method but same
+with JT method is 35.9o. This validates that the DLS method is a numerically
+stable method of selecting required joint angle ( JT method completes the
+Cartesian space with 3% more angular displacement, it attains singularity if
+(cid:959)(cid:1869)).
+the angular displacement is not increased by 3% compared to turret joint
+angular displacement achieved by DLS method, to reach the desired end
+effector co-ordinate.
+
+108
+Table 3.17 Joint angles of Left arm in NIM- JT method
+Linear
+Joint angles in degrees for 750mm on LHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75.00 -3.03431 -6.31568 6.335058 -3.03128 0.072697 7.443564
+150.00 -9.09464 -6.2248 6.514339 -9.09194 0.013327 7.22147
+225.00 -15.0543 -6.29816 6.192131 -15.0517 0.071957 6.344594
+300.00 -20.7501 -6.53407 5.392467 -20.7436 0.434247 4.895132
+375.00 -25.4934 -6.86924 4.325295 -25.4691 1.111647 3.241809
+450.00 -29.1681 -7.22606 3.221863 -29.1069 1.956872 1.693353
+525.00 -31.8857 -7.5497 2.235613 -31.7744 2.802562 0.40529
+600.00 -33.7484 -7.80273 1.469596 -33.5867 3.50604 -0.54427
+675.00 -34.834 -7.96235 0.987402 -34.6355 3.966648 -1.12177
+750.00 -35.9906 -8.01672 0.823117 -35.9787 4.126413 -1.31515
+Table 3.18 Joint angles of Left arm in NIM- JT method
+Linear
+Joint angles in degrees for 750mm on LHS and Back arm
+displacement
+Link length of 1.123m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75.00 -3.03 -6.20 6.23 -3.03 0.07 7.46
+150.00 -9.09 -6.11 6.41 -9.09 0.01 7.23
+225.00 -15.05 -6.18 6.09 -15.05 0.07 6.36
+300.00 -20.75 -6.42 5.29 -20.74 0.43 4.91
+375.00 -25.49 -6.75 4.21 -25.47 1.11 3.25
+450.00 -29.17 -7.10 3.10 -29.11 1.95 1.70
+525.00 -31.88 -7.42 2.11 -31.77 2.80 0.41
+600.00 -33.75 -7.67 1.34 -33.58 3.50 -0.54
+675.00 -34.83 -7.83 0.85 -34.63 3.97 -1.12
+750.00 -35.19 -7.88 0.69 -34.98 4.12 -1.31
+
+109
+3.8.5 Influence of Link Parameter on Inverse Kinematics
+Simulation carried out for straight line trajectory of DMDM
+manipulator with back arm link length of 0.9m (900mm). But the solution
+neither was nor converged due to singularity, as the 900mm back arm length
+was not sufficient to reach desired Cartesian coordinates. But it was giving
+solution for back arm length of 950mm and the results for right arm trajectory
+with DLS and JT as shown in Table 3.19 and 3.20.
+It was also giving solution for back arm length of 950mm and the
+results for left arm trajectory with DLS and JT as shown in Table 3.21 and
+3.22.
+Table 3.19 Joint angles of Right arm in NIM- DLS method
+Linear
+Joint angles in degrees for 750mm on RHS and Back arm
+displacement
+Link length of 0.95m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75 0.00 -8.75 -0.45 0.00 0.00 -9.20
+150 1.07 -8.71 -0.36 1.06 -0.16 -8.77
+225 4.30 -8.63 -0.19 4.26 -0.64 -7.60
+300 9.66 -8.62 -0.18 9.56 -1.43 -5.98
+375 15.96 -8.78 -0.62 15.77 -2.50 -4.56
+450 21.97 -9.13 -1.54 21.65 -3.87 -3.64
+525 27.61 -9.63 -2.91 27.07 -5.65 -3.08
+600 31.96 -10.15 -4.34 31.17 -7.46 -2.79
+675 34.41 -10.48 -5.30 33.43 -8.68 -2.66
+750 35.20 -10.60 -5.64 34.15 -9.11 -2.62
+
+110
+Table 3.20 Joint angles of Right arm in NIM- JT method
+Linear
+Joint angles in degrees for 750mm on RHS and Back arm
+displacement
+Link length of 0.95m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75 0.00 -8.73 -0.46 0.00 0.00 -9.20
+150 1.07 -8.70 -0.38 1.06 -0.16 -8.77
+225 4.30 -8.62 -0.21 4.26 -0.64 -7.60
+300 9.66 -8.60 -0.19 9.56 -1.43 -5.98
+375 15.96 -8.76 -0.64 15.77 -2.50 -4.56
+450 21.97 -9.11 -1.56 21.65 -3.88 -3.64
+525 27.61 -9.62 -2.92 27.07 -5.65 -3.08
+600 31.96 -10.13 -4.35 31.17 -7.46 -2.79
+675 34.41 -10.48 -5.31 33.43 -8.68 -2.66
+750 35.20 -10.59 -5.65 34.15 -9.11 -2.62
+Table 3.21 Joint angles of Left arm in NIM- DLS method
+Linear
+Joint angles in degrees for 750mm on LHS and Back arm
+displacement
+Link length of 0.95m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75 -3.06 -8.44 -0.41 -3.01 0.54 -1.41
+150 -9.18 -8.36 -0.24 -9.06 1.42 -1.56
+225 -15.18 -8.47 -0.51 -15.00 2.39 -2.23
+300 -20.92 -8.76 -1.22 -20.62 3.57 -3.37
+375 -25.68 -9.13 -2.16 -25.24 4.89 -4.67
+450 -29.37 -9.52 -3.14 -28.77 6.18 -5.89
+525 -32.09 -9.87 -4.02 -31.33 7.32 -6.90
+600 -33.95 -10.13 -4.69 -33.06 8.21 -7.65
+675 -35.04 -10.29 -5.12 -34.06 8.77 -8.11
+750 -35.40 -10.35 -5.27 -34.39 8.96 -8.26
+
+111
+As mentioned earlier the joint/link offset parameter of link 3
+between back arm joint and fore arm joint in real hardware for right arm is
+142 mm and for left arm it is 166 mm. This is due to constraint in the
+provisioning of the fore arm joint motor and linear joint motor in the same
+envelop. Since same joint offset is not possible in real hardware simulation
+results are presented as per D-H parameters of final configuration found from
+the kinematic study.
+Table 3.22 Joint angles of Left arm in NIM- JT method
+Linear
+Joint angles in degrees for 750mm on LHS and Back arm
+displacement
+Link length of 0.95m
+in mm
+Cartesian
+J1 J2 J3 J5 J6 J7
+space mm
+75 -3.06 -8.48 -0.36 -3.01 0.54 -1.41
+150 -9.18 -8.41 -0.19 -9.06 1.42 -1.56
+225 -15.18 -8.52 -0.47 -15.00 2.39 -2.23
+300 -20.92 -8.80 -1.17 -20.62 3.57 -3.36
+375 -25.68 -9.19 -2.11 -25.24 4.89 -4.67
+450 -29.37 -9.58 -3.08 -28.77 6.18 -5.89
+525 -32.09 -9.92 -3.95 -31.33 7.32 -6.90
+600 -33.95 -10.19 -4.63 -33.06 8.21 -7.65
+675 -35.04 -10.36 -5.06 -34.06 8.77 -8.11
+750 -35.40 -10.41 -5.20 -34.39 8.96 -8.26
+The method used to determine the inverse Jacobian in the inverse
+kinematics algorithm is Jacobian Transpose (JT) and Damped least square
+(DLS). It is observed from the Tables 3.19 to 3.22 that for variation in link
+
+112
+length the role of DLS or JT method has no impact on joint space trajectories
+for RHS and LHS extremes of 750mm displacement in straight line Cartesian
+trajectory.
+Simulation carried out for straight line trajectory of DMDM
+manipulator with back arm link length of 0.95m (950mm) and the method
+used to determine the inverse Jacobian in the inverse kinematics algorithm is
+Jacobian Transpose (JT) and Damped least square (DLS). It is observed that
+for variation in link length the role of DLS or JT method has no impact on
+joint space trajectories for RHS and LHS extremes of 750mm displacement in
+straight line Cartesian trajectory. But variation in link length influence
+significantly the joint space trajectories irrespective of inverse Jacobian
+method used.
+Simulation carried out for straight line trajectory of DMDM
+manipulator by varying the back arm link length from 900 mm to 1123mm,
+and the method used to determine the inverse jacobian in the inverse
+kinematics algorithm as Damped Least Square (DLS) as in Table 3.23.
+The observations made are listed below from the simulation results
+for right arm joint space for scanning of 750mm right hand side is shown in
+Figure 3.25 and 3.26
+1. The maximum deviation of angular displacement required by
+the fore arm joint has occurred at Cartesian displacement of
+75mm, to the amplitude of 11.23o more with back arm length
+of 1123mm. in comparison with 950mm length.
+2. The amplitude variation in percentage is 89.6 % for the
+750mm task space displacement of the endeffector in case of
+fore arm joint space trajectory is also observed.
+
+113
+3. The maximum deviation of angular displacement required by
+the back arm joint has occurred at Cartesian displacement of
+75mm, to the amplitude of 2.4o with back arm length of
+1123mm. in comparison to that with 950mm length.
+4. The amplitude variation in percentage is 8.29 % only for the
+750mm task space displacement of the endeffector in case of
+back arm joint space trajectory is also observed.
+Table 3.23 Fore arm and back arm joint angles
+Linear
+Back arm Joint
+Fore arm Joint angles displacement
+Max angles in degrees
+Max
+in degrees (J3) of End
+deviation (J2)
+deviation
+effector in mm
+of joint
+of joint
+Back arm link length parameter Back arm link
+Cartesian parameter
+in mm length in mm
+space
+950 1000 1123 950 1000 1123
+-5.26 1.32 5.96 11.23 75 -8.74 -8.01 -6.31 2.42
+-4.94 1.417 6.07 11.01 150 -8.711 -7.98 -6.2 2.41
+-4.02 1.60 6.29 10.31 225 -8.63 -7.91 -6.25 2.37
+-2.67 1.63 6.36 9.03 300 -8.62 -7.9 -6.2 2.32
+-1.4 1.19 5.93 7.33 375 -8.78 -8.09 -6.50 2.28
+-0.58 0.25 4.95 5.543 450 -9.131 -8.4 -6.87 2.25
+0.24 -1.13 3.48 3.7 525 -9.63 -8.96 -7.39 2.24
+-0.34 -2.64 1.92 2.27 600 -10.15 -9.48 -7.91 2.2
+-0.57 -3.59 0.86 1.43 675 -10.48 -9.82 -8.26 2.22
+-0.674 -3.94 0.49 1.16 750 -10.6 -9.9 -8.38 2.21
+
+114
+Figure 3.25 Fore arm joint angle and Linear displacement of GPR for
+different back arm link lengths
+Figure 3.26 Back arm joint angle and Linear displacement of GPR for
+different back arm link lengths
+
+115
+3.8.6 Results of Joint Space Trajectory Comparison of Right and
+Left arms for Straight Line Cartesian Space
+Simulation is carried out with DLS method for back arm link length
+of 1123mm, for complete task space trajectory of end effector. Figure 3.27
+and 3.28 depicts the synchronized joint space trajectories of turret and roll
+joints and back arm and fore arm joints. It is observed that right arm leads left
+arm during the trajectory generation of endeffectors linear displacement by
+750mm on RHS for example the turret joint angle of right arm is 35o at
+750mm on RHS but that of left arm is only 33.1o. During RHS side trajectory
+right arm leads as shown in figure 3.27. It is observed that left arm leads right
+arm during the trajectory generation of endeffectors Cartesian space
+displacement by 750mm on LHS for example the turret joint angle of left arm
+is 35o at 750mm on RHS but that of right arm is only 33.1o. During LHS side
+trajectory left arm leads as shown in Figure 3.27. Similar trajectories are
+obtained for all other rotary joints namely back arm joint, fore arm joint, roll
+joint, hinge joint and tip of both right and left arm are shown in Figures 3.27
+and 3.28.
+Figure 3.27 Turret, back arm and fore arm joints angular displacement
+
+116
+Figure 3.28 Roll joint, hinge and end effector angular displacement
+3.8.7 Results of Linear Actuator Joint Space Trajectory for Different
+GPR Ground Clearances
+Figure 3.29 Linear actuator displacement for different GPR ground
+clearances
+
+117
+Simulation is carried out with DLS method for back arm link length
+of 1123mm, for trajectory of linear actuator. Figure 3.29 and Table 3.24
+depicts the synchronized joint space trajectories of linear joints of both the
+arms. It is observed as given below that during the trajectory generation of
+endeffectors linear displacement by 750mm on RHS for 300mm and 400mm
+inter distance of GPR and the ground
+1. The maximum deviation of linear displacement required by
+the right arm linear actuator joint only 3mm for 100mm
+ground clearance variation
+2. The corresponding percentage error is 5.5%
+3. The maximum deviation of linear displacement required by
+the left arm linear actuator joint only 2mm for 100mm
+ground clearance variation
+4. The corresponding percentage error is 4.8%
+5. It is due to the fore arm joint angle shows 100 percent rise in
+angular displacement
+6. The fore arm joint angle is 6o during the 300mm gap of GPR
+and the ground, but same is 12o for 400mm gap of the same.
+Table 3.24 Linear actuator joint space trajectory of DMDM Manipulator
+for Different GPR ground clearances -NIM algorithm
+Linear actuator (J7) displacement in mm
+Ground
+clearance in Right arm Left arm
+mm
+750mm RHS 750mm LHS 750mm RHS 750mm LHS
+300 52 116 121 39
+400 55 116 122 41
+deviation 3 0 1 2
+% 5.5 0 0.8 4.8
+
+118
+3.8.8 Analysis of Execution Time for Inverse Kinematics for Straight
+Line Cartesian Trajectory of DMDM Manipulator
+The results tabulated in Table 3.25 are obtained from the profiler in
+MATLAB for the dual-arm motion for straight line trajectory. It shows that
+the Jacobian transpose (JT) method is the least computationally efficient
+while observing the closely on its profiler output the most time was spend in
+computing the step gain suggesting a need for efficient step gain computing
+method. The time taken by the Jacobian Pseudo-inverse (PI) was very
+marginally lesser than the Damped least-squares (DLS) but given its
+advantage of its good stability near singular region DLS makes it a perfect
+method for inverse kinematics computation in NIM algorithm. Hence to
+analyse singularity issues JT and DLS methods are only discussed.
+Table 3.25 Execution time for inverse kinematics for straight line
+Cartesian trajectory
+Ground Inverse Kinematics Methods used in NIM
+Parameters for 40
+clearance
+waypoints JT PI DLS
+of GPR
+No. of iterations 6271 286 290
+300 mm
+Execution time (sec) 11.585 0.611 0.625
+No. of iterations 5984 398 400
+400 mm
+Execution time (sec) 11.064 0.827 0.846
+No. of iterations 5899 397 400
+450 mm
+Execution time (sec) 10.911 0.812 0.828
+No. of iterations 5840 399 392
+500 mm
+Execution time (sec) 10.801 0.829 0.828
+
+119
+3.8.9 Work Space Analysis of DMDM Manipulator
+The workspace of the right and left arm of DMDM manipulator is
+formed by computing the singular surfaces by substituting the singular values
+in the wrist position vector of the respective arms as discussed in section work
+space analysis in this chapter earlier. Figure 3.30 shows the workspace of the
+dual arm without inter collision. The cloud points of all reachable positions by
+the DMDM manipulator are extracted by extracting the nodes of the mesh of
+all the singular surfaces found from trajectories generated using NIM
+algorithm. The cloud points of the double arm manipulator as shown in
+Figure 3.31 is extracted from the combined workspace of the individual arm,
+however there are unreachable position exist in this workspace. In order to
+obtain the cloud points for the true double arm configuration, the intersecting
+cloud points of the individual arms are only extracted.
+As discussed previously that these cloud points are extracted from
+the singular surface only and the points between the surfaces are not
+computed, hence the possibility of intersection of the points are very less. To
+overcome this, the decimal accuracy of the points is reduced by rounding off
+to 1 decimal point from the original 3 decimal points. Using the developed
+trajectory generation scheme, reachable workspace for DMDM arm has been
+worked out and found to be 0.35m3.The blue dotted pattern on the cloud
+points of the DMDM manipulator workspace is as shown in the Figure 3.31
+
+120
+Figure 3.30 MATLAB simulation of workspace output of individual
+arms of DMDM manipulator
+
+121
+Figure 3.31 MATLAB simulation based Cloud points of both arms of
+DMDM manipulator workspace
+
+122
+Figure 3.32 MATLAB simulation based Cloud points of DMDM
+manipulator true workspace
+
+123
+3.9 SUMMARY
+Exhaustive study on modelling and analysis of dual arm mine
+detection mobile (DMDM) manipulator presented through brief description
+on UGV with The kinematic analysis for DMDM manipulator and generation
+of trajectory for specific applications like deployment of arm, straight line
+trajectory through NIM are studied in this chapter. Role of various inverse
+Jacobian methods like Jacobian transpose, DLS on singularity analysis has
+been investigated. Simulation of desired trajectories in MATLAB was carried
+out. Required joint space parameters are found using NIM algorithm for
+implementing in the controller to control real DMDM manipulator hardware
+worked out. Work space analysis of DMDM manipulator has been carried out
+and true work space cloud points are presented. Since this NIM algorithm
+utilizes all DoFs of DMDM manipulator, as a need may arise for simple and
+lesser DoF based control scheme, GRM algorithm is discussed in chapter 4
+for straight line trajectory generation specifically.
+Theoretical study simulation was carried out with the same joint
+offset value of 142 mm for both the arms which is practically not possible.
+Since same joint offset is not possible in real hardware simulation, results are
+presented as per D-H parameters of final configuration found in the kinematic
+study.
+The result shows that in simulation the difference between turret
+joint angles for right arm and left arm found to be more in experiment than
+that found in simulation. This is discussed in detail in experimental results in
+chapter 5.

@@ -1,0 +1,501 @@
+37
+CHAPTER 2
+2 INTELLIGENT EMERGENCY MESSAGE
+DISSEMINATION
+2.1 INTRODUCTION
+In V2V communication disseminating warning messages in a
+timely and efficient way through VANET can save many lives and reduce
+road traffic congestion. When there is an urgent information to be intimated to
+anyone moving in the same location, broadcast process is used. The message
+initiator broadcasts the message and not everyone will hear this message
+because of the short transmission range. Therefore, one or more vehicles need
+to retransmit the message. Which node should relay and how to provide
+reliable broadcast using minimum resources is a research issues. Normally,
+selection of the next relaying hop is the major problem in VANET
+broadcasting. Since there is no central coordinator in an ad hoc network.
+Broadcasting in VANET considers the following metrics in
+designing an efficient broadcast protocol. The first metric is reliability, is that
+a broadcast message should be delivered to as many vehicles as possible
+within an area. The second metric is overhead, which is that delivery of
+broadcast message to all vehicles should generate as few redundant messages
+as possible. The last metric is the speed of data dissemination that is a
+broadcast message should be delivered to all the vehicles as fast as possible.
+
+38
+Although a broadcast message can reach all the vehicles, it will be
+meaningless if it arrives too late.
+2.2 EXISTING WORK
+VANET broadcasting falls into the following categories. Simple
+flooding, distance based broadcasting and location based broadcasting.
+2.2.1 Simple Flooding
+In the Simple Flooding (SF) mechanism, if a vehicle is inside a
+target region and if it receives a warning message for the first time, it re-
+broadcasts the received message exactly once. Upon reception of a broadcast
+message, a vehicle immediately rebroadcasts the message. This approach can
+provide a high speed of data dissemination. It is also simple as it does not
+perform any computation. However, it does not perform well in dense and
+sparse areas. Particularly, in dense area such as traffic jam during rush hours,
+the simple flooding can cause high collision, leading to low reliability with a
+lot of redundant broadcast messages. In sparse area such as highways during
+night time, vehicles move fast and possibly have no neighbor in their
+transmission range. The simple flooding in such disconnected network is
+useless as there is no neighbor being able to receive and convey the message.
+2.2.2 Distance Based Broadcasting
+In this scheme, the forwarder selection is based upon the
+geographical location of the vehicles. The vehicle with the longer distance
+shall be the next relaying hop. To implement it, each vehicle has its own timer.
+Upon receiving an accident report, this timer starts. The duration of the timer
+is inversely proportional to the relative distance between itself and the
+
+39
+broadcaster. When the time expires, it will relay the message. To suppress the
+number of messages, when a vehicle hears the redundant message, assuming
+that the other vehicles have already relayed the report, it will stop broadcast.
+Thus, the vehicle with the longest distance to the broadcaster shall be the next
+relaying hop because its transmission waiting time is the shortest. However, in
+this approach, the reception probability is a potential problem.
+2.2.3 Location Based Broadcasting
+The heuristic underlying the distance method is that each
+broadcast retransmission in the system should attempt to cover the most
+additional physical area as possible. The location method addresses this
+heuristic more directly by using vehicle location to calculate the area covered
+by previous transmissions and the amount of area that would be covered by
+potential new transmissions. When a new broadcast message is received, a
+vehicle using this method first performs an assessment delay to observe the
+location of other neighbor vehicles that also retransmit the message. It then
+calculates the intersection of transmit areas of those neighbors. Finally, it is
+able to calculate how much new area would be covered by the neighbors, and
+select a neighbor which has greater coverage area than other.
+The location based method often is the most efficient method in
+selecting vehicles to rebroadcast, but it also has the strictest requirement on
+vehicle capabilities. Vehicles are required to measure their location relative to
+each other. Thus high-performing methods such as distance and location are
+attractive for VANET broadcast applications.
+
+40
+2.3 EMERGENCY MESSAGE DISSEMINATION FOR
+VEHICULAR ENVIRONMENTS
+Emergency Message Dissemination for Vehicular Environments
+(EMDV) is one of the existing broadcasting protocol (Marc et al 2009). In this
+protocol, when a vehicle identifies any emergency situation, it prepares the
+message and finds the neighbor who is very closer to the destination area and
+assigned that neighbor is next hop broadcaster. When a vehicle receives an
+emergency message, it checks whether the vehicle lies inside the
+dissemination area. If it lies within the area, it then checks whether it is a
+forwarder of the message. If so, it repeats the same procedure for broadcasting
+the received message. This EMDV does not explicitly attempt to reduce
+unnecessary re-broadcasts caused by hidden terminal effects or by link failure.
+2.4 INTELLIGENT EMERGENCY MESSAGE
+DISSEMINATION
+The main purpose of IMED protocol is to broadcast a message
+efficiently in a specified target region. The vehicle starts broadcasting one or
+more emergency warning messages to the neighbor vehicles in the target
+region. Target region is calculated between the sender vehicle to next road
+joins, which may be away by certain distance called Target Position
+represented by the X and Y coordinates (TP.X, TP.Y). The proposed IMED
+algorithm modified the forwarder node selection used in EMDV. The detailed
+IMED protocol operation is as follows.
+2.4.1 Structure of Broadcast Message
+The structure of broadcast message is shown in Figure 2.1. The
+broadcast packet has the eight fields. Their description is as follows.
+
+41
+Message ID
+The Message ID is unique and generated by the initiator of the
+warning message. This ID will be the same throughout the dissemination
+process and the intermediate vehicles cannot modify this Message ID. This ID
+is used for the detection of duplicate messages.
+Target Position
+When a vehicle (initiator) finds the hazard zone it defines the
+target region and this region cannot be modified by intermediate vehicles.
+Event Position
+This is the position of the hazard zone. It is created by the
+initiator and cannot be modified by the intermediate vehicles.
+Sender ID
+The sender ID is the identity of the sender vehicle (initiator or
+forwarder). The forwarder replaces the sender ID with its own ID before re-
+broadcasting the message.
+Sender Position
+The sender position is the position of the sender vehicle at the
+time of broadcast. This field will be updated in a packet by each forwarder
+before it re-broadcasts the message.
+
+42
+Max_bcast
+This field indicates the number of times this message can be
+broadcast if the broadcaster has not received an acknowledgment by the next
+hop broadcaster.
+Forwarder ID
+The sender vehicle selects the forwarder in the direction of
+dissemination and adds the selected vehicle ID as the preferred forwarder ID
+in a message.
+Target Event Sender
+Message Sender Forwarder
+Position Position position
+Max_bcast Message
+ID ID ID
+TP.X TP.Y E.X E.Y S.X X.Y
+Figure 2.1 Structure of Broadcast Message
+Neighbors Neighbor Neighbor Transmitter
+X Y Speed
+Sl.No ID Count Height
+1
+2 ---
+:
+:
+N
+Figure 2.2 Neighbor Table Structure
+
+43
+Message
+This indicates the emergency situation. If a vehicle is
+approaching a hazard zone, the network layer will then send this message to
+the display device.
+2.4.2 Proposed Algorithm
+This proposed algorithm performs its broadcasting based on the
+neighbor information. Every vehicle maintains a neighbor table. Structure of
+the neighbor table is shown in Figure 2.2. Whenever a vehicle receives a hello
+beacons from its neighbors, this table will be updated. In this table, Neighbor
+Sl.No indicates the number of neighbors in the table. Neighbor ID indicates
+the identity number of neighbor. X and Y are neighbor s position. Speed
+represents the neighbor vehicle speed. Neighbor Count is indicating the total
+number of neighbor vehicles. Height of the neighbor vehicle transmitter will
+be stored in the field Transmitter Height.
+2.4.2.1 Preparation of Hello Beacon
+Every vehicle broadcast hello beacons at a particular time
+interval. Following steps are performed in beacons transmission.
+(cid:2) Count the number of entries in neighbor table.
+(cid:2) Find out the speed of the concerned vehicle, transmitter
+height, and X, Y position of the vehicle with the help of GPS.
+(cid:2) Prepare a hello beacon to carry the above information.
+(cid:2) Broadcast to all the neighbor vehicles.
+
+44
+2.4.2.2 Updation of Neighbor Table
+If a vehicle receives any hello beacons the neighbor table is
+updated as follows.
+(cid:2) Read the neighbor vehicle id from the message.
+(cid:2) Check whether the id already exists in the table.
+(cid:2) If so, then update the record with message details like X,Y
+position, transmitter height and neighbor count.
+(cid:2) If the id is not available in the table then create a new record
+with message details like X, Y position, transmitter height
+and neighbor count.
+2.4.2.3 Initiation of Emergency Message
+When an emergency situation occurs, the nearest vehicle that is
+called message initiator prepares an emergency message and broadcasts to
+other vehicle.
+First, it makes a decision about the distance of how far the
+message needs to be broadcasted. The proposed scheme assumes that the
+message should be distributed up to next road junctions. GPS of the vehicle is
+used to find the next road joins. Once the target is finalized, the Target
+Position (TP.X, TP.Y) will be found using the same GPS system.
+Next, the message initiator will decide how many times the
+message should be rebroadcasted if the acknowledgment is not received from
+the next hop broadcaster. This count will be stored in the variable called
+max_bcast. The proposed algorithm assumes a minimum threshold value of 3
+to max_bcast for reducing the unnecessary broadcasting.
+
+45
+Afterwards it calls the intelligent forwarder selection algorithm
+with neighbor table information for selecting the next forwarder from its
+neighbors. After this forwarder selection, initiator will prepare an emergency
+message with Target X,Y Positions, Event X,Y Positions, Initiator s X,Y
+position, max_bcast and next forwarder ID.
+Finally, the prepared message will be broadcast to all its
+neighbors. It starts listening for the acknowledgment from the next forwarder.
+If the acknowledgement does not receive within the specified time, the
+forwarder id from the neighbor table is deleted and once again the forwarder
+selection algorithm is called and the message rebroadcast with new forwarder
+id. The number of rebroadcasting should not be greater than the max_bcast.
+2.4.2.4 Intelligent Forwarder Selection Algorithm
+The main objective of the proposed scheme is providing a reliable
+rebroadcasting and avoiding unnecessary data flow in the network. Thus, this
+proposal gives an intelligent forwarder selection method for the next hop
+message forwarder. It will perform the following operations.
+Step 1 Identify the distance between the sender to the target region
+using Euclidean norms given by the equation 2.1.
+(cid:2)(cid:3) = (cid:12)((cid:3).(cid:13) (cid:2).(cid:13))(cid:14) + ((cid:3)(cid:15).(cid:16) (cid:2).(cid:16))(cid:14) (2.1)
+(cid:4)(cid:5)(cid:6)(cid:7)(cid:8)(cid:9)(cid:10)(cid:11)
+where ST is the distance between the sender position to the
+distance
+target position, T.X, T.Y is the target s X,Y positions, S.X,S.Y is
+the sender s X,Y positions.
+Step 2 Calculate the highest transmission coverage distance by using,
+(cid:17) = (cid:2)(cid:3) (cid:2) (cid:20)(cid:21) (2.2)
+(cid:7)(cid:10)(cid:4) (cid:4)(cid:5)(cid:6)(cid:7)(cid:8)(cid:9)(cid:10)(cid:11) (cid:18)(cid:19)
+
+46
+where H is highest transmission coverage distance ,S is the
+tcd TR
+sender s transmission coverage area and mt is minimum
+threshold value. Here, the minimum threshold value is assumed
+as 100 meters.
+Step 3 Calculate the distance between the target and the neighbours
+using equation 2.3
+(cid:22)(cid:23)(cid:3) = (cid:12)((cid:3)(cid:15).(cid:13) (cid:22)(cid:23).(cid:13))(cid:14) + ((cid:3)(cid:15).(cid:16) (cid:22)(cid:23).(cid:16))(cid:14) (2.3)
+(cid:4)(cid:5)(cid:6)(cid:7)
+where neT is the distance between the neighbor to the target
+dist
+position, ne.X , ne.Y are X,Y are the positions of the neighbor.
+Step 4 Find out the neighbours whose distance is less than the H .
+tcd
+Collect these neighbours and form a subset called
+close_target_set given by equation 2.4.
+(cid:24)(cid:25)(cid:26)(cid:27)(cid:23) = !(cid:22)(cid:23) ,(cid:22)(cid:23) ,(cid:22)(cid:23) (cid:22)(cid:23) $ (cid:22)(cid:23):(cid:22)(cid:23)(cid:3) > (cid:17)
+(cid:7)(cid:8)(cid:28)(cid:29)(cid:11)(cid:7) " (cid:14) # (cid:9), (cid:4)(cid:5)(cid:6)(cid:7) (cid:7)(cid:10)(cid:4)
+(cid:30)(cid:31)
+(2.4)
+Step 5 Choose a neighbour vehicle whose transmitter is located in
+maximum height. If there is more than one vehicle in this
+category, then select a vehicle which has maximum neighbors.
+This selected neighbour is the next forwarder and the ID of this
+neighbour will be returned to the message preparation.
+2.4.2.5 Rebroadcasting
+When a vehicle receives the emergency message, first it will
+check whether the vehicle is located within the target region of the received
+
+47
+message. If the above condition is true, it will accept the message otherwise
+reject.
+Once the message is accepted, it will compare its ID with the
+forwarder ID in the message. If the comparison is false, it will simply forward
+the message to the vehicle s on board display unit. If the comparison is true
+then that vehicle is responsible for the next hop.
+First, it will send an acknowledgement to the sender. Next it will
+call intelligent forwarder selection algorithm for handling next hoping and
+then rebroadcast the same message to its neighbor with the next hop forwarder
+and wait for acknowledgement for a specified time. If the time exceeds, to end
+then call for forwarder selection algorithm. Flow chart of the proposed
+algorithm shown in Figure 2.3.
+
+48
+
+49
+
+50
+Figure 2.3 Flow chart of the proposed IEMD algorithm
+2.5 EXPERIMENTAL SETUP
+2.5.1 System Assumption
+(i) All vehicles in the simulation scenario are equipped with IEEE
+802.11p wireless devices operating on a centre frequency of 5.9
+GHz with the transmission range up to few hundred meters.
+
+51
+(ii) All vehicles are equipped with a GPS device to acquire the position
+of a vehicle at any given time.
+(iii) All vehicles move with a constant speed.
+2.5.2 Network Scenario
+The network is considered as a static network. Vehicles are
+densely deployed. Vehicles can periodically send beacon message. All the
+vehicles are assumed to know their geographical locations. There are 10 to 80
+vehicles in the network and one of the vehicles generates an emergency packet
+and forwards that packet to its neighbor using broadcasting technique. Table
+2.1 shows the simulation parameters. Same network environment is used for
+testing the works proposed in the thesis.
+Table 2.1 Simulation Parameters
+Simulation Parameters Specifications
+Frequency 5.9 GHz
+Channel model Free space
+Antenna type Omni-directional
+Transmission range (m) 300-1000
+Vehicle density 10-80
+Number of lanes/direction 1
+Vehicle speed (m/s) 15
+Simulation time 1000 s
+Beaconing interval 1/10 s
+
+52
+2.6 PERFORMANCE EVALUVATION
+The performance of the IEMD protocol is evaluated and
+compared with the performance of SF and EMDV protocols. The network is
+simulated using network simulator (ns2) and the results are discussed in the
+following sections.
+2.6.1 Performance Metrics
+The objective of the present research is to improve the reliability
+so that all the vehicles receive the emergency message. The following
+performance metrics are used to evaluate the performance of IEMD protocol.
+Delay measures the average end-to-end transmission delay by taking
+into account only the correctly received packets.
+Number of Forwarders represents the number of vehicles relaying a
+packet before it is correctly delivered.
+Message delivery ratio represents the ratio between numbers of
+vehicles that successfully received the broadcasts to the total number of
+vehicles in the network.
+Redundancy is defined as the ratio of message retransmission.
+2.7 RESULTS AND DISCUSSIONS
+The network is created and simulated as per the simulation
+parameters given above. The network is tested with protocols such as SF,
+EMDV and proposed IEMD. The performance metrics like delay, number of
+forwarders, reliability and overhead are measured and tabulated. The
+
+53
+performance based on the delay of all the protocols are tabulated in Table 2.2
+and the corresponding graphical representation is shown in Figure 2.4.
+Table 2.2 Comparison of IEMD based on Delay
+Delay (ms)
+Vehicle Density
+SF EMDV IEMD
+10 95 56 45
+20 103 62 53
+30 112 64 55
+40 119 67 58
+50 122 68 62
+60 126 80 71
+70 131 88 79
+80 136 95 86
+Performance
+118 72.5 63.6
+Improvement
+
+54
+150
+125
+100
+75
+50
+25
+0
+10 20 30 40 50 60 70 80
+Figure 2.4 Comparison of IEMD based on Delay
+When comparing IEMD with SF and EMDV, it is observed that,
+delay is reduced 54.4ms and 8.9ms respectively. Hence, compared to the
+existing protocols, the proposed protocol reduces the delay time.
+The performance of forwarder vehicles are tabulated in Table 2.3
+and the corresponding graphical representation is shown in Figure 2.5.
+Table 2.3 Comparison of IEMD based on Forwarder Vehicles
+Number of Forwarder vehicles
+Vehicle Density
+SF EMDV IEMD
+10 10 4 2
+20 20 5 4
+30 30 7 4
+40 40 9 5
+50 50 10 5
+60 60 12 6
+70 70 15 6
+80 80 15 7
+Performance
+45 9.6 4.8
+Improvement
+)sm(yaleD
+IEMD
+EMDV
+SF
+Vehicle Density
+
+55
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+0
+10 20 30 40 50 60 70 80
+Figure 2.5 Comparison of IEMD based on Forwarder Vehicles
+From the Figure 2.5, it is observed that, the number of forwarder
+vehicles are increases when vehicle density is increases. When comparing
+IEMD with SF and EMDV, number forwarders are reduced by 41 and5
+respectively. Hence, the proposed protocol reduces the number of forwarder
+vehicles than the existing protocols.
+Table 2.4 Comparison of IEMD based on Message Delivery Ratio
+Vehicle Density Message Delivery Ratio(%)
+SF EMDV IEMD
+10 95 98 100
+20 85 92 98
+30 80 88 97
+40 76 86 95
+50 70 82 93
+60 67 79 93
+70 65 78 91
+80 60 78 90
+Performance
+69.8 79.6 89.3
+Improvement
+sredrawroF
+fo
+rebmuN
+IEMD
+EMDV
+SF
+Vehicle Densisty
+
+56
+The performance of message delivery ratio is tabulated in Table
+2.4 and the corresponding graphical representation is shown in Figure 2.6.
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+0
+10 20 30 40 50 60 70 80
+Figure 2.6 Comparison of IEMD based on Message Delivery Ratio
+From the Figure 2.6, it is observed that, message delivery ratio
+decreases when vehicle density increases. When comparing IEMD with SF
+and EMDV, message delivery ratio is increased by 19.5 % and 9.7%
+respectively. Hence, the proposed protocol increased message delivery ratio
+more than the existing protocols.
+The performances of message redundancy are tabulated in Table
+2.5 and the corresponding graphical representation is shown in Figure 2.7.
+)%(oitaR
+yrevileD
+egasseM
+IEMD
+EMDV
+SF
+Vehicle Density
+
+57
+Table 2.5 Comparison of IEMD based on Redundancy
+Redundancy (%)
+Vehicle Density
+SF EMDV IEMDV
+10 90 10 10
+20 92 20 15
+30 95 26 18
+40 98 33 23
+50 100 39 30
+60 100 45 35
+70 100 51 39
+80 100 61 44
+Performance
+95.5 33.8 24.9
+Improvement
+100
+90
+80
+70
+60
+50
+40
+30
+20
+10
+0
+10 20 30 40 50 60 70 80
+Figure 2.7 Comparison of IEMD based on Redundancy
+)%(
+ycnadnudeR
+IEMD
+EMDV
+SF
+Vehicle Density
+
+58
+From the Figure 2.7, it is observed that, redundancy is increased
+when vehicle density is increases. When comparing IEMD with SF and
+EMDV, message redundancy is reduced by 70 % and 9% respectively.
+This chapter discussed IEMD protocol for VANET and found
+that IEMD is better in performance than the existing protocols SF and EMDV.
+The next chapter discusses priority based message broadcasting.

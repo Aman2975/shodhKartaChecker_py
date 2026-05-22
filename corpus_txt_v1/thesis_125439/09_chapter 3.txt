@@ -1,0 +1,104 @@
+Chapter 3
+INTELLIGENT SELECTION OF GARBAGE COLLECTOR
+3.1 INTRODUCTION
+In this chapter the need and issues of the switching between garbage collectors of the
+precious research are critically analyzed. These discussions are very important and
+motivating to propose the need of automatic and switching model among different
+garbage collectors.
+3.2 RELATED WORK FOR INTELLIGENT SELECTION OF GC
+The most important contribution in the field is given by Sunil Soman and et al. [8]. They
+performed experiments on 11 benchmarks, across a wide-range of heap sizes. It included
+five different collectors and each garbage collector gives best performance at least once.
+These garbage collectors include semispace copying, generational collection, mark sweep
+collection and hybrid of these collector systems. To address the resource requirement of
+future applications they presented the design and implementation of a novel VM
+extension that is able to switch dynamically among a number of diverse GC systems at
+runtime. The system was overviewed and how to reduce the overhead of such of an
+approach is also described. In particular they aggressively specialize the program for the
+underlying GC. To enable correctness they employed a method invalidation and on-stack-
+replacement (OSR). The proposed approach can be inefficient if the points at which OSR
+occur (OSR points) are frequent. In the proposed GC system the OSR points reside at
+every point in the code at which a garbage collection may be triggered. A novel approach
+to OSR and decouple its implementation from code generation was also proposed and
+considered. The new version of OSR improves performance by 9% on average. Both the
+techniques use the efficient switching functionality: annotation-guided GC selection and
+automatic GC switching. Each java program was annotated with the best-performing GC
+for a range of heap sizes. Upon invocation, the JVM switches to the GC specified by the
+annotation for the currently available heap size.
+
+Chapter 3: Intelligent Selection of Garbage Collector 26
+The five GCs that were considered in the work were semispace copying (SS), a
+generational/semispace hybrid (GSS), a generational/mark-sweep hybrid (GMS), a non-
+generational semispace/mark-sweep hybrid (CMS), and Mark-sweep (MS). These
+systems use stop-the-world collection and require that all mutators should be paused
+when garbage collector is running. To implement switching between GCs they stop each
+executing mutator thread and the empirical evaluation shows that, on average, the system
+introduces 4% overhead (approx.) when it performs no switching. Annotation-guided
+switching improves performance by 21-34% (depending on the heap size) over the worst-
+performing GC. For automatic switching the system dynamically monitors the
+performance of the GC and identifies when a switch will perform better. When memory
+resources are taken away from JVM by the operating system, the system automatically
+switches to a GC that prevents OutOfMemory errors and improves the performance in
+new heap-size. The results indicate that automatic switching system can improve
+performance by 22% on average. To investigate the potential of application specific GC
+they presented experimental results for benchmark execution time using a wide-range of
+heap sizes. The results indicate that no single GC system enables the best performance
+for all the applications. The results support the findings of others that no single collection
+system enables the best performance across different benchmarks. Also no single system
+performs best across heap sizes for a single benchmark/input pair.
+To exploit the execution behavior that is specific to both the application and
+underlying resource availability, Jikes RVM is extended to enable dynamic switching
+between GCs. The goal is to enable application-specific garbage collection and to
+improve the performance of applications for which there exists GC switch points and to
+do so without imposing significant overhead. The various technical issues involved in
+enabling support for switching between garbage collectors is described at execution time.
+The most important issue is to efficiently use the virtual address space between GCs
+because different GC algorithms expect different heap layouts. A mechanism was also
+proposed to guide switching decisions automatically, when the specified resources are
+suddenly constrained. The switching system has the advantage that it can switch to a GC
+that gives best performance at small heap sizes. It can prevent OutOfMemory error and
+avoids termination of program if the memory is reclaimed by the operating system.
+
+Chapter 3: Intelligent Selection of Garbage Collector 27
+Garbage collector has a significant effect on overall execution time because of the
+indirect impact caused by the manner in which the GC algorithm rearranges heap-
+allocated data after collections. This affects the locality of reference and application
+execution time. Jeremy Singer et. al. [9] used machine learning technique to build a
+prediction model that can predict a better GC algorithm for Java program. The technique
+was implemented in Jikes RVM and was tested on several standard benchmark suites.
+The experimental setup consists of Jikes RVM 2.4.6 with 512 MB fixed heap size and
+benchmarks from DaCapo suite on linux1A32 with 1 GB RAM. The proposed technique
+achieves 5% speedup in overall execution time (averaged across all test programs for all
+heap sizes) compared with selecting the default GC algorithm. The results show that the
+proposed predictor could achieve an average 17% speedup on the same experiments.
+It was also proved that the optimal GC algorithm for a single application changes
+with the change in heap size. There are two techniques to select a GC for an application;
+static and dynamic approach. Static selection [21] chooses a single GC algorithm for the
+entire program execution while dynamic selection [31] uses several GC algorithms and
+switches between them at runtime. The major drawback of these techniques is that these
+techniques require large number of profiling runs. They presented a novel approach that
+uses machine learning to select a suitable GC algorithm for a program that has not been
+seen before by looking at how similar programs perform with the whole range of GC
+algorithm. To make the machine learning technique effective, several complications
+needs to be resolved because GC algorithm depends on other factors also apart from just
+the program.
+As the JVM heap size varies, performance of GC algorithm for different program
+changes. In their experiments the size of the heap was the input metric. Initial (-Xms) and
+maximum (-Xmx) heap size was set to the same value. It was observed that various GC
+algorithms perform relatively different when the heap size is varied. The heap size used
+in the experiments is 16, 32, 48, 64, 96, 128, 160, 192, 224, 256 and 512 MB. Some of
+the benchmarks were not executed at smaller heap size.
+The main contribution of these researchers reveals the fact to improve upon the
+concept of the automatic selection of the garbage collector. Soman and et al. [8] has also
+
+Chapter 3: Intelligent Selection of Garbage Collector 28
+proposed for future research, to reduce the overhead of automatic switching and
+dynamically identify switch points online. Other issues which were not considered in the
+research are frequency of collections, allocation rates, and memory hierarchy behavior
+also needs consideration. We are of the opinion that these issues are very significantly
+affecting the performance of the garbage collector on the JVM during the execution of
+the program. Moreover some of the contributions of Jeremy Singer et. al.[9] are the
+achievement of 5% speedup for standard benchmark programs by using the GC algorithm
+predicted by their model before automatic selection. The more improvement can be
+achieved if other different issues considering the performance of the garbage collector
+can be considered simultaneously.

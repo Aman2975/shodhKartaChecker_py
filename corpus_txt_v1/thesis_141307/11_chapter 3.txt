@@ -1,0 +1,660 @@
+54
+CHAPTER 3
+SLIDING WINDOW BASED MODELLING FOR EHCO
+Internet Protocol Television (IPTV) is rapidly gaining popularity
+due to its extensive adoption of broadband Internet services and recent
+progress in video technologies and is expected to make a mark in most of the
+households as viewed by Jopling & Sabia (2006). The vital factors that are to
+be considered in IPTV deployment are its cost-savings when provided with
+Voice over Internet Protocol (VoIP) and Internet service bundles, improved
+accessibility by several mobile devices and compatibility with recent content
+distribution channels such as social networks and online movie rentals
+(Calyam et al 2009).
+Telecommunication service providers are interested in IPTV
+services to penetrate into the lives of their broadband subscribers.
+Telecommunication service providers are inducing IPTV service worldwide
+over suburban broadband access networks and competing against cable
+service providers and media corporations (Won et al 2008). Recently, it has
+been observed that there is an irrefutable global fashion on developing IPTV
+network among telecommunication companies. This is mainly due to the
+unique advantages of the IPTV such as its flexibility to support personalized
+service as it transmits the user requests to the control center instantly and it
+easily recognizes the user identity. Alternatively, all data on IPTV are
+encoded as a sequence of IP packets and communicated to the viewers via the
+residential broadband access network. This unique feature eliminates the
+conventional constraints of watching TV and moreover, any Internet
+
+55
+connectable digital devices provided with a multimedia player could be a
+ TV . These unique features offer more chances for generating new services
+on the next generation TV industry (Chiu et al 2011).
+Various researchers have handled most of the technical problems in
+implementing IPTV service in existing or redesigned infrastructures (Agrawal
+et al 2007). Varied data delivery techniques, such as multicast (Imran et al
+2007) and Peer-to-Peer (P2P) (Sentinelli et al 2007) style bartering have been
+analyzed to minimize the network traffic at the backbone while preventing
+degradation in Quality of Experience (QoE).
+Despite the paramount effort to improve the Quality of Service
+(QoS) of the Internet, IPTV service providers are yet to provide better user
+Quality of Experience than conventional TV technology (Calyam et al 2012).
+Moreover, the main factor which is to be seriously considered in the
+deployment of the IPTV is the network cost. Caching of video contents can be
+a significant solution that lessens the problems of the users in IPTV s on-
+demand services (De Vleeschauwer & Laevens 2008). Generally, as a
+segment of popular movies are mostly requested by several users, if certain
+popular video contents are cached, the load of storage servers can be
+lightened. Moreover, cached video contents can be immediately streamed to
+users without any start-up delay.
+In an IPTV network, Video on Demand creates vast unicast traffic
+from the Video Head Office to subscribers and, thus, necessitates added
+equipment resources in the network. In order to minimize this traffic (overall
+network cost), segment of the video content may be accumulated in caches
+closer to subscribers (DSLAMs, COs, and/or in IOs) which is shown in
+Figure 3.1. The main issue focused is to find the optimal size and localities of
+the cache memory in IPTV networks, and to determine the appropriate titles
+
+56
+and services which should be cache at the suitable locations to attain the
+maximum cost effectiveness (Krogfoss et al 2009).
+ICC,
+PLTV,
+Subscribers DSLAM CO IO VHO
+VoD,
+NPVR 
+C1
+C1 3TB
+C1 3TB
+Cn Cn
+M
+e
+m
+M
+o M
+e
+r e
+m
+y 11 m1GB
+o
+o
+r GB
+r
+y
+y
+Figure 3.1 Hierarchical caching in IPTV network
+Hierarchical caching architectures which comprise of DSLAMs,
+COs, IOs, and VHO, along with the optimization approaches for IPTV
+networks have been analyzed in Krogfoss et al (2008). There have been
+various research works on caching techniques for multimedia services
+(Cobarzan & Boszormenyi 2007, Chen et al 2003). Especially, various
+caching approaches for various hit ratio metrics are analyzed in
+Ghandeharizadeh & Shayandeh (2007). Sofman & Krogfoss (2009) have
+described the analytical model for hierarchical cache optimization in an IPTV
+network.
+The relationship between cache hit rates and the popularity
+distribution of VOD titles is briefly examined in this approach to set the stage.
+Then hierarchical cache optimization technique in IPTV networks is
+explained. Krogfoss et al (2009) have described two modeling approaches for
+hierarchical cache optimization in IPTV networks in order to determine the
+optimal cache architecture using a heuristic algorithm. As an extension of the
+
+57
+Krogfoss et al (2009) approach, the proposed work uses an efficient
+Evolutionary Algorithm (EA) for determining optimal cache memory size and
+content distribution at every layer to minimize the overall network costs.
+EAs are stochastic search techniques that imitate the symbol of
+natural biological evolution and the social behavior of certain species such as
+ants, bees, etc. The behavior of such species is directed by learning,
+adaptation, and evolution as stated by Jopling & Sabia (2006). In order to
+mimic the competent behavior of these species, various approaches based on
+these EA have been developed that provide fast and robust solutions to
+complex optimization problems. An efficient EA approach is used in this
+research to determine the optimal cache memory size which in turn minimizes
+the network cost.
+3.1 IPTV NETWORK S TAXONOMY AND MODELING
+The relationship between cache hit rates and the popularity
+distribution of VOD titles is briefly examined in the following section.
+3.1.1 Hit Rate in Hierarchical Networks
+The following discussion deals with the calculation of hit rate and
+its details of the hierarchical cache structure in the IPTV. Hit rate is the
+percentage of all requests that are contented by the data in the cache. The
+effectiveness of the cache is illustrated by hit rate. The discrete version of hit
+rate, , denotes a segment of service requests that may be served by the n
+ most popular titles stored in the cache. The continuous version of hit rate,
+(cid:1834)((cid:1866))
+, is a function of cache memory of size m. Hit rate is based on the
+statistical characteristic features of traffic and on the efficiency of the caching
+(cid:1834)((cid:1865))
+algorithm to update the cache content as discussed by Vanichpun &
+Makowski (2004).
+
+58
+In multiple services, the hit rate is based on the popularity
+distribution and other characteristic features of individual services as
+illustrated in Krogfoss et al (2008). In the following, traffic symmetry is
+assumed for nodes at each level (i.e. the hit rate is the same at each node of
+every level). It is also assumed that no redundant caching, which means that if
+certain title is cached at a certain level (e.g. IO), this title is not cached again
+in downstream nodes (e.g., CO and DSLAM). The model of cumulative
+memory effect of hierarchical caching as discussed in De Vleeschauwer &
+Laevens (2009) is shown in Figure 3.2. Video content positioned in the cache
+of the node reduces the unicast traffic on the upstream link of the node and all
+links added upstream right up to the root of the tree. For instance, if the cache
+size per DSLAM is , the cache size per service switch at CO is , and the
+cache size per service router at IO is , then the caching related traffic
+(cid:1865)(cid:2869) (cid:1865)(cid:2870)
+reduction (hit rate) at the DSLAM level is , at the CO level is
+(cid:1865)(cid:2871)
+, and at the IO level is .
+(cid:1834)((cid:1865)(cid:2869))
+(cid:1834)((cid:1865)(cid:2869) +(cid:1865)(cid:2870)) (cid:1834)((cid:1865)(cid:2869) + (cid:1865)(cid:2870) + (cid:1865)(cid:2871))
+1st level 2nd level N-th level
+(e.g. DSLAM) (e.g. CO) (e.g. CO)
+memory m 1 memory m 2 memory m N
+A
+l
+L
+S
+u m m m
+1 2 1
+b
+s VHO
+c
+r
+m m m
+i 1 2 1
+b
+e
+r
+s
+T k 1 T k 2 T k N T
+T
+k=1-H(m) k=1-H(m+m) k =1-H(
+1 1 2 1 2 N
+(cid:963)(cid:1865)(cid:1861))
+Figure 3.2 Traffic flow in hierarchical network with cache memory
+
+59
+3.1.2 Heuristic Model
+The heuristic model which is taken for consideration to work for the
+hierarchical cache structure needs a few assumptions. The assumptions are
+discussed below in detail. The cache optimization model illustrated above
+may be applied to any type of tree topology. But, in the diagram the
+hierarchical cache architecture is assumed to be symmetrical, and topology is
+defined by the following parameters like fixing the number of subscribers per
+DSLAM, the number of DSLAMs perCO, the number of COs per IO and the
+number of IOs per VHO
+There is an option in this model to dual-home COs, i.e., connect
+every CO to two IOs. From Figure 3.2, it is to be observed that the COs are
+associated directly with the VHO in small IPTV networks, and there is no IO
+level; the model can support this network topology as well.
+In this model, the cache may be positioned at any mixture of the
+following layers such as DSLAM, CO, or/and IO. It is to be assumed that
+there is one equipment shelf per DSLAM, and one or several equipment
+shelves per CO and IO. The cache in each location consists of one or several
+cache modules and each cache module engages one slot of the equivalent
+equipment shelf. Each cache module can accumulate a limited quantity of
+data (e.g., up to 3,000 GB), and can support a limited amount of traffic
+throughout (e.g., up to 20 Gbps). The amount of memory per cache module is
+a multiple of the memory granularity parameter (e.g., 100 GB). Cache cost
+comprises of cost per cache module and cost per unit of memory.
+It is to be observed that the equipment configuration and cost
+structure can produce certain modularity consequences. For instance, fairly
+small variations in traffic volume may result in a considerable change in the
+number of network elements (e.g. ports, MDAs, IOs, and even shelves), and,
+
+60
+thus, result in considerable change in the network cost. With more cache
+modules and total cache memory per shelf, titles stored in the cache where in
+more and more unicast traffic requests will be served from this cache and
+thus, lesser resources such as bandwidth, ports, equipments, etc., will be
+necessary upstream from this cache location. Alternatively, there are limited
+number of slots in the equipments. So when more slots are utilized for cache
+then only a fewer slots are available for ports. The main focus is to determine
+the optimal cache memory size and content distribution at every layer to
+minimize the overall network costs (i.e. transport, equipment and cache cost).
+3.1.3 Cache Optimization Modes and Heuristics
+This approach considers three optimization modes of evaluation
+such as Adhoc optimization, Layered optimization and Global optimization.
+Heuristic methods are also considered to solve the hierarchical cache
+optimization problem. The three optimization modes are discussed along with
+their pros and cons below.
+It is to be considered that in Adhoc optimization, the cache
+configuration (i.e., number of cache modules and the cache memory per shelf
+at every layer DSLAM, CO, IO) is given. The main purpose of Adhoc
+optimization is to determine the optimal distribution of content between
+caches. It means the number of titles of each service to be cached at each
+layer.
+Adhoc optimization also facilitates evaluation of the cost of the
+network without any cache. The other two modes of optimization namely
+Layered optimization and Global optimization facilitates the simultaneous
+optimization of both cache configuration and distribution of the content.
+These two modes of optimization are built on top of the Adhoc optimization.
+These two modes of optimization also permit to constrain the layers for cache
+
+61
+deployment, e.g., DSLAM only, CO only, IO only, DSLAM and CO only,
+etc. This can be very valuable in scenarios where the caches can only be
+deployed at specific layers of the network.
+It is to be noted that due to memory granularity (model s
+parameters) and the finite number of cache modules per shelf, there are a
+finite number of various cache configurations that should be considered. In
+case of Global optimization, all probable cache configurations are itemized,
+and Adhoc optimization is executed for every cache configuration. The cache
+configuration that provides the best Adhoc optimization outcome will be the
+solution of the Global optimization technique. Generally, Global optimization
+needs long processing times. Layered optimization provides fairly good
+solution in lesser time.
+The fundamental building block of Layered optimization is
+optimizing the cache for one specific layer (e.g., CO) whereas the cache
+configuration for the other layers (e.g., DSLAM and IO) are kept as fixed. In
+Layered optimization, an ordered subset of layers is first chosen. In one
+particular scenario, all the three layers DSLAM, CO and IO could be
+chosen. Cache optimization is carried out for the 1st chosen layer and the
+optimal cache configuration for this layer is fixed. Then, cache optimization is
+carried out for the 2nd chosen layer, and so on. After cache optimization has
+been carried out for the last chosen layer, the process is repeated with the 1st
+chosen layer. This process ceases when no further improvement results from
+the optimization of any of the chosen layers cost. Contrast to Global
+optimization, the Layered optimization solution is a local optimum. But, in all
+the scenarios considered, the results of Global and Layered optimization were
+closer or identical (Krogfoss et al 2009).
+In this approach, various types of optimization algorithms are used
+for optimizing the cache memory size and content distribution at every layer.
+
+62
+The content distribution plays a vital role in deciding the hit rate at cache
+layer of ECHO. There are algorithms listing the frequently accessed data by
+the subscriber to support cache to store in it. There are algorithms giving most
+popular content among subscriber. But there is a need for IPTV networks
+especially for Video on Demand services which requires unusual one. The
+popular video content list differs from area to area. Area comprises of few
+square kilometer. Most of popularity distribution calculated calculation
+doesn t suit Video on Demand services of IPTV networks. There is a
+requirement of listing popular videos based on areas divided under IPTV
+network where DSLAM are located. So those videos are stored at DSLAM to
+reduce the traffic cost in IPTV. Surveys on popularity calculation algorithms
+are elaborated in chapter 2. Regarding content distribution, the coming up
+sliding window based mechanism supports the cache system in updating their
+content in them. Since Sliding window based mechanism gives the popular
+video files as a list to the cache system in order to update its storage area.
+3.2 SLIDING WINDOW BASED POPULARITY MEASURE
+In the IPTV system, the requests of VOD is usually aggregated in a
+short period intensively and user preferences are fluctuated dynamically.
+Moreover, the VOD content is updated frequently under the management of
+IPTV providers. Thus, an accurate popularity prediction method and an
+effective cache system are vital because they affect the IPTV performance
+directly. A proposed new sliding window-based popularity mechanism is
+used and will automatically respond to the fluctuation of user interests and
+instantly adjusts the popularity of VOD.
+Caching mechanism is regarded as an effective method for
+alleviating global server loading and network cost. One reason is that caching
+the most popular objects ensures that most requests can be served while the
+other is that the traffic volume from global servers can be reduced. The
+
+63
+content popularity is defined as the probability that it will be requested in the
+future. In practical situation, content popularity distribution is not a priori
+known and so that the prediction technique is needed. Most prediction
+methods measured content popularity by aggregating user requests over time
+for a certain content. In a real online system, an accurate and fast response
+prediction is vital because audience requests fluctuate rapidly. On the other
+hand, since most VOD file sizes are large and the amounts of user requests
+and media files are tremendous, it is necessary to design a reliable and
+flexible popularity prediction without any additional loading effort.
+According to this problem a sliding window-based popularity
+mechanism is to be proposed which is not only accurate and robust but also
+facile to be implemented on a real system. Moreover, most VOD programs
+exist with a short life cycle. Given a time point and a time period , the set of
+all the video content occurs or arriving in will form a basic
+t p
+block. A data stream for each video file is decomposed into a sequence of
+[t(cid:3398)p +1,t]
+basic blocks, which are assigned with serial numbers starting at 1. Hence, a
+window is defined such that a time period starting from time to time where
+and VOD popularity is gathered during the window. As the window
+t p
+moves on, the newest content popularity is obtained which is derived from the
+t < (cid:1868)
+nearest time period. Given a window with length it is slid over this
+sequence to see a set of overlapping video request sequences, where each
+|W|,
+sequence is called the Time-sensitive Sliding-window ( ). Let the basic
+block of the each video file with request is numbered be denoted as . The
+TS
+number of requests in is denoted as which is not fixed due to the
+i B(cid:2919)
+variable data arrival rate. For each , the that consists of the
+B(cid:2919) |BVR(cid:2919)|,
+consecutive basic blocks from to is denoted as .
+BVR(cid:2919) TS |W|
+BVR(cid:2919)(cid:2879)|(cid:2933)|(cid:2878)(cid:2869)(cid:9) B(cid:2919) TS(cid:2919)
+The video request sequence during the sliding window is
+denoted as that are accessed from Local Area Network(LAN) and
+TS
+(cid:3002)(cid:3284)
+(cid:1828)(cid:1848)(cid:1844)(cid:3021)(cid:3020)(cid:3295),(cid:3291) (cid:1827)(cid:3036)
+
+64
+arrived according , is expressed as
+(cid:3002)(cid:3284)
+(cid:1872)(cid:3047)(cid:1872)(cid:1867)(cid:1872)(cid:3043) (cid:1828)(cid:1848)(cid:1844) (cid:3021)a(cid:3020)n(cid:3295)d,(cid:3291) the where
+(cid:3002)(cid:3284) (cid:3002)(cid:3284) (cid:3002)(cid:3284)
+< (cid:1828)(cid:1848)(cid:1844)(cid:3023)(cid:3285),(cid:3021) (cid:3020) d (cid:3295)(cid:3295)e,n(cid:3)(cid:1828)ot(cid:1848)e(cid:1844)s (cid:3023) th (cid:3285), e (cid:3021) (cid:3020) r (cid:3295) e(cid:3295)(cid:3126)q(cid:3117)u,e.s.(cid:1828)t o(cid:1848)f(cid:1844) t (cid:3023) h (cid:3285) e ,(cid:3021) v (cid:3020)(cid:3295) i(cid:3291)de>o object (cid:1872) f (cid:3047) ro<m(cid:1872) (cid:3047) a (cid:2878) r (cid:2869) e (cid:9) a<.. <acc(cid:1872)(cid:3043) essed at
+(cid:3002)(cid:3284)
+a(cid:1828) (cid:1848)ti(cid:1844)m(cid:3023)e(cid:3285),(cid:3021)(cid:3020)(cid:3295) (cid:3295).if the should be supp(cid:1848)li (cid:3037) ed from cen(cid:1827)t (cid:3036) ral server in
+(cid:3002)(cid:3284)
+global (cid:1872)a(cid:3047)rea, is (cid:1828)th(cid:1848)e(cid:1844) s(cid:3023)t(cid:3285)a,(cid:3021)rt(cid:3020)i(cid:3295)n(cid:3295)g= ti1m(cid:1848)e(cid:3037) of the time sensitive sliding window , and
+is the ending time of the time sensitive sliding window.
+(cid:1872)(cid:3047)
+(cid:1872)(cid:3043)
+Sliding window-based popularity computation model and the
+content placement mechanism are described. Each local area has a request
+sequence during a time window as the window moves forward the
+popularity of video will alter a
+t
+c(cid:2930)(cid:9) c
+t
+o
+o
+r
+(cid:9)
+d t(cid:2926)ing to the newest audience demands
+pattern. The populariVty(cid:2920) of video is collected from each local area and which
+popular VOD should be duplica
+V
+te(cid:2920)d and allocated to be determined at proxy
+server. Supposing that there are local areas and one global area , each
+local area has a video requestN sequence during a time Aw(cid:2891)indow
+(cid:2885)(cid:3167)
+. WAhe (cid:2919) n the request BoVf Rv (cid:2904) i (cid:2903) d (cid:3178), e (cid:3174) o at should be
+(cid:2885)(cid:3167)
+rte(cid:2930)(cid:9)dtoir(cid:9)etc(cid:2926)ted to globBaVl Ra(cid:2906)r(cid:3168)e,(cid:2904)a(cid:2903)(cid:3178),(cid:3174) =. 1L(cid:9)et it be assumed that BthVe(cid:2920)re arte(cid:2930) videos
+provided by servers at d
+A
+u(cid:2891)ring the sliding window time period
+M(cid:9)
+and
+the amount of the requ A es(cid:2891)t collected for each one of the video file t(cid:2930)(cid:9)to(cid:9)t (cid:2926)from
+,where and , define the popuBlaVr(cid:2920)ity of
+(cid:2885)(cid:3167) (cid:2885)(cid:3167)
+BVR a(cid:2906)t(cid:3168),(cid:2904)(cid:2903)(cid:3178)a,(cid:3174)s i = 1(cid:9)to(cid:9)N(cid:9) BVR(cid:2906)(cid:3168),(cid:2904)(cid:2903)(cid:3178) = 1
+BVj A(cid:2919)
+(3.1)
+(cid:3043) (cid:3002)(cid:3284)
+(cid:3002)(cid:3284) (cid:963)(cid:3052)(cid:2880)(cid:3047)(cid:1828)(cid:1848)(cid:1844)(cid:3023)(cid:3285),(cid:3021)(cid:3020)(cid:3300)
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:1833)(cid:1842)(cid:1871)(cid:1875)(cid:3023)(cid:3285) = (cid:3015) (cid:3014) (cid:3043) (cid:3002)(cid:3299)
+(cid:963)(cid:3051)(cid:2880)(cid:2869)(cid:963)(cid:3053)(cid:2880)(cid:2869)(cid:963)(cid:3052)(cid:2880)(cid:3047)(cid:1828)(cid:1848)(cid:1844)(cid:3023)(cid:3301),(cid:3021)(cid:3020)(cid:3300)
+
+65
+and popularity degrees will form a set which is expressed as
+(cid:2885)(cid:3139)
+M in the descendiGngP sowrd(cid:2904)e(cid:2903)r (cid:3178) . ,(cid:3174) Since the data, which is
+(cid:2885)(cid:3167) (cid:2885)(cid:3146)
+r(cid:1731)eGtPrisewve(cid:2906)d(cid:3168), (cid:2904)(cid:2903)f(cid:3178)r,(cid:3174)o,m.G PMswO(cid:2906)D(cid:3145) ,(cid:2904)s(cid:2903)y(cid:3178),s(cid:3174)t(cid:1732)em with practical audience behavior records,
+conforms to Zipf s model, it is reasonable to place a small portion of
+at local area so that most demands in the future will be satisfied .It
+(cid:2885)(cid:3139)
+aGlPsosw c(cid:2904)re(cid:2903)a(cid:3178),(cid:3174)tes the subset of the content elements to each sliding window time
+constraint which contains top percent of elements in
+(cid:2885)(cid:3167)
+GanPds waclsl(cid:2904)o(cid:2903)c(cid:3178)a,(cid:3174)tes each item with poKpular degree in
+(cid:2885)(cid:3167) (cid:2885)(cid:3167)
+GPswcs(cid:2904)(cid:2903)(cid:3178),(cid:3174) to the area . As the window is moving forward, GthPes pwo(cid:2906)p(cid:3168)u,(cid:2904)l(cid:2903)a(cid:3178)r,(cid:3174)ity
+(cid:2885)(cid:3139)
+oGfP esawcchs i(cid:2904)t(cid:2903)e(cid:3178)m,(cid:3174) at each locaAl (cid:2919)area is adjusted dynamically with the fluctuation of
+user demands collected in short term period. After the popular video titles are
+listed, these information are given to the VHO office so that those file are
+allowed to store in caches which are located in, hierarchically, from VHO to
+near the subscriber, namely IO, CO and DSLAM in order. Popularity of
+videos are evaluated and those popular videos are stored in the hierarchical
+cache near to subscriber. This mechanism is tested under the following
+proposed model which is discussed in the next section 3.3.
+3.3 PROPOSED MODEL FOR EHCO
+In this section the proposed hierarchical cache architecture to be
+enhanced is shown in Figure 3.3. The VHO is the root of the architecture
+served as the main server. From the root VHO 22 IO caches, which are
+directly connected at the level five. Each IO has 22 child cache named main
+CO at the fourth level. At the level third five sub CO caches are connected to
+each main CO cache. The level second has five main DSLAM cache
+connected to each sub CO cache. At level one each main DSLAM has fifteen
+sub DSLAM caches.
+
+66
+Services like VOD, ICC, PLTV, NPVR, etc.,
+VHO
+5th level m m m m m
+5 5 5 5 5
+IO
+k = 1-H(m + m + m + m + m )
+memory 5 1 2 3 4 5
+M5
+4th level
+main CO m 4 m 4 m 4 m 4 m 4
+memory
+k = 1-H(m + m + m + m )
+M4 4 1 2 3 4
+3rd level
+sub CO m 3 m 3 m 3 m 3 m 3
+memory
+M3 k = 1-H(m + m + m )
+3 1 2 3
+2nd level
+main m m m m m
+2 2 2 2 2
+DSLAM
+memory k = 1-H(m + m )
+2 1 2
+M2
+1st level
+sub m 1 m 1 m 1 m 1 m 1
+DSLAM
+memory k = 1-H(m )
+1 1
+M1
+Subscribers
+Figure 3.3 Proposed architecture for EHCO
+
+67
+The following assumption made for each parameters are described below :
+- The total number of service routers in all IOs, is 22
+- The total number of service switches in all COs, is 120
+- The total number of DSLAMs in the network, is 10,450
+- The maximum cache size per DSLAM is 150 GB
+- The maximum cache size per service switch at CO is 14000 GB
+(14TB)
+- The maximum cache size per service router at IO is 26,000 GB
+(26TB)
+= 1,2,3,.. till the k value(number of levels) the cost of flash
+(cid:3038)
+memory is `400/GB
+(cid:1855)(cid:3040)
+the cost of traffic that a DSLAM receives from a CO is `5/Mbps
+(cid:3047)
+(cid:1855)(cid:2869)(cid:3045)
+and , the cost of traffic that a CO sends to a DSLAM and
+(cid:3047) (cid:3047)
+receives from a IO respectively, is `8/Mbps
+(cid:1855)(cid:2870)(cid:3046) (cid:1855)(cid:2870)(cid:3045)
+and , cost of traffic that a IO sends to a CO is`15 /Mbps.
+(cid:3047) (cid:3047)
+(cid:1855)(cid:2871)(cid:3046) (cid:1855)(cid:2871)(cid:3045)
+VHO respectively is, `20 /Mbps.
+In this proposed model assumption are made stable to avoid mess in
+understanding under various for calculating network total cost. This proposed
+model is taken as the backbone to work on hierarchical cache optimization
+
+68
+using swarm intelligence. Particle swarm intelligence and Artificial Bee
+Colony falls under swarm intelligence. These intelligences are used in
+optimization of cache s placement and also in deciding the size of each cache
+at each level while deploying caches at EHCO architectural model.
+3.4 MATHEMATICAL ABSTRACTION
+In order to analytically resolve the cache optimization issue, certain
+assumptions are to be made. Here are some assumptions discussed below.
+Initially, in this analysis, granularity factors are eliminated. Especially, it is to
+be assumed that the cost of cache memory is proportional to the size of the
+cache and equipment cost is proportional to the amount of traffic that
+traverses the equipment. In particular, the equipment cost is evaluated based
+on the amount of traffic obtained by this equipment from the top levels of
+network hierarchy (r-traffic) and from the quantity of traffic sent by this
+equipment to the subordinate levels of the network hierarchy (s-traffic).
+For instance, the cost of a CO node may be evaluated based on the
+amount of traffic this CO node sends to DSLAMs (or s-traffic) convert the
+cost per unit of this traffic. In addition to this the amount of traffic this CO
+node receives from IO (or r-traffic), and the cost per unit of this traffic. By
+adding both the traffic cost especially s-traffic and r-traffic at the CO node
+gives the cost of the traffic at CO only.
+To compute the total network cost, the cost per unit of cache
+memory and the cost per unit of s- and r-traffic are defined for each level of
+the network hierarchy (DSLAM, CO, IO). It is to be assumed that the tree
+topology structure is completely symmetric, i.e. the fan-out at each level is
+the same. Moreover, all contents are downloaded only once to the caches
+during the off-peak time, and hence the network cost associated with these
+downloads can be ignored.
+
+69
+The next assumption to be made is regarding the hit rate, , as a
+function of cache memory . It is clear that the hit rate, , increases with
+(cid:1834)((cid:1865))
+the memory . Moreover, is assumed to have a continuous derivative
+(cid:1865) (cid:1834)((cid:1865))
+and this derivative is decreasing (effect of diminishing returns for hit
+(cid:1865) (cid:1834)((cid:1865))
+rate). Thus, is strictly concave.
+(cid:1834) ((cid:1865))
+(cid:1834)((cid:1865))
+It is to be assumed that out of the two cache resources namely cache
+size and cache throughput, cache size is a limiting factor and the only
+resource to be considered. This assumption can be justified for the cache in
+DSLAMs by setting a maximum cache size which assures that traffic from the
+cache does not go beyond the cache throughput. In the analytical model, only
+the unicast traffic is taken into consideration. Because of replication, multicast
+traffic is a fairly small segment of the total traffic between the VHO, IO, CO
+and DSLAM levels and, thus, does not make a huge influence on equipment
+costs at those levels.
+3.4.1 Mathematical Formulation
+In the case of tree topology with K levels of hierarchy, the total
+network cost, , may be computed as
+NtwkCost
+(cid:2895) (cid:2895) (3.2)
+(cid:2923) (cid:2930) (cid:2930) (cid:2930)
+NtwkCost(m(cid:2869),m(cid:2870), .,m(cid:2921)) =(cid:9)(cid:3533)N(cid:2921)c(cid:2921) m(cid:2921) +Tc(cid:2869)(cid:2929) +T(cid:9)(cid:3533)((c(cid:2921)(cid:2928) +c(cid:2921)(cid:2878)(cid:2922)(cid:2929))
+(cid:2921)(cid:2880)(cid:2869) (cid:2921)(cid:2880)(cid:2869)
+(cid:2921)
+(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(cid:9)(1(cid:3398) H(cid:4684)(cid:3533)m(cid:2920)(cid:4685)))
+(cid:2920)(cid:2880)(cid:2869)
+(cid:2906)(cid:2903) (cid:2930)
+(cid:1846)NtwkCost = NtwkCostmin(m(cid:2869),m(cid:2870), .,m(cid:2921))+ N Tc(cid:2906)(cid:2903)
+
+70
+The following are the decision variables and parameters of (3.2) used in :
+ cache memory size per node at k-th level, (`/GB).
+m(cid:2921) (cid:883) (cid:3409) (cid:141) (cid:3409) K
+T total amount of traffic requested by subscribers (`/Mbs)
+ hit rate as a function of cache memory m
+H(m)
+ number of nodes at k-th level of hierarchy,
+N(cid:2921) (cid:883) (cid:3409) (cid:141) (cid:3409) K
+ maximum cache size per node at k-th level, (`/GB)
+M(cid:2921) (cid:883) (cid:3409) (cid:141) (cid:3409) K,
+- cost of cache memory at k-th level, (`/GB)
+(cid:2923)
+c(cid:2921) (cid:883) (cid:3409) (cid:141) (cid:3409) K
+and - cost of traffic at k-th level sent to (k-1)-th ( straffic) and
+(cid:2930) (cid:2930)
+received from (k+1)-th level (r-traffic), , (`/Mbs)
+c(cid:2921)(cid:2929) c(cid:2921)(cid:2928)
+(cid:883) (cid:3409) (cid:141) (cid:3409) K+ 1
+denotes the number of direct subscribers benefited from VHO.
+(cid:2906)(cid:2903)
+N
+unit cost of VHO s direct traffic(`/Mbs).
+(cid:2930)
+Tc(cid:2906)(cid:2903)
+The goal is to minimize network cost, subject to constraints on
+cache memory size: min such that
+. But , gives the total cost spend by the overall
+NtwkCost(m(cid:2869),m(cid:2870), .,m(cid:2921)) (cid:1372) (cid:882) (cid:3409) m(cid:2921) (cid:3409)
+network designed for IPTV in this modeling. If is minimum, then
+M(cid:2921),i = 1 (cid:3409) (cid:141) (cid:3409) K (cid:1846)NtwkCost
+obviously is minimum by default. This cost parameter
+NtwkCost
+ s value is suggested to the service provider of IPTV. So that the
+(cid:1846)NtwkCost
+service provider can decide on the building unit caches location and
+(cid:1846)NtwkCost
+deployment which results in minimum network cost. The following is going
+to discuss about the sample values taken by a tentative IPTV network
+hierarchical structure of cache and find the overall network cost. The example
+
+71
+makes a preview of how the services provider works in calculating the overall
+network cost before building them.
+Few requests are processed directly from VHO to subscriber, or it
+may deviate through hierarchical cache build in IPTV and response from
+them (IO, CO or DSLAM families). In this model it is assumed that the total
+number of the services requested by the server is 65000. The hit ratio for each
+level is calculated based on the percentage wise. Those requests are split by
+the hierarchical cache organized inside the IPTV network based on the videos
+stored in each layer. Following are the sample values in percentage below at
+each layer.
+For total number of request received by sub DSLAM is 55 % =0.55
+For total number of request received by main DSLAM is
+15 % =0.15
+For total number of request received by sub CO is 7 % =0.7
+For total number of request received by main CO is 8 % =0.8
+For total number of request received by main IO is 9 % =0.9
+By the above assumption the discussion reveals the secret in the
+arrangement of the popular videos inside the hierarchical cache. Such that,
+arrangement is that most popular videos are stored near the Subscriber namely
+sub DSLAM. So that the hit rate at the fifth layer or the sub DSLAM layer
+should be as high as it can give. But the arrangement of the size of each cache
+of IO, CO and DSLAM is in decrease order respectively.
+As a whole there are about 10604 caches mounted inside the
+hierarchical cache architecture. So calculating the hit rate at each cache is a
+
+72
+tough job at each time to evaluate the total cost of the overall network cost. In
+order to stream line this issue, hit rate is considered at each layer as a whole
+i.e. the hit of all the caches present in the same layer have same value of hit
+rate. By this assumption it is also justified that the traffic reduction at each
+layer is the derivative H (m). H (m) is the derivative value of the hit rate
+H(m) as discussed in the Figure 1.4. of chapter 1.7
+The cache size is maxima at each layer but it is also to be considered
+that the cache size does not exceed the cache throughput where the cache
+throughput is the traffic from the cache.
+As per the formula given in Equation (3.1) quoted before, the above
+discussed sample values are used. This expresses the total cost evaluated for
+overall network cost of IPTV which is suggested in this modeling.
+= (9900*400*150)+(550*400*150)+
+(110*400*14000)+ (22*400*14000)+ (22*400*26000)+(35750*2)+25350
+NtwkCost(m(cid:2869), ,m(cid:2921))
+((5+8)* (0.45) +(8+8) *(0.3) + (8+15)*(0.23) +(15+15)*
+(0.15)+(15+18)*(0.06))= `1476012976
+=1476012976 +20*3900= ` 147.80 Cr
+(cid:1846)NtwkCost
+All the above said are approximate calculations with all the assumed
+values taken. By this way calculation of the overall network cost is done. The
+modified formula is derived from the inspiration and motivation induced by
+Sofman et al (2009). The interesting and more complicated part at which the
+problem fall under NP- Problem (Non-Polynomial Problem) is how can the
+number of, size of, location of, level of each cache values decision to be fixed
+for IPTV networks.
+
+73
+The proposed work for EHCO is done under three phases. Namely
+Enhanced Hierarchical Cache Optimization by Particle Swarm Intelligence
+(EHCO-PSO), Enhanced Hierarchical Cache Optimization by Great Deluge
+based Particle Swarm Optimization (EHCO-GDPSO) and Enhanced
+Hierarchical Cache Optimization by Hybrid of Particle Swarm Optimization
+with Artificial Bee Colony algorithm (EHCO-PSOABC). These modules are
+discussed in details in forth coming chapters.
+3.5 SUMMARY
+This chapter has discussed the proposed Enhanced Hierarchical
+Cache Optimization by Particle Swarm Optimization in IPTV Network
+modeling. The process of sliding window based mechanism is also discussed
+in detail and the other general information about the proposed techniques has
+been thoroughly explained in this chapter. This chapter as a whole gives the
+overall network structure namely a prototype of the hierarchical cache with its
+level and layer is discussed and also the calculation with assumption values of
+all the parameters considered in the IPTV network.

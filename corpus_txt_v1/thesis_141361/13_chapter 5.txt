@@ -1,0 +1,688 @@
+111
+CHAPTER 5
+PROPOSED CONCENTRIC CIRCLE BASED
+CLUSTERING WITH TAMURA FEATURE
+EXTRACTION FOR OBJECT IDENTIFICATION
+5.1 INTRODUCTION
+As discussed in chapters 3 and 4, density clustering based GLCM
+and GLCLL methods are used for feature extraction and ranking based PSO is
+used for feature selection. From previous results, it is seen that these methods
+produce better performance when compared to GLCM and PSO methods.
+Limitation of centric clustering method is addressed by concentric circle
+based clustering and it is combined with tamura features to improve the
+performance of identification. This method is discussed in this chapter.
+The identification models have the following procedures:
+segmentation, feature extraction, and feature selection for classifying the
+given images into specific groups. These models are discussed in the
+following section. The work flow of this process is shown in Figure 5.1.
+5.2 IMAGE SEGMENTATION
+This research work uses grabcut algorithm for segmentation.
+Grabcut segmentation technique was designed by Carsten Rother, Vladimir
+Kolmogorov & Andrew Blake from Microsoft Research Cambridge, UK.
+Grabcut is a very efficient and interactive tool for foreground detection and
+1
+1
+1
+
+112
+background elimination. The steps and equations used in this algorithm are
+already discussed in chapter 4.
+Input Image
+Segmentation
+Feature Extraction
+Color Texture
+Extraction Extraction
+Clustering Tamura Texture Extraction
+Feature Values
+Feature Selection
+using Fuzzy MST
+Similarity
+Measurements for
+FSVM based
+Object Identification
+Adaboost Classifier
+Figure 5.1 System architecture
+5.3 IMAGE CLUSTERING
+Clustering is a process of speeding up the image retrieval process
+(Pasnur & Malge 2013). Celebi & Alpkocak (2000) have proposed the content
+based image retrieval system using clustering to improve the performance of
+retrieval. Here, similar textures are grouped and the features are extracted
+1
+1
+2
+
+113
+from each group. Mohamed & Abdelsamea (2008) presented an accurate
+method for extracting the texture features from medical images. The texture
+features are grouped based on bloc wise clustering of images. This method
+produces more accuracy in texture extraction. The distance measures such as
+euclidean, manhattan and minkowski distance are used to find out the
+similarities between the pixels. The Euclidean distance is used to measure the
+crow fly distance and the Manhattan is used to measure grid like structures.
+The Manhattan distance is also called as non-Euclidean distance. Figure 5.2
+shows the difference between Manhattan and Euclidean distance.
+Figure 5.2 Differences between Manhattan and Euclidean Distance
+From the literature survey, it is seen that k-means clustering is used
+in most of the papers for texture extraction. The distance measures can be
+used to validate the clustering algorithm. Ping Luo et al (2008) introduced
+quasi-distance which is based on conditional entropy. The quasi-distance
+provides three properties such as symmetry, triangle law and minimum
+reachable. It ensures that this distance measure lends itself for the external
+measure of cluster validation.
+Here, the main problem is center initialization. In k-means
+clustering, each cluster requires separate centers for clustering and the result
+of the clustering is based on this center initialization. Due to this, some useful
+pixels are missed from the clusters and some unwanted pixels are added to the
+clusters. To overcome this, concentric circle based clustering is introduced
+1
+1
+3
+
+114
+with Manhattan distance measure. The following section brings out the
+detailed description about this proposed method.
+5.3.1 Concentric Circle Based Clustering
+The concentric circle based clustering is one of the new approaches
+for texture extraction. In this approach, the Manhattan distance is applied for
+grouping similar pixels in an image. The first step of this algorithm is to
+divide the segmented image into four regions using its center. This process is
+shown in Figure 5.3. The initial value of this center is taken as 0. The
+remaining distances in an image are calculated from this initial center and the
+same is shown in Figure 5.4.
+Concentric circle based clustering is different from k-means
+clustering. Here, single centroid value is used to separate or group similar
+textures based on its characteristics. The behavior of this clustering algorithm
+is same as the procedure in making concentric circles. Similar pixels are
+grouped in the directions such as 0o, 90o, 180o and 360o using common centric
+and Manhatten distance measure.
+Figure 5.3 Image Divided into Four Regions using its Center
+1
+1
+4
+
+115
+Figure 5.4 Process of Concentric Circle based Clustering
+The formula 5.1 is used to represent the Manhatten distance:
+Dis(i,j) X -X X -X .... X -X (5.1)
+i1 j1 i2 j2 in jn
+ 1, Dis(i,j) is equal to centroid 
+C (5.2)
+i 0, Otherwise 
+In Equation 5.2, C represents the cluster formation using the
+i
+distance dis(i, j). Figure 5.5 shows the flow diagram for concentric circle
+based clustering.
+The following steps are used to form the clustering.
+Step 1: Find the Centric value of an image.
+Step 2: Divide the segmented image into four regions.
+Step 3: Calculate the distance measure from center to each pixel.
+Step 4: Same pixels are grouped into same group.
+1
+1
+5
+
+116
+Step 5: Increase the value of distance and find the cluster using similarity
+measure.
+Step 6: Compare the current clusters with previous distance cluster.
+Step 7: If, both are same, then combine these clusters.
+Else
+Form a separate cluster.
+Step 8: Repeat steps 1 to 6, until all the pixels are grouped into any one of a
+cluster.
+Figure 5.5 Flow Diagram of Concentric Circle based Clustering
+1
+1
+6
+
+117
+5.4 FEATURE EXTRACTION
+It is a technique used to represent the interesting parts of an image
+as a high dimensional features such as F = {f , f , f ,...,f } . The feature
+1 2 3 N
+extraction is often combined with detection and matching to solve common
+computer vision problems such as classification, content based image retrieval
+and recognition. The previous chapter uses the DENCLUE based GLCM and
+DENCLUE based GLCLL for texture extraction. This chapter aims to
+improve the performance of tamura features during extraction. The
+techniques used in colour and texture extraction are discussed in sections
+5.4.1 and 5.4.2.
+5.4.1 Color Feature Extraction
+This chapter mainly concentrates on color moments for color
+feature extraction. It uses the measures such as mean, skewness and standard
+deviation to extract the color features of an image. These measures are
+already discussed in chapter 3.
+5.4.2 Texture Extraction using Tamura Features with Concentric
+Circle based Clustering
+This chapter concentrates on tamura features with concentric
+circle clustering based texture extraction. Here, the images are clustered and
+tamura features are applied on clustered image to find out the local features of
+an image. Tamura features are designed based on the human perception of the
+texture. The tamura features are as follows (Tamura et al 1984):
+1. Contrast
+2. Directionality
+3. Coarseness
+1
+1
+7
+
+118
+4. Line likeness
+5. Regularity
+6. Roughness
+5.4.2.1 Coarseness
+Coarseness is used to define the differences between coarse and
+fine textures. This feature gives the information about size of texture
+elements. It is one of the fundamental features in textures. It has a direct
+relationship to scale and repetition rates. It aims to identify the largest size at
+which the texture exits, even where a micro texture exists (Howarth & Ruger
+2004). The coarseness is measured using the following steps:
+ It takes the average at every point over neighbourhoods in the linear
+size of powers of 2. The average size of the neighbourhood 2kx2k at
+each point (x, y) is represented as follows.
+n n
+1 k
+Coarseness 2 p(i, j) (5.3)
+2
+n i 1j 1
+At each point, take the differences between the averages of non-
+overlapping neighborhoods on opposite sides of a point in horizontal and
+vertical direction.
+The horizontal direction is defined as follows:
+k 1 k 1
+E A (x 2 ,y) A (x 2 ,y) (5.4)
+k,h k k
+The vertical direction is given as follows:
+1
+1
+8
+
+119
+k 1 k 1
+E A (x,y 2 ) A (x,y 2 ) (5.5)
+k,v k k
+ Average of these values gives the coarseness of an image.
+5.4.2.2 Contrast
+Contrast is another important measure in the texture of an image. It
+aims to capture the dynamic range of gray levels in an image with the
+polarization of distribution such as black and white. The first step is to
+measure the standard deviation of an image, and the second step is to find the
+kurtosis . The contrast measure is defined as follows:
+4
+
+Contrast ,n 1/4 (5.6)
+ n
+4
+Where,
+ is given as follows:
+4
+
+ 4 (5.7)
+4 4
+ - Fourth moment about the mean
+4
+ 2 - Variance
+Equations 5.6 and 5.7 are used to estimate the contrast feature of an image.
+5.4.2.3 Directionality
+Directionality is another measure to find out the total degree of
+directionality. It considers the global property over a region. The angle and
+1
+1
+9
+
+120
+magnitude are calculated for each pixel in an image. If the orientation is same,
+then two images are different. Here, the first step is to calculate the edge
+direction for each point .
+ 1 V 
+ tan (5.8)
+ H 2
+Where,
+ H, V - Horizontal and vertical derivatives,
+It can be calculated as the convolution of input image with 3x3
+operators. This operator is represented in Figure 5.6 (Majtner & Svoboda
+2010).
+-1 0 1 1 1 1
+-1 0 1 0 0 0
+-1 0 1 -1 -1 -1
+Figure 5.6 3X3 Convolution Operators
+The value is used to form a 16 bin histogram at a point. The
+directionality is calculated using the sum of second order moments of all the
+histograms.
+5.4.2.4 Line likeliness
+It refers to the shape of texture primitives. The texture may have
+straight line or wave like primitives. The line - likeliness is often
+simultaneous to the direction. Equation 5.9 gives the computation of line -
+likeliness.
+1
+2
+0
+
+121
+n n
+ 2 
+ p (i, j)Cos (i j)
+i 1j 1 dir n 
+LineLikeliness 
+n n (5.9)
+ p (i, j)
+dir
+i 1j 1
+Where,
+p (i,j) is the nxn local directions of a point d.
+dir
+5.4.2.5 Regularity
+It refers to the variations in texture primitives. A regular texture
+consists of identical textures and it is arranged regularly. An irregular texture
+is a combination of various texture primitives and it is randomly arranged.
+Regularity is calculated using Equation 5.10.
+Regularity 1 n( )
+Coarseness Contrast directionality linelikeliness
+(5.10)
+Where,
+n Normalized Factor
+
+- Standard Deviation
+5.4.2.6 Roughness
+It refers to the tactile variations of a physical structure. A rough
+structure contains angular primitives and a smooth structure contains rounded
+primitives. The following Equation shows the computation of roughness.
+Roughness = Coarseness + Contrast (5.11)
+1
+2
+1
+
+122
+5.5 FEATURE SELECTION
+At present, all feature selection algorithms are used only to
+eliminate both the redundant and irrelevant data and they do not consider any
+feature interaction and hence they do not produce an optimum solution. To
+overcome this, Abraham & Simi (2014) proposed the interact-capacitated
+minimum spanning tree method using fuzzy logic. In this method, the
+irrelevant features are removed and interactive features are selected. These
+interactive features are added with relevant feature sets. The fuzzy logic is
+used to increase the accuracy of feature set. This chapter focuses on
+improving the accuracy of entropy based feature selection using fuzzy logic.
+Fuzzy based entropy method is used to increase the speed of the searching
+process.
+5.5.1 Fuzzy Entropy Based Minimum Spanning Tree (FEMST)
+This chapter uses fuzzy entropy based minimum spanning tree
+algorithm for feature selection. This method focuses on minimized redundant
+dataset. Kruskal s and Prim s algorithms are the two algorithms used for
+constructing the minimum spanning tree. Here, Kruskal s algorithm is used to
+construct and select the features based on MST. Figure 5.7 shows the
+architecture of feature selection process.
+The following steps are used to find out the feature subset using
+fuzzy logic based MST.
+1. Color and texture features are extracted from the given input
+image.
+2. Entropy measure is calculated for each feature using
+Equation 5.12.
+1
+2
+2
+
+123
+3. Generate the fuzzy rules based on entropy measure.
+4. Generate the graph using all extracted features. Each feature is
+considered as one node.
+5. Use krusKal s algorithm to generate the minimum spanning
+tree for feature selection.
+Feature Extraction
+Values
+Entropy
+Calculation
+Fuzzy Rule
+Construction
+Feature Selection Rule
+DB
+Apply Fuzzy Logic
+MST Construction
+Feature Selection
+Values
+Figure 5.7 Steps in Feature Subset Selection
+1
+2
+3
+
+124
+5.5.1.1 Entropy Calculation
+Entropy is a supervised and top-down splitting technique. It is a
+measure for calculating the amount of uncertainty in the outcome of a random
+experiment, or a measure of the information. This measure is used to calculate
+the information gain for each feature. The entropy and gain are calculated
+using the Equations 5.12 and 5.13.
+m
+Entropy - p log p (5.12)
+i 2 i
+i 1
+Gain (C, X) = Entropy(C) - Entropy (C, X) (5.13)
+Where,
+p - Probability of class labels
+i
+C - Overall Feature Values
+X - Individual values in a particular feature.
+Here, the feature having highest gain is selected for the decision.
+Based on this selection, the fuzzy rule can be generated.
+5.5.1.2 Fuzzy Rule Formation
+The Mamdani s fuzzy inference system is a commonly used fuzzy
+system for rule generation. This inference system uses the fuzzy set theory to
+map the input to output. The first step of this system is to create the fuzzy rule
+using the concept of AND, OR and NOT. This system uses the IF THEN for
+formulating the rule. Figure 5.8 shows the steps for fuzzy rule generation.
+1
+2
+4
+
+125
+The fuzzy rule can be generated using the adjustment of
+information gain of these features. The sample fuzzy rules are as follows:
+R1: IF Entropy >6.01 and Entropy <7.00 THEN Rose flower.
+R2: IF Entropy>4.01and Entropy<5.00 THEN Dinosaur
+Image.
+R3: IF Entropy>7.00 and Entropy < 8.00 THEN Bus Image.
+Figure 5.8 Fuzzy Rule Generations
+5.6 FSVM BASED ADABOOST CLASSIFIER
+Classification is an important task in image processing which
+groups the images based on its features or behaviour. Image classification
+uses many algorithms such as neural network based classifier, decision tree
+classifier, Bayesian classifier, support vector machine based classifier, etc.
+The most popular classification algorithm is support vector machine (SVM)
+which is examined in this literature review. The main idea of Support Vector
+Machine is to map the given input data into a high dimensional feature space
+through some non linear mapping (Boser et al 1992). It has got excellent
+properties such as less computational time in parallel architecture, quality of
+fitting in the training data and more effective in high dimensional space
+1
+2
+5
+
+126
+(Bovolo et al 2009). However, the support vector machine is used only for
+linear mapping and it is very expensive for non linear mapping. It does not
+have the property of probability. The limitation of SVM in non linear
+mapping is solved using the kernel function. The kernel functions are RBF
+kernel, Polynomial kernel and fisher kernel.
+This research work discusses about the fisher kernel combined with
+SVM classifier for non linear mapping. The fisher kernel is well suited for
+image classification to find out the similarities between the images. The
+accuracy of SVM with fisher kernel classifier is increased through Adaboost
+classifier. This classifier is already discussed in chapter 3.
+5.7 EXPERIMENTAL RESULTS
+5.7.1 Image Database
+This identification system is implemented using MATLAB with the
+database of vehicle image, flower image and animal images. Each type
+contains 150 images. Therefore, 1350 images are available in the database.
+The images such as dinosaur, tiger and elephant are considered in animal
+database. The images such as bus, car and bike are considered in vehicle
+database and the images such as rose, lilly and dahlia are considered in flower
+database. Figure 5.9 shows the sample images for testing and training the
+object identification system.
+1
+2
+6
+
+127
+Figure 5.9 Sample Images
+5.7.2 Results of Image Segmentation
+The grabcut segmentation technique is applied on input images to
+provide efficient result in object identification. The first step in this algorithm
+is to label the target object of an image. It is considered as a process of
+labeling an image and this image is mainly used to find out the unknown label
+of an image. Figure 5.10 shows the output of image segmentation. The
+grabcut algorithm is controlled by a parameter for representing the
+standard deviation of foreground images and value is taken as 0.2. For
+identification, this method increases the performance from 92.50% to 95.71%
+and reduces the generalization error to 3.29%.
+1
+2
+7
+
+128
+Figure 5.10 Segmentation of Vehicle Image
+5.7.3 Results of Feature Extraction using Tamura Features with
+Concentric Circle Based Clustering
+This work is performed using six Tamura features at four directions
+such as 0o, 90o, 180o and 270o. These six features are applied on each
+clustering and the mean is taken for feature selection. The cluster is generated
+using concentric circle based technique to form the local descriptors of an
+image using tamura features. Hence, the total number of clusters in car and
+bike images is 6 and 5 respectively. The total number of features generated
+from these four directions for car and bike images is 144 and 120
+respectively. Therefore, there are 10, 240 features for training set and 5040 for
+testing set. The values of coarseness, contrast, directionality, line likeliness,
+regularity and roughness are 33.5865, 0.3181, 0.35835, 0.4298, 0.6891 and
+0.53 respectively.
+1
+2
+8
+
+129
+Table 5.1 Feature Extraction values of Bike Image
+Tamura
+Line
+Features / Coarseness Contrast Directionality Regularity Roughness
+Likeliness
+Directions
+0o 31.78 0.078 0.342 0.73 0.024 0.175
+90o 31.57 0.074 0.307 0.79 0.057 0.163
+Cluster 1
+180o 31.83 0.0698 0.321 0.7 0.069 0.184
+270o 32.01 0.0732 0.316 0.71 0.082 0.172
+0o 33.94 0.264 0.52 0.623 0.108 0.841
+90o 32.89 0.274 0.517 0.694 0.157 0.827
+Cluster 2
+180o 33.86 0.273 0.537 0.612 0.173 0.819
+270o 33.52 0.294 0.584 0.639 0.14 0.826
+0o 34.54 0.416 0.259 0.354 1.654 0.572
+90o 34.09 0.42 0.237 0.32 1.304 0.543
+Cluster 3
+180o 34.95 0.419 0.283 0.371 1.493 0.594
+270o 34.28 0.438 0.184 0.362 1.285 0.518
+0o 30.76 0.174 0.138 0.174 0.985 0.739
+90o 30.89 0.17 0.195 0.157 0.903 0.721
+Cluster 4
+180o 30.93 0.173 0.174 0.176 0.924 0.794
+270o 30.5 0.172 0.425 0.164 0.963 0.729
+0o 37.56 0.629 0.49 0.298 0.827 0.394
+90o 37.19 0.618 0.432 0.247 0.884 0.321
+Cluster 5
+180o 37.1 0.684 0.483 0.269 0.829 0.35
+270o 37.54 0.649 0.423 0.206 0.841 0.318
+1
+2
+9
+
+130
+Table 5.2 Normalized Tamura Feature values for Bike Image
+Normalized
+Line
+Tamura Features Coarseness Contrast Directionality Regularity Roughness
+Likeliness
+/ Directions
+0o 0.48 0.78 0.89 0.33 0.04 0.57
+90o 0.00 0.51 0.00 0.69 0.57 0.20
+Cluster 1
+180o 0.59 0.00 0.40 0.00 0.78 0.96
+270o 0.96 0.41 0.26 0.11 0.80 0.43
+0o 0.98 0.30 0.04 0.13 0.46 0.89
+90o 0.23 0.33 0.32 0.90 0.75 0.36
+Cluster 2
+180o 0.84 0.30 0.30 0.24 0.93 0.32
+270o 0.65 0.96 0.84 0.33 0.49 0.32
+0o 0.39 0.21 0.76 0.67 0.83 0.71
+90o 0.28 0.18 0.54 0.42 0.05 0.33
+Cluster 3
+180o 0.87 0.14 0.76 0.83 0.56 0.89
+270o 0.70 0.88 0.21 0.82 0.24 0.13
+0o 0.60 0.33 0.36 0.89 0.87 0.25
+90o 0.91 0.12 0.78 0.37 0.03 0.27
+Cluster 4
+180o 0.94 0.96 0.63 0.65 0.26 0.54
+270o 0.04 0.67 0.50 0.37 0.73 0.11
+0o 0.05 0.32 0.84 0.73 0.20 0.87
+90o 0.20 0.15 0.13 0.45 0.86 0.04
+Cluster 5
+180o 0.43 0.21 0.90 0.68 0.04 0.42
+270o 0.83 0.43 0.32 0.65 0.25 0.20
+1
+3
+0
+
+131
+Tables 5.1 and 5.2 provide the texture value and normalized feature value for
+bike images. The mean values of the HSV image are 0.3070, 0.4398 and
+0.2789, the standard deviations of the HSV images are 0.2262, 0.3303 and
+0.2275, the color means are 3.7823, 4.8396 and 4.5326 and the standard
+deviations are 6.7395, 6.3712 and 5.7631 respectively for bus, dahlia and car
+images.
+5.7.4 Results of Feature Selection using Fuzzy Entropy based MST
+During feature selection, the entropy measure is performed for all
+the feature extracted values. This calculation takes 560 images for feature
+selection. Here in each category, there are 187 images for entropy calculation.
+Animal category consists of 62, 61 and 66 images of dinosaur, tiger and
+elephant respectively. Flower category consists of 55, 67 and 65 images of
+rose, lilly and dahlia respectively. Vehicle category consists of 65, 59 and 62
+images of bus, car and bike respectively. All the images in each category are
+considered for the entropy calculation. The entropy values of these categories
+are 0.476, 0.475 and 0.477.
+Table 5.3 gives the total number of features selected by Fuzzy MST
+in animal, flower and vehicle categories.
+1
+3
+1
+
+132
+Table 5.3 Number of Features Selected by Fuzzy Entropy based MST
+Total Flower Vehicle
+Feature Directions Animal Categories
+Number Categories Categories
+Selection
+of
+Algorithm Images Dinosaur Tiger Elephant Rose Lilly Dahlia Bus Car Bike
+Features
+0o 24 11 19 16 10 12 15 13 11 14
+Fuzzy
+Entropy 90o 24 16 14 14 13 19 14 15 10 10
+based 180o 24 13 13 13 12 15 13 12 14 12
+MST
+270o 24 12 10 12 14 14 12 11 16 13
+5.7.5 Results of FSVM Based Adaboost Classifier
+The features that are selected from the Fuzzy Entropy based MST
+are processed with fisher SVM with Adaboost Classifier. The support vector
+values for bike images in vehicle category are 0.0295, 0.2377, 0.3721, 0.3937,
+0.7892, 0.3745 0.1897, 0.0548, 0.3286 and 0.378. It reduces the number of
+support vectors from 17 to 12. Due to the addition of fisher kernel, the
+generalization error is reduced from 9.10% (SVM) to 7.26%. The
+misclassification can be avoided using boosting classifier with Fisher SVM.
+Here, the generalization error is reduced to 6.17% (0.0617). The similarities
+between the objects are measured using Euclidean distance based similarity
+measurements. The objects that have largest similarity value are identified
+from an image and it is denoted using a rectangular box as shown in
+Figure 5.11.
+1
+3
+2
+
+133
+Figure 5.11 Identification of Vehicle Image
+5.7.6 Results of Performance Analysis
+Precision and recall are the most familiar measures used to analysis
+the measurement of ground truth and they are also used to analysis the
+performance of classifiers. This ground truth is measured by different users
+with different query images. In each category, there are nine different query
+images to measure the ground truth of feature extraction and selection.
+Therefore, totally 27 different types of query images are used to measure the
+performance of this algorithm. The accuracy is based on the performance of
+feature extraction and selection. The recall and precision measures are already
+discussed in chapter 3.
+The precision and recall rate of this proposed technique are
+1.5256e-05 and 0.1526 respectively. The accuracy rate of this algorithm is
+1
+3
+3
+
+134
+96.33%. Tables 5.4 and 5.5 give the performance, accuracy and execution
+time of different extraction and selection algorithms.
+The performance analyses of existing and the proposed feature
+extraction techniques are shown in Figures 5.12, 5.13 and 5.14. From the
+graph, it is very clear that the concentric circle based tamura feature
+techniques have better performance when compare to the existing tamura
+feature techniques.
+The performance analyses of existing and the proposed feature
+selection techniques are shown in Figures 5.15, 5.16 and 5.17. From the
+graph, it is very clear that the Fuzzy Entropy based Minimum Spanning Tree
+have better performance when compare to the existing entropy feature
+selection techniques.
+1
+3
+4
+
+Table 5.4 Performance of Tamura Vs Concentric Circle based Tamura Feature Extraction
+Feature Animal Categories Flower Categories Vehicle Categories
+Performance
+Extraction
+Measure Dinosaur Tiger Elephant Rose Lilly Dahlia Bus Car Bike
+Algorithms
+Execution Time 1.90s 1.86s 1.83s 1.69s 1.65s 1.67s 1.85s 1.81s 1.83s
+Precision % 91.23% 89.26% 89.01% 87.36% 89.45% 87.06% 89.52% 89.04% 88.71%
+Tamura Features
+Recall % 87.18% 87.14% 85.43% 85.28% 85.61% 84.38% 86.29% 85.67% 83.47%
+Accuracy % 90.26% 91.23% 91.63% 89.74% 90.19% 89.17% 91.23% 89.73% 88.92%
+Tamura Features Execution Time 1.83s 1.82s 1.78s 1.58s 1.60s 1.56s 1.71s 1.69s 1.67s
+using Concentric
+Precision % 93.65% 94.37% 90.32% 90.29% 92.34% 90.03% 93.37% 91.27% 93.23%
+Circle based
+Recall % 90.72% 87.54% 88.73% 87.74% 86.53% 87.62% 88.91% 88.29% 88.61%
+Clustering
+Accuracy % 93.57% 94.10% 94.92% 92.89% 93.75% 93.21% 94.35% 94.20% 93.52%
+(Proposed)
+1
+3
+5
+
+Table 5.5 Performance of Entropy Vs Fuzzy Entropy based Minimum Spanning Tree Feature Selection
+Feature Selection Performance Animal Categories Flower Categories Vehicle Categories
+Algorithms Measure Dinosaur Tiger Elephant Rose Lilly Dahlia Bus Car Bike
+Execution Time 1.80s 1.83s 1.82s 1.83s 1.75s 1.78s 1.81s 1.79s 1.76s
+Entropy based Precision % 87.36% 88.26% 89.45% 89.04% 88.35% 8.06% 88.34% 87.83% 87.52%
+Feature Selection Recall % 85.28% 87.14% 85.61% 86.67% 82.51% 84.38% 86.35% 84.94% 84.32%
+Accuracy % 88.63% 88.31% 87.82% 87.78% 88.45% 88.72% 87.23% 89.37% 87.29%
+Execution Time 1.78s 1.80s 1.79s 1.69s 1.65s 1.69s 1.74s 1.68s 1.74s
+Fuzzy Entropy
+based Minimum Precision % 88.54% 89.39% 90.36% 91.39% 93.45% 92.43% 92.72% 93.47% 92.22%
+Spanning Tree Recall % 86.65% 87.54% 88.67% 88.65% 85.78% 86.73% 89.13% 86.93% 86.14%
+(FEMST)
+Accuracy % 92.43% 92.16% 90.34% 91.65% 92.33% 91.42% 90.36% 93.43% 92.25%
+1
+3
+6
+
+137
+Figure 5.12 Precision Vs Recall for Feature Extraction
+Figure 5.13 Execution Time of Feature Extraction
+Figure 5.14 Accuracy of Feature Extraction
+1
+3
+7
+
+138
+Figure 5.15 Precision Vs Recall for Feature Selection Algorithm
+Figure 5.16 Accuracy of Feature Selection Algorithm
+Figure 5.17 Execution Time of Feature Selection Algorithm
+1
+3
+8
+
+139
+5.8 SUMMARY
+This chapter introduces the innovative clustering method for
+obtaining the local descriptors of tamura feature. Here, fuzzy entropy based
+MST method is used to perform the feature selection for object identification.
+The classifier accuracy of this system is improved to 93.83%. ED measure is
+used to generate similar objects based on query images. The average precision
+and recall of this system are 92.10% and 88.30% respectively.
+1
+3
+9

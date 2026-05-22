@@ -1,0 +1,200 @@
+CHAPTER 3 PROTOTYPE OF RESEARCH WORK
+3.1 Introduction
+Researcher, after studying various research papers, has found that Network coding
+techniques are used with wired networks and hence decided to design an algorithm with
+the network coding functionality for multi-hop wireless networks. To do this researcher
+has identified TCP New Reno protocol to be modified. This chapter is dedicated to
+prototype development for the said functionality.
+3.2 Research Gap
+Wired Networks and wireless networks are completely different from each other. In
+wired networks, the main issue of packet loss is congestion while in wireless networks
+other factors like channel loss, transmission impairments can cause packets to drop.
+Wired networks have wires to propagate signals and hence it is comparatively easier than
+wireless networks as they have broadcast nature. Network coding is more required for
+wireless networks as they are more vulnerable to random packet drops.
+ Most of the Network coding techniques are implemented at physical layer, data link
+layer or transport layer. A very few techniques like COPE are implemented at
+transport layer.
+ Transmission Control Protocol is connection oriented and reliable protocol which
+provides process to process communication. TCP is most widely used protocol in
+wired networks at transport layer.
+ Wireless communication has its own limitations and disadvantages because of
+vulnerabilities of wireless mediums and broadcast nature. In such scenario, it is
+highly required to develop a system which deals with poor network and related issues.
+A poor network can be defined as having transmission impairments related issues like
+noise, distortion, cross talk, interference. Such network causes packet drops or packet
+corruption at a significant rate.
+53
+
+ TCP has no inherent capability to deal with wireless transmission issues. At the same
+time, all the network coding schemes which are proposed so far are with wired
+networks. In this research, we tried to incorporate network coding with TCP.
+3.3 Proposed protocol TCPNC TCP with Network Coding
+The main goal is to enable network coding selectively. Our proposed protocol
+TCPNC TCP with Network Coding becomes active based on prediction of
+reliability. TCPNC tries to improve performance by eliminating need of
+retransmissions by using network coded packets to recover lost / corrupted packets.
+At the same time, existing TCP works as it is.
+To test the TCPNC with existing TCP NewReno which has no network coding,
+we have used scenario based Multi-hop Wireless Networks. These networks are of
+different number of nodes where FTP traffic is scheduled for 5 minutes between a
+pair of nodes connected via multiple hops. Error rates and noise are used to make the
+network poor. Queue length is used to make the network congested. Model of the
+proposed protocol is mentioned the figure below:
+If Reliability < 2/3 Then
+Send Redundant Network Coded Packet
+Packets are being transferred from Agent to Sink
+TCP TCP
+Agent Sink
+Sender Receiver
+ACKs are being transferred from Sink to Agent
+If packet is Network Coded Then
+Find whether any previous packet is
+recoverable? If yes then recover otherwise
+ignore the network coded packet
+Figure 3.1 Proposed Protocol
+Figure 3.1 illustrated the proposed model in which packets are being transferred from
+Agent to Sink and Sink after receiving packets acknowledges it to Agent and if Agent
+does not receive acknowledgement for any sent packet then it sends network coded
+packet to Sink which in turn extracts the lost packet from network coded packet.
+54
+
+Packets are being transferred from Agent to Sink
+Pi+2 Pi+1 Pi
+TCP TCP
+Agent Sink
+Sender Receiver
+Aj Aj+1 Aj+2
+ACKs are being transferred from Sink to Agent
+Figure 3.2 Proposed Model without Network Coding
+Figure 3.2 illustrate the proposed model which elaborates the model of figure 3.1 by
+showing certain packets being transferred from Agent to Sink and their respective
+acknowledgements are being sent from Sink to Agent in traditional manner i.e. no
+network coding is implemented.
+Pnw Pi+1 Pi
+TCP TCP
+Agent Sink
+Sender Receiver
+Figure 3.3 Proposed Model with Network Coding packet generation on Sender Side
+Figure 3.3 illustrate the proposed model which elaborates the model of figure 3.1 by
+showing network coded packet sent to Sink.
+55
+
+TCP TCP
+Agent Sink
+Sender Receiver
+Which
+Pi Packet Pi+1
+Lost?
+Recovery Recovery
+Pi = Pnw Pi+1 Pi+1 = Pnw Pi
+Pnw
+Nothing
+Figure 3.4 Proposed Model with Network Coding packet extraction on Receiver Side
+Figure 3.4 illustrates the proposed model which elaborates the proposed model of 3.1by
+showing extraction mechanism on Sink side.
+3.4 Proposed Algorithm for TCPNC
+Researcher has designed an algorithm to improve performance by introducing end to 
+end intra-session network coding at transport layer by modifying TCP in Multi-hop Wireless
+Networks by keeping the goal of improving reliability via redundancy.
+Algorithm for this proposed protocol TCPNC works on both sides i.e. sender side and
+receiver side.
+3.4.1 Sender Side
+Pseudo code for the sender side is mentioned below :
+On_Packet_Sent( )
+{
+Packets_Sent ++
+If Sent Packet was Retransmitted Then
+Packets_Retransmitted ++
+End If
+Reliability = (Packets_Sent - Packets_Retransmitted) / Packets_Sent
+56
+
+}
+Next_Packets ( )
+{
+Send Packet P
+i
+Send Packet P
+i+1
+If Reliability < 2/3 Then
+Send Redundant Network Coded Packet P = P P
+NW i i+1
+Mark This Packet as a Network Coding in TCP Header
+End If
+}
+57
+
+Flowchart for the sender side is mentioned below to graphically represent pseudo
+code:
+Send Next Packet as per
+NewReno Scheme
+Store P and P Most
+i i+1
+Recent Two Packets
+Yes
+Retransmission?
+No
+Packets_Sent ++ Packets_Retransmitted ++
+Reliability = (Packets_Sent - Packets_Retransmitted) / Packets_Sent
+No
+Reliability < 2/3 ?
+Yes
+Send Redundant Network Coded Packet P = P P
+NW i i+1
+Mark This Packet as a Network Coding in TCP Header
+Figure 3.5 Sender TCPNC Flow Chart
+ TCPNC follows the phases of TCP NewReno. In additional of those phases, TCPNC
+keeps information about number of sent packets and number of retransmitted packets.
+After sending a packet, reliability is calculated based on the ratio of sent and
+retransmitted packets.
+ If reliability is less than 2/3, it is predicted that network is less reliable, here network
+coding is activated. TCPNC, XORes most recent two packets to form network coded
+packet P = P P
+NW i i+1.
+ After sending network coded packet, TCPNC continues just like TCP NewReno.
+58
+
+3.4.2 Receiver Side
+Pseudo code for the receiver side is mentioned below :
+Receive_Packet ( )
+{
+Try to Receive Packet P
+i
+Try to Receive Packet P
+i+1
+Try to Receive Packet P
+NW
+If P was lost or corrupted then retrieve it P = P P
+i i i+1 NW
+If P was lost or corrupted then retrieve it P = P P
+i+1 i+1 i NW
+}
+Flowchart for the receiver side is mentioned below to graphically represent the pseudo
+code:
+Receive a Packet
+Is
+No
+Network Coded Packet?
+Yes Receive as per NewReno
+Pand P are received?
+i i+1
+Yes
+Only P was received? Only P was received?
+i i+1
+Retrieve P i+1 = P i P NW Discard P NW Retrieve P i = P i+1 P NW
+Receive P explicitly. Receive Pexplicitly.
+i+1 i
+Figure 3.6 Receiver TCPNC Flow Chart
+59
+
+ TCPNC tries to recover packets using network coding if any of the packets are lost or
+corrupted.
+ TCP Receiver continuously receives packets. It checks whether a packet is network
+coded by checking its header. If a packet is network coded, TCPNC tries to find out
+whether previous two packets are properly received or not.
+ If previous two packets were properly received then TCPNC simply discards network
+coded packet as it is no use of.
+ If any of the previous two packets were lost, TCPNC uses network coded and most
+recently received packet to retrieve lost or corrupted packet as shown in flowchart.
+60

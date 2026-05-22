@@ -1,0 +1,344 @@
+1
+CHAPTER 1
+INTRODUCTION
+1.1 OVERVIEW
+Error Control Coding (ECC) in wireless communication systems is
+becoming a standard requirement for reliable transmission and storage of
+large amounts of data. According to Shannon, ECC schemes are mainly
+utilized to retrieve the original data at the receiver by reducing the
+transmission errors (channel errors) to any desired value for code rates below
+the channel capacity (Shannon 1948). Over the years, many research works
+have been carried out towards the development of efficient ECC schemes to
+increase the transmission rate, in hopes to reach the channel capacity as
+proposed by Shannon. In recent times, one of the most successful type of
+ECC scheme in doing so has been Low-Density Parity-Check (LDPC) codes
+(Gallager 1962). Since their rediscovery in the late 1990 s (MacKay & Neal
+1997), LDPC codes are shown to exhibit performance close to the Shannon s
+limit (Chung et al 2001) for a wide range of channels.
+LDPC codes belonging to a class of linear block codes can be
+effectively represented by two forms: the matrix form and the graphical form.
+LDPC codes can be represented in matrix form efficiently by using the sparse
+parity-check matrix H (Gallager 1962). The only difference between the
+LDPC code and any other block code is the amount of the sparseness of the
+non-zero elements in the parity-check matrix. LDPC codes are generally
+represented by sparse parity-check matrix which contains only fewer
+
+2
+entries of non-zero elements. The number of non-zero entries in each of the
+rows and columns of the parity-check matrix is collectively known as degree
+distribution. The row weight and column weight of an LDPC code is
+determined by the total number of non-zero elements present in each rows
+and columns of the parity-check matrix.
+Based on the degree distribution of an parity-check matrix,
+LDPC codes are classified into two types known as regular and irregular
+LDPC codes. If there is a uniform degree distribution in a row weight and
+column weight of parity-check matrix then the LDPC code is called as
+regular LDPC code, otherwise it is an irregular LDPC code (Luby et al
+2001, Richardson et al 2001). Due to their optimal decoding performance and
+relatively low hardware complexity, regular LDPC codes have been widely
+considered in many industrial standards such as Wireless Local Area Network
+(WLAN) air interface (802.11n), China Multimedia Mobile Broadcasting
+(CMMB) and 10GBaseT (802.3an) systems. On the other hand, irregular
+LDPC codes are preferred in enhancing the limits and services of Wireless
+Personal Area Networks (WPAN) (802.15) standard and the Wi-MAX
+standard for microwave communications (802.16e) due to their superior error
+correcting performance and amenability to rigorous analysis. Moreover,
+irregular LDPC codes when constructed purposefully to a specific
+communication is shown to outperform regular LDPC codes (Yang et al
+2004). However, due to their complexity in hardware design and code
+construction, regular LDPC codes are mostly preferred over random irregular
+LDPC codes.
+The graphical representation of LDPC codes, popularly known as a
+Tanner graph (Tanner 1981) creates a useful realization for the iterative
+decoding process. The Tanner graph is a bi-partite graph with two types of
+nodes called the variable node and check node. The variable nodes and check
+
+3
+nodes of the Tanner graph correspond to the codeword bits and to the parity-
+check bits respectively. An edge joins a variable node to a check node if that
+bit is included in the corresponding parity check equation. Moreover, the
+number of edges in the Tanner graph is equal to the number of ones in the
+parity check matrix H. Furthermore, the degree of the node is calculated by
+the number of edges connected to that node. A cycle in the graph is a
+sequence of connected nodes, which start and end at the same node. A regular
+(3, 6) PCM with a code length of 16 bits is shown in Figure 1.1. The
+corresponding Tanner graph representation of parity-check matrix is shown
+in Figure 1.2. From the matrix representation and Tanner graph illustration it
+is evident that all the variable nodes and check nodes have a uniform degree
+distribution of 3 and 6 respectively. The edges connecting the nodes represent
+the non-zero elements in the parity-check matrix.
+Figure 1.1 A regular (3, 6) parity-check matrix
+Figure 1.2 Tanner graph representation of a regular (3, 6) parity-check
+matrix
+
+4
+1.1.1 LDPC Encoding
+In general, for an n-bit codeword, the total number of possible
+combinations of a binary vector is 2n. This n-bit codeword comprises of k
+message bits and (n-k) redundant bits. The parity-check matrix H is then
+represented as
+H = [ A , I ] (1.1)
+n-k k n
+where, k n represents the size of the matrix H, having k rows and n
+columns, I represents identity matrix of order (n-k) and A is a (n-k) k
+n-k
+binary matrix.
+Then, by performing Gauss-Jordan elimination on PCM H, a k n
+generator matrix G is obtained as
+G = [I , AT] (1.2)
+k k n
+The encoding operation in the encoder and the parity-check operation in the
+decoder are given as
+C = M G (1.3)
+n k
+P = Cr HT (1.4)
+k n
+where, C is the codeword, M is the message bits, Cr is the received
+n
+codeword at the decoder and P is the parity-check bits.
+The syndrome of the received codeword is given as
+S = Cr HT (1.5)
+
+5
+The parity check condition is satisfied if and only if C HT = 0
+1.1.2 LDPC Decoding
+In general, the decoding process of an LDPC code involves passing
+of messages between the nodes along the edges in the Tanner graph (Tanner
+1981). This class of decoding algorithms is commonly referred to as message-
+passing algorithm. The following are the notations associated with the
+iterative decoding process: Let the set of variable nodes that participate in
+check node c be denoted as N(c), and set of check nodes in which variable
+nodes participate be denoted as M( ). Also N(c)\ and M( )\c denote the set
+N(c) and M( ) excluding variable node and check node c. H denote the
+(i;j)
+entry of H at the position (i; j). The conventional iterative decoding process
+is based on the following steps
+Input : The a priori probabilities p0 = P(x = 0) and p1 = P(x =1) =1 p0
+n n n n n
+, n = 1,..,N;
+^ ^ ^
+Output: Hard decision x ={x ,......,x };
+1 N
+Step 1: Initialization
+In the first step of the iterative decoding process, the check nodes
+receive the a priori probabilities (input bit probabilities) from the neighboring
+variable nodes. For each variable node the Log-Likelihood Ratio (LLR)
+ is computed as
+n
+Pr (p0 =0| y ) 2
+ = log n i = y (1.6)
+n Pr (p1 =1| y ) 2 i
+n i
+
+6
+where, y denotes the channel output and 2 represents the variance of the
+i
+channel noise.
+For each(c, ) {(i, j)| H =1}, compute
+i,j
+
+1+e
+
+n
+
+ = sign( ) log (1.7)
+ c n 1 e 
+n
+
+where, sign( ) = {+1 if 0 and 1 if <0} (1.8)
+n n n
+Based on the channel outputs, the variable nodes are initialized for the
+iterative decoding process.
+Step 2 : Iterative decoding process
+Check node processing: In this step, the check nodes send the a
+posteriori probabilities (extrinsic messages) to each of the neighboring
+variable nodes. For each check node c and variable node , compute
+1+e 
+ =log sign( ) (1.9)
+c 1 e c'
+n' N(c)\ 
+
+where, = and is the outgoing a priori LLR information
+ c' c 
+n' N(c)\ 
+from check node c to variable node .
+Variable node processing: During each iteration, every variable
+node receives new extrinsic messages from more distant neighbors and fine-
+tunes its initial decision. For each check node c and variable node , compute
+
+7
+
+1+e m,n
+ = sign( ) log (1.10)
+ c m,n
+
+1 e m,n
+
+where, = + and is the outgoing information
+m,n n c ' c
+m M( )\c
+from variable node to check node c.
+For each variable node , the a posteriori LLR is updated as
+n
+ = + (1.11)
+n n c 
+m M( )
+Step 3 : Decision
+^ ^
+ A hard decision is performed on { ,........ } to obtain the
+1 N
+^ ^ ^
+hard output of the decoder x ={x ,......,x } such that
+1 N
+^ ^ ^
+x = 0 if > 0 and x =1 if 0, where x denotes the
+n n n n
+syndrome of the hard decision sequence.
+^
+ The decoding process is terminated if x H =0, otherwise
+the decoding process is again initiated from the check node
+update process till the parity-check constains are satisfied or
+until the maximum number of decoding iterations are
+reached. Hence such algorithms are also known as iterative
+algorithms.
+LDPC codes with their iterative decoding process have
+demonstrated outstanding error correcting performance with simpler
+computational process. Furthermore, due to their suitability for parallelization
+and low complexity hardware implementation, LDPC codes have become a
+
+8
+promising alternative to all the other coding schemes in Error Control Coding.
+Recently, many research works have been accomplished on LDPC decoders
+and their VLSI implementations to meet the high throughput (over Gb/s)
+target for advanced high-speed communication systems (Onizawa et al 2010).
+However, an efficient design of high throughput LDPC decoder with small
+size and less power dissipation still remains a great challenge. Therefore, the
+scope of this thesis is to propose efficient solutions to various issues of the
+most important practical challenges varying from algorithm techniques to the
+ASIC / FPGA implementation of LDPC decoders.
+1.2 OBJECTIVE OF THE THESIS
+The main objective of this thesis is oriented towards two aspects of
+LDPC decoders: algorithm improvements for efficient error correcting
+performance and development of low complexity LDPC decoder
+architectures. These contributions make an effort to achieve a good trade-off
+between decoding performance and computational complexity.
+1.3 THESIS CONTRIBUTION
+The main contributions of this thesis are
+1.3.1 Low Complexity Decoding Algorithms for Regular LDPC
+Codes
+Motivation: In general, the decoding algorithms for regular LDPC
+codes falls into two broad categories: soft-decision based and hard-decision
+based decoding algorithms. The conventional Sum-Product algorithm (SPA)
+(Fossorier et al 1999) based on a soft-decision decoding can achieve excellent
+error correcting performance but often with very high complexity. Many
+modifications have been proposed to reduce the computational complexity of
+
+9
+the SPA. On the other hand, the hard-decision based Bit-Flipping algorithm
+(BFA) (Miladinovic & Fossorier 2005) has the least computational
+complexity among all the decoding algorithms for LDPC codes. However, the
+conventional BFA suffers from severe performance degradation. A number of
+modifications have been proposed to improve the decoding performance of
+the BFA without increasing the computational complexity. However,
+achieving good error correcting performance without increasing the
+computational complexity still remains a challenging task.
+Several LDPC decoding algorithms have been reviewed and
+improved version of the SPA and BFA are proposed. Through extensive
+simulations, the proposed algorithms are shown to achieve better decoding
+performance with less complexity.
+1.3.2 Improved Iterative Min-Sum Based Decoding Algorithms for
+Irregular LDPC Codes
+Motivation: For efficient hardware implementation of irregular
+LDPC codes, inter-process message passing and finite word-length of the soft
+information are the important factors that affect the interconnect complexity,
+decoder size and overall decoding performance of the decoder. A significant
+amount of research has been carried out on decoding algorithms for irregular
+LDPC codes. Among a variety of decoding algorithms for irregular LDPC
+codes, the well known Belief Propagation algorithm (BPA) (MacKay 1999,
+Richardson & Urbanke 2001) is proven to be capable of achieving optimum
+performance. However, owing to their high implementation complexity the
+BPA and its variants were eventually replaced by Min-Sum based decoding
+algorithms (MSA) (Fossorier et al 1999, Chen et al 2005, Zhang et al 2006
+and Xiaofu Wu 2010). Even though these Min-Sum based decoding
+algorithms were able to reduce the implementation complexity to a great
+extent, they exhibit severe degradation in the decoding performance which is
+
+10
+undesirable in practice. Therefore, it is necessary to develop improved
+decoding algorithms for irregular LDPC codes which can achieve a good
+trade-off between decoding performance and implementation complexity
+compared to conventional algorithms.
+By reviewing several existing Min-Sum based decoding algorithms,
+an improved low complexity Min-Sum based decoding algorithms with
+optimized correction factors is proposed. These algorithms, by utilizing
+optimized correction factors can achieve a faster convergence speed than the
+conventional ones. Furthermore, through simulations, it is shown that the
+proposed decoding algorithms with a simple decoding process can achieve
+good error correcting performance without increasing the implementation
+complexity.
+1.3.3 Design and Implementation of Multi-Rate Quasi-Cyclic LDPC
+Decoders
+Motivation: For the practical implementation of structured Quasi-
+Cyclic (QC) LDPC codes (Fossorier 2004), the preferred design approaches
+are categorized into two domains: fully parallel and partially parallel 
+approaches. The fully parallel decoders (Onizawa et al 2010, Chandrasetty
+& Aziz 2012) have shown to achieve better error correcting performance
+since they are directly implemented using the iterative message passing
+algorithms. However, for the design of LDPC decoders with large block
+lengths, the fully parallel (highly parallel) design approach is proven
+infeasible due to their high routing complexity and hardware overhead. On the
+other hand, partially parallel design approach is used for designing decoders
+with small area and high core utilization (Kang & Park 2006, Bo Xiang et al
+2010). Moreover, these types of decoders use several stages of pipelining
+and shared computational block to reduce the interconnect complexity and
+massive bandwidth. However, due to reduced parallelism, these types of
+
+11
+decoders have reduced decoding throughput with increased memory
+overhead. Even though, many architectures have been proposed for
+efficient decoding of irregular LDPC codes, there still exists many
+challenges in designing multi-rate decoders which can achieve a good
+trade-off between throughput, area and power consumption.
+The next generation wireless communication systems would be
+capable of providing hundreds of mega bits to one giga bit per second with
+high reliability. Therefore, in order to meet the high throughput requirements
+of the next generation wireless communication standards, two low complexity
+high throughput irregular LDPC decoders have been proposed. The proposed
+decoders effectively utilize overlapped message passing scheme (Yongmei
+Dai et al 2008) and non-uniform quantization scheme (Zarubica et al 2008)
+to reduce the overall size and power consumption of the decoders. In
+addition, an improved Early Termination (ET) scheme and base matrix re-
+ordering technique are employed to enhance the decoding throughput.
+Through implementation results, it is evident that the proposed decoding
+LDPC decoders feature small area and achieve high throughput with low
+power consumption, which is highly suitable for many advanced wireless
+communication systems.
+1.4 OUTLINE OF THE THESIS
+This thesis is outlined as follows
+Chapter 2 gives an overview about the various types of SPA for
+regular LDPC codes and its shortcomings. An improved low complexity SPA
+is proposed and analyzed to reduce the computational complexity issue of the
+conventional SPA and its variants.
+
+12
+Chapter 3 gives an overview about the irregular LDPC codes and
+various types of MSA based algorithms for LDPC decoder implementations.
+Considering the trade-off between hardware complexity and decoding
+performance, two modified MSA based decoding algorithms for irregular
+LDPC codes are proposed and analyzed.
+In Chapter 4, existing Weighted Bit Flipping algorithm (WBFA)
+and its variants are classified and analyzed. An improved low complex hybrid
+Weighted Bit-Flipping algorithm for LDPC codes is proposed to achieve
+better decoding performance without increasing the computational
+complexity.
+Chapter 5 introduces an area efficient and high throughput multi-
+rate QC-LDPC decoder for IEEE 802.11n applications. The detailed analysis
+and comparisons of various design techniques along with simulation and
+implementation results of the proposed decoder is presented.
+Chapter 6 introduces a power and area efficient multi-rate QC-
+LDPC decoder based on Simplified Adaptive Normalized MSA. The
+performance of the proposed decoder is studied, analyzed in terms of area
+and power, and are compared with those of existing decoders.
+Finally, Chapter 7 concludes the dissertation by summarizing the
+main contributions of the thesis and by addressing the future research
+directions.

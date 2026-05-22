@@ -1,0 +1,808 @@
+Effective Learning and Classification using Random Forest Algorithm
+CHAPTER 4
+WWeeiigghhtteedd HHyybbrriidd DDeecciissiioonn TTrreeee MMooddeell
+In the original Random Forest algorithm, Brieman used Gini Index as attribute
+evaluation / split measure to induce decision trees. However, Gini index cannot detect
+strong conditional dependencies among attributes [63]. There are various top-down
+decision tree inducers, like ID3 and C4.5, which work with split measures other than Gini
+index [45]. Robnik and Sikonja [63] experimented with Random Forest using five
+different attribute split measures- in their approach every fifth tree in the forest is
+generated using a different split measure out of the five measures Gini index, Gain ratio,
+MDL, Myopic ReliefF or ReliefF. This helped in decreasing the correlation between the
+trees, while retaining their strengths. During our literature survey we had identified that
+there is scope for further research in the area of inducing decision trees of Random Forest
+by using different attribute split measures. This was supported by the conclusion drawn
+by Robnik and Sikonja [63]. They mentioned that further study of which estimators to
+use and how to combine them is necessary. We, therefore, carried out further research in
+this area which is presented in this chapter.
+Out of the 29 different attribute split measures [4], we selected the five commonly
+used split measures for our experimentation. These are Information gain, Gain ratio, Gini
+Index, Chi square, and ReliefF . The main intention was to use different split measures to
+induce decision trees for Random Forest and to observe how it affects the accuracy,
+whether the strength of individual trees increases by a specific split measure. We first did
+a theoretical study of the five selected measures and generated a comparison matrix to
+understand the pros and cons of each measure. We then verified these theoretical results
+by performing empirical analysis. We generated a separate Random Forest using each of
+the five selected split measures, chosen one at a time. That is Random Forest using
+54
+
+Effective Learning and Classification using Random Forest Algorithm
+information gain, Random Forest using Gain ratio, etc. Based on this theoretical and
+empirical analysis, we then proposed a new approach of Hybrid Decision tree model for
+Random Forest classifiers. This model is augmented with weighted voting for better
+accuracy. Notable increase in the accuracy was observed for Random Forest classifier
+based on our new approach.
+4.1 Theoretical Analysis of Attribute Evaluation / Split Measures
+In decision tree induction, split measures are used to generate splitting rules. A
+splitting rule is a one-ply look ahead heuristic used to guess the best possible test at the
+current node in the decision tree [75]. The splitting rule (feature) divides the problem
+space into two separate subspaces. At every stage of branching process in the decision
+tree, an optimal attribute selection measure should select the most informative attribute
+on which to branch [46]. Majority of the split measures use entropy measure which is
+calculated using class distribution of training dataset. At each node in the decision tree,
+the best feature selected as splitting rule partitions the training instances into a number of
+subsets / sub-partitions based on different values of the attribute. The splitting attribute
+selected should be such that it should make pure partitions as much as possible. A
+partition is pure if all training instances in that partition are of the same class. Out of the
+29 split measures available, we selected those attribute split measures which are
+commonly used for decision trees. These measures are Information gain, Gain ratio, Gini
+index, Chi square, and Relief family. Out of these measures, Information gain, Gain ratio,
+and Gini index make use of entropy. These measures assume the conditional (upon the
+target variable) independence of attributes. Relief is an algorithmic measure and it does
+not assume conditional independence of attributes [62]. The attribute evaluation / split
+measures used in our experiments are explained below.
+4.1.1 Information Gain
+This attribute selection measure is based on Shannon's Information theory, which
+finds the value or information content of message. The entropy of a dataset is a measure
+55
+
+Effective Learning and Classification using Random Forest Algorithm
+of the disorder / variation / information in it. If all records in the dataset belong to the
+same class, then entropy is zero. If the records are uniformly distributed among the
+different classes, the entropy would be maximized. Hence, for each splitting attribute,
+information gain is calculated and the attribute with highest gain is chosen as splitting
+attribute. This attribute is such that it creates minimum impurity or randomness in the
+generated splits and hence it minimizes the information needed to classify the tuples. If
+D is the entire dataset, then information content of D or entropy of D is given as
+(cid:2923)
+(cid:1835)(cid:1866)(cid:1858)(cid:1867)(cid:4666)(cid:1830)(cid:4667) (cid:3404) (cid:3398)(cid:3533)(cid:4666)(cid:1868) log p (cid:4667)
+(cid:3036) (cid:3036)
+(cid:3036)(cid:2880)(cid:2869)
+Here i = 1, 2, ...., m are classes in dataset D. P is probability that an arbitrary tuple in
+i
+D belonging to class C. Let A be an attribute in D and {a , a , ..., a } be different values
+i 1 2 v
+of attribute A in D such that {D , D , ..., D } are partitions generated based on these
+1 2 v
+values. These partitions are likely to be impure. Additional information still needed to
+arrive at an exact classification or pure partition is given as [33]:
+v
+Inf(cid:1867) (cid:4666)D(cid:4667)(cid:3404) (cid:3533)(cid:4666)|(cid:1830) | / |D|(cid:4667) * Info(cid:4666)(cid:1830) (cid:4667)
+(cid:3002) (cid:3037) (cid:3037)
+j(cid:3404)1
+The smaller this additional information, the greater the purity of the partition.
+(cid:1833)(cid:1853)(cid:1861)(cid:1866)(cid:4666)(cid:1827)(cid:4667) (cid:3404) (cid:1835)(cid:1866)(cid:1858)(cid:1867) (cid:4666)(cid:1830)(cid:4667)(cid:3398) (cid:1835)(cid:1866)(cid:1858)(cid:1867) (cid:4666)(cid:1830)(cid:4667)
+(cid:3002)
+The attribute with highest Information gain is selected for splitting. Information gain
+is biased towards choosing attributes with a large number of values.
+4.1.2 Gain Ratio
+Gain Ratio attempts to overcome the bias towards multi-valued attributes. The less
+evenly spread its value, the less information in the attribute [50].
+v
+|(cid:1830) |
+(cid:3037)
+SplitInf(cid:1867) (cid:4666)D(cid:4667)(cid:3404) (cid:3533)(cid:4666)|(cid:1830) | / |D|(cid:4667) * log
+(cid:3002) (cid:3037) |(cid:1830)|
+j(cid:3404)1
+56
+
+Effective Learning and Classification using Random Forest Algorithm
+(cid:1833)(cid:1853)(cid:1861)(cid:1866)(cid:1844)(cid:1853)(cid:1872)(cid:1861)(cid:1867)(cid:4666)(cid:1827)(cid:4667) (cid:3404) (cid:1833)(cid:1853)(cid:1861)(cid:1866) (cid:4666)(cid:1827)(cid:4667) /(cid:1845)(cid:1868)(cid:1864)(cid:1861)(cid:1872)(cid:1835)(cid:1866)(cid:1858)(cid:1867) (cid:4666)(cid:1827)(cid:4667)
+(cid:3002)
+The attribute with maximum Gain ratio is selected for splitting. Gain ratio is equivalent
+of applying normalization to Information gain.
+4.1.3 Gini Index
+Gini Index is known as generalized inequality index. If a data set D contains examples
+from n classes, gini index, gini(D) is defined as [33]:
+(cid:3041)
+(cid:1833)(cid:1861)(cid:1866)(cid:1861) (cid:4666)(cid:1830)(cid:4667) (cid:3404) 1(cid:3398) (cid:3533)(cid:1868) (cid:2870)
+(cid:3037)
+(cid:3037)(cid:2880)(cid:2869)
+p is the relative frequency of class j in D. Gini index considers binary split for each
+j
+attribute [33]. For attributes having more than two distinct values, subsets of attributes
+are considered. For binary split on partitions D into D and D , the Gini index of G is;
+1 2
+|(cid:1830)1| |(cid:1830)2|
+(cid:1833)(cid:1861)(cid:1866)(cid:1861) (cid:4666)D(cid:4667) (cid:3404) (cid:1833)(cid:1861)(cid:1866)(cid:1861)(cid:4666)(cid:1830)1(cid:4667)(cid:3397) (cid:1833)(cid:1861)(cid:1866)(cid:1861)(cid:4666)(cid:1830)2(cid:4667)
+(cid:3002) |(cid:1830)| |(cid:1830)|
+The attribute with minimum Gini index is selected for splitting. The best split is the
+one with the largest decrease in diversity. Gini index prefers the split that puts the largest
+class into one pure node, and all remaining classes into the other [17].
+4.1.4 Chi Square
+Chi Square statistics is used for measuring the association between two variables in a
+contingency table. It compares the observed frequencies with the frequencies that one
+would expect if there were no association between the variables. The resulting statistic is
+distributed approximately as Chi Square distribution. Larger the value of Chi Square, the
+greater is the association.
+To calculate an attribute s goodness of split at a particular node in the tree, the training
+instances are arranged in a contingency table by taking the attribute and class label.
+Based on this table, Chi Square statistics is computed, which gives association between
+57
+
+Effective Learning and Classification using Random Forest Algorithm
+the attribute and the class label. Similar computations are done for all possible attributes
+so as to find out their association with class label. The attribute with the highest
+association with class label (i.e. the one with maximum value of Chi Square statistics) is
+selected as the best split [10][33]. The example [50] given below illustrates this process.
+Following table presents samples with two attributes Radiation and Menopause along
+with class label. The contigency tables for both the attributes are also given below.
+Radiation Menopause Class
+No < 60 Recur
+No >= 60 Recur
+No < 60 Recur
+No Not Recur
+Yes >= 60 Not Recur
+Yes < 60 Not Recur
+Yes >= 60 Not recur
+No Not Not Recur
+No < 60 Not Recur
+No < 60 Recur
+Class
+Recur Not Recur
+Radiation Yes 0 3 3
+No 5 2 7
+5 5 10
+Class
+Recur Not Recur
+Age of < 60 3 2 5
+Menopause >= 60 1 2 3
+Not 1 1 2
+5 5 10
+Based on the contingency tables, the Chi Square statistics is computed by the formula,
+(cid:4666)(cid:1876) (cid:3398)(cid:1831) (cid:4667)(cid:2870)
+(cid:2005)(cid:2870) (cid:3404) (cid:3533)(cid:3533) (cid:3036)(cid:3037) (cid:3036)(cid:3037)
+(cid:1831)
+(cid:3036)(cid:3037)
+58
+
+Effective Learning and Classification using Random Forest Algorithm
+where (cid:1831) (cid:3404) (cid:1876) (cid:1876) /(cid:1840) i.e. the expected value for each cell in the contingency table. Thus
+(cid:3036)(cid:3037) (cid:3036) (cid:3037)
+for the radiation attribute we get,
+(cid:4666)0(cid:3398)1.5(cid:4667)(cid:2870) (cid:4666)3(cid:3398)1.5(cid:4667)(cid:2870) (cid:4666)5(cid:3398)3.5(cid:4667)(cid:2870) (cid:4666)2(cid:3398)3.5(cid:4667)(cid:2870)
+ (cid:2870) (cid:3404) (cid:3397) (cid:3397) (cid:3397) (cid:3404) 4.29
+1.5 1.5 3.5 3.5
+whereas for the menopause attribute we get,
+(cid:4666)3(cid:3398)2.5(cid:4667)(cid:2870) (cid:4666)1(cid:3398)1(cid:4667)(cid:2870)
+ (cid:2870) (cid:3404) (cid:3397) ..(cid:3397) (cid:3404) 0.533
+2.5 1
+In this case, the radiation attribute is selected as best split.
+4.1.5 Relief
+Relief is a family of algorithms used for attribute evaluation. It is useful when there
+are strong interdependencies among the attributes [61]. It assigns a relevance weight to
+each attribute. The attributes are estimated based on how well their values distinguish
+between the instances that are near to each other. There are different versions of Relief
+algorithm. Relief is limited to classification problems with two classes. ReliefF 
+handles multiclass problems; it is more robust and can deal with incomplete and noisy
+data. RReliefF is used for regression problems.
+The basic working of Relief family of algorithms is as follows:
+Given a randomly selected instance R, Relief searches for its two nearest neighbors: One
+from the same class called nearest hit H, and the other from a different class called
+nearest miss M. Then a quality estimation W[A] is updated for all attributes depending on
+their values for R, M, and H. If the values of attribute A at instances R and H are different,
+then attribute A separates two instances of the same class which is not desirable, and
+hence negative update is added to the quality estimate W[A]. If the values of attribute A at
+instances R and M are different then attribute A separates two instances with different
+class values which is desirable, and hence a positive update is added to the quality
+estimate W[A].
+The process is repeated m times, where m is user defined parameter. Diff (A, I1, I2) is
+a function which calculates the difference between the values of attribute A for instances
+I1 and I2.
+59
+
+Effective Learning and Classification using Random Forest Algorithm
+ For discrete attribute:
+If Diff (A, I1, I2) = 0 value (A, I1) = value (A, I2),
+1 Otherwise
+ For continuous attribute:
+Diff (A, I1, I2) = [value (A, I1) value (A, I2)] / (max (A) min (A))
+Each of these measures has its own advantages and disadvantages. Table 4.1 presents
+their comparative study on various parameters. The heuristic based measures like
+Information gain, Gain ratio and Gini index are comparatively fast and need O (n.a) time
+for n instances and a attributes. Relief algorithm takes O (m.n.a) time for n instances
+and a attributes where m is number of iterations by Relief algorithm [62].
+4.2 Empirical Analysis using Different Split Measures
+The aim of performing this experiment was to observe the effect of variation in
+attribute split measures on the accuracy of Random Forest classifiers. For this, we
+generated five different Random Forest classifiers each using different split measures
+(Info gain, Gain ratio, Chi square, Gini index, and Relieff). For each of these measures,
+Random Forests of varying sizes were generated, i.e. from 10 trees to 300 trees in steps
+of 10. The datasets used were selected from UCI machine learning repository, and the
+selection was done in such a way that the selected datasets were those already used in
+different experiments related to Random Forest classifiers. We noted down the accuracy
+values and OOB error [18] values.
+The accuracy reflects overall performance of Random Forest classifier, while the OOB
+error estimation is a measure of the strength of individual trees in the forest. The OOB
+readings recorded are the average of OOB error values over all the trees in the forest. The
+experimentation was performed using 10 fold cross validation. Table 4.2 gives
+comparative accuracy values (in percentage) for some of the datasets with varying
+number of trees. Figure 4.1a and 4.1b presents these results for some of the datasets under
+experimentation, in graphical forms. Table 4.3 gives average OOB error values (in
+percentage) for some of the datasets with varying number of trees. Figure 4.2a and 4.2b
+60
+
+Effective Learning and Classification using Random Forest Algorithm
+present comparison of average OOB error of Random Forest using different split
+measures, recorded for different datasets by varying the number of trees from 50 to 300 in
+steps of 50.
+Table 4.1: Comparison of Different Split Measures
+Measures Information Information Gini Index Chi Relief family
+Gain Gain Ratio Square
+Issues
+Split type Multi-way Multi-way Binary Multi-way Binary /
+Multi-way
+Splitting Entropy Entropy Gini Chi square Diff(A, I1, I2)
+function Coefficient Statistics
+Target Continuous, Continuous, Continuous Discrete Continuous,
+Discrete Discrete / Discrete Discrete
+Predictors Continuous, Continuous/ Continuous Discrete Continuous,
+Discrete Discrete / Discrete Discrete
+Algorithm ID3 C4.5 CART CHAID Relief Family
+Biasing Biased Helps to Biased Adjustme Relief
+towards reduce towards nt is exhibits an
+multi-valued biasing multi- possible implicit
+attributes valued to reduce normalization
+attributes biasing effect to
+reduce biasing
+61
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 4.2: % Accuracy values for different split measures
+Tree Measure Sonar Soybean Vote Vowel BC Diabetes Ecoli
+Info gain 87.50 94.00 96.09 98.18 69.23 75.26 84.82
+Gain Ratio 85.10 93.70 96.09 97.98 70.63 75.00 84.82
+Chi square 85.10 91.51 96.32 97.78 67.83 74.61 67.26
+Relieff 86.06 93.70 96.32 98.38 68.53 74.48 84.52
+50 Gini index 84.62 92.39 96.32 98.59 65.38 75.78 84.52
+Info gain 85.58 93.41 96.32 98.48 69.58 75.91 85.12
+Gain Ratio 86.54 93.85 96.32 98.38 70.98 75.65 85.12
+Chi square 86.54 91.65 96.78 98.59 66.78 74.87 66.07
+Relieff 83.65 94.00 96.09 98.38 67.48 75.26 85.12
+100 Gini index 84.62 92.83 96.32 98.69 66.43 75.52 86.31
+Info gain 85.58 93.41 96.55 98.48 70.63 75.91 85.12
+Gain Ratio 87.02 93.27 96.55 98.48 70.28 75.78 84.52
+Chi square 86.06 91.36 96.32 98.59 66.70 74.87 68.15
+Relieff 86.54 94.00 96.32 98.48 67.48 74.87 84.82
+150 Gini index 83.17 92.53 96.32 98.89 66.43 76.04 85.71
+Info gain 87.98 93.56 96.55 98.48 70.98 75.26 85.12
+Gain Ratio 87.02 93.12 96.55 98.59 70.63 75.26 84.23
+Chi square 87.02 91.51 96.55 98.89 66.43 75.13 70.54
+Relieff 87.02 93.56 96.55 98.38 67.13 75.00 84.82
+200 Gini index 84.62 92.53 96.32 98.79 65.04 75.39 86.01
+Info gain 86.06 93.70 96.55 98.59 69.23 75.00 85.12
+Gain Ratio 87.98 93.12 96.55 98.59 70.63 75.13 84.23
+Chi square 88.46 91.22 96.55 98.69 65.38 75.13 70.83
+Relieff 87.02 94.00 96.55 98.48 67.13 74.61 84.82
+250 Gini index 86.54 92.53 96.32 98.69 65.38 74.87 86.31
+Info gain 84.62 93.70 96.55 98.59 69.23 75.30 85.42
+Gain Ratio 87.02 93.12 96.55 98.59 70.98 75.00 84.82
+Chi square 88.46 91.36 96.55 98.38 65.38 75.13 70.83
+Relieff 86.54 94.00 96.55 98.48 67.83 74.74 85.42
+300 Gini index 86.54 92.68 96.32 98.69 65.38 75.13 86.01
+62
+
+Effective Learning and Classification using Random Forest Algorithm
+100.00%
+90.00%
+80.00%
+70.00%
+60.00%
+50.00%
+40.00%
+30.00%
+20.00%
+10.00%
+0.00%
+Figure 4.1a: % Accuracy for Random Forest with different split measures
+63
+ycaruccA
+%
+01 02 03 04 05 06 07 08 09 001 011 021 031 041 051 061 071 081 091 002 012 022 032 042 052 062 072 082 092 003
+Ecoli dataset
+Info gain Gain ratio Chi square Relieff Gini index
+Number of Trees
+95.00%
+94.00%
+93.00%
+92.00%
+91.00%
+90.00%
+89.00%
+88.00%
+87.00%
+86.00%
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+ycaruccA
+%
+Soybean dataset
+Info gain Gain ratio Chi square Relieff Gini index
+Number of Trees
+96.00%
+94.00%
+92.00%
+90.00%
+88.00%
+86.00%
+84.00%
+82.00%
+ycaruccA
+%
+01 02 03 04 05 06 07 08 09 001 011 021 031 041 051 061 071 081 091 002 012 022 032 042 052 062 072 082 092 003
+Car dataset
+Info Gain Gain Ratio Chi square Relief Gini index
+Number of trees
+
+Effective Learning and Classification using Random Forest Algorithm
+90.00%
+88.00%
+86.00%
+84.00%
+82.00%
+80.00%
+78.00%
+76.00%
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+Figure 4.1b: % Accuracy for Random Forest with different split measures
+64
+ycaruccA
+%
+Sonar dataset
+Info gain Gain ratio Chi square Relieff Gini index
+Number of Trees
+97.00%
+96.50%
+96.00%
+95.50%
+95.00%
+94.50%
+94.00%
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+ycaruccA
+%
+Vote dataset
+Info gain Gain ratio Chi square Relieff Gini index
+No of Trees
+100.00%
+99.00%
+98.00%
+97.00%
+96.00%
+95.00%
+94.00%
+93.00%
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+ycaruccA
+%
+Vowel dataset
+Info gain Gain ratio Chi square Relieff Gini index
+Number of Trees
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 4.3: OOB error values for different split measures
+Tree Measure Sonar Soybea Vote Vowel BC Diabete Ecoli
+Info gain 0.173 0.0849 0.039 0.039 0.920 0.2526 0.154
+Gain Ratio 0.230 0.0835 0.036 0.039 0.269 0.2604 0.163
+Chi square 0.173 0.1347 0.046 0.037 0.321 0.2656 0.363
+Relieff 0.153 0.0878 0.039 0.032 0.269 0.2513 0.148
+50 Gini index 0.187 0.0981 0.032 0.030 0.332 0.2565 0.151
+Info gain 0.163 0.0717 0.039 0.021 0.304 0.2539 0.136
+Gain Ratio 0.153 0.0688 0.039 0.021 0.283 0.2578 0.151
+Chi square 0.168 0.1127 0.036 0.019 0.342 0.2526 0.348
+Relieff 0.149 0.0732 0.036 0.023 0.276 0.2539 0.139
+100 Gini index 0.158 0.0835 0.034 0.021 0.342 0.2513 0.136
+Info gain 0.139 0.0761 0.034 0.020 0.314 0.2474 0.136
+Gain Ratio 0.182 0.0688 0.034 0.017 0.304 0.2552 0.154
+Chi square 0.144 0.104 0.048 0.017 0.314 0.2539 0.354
+Relieff 0.144 0.0732 0.036 0.016 0.279 0.2435 0.136
+150 Gini index 0.149 0.0835 0.034 0.019 0.332 0.2487 0.148
+Info gain 0.129 0.0747 0.036 0.017 0.304 0.2474 0.148
+Gain Ratio 0.144 0.0673 0.036 0.016 0.293 0.2513 0.160
+Chi square 0.120 0.0966 0.043 0.015 0.311 0.2526 0.318
+Relieff 0.139 0.0747 0.034 0.018 0.283 0.2409 0.145
+200 Gini index 0.153 0.0776 0.036 0.018 0.321 0.2344 0.148
+Info gain 0.149 0.0761 0.034 0.015 0.290 0.2565 0.139
+Gain Ratio 0.134 0.0659 0.034 0.015 0.297 0.2474 0.154
+Chi square 0.115 0.0937 0.041 0.016 0.311 0.2565 0.288
+Relieff 0.120 0.0761 0.039 0.018 0.276 0.2435 0.139
+250 Gini index 0.134 0.0761 0.036 0.018 0.318 0.2331 0.151
+Info gain 0.139 0.0717 0.036 0.014 0.297 0.2409 0.154
+Gain Ratio 0.144 0.0659 0.036 0.015 0.307 0.2474 0.160
+Chi square 0.139 0.0937 0.041 0.015 0.318 0.2539 0.312
+Relieff 0.115 0.0732 0.036 0.017 0.290 0.2422 0.148
+300 Gini index 0.158 0.0703 0.036 0.019 0.314 0.2383 0.151
+65
+
+Effective Learning and Classification using Random Forest Algorithm
+0.45
+0.4
+0.35
+0.3
+0.25
+0.2
+0.15
+0.1
+0.05
+0
+Figure 4.2a: Average OOB error for Random Forest with different split measures
+66
+rorre
+BOO
+01 02 03 04 05 06 07 08 09 001 011 021 031 041 051 061 071 081 091 002 012 022 032 042 052 062 072 082 092 003
+Ecoli dataset
+Info gain Gain ratio Chi square Relieff Gini index
+Number of Trees
+0.35
+0.3
+0.25
+0.2
+0.15
+0.1
+0.05
+0
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+rorre
+BOO
+Info gain Gain ratio Chi square Relieff Gini index
+Soybean dataset
+Number of Trees
+0.25
+0.2
+0.15
+0.1
+0.05
+0
+rorre
+BOO
+01 02 03 04 05 06 07 08 09 001 011 021 031 041 051 061 071 081 091 002 012 022 032 042 052 062 072 082 092 003
+Info Gain Gain Ratio Chi Square Relief Gini index
+Car dataset
+Number of Trees
+
+Effective Learning and Classification using Random Forest Algorithm
+0.3
+0.25
+0.2
+0.15
+0.1
+0.05
+0
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+Figure 4.2b: Average OOB error for Random Forest with different split measures
+67
+rorre
+BOO
+Info gain Gain ratio Chi square Relieff Gini index
+Sonar dataset
+Number of Trees
+0.08
+0.06
+0.04
+0.02
+0
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+rorre
+BOO
+Info gain Gain ratio Chi square Relieff Gini index
+Vote dataset
+Number of Trees
+0.25
+0.2
+0.15
+0.1
+0.05
+0
+10 30 50 70 90 110 130 150 170 190 210 230 250 270 290
+rorre
+BOO
+Info gain Gain ratio Chi square Relieff Gini index
+Vowel dataset
+Number of Trees
+
+Effective Learning and Classification using Random Forest Algorithm
+4.3 Hybrid Decision Tree Model for Random Forest Classifier
+In our previous work, we tested the use of five different split measures (Information
+gain, Gain ratio, Gini Index, Chi square, and ReliefF) to induce decision trees for
+Random Forest. We generated Random Forest of decision trees by using a single split
+measure out of the selected five. We analyzed the effect of different split measures on
+accuracy of the forest, and also tested the effect on the strength of individual trees by
+using Out Of Bag (OOB) error. Based on this analysis, we found that Chi Square gives
+low accuracy results and is not suitable for Random Forest; ReliefF gives good accuracy
+results but it takes more time; and Information gain, Gain ratio and Gini index give
+comparable accuracy results. Hence we came up with the idea of proposing a Hybrid
+approach for generating decision trees, using the later three split measures- Information
+gain, Gain ratio, and Gini index. In this approach, decision tree is generated by randomly
+selecting one of these three split measures.
+In our earlier analysis, we had found that each measure has its own pros and cons e.g.
+Information gain is biased towards multi-valued attributes; Gain ratio reduces biasing,
+etc. Therefore, no split measure is the best for all datasets, and hence the choice should
+depend on the nature of dataset. With our empirical analysis, we found that there is not
+much variation in accuracy of Random Forest with different split measures. Based on
+these two points, we proposed a Hybrid approach for decision tree induction. In which at
+each node split, one of the three chosen split measures (Information gain, Gain ratio and
+Gini index) is selected randomly. Due to this, there is a good possibility of achieving
+balance among the pros and cons of various split measures. Also the Hybrid approach has
+the inherent feature of generating diverse decision trees.
+For the experimentation related to Hybrid approach, the number of trees in Random
+Forest is set to 50. This selection is based on our earlier experimentation, where number
+of trees was not affecting much on the comparative study of split measures (Refer to
+Figures 4.1a and 4.1b). Hence we chose 50 as a moderate value, as it is not much time
+consuming from computation viewpoint. The experimentation is done using 10-fold cross
+validation.
+68
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 4.4 provides the accuracy values recorded for Random Forest with Hybrid
+decision tree model and the original Random Forest using Gini index. Figure 4.3
+presents the percentage rise achieved in accuracy with the proposed Hybrid decision tree
+model for Random Forest classifier.
+Table 4.4: Accuracy for RF and RF (Hybrid approach)
+%Accuracy
+%Accuracy Random Forest ( HybridDT
+Datasets Random Forest )
+Breast_cancer 65.38 70.98
+Diebetes 75.78 76.43
+Ecoli 84.52 85.42
+Glass 78.50 79.44
+Vowel 98.59 98.69
+Segment 97.92 98.10
+Sonar 84.62 85.10
+Vehicle 74.94 76.60
+Musk1 95.80 97.27
+Car 93.98 94.68
+Anneal 99.55 99.78
+Dermatology 94.54 96.45
+Credit-a 85.22 87.10
+Flags 59.28 61.86
+Heart-c 81.52 82.84
+The results of the proposed Hybrid model were also compared with the results from our
+previous experimentation. i.e. Random Forest with Gain ratio, Information gain, and Gini
+index. Table 4.5 presents these results. We notice from the table that the Hybrid decision
+tree model has improved accuracy over all these approaches.
+69
+
+Effective Learning and Classification using Random Forest Algorithm
+6
+5
+4
+3
+2
+1
+0
+Figure 4.3: Comparison of % Rise in Accuracy with RF and RF (Hybrid approach) for all
+datasets
+Table 4.5: Accuracy for Random Forest (Hybrid approach) and Random Forest with different
+split measures
+% Accuracy % Accuracy of % Accuracy % Accuracy of
+of Random Random of Random Random
+Dataset Forest Forest Forest Forest
+with Info with Gain with Gini with
+Gain Ratio Index HybridDT
+69.23 70.63
+Breast_cancer 65.38 70.98
+75.26 75.00
+Diebetes 75.78 76.43
+84.82 84.82
+Ecoli 84.52 85.42
+77.57 78.97
+Glass 78.50 79.44
+98.18 97.98
+Vowel 98.59 98.69
+97.84 97.84
+Segment 97.92 98.10
+Musk1 96.64 94.33 95.80 97.27
+94.39 94.39
+Car 93.98 94.68
+Anneal 99.55 99.67 99.55 99.78
+Credit-a 86.23 85.94 85.22 87.10
+70
+ycaruccA
+ni
+esiR
+%
+Rise in Accuracy of Hybrid DT approach over Random Forest
+Datasets
+
+Effective Learning and Classification using Random Forest Algorithm
+4.4 Weighted Voting with Hybrid model
+The average OOB error for original Random Forest and Random Forest with Hybrid
+decision tree model were also observed and compared. The average OOB error for the
+forest was computed by taking average of OOB errors of individual trees. Actually, OOB
+error for an individual tree is calculated on unseen data (which is not selected as a part of
+bootstrap sample for the tree under consideration) and hence it is unbiased estimate for
+that tree [18]. Table 4.6 presents these results. The empirical results show that average
+OOB error for Random Forest using Hybrid decision tree model are slightly more than
+those for original Random Forest. Hence, average OOB error alone cannot be treated as a
+measure for quality of the forest. Rather, those are individual trees which may be
+degrading the accuracy of forest, should be identified based on individual OOB error and
+removed from the forest.
+To test the effect of strength of individual trees on the accuracy of RF, weighted
+voting based on the OOB error of individual trees was implemented, i.e. OOB error was
+taken as the measure of strength of individual trees. The average OOB error of the forest
+was considered as a threshold value. The weights were assigned in the range of 1 to 3 as
+follows:
+ If OOB < OOB then weight = 3
+individual threshold
+ If OOB = OOB then weight = 2
+individual threshold
+ If OOB > OOB then weight = 1
+individual threshold
+Hence, while taking majority voting in the forest, votes of individual trees were
+already weighted. Figure 4.4 presents the system architecture for weighted hybrid
+decision tree model. The results were further improved with weighted voting approach,
+which are presented in Table 4.7.
+Apart from accuracy, we also tried to compare the two proposed approaches and
+original Random Forest on the basis of time. Figure 4.5 presents the results for the same.
+The three models are comparable except for some datasets. For dataset Musk1, both
+HybridDT RF and Weighted voting approaches took more time. The reason being the
+71
+
+Effective Learning and Classification using Random Forest Algorithm
+number of attributes for Musk1 is large (169 attributes), which affects the time taken by
+Hybrid model. In case of Vowel dataset, the time taken by original RF was more. This
+may be because Vowel dataset has more number of distinct classes and original RF uses
+Gini index, which is a binary split measure.
+Table 4.6: Average OOB error of Random Forest and Random Forest with Hybrid DT
+Average OOB error Average OOB error
+Dataset Random Forest Random Forest
+with Gini index with Hybrid DT
+Breast_cancer 0.36 0.34
+Diebetes 0.31 0.32
+Ecoli 0.21 0.22
+Glass 0.32 0.34
+Vowel 0.20 0.24
+Segment 0.05 0.06
+Sonar 0.29 0.31
+Vehicle 0.31 0.33
+Musk1 0.20 0.22
+Car 0.18 0.20
+Anneal 0.02 0.01
+Dermatology 0.16 0.18
+Credit-a 0.23 0.26
+Flags 0.58 0.59
+Heart-c 0.28 0.28
+72
+
+Effective Learning and Classification using Random Forest Algorithm
+Table 4.7: Comparative analysis of Accuracy of Random Forest, Random Forest with
+Hybrid DT and Random Forest with Weighted Voting and Hybrid DT
+% Accuracy of % Accuracy of % Accuracy of
+Random Forest Random Forest Random Forest with
+Datasets with Gini index with Hybrid DT Weighed Hybrid DT
+Breast cancer 65.38 70.98 72.02
+Diabetes 75.78 76.43 76.30
+Ecoli 84.52 85.42 86.01
+Glass 78.50 79.44 80.37
+Vowel 98.59 98.69 98.59
+Segment 97.92 98.10 98.10
+Sonar 84.62 85.10 86.06
+Vehicle 74.94 76.60 76.36
+Musk1 95.80 97.27 97.06
+Car 93.98 94.68 94.44
+Anneal 99.55 99.78 99.78
+Dermatology 94.54 96.45 96.72
+Credit-a 85.22 87.10 87.25
+Flags 59.28 61.86 63.40
+73
+
+Effective Learning and Classification using Random Forest Algorithm
+Figure 4.4: System architecture for Weighted Hybrid Decision Tree
+450000
+400000
+350000
+300000
+250000
+200000
+150000
+100000
+50000
+0
+Figure 4.5: Graph showing comparative time analysis for all models
+The Receiver Operating Characteristics (ROC) [33] curve is used to compare two
+classification models. An ROC curve is a plot between the true-positive rate or
+sensitivity, and the false-positive rate for a given model. The area under the ROC curve is
+a measure of the accuracy of the model. We have compared the ROC values (value of
+area under the curve) of the two approaches, i.e. original Random Forest and Random
+Forest with Weighted Hybrid Decision Tree model. Table 4.8 presents the results for
+ROC values. The results depict that ROC value for the Weighted Hybrid DT approach
+are either same or greater than the original Random Forest. Figure 4.6 presents these
+results in comparative form for all the datasets under experimentation.
+74
+sdnocesillim
+ni
+emiT
+Random split
+Set of
+measure
+attributes
+Training Bootstrap
+Hybrid DT
+dataset Samples
+Weighted
+Hybrid DT
+OOB
+OOB error
+dataset
+RF
+RF HybridDT
+RF HybridDT weighted
+Datasets
+
+Table 4.8
+1.2
+1
+0.8
+0.6
+0.4
+0.2
+0
+Figure 4.6
+aera
+COR
+Effective Learning and Claassification ussing Random Forest Algorithm
+: ROC valuess for Randomm Forest and RRandom forestt with Weighhted HybridDTT
+approachh
+Dataset ROOC area forr ROCC area for
+Ranndom Foresst WHDTT approachh
+Anneal 0.832833 0.832667
+Breast Caancer 0.634 0.649
+Car 0.99225 00.9935
+Diabetes 0.815 0.809
+Ecoli 0.8385 00.8985
+Glass 0.808429 0.816857
+0.999636 0.999818
+Vowel
+0.999429 0.999429
+Segment
+0.944 0.937
+Sonar
+Vehicle 0.9365 0.933
+Musk1 0.996 0.995
+Flags 0.6645 0.716625
+Dermatoloogy 0.997667 00.9985
+Credit-a 0.923 0.92
+Heart-c 0.36 00.3636
+Origin RRF avg_ROC Wt_Hybrrid RF Avg_ROCC
+Daatasets
+6: ROC of Raandom Forestt and Randomm Forest with Weighted Hyybrid approacch for
+datassets under expperimentationn
+75
+
+Effective Learning and Classification using Random Forest Algorithm
+4.5 Summary on Weighted Hybrid Decision Tree model
+In this chapter, we first presented the analysis of Random Forest classifiers which
+were induced by using different split measures at a time. The split measures used were
+Information gain, Gain ratio, Gini Index, Chi square, and ReliefF. Analysis of the results
+indicates that not much / significant variation in accuracy is obtained, except Chi Square.
+Information gain and Gain ratio gave comparable results for almost all datasets. Chi
+Square gave low accuracy for almost all datasets. ReliefF gave slightly better results as
+compared to Information gain or Gain ratio, but the time taken by ReliefF was more.
+With most of the datasets, Gini index slightly lags in the results. Taking into
+consideration both theoretical and empirical comparisons, Gain ratio and ReliefF are
+better options, and considering time aspect, Gain ratio is the best option.
+Based on our analysis, we proposed a Hybrid decision tree which is induced by using
+three split measures: Information gain, Gain ratio and Gini index selected randomly. The
+purpose of the Hybrid model was to take advantage of the pros and cons of each split
+measure; and to generate trees which are less correlated and behave differently. Based on
+the principle of ensemble, increased diversity leads to increase in accuracy of Random
+Forest classifiers. The empirical results show that the accuracy of Random Forest
+classifier increases by using Hybrid decision tree model. Weighted voting based on OOB
+error was also incorporated with Hybrid approach to take advantage of the strength of
+individual trees. Due to the effect of increased diversity and strength based voting, both
+the approaches show increase in accuracy as compared to the original Random Forest
+classifier. With hybrid decision tree model, the accuracy improvement achieved is in the
+range of 0.5% to 5.5%. With weighted voting model, the highest improvement in
+accuracy achieved is 6.64%. The time taken by all the three algorithms is comparable for
+the datasets with moderate number of attributes. As the number of attributes increases,
+the Hybrid approaches take more time.
+76

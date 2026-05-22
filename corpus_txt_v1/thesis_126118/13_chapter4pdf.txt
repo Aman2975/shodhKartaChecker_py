@@ -1,0 +1,912 @@
+___________________________________________________
+CHAPTER 4. Non-distortion based Approach: SLM and
+PTS Techniques
+_____________________________________________________________________
+4.1 Introduction
+The techniques discussed in the last chapter distort the OFDM signal in the
+process of achieving PAPR reduction. The other class of techniques is based on the
+signal non-distortion approach. Non-distortion based PAPR reduction techniques
+include the selective mapping (SLM), optimization techniques like the partial transmit
+sequence (PTS) approach and improved versions thereof.
+Majority of non-distortion techniques are based on a simple theme: For a given
+data vector (cid:1871), generate multiple OFDM signals and choose the minimum PAPR signal
+for transmission. Formally, this theme can be stated as follows:
+For each information bit word (cid:1854)(cid:3036) define a set of associated signals
+(cid:1876)(cid:3039)(cid:3435)(cid:1854)(cid:3036),(cid:1872)(cid:3439),(cid:1864) (cid:3404) 1,2, ,(cid:1839) . Then select the signal (cid:1876)(cid:3039)(cid:3290)(cid:3291)(cid:3295)(cid:3435)(cid:1854)(cid:3036),(cid:1872)(cid:3439) for transmission that has
+(cid:3028)
+the lowest peak power.
+This general principle comprises two separate problems: i) For each (cid:1854)(cid:3036), we
+must generate associated signals (cid:1876)(cid:3039)(cid:3435)(cid:1854)(cid:3036),(cid:1872)(cid:3439), (cid:1864) (cid:3404) 1,2, ,(cid:1839) so that a proper selection
+(cid:3028)
+out of these alternatives can reduce the peak power of the resulting OFDM signal. ii)
+Performing the selection with reasonable complexity.
+Selection of the best signal involves defining the associated signals (cid:1876)(cid:3039)(cid:3435)(cid:1854)(cid:3036),(cid:1872)(cid:3439) in
+frequency domain in terms of associated coefficient sequences (cid:1856)(cid:3039)(cid:4666)(cid:1854)(cid:3036)(cid:4667). Since from
+(cid:1856)(cid:3039)(cid:4666)(cid:1854)(cid:3036)(cid:4667) the peak power in the time-domain is not visible, the selection process
+typically requires multiple transformations in time-domain, i.e. modulation processes
+[54].
+86
+
+In fact, there is no simple rule that helps in accurately evaluating the peak
+power that corresponds to a particular coefficient sequence (cid:1856)(cid:3039). Only some very basic
+rules for avoiding the worst case peaks are known.
+4.2 Selective Mapping:
+In selective mapping (SLM), (cid:1839) statistically independent signals (cid:1876)(cid:3039)(cid:3435)(cid:1854)(cid:3036),(cid:1872)(cid:3439),(cid:1864) (cid:3404)
+(cid:3028)
+1,2, ,(cid:1839) are generated from the same information (cid:1854)(cid:3036) and that signal with lowest
+(cid:3028)
+peak power is selected for transmission. Figure 4.1 shows the SLM scheme for PAPR
+reduction in OFDM. The information word (cid:1854)(cid:3036) is mapped onto a vector of OFDM
+coefficients (cid:1856)(cid:3036) conventionally. From this vector, (cid:1839) statistically independent
+(cid:3028)
+coefficient sequences are derived by elementwise multiplication with (cid:1839) fixed, but
+(cid:3028)
+statistically independent vectors (cid:1870)(cid:2869),(cid:1870)(cid:2870), ,(cid:1870)(cid:3014)(cid:3276). Each coefficient sequence is
+transformed in time domain by conventional modulation. Then, for each resulting
+time-domain waveform (cid:1876)(cid:3039)(cid:3435)(cid:1856)(cid:3036),(cid:1872)(cid:3439), the peak power is measured and that signal
+(cid:1876)(cid:3039)(cid:3290)(cid:3291)(cid:3295)(cid:3435)(cid:1856)(cid:3036),(cid:1872)(cid:3439) with lowest corresponding peak power is selected for transmission.
+For detection, the receiver needs to know which vector (cid:1870)(cid:3042)(cid:3043)(cid:3047) has been used in
+the transmitter so that it can then divide the demodulator output elementwise by (cid:1870)(cid:3042)(cid:3043)(cid:3047).
+So, (cid:1870)(cid:3042)(cid:3043)(cid:3047) should be transmitted as side information (SI). Only log (cid:4666)(cid:1839) (cid:4667) bits are
+(cid:2870) (cid:3028)
+needed for the transmission of this SI, which does not significantly reduce the data
+rate. Also, in SLM, for each sequence, a complete OFDM symbol needs to be
+generated for the same input data. So, the number of sequences (cid:1839) must be kept
+(cid:3028)
+small.
+With a small number of associated sequences, e.g. (cid:1839) = 2 and (cid:1839) = 4, PAPR
+(cid:3028) (cid:3028)
+is significantly reduced. However, further significant reduction in PAPR requires a
+dramatic increase in value of (cid:1839) .
+(cid:3028)
+87
+
+Figure 4.1 Block diagram of the SLM scheme in OFDM
+4.3 Improved SLM
+As phase sequence sets, the Walsh-Hadamard sequence set and the Shapiro-
+Rudin sequence set, to reduce the PAPR of SLM-OFDM are considered. Furthermore,
+the chaotic phase sequence set is also proposed in the literature to improve the PAPR
+reduction performance. Various sequence sets for SLM are proposed in [52].
+Walsh-Hadamard Sequences (WH) Set: An important set of orthogonal
+codes is the Walsh-Hadamard set. Usually, the Hadamard matrix is constructed
+recursively by Sylvester method like this
+(cid:1834)(cid:3024) (cid:1834)(cid:3024)
+(cid:1834)(cid:3024) (cid:3404) (cid:4680) (cid:3015) (cid:3015) (cid:4681)
+(cid:2870)(cid:3015) (cid:1834)(cid:3024) (cid:3398)(cid:1834)(cid:3024)
+(cid:3015) (cid:3015)
+1 1
+(cid:1834)(cid:3024) (cid:3404) (cid:4674) (cid:4675)
+(cid:2870) 1 (cid:3398)1
+Then, the rows of the Walsh-Hadamard are used as phase sequence sets in
+SLM scheme.
+Shapiro-Rudin Sequences (SR) Set: The Shapiro-Rudin sequence can also be
+constructed recursively. If b = [1 1] denotes the initial sequence, then the new
+sequences can be formed by repeatedly concatenating, a copy of original sequence of
+88
+
+which the right half columns are reversed, to original sequence. The sequence could
+be circularly shifted to make phase sequence sets in SLM scheme.
+Chaotic Sequences (CS) Set: The Chaotic sequence comes from the theory of
+Chaos and Fractals and it is constructed based on a modified Chaos. Chaos is a
+deterministic, random-like process found in non-linear, dynamic system, which is
+non-periodic, non-converging and bounded. Moreover, it has a very sensitive
+dependence upon its initial condition and parameter. Chaotic signals can be used in
+communication.
+4.4 Simulation Results
+Figure 4.2 CCDF plot of SLM-OFDM N=256,U=4
+Similar CCDF plots for PAPR have been obtained in this work for various
+schemes of SLM, PTS and improved SLM for several values of IFFT size, and
+number of phase sequences. The results of PAPR values observed for minimum
+CCDF are tabulated in the tables below:
+89
+
+Table 4.1 Simulation results for SLM technique in OFDM
+IFFT Size N PAPR in dB PAPR in dB PAPR in dB PAPR in dB PAPR in dB
+for U = 1 for U = 2 for U = 4 for U = 8 for U = 16
+(Normal
+OFDM)
+N = 64 10.2 8.5 7.5 6.7 6.1
+N = 256 10.8 9.6 8.4 7.8 7.3
+Table 4.2 Simulation results for SLM Vs. PTS techniques in OFDM (for U = 4)
+PAPR in dB for PAPR in dB for PTS PAPR in dB for SLM
+Normal OFDM
+N = 64 9.7 8 7.2
+N = 128 10.3 8.5 8.1
+N = 256 10.8 9.0 8.6
+Table 4.3 Simulation results for improved SLM techniques in OFDM
+PAPR in dB for PAPR in dB for PAPR in dB for PAPR in dB for
+Normal OFDM SLM with SLM with SLM with
+Walsh- Shapiro-Rudin Chaotic
+Hadamard Sequences Sequences
+Sequences (SLM-SR) (SLM-CS)
+(SLM-WH)
+N = 64, U = 4 10.1 9.7 8.2 7.6
+N = 256, U = 4 10.8 10.2 8.7 8.5
+N = 256, U = 8 10.7 9.0 8.3 7.9
+90
+
+4.5 Interpretation of Results and conclusions for SLM and improved
+SLM
+1. It is seen from the simulation results that, in SLM technique, as number of
+independent phase sequences is increased from 2 to 16, the PAPR is also
+correspondingly reduced. Also, as IFFT size is increased, PAPR
+correspondingly increases by approximately 0.5 to 1 dB for all values of U
+from 2 to 16. (U stands for number of IFFT operations used in SLM.)
+2. From the comparison table of SLM Vs. PTS, it is seen that SLM offers a better
+reduction in PAPR than PTS. Also, as IFFT size is increased, the
+corresponding PAPR values go high by approximately 0.5 dB to 1 dB. So,
+from this point of view, lower IFFT size is preferable. (Lower IFFT size
+increases processing time for the sequence.)
+3. From the table of results for improved SLM, it is seen that the sequences
+offering better PAPR reduction are Chaotic Sequences (SLM-CS), Shapiro-
+Rudin Sequences (SLM-SR), and Walsh-Hadamard Sequences (SLM-WH) in
+that order. Also as IFFT size increases, the corresponding PAPR values also
+increase. It is also observed that as number of phase sequences is increased,
+the corresponding PAPR values get reduced.
+4.6 Partial Transmit Sequence Scheme
+Partial Transmit Sequence (PTS) is one of the most promising and extensively
+studied methods for PAPR reduction in OFDM. PTS is mainly motivated by the idea
+that an individual scaling and phase rotation of appropriately defined partial transmit
+signals serves as a powerful means to avoid the constructive addition of the
+components to high peak values. Two main steps in the method are (i) the
+partitioning of original OFDM signal into a set of sub-blocks and (ii) the adding of the
+phase rotated sub-blocks for creating a set of candidate signals from which the one
+with smallest PAPR is selected for transmission. Figure 4.3 below shows a typical
+PTS transmitter model [54].
+91
+
+In PTS approach, the input data block is partitioned into disjoint sub-blocks,
+which are combined to minimize the PAPR. The input data block is defined as a
+vector, (cid:1850) (cid:3404) (cid:4670)(cid:1850) ,(cid:1850) , ,(cid:1850) (cid:4671)(cid:2870). Then, the (cid:1850) is partitioned into (cid:1839) disjoint sets,
+(cid:2868) (cid:2869) (cid:3015)(cid:2879)(cid:2869)
+represented by (cid:4668)(cid:1850) , (cid:1865) (cid:3404) 1,2, ,(cid:1839) (cid:4669)
+(cid:3040)
+The representation of the cluster in time domain is given by,
+(cid:2897)
+X (cid:3404) (cid:3533) X 4.1
+(cid:2923)
+(cid:2923)(cid:2880)(cid:2869)
+X is known as partial transmit sequences. Sub-blocks are combined to
+(cid:2923)
+minimize the PAPR in the time domain. (cid:1838)-times oversampled time domain signal of
+X , is denoted as (cid:1876) ,,(cid:1865) (cid:3404) 1,2, ,(cid:1839) which are obtained by taking an IDFT of length
+(cid:2923) (cid:3040)
+(cid:1840)(cid:1838) on (cid:1850) , concatenated with (cid:4666)(cid:1838)(cid:3398)1(cid:4667)(cid:1840) zeros.
+(cid:3040)
+Each (cid:1876) is multiplied by a phase weighting factor, (cid:1854) (cid:3404) (cid:1857)(cid:3037)(cid:3109)(cid:3288), where
+(cid:3040) (cid:3040)
+(cid:2038) (cid:1488) (cid:4670)0,2(cid:2024)(cid:4667) for (cid:1865) (cid:3404) 1,2, ,(cid:1839). The goal of the PTS approach is to find an optimum
+(cid:3040)
+phase weighted combination to minimize the PAPR value. The transmitted signal in
+the time domain after combination can be expressed as, x(cid:4593)(cid:4666)b(cid:4667) (cid:3404) (cid:2897) b .x where
+(cid:2919)(cid:2880)(cid:2869) (cid:2919) (cid:2919)
+x(cid:4593)(cid:4666)b(cid:4667) (cid:3404) (cid:4670)(cid:1876)(cid:4593)(cid:4666)(cid:1854)(cid:4667),(cid:1876)(cid:4593)(cid:4666)(cid:1854)(cid:4667), ..,(cid:1876)(cid:4593) (cid:4666)(cid:1854)(cid:4667)(cid:4671).
+(cid:2869) (cid:2870) (cid:2898)(cid:2896)
+In general, the selection of the phase factor is limited to a set with finite
+number of elements to reduce the search complexity. The set of allowed phase factors
+is
+(cid:1842) (cid:3404) (cid:3419)(cid:1857)(cid:3037)(cid:2870)(cid:3095)(cid:3039) (cid:3024)(cid:3627)(cid:1864) (cid:3404) 0,1, ,(cid:1849) (cid:3398)1(cid:3423) 4.2
+where W is the number of allowed phase factors. Then a phase factor is fixed
+without any performance loss. There are only (cid:4666)(cid:1839)(cid:3398)1(cid:4667) free variables to be optimized
+and hence (cid:1849)(cid:3014)(cid:2879)(cid:2869) different phase vectors are searched to find the global optimum
+phase factor. The search complexity increases exponentially with (cid:1839), the number of
+sub-blocks [29].
+92
+
+The weighting factors are carefully chosen by the optimization block. This
+block performs a specific algorithm to search for the optimized combination of the
+weighted transmit sequence, which produces the lowest PAPR. However, PTS
+requires that the receiver should have the information about the way of generation of
+the transmitted OFDM signal. So, the set of optimized phase factors used at
+transmitter must be transmitted as the side information to the receiver so that it can
+de-rotate the subcarriers appropriately. The requirement for the transmission of side
+information in the PTS, results in some loss of bandwidth efficiency.
+X
+1
+IFFT
+Serial b1
+to parallel
+x`(b)
+Data X a p n ar d t ition X 2 IFFT +
+Source
+into
+clusters
+b2
+X
+M
+IFFT
+b
+M
+Optimization for b
+Figure 4.3 Block schematic of PTS technique
+93
+
+4.7 Basic PTS Simulation
+Figure 4.4 Block diagram of implemented basic PTS-OFDM system
+4.7.1 Basic PTS Algorithms
+Algorithm of PTS Transmitter:
+1) Initially, the random binary bit stream is generated.
+2) Zero padding is done at the ends.
+3) Serial bit stream is then converted into parallel bit stream.
+4) This parallel bit stream is modulated using 16-QAM.
+5) In 16-QAM operation, symbols are created where each symbol consists
+of four bits.
+6) Zero padding is done at the end of stream to make it equal to the IFFT
+size 2n = N, where n is an integer.
+7) This stream is partitioned into M number of sub-blocks.
+94
+
+8) For each sub-block, phase factor is decided from phase factor set (W)
+according to reduced PAPR.
+9) Each sub-block is individually applied to IFFT block.
+10) Summation of these sub-blocks is OFDM signal with reduced PAPR.
+11) Phase factor set used for reduction of PAPR is transmitted as side
+information.
+Algorithm of PTS Receiver:
+1) At the receiver, the reverse procedure is done.
+2) The received signal is partitioned back in M sub-blocks.
+3) FFT is applied to each sub-block.
+4) Conjugate of the phase factors is calculated from side information.
+5) After multiplying with conjugate of phase factor, data stream is
+recovered.
+6) Data streams from each sub-block are then concatenated.
+7) The signal is demodulated using 16-QAM demodulation and the
+required bit steam is obtained.
+8) Padded zeroes are removed, the matrix is reshaped.
+9) BER and execution time are evaluated.
+95
+
+4.7.2 Simulation Results
+The experimentation is done on PTS technique in simulation mode as follows:
+i) Keeping number of phase factors (W) fixed and varying the number of
+sub-blocks (M), observation of values of PAPR, execution time and
+channel efficiency is done.
+ii) Keeping the number of sub-blocks (M) fixed and varying the number of
+phase factors (W), observation of values of PAPR, execution time and
+channel efficiency is done.
+iii) Experimentation for different combinations of M and W.
+iv) Evaluation of computational complexity for different combinations of M
+and W.
+Table 4.4 Results for Different values of M with same W=4 in basic PTS system
+No. Of Sub-Blocks (M)
+Const. W=4
+2 4 8 16
+PAPR (in dB) 8.1540 7.9942 7.7694 6.7417
+31.982 33.778 34.963 36.783
+Execution Time (in sec)
+Channel Efficiency (in %) 98.4615 94.1176 89.8889 84
+Table 4.5 Results for Different values of W with same M=4 in basic PTS system
+No. Of Phase Factors in a set (W)
+Const. M=4
+2 4 8
+PAPR (in dB) 8.0334 7.9942 7.8397
+Execution Time (in sec) 12.5098 26.3901 58.4512
+96
+
+Figure 4.5 CCDF plot of PAPR for various number of sub-blocks (M)
+Figure 4.6 CCDF plot of PAPR for various number of phase factors (W) in a set
+97
+
+Table 4.6 PAPR for different M and W in basic PTS system
+No. Of Sub-Blocks (M)
+PAPR (in dB)
+2 4 8 16
+2 8.2494 8.0338 7.8085 7.4831
+No. Of Phase Factors in a set (W) 4 8.1540 7.9942 7.7694 6.7417
+8 8.1379 7.8397 7.4820 6.6548
+Table 4.7 Execution time for different M and W in basic PTS system (indicative of
+computational complexity)
+No. Of Sub-Blocks (M)
+Time (in seconds)
+2 4 8 16
+2 5.3604 8.7512 15.5485 29.1689
+No. Of Phase Factors in a set (W) 4 14.3980 27.7132 50.5603 100.7374
+8 25.0678 48.1586 94.7258 185.5341
+4.7.3 Interpretation of Results and conclusions for basic PTS technique
+ From Figure 4.5, it has been observed that as we go on increasing the
+number of sub-blocks, the PAPR is reduced. As the number of sub-blocks
+increases, PTS offers more flexibility to make use of more sets of phase
+vectors as compared to that in the case of less number of sub-blocks. But
+amount of Side information also goes on increasing. The amount of side
+information required in each case is specified in table 4.4 in terms of
+channel efficiency. Computational complexity is also a key parameter for
+comparison; it increases exponentially as number of sub-blocks increased.
+ From Figure 4.6, it has been observed that as we go on increasing the
+number of phase factors in a set, chances of selecting proper phase factors
+resulting in rotated sub-carriers having less PAPR are improved.
+98
+
+ From table 4.6 and table 4.7, for different sets of M and W, it is observed
+that as values of variables M or W go on increasing, it reduces the PAPR
+gets reduced but computational complexity is also increased. So, from
+these tables, the more suitable pair of M and W has been obtained as
+M = 4 and W = 4. This has been used for further experimentation on
+ABC-PTS and modified ABC-PTS techniques, which are discussed in the
+next chapter.
+Thus, the PTS is a distortionless scheme and it works with any type of
+modulation on it without increasing bit error rate. The requirement for the
+transmission of side information in the PTS, results in some loss of bandwidth
+efficiency.
+4.8 Proposed New Phase Sequences in Selected Mapping Scheme
+Review of different phase sequences for SLM
+The classical definition of SLM refers to a random sequence to be used as
+phase altering sequence. Accordingly, the complete phase sequence should be sent as
+side information in conventional SLM. If rows of known special matrices are used as
+phase altering sequence, then side information can be greatly reduced. These special
+matrices can be generated at the receiver and only the address (row index) of the
+selected phase sequence can be sent as side information.
+Following are some of the matrices which can be used to generate phase
+altering sequences:
+ Hadamard Matrix
+ Riemann Matrix
+ Circulant Matrix
+ Hilbert Matrix
+99
+
+ Centering Matrix
+4.8.1 Phase Sequence Generation Using Hadamard Matrix
+The Hadamard codes are the individual rows of a Hadamard matrix. Hadamard
+matrices are square matrices whose entries are +1 or -1, and whose rows and columns
+are mutually orthogonal [55] [56].
+H (cid:3404) (cid:4670)1(cid:4671)
+(cid:2869)
+1 1
+H = (cid:4674) (cid:4675)
+(cid:2870) 1 (cid:3398)1
+H H
+H (cid:3404) (cid:3428)
+(cid:2870)(cid:3286)(cid:3127)(cid:3117) (cid:2870)(cid:3286)(cid:3127)(cid:3117)
+(cid:3432) = H (cid:1620) H
+(cid:2870)(cid:3286) H (cid:3398)H (cid:2870) (cid:2870)(cid:3286)(cid:3127)(cid:3117)
+(cid:2870)(cid:3286)(cid:3127)(cid:3117) (cid:2870)(cid:3286)(cid:3127)(cid:3117)
+The N-by-N Hadamard matrix has the property that: H H T = NI
+N N N
+4.8.2 Phase Sequence Generation Using Riemann Matrix
+The Riemann matrix (R) is obtained by removing the first row and first column
+of the matrix R [56],
+where R (i , j) = i 1 if i divides j 
+= 1 otherwise
+Following is an example of Riemann matrix
+1 (cid:3398)1 1 (cid:3398)1
+(cid:3398)1 2 (cid:3398)1 (cid:3398)1
+(cid:1844) (cid:3404) (cid:3430) (cid:3434)
+(cid:3398)1 (cid:3398)1 3 (cid:3398)1
+(cid:3398)1 (cid:3398)1 (cid:3398)1 4
+4.8.3 Phase sequence generation using Hilbert Matrix
+Hilbert matrix is a special case of Cauchy matrix. Cauchy matrix of dimension
+(cid:1865) (cid:3400) (cid:1866) with elements (cid:1853) is derived as [56]:
+(cid:3036)(cid:3037)
+100
+
+1
+(cid:1853) (cid:3404) ;1 (cid:3409) (cid:1861) (cid:3409) (cid:1865) ,1 (cid:3409) (cid:1862) (cid:3409) (cid:1866) ; 4.3
+(cid:3037) (cid:1876) (cid:3398) (cid:1877)
+(cid:3037) (cid:3037)
+Where (cid:1876) and (cid:1877) are elements of field F and (cid:1876) (cid:3398) (cid:1877) (cid:3405) 0.
+(cid:3037) (cid:3037) (cid:3037) (cid:3037)
+Hilbert matrix is calculated from the Cauchy matrix using:
+(cid:1876) (cid:3398) (cid:1877) (cid:3404) (cid:1861) (cid:3397)(cid:1862)(cid:3398)1 ; 4.4
+(cid:3037) (cid:3037)
+Hilbert matrix with dimensions m=n=5 is given as:
+1 1 2 1 3 1 4 1 5
+(cid:1741) (cid:1744)
+1 2 1 3 1 4 1 5 1 6
+(cid:1742) (cid:1745)
+(cid:1827) (cid:3404) 1 3 1 4 1 5 1 6 1 7
+(cid:1742) (cid:1745)
+(cid:1742)1 4 1 5 1 6 1 7 1 8(cid:1745)
+(cid:1743)1 5 1 6 1 7 1 8 1 9(cid:1746)
+4.8.4 Phase sequence generation using Centering Matrix
+The centering matrix is a symmetric and idempotent matrix, which when
+multiplied with a vector has the same effect as subtracting the mean of the
+components of the vector from every component [57].
+The structure of centering matrix ((cid:1829) ) is given by
+(cid:3041)
+1
+(cid:1829) (cid:3404) (cid:1835) (cid:3398) (cid:1841) 4.5
+(cid:3041) (cid:3041) (cid:1866) (cid:3041)
+Where, (cid:1835) - is the n-by-n identity matrix
+(cid:3041)
+(cid:1841) - is an n-by-n matrix of all 1's
+(cid:3041)
+Centering matrix with dimensions n = 4 is given as:
+1 0 0 0
+0 1 0 0
+(cid:1835) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) 0 0 1 0
+0 0 0 1
+101
+
+1 1 1 1
+1 1 1 1
+(cid:1841) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) 1 1 1 1
+1 1 1 1
+1 0 0 0 1 1 1 1
+0 1 0 0 1 1 1 1 1
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)(cid:3398) (cid:3430) (cid:3434)
+(cid:3041) 0 0 1 0 4 1 1 1 1
+0 0 0 1 1 1 1 1
+0.75 (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25
+(cid:3398)0.25 0.75 (cid:3398)0.25 (cid:3398)0.25
+(cid:3404) (cid:3430) (cid:3434)
+(cid:3398)0.25 (cid:3398)0.25 0.75 (cid:3398)0.25
+(cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25 0.75
+4.8.5 New Phase Sequences
+The conventional definition of SLM states the use of random phase sequences
+for PAPR reduction. Thus, there can be many possible phase sequences. On the
+contrary, instead of generating random phase sequences, various special matrices are
+suggested in the latest reference literature. The Hadamard, Riemann and Hilbert
+matrices are preferred for generation of phase sequences. The Riemann matrix has
+been suggested to be the best for PAPR reduction so far. Another matrix suggested
+recently is the Centering matrix. This matrix performs even better than the Riemann
+matrix.
+Following new phase matrices are formed in two sets namely, Centered
+matrices and the proposed matrices. In all six new phase matrices have been formed
+in this work.
+4.8.6 Centering of phase matrices
+In this experimentation, combinations of the Centering matrix with the special
+matrices like Hadamard, Riemann and Hilbert are explored. One of the possible
+combinations is the Centered Hadamard, Centered Riemann and Centered Hilbert
+matrices. These matrices are generated by performing Centering operation on
+Hadamard, Riemann and Hilbert matrices respectively i.e. matrix multiplication takes
+place between the Centering matrix and the considered matrix.
+102
+
+Centering of a data matrix is done by multiplying it with the Centering matrix.
+After the operation of centering, the values of the data matrix get close to the mean
+value [58].
+Centered Hadamard:
+The Centered Hadamard matrix is formed by matrix multiplication between
+Centering and Hadamard matrix. Column-wise centering operation is performed.
+(cid:1829) = (cid:1829) * (cid:1834) 4.6
+(cid:3035)(cid:3028)(cid:3031)(cid:3028) (cid:3041) (cid:3041)
+Where, (cid:1834) - Hadamard matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centering matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centered Hadamard matrix (n-by-n)
+(cid:3035)(cid:3028)(cid:3031)(cid:3028)
+Centered Riemann:
+The Centered Riemann matrix is formed by matrix multiplication between
+Centering and Riemann matrix.
+(cid:1829) = (cid:1829) * (cid:1844) 4.7
+(cid:3019) (cid:3041) (cid:3041)
+Where, (cid:1844) - Riemann matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centering matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centered Riemann matrix (n-by-n)
+(cid:3019)
+Following example illustrates a (cid:4666)4 (cid:3400) 4(cid:4667) Centered Riemann matrix.
+0.75 (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25
+(cid:3398)0.25 0.75 (cid:3398)0.25 (cid:3398)0.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) (cid:3398)0.25 (cid:3398)0.25 0.75 (cid:3398)0.25
+(cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25 0.75
+103
+
+1 (cid:3398)1 1 (cid:3398)1
+(cid:3398)1 2 (cid:3398)1 (cid:3398)1
+(cid:1844) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) (cid:3398)1 (cid:3398)1 3 (cid:3398)1
+(cid:3398)1 (cid:3398)1 (cid:3398)1 4
+1.50 (cid:3398)0.75 0.50 (cid:3398)1.25
+(cid:3398)0.50 2.25 (cid:3398)1.50 (cid:3398)1.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3019) (cid:3398)0.50 (cid:3398)0.75 2.50 (cid:3398)1.25
+(cid:3398)0.50 (cid:3398)0.75 (cid:3398)1.50 3.75
+Centered Hilbert:
+The Centered Hilbert matrix is formed by matrix multiplication between
+Centering and Riemann matrix.
+(cid:1829) = (cid:1829) * (cid:1834)(cid:1864) 4.8
+(cid:3035)(cid:3036)(cid:3039)(cid:3029) (cid:3041) (cid:3041)
+Where, (cid:1834)(cid:1864) - Hilbert matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centering matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centered Hilbert matrix (n-by-n)
+(cid:3035)(cid:3036)(cid:3039)(cid:3029)
+Following example illustrates a (cid:4666)4 (cid:3400) 4(cid:4667) Centered Hilbert matrix.
+0.75 (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25
+(cid:3398)0.25 0.75 (cid:3398)0.25 (cid:3398)0.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) (cid:3398)0.25 (cid:3398)0.25 0.75 (cid:3398)0.25
+(cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25 0.75
+1 1 2 1 3 1 4
+1 2 1 3 1 4 1 5
+(cid:1834)(cid:1864) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) 1 3 1 4 1 5 1 6
+1 4 1 5 1 6 1 7
+0.47 0.17 0.17 0.17
+(cid:3398)0.02 0.012 0.012 0.010
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3035)(cid:3036)(cid:3039)(cid:3029) (cid:3398)0.18 (cid:3398)0.07 (cid:3398)0.03 (cid:3398)0.02
+(cid:3398)0.27 (cid:3398)0.12 (cid:3398)0.07 (cid:3398)0.04
+104
+
+4.8.7 Proposed phase sequences
+In the quest of finding new phase sequences, another combination of Centering
+matrix with the special matrices is formed. The proposed phase sequences are
+generated by performing element-by-element multiplication of Centering matrix with
+Hadamard, Riemann and Hilbert matrices. This combination delivers a new set of
+phase sequences, which offers better results than the other matrices considered in this
+experimentation.
+As there is element-by-element multiplication between the two matrices, it has
+fewer computations than the Centered matrices explained earlier. Instead of using any
+random sequence as phase sequence, a combination of two standard matrices is being
+used in this work. This matrix combination can also be generated at the receiver,
+leading to a reduction in side information, as only the row index number can be sent
+as side information.
+Modifications in the existing SLM scheme are introduced by the new proposed
+phase sequences.
+New Hadamard matrix
+This matrix is formed by element-by-element multiplication between Hadmard
+matrix and the Centering matrix.
+(cid:1829) = (cid:1829) .* (cid:1834) 4.9
+(cid:3030)(cid:3035)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667) (cid:3041) (cid:3041)
+Where, (cid:1834) - Hadamard matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centering matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centered Hilbert matrix (n-by-n)
+(cid:3030)(cid:3035)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667)
+Following example illustrates a (cid:4666)4 (cid:3400) 4(cid:4667) New Hadamard matrix.
+105
+
+0.75 (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25
+(cid:3398)0.25 0.75 (cid:3398)0.25 (cid:3398)0.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) (cid:3398)0.25 (cid:3398)0.25 0.75 (cid:3398)0.25
+(cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25 0.75
+1 1 1 1
+1 (cid:3398)1 1 (cid:3398)1
+(cid:1834) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) 1 1 (cid:3398)1 (cid:3398)1
+1 (cid:3398)1 (cid:3398)1 1
+0.75 (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25
+(cid:3398)0.25 (cid:3398)0.75 (cid:3398)0.25 0.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3030)(cid:3035)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667) (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.75 0.25
+(cid:3398)0.25 0.25 0.25 0.75
+New Riemann matrix:
+This matrix is formed by element-by-element multiplication between Riemann
+matrix and the Centering matrix.
+C = C .* R 4.10
+(cid:2913)(cid:2928)(cid:4666)(cid:2924)(cid:2915)(cid:2933)(cid:4667) (cid:2924) (cid:2924)
+Where, (cid:1844) - Riemann matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centering matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centered Riemann matrix (n-by-n)
+(cid:3030)(cid:3045)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667)
+Following example illustrates a (cid:4666)4 (cid:3400) 4(cid:4667) New Riemann matrix.
+0.75 (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25
+(cid:3398)0.25 0.75 (cid:3398)0.25 (cid:3398)0.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) (cid:3398)0.25 (cid:3398)0.25 0.75 (cid:3398)0.25
+(cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25 0.75
+106
+
+1 (cid:3398)1 1 (cid:3398)1
+(cid:3398)1 2 (cid:3398)1 (cid:3398)1
+(cid:1844) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) (cid:3398)1 (cid:3398)1 3 (cid:3398)1
+(cid:3398)1 (cid:3398)1 (cid:3398)1 4
+0.75 0.25 (cid:3398)0.25 0.25
+0.25 1.50 0.25 0.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3030)(cid:3045)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667) 0.25 0.25 2.25 0.25
+0.25 0.25 0.25 3.00
+New Hilbert matrix:
+This matrix is formed by element-by-element multiplication between Hilbert
+matrix and the Centering matrix.
+(cid:1829) = (cid:1829) .* (cid:1834)(cid:1864) 4.11
+(cid:3030)(cid:3035)(cid:3039)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667) (cid:3041) (cid:3041)
+Where, (cid:1834)(cid:1864) - Hilbert matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centering matrix (n-by-n)
+(cid:3041)
+(cid:1829) - Centered Riemann matrix (n-by-n)
+(cid:3030)(cid:3035)(cid:3039)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667)
+Following example illustrates a (cid:4666)4 (cid:3400) 4(cid:4667) New Hilbert matrix.
+0.75 (cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25
+(cid:3398)0.25 0.75 (cid:3398)0.25 (cid:3398)0.25
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) (cid:3398)0.25 (cid:3398)0.25 0.75 (cid:3398)0.25
+(cid:3398)0.25 (cid:3398)0.25 (cid:3398)0.25 0.75
+1 1 2 1 3 1 4
+1 2 1 3 1 4 1 5
+(cid:1834)(cid:1864) (cid:3404) (cid:3430) (cid:3434)
+(cid:3041) 1 3 1 4 1 5 1 6
+1 4 1 5 1 6 1 7
+0.75 (cid:3398)0.12 (cid:3398)0.08 (cid:3398)0.06
+(cid:3398)0.12 0.25 (cid:3398)0.06 (cid:3398)0.05
+(cid:1829) (cid:3404) (cid:3430) (cid:3434)
+(cid:3030)(cid:3035)(cid:3039)(cid:4666)(cid:3041)(cid:3032)(cid:3050)(cid:4667) (cid:3398)0.08 (cid:3398)0.06 0.15 (cid:3398)0.04
+(cid:3398)0.06 (cid:3398)0.05 (cid:3398)0.04 0.10
+107
+
+Side Information:
+The side information is the most important aspect of the SLM technique. If the
+side information is not retrieved correctly, then effectively erroneous detection of the
+received signal takes place. Thus, it is highly essential to save the side information
+from getting corrupted while it travels through the channel. Error control coding or
+channel coding can be an effective measure to protect the side information. In this
+experimentation, the side information is sent in the form of row index or row number
+of the phase sequence generator matrix, which renders the least PAPR for a particular
+OFDM symbol [59]. BCH coding is done on the set of side information collected for
+all the corresponding OFDM symbols.
+BCH Codes:
+The Bose, Chaudhuri, and Hocquenghem (BCH) codes form a large class of
+powerful random error-correcting cyclic codes. This class of codes is a remarkable
+generalization of the Hamming codes for multiple-error correction.
+For any positive integers m (m 3) and t (t< 2m-1), there exists a binary BCH
+code with the following parameters:
+Block Length: (cid:1866) (cid:3404) 2(cid:3040) (cid:3398) 1 4.12
+Number of parity-check digits: (cid:1866)(cid:3398)(cid:1863) (cid:3409) (cid:1865)(cid:1872) 4.13
+Minimum distance: (cid:1856) (cid:3410) 2(cid:1872)(cid:3397)1 4.14
+(cid:3040)(cid:3036)(cid:3041)
+This code is capable of correcting any combination of t or fewer errors in a
+block of (cid:1866) (cid:3404) 2(cid:3040) (cid:3398)1 digits. This code is called a t-error-correcting BCH code. The
+generator polynomial of this code is specified in terms of its roots from the Galois
+field GF (2m) [60][61].
+108
+
+Generator Polynomial of Binary BCH Codes:
+ Let (cid:2009) be a primitive element in GF( 2m ). For 1 (cid:3409) (cid:1861) (cid:3409) (cid:1872) , let (cid:2030) (cid:4666)(cid:1876)(cid:4667) be the
+(cid:2870)(cid:3036)(cid:2879)(cid:2869)
+minimum polynomial of the field element (cid:2009)(cid:2870)(cid:3036)(cid:2879)(cid:2869). The degree of (cid:2030) (cid:4666)(cid:1876)(cid:4667) is m
+(cid:2870)(cid:3036)(cid:2879)(cid:2869)
+or a factor of m.
+ The generator polynomial g(x) of a t-error-correcting primitive BCH codes of
+length 2(cid:3040) (cid:3398)1 is given by
+(cid:1859)(cid:4666)(cid:1876)(cid:4667) (cid:3404) (cid:1838)(cid:1829)(cid:1839) (cid:4668)(cid:2030) (cid:4666)(cid:1876)(cid:4667),(cid:2030) (cid:4666)(cid:1876)(cid:4667), (cid:2030) (cid:4666)(cid:1876)(cid:4667) (cid:4669) 4.15
+(cid:2869) (cid:2871) (cid:2870)(cid:3047)(cid:2879)(cid:2869)
+ Note that the degree of g(x) is mt or less. Hence the number of parity-check
+bits; n-k, of the code is at most mt.
+ Note that the generator polynomial of the binary BCH code is originally found
+to be the least common multiple of the minimum polynomials (cid:2030) ,(cid:2030) (cid:2030) .
+(cid:2869) (cid:2870), , (cid:2870)(cid:3047)
+i.e. (cid:1859)(cid:4666)(cid:1876)(cid:4667) (cid:3404) (cid:1838)(cid:1829)(cid:1839) (cid:4668)(cid:2030) (cid:4666)(cid:1876)(cid:4667),(cid:2030) (cid:4666)(cid:1876)(cid:4667), (cid:2030) (cid:4666)(cid:1876)(cid:4667), (cid:2030) (cid:4666)(cid:1876)(cid:4667) (cid:4669)
+(cid:2869) (cid:2871) (cid:2870)(cid:3047)(cid:2879)(cid:2869) (cid:2870)(cid:3047)
+ However, generally, every even power of (cid:2009) in GF( 2m ) has the same minimal
+polynomial as some preceding odd power of (cid:2009) in GF( 22m). As a consequence,
+the generator polynomial of the t-error-correcting binary BCH code can be
+reduced to
+(cid:1859)(cid:4666)(cid:1876)(cid:4667) (cid:3404) (cid:1838)(cid:1829)(cid:1839) (cid:4668)(cid:2030) (cid:4666)(cid:1876)(cid:4667),(cid:2030) (cid:4666)(cid:1876)(cid:4667), (cid:2030) (cid:4666)(cid:1876)(cid:4667)(cid:4669) 4.16
+(cid:2869) (cid:2871) (cid:2870)(cid:3047)(cid:2879)(cid:2869)
+Decoding of BCH Codes:
+ Consider a BCH code with (cid:1866) (cid:3404) 2(cid:3040) (cid:3398) 1 and generator polynomial g(x).
+ Suppose a code polynomial (cid:1855)(cid:4666)(cid:1876)(cid:4667) (cid:3404) (cid:1855) (cid:3397) (cid:1855) (cid:4666)(cid:1876)(cid:4667)(cid:3397) (cid:3397) (cid:1855) (cid:1876)(cid:3041)(cid:2879)(cid:2869) is
+(cid:2868) (cid:2869) (cid:3041)(cid:2879)(cid:2869)
+transmitted.
+ Let (cid:1870)(cid:4666)(cid:1876)(cid:4667) (cid:3404) (cid:1870) (cid:3397) (cid:1870) (cid:4666)(cid:1876)(cid:4667)(cid:3397) (cid:3397) (cid:1870) (cid:1876)(cid:3041)(cid:2879)(cid:2869) be the received polynomial.
+(cid:2868) (cid:2869) (cid:3041)(cid:2879)(cid:2869)
+ Then r(x) = c(x) + e(x) , where e(x) is the error polynomial.
+109
+
+ To check whether r(x) is a code polynomial or not, we simply test whether
+(cid:1870)(cid:4666)(cid:2009) (cid:4667) (cid:3404) (cid:1870)(cid:4666)(cid:2009) 2 (cid:4667) (cid:3404) (cid:3404) (cid:1870)(cid:4666)(cid:2009) 2(cid:1872) (cid:4667) (cid:3404) 0 4.17
+ If yes, then r(x) is a code polynomial, otherwise r(x) is not a code polynomial
+and the presence of errors is detected.
+ Following are some of the decoding procedures:
+(cid:190) Syndrome computation.
+(cid:190) Determination of the error pattern.
+(cid:190) Error correction.
+A (7, 4) BCH code is used in this experimentation. The BCH coded side
+information is separately IFFTed using 8 point IFFT after applying 4 times
+oversampling. During transmission, the OFDM data block is sent first and the side
+information related to that particular data block follows on a separate set of
+frequencies.
+4.8.8 Simulation Results
+Following are the system specifications used for both unmodified OFDM,
+conventional SLM and modified SLM scheme [62]. The simulation is performed
+using MATLAB.
+Table 4.8 Simulation parameters
+Sr. No. Simulation parameters
+1 Number of input bits 20,000
+2 Modulation 16 QAM
+3 No. of bits per symbol 4
+4 IFFT/FFT size for OFDM symbols (N) 64
+5 IFFT/FFT size for side information 8
+6 Oversampling Rate 4
+7 Phase altering matrix (U) 16
+110
+
+0
+10
+-1
+10
+-2
+10
+2 4 6 8 10 12 14
+PAPRo dB
+111
+oRPAP
+=>
+))Bd(RPAP(P,ytilibaborP
+The BIT SLM is proposed in [63][64] as a modified SLM technique. The
+PAPR reduction offered by this technique as compared to the basic OFDM and
+conventional SLM is studied.
+Table 4.9 PAPR Performance of BIT SLM
+Size Of Phase PAPR(dB) Of Min. PAPR (dB) Min. PAPR (dB)
+Sequence Basic OFDM Conventional Bit SLM
+(U) (unmodified) SLM
+U = 64 10.1786 8.9877 8.8709
+U = 128 15.1975 9.6048 10.0063
+U = 256 19.4509 12.0337 8.3924
+The length of m-sequence is the same as the length of input symbol sequence
+in the binary expression, i.e, (cid:1840) (cid:4666)log (cid:1839)(cid:4667) for M-QAM. The length of the sequence
+(cid:2870)
+taken is 256 in this case.
+CCDF plots of PAPR(dB) values
+Basic OFDM
+Hadamard
+Riemann
+Hilbert
+Centering
+Cent. Hadamard
+Cent. Riemann
+Cent.Hilbert
+New Hadamard
+New Riemann
+New Hilbert
+Figure 4.7 CCDF plots for different phase matrices
+
+It can be observed from figure 4.7 that the proposed new Riemann matrix
+performs exceedingly well than other matrices considered in this experimentation.
+The proposed new Hadamard matrix offers PAPR reduction nearly same as that of the
+Centering matrix whereas, the proposed new Hilbert matrix outperforms the new
+Hadamard. The Centered Hadamard performs better than original Hadamard and
+Centered Riemann provides more PAPR reduction than the original Riemann matrix.
+Similar results are obtained for the Centered Hilbert matrix. The proposed new
+Riemann matrix shows near elimination of peaks from the OFDM signal. PAPR
+reduction of around 8 dB to 8.5 dB is obtained. In [57], it is stated that Centering
+matrix shows PAPR reduction more than Riemann. From this work, it can be stated
+that the proposed new Riemann matrix performs even better than the Centering
+matrix.
+Table 4.10, 4.11 and 4.12 tabulates the PAPR values offered by each of the
+considered phase matrices first 10 OFDM symbols generated by using the same bit
+stream.
+Table 4.10 Comparison of PAPR for Conventional Phase Matrices
+Sr. Basic Hadamard Riemann Hilbert Centering
+No. OFDM matrix Matrix matrix matrix
+1 6.0058 5.4735 2.5773 3.9244 2.2142
+2 5.5646 4.2309 2.0632 4.3918 1.7116
+3 7.4150 6.9798 2.0011 7.1903 1.7452
+4 4.9045 4.8467 2.3498 3.5987 2.0864
+5 5.5939 4.5318 2.5010 4.1758 1.7191
+6 6.2005 4.7836 1.9937 3.3825 1.4922
+7 6.7339 5.2223 2.0915 3.6830 1.8697
+8 7.2853 4.8950 1.5767 3.9706 1.5899
+9 8.2723 5.6590 1.6223 5.5095 1.5365
+10 6.5911 4.9649 1.8615 4.3023 1.8056
+112
+
+From table 4.10, it is evident that the Centering matrix offers better
+performance than the Riemann matrix which is suggested to be the best performing
+matrix in latest references [56]. Now for further comparative analysis of PAPR
+between the proposed matrices, the PAPR reduction given by Centering matrix is
+taken as a reference.
+Table 4.11 Comparison of PAPR between Centered Matrices
+Centering Centered Centered Centered
+Sr. No.
+matrix Hadamard Riemann Hilbert
+1 2.2142 4.5715 2.0510 3.1930
+2 1.7116 4.1382 1.1563 2.8792
+3 1.7452 7.1435 1.9576 4.8195
+4 2.0864 4.8477 1.9014 2.6470
+5 1.7191 4.9766 1.9879 2.3978
+6 1.4922 4.8144 1.7703 2.8889
+7 1.8697 5.2203 2.2057 1.8008
+8 1.5899 4.8542 1.4907 1.8812
+9 1.5365 5.4892 1.7368 2.7921
+10 1.8056 5.3059 1.6391 3.1633
+The newly formed matrices Centered Riemann shows PAPR reduction same as
+that of the Centering matrix. It can also be observed from Table 4.10 and Table 4.11
+that the Centered Hadamard, Centered Riemann and Centered Hilbert give better
+PAPR performance than their corresponding original matrices. Again the Centering
+matrix performs better than the other matrices considered in Table 4.11. So, again for
+it is considered for comparison of PAPR performance between the Proposed Matrices.
+113
+
+Table 4.12 Comparison of PAPR between Proposed Matrices
+Centering Proposed New Proposed New Proposed New
+Sr. No.
+matrix Hadamard Riemann Hilbert
+1 2.2142 1.6634 0.1448 0.6233
+2 1.7116 1.7817 0.1530 0.6447
+3 1.7452 1.5478 0.1748 1.1566
+4 2.0864 2.3189 0.1797 0.5075
+5 1.7191 1.8498 0.1567 0.7369
+6 1.4922 1.7923 0.1757 0.8004
+7 1.8697 1.4777 0.1576 0.5232
+8 1.5899 1.7670 0.1610 0.4232
+9 1.5365 1.4845 0.2319 0.4386
+10 1.8056 1.4918 0.1432 0.6676
+All three of the proposed matrices offer more PAPR reduction than the
+Centering matrix. The Proposed New Riemann matrix provides the best performance
+of all considered matrices.
+The proposed new Riemann matrix was tested for its PAPR performance on a
+fixed input bit stream taking different M-QAM constellations and IFFT sizes. Four
+times oversampling of the modulated symbols is performed before taking IFFT. Table
+4.13 demonstrates the results.
+Initially, results are obtained for the new matrices over a set of defined
+specifications (as specified in table 4.8). In order to test the robustness and effective
+PAPR reduction of the new matrices, it is tested for some other combination of
+specifications also. An OFDM symbol is generated using different combinations of
+M-QAM and IFFT and minimum PAPR (dB) is found. Table 4.13 shows the results
+obtained.
+114
+
+Table 4.13 PAPR Performance of Proposed New Riemann Matrix
+IFFT M-QAM PAPR(min) dB
+16QAM 0.1643
+64 32QAM 0.2000
+16QAM 0.0629
+128 32QAM 0.0613
+16QAM 0.0250
+256 32QAM 0.0212
+It can be observed from table 4.9, as the IFFT size increases, the PAPR of the
+OFDM signal reduces by a significant value. For the same IFFT size, if M-QAM
+constellation is changed, PAPR of the particular signal does not undergo any major
+change.
+The OFDM symbols are transmitted through AWGN channel i.e. AWGN noise
+is added to the transmitted signal. The robustness of a communication system is
+determined by the performance of the receiver.
+The BER vs SNR performance for various phase matrices is compared to that
+of the unmodified OFDM in figure 4.8. The unmodified original OFDM and SLM
+with Hadamard and Centering matrix offer almost the same BER performance. The
+Centered Hilbert and new Hilbert provide highest BER.
+115
+
+0
+10
+-1
+10
+-2 10
+-3
+10
+-4
+10
+20 40 60 80 100 120
+Eb/No, dB
+116
+etaR
+rorrE
+tiB
+Bit Error Probability curve
+Unmodified
+Hadamard
+Riemann
+Hilbert
+Circulant
+Circulant Hadamard
+Circulant Riemann
+Cirulant Hilbert
+New Hadamard
+New Riemann
+New Hilbert
+Figure 4.8 BER plots for different phase matrices
+The performance of the new Riemann is better than the new Hilbert matrix.
+BER of the system with proposed new Riemann matrix can be reduced by applying
+high SNR. As trade-off is usually experienced in communication, here also a trade-off
+between BER and PAPR performance in the proposed scheme is seen.
+Conclusions for proposed phase sequences part:
+In this work, a modification in the phase sequence for conventional SLM
+scheme is proposed. The Bit SLM technique does provide some reduction in PAPR
+but the new phase sequence suggested perform exceedingly well. The proposed new
+Riemann phase sequence shows PAPR reduction to a greater extent as compared to
+that obtained by using other phase altering matrices. It indeed outperforms the already
+proposed Centering, Riemann, Hilbert and Hadamard matrices, in terms of amount of
+PAPR reduction in OFDM. BER performance of the new Riemann is better than new
+Hilbert. Thus it can be a preferable option than the new Hilbert matrix with regards to
+both PAPR reduction and BER performance. To reduce the BER, highly powerful
+error control codes (have the effect of increase in bandwidth) can be used. Use of
+
+higher transmit power can be another alternative for BER reduction. So, either of the
+two resources, signal-to-noise ratio (SNR) or bandwidth, can be used to reduce the
+BER.
+***
+117

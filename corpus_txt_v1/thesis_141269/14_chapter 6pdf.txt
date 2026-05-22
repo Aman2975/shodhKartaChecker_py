@@ -1,0 +1,513 @@
+180
+CHAPTER 6
+EXPERIMENTAL STUDY ACTIVE SUSPENSION
+SYSTEM
+6.1 INTRODUCTION
+Real time suspension system in a vehicle involves highly nonlinear
+time varying parameters and also the road irregularities are unpredictable.
+Hence the control of on road vehicle is not an easy task. Many researchers in
+the past worked with proto type of such a suspension system in numerous
+aspects. Sahin Yildrim & Ikbal Eski (2009) analyzed the effect of vibration on
+comfort and road holding capacity of an experimental system with nonlinear
+spring when moving over road irregularities and proved the efficiency of
+neural network. The Root Mean Square error have been listed and compared
+to prove the efficiency of controller. Experimental identification of the
+dynamic behaviour of an MR damper using feed-forward and recurrent neural
+networks have been carried out by Metered et al (2010). The identified
+parameters have been used in the control of such a damper and the neural
+network based damper controller provides better damper control. It has the
+advantages of low-power requirement, extended service life of the damper,
+minimal use of sensors and most cost-effective vibration control.
+Jaroslaw Konieczny (2011) compared PID, modal and LQ control
+in terms of not only vibration isolation efficiency but also the performance
+indicators for the system s stability and external energy demand. Guido Koch
+8
+et al (2011) proposed an experimental hybrid suspension system that includes 0
+1
+
+181
+a continuously varying hydraulic semi-active damper and an actuator to
+produce the control force by a novel adaptive suspension control approach
+based on an adaptive reference model. Muhammad Mahbubur Rashid et al
+(2011) developed and implemented the semi active suspension system using
+PID and fuzzy controller for a quarter car model and proved fuzzy controller
+is working well in reducing the peak values of vertical accelerations.
+Kothandaraman Rajeswari & Ponnusamy Lakshmi (2011) presented the
+practical implementation of PID and fuzzy controllers for a laboratory scaled
+vibration isolator platform using pneumatic actuator with simple feedback
+control strategy in LabVIEW simulation environment.
+Walid Belgacem et al (2012) used a proto type of active suspension
+system in order to test the cancellation of road noise with the proposed
+method of control which involves the steps like characterization of the road
+noise excitation, study and evaluation of the dominant transmission paths on
+the suspension, optimization of the control configuration. The implementation
+resulted in 4.6 dB attenuation on transmitted forces in the 50 250 Hz range.
+Francesc Pozo et al (2013) used variable structure control for a semi active
+suspension system and experimentally tested to show the vibration
+suppression capability.
+Real time systems are highly nonlinear and the control of the
+systems are very difficult (Mouloud Denai et al 2004; Karim A. Tahboub
+2005 and Hongyi Li et al 2013). The effectiveness of the PID controller for
+QC including hydraulic dynamics has been explained with the Matlab
+simulated time domain responses in (Muhammad Mahbubur Rashid et al
+2011). (Lauwerys et al 2004) discussed the linear black box model
+identification of a QC test-rig with active suspension using frequency domain
+techniques. Then applied, implemented and validated an integrated
+experimental linear robust control design approach using Computer Aided 8
+1
+1
+
+182
+Control System Design (CACSD) - software Tool ie. Matlab and proved the
+increased comfort compared to a tuned passive shock-absorber. Dalibor
+Petkovic et al (2012) implemented ANFIS to a robotic gripper using Matlab
+simulation environment and highlighted the speed of operation of ANFIS.
+Hence an attempt is made to apply the ANFIS controller which is also proved
+by simulation in previous chapters as the best controller, to the experimental
+suspension system.
+6.2 EXPERIMENTAL SET UP
+The experimental set up is shown in Figure 6.1. It consists of active
+suspension system model, hydraulic actuator, vibration sensor, displacement
+sensor, signal conditioning circuit, data acquisition system and a Personal
+Computer (PC) with LabVIEW software.
+8
+2
+Figure 6.1 Experimental active suspension system
+1
+
+183
+Displacement Sensors Signal
+Mechanical Conditioning
+system with Circuit
+source of Hydraulic Actuator
+vibration
+Vibration Sensors
+PC with
+DAQ
+LabVIEW
+Figure 6.2 Block diagram representation of experimental system
+Figure 6.3 Tyre on a bump Figure 6.4 LVDT Figure 6.5 Vibration meter
+Figure 6.6 Oil reservoir of hydraulic actuator Figure 6.7 Solenoid valve
+8
+Figure 6.8 Load cell 3
+1
+
+184
+Figure 6.2 shows the block diagram representation of the developed
+experimental set up. The QC model under goes vibration due to the bumps of
+height 1.5cm and 2cm in the road as shown in Figure 6.3. The displacement
+and vibration are measured using spring loaded type, stainless steel Linear
+Variable Differential Transformer (LVDT) shown in Figure 6.4 with a range
+0-100mm and the VB-8200 vibration meter shown in Figure 6.5 with the
+acceleration range 0-200m/s2. The vibration meter supports the RS232 serial
+communication interface with the computer and the LVDT signals are
+conditioned using the signal conditioning circuit to generate (0-5)V which is
+the acceptable range of the Hi-speed Universal Serial Bus (USB) 2.0
+(480Mbps) Data Acquisition system (DAQ). Since there is need for an easy-
+to-operate, inexpensive, and standardized bus system to connect small scale
+DAQ devices with the PC, the USB which can fulfill these needs has been
+selected. The connection is established with a twisted pair cable terminated
+with series B connector at the DAQ side and series A connector in the
+USB port side. With its plug and play ability, it is extremely easy to capture
+the signals and use.
+The Intel coreTMi3 PC with LabVIEW virtual instrumentation
+software provides the graphical interface for programming the required task.
+The control signal generated by the controller can be given to the hydraulic
+actuator GF 6741 assembly with oil reservoir shown in Figure 6.6 and
+hydraulic cylinder provided with solenoid pilot operated directional control
+valve shown in Figure 6.7 through the DAQ. The Piezo resistive miniature
+load cell shown in Figure 6.8 with excitation voltage 10V DC that can operate
+in the temperature range of 5-70oC, measures the actuating force applied for
+the control purpose.
+The hydraulic actuator system works on the principle of Pascal s
+law which consists of reservoir, pump, electric motor, bidirectional control 8
+4
+1
+
+185
+value and a cylinder with a unidirectional piston. The fluid used in the
+hydraulic actuator is highly incompressible so that applied pressure can be
+transmitted instantaneously to the devices attached to it. This experiment has
+been carried out to explore the capability of the PID and intelligent controllers
+for reducing sprung mass displacement to enhance the travelling comfort.
+6.3 CONTROL STRUCTURE
+Bump Input
+Set Vibration
+point e G F Active
+Controller c Hydraulic a Suspension
+Actuator System Displacement
++
+-
+LVDT
+Figure 6.9 Control structure of active suspension system
+(a) (b)
+Figure 6.10 Hydraulic actuator (a) ON position (b) OFF position
+The control structure used to control the active suspension system
+is shown in Figure 6.9. The sprung mass displacement which is the control
+variable is given as the feedback to produce the error signal. The error
+between the set point and the measured displacement determines the control
+action that has to be given to the actuator in order to control the active
+suspension system. The controller takes the control action depending on the 8
+5
+1
+
+186
+error signal (e) and gives it for actuation. The actuator moves a rod up or
+down denoted by circled parts of Figure 6.10 with an actuating force (F )
+a
+depending on the control signal (G ). The controller implementation has been
+c
+carried out with LabVIEW software as creating a comparable user interface is
+easy compared with MATLAB. It also has an advantage of accessing the
+MATLAB functions via the MathScript Node (Tadej Tasner et al 2012).
+6.4 DESIGN OF CONTROLLERS
+The design of PID, fuzzy logic, ANN and ANFIS controllers using
+LabVIEW software which gives the output to the hydraulic actuator to
+provide the actuating force is discussed in this section.
+6.4.1 Proportional Integral Derivative Controller
+PID controller is designed using Zeigler Nichols oscillation curve
+method. The values of critical gain and the period of oscillation are calculated
+using the Routh Hurwiitz criterion and by which the proportional gain k =
+p
+0.116, integral gain k = 1.020 and the derivative gain k = 0.255 are
+i d
+determined.
+6.4.2 Fuzzy Logic Controller
+Design of fuzzy logic controller has been done by dividing the
+universe of discourse of inputs (error and derivative of error of sprung mass
+displacement) and output of fuzzy controller into five membership functions
+such as Negative Big (NB), Negative Small (NS), Zero (Z), Positive Small
+(PS) and Positive Big (PB) and the rule base is framed as listed in Table 6.1.
+8
+6
+1
+
+187
+Table 6.1 Rule base T1FLC
+e
+ NB NS Z PS PB
+NB PB PB PB NS NS
+NS PB PB PS NS NB
+Z PS PS Z NS NB
+PS PS PB NS NB NB
+PB Z PS NB NB NB
+6.4.2.1 Type-1 fuzzy logic controller (T1FLC)
+With the selection of range of error as [-100, 100], time derivative
+of error as [-20, 20] and the output as [-5, 5] for the type-1 fuzzy logic
+controller, the membership function have been shown in Figure 6.11.
+(a)
+(b)
+8
+7
+Figure 6.11 (Continued)
+1
+
+188
+(c)
+Figure 6.11 Type-1 membership function of (a) Error (b) Derivative of
+error (c) Output
+6.4.2.2 Type-2 fuzzy logic controller (T2FLC)
+Singleton type-2 Mamdani fuzzy inference system has been
+developed with the Guassian membership functions. For the error range [-100
+100], and derivative of error range [-20 20] the type-2 membership functions
+shown in Figure 6.12 appear like type-1 membership functions.
+(a)
+Figure 6.12 (Continued)
+8
+8
+1
+
+189
+(b)
+(c)
+Figure 6.12 Type-2 membership function of (a) Error (b) Derivative of
+error (c) Output
+6.4.3 Artificial Neural Network (ANN) Controller
+An ANN with one input layer, one hidden layer and an output layer
+has been trained with the designed PID controller input and output data. The
+choice of structural parameters for creating, training, validating and testing
+the ANN for the experimental active suspension system for control of sprung
+mass displacement are listed below.
+8
+9
+1
+
+190
+ Choice of structural and training parameters of ANN
+Number of units in the input layer n = 2
+Number of units in the hidden layer p = 30
+Number of units in the output layer m = 1
+Total number of samples for training = 3,600
+Training = 70% of data
+Validation = 15% of data
+Testing = 15% of data
+Sampling time = 0.001
+Learning rate = 0.25
+Momentum term = 0.4
+Training function : TRAINLM
+Adaption learning function : LEARNGDM
+Performance function : MSE
+Number of layers = 5
+Transfer function : LOGSIG
+6.4.4 Adaptive Neuro Fuzzy Inference System (ANFIS) Controller
+Adaptive network, ANFIS that is functionally equivalent to fuzzy
+inference systems is trained with the PID controller input and output data. The
+ANFIS controller with the structure shown in Figure 6.13 is designed with 5
+9
+0
+1
+
+191
+input Gaussian bell-shaped membership functions as shown in Figure 6.14
+and is trained using the hybrid training method with 100 epochs.
+Figure 6.13 ANFIS structure
+Figure 6.14 Membership function of input
+The training and testing data for the ANFIS controller is shown in
+Figure 6.15. Figure 6.16 shows the ANFIS control surface with the input
+output mapping of the controller.
+9
+1
+1
+
+192
+Figure 6.15 Training and testing data
+Figure 6.16 Control surface
+6.5 LABVIEW REAL TIME VALIDATION
+The vibration control of the nonlinear experimental active
+suspension system is achieved with the proposed feedback control strategy
+with the controllers discussed in previous section. After running the system in
+passive and active modes, the data is made available in the Microsoft Excel
+files and are plotted. 9
+2
+1
+
+193
+35
+PASSIVE
+30
+)m
+m
+( tn 25
+e
+m
+e
+ca
+lp sid 20
+s
+sa
+m
+g15
+n
+u
+rp
+S
+10
+5
+0 5 10 15 20 25 30 35 40 45 50
+Time(sec)
+Figure 6.17 Sprung mass displacement of passive suspension system
+60
+PID T1FLC T2FLC
+58
+)m
+m56
+(
+tn
+e54
+m
+e
+c a52
+lp
+s
+iD
+s
+50
+s
+a
+M48
+g
+n
+u
+rp46
+S
+44
+42
+0 5 10 15 20 25 30 35 40 45
+Time (sec)
+(a)
+58
+T2FLC
+56 ANN
+)m ANFIS
+m54
+(
+tn
+e
+m52
+e
+c
+a
+lp
+s50
+id
+s
+sa48
+m
+g
+n
+u rp 46
+S
+44
+42
+0 5 10 15 20 25 30 35 40 45
+Time (sec)
+(b)
+Figure 6.18 Comparison of sprung mass displacement (a) PID
+controller, T1FLC and T2FLC (b) T2FLC, ANN and ANFIS
+9
+3
+controllers
+1
+
+194
+80
+PID
+70 T1FLC
+T2FLC
+60
+)N
+(
+e
+50
+c
+ro
+F40
+ro
+ta
+u tc 30
+A
+20
+10
+0
+0 5 10 15 20 25 30 35 40 45
+Time (sec)
+(a)
+60
+T2FLC ANN ANFIS
+55
+50
+45
+)N
+(
+e40
+c
+ro
+F35
+ro
+ta
+u30
+tc
+A
+25
+20
+15
+10
+0 5 10 15 20 25 30 35 40 45
+Time (sec)
+(b)
+Figure 6.19 Actuator output of miniature load cell (a) PID controller,
+T1FLC and T2FLC (b) T2FLC, ANN and ANFIS
+controllers
+The results given in Figure 6.18 show the reduction of sprung mass
+displacement while adapting the ANFIS control strategy by providing the
+control signal to the actuator compared to as that of passive system which is
+shown in Figure 6.17. The force supplied by the actuator for providing the
+control is shown in Figure 6.19.
+9
+4
+1
+
+195
+25
+25
+g n ) m
+um 20
+r p S ( t 15 15
+f o
+e
+n
+e m 15
+11
+u
+la
+e
+c a
+10
+v
+f o
+e
+g n
+lp
+s iD
+s s
+10
+5
+7
+a R a M
+0
+Passive PID T1FLC T2FLC ANN ANFIS
+(a)
+0.4 0.357
+)
+2
+s / 0.35
+m
+(
+n
+0.3
+o
+it 0.25 0.219
+a
+r
+b
+iV 0.2 0.157
+f
+0.137
+o
+e
+0.15
+u 0.076
+la 0.1 0.053
+V
+S M 0.05
+R
+0
+Passive PID T1FLC T2FLC ANN ANFIS
+(b)
+Figure 6.20 Comparison of controllers (a) Range of value of sprung
+mass displacement (b) RMS value of vibration
+Figure 6.20(a) shows the comparison of range of value of sprung
+mass displacement of the passive and active suspension systems. It is clear
+from the plot that the active system with the feedback control strategy reduces
+the sprung mass displacement to a greater extend compared to passive system.
+The RMS values of the vibration of passive and active system measured with
+the vibration meter are shown in Figure 6.20(b). It shows the improved
+travelling comfort by ANFIS controller by reducing the vibration. ANFIS
+9
+controller reduces the vibration by 75%, 61%, 30%, 66% compared to PID 5
+1
+
+196
+controller, T1FLC, T2FLC and ANN controller respectively. The control
+effort required to achieve the reduction in vibration also reduced by this
+controller.
+6.6 CONCLUSION
+The experimental nonlinear suspension system has been developed
+and the experimentation is carried out with bumpy road. With the results
+obtained, the feedback control strategy points out a remarkable change in the
+peak to peak values of the sprung mass displacement and in the RMS values
+of vibration with less control effort by hydraulic actuator. The proposed
+control strategy results in improved comfort to the passengers.
+9
+6
+1

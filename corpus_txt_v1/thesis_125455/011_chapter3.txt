@@ -1,0 +1,655 @@
+83
+
+CHAPTER 3
+
+MULTIPATH ROUTING PROTOCOL FOR
+EFFECTIVE LOCAL ROUTE RECOVERY IN
+MOBILE AD HOC NETWORKS
+
+3.1 OVERVIEW
+
+In this chapter, we propose a hybrid routing protocol involving multipath
+discovery and route recovery. When the source node needs to forward a data packet to
+destination, it floods the Route Request (RREQ) packet over the entire network.
+The intermediate nodes update their route caches about the routing information
+whenever they receive RREQ and Route Reply (RREP) packets and continue packet
+broadcasting. The destination node upon receiving all RREQ packets attaches the route
+code constituting available bandwidth information and feedback RREP packets.
+Upon receipt of RREP packets, the source node selects the primary route based on the
+route code. In the case of route failure in the primary route, the recovery node detects it
+and establishes a local recovery path with maximum bandwidth from its route cache.
+The route recovery management technique is used to avoid frequent collisions and
+
+degradation in the network performance.
+
+3.2 ESTIMATION OF METRICS
+3.2.1 Available bandwidth estimation
+After RREQ packets are forwarded, destination node gathers the time slots of
+
+every route between source and destination simultaneously. Thus, the time slots status
+
+concerned with each route is maintained by the destination node.
+
+84
+
+With the help of time slots in the destination node, the route of maximum
+
+bandwidth can be found using following computation.
+
+It is assumed that N routes (nl, n2,...,mn) are discovered between source and
+
+destination nodes.
+
+Using the function Set_Tentative , bandwidth B of route n; (i=1,...,N) is
+
+computed as follows:
+
+Bi=Min(T/2, Ty) ..
+
+where
+
+T = total number of time slots in each route and
+
+Tpi = number of free time slots in the bottleneck link of route Nj
+
+3.3 MULTIPATH ROUTING
+
+The following steps are involved in the multipath routing technique:
+
+Step 1: Whenever a data packet needs to be forwarded by the source node to the
+destination and no route is found in the cache, then the source floods the route
+
+request (RREQ) packets over the entire network.
+
+Step 2 : If a non-duplicate RREQ packet reaches the intermediate nodes, it attaches the
+
+node ID to packet and continues broadcasting.
+
+Step 3 : If duplicate packets are received, as an alternative to drop all duplicate packets,
+the packets received from longer routers are dropped to minimize the packet
+
+drop.
+
+Step 4: Even if, route information to the destination is present in the route cache of
+intermediate node, it has no permission to send RREP back to the source and
+
+permission is given only for destination node.
+
+85
+
+Step 5 : The destination node upon receiving all RREQ packets attaches the route code
+and feeds it back as RREP packets. Let n RREP packets be generated for the
+paths Pj, P2,...,Pn. The route code is to recognize the available bandwidth.
+The RREP with route code Rc; has maximum available bandwidth and RREP
+with route code Rc has next maximum bandwidth availability and so on.
+The priority condition for bandwidth selection is as follows:
+
+B, > B2> B3> Ba>...> Bn.
+where
+Bj, Bo, B3,...,B, are the available bandwidth of the routes and
+
+P),P2,...,Pn in the network.
+
+Step 6: After an intermediate node receives RREP packets, it stores the routes
+
+P},P2,...;Pn in its route caches and then forwards them to subsequent nodes.
+
+Step 7 : Upon receipt of RREP packets, the source node selects the primary route based
+
+on the route code.
+
+Step 8 : In case of route failure in the primary route, the recovery node detects it and
+establishes a local recovery path with maximum bandwidth (which is the first
+available path) from its route cache. The route recovery technique is described
+
+in what follows.
+
+3.4 ROUTE RECOVERY TECHNIQUE
+
+During the data transmission, the node mobility and low battery power are the
+issues causing route breakage. To handle this, a local recovery mechanism is triggered
+
+based on the establishment of recovery nodes.
+
+The sequence of steps involved in the route recovery technique is as follows:
+
+e The nodes that overhear transmitted data of k sequence of nodes in the
+
+primary nodes are selected as recovery nodes.
+
+86
+
+e Incase the primary route attempts transmission of the data packet over a
+failed route, the recovery node detects it and initiates route recovery
+
+phase.
+
+e The recovery nodes listen to the retransmission and then waits for
+
+overhear acknowledgement, OAck.
+
+e Ifno OAck is heard, then the recovery nodes forward Vary Route (VR)
+
+packet to the node that attempts retransmission.
+
+e When the node receives VR, it updates the route cache and forwards the
+
+Ack to recovery node.
+
+When the recovery node receives the Ack, it chooses the first route in its route
+cache as it has the maximum bandwidth and uses that recovery route to retransmit the
+data packet. In case the first route is busy or cannot be used, it fetches the next route
+
+from the cache and so on.
+
+3.5 ROUTE RECOVERY MANAGEMENT
+
+The network may possess many recovery nodes in a dense environment. In case
+of route failure, all the existing recovery nodes attempt route recovery, by sending VR
+simultaneously. This results in frequent collisions and degradation of the network
+performance. To overcome this drawback, recovery route management technique is
+
+considered which is as follows:
+
+Every node has various contention window (C) dimensions as per the number of
+overhearing count. If the number is large, the nodes C dimension is small. This reveals
+that the recovery node related to the primary route is more stable than other routes.
+The recovery node selects C in a random manner and waits for time t. In case the
+
+recovery node hears VR message sent by another recovery node, timer is stopped.
+
+87
+
+If VR is not sent by any node within the time interval t, the recovery node forwards VR
+for the purpose of route discovery.
+
+In particular, our route management scheme restricts collision avoidance to be
+
+performed by the first VR message. There may be probability that first VR may collide
+
+with VR of other recovery nodes having a similar C value and it is defined as:
+
+n-1 1 N-k-1
+pony= Sie {i-(A 8) -1} cessaseeses (3.2)
+
+where M is the number of recovery nodes and the range of C size is from 0 to N.
+
+The steps involved in the route recovery technique are depicted in Figures 3.1
+through 3.4.
+
+Figure 3.1 Route failure
+
+88
+
+Recovery node
+
+Figure 3.2 Recovery node establishment and forwarding Vary Route (VR) message
+
+to node attempting retransmission
+
+Recovery node
+
+Ack
+
+Figure 3.3 Acknowledging recovery node
+
+89
+
+Recovery node
+
+Figure 3.4 New route recovery
+
+The mobility of the recovery node causes it to misunderstand that route as failed
+even though original route is available to transmit the data. If the recovery node
+forwards VR message to a node which connects to the subsequent node well, it discards
+the VR and further recovery node is conscious about its misjudgment because it does
+not receive the Ack.
+
+90
+
+3.6 OVERALL ALGORITHM AND FLOWCHART
+
+The steps involved in the protocol are summarized in the algorithm and
+flowchart (Figure 3.5):
+
+Overall algorithm:
+
+1. When a source wants to send a data packet, it floods RREQ packets to entire
+network.
+
+2. Intermediate nodes receive and check the packet
+If the packet is not duplicate
+
+Then it attaches node ID and continues broadcasting
+Else
+
+Drop all duplicate packets.
+End if
+
+3. Upon receiving all RREQ packets, destination node sends RREP packet with
+route code.
+
+4. After getting RREP packets, intermediate node store the routes in their route
+
+caches and then forward it to following nodes.
+5. After receiving RREP, source selects the primary route based on route code.
+
+6. If the primary route fails, the recovery node detects it and establishes a local
+
+recovery path with maximum bandwidth from its route cache.
+
+Overall flowchart :
+
+Source flood RREQ packet
+
+i
+
+Intermediate nodes receive and check it
+
+91
+
+Is RREP is
+non-
+duplicate?
+
+Drop the duplicate
+packet
+
+Yes
+
+Node attaches its ID and continues broadcasting |
+
+|
+
+After RREQ reception, destination sends RREP |
+
+|
+
+Intermediate nodes store the route and forward it |
+
+Has primary
+route
+failed?
+
+Data packet sent
+
+Recovery node detects the failure |
+
+|
+
+Set up a local recovery path based on route cache
+
+Figure 3.5 Overall flowchart
+
+92
+
+3.7 RESULTS AND DISCUSSION
+
+3.7.1 Simulation model and parameters
+
+NS-2 [110] is used to simulate the proposed protocol. The channel capacity of
+the mobile hosts is initialized to 2 Mbps. The Distributed Coordination Function (DCF)
+of IEEE 802.11 is used as the MAC layer protocol for wireless LANs. It indicates the
+network layer regarding the link failure.
+
+The mobile nodes of sizes 25, 50, 75, 100 and 125 travel in a 1000x1000 m
+region for 20 seconds simulation time in our simulation. It is assumed that every node
+travels freely with similar average speed. All nodes possess similar transmission range
+of 250 m. In our simulation, the minimal speed is 5 m/sec and maximal speed is
+25 m/sec. The speed is kept at 5, 10, 15, 20 and 25 m/sec successively. The simulated
+traffic is Constant Bit Rate (CBR).
+
+Our simulation settings and parameters are summarized in Table 3.1.
+
+Table 3.1 Simulation parameters
+
+Number of nodes 20,50,75,100 and 125
+Area size 1000 X 1000 m
+Mac 802.11
+
+Routing protocol MP-LRR
+
+Radio range 250m
+
+Simulation time 50 sec
+
+Traffic source CBR
+
+Packet size 512 bytes
+
+Mobility model Random way point
+Rate 100Kb
+
+Maximum number of packets 150
+
+in queue
+
+Speed (m/sec) 5,10,15,20 and 25
+Number of connections 4
+
+93
+
+3.6.2 Performance metrics
+
+The proposed MP-LRR protocol is compared with Multipath Location Aided
+Routing (MLAR) [111] protocol. MLAR is based on a caching strategy for replacing
+the Location-Aided Routing (LAR) to efficiently search and select for multiple paths.
+This technique tries to utilize position information to provide route packets in a more
+reliable and effective manner. It develops a multipath by applying an alternate path
+
+caching strategy to the original LAR method to work as multipath LAR.
+
+The performance is assessed using the following metrics:
+
+ Average end-to-end delay: It is averaged among all existing data packets from
+
+the sources to the destinations.
+
+e Average packet delivery ratio: It is defined as the ratio of successful reception
+
+of the data packets to the total number of packets sent.
+
+ Drop: It refers to the number of data packets dropped at the time of data
+
+transmission.
+
+ Control overhead: The ratio of the total number of routing control packets
+regulated to the total number of received data packets is termed as control
+
+overhead.
+
+3.6.3 Results
+
+A. Based on number of nodes
+
+The number of nodes are kept at 25, 50, 75,100 and 125 successively for the
+simulation environment. Table 3.2 shows the results obtained for the varying number of
+nodes scenario. Figures 3.6 through 3.9 present the graphical representations of the
+results of the delay, delivery ratio, drop and overhead analyses. The speed of the nodes
+is kept as 5 m/sec.
+
+T@s 6Eer ral 9LI 8IL7S6 0 S9S798 0. 81 607 0 6vErs'0 S71
+(41K6 199 621 6b7 TLP66'0 S61L8'0 LOS9T'0 v1v73'0 001
+981 SSOE Tel CTE 6660 T8778'0 60S01' 0 86869S'T SL
+IS l 8L67 OLT CSP L99168'0 8LPII9 0 brsEel oO 886rS7'7 os
+b67T 0961 617 IIs 6L8ELS'0 97OIB8EO IZ876E0 LTLESO'E St
+waTdW | UVIW | WAT-dA UvIN waT-dW UVIN waT dN UVIN sepom jo
+peaq4t7AQ doig ones AIDATOG (299) Aepaq voquinn
+
+v6
+
+sopou Surdrea Joy s}[nsoy Z' 2]9eL,
+
+95
+
+Number of Nodes vs Delay
+
+>
+3
+@
+id
+3
+a
+
+Number of nodes
+
+Figure 3.6 Number of nodes vs Delay
+
+Figure 3.6 shows the end-to-end delay occurring in the network by varying the
+number of mobile nodes. The pause between the mobile node movements are 10 sec.
+For MLAR, the delay is a maximum of 4 seconds when the number of nodes is 25.
+This is due to the fact that, in the 25 nodes topology, the nodes are sparse, and hence,
+the route discovery process consumes more time. As the number of nodes increases
+beyond 25, the delay tends to decrease. For MP-LRR, the initially delay for 25 nodes is
+around 0.4 seconds. In comparison to MLAR protocol, the delay of MP-LRR protocol
+
+is 86.6% less than MLAR.
+
+96
+
+Number of nodes vs Delivery ratio
+
+~e -MLAR
+
+ # MP-LRR
+
+2
+a
+e
+a
+
+- 
+
+50 75 100 125
+
+Number of nodes
+
+Figure 3.7 Number of nodes vs Packet delivery ratio
+
+Figure 3.7 shows the average packet delivery ratio for MP-LRR and the MLAR,
+for increasing number of nodes, respectively. It clearly indicates that the packet delivery
+ratio of the MP-LRR is 20.8% higher than that of the MLAR for varying number of
+mobile nodes. When the number of mobile nodes in the network is increased to 75,
+it is noted that the average packet delivery ratio of both the protocols remain constant.
+Indeed, it is proved that as the network size increases, the packet delivery ratio of the
+MP-LRR increases, because it chooses bandwidth as the main metric for primary path
+selection and local recovery path.
+
+97
+
+Number of nodes ys Drop
+
+Number of nodes
+
+Figure 3.8 Number of nodes vs drop
+
+Figure 3.8 shows the packet drop of the protocol. It clearly indicates that the
+packet drop of MP-LRR is 51.2% less than that of the MLAR for varying number of
+
+mobile nodes.
+
+98
+
+Number of nodes vs Overhead
+
+Zo
+
+=
+Py
+=
+=
+Pa
+
+75
+
+Number of nodes
+
+Figure 3.9 Number of nodes vs Overhead
+
+Figure 3.9 shows the control overhead of the protocols. It is observed that the
+overhead increases linearly as the number of nodes increases, from 25 to 125.
+This is due to the fact that the protocols add several constraints to the routing process,
+notably on the selection of nodes that can take part in a route. These constraints provide
+the number of possible optimized routes in the network and the number of overhead
+packets sent. From the results, it is observed that the MP-LRR produces 37% less
+
+routing overhead than the MLAR, since it does not involve frequent route re-discovery
+routines.
+
+99
+
+Table 3.3 shows the percentage wise improvement of MP-LRR over MLAR for
+
+all the metrics, when the number of nodes is varied.
+
+Table 3.3 Percentage improvement of MP-LRR for varying nodes
+
+Number Delay Delivery ratio Drop Overhead
+of nodes (%) (%) (%) (%)
+25 90.06454 33.44834 57.14286 33.97959
+50 94.54808 31.42305 62.38938 54.63398
+75 93.30593 17.66336 59.31677 40.55646
+100 79.97071 12.34213 48.19277 38.7599
+125 75.18429 9.25279 28.97727 18.85227
+
+B. Based on node speed
+
+The speed of the mobile node is varied between 5 m/sec and 25 m/sec for the
+
+simulation environment. Table 3.4 shows the results obtained for the varying speed
+
+scenario. Figures 3.10 through 3.13 present the graphical representations of the results
+
+of the delay, packet delivery ratio, drop and overhead. The number of nodes is kept
+
+as 50.
+
+ 977 0s97 0v 91S 18760 sissz9'0 6Lvris 0 S1060 7 St
+
+9SET 697 6be Is Lv81 6'0 98S7E9 0 9099 0 EL80LL 7 07
+
+91be 1187 67 86 7991760 SPTES9'0 8LS$859 0 L8SSV'T SI
+
+Sere 67LT LET Cee 8S07P6'0 6767690 1 179'0 ILS8EET or
+
+S8ve 8L67 6x4 87 706560 8LvlILo 1t6rs'0 8867961 g
+WAT-dW | UVIN | VATdAN | AVIN wiTdN UW witTdN UW (ooerm)
+doig oney Araatpeq peeds
+
+peoyi2aAQ
+
+(2ag) Avjoq
+
+oot
+
+poods Surdrea Joy synsoy p' 91981,
+
+101
+
+Speed vs Delay
+
+Delay(Sec)
+
+=F
+
+15 20
+
+Speed (m/sec)
+
+Figure 3.10 Speed vs delay
+
+Figure 3.10 shows the average end-to-end delay of the protocols, when the speed
+of node is increased. Since: an increase in node speed incurs in frequent disconnections
+and link failures, the route maintenance time will be increased. Hence the delay is
+increasing shorply for MLAR and slightly for MP-LRR as seen in the Figure 3.10.
+It can be observed that delay of MP-LRR is 74% less than that of MLAR, since it
+
+quickly performs the local route recovery from the route cache.
+
+102
+
+Speed vs Delivery ratio
+
+ *+MLAR
+
+ #- MP-LRR
+
+s
+=
+a
+f
+3
+a
+
+15 20
+
+Speed (m/sec)
+
+Figure 3.11 Speed vs Delivery ratio
+
+Figure 3.11 shows pacekt delivery ratio of both the protocols when the speed of
+node is increased from 5 m/sec to 25 m/sec. Since increase in node speed incurs in
+frequent disconnections and link failures, more packets will be droped. Hence,
+the delivery ratio is decreasing shorply for MLAR and slighlty for MP-LRR as seen in
+the Figure 3.11. In contrast to MLAR, the delivery ratio of MP-LRR is 29.5% more
+
+when compared to MLAR, since it chooses bandwidth efficient paths for recovery.
+
+103
+
+Speed vs Drop
+
+Speed (an/sec)
+
+Figure 3.12 Speed vs Packet drop
+
+Figure 3.12 shows packet drop for both the protocols when the speed of node is
+increased from 5 m/sec to 25 m/sec. Since increase in node speed incurs in frequent
+disconnections and link failures, more packets will be droped. Hence, the packet drop
+increases as seen in Figure 3.12. In comparison to MLAR, MP-LRR has 26% less
+
+packet drops, since it chooses bandwidth efficient paths for recovery.
+
+104
+
+Speed vs Overhead
+
+Overhead
+
+15
+
+Speed (m/sec)
+
+Figure 3.13 Speed vs overhead
+
+Figure 3.13 shows the control overhead for the protocols when the speed of node is
+increased from 5 m/sec to 25 m/sec. Since increse in node speed incurs in frequent
+disconnections and link failures, more number of control packets will be exchanged.
+Hence, the overhead increses, as the speed increses, as seen in Figure 3.13.
+In contrast to MLAR, the MP-LRR has 13.6% significantly less overhead, since
+MP-LRR performs quick local recovery.
+
+105
+
+Table 3.5 shows the percentage wise improvement of MP-LRR over MLAR for
+
+all the metrics, when the speed of the nodes is varied.
+
+Table 3.5 Percentage improvement of MP-LRR for varying speeds
+
+Speed Delivery ratio Drop Overhead
+Delay (%)
+
+(m/sec) (%) (%) (%)
+5 71.90 25.81228 17.7305 | 16.55473
+10 23.43 26.44519 28.6144 | 10.66325
+15 2B.18 30.62851 26.3819 | 14.05194
+20 76.15 32.11482 35.4898 | 12.51392
+25 75.38 32.60263 21.8992 | 14.6037
+
+3.7 CONCLUSIONS
+
+In this chapter, a multipath routing protocol for effective local route recovery in
+
+Mobile Ad hoc Networks is proposed. When the source requires forwarding a data
+
+packet to destination, it floods the Route Request (RREQ) packet over the entire
+
+network. The intermediate nodes on receiving RREQ packet update their route caches
+
+and rebroadcast the packet. The destination node upon receiving all RREQ packets
+
+attaches the route code containing available bandwidth information and feedback RREP
+
+packets.
+
+106
+
+The intermediate nodes updates the routing information in their route cache on
+receiving the RREP packet. When RREP reaches the source node, it selects primary
+route based on the route code. In case of route failure in the primary route, the recovery
+node detects it and establishes a local recovery path with maximum bandwidth from its
+route cache. The route recovery management technique is used to avoid frequent
+collisions and degradation in the network performance. By simulation results, we show
+
+that the proposed approach improves network performance.

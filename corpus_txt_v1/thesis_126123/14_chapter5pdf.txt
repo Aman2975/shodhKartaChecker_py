@@ -1,0 +1,218 @@
+CHAPTER 5
+PROPOSED SYSTEM
+The literature survey reveals that Principal Component Analysis (PCA) and
+Discrete Wavelet Transform (DWT) are the popular methods of face recognition. PCA
+gives a very good representation of the faces and it has been widely adopted in human
+face recognition since 1987. For the two images of the same person, the similarity
+measured under PCA representation is very high. Yet, for the two images of different
+persons, the similarity measured is still high. It indicates that the PCA representation has
+a poor discriminatory power. The second problem with the PCA method is the high
+computational load for finding the eigenvectors.
+In view of the limitations in existing PCA-based approach, PCA is applied on
+wavelet subband. An image is decomposed into a number of subbands with different
+frequency components using the wavelet transform (WT) and PCA is applied to the
+selected subband images. Wavelet transform reduces the resolution of images which, in
+turn, reduces the complexity of the computations in the PCA. The strength of the
+combination of PCA and wavelet transform technique leads us to use it in the proposed
+system. The proposed system uses the combination of tunable Q wavelet transform,
+PCA, genetic algorithm and support vector machine approaches. Genetic algorithm
+approach is used to select the best features, among the features extracted by PCA and
+support vector machine is adopted for classification. An Average Half Face method is
+proposed for face recognition of frontal images which reduces computation, storage and
+time.
+This chapter includes the explanation of a proposed face recognition system
+which is tested on ORL, FERET, GTAV, Yale and YaleB databases. Performance of a
+proposed algorithm is compared with other well known algorithms relative to normal
+images, changes in facial expression and lighting conditions.
+81
+
+5.1. SYSTEM ARCHITECTURE
+A proposed face recognition system follows the face-based approach. It consists
+of two stages, namely training and recognition stages. Training stage computes the
+representational bases for images in the domain of interest and converts them into
+training image representations. The training image representations of each image are
+stored in the library. Using the representational bases recognition stage translates the
+testing image into probe image representation. Testing image is then matched with
+reference images, which are stored in the library to identify the face image. Figure 5.1
+shows the proposed system block diagram.
+Figure 5.1. Block Diagram of a Proposed System.
+5.1.1. Training Stage
+Training stage consists of preprocessing of images, decomposing of images
+using wavelet transform, dimensionality reduction using PCA and genetic algorithm for
+selection of k eigenvectors, which are used as the representational bases. These k
+eigenvectors span a subspace E = span {e , . , e }. The subband images, of all reference
+1 k
+images are represented by a linear combination of k representational bases by projecting
+them into the k eigen subspaces. The resultant of the projection of subband image into a
+82
+
+subspace E is called Training Image Representation. Lastly, the training image
+representations and the representational bases are stored in the library.
+5.1.2. Recognition Stage
+In recognition stage, an unknown image y is preprocessed and wavelet transform
+is used to decompose an image. This subband image is projected into the subspace
+E = span {e , . . , e }, which is obtained in the training stage to get the Probe Image
+1 k
+Representation. Lastly the classification between the test image and the reference
+images in the library is performed to determine whether the input test image is matched
+with any of the images in the library using SVM classifier and the performance is
+compared with distance measure classifiers.
+5.2. PREPROCESSING
+In this thesis, the effect of four preprocessing steps is examined: Resizing,
+rotation, cropping and histogram equalization. The position of eye, nose and mouth are
+given for the FERET and YaleB database images, hence preprocessing techniques are
+applied automatically for these databases. Resizing and histogram equalization is
+applied on ORL, Yale and GTAV face databases automatically, but cropping and
+rotation are done manually.
+5.2.1. Rotation Correction
+In the used face image databases, all face images are not oriented in the same
+position. To get the same orientation of all face images, they are rotated using the
+locations of eyes, nose and mouth. As shown in figure 5.2, the angle between a line l
+1,
+which joins the eyes of original face and a line l , which joins the eyes of expected face
+2
+position is calculated and the image is rotated using a calculated angle. For FERET and
+YaleB databases, given the coordinates of the locations of the eyes, nose and mouth are
+used to perform a rotation of face image. For other databases, a rotation correction is
+done manually.
+83
+
+Figure 5.2. Rotation Operation.
+5.2.2. Cropping
+For some of the images in databases, the area of an image is larger than that of a
+face. In such images, the area of the location of the face is cut out of the face image and
+only a face portion is used in the process of face recognition. To detect the face area,
+distance between centers of two eyes is divided by two and added to the center of the
+right eye and subtracted from the center of a left eye. This will give right and left border
+of face image. To find top and bottom borders, the vertical distance between a center of
+the left eye and mouth is divided by two and subtracted from a vertical distance of the
+center of a left eye and added to the vertical position of the mouth. Figure 5.3 shows the
+cropping operation.
+Figure 5.3. Cropping Operation.
+84
+
+Automatic cropping is used for FERET and YaleB face databases, whereas for ORL,
+Yale and GTAV databases manual cropping is used.
+5.2.3. Histogram Equalization
+Histogram equalization is used for adjusting image intensities to enhance the
+contrast. Original image of ORL database, image after histogram equalization and
+corresponding histogram plots are given in Figure 5.4. Histogram equalization is applied
+to all the five databases automatically.
+(a) (b)
+(c) (d)
+Figure 5.4. a) Original Image from ORL Database b) Histogram of the Image a
+c) Image after Histogram Equalization c) Histogram of the Image c
+85
+
+5.2.4. Average Half Face
+In the proposed system, algorithm is developed for automatically detecting the
+orientation of the face images. Generally, for frontal images tip of the nose is located at
+the center of the face image. Here, Position of nose tip is used to decide whether an
+image is frontal image or profile image. Image having nose tip at the center part is
+considered as a front image and average half face of this image is used for face
+recognition. For detecting the position of a nose tip in the face image, gray level image
+is converted into a binary format and mathematical morphology approach, closing is
+used on binary images. Closing is a combination of dilation and an erosion operation,
+which is used to fill gaps within image data in image processing.
+Once the morphological processing is done, the image is scanned near the center
+part to find the largest connected component closest to the centroid, which represents the
+tip of the nose. In the proposed system, 4-connectivity [118] is used to get the largest
+connected component. Image having largest connected component near the centroid is
+decided as a frontal image. Once it is confirmed that the image is a front image, an
+average-half-face of an image is computed as:
+i. Get the location of the tip of the nose.
+ii. The nose tip location is used to partition the image into two equal left and right
+halves.
+iii. The ordering of (or mirror) the columns of the right half image is reversed.
+iv. The resulting mirror right half image is averaged with the left half image.
+The average half face of one of the images from ORL database is shown in figure 8.10.
+86
+
+(a) (b) (c) (d)
+Figure 5.5. a) Full Face b) Right Half Face c) Left Half Face d) Average Half Face.
+5.3. FEATURE EXTRACTION
+The image is of a very high dimension data space, hence it is necessary to extract
+the important features and reduce the dimension of an image. Principal component
+analysis is a popular method for dimensionality reduction. However, PCA-based
+methods suffer from two limitations, namely, poor discriminatory power and large
+computational load. In view of the limitations of the existing PCA-based approach, we
+applied a PCA on wavelet subband of training face images.
+After each decomposition level of wavelet transform, resolution of image
+decreases, which decreases computation and increases speed. As shown in a block
+diagram of figure 5.1, training images are first decomposed using wavelet transform. In
+order to select a suitable wavelet, the recognition rates should be computed by applying
+different wavelets on the face images. Results are computed using various wavelets and
+it has been found that, the recognition rate is better using DB4 wavelet transform. The
+results of paper by G.C. Feng, P.C. Yuen and D.Q. Dai [58] also show that Daubechies
+wavelet D4 (DB4) is better than other wavelets for face recognition application. Due to
+this, DB4 is adopted for image decomposition in the system.
+Nastar et al. [119,120] have investigated the relationship between variations in
+facial appearance and their deformation spectrum. They found that facial expressions
+and small occlusion affect the intensity manifold locally. Under the frequency-based
+representation, only the high frequency spectrum was affected, whereas changes in
+illumination affected the intensity manifold globally, in which only the low frequency
+87
+
+spectrum was affected. When there was a change in a human face, all frequency
+components were affected. Since the low frequency (LL) subband image is a coarser
+approximation of the original image, LL subband image, after four level decomposition
+is chosen here. This four level LL subband images is called as A4 subband image. The
+resolution of A4 subband is less compared to level1, level2 and level3 subbands which
+reduce the computations of PCA.
+In this thesis, the new wavelet transform which is, tunable Q wavelet transform
+is proposed for face recognition. In TQWT, unlike dyadic wavelet transform, Q factor of
+wavelet transform is selected according to the frequency of an image. For selecting a Q
+factor for face recognition application, average image of all images in the training set is
+computed. Decision of Q factor is taken according to the highest frequency index of this
+average image. Size of image varies from one database to another, so to normalize the
+highest-frequency index, it is divided by pixel width (width of image) which will give .
+Alpha is a scaling factor used in TQWT. Explanations of Q factor calculations are given
+in chapter 3. Once the Q factor is computed, images are decomposed using the
+computed value of Q factor and LL subband of level 4 (A4) are used for further
+processing.
+After decomposing training images using wavelet transform, A4 subband images
+are used for PCA processing as explained in chapter 3. In the eigenspace, all the
+eigenvectors are not equally informative and their selection should depend on the
+application and database used.
+Generally, in most of the techniques, the order of the eigenvalues determines the
+importance of eigenvectors, but this order is not always suitable to describe the data. For
+example, the first few eigenvectors seem to encode lighting while other eigenvectors
+seem to encode features such as glasses or mustaches. Although many of the
+eigenfeatures are very important for face recognition, they might actually confuse the
+classifier in other applications. In the proposed system, genetic algorithm explained in
+chapter 3 is used to select a best subset of eigenfeatures in order to improve face
+recognition performance. Because of selection of best eigenvectos, computation reduces
+88
+
+and recognition rate increases. Moreover, selection of features depends upon a database
+used. Flow chart of genetic algorithm used in proposed system is given in shown 5.6.
+Figure 5.6. Flow Chart of Genetic Algorithm.
+89
+
+As given in the flow chart, it is required to compute the recognition rate for
+deciding a fitness score of chromosomes. Decision of fitness score is taken using
+separate training and testing sets in each of the databases. For ORL, FERET and GTAV
+databases, training set consists of one frontal image of each of 20 persons, and another
+20 images of same 20 persons are used for testing. For Yale and YaleB databases, one
+frontal image of each of 6 persons is used for training, and another 6 images of same
+persons are used for testing. The recognition rate obtained for the chromosome using
+these separate training and testing sets of each database is treated as a fitness score of
+that chromosome. In the proposed system, the Roulette wheel method is used to select
+the parents from the population. Single point crossover and mutation rate of 0.01 are
+used to get a new offspring. The process of creating new offspring and replacing two
+worst chromosomes by new offspring is repeated 15 times. After repeating the steps
+fifteen times, the eigenvectors of the best chromosome are used for the process of face
+recognition.
+5.3. CLASSIFICATION OF FACE IMAGES
+Number of selected eigenvectors (k) using genetic algorithm is less than total
+eigenvectors. The subband images are then projected into the k eigen subspaces and it is
+called as Training Image Representation. For recognition, subband image of test image
+is projected on the k eigen subspaces which is obtained in the training stage which is
+known as probe image representation.
+Probe image is classified using Training Image Representations, which is the last block
+in the proposed system architecture. For classification of face images, supervised
+learning method, support vector machine is used. Face classification is a multiclass
+problem, so in the proposed system on verses all approach is used for classification. The
+results of SVMs are compared with results of distance measure. Details of SVM and
+distance measure are discussed in chapter 3.
+90

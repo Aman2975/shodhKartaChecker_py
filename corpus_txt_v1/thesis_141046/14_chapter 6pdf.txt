@@ -1,0 +1,624 @@
+105
+CHAPTER 6
+DESIGN OF FMDFB AND ANALYSIS OF
+FMDFB SUBBANDS
+6.1 INTRODUCTION
+This chapter discusses the design procedure of fast multiscale
+directional filter bank (FMDFB) and demonstrates the perfect reconstruction
+property with experimental results. It is well known that statistical analysis
+plays a vital role in all the areas of image processing. Though the
+effectiveness of FMDFB is proven for various applications, the properties of
+FMDFB subbands are not theoretically analysed widely. Hence, this chapter
+also analyses the statistical nature of the FMDFB subbands that helps
+applications like image denoising and derives a generalised model of FMDFB
+subbands based on the statistical analysis.
+6.2 DESIGN OF FMDFB FILTERS
+The FMDFB is a multiscale image representation scheme proposed
+by Cheng et al (2007a). It is constructed using Laplacian pyramid (LP) and
+directional filter banks (DFB) with reduced redundancy as discussed in
+Section 3.6. The analysis and synthesis filter structures of FMDFB are shown
+in Figure 3.14. The FMDFB offers perfect reconstruction irrespective of the
+lowpass filters used in analysis and synthesis filter structures.
+
+106
+6.2.1 Laplacian Pyramid Filters
+The lowpass analysis filter h [n] and lowpass synthesis filter g [n]
+L L
+of the LP shown in Figure 3.6 are derived with an assumption that h [n] and
+L
+g [n] are time reversal. Moreover, these filters are realized using separable 1D
+L
+filters. Any 1D lowpass filter that belongs to the wavelet family can be used
+to derive h [n]. The well-known 5/3 , 9/7 (Soman et al 2010), pkva (Phoong
+L
+et al 1995), and Burt filter (Burt & Adelson 1983) are used as h [n]. These
+L
+lowpass filters are designed to have cut-off frequency around(cid:518)/2 . Figure 6.1
+and Figure 6.2 show the plot of normalized frequency vs. normalized
+magnitude of lowpass analysis and synthesis filters of type pkva .
+Figure 6.1 Frequency response of lowpass analysis (h [n]) filter of type
+L
+ pkva with cutoff frequency around (cid:518)/2
+
+107
+6.2.2 Directional Filter Bank (DFB) Filters
+FMDFB uses DFB proposed by Bamberger and Smith (1992),
+which is similar to DFB used in contourlet transform. DFB is constructed
+with a tree-structured two-channel filter bank that is formed with
+complementary fan-shaped filters followed by quincunx downsampling. The
+fan-shaped filters are obtained from complementary diamond-shaped filters
+by simple modulation. This filter bank is designed to achieve perfect
+reconstruction using the same modulation for analysis and synthesis filters
+(Cheng et al 2007a).
+Figure 6.2 Frequency response of lowpass synthesis filter (g [n]) of
+L
+type pkva with cutoff frequency around (cid:518)/2
+Figure 6.3 shows the magnitude responses of diamond-shaped filter
+pair of support sizes 23 23 and 45 45, respectively. The magnitude responses
+of complementary fan filters of support size 23 23 and 45 45 (Phoong et al
+1995) are shown in Figure 6.4 and Figure 6.5, respectively. The conventional
+wavelet filters such as Haar, 5/3, and 9/7 can also be used to derive 2D
+diamond-shaped and fan-shaped filter pairs.
+
+108
+6.2.3 Smoothing Filter
+The smoothing filter is denoted as h [n] in Figure 3.14 a. This filter
+c
+offers scale decompositions at higher scales. The function of this h [n] is
+c
+similar to the LP filter h [n]. Therefore, the same filter coefficients used in LP
+L
+can be used as h [n]. However, to limit the computational complexity in
+c
+higher scales, a simple binomial filter of length 7 termed as binom7 is used.
+Furthermore, the binom7 filter is alias free in nature.
+Figure 6.3 Magnitude responses of diamond-shaped filter pair of
+support sizes 23 23 and 45 45, respectively
+Figure 6.4 Magnitude responses of complementary fan-shaped filters of
+support sizes 23 23
+
+109
+Figure 6.5 Magnitude responses of complementary fan-shaped filters of
+support size 45 45
+6.2.4 Discussion
+The various filters such as pkva, Burt, Haar, 5/3, and 9/7 are used in
+both analysis and synthesis structures of FMDFB. The magnitude responses
+of these filters are compared in Figure 6.6. The pkva is an equiripple filter
+that has maximum ripple magnitude of about -45dB with 23 coefficients. The
+FMDFB structure is tested with various filter combinations of pyramidal and
+directional filters.
+As observed from Table 6.1, the FMDFB exhibits a perfect
+reconstruction irrespective of the filters used, showing zero mean square error
+(MSE), infinite peak signal-to-noise ratio (PSNR), and structural (SSIM) and
+feature (FSIM) similarity indices of unity. The computation time depends on
+the length of the FIR filters used and the number of image pixels processed.
+However, the pkva filter is preferred for pyramidal and directional
+decomposition due to its alias-free nature as it shows lesser magnitude above
+the frequency(cid:518)/2 . Yet, the binomial filter of length 7 that shows drastic fall
+
+110
+in magnitude beyond (cid:518)/2 (Figure 6.6) is used for pyramidal decomposition at
+higher scales to reduce the computational overhead.
+Table 6.1 Quantitative results showing perfect reconstruction of FMDFB
+and computation time of Barbara image of sizes 256 256 and
+512 512
+Direct- Pyram- Time elapsed
+ional idal in seconds
+MSE PSNR SSIM FSIM
+filter filter
+256 256 512 512
+5/3 burt 0 Inf 1 1 0.2180 0.4619
+5/3 5/3 0 Inf 1 1 0.2264 0.4497
+5/3 9/7 0 Inf 1 1 0.2207 0.4925
+5/3 pkva 0 Inf 1 1 0.2596 0.5633
+9/7 burt 0 Inf 1 1 0.2424 0.5071
+9/7 5/3 0 Inf 1 1 0.2364 0.5002
+9/7 9/7 0 Inf 1 1 0.2385 0.5294
+9/7 pkva 0 Inf 1 1 0.2627 0.6184
+pkva burt 0 Inf 1 1 0.6293 1.289
+pkva 5/3 0 Inf 1 1 0.4941 1.2082
+pkva 9/7 0 Inf 1 1 0.5019 1.2591
+pkva pkva 0 Inf 1 1 0.5423 1.2984
+Haar burt 0 Inf 1 1 0.1933 0.4154
+Haar 5/3 0 Inf 1 1 0.1825 0.4135
+Haar 9/7 0 Inf 1 1 0.1995 0.453
+Haar pkva 0 Inf 1 1 0.2145 0.5127
+
+111
+Figure 6.6 Comparison of the magnitude responses of filters used for
+pyramidal and directional decomposition
+The resultant images at various stages of FMDFB are shown in
+Figure 6.7. The number of scale (s) and directional (l) decomposition are set
+to 2. The original image of size 256 256 is fed as input to the FMDFB. At the
+first-level of scale decomposition, the image is decomposed into coarse
+(lowpass) and detailed (bandpass) images of size 128 128 and 256 256,
+respectively. Then, a two-level (l=2) DFB is applied on the bandpass
+(detailed) image, to decompose it into 2l (22=4) directional subbands, each of
+size 128 128.
+Again, second-level scale decomposition is performed on each of
+the four directional subbands, and the resultant directional subbands are
+termed as smoothed subbands. Then, second-level DFB is applied on each of
+the smoothened subband. This result in sixteen (2l 2s=22 22) subbands, each
+of size 64 64, four from each smoothed subband as the number of DFB levels
+is chosen as 2.
+
+112
+(a) (b) (c)
+( d ) ( e) (f)
+(g) (h) (i)
+Figure 6.7 Experimental images showing the perfect reconstruction of
+FMDFB (a) Coarse image (b) Detailed image obtained from
+LP (c) First level DFB subbands (d) Smoothened first level
+subbands (e) Second level DFB subbands (f) First level DFB
+reconstruction (g) Second level DFB reconstruction
+(h) Original image and (i) Final reconstructed image.
+
+113
+The FMDFB reconstruction follows the straightforward procedure.
+All the sixteen subbands are given as input to the synthesis filter. The first-
+level DFB reconstruction results in 4 subbands of size 128 128, while the
+second-level DFB reconstruction followed by Laplacian reconstruction results
+in an image of size 256 256 which is the same as that of the original image.
+6.3 STATISTICAL ANALYSIS AND MODELING OF FMDFB
+COEFFICIENTS
+The prior knowledge about the statistical nature of the subband is
+essential in image processing applications (Hyv rinen et al 2009) such as
+denoising, segmentation, etc. In this section, the statistical nature of the
+FMDFB subbands is analysed using many statistical measures. In addition,
+mathematical modeling of FMDFB coefficients is proposed and a generalised
+model is derived to represent the FMDFB coefficients. The experimental
+results are justified by chi-square based goodness of fit (GoF) test with 95%
+confidence interval that the FMDFB subbands follow Gaussian distribution
+with mean (cid:541) and standard deviation (cid:305) . The FMDFB subbands pass this test
+with approximately 96% acceptance rate.
+6.3.1 Statistical Analysis of FMDFB Coefficients
+The statistical measures that are used to analyse the FMDFB
+subbands are shown in Annexure 1. The analysis on statistical characteristics
+of FMDFB subbands is conducted in MATLAB environment with standard
+test images. The statistical measures described in Annexure 1 are calculated
+on FMDFB subband coefficients with the help of MATLAB statistics toolbox
+and image processing toolbox ('MATLAB' 2014).
+
+114
+6.3.1.1 Results and discussion
+The statistical measures are computed for clean and noisy images.
+The noisy image is decomposed using FMDFB with two levels of scale and
+directional decompositions. This results in 16 directional subbands. The
+statistical measures of all the sixteen FMDFB subband coefficients are
+calculated and tabulated in Table 6.2.
+Table 6.2 Comparison of various statistical measures of different
+subbands (clean image)
+FMDFB
+Sub- Mean Median Mode STD GM HM TM IQR MAD Range
+bands
+SB 247.5 277.3 54.2 24.8 229.1 208.7 248.6 69.4 18.5 323.4
+1
+SB 124.0 138.2 30.7 12.4 114.8 104.5 124.6 36.0 9.3 160.7
+2
+SB 62.0 69.1 12.6 6.0 57.4 52.1 62.2 17.4 4.5 82.0
+3
+SB 123.8 137.6 28.4 12.2 114.4 104.1 124.2 35.0 9.1 163.7
+4
+SB 495.1 556.7 100.8 50.0 458.3 417.4 497.1 137.3 37.0 640.8
+11
+SB 247.5 277.4 61.8 25.0 228.8 207.9 248.6 69.1 18.7 324.6
+12
+SB 123.8 138.7 30.8 12.4 114.6 104.3 124.3 33.9 9.3 160.4
+13
+SB 247.5 276.8 55.5 24.8 229.5 209.5 248.6 70.0 18.3 317.7
+14
+SB 248.0 276.5 61.8 25.0 229.6 209.2 249.1 72.1 18.7 311.3
+21
+SB 124.0 138.1 27.8 12.5 114.6 104.0 124.6 36.4 9.4 163.8
+22
+SB 62.0 69.2 14.4 6.2 57.4 52.2 62.3 18.0 4.7 80.1
+23
+SB 124.0 139.0 32.9 12.4 115.0 105.0 124.6 36.8 9.3 158.6
+24
+SB 124.0 138.2 25.0 12.1 114.7 104.4 124.4 35.4 9.1 170.0
+31
+SB 62.0 69.1 12.4 6.1 57.2 51.9 62.2 18.1 4.6 82.3
+32
+SB 31.0 34.3 6.2 3.0 28.7 26.0 31.1 9.0 2.3 40.2
+33
+SB 62.0 68.7 12.0 6.0 57.4 52.4 62.2 17.6 4.5 79.9
+34
+SB 247.5 275.5 58.1 24.6 228.9 208.2 248.5 71.1 18.2 320.6
+41
+SB 123.8 137.2 26.1 12.3 114.3 103.7 124.3 35.8 9.2 153.7
+42
+SB 61.9 68.5 13.4 6.1 57.2 52.0 62.1 16.9 4.6 78.2
+43
+SB 123.8 137.4 26.5 12.2 114.6 104.5 124.3 34.6 9.0 164.1
+44
+
+115
+The comparison of various statistical measures is shown in
+Table 6.3 for various noise densities. Moreover, correlation between pairs of
+subbands is studied at level 2 and level 1 of FMDFB decomposition as shown
+in Table 6.4 and Table 6.5. An analysis of the first, second and higher order
+moments is carried out and the moments of FMDFB subbands at level 1 and
+level 2 are shown in Figure 6.8.
+Figure 6.8 First, second and higher order moments of FMDFB subbands
+
+116
+Table 6.3 Comparison of various statistical measures on clean and noisy images for various noise densities
+Gaussian
+noise
+variance
+naeM naideM edoM DTS ecnairaV MG MH MT RQI DAM egnaR tsartnoC
+noitalerroC
+ygrenE -omoH ytieneg yportnE
+Clean
+123.6 140 99 12.5 822850 112 99 124.1 35 9.4 193 0 NaN 1 1 0
+image
+0.001 123.9 133 0 9.6 812257 0 0 124.3 27.2 7.2 117 0.53 0.03 0.97 0.99 0.05
+0.005 124.8 134 0 9.6 808297 0 0 125.2 27.2 7.2 115 0.47 0.02 0.98 0.99 0.04
+0.02 128.6 138.2 255 9.5 794593 0 0 129.1 27.5 7.1 112 0.35 0.02 0.98 0.99 0.03
+0.04 133.7 143 255 9.6 798620 0 0 134.3 28 7.2 114 0.22 0.02 0.99 0.99 0.02
+0.06 138.79 148.5 255 9.62 801055 0 0 139.3 27.5 7.1 119 0.13 0.00 0.99 0.99 0.01
+0.08 143.79 153 255 9.5 773598 0 0 144.4 28.7 7.2 122 0.07 0.00 0.99 0.99 0.01
+0.1 148.85 158.2 255 9.4 767611 0 0 149.6 27.5 7.1 134 0.04 0.00 0.99 0.99 0.01
+0.2 173.32 184.7 255 9.0 620831 0 0 175.1 28.5 6.9 156 0.00 0.00 1.00 1.00 0.00
+
+117
+Table 6.4 Comparison of correlation between FMDFB subbands at level 2 (clean image)
+Level 2
+SB SB SB SB SB SB SB SB SB SB SB SB SB SB SB SB
+11 12 13 14 21 22 23 24 31 32 33 34 41 42 43 44
+Subbands
+SB 1.00 0.97 0.94 0.99 0.99 0.93 0.90 0.97 0.97 0.91 0.88 0.95 0.98 0.95 0.92 0.97
+11
+SB 0.97 1.00 0.99 0.98 0.98 0.98 0.96 0.98 0.98 0.97 0.94 0.97 0.96 0.98 0.96 0.96
+12
+SB 0.94 0.99 1.00 0.97 0.97 0.99 0.98 0.98 0.97 0.98 0.96 0.98 0.94 0.98 0.98 0.96
+13
+SB 0.99 0.98 0.97 1.00 0.99 0.95 0.93 0.98 0.98 0.93 0.91 0.97 0.98 0.96 0.95 0.98
+14
+SB 0.99 0.98 0.97 0.99 1.00 0.96 0.94 0.99 0.98 0.94 0.92 0.97 0.98 0.97 0.95 0.97
+21
+SB 0.93 0.98 0.99 0.95 0.96 1.00 0.99 0.98 0.96 0.98 0.96 0.96 0.93 0.98 0.97 0.94
+22
+SB 0.90 0.96 0.98 0.93 0.94 0.99 1.00 0.97 0.94 0.98 0.98 0.96 0.91 0.96 0.98 0.93
+23
+SB 0.97 0.98 0.98 0.99 0.99 0.98 0.97 1.00 0.98 0.96 0.94 0.98 0.97 0.98 0.97 0.98
+24
+SB 0.97 0.98 0.97 0.98 0.98 0.96 0.94 0.98 1.00 0.96 0.94 0.99 0.96 0.96 0.95 0.96
+31
+SB 0.91 0.97 0.98 0.93 0.94 0.98 0.98 0.96 0.96 1.00 0.99 0.98 0.91 0.96 0.96 0.93
+32
+SB 0.88 0.94 0.96 0.91 0.91 0.96 0.98 0.94 0.94 0.99 1.00 0.96 0.89 0.94 0.96 0.91
+33
+SB 0.95 0.97 0.98 0.97 0.97 0.96 0.96 0.98 0.99 0.98 0.96 1.00 0.95 0.96 0.96 0.96
+34
+SB 0.98 0.96 0.94 0.98 0.98 0.93 0.91 0.97 0.96 0.91 0.89 0.95 1.00 0.96 0.94 0.99
+41
+SB 0.94 0.97 0.97 0.96 0.96 0.97 0.96 0.97 0.96 0.95 0.94 0.96 0.96 1.00 0.98 0.97
+42
+SB 0.91 0.96 0.97 0.94 0.94 0.97 0.97 0.96 0.94 0.96 0.96 0.95 0.93 0.98 1.00 0.96
+43
+SB 0.96 0.96 0.96 0.98 0.97 0.94 0.93 0.97 0.96 0.92 0.90 0.96 0.99 0.97 0.96 1.00
+44
+
+118
+Table 6.5 Comparison of correlation between FMDFB subbands at level 1
+(clean image)
+Level 1
+SB SB SB SB
+10 20 30 40
+subbands
+SB 1.00 0.98 0.97 0.98
+10
+SB 0.98 1.00 0.98 0.98
+20
+SB 0.97 0.98 1.00 0.96
+30
+SB 0.98 0.98 0.96 1.00
+40
+Figure 6.9 Histogram of level 1 FMDFB subbands of Lena image with
+speckle noise of variance 0.04
+The following facts are inferred from the experimental results:
+(i) The mean, standard deviation, and mean absolute deviation
+(MAD) of the image (Table 6.2) vary linearly with the level
+of noise present.
+(ii) The geometric mean and harmonic mean are non-zero for
+clean image, and they become zero for noisy image. However,
+
+119
+at some higher noise levels, these two statistical parameters
+become non-zero.
+Figure 6.10 Histogram of level 2 FMDFB subbands of Lena image with
+speckle noise of variance 0.04
+(iii) Energy and homogeneity of the intensity values are almost
+constant and equal to 1, but entropy is non-zero and it is not
+constant with respect to the level of noise present.
+(iv) After performing FMDFB decomposition, the subband SB
+11
+exhibits maximum magnitudes for all statistical measures that
+are compared at a particular noise level (Table 6.3). On the
+other hand, the subband SB exhibits minimum magnitudes
+33
+for all statistical measures compared.
+(v) However, the energy and homogeneity are constant and equal
+to 1 for all subbands irrespective of the level of
+decomposition and the entropy is maintained at zero. Energy
+
+120
+is equal to 1 for constant images, and the homogeneity of
+magnitude 1 represents that all the subbands are smooth in
+nature. Furthermore, lower entropy values depict that the
+subbands have a smooth texture.
+(vi) Among the level 1 subbands, {SB , SB } subband pair
+30 40
+exhibits less correlation compared to other pairs of subbands.
+However, the correlation coefficients of all level 1 subbands
+are close to unity (Table 6.4), showing a higher degree of
+correlation.
+(vii) In level 2, {SB , SB } subband pair exhibits less correlation
+11 33
+(Table 6.5).
+(viii) From the analysis of lower and higher-order central moments
+(Figure 6.8), it is observed that all the subbands have the first-
+order central moment as zero. This shows that all the FMDFB
+subbands follow a distribution with zero mean. The second
+moment is the variance of each subband, and SB has a
+11
+maximum variance meaning that the coefficients of SB
+11
+subband are spread over a wide range.
+(ix) The third normalized central moment is a measure of
+skewness of the histogram (Figure 6.8). The coefficients of all
+FMDFB subbands have negative skewness. This means that
+the histograms of the subbands are skewed towards the left.
+However, as the skewness is near zero, the distribution of the
+subband coefficients can be characterized as near symmetric.
+The fourth normalized central moment is a measure of shape
+of the distribution. The kurtosis values of all the subbands are
+above zero (positive). This ensures that there can be a peak in
+the distribution that falls at the mean. The average magnitude
+of excess kurtosis of subbands is near zero. Hence, the shape
+
+121
+of the distribution can be characterized as Gaussian (normal).
+In addition, the average proper kurtosis of FMDFB subbands
+of a noisy image is approximately 3, leading to Gaussian
+(normal) distribution. However, the average proper kurtosis of
+FMDFB subbands of a clean image is less than 3 leading to
+sub-Gaussian (sub-normal) distribution or Platykurtic
+distribution.
+(x) The images corrupted with Gaussian noise and speckle noise
+follow a similar probability distribution as shown in Figures
+6.9 and 6.10.
+6.3.2 Modeling of FMDFB Coefficients
+This section derives a statistical model for FMDFB transform
+coefficients. A computationally efficient and accurate model of FMDFB
+coefficients is necessary to assist straightforward parameter estimation needed
+for various image processing applications.
+Figure 6.11 Histogram of level 1 FMDFB subbands of clean Lena image
+
+122
+Initially, the frequency distribution FMDFB subbands are analyzed
+in order to find a suitable statistical model (Kwitt 2010). For this purpose, the
+classical histogram is used and the histogram is plotted along with the
+Gaussian fit function that is illustrated in red colour in Figures 6.11 to 6.14.
+The goodness of fit (GoF) of the Gaussian distribution with the FMDFB
+subband coefficients is evaluated with the help of quantile quantile plot (Q-Q
+plot) as a graphical tool. The Q-Q plots of FMDFB subbands of a clean
+image show that except the tail regions at both the ends, the FMDFB
+subbands coincide with the Gaussian (normal) distribution illustrated in red
+colour as shown in Figures 6.15 and 6.16. However, it is evident from the Q-
+Q plots of the FMDFB subbands of noisy image that they overlap with the
+Gaussian (normal) distribution at most of the points, which are shown in
+Figures 6.17 and 6.18.
+Figure 6.12 Histogram of level 1 FMDFB subbands of Lena image with
+AWGN of variance 0.001
+
+123
+Figure 6.13 Histogram of level 2 FMDFB subbands of clean Lena image
+
+124
+Figure 6.14 Histogram of level 2 FMDFB subbands of Lena image with AWGN of variance 0.001
+
+125
+Figure 6.15 Quantile quantile plots of level 1 FMDFB subband
+coefficients of clean Lena image
+Figure 6.16 Quantile quantile plots of sample level 2 FMDFB subband
+coefficients of clean Lena image
+
+126
+Figure 6.17 Quantile quantile plots of level 1 FMDFB subband
+coefficients of Lena image with AWGN of variance 0.001
+Figure 6.18 Quantile quantile plots of sample level 2 FMDFB subband
+coefficients of Lena image with AWGN of variance 0.001
+
+127
+In order to strengthen this argument, the GoF is evaluated using the
+statistical tool chi-square test . The MATLAB statistical toolbox function
+[h, p, stat] = chi2gof(x) is used as that performs a chi-square goodness-of-fit
+(GoF) test of the default null hypothesis in which the data in vector x are a
+random sample from a Gaussian (normal) distribution with the parameters
+mean (cid:181)(cid:541) and variance (cid:181)(cid:305) are estimated from the data vector x , against the
+alternative that the data are not normally distributed with the estimated (cid:541) 
+and (cid:305) .
+The result parameter h is 0 if the null hypothesis cannot be
+rejected at (cid:302) = 0.05 and h is 1 if the null hypothesis can be rejected at (cid:302) =
+0.05, where (cid:302) is the significance level. The p value is the probability of
+observing the given statistic under assumption of the null hypothesis and
+ stat is the chi-square test statistic (Dumic et al 2010). The procedure to
+perform the chi-square goodness-of-fit test is as follows.
+Step 1: The image is read and decomposed using FMDFB into subbands. In
+this experiment, the scale (s) and directional (l) decomposition are
+fixed as 2. For this specification, there will be four and sixteen
+subbands at level 1 and level 2 of decomposition, respectively. The
+level 1 subbands are denoted as SB ,where i = 1,2 2s , j=0 and
+i,j
+level 2 subbands as SB , where i = 1,2 2s , j = 1,2,.., 2l.
+ij
+Step 2: For a subband SB , the parameters of Gaussian (normal)
+ij
+distribution namely mean ((cid:541)) and standard deviation ((cid:305)) are
+estimated using maximum likelihood estimator (MLE) with 95%
+confidence interval.
+Step 3: A reference Gaussian (normal) distribution is generated using the
+estimated (cid:541) and (cid:305) . From this distribution, N samples are
+selected uniformly at random without replacement.
+
+128
+Step 4: Then, the chi-square goodness-of-fit is calculated. If the Chi2Stat 
+is less than the critical value that is calculated from the chi-square
+table for the particular degrees of freedom, the null hypothesis is
+accepted and it is rejected otherwise, following the test hypothesis
+given below.
+H : The coefficients of FMDFB subbands are consistent with the
+0
+Gaussian (normal) distribution.
+H : The coefficients of FMDFB subbands are not consistent with
+a
+the Gaussian (normal) distribution.
+Table 6.6 shows the h , p , and stat of the FMDFB subbands. h 
+represents whether the null hypothesis is accepted or rejected. p represents
+the probability with which test hypothesis is accepted. If p is less than 0.05,
+then the null hypothesis is rejected. The parameter stat contains the chi-
+square test value and the degrees of freedom. It is evident from Table 6.7 that
+the null hypothesis is rejected only for a few subbands. Further, the above-
+mentioned test is also conducted on various standard grayscale images. The
+average rate of hypothesis acceptance is 96.66% as shown in Table 6.7. Also,
+the results of this test are consistent at various noise levels and different
+number of trials too. Hence, the Gaussian probability distribution assumption
+of FMDFB subbands holds good.
+6.3.3 FMDFB Subband Model
+From the discussions presented in the previous section, it is
+concluded that the FMDFB subbands follow the Gaussian (normal)
+distribution with mean (cid:181)(cid:541) and standard deviation (cid:181)(cid:305) . Following that, the
+FMDFB coefficients are modeled with the following assumptions.
+
+129
+Assumption1: The coefficients of any FMDFB subband are identically
+distributed with the same probability density function.
+Assumption 2: The coefficients of FMDFB subbands of the same level of
+decomposition are not independent, and they are highly
+correlated.
+Assumption 3: The coefficients of FMDFB subbands of different levels of
+decomposition are independent, and they are not correlated.
+Table 6.6 Results of chi-square test of FMDFB subbands
+Noisy Lena image with Noisy Lena image
+Clean Lena image
+Sub- AWGN 0.001 with speckle 0.04
+bands Chi2 Chi2 Chi2
+h p DoF h p DoF h p DoF
+value value value
+SB 0 0.06 8.9 4 0 0.66 4.07 6 0 0.70 3.75 6
+10
+SB 0 0.82 3.5 7 0 0.61 4.42 6 1 0.01 16.6 6
+20
+SB 0 0.06 13.4 7 0 0.30 8.31 7 0 0.42 7.03 7
+30
+SB 0 0.98 0.9 6 0 0.21 7.09 5 0 0.36 5.47 5
+40
+SB 0 0.86 3.1 7 0 0.55 3.93 5 0 0.71 2.90 5
+11
+SB 0 0.42 6.0 6 0 0.81 2.93 6 0 0.47 5.59 6
+12
+SB 0 0.45 5.7 6 1 0.02 13.16 5 0 0.85 3.32 7
+13
+SB 0 0.61 4.4 6 0 0.32 5.79 5 0 0.17 7.75 5
+14
+SB 0 0.25 9.0 7 1 0.01 13.79 5 0 0.55 4.91 6
+21
+SB 0 0.08 12.3 7 0 0.73 2.79 5 0 0.93 2.43 7
+22
+SB 0 0.43 5.9 6 0 0.72 2.04 4 0 0.73 3.57 6
+23
+SB 0 0.81 3.6 7 1 0.02 15.00 6 0 0.24 9.05 7
+24
+SB 0 0.76 3.3 6 0 0.22 6.99 5 0 0.60 4.51 6
+31
+SB 1 0.03 13.6 6 0 0.24 9.07 7 0 0.58 4.70 6
+32
+SB 0 0.31 7.0 6 0 0.93 2.41 7 0 0.36 6.58 6
+33
+SB 1 0.01 17.5 7 0 0.31 5.89 5 0 0.41 7.10 7
+34
+SB 0 0.45 5.7 6 0 0.25 8.90 7 0 0.22 8.13 6
+41
+SB 0 0.45 5.6 6 0 0.49 6.39 7 0 0.57 5.67 7
+42
+SB 0 0.70 3.7 6 0 0.62 5.32 7 0 0.14 8.12 5
+43
+SB 0 0.08 11.0 6 0 0.47 5.57 6 0 0.81 2.94 6
+44
+
+130
+Table 6.7 Summary of chi-square goodness-of-fit test (A Accepted
+Subbands, R Rejected subbands)
+Image with Image with
+Gaussian noise speckle noise
+Clean image
+Image (zero mean & (0.04
+0.001 variance) variance)
+A R A R A R
+Barbara 20 0 19 1 20 0
+Boat 20 0 19 1 20 0
+Bridge 20 0 18 2 19 1
+Cameraman 19 1 20 0 20 0
+Girlface 19 1 20 0 19 1
+Goldhill 20 0 20 0 20 0
+Mandrill 20 0 20 0 20 0
+Monorch 19 1 20 0 18 2
+Parrots 18 2 20 0 18 2
+Peppers 20 0 20 0 20 0
+Pirate 20 0 20 0 18 2
+Sials 19 1 19 1 19 1
+Tulips 19 1 20 0 20 0
+Zelda 19 1 20 0 19 1
+Zoneplate 18 2 19 1 20 0
+Lena 18 2 18 2 19 1
+House 19 1 19 1 20 0
+Jetplane 20 0 20 0 19 1
+Livingroom 19 1 19 1 18 2
+Lighthouse 19 1 20 0 19 1
+Total 385 15 390 10 385 15
+Acceptance (%) 96.25 97.5 96.25
+
+131
+With a scale decomposition of s and level of directional
+decomposition l , the FMDFB subband coefficients (cid:549)(l,s)are represented as in
+Equation (6.1) where (cid:534) is the FMDFB subband.
+(cid:173) l
+{(cid:74) }, i (cid:32)1,2,...2 , for s (cid:32)1
+(cid:167)l,s(cid:183) (cid:176) i
+(cid:168) (cid:184) (cid:176)
+(cid:92)(cid:169) (cid:185) (cid:32)(cid:174) (6.1)
+(cid:176) {(cid:74) }, i (cid:32)1,2,...2 l , j (cid:32)1,2,...,2 s for s (cid:122) 1
+(cid:176) ij
+(cid:175)
+The standard Gaussian (normal) distribution of a random function
+ g follows the probability density function expressed by Equation (6.2) with
+mean (cid:541) = 0 and variance (cid:305) = 1.
+f(cid:11)g,(cid:80),(cid:86) (cid:12) (cid:32) 1 e (cid:16) g 2 2 (6.2)
+2(cid:51)
+(cid:93)(.)
+Then, the probability density function of the FMDFB
+(cid:74)
+coefficients is modeled as in Equation (6.3). Here, ijare the coefficients of
+FMDFB subband, (cid:541) is the non zero mean, and (cid:305) is the standard deviation of
+(cid:534) (cid:534)
+the FMDFB subband under consideration.
+((cid:74) (cid:16)(cid:80))2
+(cid:11) (cid:12) 1 (cid:16) ij (cid:74)
+(cid:93)(cid:74) ,(cid:80),(cid:86) (cid:32) e 2(cid:86) (cid:74) 2
+ij (cid:74)
+(cid:74) (cid:86) 2(cid:51)
+(cid:74) (6.3)
+6.4 CONCLUSION
+This chapter discussed the design of filter components of FMDFB,
+separately dealt with the scale and directional filter design, and analysed the
+perfect reconstruction of the FMDFB with different filter combinations.
+Furthermore, the FMDFB subbands are modeled based on the statistical
+
+132
+analysis of FMDFB subbands. From the chi-square goodness-of-fit test, it is
+observed and concluded that the FMDFB coefficients follow the standard
+Gaussian (normal) distribution with mean (cid:541) and standard deviation (cid:305)
+(cid:534) (cid:534)
+calculated from the respective subbands.

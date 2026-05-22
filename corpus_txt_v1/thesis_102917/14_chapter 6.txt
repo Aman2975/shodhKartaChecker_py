@@ -1,0 +1,374 @@
+Recognition
+
+RECOGNITION
+
+"'No assertion is ever known with certainty...
+but that does not stop us making assertions."
+
+Recognition is the process that assigns a label to a character based on the information
+provided by its descriptors. Interpretation involves assigning meaning to an ensemble
+
+of recognized characters.
+
+Once a feature selection procedure finds a proper representation, a classifier can be
+designed using a number of possible approaches. In practice, the choice of a classifier
+is difficult problem and it is often based on which classifier(s) happen to be available,
+or best known, to the user. In many classification problems, the classifier is expected
+to have some desired invariant properties. An example is the shift invariance of the
+character [1], a change in a character s location should not affect its classification. If
+the preprocessing or the representation scheme does not normalize the input character
+
+image for this invariance, then the same character may be represented at multiple
+
+93
+
+Recognition
+
+positions in the feature space. These positions define a one-dimensional subspace. As
+more invariants are considered, the dimensionality of this subspace correspondingly
+increases. A structural representation has constituent strokes of a character and the
+relationship between them. Theoretically, the representation should remain invariant
+over a large number of fonts, sizes and writing styles. But in practice, a character has
+many representations due to the presence of noise and variations in the shape of the
+character. We have used structural properties of the script to guide the description
+
+generation process.
+
+There are three different approaches to designing a classifier: (i) Concept of
+similarity, (ii) Probabilistic approach, and (iii) Geometric approach. Some of the
+classifiers are described in this chapter. We have adopted the probabilistic approach
+based Gaussian distribution function, which produced the better recognition rate than
+
+similarity approach. Following are some classification techniques we have tested.
+
+6.1 Minimum Distance Classifier
+
+Recognition techniques based on matching represent each class by a prototype pattern
+vector [2]. An unknown pattern is assigned to the class to which it is close in terms of
+a predefined metric. The simplest approach is the minimum distance classifier, which
+as its name implies, computers the Euclidean distance between the unknown and each
+
+of the prototype vectors. It chooses the smallest distance to make a decision.
+
+Suppose that we define the prototype of each pattern class to be the mean vector of
+
+the pattern of that class:
+mas j j=l, 2, ....W (a)
+Jj xE@
+
+Where Ny is the number of pattern vectors from class @, and the summation is taken
+over these vectors. W is number of pattern classes. One way to determine the class
+
+membership of an unknown pattern vector X is to assign it to the class of its
+
+94
+
+Recognition
+
+prototype, as noted previously. Using the Euclidean distance to determine closeness
+
+reduces the problem to computing the distance measures:
+
+D(X)=|X-m,| =1,2,..,W (2)
+Where, |lal|=(a"a)'? is the Euclidean norm. We then assign X to class @, if Di(x) is
+the smallest distance. That is, the smallest distance implies the best match in this
+
+formulation. It is not difficult to show that selecting smallest distance is equivalent to
+
+evaluating the functions
+1
+T T
+d(X)= X" my mn jm, jel, 2, ....W @)
+
+and assigning X to class w; if dj\(X) yields the largest numerical value. This
+formulation agrees with the concept of a decision function. The decision boundary
+
+between classes ; and , for a minimum distance classifier is
+
+dy(X)=d(X)-d/(X)
+=X" (mmm) (mF (mm) =0 4)
+
+In practice, the minimum distance classifier works well when the distance between
+means is large compared to the spread or randomness of each class with respect to its
+mean. An attempt has been made to use another matching classifiers like, K-nearest
+neighbor Classifier, Mahalanobis distance, Manhattan (city block) distance metric [3].
+But as far as invariants moment features are concerned, the distance between means is
+so small. Therefore, we had to calculate standard deviation as another feature for
+
+Gaussian distribution function.
+6.2 Fuzzy Membership Functions
+
+A membership function (MF) is a curve that defines how each point in the input space
+
+is mapped to a membership value (or degree of membership) between 0 and 1. The
+
+95
+
+Recognition
+
+input space is sometimes referred to as the universe of discourse, a fancy name fora
+
+simple concept.
+
+The only condition a membership function must really satisfy is that it must vary
+between 0 and 1. The function itself can be an arbitrary curve whose shape we can
+
+define as a function that suits us from the point of view of classification of data
+
+A fuzzy set is an extension of a classical set. If X is the universe of discourse and its
+
+elements are denoted by x, then a fuzzy set A in X is defined as a set of ordered pairs.
+A= {x, Hal) | xX}
+
+tta(x) is called the membership function (or MF) of x in A. The membership function
+
+maps each element of X to a membership value between 0 and 1.
+
+The Fuzzy Logic has 11 built-in membership function types [4]. These 11 functions
+are, in turn, built from several basic functions: piecewise linear functions, the
+Gaussian distribution function, the sigmoid curve, and quadratic and cubic
+
+polynomial curves. We applied some of them on our feature database.
+6.2.1 Bell - Shaped Membarship Function
+
+The generalized bell membership function is specified by three parameters {a, b, c}
+
+1
+
+bell (x:,a,b,c) = (5)
+
+Where the parameter b is usually positive. This membership function is a direct
+generalization of the Cauchy distribution used in probability theory. A desired bell-
+shaped membership function can be obtained by a proper selection of the parameters
+a, b, and c. Specifically, we can adjust and a to vary the center and width of the
+function and then use b to control the slopes at the crossover points. Figure 6.1
+
+illustrates an example of a bell-shaped membership function.
+
+96
+
+Recognition
+
+o 2 * & ' [J
+Figure 6.1 Bell shaped membership function
+
+6.2.2 Sigmoidal Membership Function
+The Sigmoidal membeship function is specified by two parameters {a, c}
+
+1
+
+Ta(a-e) (6)
+
+sigm(x:a,c) = lie
+
+As parameter increases, the transition from 0 to 1 becomes sharper. The function thus
+approximates the step function as approaches positive infinity. Finally, u(c)=0.5 for
+all sigmoidal membership functions, indicating the break-even point of the definition
+where transition from membership to nonmembership occurs. Figure 6.2 shows an
+
+example of sigmoidal membership function
+
+H
+175
+a}
+125)
+
+q
+ 2 . 8 10
+Figure 6.2. Sigmoidal Membership Function
+
+6.2.3 Gaussian Membership Function
+
+A Gaussian Membeship Function is specified by two parameters {m, o } as follows:
+
+gaussian (x: m,o) = ext - ow) (7)
+o
+
+97
+
+Recognition
+
+Where m and o denotes the center and width of the function, respectively. We can
+control the shape of the function by adjusting the parametero. A small o will
+generate a thin membership function, while a big owill lead to a flat 
+membership function. Figure 6.3 illustrate an example of Gaussian membership
+
+function define by guassian (x; 50,20)
+
+o 2 4 3 3 0
+
+Figure 6.3 Gaussian membership function
+All the above fuzzy membership functions are tested for classification, there
+compared results are shown in chapter 7. We found better results with Gaussian
+membership function for our features. Then a Radial Basis function has been tested.
+Later results of Gaussian membership function are compared with Gaussian
+distribution function, there were minor differences between fuzzy and distribution
+
+functions. So we have adopted Gaussian distribution function for classification.
+6.3 Neurofuzzy Function Approximation
+
+Consider a standard rule base for fuzzy proportional controller with the error as
+input and a control signal u with singleton membership function as the output [4]. The
+network can be described as a feedforward network with an input layer, a single
+hidden layer, and an output layer consisting of a single unit. The network performs a
+nonlinear mapping from the input layer to the hidden layer, followed by a linear
+mapping from the hidden layer to the output layer. Exactly such a topology occurs in
+radial basis function networks; the hidden units provide a basis for the input patterns
+
+and their functions radially surrounded a particular data point.
+
+98
+
+Recognition
+
+Radial basis function networks are used for curve-fitting in a multi-dimensional
+space. This is also called function approximation, and learning is equivalent to
+finding a function that best fits the training data. In its strict sense the function is
+constrained to pass through all the training data points. The radial basis functions
+
+technique consists of choosing a function F,
+
+F(u)=W" f(u ul) (8)
+f Qu - u,|)
+F (fe UK i)
+
+Here u R is a vector of inputs, Uy, KR (k = 1, 2, ..., K) are vectors of training
+data, w 8 is the vector of weights, f(|u-1,|) is a set of (nonlinear) radial basis
+functions, and || is a norm, usually the Euclidean. The known data points u, are
+
+taken to be the centers of the radial basis functions. The activation level of a function
+
+f(u, ug) is maximum when the input u is at the center u, of the function.
+6.4 Our Approach: Gaussian Distribution Function
+
+The promising rate of recognition is depends on previous stages of the system ie.
+
+preprocessing, segmentation, clustering and proper features.
+
+The extracted features are used to recognize Marathi handwritten/typed base
+characters and numerals. Therefore, a database is required to extract the features,
+which form a template (Trained Database). The recognition system is designed so as
+to optimize the statistical features in the Gaussian Distribution Function, in order to
+enhance the recognition rate. The reference numeral data set is obtained from training
+samples. The mean and standard deviation are computed for each type of features.
+The unknown character /numeral features are matched with all reference numeral
+features available in the template and found the maximum membership value (0-1).
+
+The template consists of means Mi and oi for each feature are computed as:
+
+99
+
+Recognition
+
+1
+Mean M; = Uh (10)
+
+1
+Standard-Deviation = Daun Mi ay
+
+Where Nj is the number of samples in i" class and $i 5) stands for the k" feature
+
+value of reference character in the i" class.
+
+The fundamental importance of the Gaussian distribution as model of quantitative
+phenomena in the natural and behavioral sciences is due to the central limit theorem
+A variety of psychological test scores and physical phenomena like photon counts can
+be well approximated by a Gaussian distribution. While the mechanisms underlying
+these phenomena are often unknown, the use of the Gaussian model can be
+theoretically justified if one assumes many small (independent) effects contribute to
+each observation in an additive fashion. The Gaussian distribution maximizes
+information entropy among all distributions with known mean and standard deviation,
+which makes it the natural choice of underlying distribution for data summarized in
+terms of sample mean and standard deviation. The gaussian distribution is the most
+widely used family of distributions in statistics and many statistical tests are based on
+the assumption of normality. Gaussian distribution is completely defined by its mean
+
+and standard deviation. Figure 6.4 shows plot of a Guassian distribution.
+
+=4 -t t 
+Figure 6.4 plot of a Guassian distribution
+
+A distribution is said to be normalized if the total area its curve (i.e. integral over all
+real numbers) is equal to one. All Gassian distributions are both normalized and
+
+continuous. Therfore weighted finite sums of Guassian distribution are also
+
+100
+
+Recognition
+
+normalized and continuous, provided the sum to one. Continuity is required to
+
+perform integration over all real numbers upon them.
+
+For an unknown input numeral X, the corresponding features are extracted. The
+
+Gaussian distribution Function is used to get the maximum value as follows:
+
+2no*
+
+Where x; is the i" feature of the unknown character.
+
+Let Mj(r), o7() belongs to the r"" reference character which is any character class in
+
+1 5
+the group. As is a constant, we then calculate the average value as
+V2207
+fir) =exp| 2
+~ 2 (13)
+20;
+
+Where, x r if f(r) is the maximum for r. An array is formed of the corresponding
+classes. The resultant array is then normalized in order to enhance the success rate by
+
+the following expressions.
+
+1 N
+d(t)= )> d, (14)
+N 1
+Where N is the number of classes in the group, dj is i feature of class d.
+ization NOM a = *100
+Normalization -3(4, | (15)
+
+Where, C is number of features in the corresponding class.
+
+The resultant array of values calculated by gaussian function has a need of
+normalization due to possible variations in the range of 0 to 1. Some values were
+disturbed because of some destructive features. Therefore, we calculate dj(t) as
+average sum of each feature of all classes of group. We have minimum 63 features (7
+338452
+101
+
+Recognition
+
+original MIs, 28 feature setl, and 28 feature set 2) of each class. The each value
+computed by gaussian function was normalized by equation (15). As a result, the
+resultant value set has been reduced to minimum variations and was favorable
+towards the corresponding class. Due to normalization, we could achieve the success
+
+rate 96% in case of Printed and 92% in case of Handwritten Marathi Numerals.
+
+102
+
+Recognition
+
+ACCOM
+
+References
+
+1. A. K. Jain, R. P. W. Duin, J. Mao, Statistical Pattern Recognition: A
+Review , IEEE Trans. on Pattern Analysis and Machine Intelligence, Vol. 22,
+No.1, pp.4-37, Jan. 2000.
+
+2. R. C. Gonzalez, R. E. Woods, Digital Image Processing , Pearson
+Education, 2002.
+
+3. Manesh Kokare, B.N. Chatterji and P.K. Biswas, M -Band Wavelet based
+Texture Features for Content Based Image Retrieval , Proceedings of the
+Third Indian Conference on Computer Vision, Graphics & Image Processing
+ICVGIP 2002, Ahmadabad, India, December 16-18, 2002.
+
+4. J. Yen, R. Langari, Fuzzy Logic, Intelligence, Control, and Information ,
+Pearson Education, 2003.
+
+103

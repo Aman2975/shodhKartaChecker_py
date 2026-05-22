@@ -1,0 +1,502 @@
+13
+CHAPTER 2
+AN IMPROVED LOW COMPLEX SUM-PRODUCT
+DECODING ALGORITHM FOR LDPC CODES
+2.1 INTRODUCTION
+Error correcting codes (ECC) are used in nearly all forms of
+electronic communication and storage systems to facilitate error free
+transmission of data within a specified bandwidth. Low density parity check
+(LDPC) codes (Gallager 1962) are one of the very few next generation error
+correcting codes that allow transmission of data at rates close to Shannon's
+limit (Chung et al 2001). Since their rediscovery (MacKay & Neal 1997)
+LDPC codes with their simple decoding procedure can correct the channel
+errors at relatively lower signal-to-noise ratio (SNR) with feasible complexity.
+Due to their superior error correcting capability and inherent parallelism for
+hardware implementation LDPC codes has been preferred for advanced
+wireless communication standards such as DVB-S2 (Morello & Mignone
+2006), Wi-MAX IEEE (802.16) (IEEE Std 802.16-2009) and WLAN IEEE
+(802.11n) (IEEE Draft STANDARD 2007).
+Among various LDPC decoding algorithms the conventional Sum-
+Product algorithm (SPA) (Fossorier et al 1999) based on the concept of
+iterative message passing (Richardson & Urbanke 2001) achieves the best
+decoding performance. Although the SP algorithm achieves the best bit error
+rate (BER) performance, the check node process requires a lot of logarithmic
+and multiplicative computations to exchange log-likelihood (LLR)
+
+14
+information between the nodes. This in turn leads to very high computational
+complexity and thus making it unsuitable for hardware implementations.
+Simplified Sum-Product algorithm (SSPA) (Jae Hee Han & Myung Hoon
+Sunwoo 2008) and Modified Sum-Product algorithm (MSPA) (Papaharalabos
+et al 2007) was proposed with an objective to eliminate the high
+computational complexity of the conventional SPA. These algorithms focus
+on modifying and simplifying the non-linear functions by dividing it into
+approximated quantization regions. These methodologies however slightly
+reduces the computational complexity at the expense of performance
+degradations. A Simple hard decision based low complexity decoding
+algorithm for LDPC codes (Chandrasetty & Aziz 2011) was proposed with a
+view to reduce the implementation complexity of the conventional SPA.
+Recently, Fast Fourier transform based Sum-Product algorithm for decoding
+LDPC lattices (Lida Safarnejad & Mohammad-Reza Sadeghi 2012) and
+Abelian groups (Goupil et al 2007) was proposed to reduce the computational
+complexity of SPA. However, the main drawback of utilizing the
+conventional FFT (Sorensen et al 1986) is that it increases the computation
+time required to process the large data sets of information. Furthermore, the
+conventional FFT is not widely preferred for processing of large data sets
+over the channel with a larger bandwidth.
+In this chapter, an improved low complex Sum-Product decoding
+algorithm for LDPC decoding is proposed. The objective of this proposed
+algorithm is to minimize the computational complexity in the check node
+process without degrading the decoding performance. In order to achieve this
+the following modifications carried out in the check node and variable node
+process : (i) A Fast Fourier Transform (FFT ) with time shift (Longtao et al
+h
+2011, Johnson & Frigo 2007) is incorporated in the check node process to
+reduce the multiple non-linear operations and (ii) An optimized integer weight
+constant is incorporated in the variable node process to improve the decoding
+
+15
+performance. The performance of the proposed algorithm is validated with
+Wi-MAX IEEE (802.16) and WLAN IEEE (802.11n) standard LDPC codes
+and its performance is compared with SPA and its variants.
+2.2 RELATED WORKS
+2.2.1 Sum-Product Algorithm
+The conventional Sum-Product algorithm (SPA) (Fossorier et al
+1999) is an iterative message passing algorithm which utilizes high precision
+LLR messages as an input for the decoding process (Richardson & Urbanke
+2001). The decoding operation of the SPA is carried out in two phases of
+message passing between the edges of check nodes and variable nodes in a
+tanner graph. Due to the utilization of a soft decision based message passing
+process the iterative decoding process of SPA solely relies on the updated
+information between the two nodes.
+Let q be the message passed from variable node (bit node) to
+nm
+check node (VTC), and r represent the message passed from check node to
+mn
+variable node (CTV). For the conventional SPA, VTC message can be split
+into its sign and magnitude
+q = , =sign(q ) and = q (2.1)
+nm nm nm nm nm nm nm
+In the beginning of the decoding process (at iteration 0) nth VTC message
+2y
+q(0) = i is initially assigned to the logarithmic-likelihood ratio information
+nm 2
+(LLR). Where y denotes the received input vector and denotes variance of
+i
+the binary-input Additive White Gaussian Noise (AWGN) channel. The
+intrinsic information obtained from channel is passed over to check nodes
+from variable nodes to begin the decoding process.
+
+16
+The CTV information update at check node unit (CNU) can be computed as
+2| y |
+r =2{ sign(y )} tanh 1{ tanh( i )} (2.2)
+mn i 2
+i N(m)\n i N(m)\n
+where N(m) denotes a set of bits participating in the mth check
+This updated message r is sent to the corresponding variable nodes for
+mn
+further processing.
+The VTC information update can be computed using the equation
+q =q(0) + r (2.3)
+nm nm mn
+m M(n)\m',m' m
+where M(n) denotes a set of checks participating in the nth bit.
+q =q(0) + r (2.4)
+n nm mn
+m M(n)
+The decoding process is continued until parity check conditions are
+satisfied by the estimated codewords or until maximum iterations are reached.
+When compared with the other soft decision based LDPC decoding
+algorithms, the SPA achieves best BER performance. However, the very high
+computational complexity issue of SPA makes it unsuitable for efficient
+hardware implementation.
+2.2.2 Modified Sum-Product Algorithm
+To overcome the computational complexity of the conventional SP
+algorithm, the modified Sum-Product algorithm (MSPA) was proposed
+(Papaharalabos et al 2007). The MSPA focuses on modifying the hyperbolic
+tangent (tanh) and inverse hyperbolic tangent (tanh-1) functions to reduce the
+
+17
+computation complexity. This process is carried out by dividing the tanh and
+tanh-1 into seven regions and representing it by eight quantization values (Yu-
+Cheng He et al 2002) respectively.
+The MSPA utilizes multiplication and division operations in the
+check node update process to update the soft LLR information. Compared to
+SPA the computational complexity of the MSPA is significantly reduced by
+utilizing the quantization values (Papaharalabos et al 2007) with modified
+hyperbolic tangent (tanh) function and its inverse (tanh-1). The expression for
+the modified hyperbolic tangent (tanh) function and inverse hyperbolic
+tangent (tanh-1) function is given as
+tanh (x)={tanh(x),if x < x ; sign(x)tanh(x ),if x x } (2.5)
+modified 0 0 0
+tanh( 1) (x)={tanh( 1)(x),if x < x ; sign(x)tanh( 1)(x ),if x x } (2.6)
+modified 0 0 0
+However, the MSPA suffers from severe Bit Error Rate (BER)
+performance degradation of 0.25 dB compared to SPA due to the
+approximation errors caused by quantization schemes. In addition to the
+performance degradation, the approximation error increases the total number
+of decoding iterations required to correct the channel errors at relatively low
+signal-to-noise ratio.
+2.2.3 Simplified Sum-Product Algorithm
+The Simplified Sum Product algorithm (SSPA) (Jae Hee Han &
+Myung Hoon Sunwoo 2008) rectifies the drawbacks of MSPA (Papaharalabos
+et al 2007). The SSPA reduces the computational complexity of the check
+node process by removing the additional shifting operations required for
+updating check node information. In addition, the SSPA replaces
+multiplication and division operations by addition and subtraction operation
+
+18
+with additional incorporation of logarithmic and exponential functions. These
+arithmetic functions are then concurrently computed along with the
+hyperbolic tangent functions (tanh(x) and tanh-1(x)) in quantization table. Due
+to these modifications the negative part of quantization table can be
+eliminated compared to MSPA. The check node process of the SSP algorithm
+is given as
+2 y
+r = sign(y ) exp(tanh 1{ ln(tanh( i )}) (2.7)
+mn i 2
+i N(m)\n i N(m)\n
+The variable node process of the SSPA is similar to that of
+conventional SPA. By replacing both multiplication and division by addition
+and subtraction operations, SSP algorithm outperforms MSPA in terms of its
+low computational complexity. Moreover, the SSPA by utilizing only the
+positive part of quantization table achieves BER performance closest to SPA
+and outperforms MSPA by 0.8 dB (Jae Hee Han & Myung Hoon Sunwoo
+2008).
+2.3 AN IMPROVED LOW COMPLEX SPA DECODING
+ALGORITHM
+Although the computational complexity of SSPA is better than
+MSPA and conventional SPA, the decoding performance is still average when
+compared to a conventional SPA. The quantization levels used in logarithmic
+likelihood-ratio (LLR) values significantly impacts the decoding performance.
+Recently proposed FFT based SPA algorithm for decoding LDPC lattice (FFT
+SPA) (Lida Safarnejad & Mohammad-Reza Sadeghi 2012) was proven to
+achieve good decoding performance with reduced computational complexity
+for the elements in the lattice subgroup. However, for transmitting and
+processing of a large set of input sequence with a small number of non- zero
+elements over a channel with a larger bandwidth the conventional FFT
+
+19
+method is unsuitable. This is mainly due to the sparseness property of LDPC
+codes which requires larger execution time and additional memory resources
+to store the temporarily processed data. Therefore, in order to reduce the
+computational complexity issue without degrading the decoding performance,
+modifications have been done in both the check node and variable node
+process of the proposed algorithm. In the check node process of the proposed
+algorithm Fast Fourier Transform with time shift (FFT ) is utilized to reduce
+h
+the overall computational complexity issue. In the variable node process an
+optimized integer constant is used to improve the decoding performance of
+the proposed algorithm.
+For a (N, K) regular LDPC code both the variable node degree d
+
+and check node degree d is small compared to block length N and
+c
+information length K. Let C = (C , C ,....,C ) {GF(2)}N denote the
+0 1 N-1
+codeword C which is mapped into the bipolar sequence x = (x , x ,....,x )
+n 0 1 N-1
+before transmission, where x = (2C -1) with 0 n N 1 . Let
+n n
+y = (y , y ,....,y ) be the soft decision received at the receiver. For
+n 0 1 N-1
+0 n N 1, y
+n
+= x
+n
++ w
+n
+where w
+n
+is the Gaussian random variable with zero
+mean and variance 2 which is independent of x . Assuming that Additive
+n
+N
+White Gaussian Noise (AWGN) has power spectral density 0 for a code
+2
+E
+rate R we have 2 =(2R b) 1. Let the corresponding binary hard decision
+c c N
+0
+of the received sequence be Z =1 if q(k) <0 . Then S =(S ,S ,.....,S ) gives
+n n m 0 1 M 1
+the syndrome of hard decision sequence Z(0).
+2.3.1 Decoding Steps of the Proposed Algorithm
+The check node and variable node operations of the proposed
+algorithm are described as follows.
+
+20
+Initialization: Initial iteration number is set as k = 0 and the maximum
+number of decoding iterations is set to k . For 0 n N 1, let q(0)be the
+max nm
+LLR of the a priori probability of bit n. Then set
+2y
+q(0) = i (2.8)
+nm 2
+Step 1: Check node update: For 0 m M 1 and 0 n N 1 , for the
+message passed from check node to variable node
+r(k) =[r(k)(0),r(k)(1),.....,r(k)(u 1)] 1 can be computed as
+mn mn mn mn
+2| y |
+r(k) = sign(y ) F 1( F( i )) (2.9)
+mn i 2
+i N(m)\n i N(m)\n
+where F and F-1denote the discrete fourier transform and its inverse
+respectively. Similarly u denotes the alphabet size.
+2| y |
+r(k) = sign(y ) FFT 1( FFT ( i )) (2.10)
+mn i h h 2
+i N(m)\n i N(m)\n
+where FFT and FFT 1denote the fast fourier transform with time shift and
+h h
+its inverse.
+Step 2: Variable node update: For 0 m M 1 and 0 n N 1 the VTC
+q
+message can be computed as
+nm
+ 2| y | 
+q(k) =q' + ( sign(y )) FFT 1( FFT i ) (2.11)
+nm nm i h h 2 
+m M(n) i N(m)\n i N(m)\n
+where q' =q(0) + X (2.12)
+nm nm i
+
+21
+ M M +1 
+and X ={ +1 if m is 0 and if m is 1} (2.13)
+i 2 i 2 i
+where X is the optimized integer constant.
+i
+q =sign(q X ) (2.14)
+i nm i
+Therefore, the simplified variable node update equation is given as
+q(k) =q' + (1 2(S C ^ )) FFT 1( FFT 2| y i | ) (2.15)
+nm nm m n h h 2 
+m M(n) i N(m)\n
+^
+where C denotes the syndrome of the hard decision sequence and
+n
+N 1 ^
+
+S = h c (mod2), for m=1,2,.....,M (2.16)
+m m,n n
+n=0
+^
+where c denotes the hard decision of the received sequence.
+n
+ 2| y | 
+q(k) =q' + (1 2(S Z(k))) FFT 1( FFT i ) (2.17)
+n nm m n h h 2 
+m M(n) i N(m)
+Step 3: Decision: The hard decision Z(0) =(Z (0),Z(0),.....,Z (0)) is made such
+0 1 N 1
+that Z(k) =0 if q(k) 0, and Z =1 if q(k) <0. If Z(k) HT =0, Output Z(k) as
+n n n n n mn
+the decoded codeword and the decoding process is stopped, else the decoding
+process is started again from Step 1.
+Step 4: This process is repeated until maximum decoding iterations are
+reached or parity check conditions are satisfied by the estimated codewords,
+^
+i.e. c HT =0.
+
+22
+A unique difference between proposed algorithm and SPA is that
+the proposed algorithm does not require the complex hyperbolic tangent
+function during the check node update process. Instead of utilizing the
+hyperbolic tangent function, it is replaced by fast Fourier transform (FFT )
+h
+with time shift (Johnson & Frigo 2007, Longtao et al 2011) in the check node
+update process. The main difference between FFT and FFT (Sorensen et al
+h
+1986) is that in FFT the input data is shifted circularly before transmission. A
+h
+unique advantage of utilizing FFT function when compared to FFT function
+h
+and hyperbolic tangent function is that it requires less computation time to
+process large data sets of information.
+Moreover, the FFT function does not require additional memory
+h
+resources to store the temporarily processed data obtained during each
+iteration. However, the utilization of FFT function introduces more than
+h
+0.1dB performance degradation which is compensated by introducing an
+optimized integer constant during the variable node update process. This
+optimized integer constant value found through heuristic simulations are
+added to the LLR values to improve decoding performance of the proposed
+algorithm. Furthermore, in the decoding process of the proposed algorithm the
+original LLR values are required for initialization of the decoding process.
+The original LLR values are then updated during each step of decoding
+process and are subsequently utilized for the remainder of the decoding
+process.
+2.4 SIMULATION RESULTS AND DISCUSSIONS
+To illustrate the decoding performance of the proposed decoding
+algorithm (N, K) regular LDPC codes belonging to WLAN (IEEE 802.11n)
+standard (IEEE Draft STANDARD 2007) and Wi-MAX (IEEE802.16)
+standard (IEEE Std 802.16-2009) are considered. In this chapter, as an
+example (N, K)=(648, 324) and (1296, 864) regular LDPC code of WLAN
+
+23
+standard and (N, K)=(2304, 1152) of Wi-MAX standard is utilized for
+simulation. The MATLAB simulations were carried out assuming that the
+encoded information bits are binary phase shift keying (BPSK) modulated and
+transmitted over symmetric Additive White Gaussian Noise (AWGN)
+channel. The LDPC codes are specifically designed using the procedure as
+described by Xueqin Jiang et al 2012. Furthermore, for all simulation process
+of this work, the maximum decoding iterations are chosen to be 20 (Jae Hee
+Han & Myung Hoon Sunwoo 2008).
+2.4.1 Decoding Performance
+Figure 2.1 BER performance comparisons for a (648, 324) regular
+LDPC code
+Figure 2.1 shows the decoding performance of a (648, 324) regular
+LDPC code with a code rate of 1/2 belonging of WLAN standard. The
+simulation results show that the SPA and proposed decoding algorithm
+achieves better decoding performance with 20 decoding iterations compared
+with FFT-SPA, SSPA, and MSPA. At a BER of 10-4 the proposed algorithm
+
+24
+exhibits a coding gain improvement of 0.04 dB, 0.09 dB and 0.19 dB when
+compared with FFT-SPA, SSPA, and MSPA respectively. Similarly, at a BER
+of 10-4 the proposed algorithm exhibits performance degradation of 0.02 dB
+when compared to the SPA. However, the performance degradation suffered
+by the proposed algorithm is much lesser when compared to 0.06 dB, 0.11 dB
+and 0.21 dB performance degradation exhibited by FFT-SPA, SSPA, and
+MSPA respectively.
+Figure 2.2 BER performance comparisons for a (2304, 1152) regular
+LDPC code
+Figure 2.2 shows the decoding performance of a (2302, 1152)
+regular LDPC code with the code rate of 1/2 belonging to Wi-MAX standard.
+The simulation results show that the SPA and proposed algorithm exhibit
+better decoding performance with 20 decoding iterations compared with FFT-
+SPA, SSPA, and MSPA. At a BER of 10-5 the proposed algorithm exhibits a
+coding gain improvement of 0.06 dB, 0.25 dB and 0.27 dB when compared
+with FFT SPA, SSPA and MSPA respectively. Similarly, at a BER of 10-5 the
+proposed algorithm exhibits performance degradation of 0.04 dB when
+
+25
+compared to the SPA. However, the performance degradation suffered by the
+proposed algorithm is much lesser when compared to 0.1 dB, 0.29 dB and
+0.31 dB performance degradation exhibited by FFT-SPA, SSPA, and MSPA
+respectively.
+Figure 2.3 BER performance comparisons for a (1296, 864) regular
+LDPC code
+Figure 2.3 shows the decoding performance of a (1296, 864)
+regular LDPC code with a code rate of 2/3 belonging to WLAN standard. The
+simulation results show that the SPA and proposed decoding algorithm
+exhibit better decoding performance with 20 decoding iterations compared
+with FFT-SPA, SSPA, and MSPA. At a BER of 10-5 the proposed algorithm
+exhibits performance degradation of 0.04 dB when compared to the SPA.
+However, the performance degradation suffered by the proposed algorithm is
+much less when compared to 0.11 dB, 0.32 dB, and 0.5 dB performance
+degradation exhibited by FFT-SPA, SSPA, and MSPA respectively.
+
+26
+The overall decoding performance comparison of the proposed
+decoding algorithm with SPA, FFT SPA, MSPA and SSPA are shown in
+Table 2.1. From the comparisons it is evident that the proposed decoding
+algorithm can achieve decoding performance close to SPA by outperforming
+FFT SPA, MSPA and SSPA. The overall coding gain improvement achieved
+by the proposed algorithm when compared with FFT SPA, SSPA and MSPA
+is shown in Table 2.2. Moreover, from the comparisons it is evident that the
+proposed decoding algorithm achieves BER coding gain ranging from 0.04
+dB to 0.46 dB when compared with FFT SPA, MSPA and SSPA
+respectively.
+Table 2.1 Overall decoding performance comparisons of decoding
+algorithms
+Decoding Performance
+WLAN Standard Wi-MAX Standard
+Decoding
+(648,324) (1296, 864) (2304,1152)
+Algorithms
+SNR SNR
+BER BER SNR (dB) BER
+(dB) (dB)
+SPA 2.38 10-4 2.47 10-5 2.08 10-5
+Proposed algorithm 2.40 10-4 2.51 10-5 2.12 10-5
+FFT SPA 2.44 10-4 2.58 10-5 2.18 10-5
+SSPA 2.49 10-4 2.79 10-5 2.37 10-5
+MSPA 2.59 10-4 2.97 10-5 2.39 10-5
+
+27
+Table 2.2 Overall coding gain improvement comparisons of the
+proposed algorithm
+Coding gain improvement
+WLAN Standard Wi-MAX Standard
+Decoding
+(648,324) (1296, 864) (2304,1152)
+Algorithms
+SNR SNR
+BER BER SNR (dB) BER
+(dB) (dB)
+FFT SPA 0.04 10-4 0.10 10-5 0.06 10-5
+SSPA 0.09 10-4 0.28 10-5 0.25 10-5
+MSPA 0.19 10-4 0.46 10-5 0.27 10-5
+2.4.2 Computational Complexity Analysis
+The total number of arithmetic operations required at check node
+process determines the overall complexity of the decoding algorithm. The
+conventional SPA suffers from high computational complexity due to the
+utilization of the hyperbolic tangent function. Furthermore, the SPA requires
+large amounts of look-up-tables (LUTs) to store the large set of processed soft
+information which are obtained during the iterative message passing process.
+In the proposed algorithm, the hyperbolic tangent function is replaced by the
+FFT function with time shift (FFT ) without the requirement of reducing the
+h
+non-linear function to an approximated quantization table. The overall
+computation complexity comparison between the proposed algorithm, FFT
+SPA and the conventional SPA is shown in Table 2.3. The formulae for
+calculating the computational complexity of the conventional SPA, FFT SPA
+and the proposed algorithm is given as d [(4u2 +(d 2)u] ,
+c c
+d [2(4ulog (u) 6u+8)+(d 2)u] and d [(4ulog (u) 6u+8+(d 1)u] where
+c 2 c c 2 c
+d and u are the check node degree and alphabet size (Lida Safarnejad &
+c
+Mohammad-Reza Sadeghi 2012).
+
+28
+Table 2.3 Computational complexity comparison between various
+SPA decoding algorithms
+Total number of Total number of Total number of
+Alphabet arithmetic arithmetic arithmetic
+Size computations computations required computations
+u required for Sum for FFT based Sum required for
+Product Algorithm Product Algorithm Proposed Algorithm
+2 144 96 84
+4 480 288 216
+8 1728 864 576
+From Table 2.3 it can be observed that the proposed algorithm
+when compared with FFT SPA requires fewer arithmetic operations in the
+decoding process when validated with SPA. Moreover, from Table 2.3 it is
+evident that the proposed algorithm achieves up to 67% and 42% reduction in
+the total number of arithmetic operations required for the decoding process
+when compared to SPA and FFT SPA respectively. Furthermore, from
+Table 2.3 it can be observed that as the alphabet size increases the
+computational complexity also increases gradually but still lower than that of
+the conventional SPA and FFT SPA. In addition to the computational
+complexity, the proposed decoding algorithm achieves better decoding
+performance compared with SSPA, FFT SPA and MSPA for (648, 324),
+(2304, 1152) and (1296, 864) regular LDPC codes.
+2.5 SUMMARY
+In this work, an improved low complex Sum-Product decoding
+algorithm for LDPC codes is presented. In the proposed decoding algorithm,
+the high computational complexity issue in the check node process is sorted
+out by utilizing FFT function. This modification in the check node update
+h
+
+29
+process significantly reduces the overall arithmetic computations required for
+updating, check-to-variable messages compared to SPA. However, the
+modification in the check node process degrades the BER performance more
+than 0.1 dB compared to SPA. Therefore, in order to improve the decoding
+performance of the proposed algorithm an optimized integer constant is
+employed in the variable node update process. In the variable node update
+process, the proposed algorithm completely utilizes the high precision LLR
+information using optimized weighted integer constant for improving the
+BER performance. The simulation results show that the proposed algorithm
+achieves overall coding gain improvement in the range of 0.04 dB 0.46 dB.
+Moreover, when compared with SPA the proposed decoding algorithm can
+reduce the total number of arithmetic operations required for the decoding
+process in the range of 42% 67% for an alphabet size u between 2 and 8.
+Therefore, the proposed algorithm with simple decoding process and good
+error correcting performance is most suited for long haul optical WLAN and
+Wi-MAX communication systems.

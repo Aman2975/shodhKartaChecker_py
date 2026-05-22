@@ -1,0 +1,330 @@
+106
+CHAPTER 3
+IMAGE DENOISING USING COMBINED EXTENDED
+BILATERAL FILTER AND NONSUBSAMPLED
+CONTOURLET TRANSFORM
+3.1 INTRODUCTION
+Bilateral filter is a non-linear filtering method which can be
+regarded as an extended version of the lowpass Gaussian filtering. In essence,
+it is a simple combination of a domain filter, similar to the Gaussian filter and
+a range filter which is a Gaussian function of local intensity differences. The
+major drawback of the existing bilateral filter is that the intensity distance of
+the range filter greatly depends on actual pixel values. It does not take into
+account any regional characteristics, which may in turn have been influenced
+by noise, and therefore potentially resulting in smoothed textured regions.
+In this image denoising scheme, a third weight is introduced into
+the existing bilateral filter to obtain an extended bilateral filter to improve the
+Gaussian noise reduction ability of the traditional bilateral filter. The third
+weight is calculated by analyzing the local image statistical measures such as
+mean, energy, standard deviation, variance and median. Among these various
+measures, it is found that mean is the best measure for Gaussian noise
+reduction. This extended bilateral filter provides larger weights to identical
+pixels and smaller weights to different pixels, which leads to better edge
+preservation. Then the new filter is extended on to the nonsubsampled
+contourlet transform domain. In NSCT domain, the high frequency bands are
+thresholded by local adaptive shrinkage, and the extended bilateral filter is
+
+107
+applied on the low frequency band. The performance is evaluated in terms of
+peak signal to noise ratio and visual quality on a set of bench mark images.
+The results are compared with some of the existing methods. It is proved that
+the proposed method outperforms the existing schemes in terms of the
+evaluation parameters and visual quality.
+3.2 THE PROPOSED IMAGE DENOISING METHOD USING
+COMBINED EXTENDED BILATERAL FILTER AND NON-
+SUBSAMPLED CONTOURLET TRANSFORM FOR
+GAUSSIAN NOISE REDUCTION
+The proposed image denoising work is realized by the following steps.
+1. Analysis and selection of local statistical parameter.
+2. Design of extended bilateral filter by modifying the bilateral
+filter by incorporating a third weight using the statistical
+parameter.
+3. Decomposition of noisy image using NSCT.
+4. Application of local adaptive shrinkage with soft thresholding
+on the high frequency bands of NSCT coefficients.
+5. Application of extended bilateral filter on the low frequency
+band of NSCT coefficients.
+6. Reconstruction using inverse NSCT.
+7. Calculation of PSNR to evaluate the denoising performance.
+The various statistical parameters used in image processing
+applications such as image enhancement, image restoration, image denoising
+and edge detection are energy, mean, median, variance, standard deviation,
+etc. First, a set of suitable parameters for the input noisy image is computed.
+These parameters should characterize the regional similarities of a pixel s
+
+108
+neighborhood so that two pixels belonging to the same region have a high
+similarity and vice versa. In this image denoising scheme, the extended
+bilateral filter is designed by incorporating these statistical measures
+individually, and the denoising performance is analyzed in terms of PSNR.
+This adaptive non-linear filtering results in feature (e.g., edge and texture)
+preserving images by giving larger weights to similar pixels and smaller
+weights to pixels that are different, thus similarities among pixels are not only
+defined by intensity of pixels but also by features associated with these pixels.
+Table 3.1 shows the results of extended bilateral filter using the different
+statistical measures.
+Among the various measures, it is found that the normalized mean
+is the best measure for the Gaussian noise reduction. Thus in this proposed
+work, along with the domain filter and range filter, a normalized mean filter is
+also used in the extended bilateral filter. The normalized mean filter used in
+the extended bilateral filter is defined in Equation (3.1).
+(cid:61485)(m (cid:61485)m )2 /2 2
+(3.1)
+Wm(s,t) (cid:61501) e i,j i(cid:61483)s,j(cid:61483)t m
+where m and m are the normalized mean values of the center pixel and
+i, j i+s,j+t
+the neighboring pixel, and is the controlling parameter of mean filter. The
+m
+extended bilateral filter replaces each pixel of noisy image by the new value
+using the three weighing functions given by Equation (3.2).
+M M
+(cid:61669) (cid:61669)W (s,t).W (s,t).Wm(s,t).g
+(cid:61481) G R i(cid:61483)s,j(cid:61483)t
+g (cid:61501) s(cid:61501)(cid:61485)Mt(cid:61501)(cid:61485)M (3.2)
+i,j M M
+(cid:61669) (cid:61669)W (s,t).W (s,t).Wm(s,t)
+G R
+s(cid:61501)(cid:61485)Mt(cid:61501)(cid:61485)M
+where W and W are calculated using Equations (2.2) and (2.3).
+G R
+
+109
+The extended bilateral filter is designed as discussed above and
+applied to Gaussian noise affected images. The parameters and are
+d r
+chosen as discussed in Chapter 2. The parameter is empirically analyzed as
+m
+the function of noise variance. It is varied to maximize the PSNR of the
+denoised image by running a sweep through the interval [0.1, 2.0] with a step
+of 0.1. From the analysis, it is found that the value of is sensitive to the
+m
+noise standard deviation and also it varies with the image. The approximate
+range for to get better noise reduction is [0.5 2.0].
+m,
+Noise in an image does not necessarily manifest itself as high
+frequency values. It may be present in low frequency regions too making it
+difficult to differentiate between actual pixel values and low frequency or
+coarse grain noise. In these circumstances, simple bilateral or extended
+bilateral filtering may not be extremely effective. One of the most recently
+proposed solutions is to use a multiresolution framework (Zang et al 2008) as
+multiresolution bilateral filtering. It is the combination of traditional bilateral
+filter and wavelet thresholding technique, in which a bilateral filter is applied
+on the approximation (low frequency) subbands at different resolutions and
+Bayes shrink (Chang et al 2000), is applied on the high frequency subbands of
+the wavelet decomposition. Since MBF scheme does not take into account
+local statistical or structural characteristics of the two noisy pixels, it also
+suffers from the constraint of bilateral filter as mentioned earlier. For
+instance, in image denoising via thresholding in the wavelet domain, the lack
+of shift-invariance causes pseudo-Gibb s phenomena around singularities.
+Thus another difficulty with the MBF is the occurrence of pseudo-Gibb s
+phenomena in the vicinity of discontinuities due to wavelet decomposition
+and Bayes shrink to denoise the high frequency bands.
+
+110
+Table 3.1Comparison of PSNR (dB) values of image denoising using
+Extended Bilateral Filter with different statistical parameters
+Extended BilateralFilter
+Noisy Bilateral
+Test Images Standard
+n Filter Energy Mean Median Variance
+Deviation
+10 28.13 33.80 34.17 34.22 33.92 33.71 33.39
+20 22.13 29.88 30.11 30.15 29.92 29.79 29.23
+Lena 30 18.69 27.57 27.64 27.66 27.45 27.32 25.96
+40 16.35 26.40 25.86 25.87 25.70 25.41 23.25
+50 14.61 24.48 24.51 24.82 24.40 23.64 21.12
+10 28.13 31.42 31.59 31.61 31.52 31.41 31.26
+20 22.17 27.12 27.24 27.25 27.20 27.09 26.85
+Barbara 30 18.76 25.02 25.11 25.15 25.05 24.93 24.30
+40 16.41 23.70 23.72 23.77 23.63 23.41 22.20
+50 14.69 22.70 22.72 22.77 22.62 22.17 20.45
+10 28.17 33.17 33.36 38.38 33.22 32.99 32.54
+20 22.22 30.05 29.18 29.27 29.12 28.89 28.59
+Peppers 30 18.65 27.52 26.46 26.67 26.47 25.19 25.38
+40 16.45 27.63 24.64 24.65 24.65 24.30 23.36
+50 14.72 24.33 23.26 23.27 23.26 22.74 21.36
+10 28.12 33.70 34.00 34.18 34.00 33.75 33.72
+20 22.13 29.64 29.78 29.82 29.80 29.51 29.25
+House 30 18.66 27.15 27.23 27.28. 27.26 26.99 26.33
+40 16.33 25.46 25.55 25.59 25.57 25.28 23.93
+50 14.61 24.22 24.25 24.26 24.19 23.64 21.27
+10 28.13 32.66 32.90 32.94 32.93 32.45 32.86
+20 22.17 28.76 29.89 28.94 28.89 28.65 28.35
+Boat 30 18.75 26.55 26.58 26.66 26.61 26..33 25.54
+40 16.41 25.01 25.02 25.08 25.06 24.67 23.91
+50 14.69 23.84 23.82 23.86 23.83 23.36 22.15
+10 28.13 32.38 32.58 32.61 32.54 32.39 32.17
+20 22.17 28.95 29.05 29.06 28.99 28.99 28.94
+Goldhill 30 18.75 26.93 26.96 26.98 26.88 26.86 25.78
+40 16.41 25.94 25.45 25.47 25.39 25.25 23.93
+50 14.68 24.25 24.23 25.45 24.16 23.78 22.39
+
+111
+The disadvantage of image denoising in wavelet domain is that the
+random noise generates true edge like wavelet coefficients. But this
+shortcoming is reduced in the contourlet domain. Thus more efficient noise
+removal is achieved than by wavelet transform even by simple thresholding.
+However, contourlet transform is also a shift variant transform and image
+denoising by means of the same introduces many visual artifacts because of
+the Gibbs-like phenomena around singularities. The lack of shift invariance of
+contourlet transform has been remedied by NSCT. It is obtained using the non
+subsampled pyramidal directional filter bank. Figure 3.1 shows the block
+diagram of the proposed image denoising scheme.
+Denoised
+Noisy Lowpass Extended Bilateral
+Image
+Image subband Filter (cid:61481)
+x
+y i, j
+i,j
+NSCT Inverse NSCT
+LocalAdaptive
+Bandpass
+Shrinkage
+subbands
+Figure 3.1 Block diagram of the combined Extended Bilateral Filter
+and Nonsubsampled Contourlet Transform-based image
+denoising scheme
+The noisy image decomposition, threshold calculation using local
+adaptive shrinkage and application of threshold value to bandpass subbands
+are carried out as described in Chapter 2 (Section 2.7). Then the extended
+bilateral filter is applied on to the low frequency band of the NSCT
+coefficients.
+3.3 RESULTS
+To evaluate the noise removing capability of the proposed image
+denoising scheme quantitatively and visually, certain experiments are
+
+112
+conducted. To perform the quantitative comparison, noisy images are
+simulated by adding white Gaussian noise with various standard deviations to
+the standard gray scale test images such as Lena, Barbara, Peppers, House,
+Boat and Goldhill. Denoising is performed on the test images using some of
+the existing image denoising methods for the purpose of performance
+comparison.
+The first method used for comparison is Bilateral Filter (BF)
+(Tomasi & Manduchi 1998). According to the analysis of Zang et al (2008),
+image denoising using bilateral filter is achieved by choosing the geometric
+spread as 1.8 and photometric spread as 2 and the window size as
+d r n
+11 11. The second method is non-local means filter, in which the search and
+similarity window sizes are selected as 3 3 and 5 5 for implementation. The
+third method used for comparison is wavelet transform technique (WT)
+(Chang et al 2000). Using wavelets, one-level decomposition is performed on
+the noisy image using DB4 wavelet analysis filter. Bayesian threshold value is
+calculated as in Chapter 2 (Section 2.7). The combination of Bayes shrink and
+soft thresholding is applied to the LH, HL and HH bands of decomposed
+coefficients. Noise variance for Bayes shrink is calculated using robust
+median estimator.
+Then the comparison is made using Contourlet Transform (CT) (Do
+& Vetterli 2004) technique. Using contourlet transform, three levels of
+pyramidal decomposition using 9-7 filter and two-directional
+decompositions using pkva (Phoong et al 1995) filter at each pyramidal
+level (from coarse to fine) is employed. Contourlet thresholding is performed
+similar to wavelets, since contourlet coefficients can also be modeled as
+Gaussian distribution. Then the results are compared with the image denoised
+using NSCT (Cunha et al 2006). Using NSCT, the same levels of
+decompositions as contourlets are employed. The threshold value of NSCT is
+
+113
+calculated using local adaptive shrinkage as described in Chapter 2 (Section
+2.7). The next method used for comparison is MBF (Zang et al 2008). In this
+method, bilateral filter is applied on the approximation band, and Bayes
+Shrink with soft thresholding is applied on the detail subbands. The
+parameters for the implementation of MBF are chosen as mentioned above.
+Finally, the results are compared with Multiresolution Multilateral
+(MRML) filtering by extending the multilateral filter into the wavelet domain
+(Rajpoot & Butt 2012). In this method, bilateral filter is modified as
+multilateral filter by using the local statistic such as energy, and this
+multilateral filter is applied on the low frequency band of wavelet
+decomposition. The detail subbands are thresholded with Bayes Shrink. The
+value of of multilateral filter is selected based on the analysis to provide
+f
+better PSNR. To evaluate the denoising performance, PSNR is calculated
+using the noisy and noise-free image as in Equation (2.21). Table 3.2 shows
+the PSNR values for the images corrupted by Gaussian noise with noise
+standard deviation ( ) varying from 10-50. The bolded values show the
+n
+maximum PSNR values. Among the existing methods, NLM technique
+provides better image denoising. But the major limitation of NLM method is
+the very high computational complexity.
+From Table 3.2 it is evident that the combination of Extended
+Bilateral Filter (EBF) and NSCT outperforms all the existing methods in
+terms of PSNR. Figure 3.2 shows the denoising results of Peppers using
+various methods. Figure 3.3 illustrates the Graphical representation of the
+same. From Figure 3.2 it is observed that the proposed method provides better
+results in terms of visual quality and edge preservation. It is proved that the
+proposed filtering algorithm eliminates the coarse-grain noise along with the
+faithful reconstruction of anisotropic features, particularly in the presence of
+high levels of noise.
+
+114
+(a) (b) PSNR= 22.22dB
+(c) PSNR= 30.05dB (d) PSNR= 31.71dB (e) PSNR=27.21dB
+(f) PSNR=28.68dB (g) PSNR= 30.99dB (h) PSNR=30.42dB
+(i) PSNR=28.60dB (j) PSNR=29.27dB (k) PSNR= 31.73dB
+Figure 3.2 Comparison of denoised results using combined Extended
+Bilateral Filter and Nonsubsampled Contourlet Transform
+method for the test image Peppers with the existing methods
+(a) Original Peppers image; (b) Noisy image ( = 20);
+n
+(c) BF; (d) NLM; (e) WT; (f) CT; (g) NSCT; (h) MBF;
+(i) MRML; (j) EBF; (k) EBF-NSCT.
+
+115
+Table 3.2Comparison of PSNR (dB) values image denoising using
+combined Extended Bilateral Filter and Nonsubsampled
+Contourlet Transform method with the existing methods
+Proposed
+Existing Methods
+Test Methods
+ Noisy
+Images n EBF-
+BF NLM WT CT NSCT MBF MRML EBF
+NSCT
+Lena 10 28.13 33.80 35.18 32.55 33.15 35.60 34.15 34.15 34.22 35.80
+20 22.13 29.88 31.94 27.46 29.45 31.61 30.92 30.99 30.15 31.76
+30 18.69 27.57 29.72 24.36 26.19 28.97 29.14 29.15 27.66 29.43
+40 16.35 26.40 28.09 22.15 25.73 26.78 27.79 27.84 25.87 27.99
+50 14.61 24.48 26.80 20.43 24.54 25.79 26.62 26.70 24.82 26.90
+Barbara 10 28.13 31.42 33.29 30.87 31.18 33.57 31.01 31.00 31.61 33.68
+20 22.17 27.12 29.92 25.83 26.90 29.70 27.36 27.36 27.25 29.27
+30 18.76 25.02 27.55 23.12 24.44 27.26 25.28 25.47 25.15 27.62
+40 16.41 23.70 25.62 21.17 22.66 25.41 24.17 24.17 23.77 25.87
+50 14.69 22.70 24.28 19.68 21.92 23.88 23.19 23.16 22.77 24.48
+Peppers 10 28.17 33.17 34.46 31.53 32.12 34.27 33.06 32.12 38.38 34.29
+20 22.22 30.05 31.71 27.21 28.68 30.99 30.42 28.60 29.27 31.73
+30 18.65 27.52 29.56 24.28 26.80 29.10 28.80 26.78 26.67 29.58
+40 16.45 27.63 27.78 22.09 25.38 28.64 27.38 25.36 24.65 28.75
+50 14.72 24.33 26.16 20.43 24.18 26.91 26.18 24.11 23.27 26.92
+House 10 28.12 33.70 32.94 31.87 33.14 34.58 33.68 33.74 34.18 34.61
+20 22.13 29.64 29.88 27.10 28.37 30.68 30.57 30.55 29.82 31.05
+30 18.66 27.15 27.78 24.10 26.44 28.10 28.68 28.73 27.28. 28.78
+40 16.33 25.46 26.11 21.95 25.04 26.18 27.26 27.30 25.59 27.82
+50 14.61 24.22 24.92 20.34 23.95 24.58 26.08 26.23 24.26 26.91
+Boat 10 28.13 32.66 34.12 31.68 32.29 33.92 32.86 32.85 32.94 34.15
+20 22.17 28.76 30.08 29.89 28.23 30.10 29.40 29.41 28.94 30.15
+30 18.75 26.55 28.12 24.03 25.88 26.71 27.53 27.54 26.66 28.19
+40 16.41 25.01 26.66 21.94 24.65 25.95 26.21 26.20 25.08 26.74
+50 14.69 23.84 25.31 20.34 23.56 24.49 25.15 25.16 23.86 25.54
+Goldhill 10 28.13 32.38 33.14 31.55 31.82 32.75 32.27 32.43 32.61 33.87
+20 22.17 28.95 29.75 26.90 28.15 29.77 29.12 29.22 29.06 29.85
+30 18.75 26.93 28.07 24.06 26.24 27.73 27.63 27.68 26.98 28.85
+40 16.41 25.94 26.78 21.98 24.98 26.04 26.58 26.62 25.47 26.81
+50 14.68 24.25 25.79 20.35 23.93 24.63 25.72 25.75 25.45 25.93
+
+116
+Figure 3.3 Graphical representation of comparison of denoised results
+using combined Extended Bilateral Filter and
+Nonsubsampled Contourlet Transform method for the test
+image Peppers with the existing methods
+3.4 CONCLUSION
+In this work, an efficient image denoising method by combining
+spatial and multiresolution techniques is proposed. The extended bilateral
+filter is designed by extending a bilateral filter by incorporating a third
+weight. The third weight is selected based on the analysis of local statistics. It
+is found that the normalized local mean is the best local statistic for Gaussian
+noise reduction. This new filter is applied on the low frequency band of
+NSCT decomposed image. This method exploits the strengths of both the
+spatial and multiresolution filters. The performance of the proposed method
+can be optimized by adaptively selecting the parameters of the new extended
+bilateral filter.

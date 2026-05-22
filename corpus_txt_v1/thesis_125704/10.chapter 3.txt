@@ -1,0 +1,980 @@
+Chapter 3
+Learning Lessons from Biology
+This Chapter deals with the details of biological system
+and things to be implemented in engineering computing
+devices. The neurons communicate between themselves
+through spikes, which are membrane potentials and asyn-
+chronous. This is a characteristic of random analog sig-
+nals, whereas such analog communication is not possible
+with synchronous digital systems. Brain modelling on ICs
+can begin from modelling a neuron, observing the neuronal
+dynamics, structure, and communication between neurons.
+Later we can proceed to the networks of neurons. The ab-
+stractions at various levels in nervous systems is divided
+into 7 layers and a 7 layer levels of implementation is the
+main contribution of this chapter.
+52
+
+Chapter 3. Learning Lessons from Biology
+3.1 Definitions
+Excitatory inputs: The most common type of inputs to neurons (which
+account to almost 85 percent). These are conveyed via a synaptic channel
+called AMPA, which is opened by neurotransmitter Glutamate. This has
+the capacity to excite the receiving neuron.
+Inhibitory inputs: This accounts for the remaining 15 percent of inputs
+to neuron. These are complementary to excitatory inputs i.e. they inhibit
+the neuron (and makes it less likely to fire). This input comes through
+GABA synaptic channels, driven by neurotransmitter GABA.
+Leaky inputs: These are not actual inputs but serve same purpose as
+that of inhibitory inputs and maintains the balance overall.
+synapse: a junction between two nerve cells, consisting of a minute gap
+across which impulses pass by diffusion of a neurotransmitter.
+Synaptic weight: Theimpactofasendingneurononreceivingone. The
+ability of sender to release neurotransmitter. In excitatory neurons it is
+amount of glutamate released by sender (neuron) into synapse and efficacy
+of AMPA channels on receiver.( All our memory are synaptic weights !)
+Electrphysiology: the branch of physiology that deals with the electri-
+cal phenomena associated with nervous and other bodily activity
+Neurophysiology: the physiology of the nervous system
+Synaptic Efficacy: thecapacityofapresynapticinputtoinfluencepost-
+synaptic output.
+Synaptic Plasticity: is the ability of synapses to strengthen or weaken
+over time, in response to increases or decreases in their activity
+Page 53
+
+Chapter 3. Learning Lessons from Biology
+3.2 Introduction:Bio-Inspired Computing
+There are 2 best computing devices on earth: Brain and Computers.
+Weknoweverythingaboutoneandlittleaboutanother(Herculano-Houzel,
+2009). We are in a process to realize something whose functionality and
+working is not clear on something which we have built earlier. The good
+news is we are a bit successful so far, but the tragedy is the journey has
+just begun.
+The biggest question in simulating a brain is to simulate which part
+of the brain? And to what degree of fidelity? When do we feel Mis-
+sion Accomplished ? Are we going to challenge the millions of year s
+evolution with 50 years old computers?
+If we take computer analogy of human brain, brain would be hardware,
+mind will be software, computations being the algorithms and memory
+would be stored data. A child perceives the data in childhood, develop
+database by the Thought and Feeling process, develop mental representa-
+tions as data structures and is programmed to work accordingly in future.
+Thethingwhichdifferentiateschildbrainandcomputeris,humanbrain
+is capable of choosing the best possible reward in a new, unfamiliar and
+strange environment without being trained. The basic level cognitive tasks
+of Perception, rational, learning and memory, information processing and
+retrieval are the areas to work for.
+Brain has different parts which are specialized in different aspects, as
+faculty in a university. The occipital lobe processes visual information
+likewise temporal lobe processes auditory information. Therefore the first
+thing we have to keep in mind is Application Oriented design is preferred
+over general purpose. Second thing is we can achieve massive parallelism
+and do high speed computation, but the concern here is low power, high
+fan-out capacity. Therefore speed is not the need .
+Super computers in (Spann and Dustmann, 1965) are 1000 times heav-
+ier, 10,000 times bulkier and consumes millions of watts as compared to
+a brain. The challenge is to make neuromorphic devices compatible, im-
+plantable and low power. One of the biophysics lesson from highly spe-
+cialized structures, such as ears and eyes is that the initial computation
+Page 54
+
+Chapter 3. Learning Lessons from Biology
+done by them is in analog domain. Most of the processing such as filter-
+ing, spectrum analysis and signal compression is done before sending to
+brain (Morris and Lecar, 1981) (Hodgkin and Huxley, 1952a) (VanMarle
+and Wynn, 2009) (Nelken, 2008). The inner ear uses just 14 micro-watts
+and could run for 15 years (Azevedo et al., 2009). The challenge is to meet
+this lowest power consumption.
+Despite the fact that, brain doesn t execute coded instructions, instead
+uses spikes for communication between synapses, collectively brain seems
+to be faster. A staggering amount of 10 quadrillion (1016 ) synaptic ac-
+tivity per second (Hasler et al., 2005) (Lau and Zukin, 2007) (Citri and
+Malenka, 2008) (Abbott and Nelson, 2000). The challenge is to achieve
+such a high connectivity and high fan-out capability. A comparison of
+brain s equivalent counterpart of computers are shown in Table 3.1.
+Table 3.1: Brain Vs Computer
+Functionality Brain Computer
+Perception Sense Organs Sensors
+Data Spikes Current
+Basiccomponent Neuron Transistor
+SignalProcessing Analogous/mixed Digital
+Transmission Synaptic activity wires
+Hardware Brain Processor
+Software Wetware/Mind Operating System
+Memory Hippocampus Gate capacitance
+Storage Monolithic Modular
+Logic Fuzzy Digital I/O
+Connectivity High Poorly connected
+Fan out High Very low
+Speed Individually Slow Individually fast
+Collectively fast Collectively slow
+Powerconsumption Low High
+Reliability Redundant Fault-sensitive
+Cognition Exhibited Yet to exhibit
+A comparision table showing brain s counterpart of computers .
+Page 55
+
+Chapter 3. Learning Lessons from Biology
+3.3 Background: why study Brain?
+Human brain is fault tolerant, and is only vulnerable during accidents
+and aging. It is said that von Neumann architecture mimics left brain,
+and we are in pursuit of Right part of brain which is responsible for being
+fault tolerant, reconfigurable and event driven. Learning is exhibited by
+this part of the brain (Mead and Conway, 1980)(Arthur and Boahen, 2006)
+(Basu et al., 2013) (Cassidy et al., 2013).
+Confucius once said, I hear and I forget, I see and I remember, I
+do and I understand , to understand the complex functionality of brain,
+we need to build one. This goal has been driving many neuroscientists,
+engineers, psychologists who have come together in a single umbrella of
+Neuromorphic Engineering.
+Neuromorphic Engineering is an interdisciplinary domain which
+takes inspiration from neuroscience and tries to emulate the functionality,
+especially brain. Miniaturized electronic devices built on the brain s archi-
+tecture could answer many neural disorders. We can understand the brain
+malfunction and implant artificial vision systems, auditory systems as in
+(Lui et al., 2011) (JENKINS and TRUEX, 1963) (Fasel, 2003) (Spann and
+Dustmann, 1965) etc..., to restore vision, audibility and many other cog-
+nitive behaviour. Study of brain will give us insights about the structure
+and functioning of it which will help us to understand and imitate human
+behaviour in intelligent systems.
+Though our computers are faster than individual neurons, still they are
+no match to a monkey when it comes to skills like pattern recognition and
+visual processing (Nelson and Bower, 1990) (Nagarajan and Stevens, 2008)
+(George, 2009). The biggest gap is architecture on which our modern day
+computing devices are built (Kaiser, 2007).
+3.3.1 Neuron
+The complex functionality exhibited by brain can be credited to the bil-
+lions of neurons which are densely interconnected. The plasticity exhibited
+by these individual neurons is the reason why brain is capable of learning
+to do so many things.
+Page 56
+
+Chapter 3. Learning Lessons from Biology
+Figure 3.1: Neurophysiology of Neuron
+At basic level a neuron can be abstracted as a signal (spike) detector.
+Millions of signals are received by a neuron through the Dendrites (which
+acts as input terminal), Neuron try to make a specific meaningful pattern
+from the received chunk of data. Neuron has certain threshold and send
+a trigger to next neuron only on finding something significant enough to
+surpass the threshold. This trigger can also be termed as Spike or action
+potential. Axon is the transmitting channel which communicates with
+another channel regarding the action potential.
+Neuron functioning is abstracted as, it receives input signals from other
+neurons,integratethemandcomparetheresultantwiththreshold,ifthresh-
+old is crossed then the signal is communicated to the next neurons. The
+integration process shows the strength of excitation as compared to inhi-
+bition. If the synaptic weight is more for some input, then the neuron is
+Page 57
+
+Chapter 3. Learning Lessons from Biology
+Table 3.2: Basic Anatomical parts of a Neuron
+Neuronal part Description
+Soma Contains nucleus, ribosome and
+mitochondria
+Dendrite Conducts electrochemical stimulation
+received from other neural cells to the
+cell body, or soma
+Axon Conducts electrical impulse away from
+the neuron s cell body or soma
+Myelin Electrically insulating material that
+forms the myelin sheath
+sheath Increase impulse s propogation speed
+Sheath refers to Myelin Sheath .
+very sensitive to such input.
+The investigation here is to understand that, How this small funtion
+enable brain to perform complex cognitive functions such as perception,
+thought, memory and linguistic capabilities.
+3.3.1.1 Electro-physiology of Neuron
+If we represent excitatory current with I . It can be given by:
+e
+I = g (E V ) (3.1)
+e e e m
+Similarly inhibitory current and leak current can be given by:
+I = g (E V ) (3.2)
+i i i m
+I = g (E V ) (3.3)
+l l l m
+The net current (or total current) is given by:
+I = I +I +I (3.4)
+tot e i l
+Page 58
+
+Chapter 3. Learning Lessons from Biology
+Figure 3.2: Electrophysiology of Neuron
+I = g (E V )+g (E V )+g (E V ) (3.5)
+tot e e m i i m l l m
+update of membrane potential due to net current is given as:
+V (t) = V (t 1)+dt I (3.6)
+m m vm tot
+V (t) = V (t 1)+dt [g (E V )+g (E V )+g (E V ) (3.7)
+m m vm e e m i i m i l m
+where:
+I = Excitatory current
+e
+I = Inhibitory current
+i
+I = Leak current
+l
+I = Net/Total current
+tot
+V (t) = Membrane potential, cuurent value of V
+m m
+V (t 1) = Membrane potential on previous time step.
+m
+dt = rate of change of membrane potential
+vm
+Page 59
+
+Chapter 3. Learning Lessons from Biology
+3.3.1.2 Neuronal Types
+Majority of literature considers two groups of brain cells: Neurons (sig-
+nalling cells) and Glia cells(support, maintenance for neurons). There
+mightbeapproximately100billionneuronsand10to50timesasmanyglia
+cells(KriegsteinandG??tz,2003),(FieldsandStevens-Graham,2002)(Allen
+and Barres, 2009).
+Based on their shape, neurons are of four types: unipolar (one primary
+projection which acts as both dendrite and axon), bipolar (separate axon
+for outgoing signal and dendrites for incoming signals), pseudo-unipolar
+neurons (has axon but no true dendrites) and multipolar neurons (has cell
+body, long axon and dendrites) (Frank, 2000).
+On the basis of functionality neurons can be classified as sensory neu-
+rons (stimuli received from sense organs is transmitted to brain through
+these neuron cells), motor neurons (sends signal from brain and spinal core
+to muscles to respond to the stimuli) and interneurons (connect neurons).
+There are some unique neurons(more than hundred) such as pyramidal
+neuron (sell body is of pyramid shape, found in prefrontal cortex),basket
+cells (cortical interneurons), double bouquet neurons (inhibitory), spiny
+neurons, chandelier neurons and purkinje cells (tree like structures found
+in cerebellum) (Seress, 1978) (Ribak and Seress, 1983).
+(a) Purkinje cell (b) Pyramidal cell (c) Motor cell
+Figure 3.3: Neuron examples
+Page 60
+
+Chapter 3. Learning Lessons from Biology
+3.3.1.3 Modelling of Neurons
+The basic building blocks of nervous system are neurons and synapses.
+Therehasbeenatremendousresearchinmodellingneurons(andsynapses).
+There are many types of neurons (Wulfram Gerstner et al., 2002) (Hines
+and Carnevale, 2001) (Carnevale and Hines, 2006a), as discussed in the
+previous section, but all (spiking neurons) follow some common electrical
+behaviours and shape as described in fig 3.6.
+Thesheer complexity ofbrain demandsneuromorphicengineers tohave
+levels of abstraction while designing and modelling neurons. This abstrac-
+tion level hierarchy allows a lower level to serve the layer present one level
+above without showing the complexity of its layer to higher up.The up-
+per layers are concerned with only getting the service without indulging
+into the process details of the lower ones. This increases the compatibility
+and any new model at any level will not alter the process flow. At lowest
+level we need to model the biophysical interactions at synaptic level that
+deals with signal (spike) flow and ion exchange (Ostojic and Brunel, 2011)
+(Gerstner and Naud, 2009) .
+Hodgkin-Huxley model demonstrates all behaviours exhibited by a cor-
+tical neuron (McCormick et al., 2007) (Catterall et al., 2012). It is con-
+ductance based model, where a direct resemblance to biological neuron is
+obtainedbyeitherprovidingacomponentoravariableparametertomodel
+the overall dynamism of neuron. The conductance model takes account of
+the membrane behaviour, calcium and potassium currents as they occur in
+real neurons. The one big disadvantage of this model is, since it addresses
+too many details it is complex. The cortical neurons can also be modelled
+with few important functions. The mathematical neuron models such as
+Izhikevich model, Wilson model and simplified model of integrate and fire
+neurons (Mizoguchi et al., 2011) (Izhikevich and Desai, 2003).
+The general agreement on behaviour of biological neurons is due to
+the most common models often found in the literature such as Hodgkin
+and Huxley model, Leaky integrate and fire neuron model, Integrate and
+fire with adaptation, Integrate-and-Fire-or-Burst, resonate and fire model,
+theta neuron(also referred as quadratic Integrate and Fire), Izhekevich,
+Morris and Lecar, Rose and Hindmarsh, FitzHugh and wilson.
+Page 61
+
+Chapter 3. Learning Lessons from Biology
+Figure 3.4: Izki models
+Page 62
+
+Chapter 3. Learning Lessons from Biology
+3.3.1.4 Analog and Digital Neuron
+Implementing neural networks on VLSI was the inception for the debate
+between Analog and digital circuits (Mead and Mahowald, 1988). The real
+world signal being analog, the ears and eyes are processing the incoming
+signaldirectlywithouttheneedofdigitalconversion. ThousandsofAnalog
+cells can work in parallel, leading to high number of operations per second.
+Analog computation treats transistors as complicated, non-liner devices
+with many physical considerations, which comply with neuro dynamics.
+Whereas digital computing considers transistors only as a switch.
+Analog systems are more efficient than digital if precision is traded-
+off. But keen observations suggest that neurons can be perceived as A/D
+Converters. As a neuron collects all incoming spikes and based on the
+threshold it decides whether a spike has to be transmitted (logic 1) or not
+(logic 0). Analog signals require more circuitry hence more power. Our
+goal is to achieve Low Power consumption. This is where Digital systems
+come into picture.
+Figure 3.5: Analog, digital and spike signals
+Digitalsystemsaremorepowerefficient,pr ecised,flexible,andmostim-
+portantly immune to noise. They are robust systems and doesn t change
+with temperature, power supply fluctuations and to variations in transistor
+behaviour. Thequestionisshouldwegowithanalogsystemsordigitalone.
+One may take inspiration from biology where initial low power analog pro-
+Page 63
+
+Chapter 3. Learning Lessons from Biology
+cessing at sensory organs is followed by digital transmission of information
+towards brain. Signal processing on VLSI systems is an emerging field,
+where much of the attention is given for Mixed Mode signaling (Salam
+et al., 1999) (Mostafa et al., 2014) (Lee and Sodini, 2008) (Katz, 2008)
+(Joubert et al., 2012) (Douglas et al., 1901) (CHO et al., 1992) (Benjamin
+et al., 2014).
+3.4 Open Research Issues
+The biggest research issue is about the levels of abstraction. There
+is nothing in this world which cannot be expressed in mathematics we
+took the statement literally and tried to model everything mathematically.
+if something is culmination of several variables then it was represented by
+summation, ifitisnotmatchingtheexperimentalresultsthenmathematics
+was changed from addition to weighted addition: convolution, if that too
+didn t fit then once again mathematics was replaced by integration and
+if this is more near to experimental results then that would be validated.
+please observe we are altering mathematics every time, neither the model
+nor parameters.
+OnthecontraryNeuromorphicengineerstrytobuildfromthehardware
+side i.e. use building blocks of VLSI in-place of mathematical model.The
+resulting model will be simple (and more near to mimic biological systems)
+whereas the mathematics has to take the burden to precisely describe the
+developed model.
+We need to find a right balance between selecting the level od biological
+detail and the realistic implementation of these details.
+3.5 Scope and Delimitation
+Hereourfocusistotrade-offbetweenrealisticbiologyandimplementable
+technology. This chapter provides a 7 layered framework/abstractions
+based on which any neuromorphic hardware van be implemented, with
+a major focus on learning and memory organisation only.
+Page 64
+
+Chapter 3. Learning Lessons from Biology
+3.6 Synaptic Plasticity
+Plasticity refers to the basic reconfigurable behaviour of synapses. By
+virtue of plasticity Learning and memory are realised in animal brain.
+Reconfigurability is demonstration of adaptability and animal which learns
+will adapt and thereby becomes an intelligent one. More the ability to
+reconfigure, adapt, lean and memorise more will be the Intelligence.
+The continuous updates in synaptic weights will have an impact on
+neurons, synapses and tissue structure as a whole.This intrinsic plasticity
+(term coined by Cudmore and Desai in 2008) affects the electrical prop-
+erties of neurons and over a time will also influence the structure giving
+rise to structure plasticity. This may potentially involve creation of new
+connections, pruning of old, production of new neurons, growth of axons
+anddendritesofexistingneuronsetc., (Feldman,2009)(CitriandMalenka,
+2008)(Abbott and Nelson, 2000)
+Neuromorphic engineers intend to develop synaptic plasticity as it is
+widelyacceptedtobethebasisforLeaningandMemoryinnervoussystem.
+Synaptic plasticity and especially biologically realistic spike based plastic-
+ity learning is the thrust are in mimicking human intelligence (Kuzum
+et al., 2013)(Wang et al., 2015).
+3.6.1 Neurophysiology of Synapse
+There are 3 type of ions in neurons,(and three type of synaptic conduc-
+tances: AMPA,GABAandNMDA)whosedifferencecausesanunbalanced
+condition which results in changing the input/output potential. This dif-
+ferential potential leads to production of a spike (Tka cik and Magnasco,
+2008)(Platkiewicz and Brette, 2010)(Kretzberg et al., 2001).
+Spikes are transmitted through axons. This axon is in-turn connected
+to other neuron s dendrites (or soma) via synapses. Synapses just like
+neurons are very complex in their structure and behaviour (synapses can
+be of any 4 types: ampaergic (with AMPA conductance), silent (NMDA),
+potentiated (both) and gabaergic (GABAA)) (Wu et al., 2004)(Rao and
+Finkbeiner, 2007)(Lu et al., 2001)(Kessels and Malinow, 2009)(Ben-Ari
+et al., 1997)(Anggono and Huganir, 2012).
+Page 65
+
+Chapter 3. Learning Lessons from Biology
+Figure 3.6: Synapse and Synaptic cleft(inset)
+They are responsible for cognitive tasks such as Learning, Memory and
+Computations (Tang et al., 1999)(Riedel et al., 2003).
+All three types of conductance involve synaptic cleft cite 1. If I
+cleft
+1Synapticcleftmodelsthetimecourseofneurotransmitterrelease,whichmayextend
+upto 1ms
+Page 66
+
+Chapter 3. Learning Lessons from Biology
+represents neurotransmitter release for a duration of pulse width T 2
+pulse
+then this current implies AMPA conductance (since it is faster type of
+conductance) directly.
+GABBA circuit models the amount of bound between neurotransmitter
+and receptor and the resulting conductance is modelled by Low pass filter.
+CU dI
+t GABAA
+= I +I (3.8)
+GABAA GABAA
+I dt
+ GABAA
+where:
+I = represents activity of neurotransmitter in synaptic cleft
+GABAA
+I = sets the time constant
+ GABAA
+U = 25mV, thermal voltage
+t
+C = Capacitance
+Figure 3.7: GABBA receptor model
+2set by gate voltage of leaky transistor
+Page 67
+
+Chapter 3. Learning Lessons from Biology
+The NMDA represents the glutamate bound between NMDA receptors
+and conductance of NMDA receptor-gated channel. The glutamate bound
+is represented by a current I and is calculated using equation
+bound
+CU dI
+t bound
+= I +I (3.9)
+bound Glu
+I dt
+ NMDA
+where:
+I = represents neurotransmitter in synaptic cleft
+Glu
+I = sets the time constant
+ NMDA
+U = 25mV, thermal voltage
+t
+C = Capacitance
+The I which represents NMDA conductance is obtained by
+NMDA
+IN
+I = I dend (3.10)
+NMDA bound IN +IN
+dend THNMDA
+where:
+I = basal dendrite s potential
+dend
+I = NMDA threshold
+THNMDA
+N = 5 hill co-efficient of voltage dependence
+Synapse can be concluded as a connection sites, where connections
+occur between a pre-synaptic neuron s axon and post-synaptic neuron s
+dendrite (Thome et al., 2014)(Shelly, 2010)(Li et al., 2007). The axon
+carries action potential (neuron output voltage). Synapse is responsible
+for transmitting neurotransmitter molecules to post-synaptic neuron via
+receptors on the later side (Thalhammer and Cingolani, 2013).
+Synaptic connection is responsible for integration of information, which
+is dependent on type of neurotransmitter (being released by pre-synaptic
+neuron) (Su dhof, 2013)(Masson et al., 1999) and time at which this neu-
+rotransmitter was received at post-synaptic neuron. This integration pro-
+cess is accumulation of electrical charges (analogous to capacitor), also
+called conductance. This conductance modelling over time scales can tell
+us weather the neuron is more likely to fire a spike or less likely (i.e. exci-
+tatory or inhibitory).
+Page 68
+
+Chapter 3. Learning Lessons from Biology
+Figure 3.8: NMDA receptor model
+3.6.2 Spike-rate and Time-depending Plasticity
+Due to the adaptation exhibited by neurons for a changing environment,
+learning and memory emerges. The mechanism responsible for learning
+and memory is Hebbian synaptic plasticity3. This Spike dependent plas-
+ticity has two classic approaches for induction of Hebbian learning in mam-
+malian hippocampus and neocortex. One of them is Spike-rate-dependent
+plasticity (SRDP) and another is Spike-time-dependent plasticity (STDP)
+(Tateno and Robinson, 2006)(Hartley et al., 2006).
+SRDP protocols are more consistent with BCM rule postulated by Bi-
+enenstock, cooper, and Munro (Tan and Quek, 2010)(Izhikevich and Desai,
+2003). According to BCM rule the magnitude and direction of change in
+synaptic plasticity is directly proportional to post synaptic activity as de-
+termined by pre synaptic rate4. A train of high frequency pre-synaptic
+pulses brings in Long Term Potentiation (LTP) and low frequency pulse
+train results in Long Term Depression (LTD) 5 (Whalley, 2007)(Stanton,
+3updating synaptic weight for an occurrence or paired activation of pre and post-
+synaptic neurons.
+4Lowpost-synapticactivityweakensthesynapticefficacywhereashighpost-synaptic
+activity strengthens the connection between synapses.
+5high-frequency represents 20-100 Hz and low frequency range would be 1-5 Hz.
+Page 69
+
+Chapter 3. Learning Lessons from Biology
+1996)(Malenka and Bear, 2004)(Bear and Malenka, 1994).
+STDPprotocolarguesthatthereissomeinformationhiddeninthetim-
+ing of spikes. According to STDP learning rule: Precise time of occurrence
+of pre and post synaptic spikes, determine the direction and magnitude
+(strength) of change in synaptic plasticity. According to STDP rule: if
+Presynaptic spike occurs before post-synaptic spike (within a small time
+frame of about 40ms), it leads to LTP, if presynaptic spike occurs after
+post-synaptic activity, then it would lead to LTD.
+3.6.3 Human Reinforcement Learning
+ReinforcementLearningatitbasiclevelcanbedefinedaslearningthrough
+interactions with environment. The rewards are based on decisions taken
+and as a consequence the learning happens with respect to experiences and
+choices. This is essentially a trial and error method, where every time the
+algorithmtriestoreducetheerrorfunction(SuttonandBarto,2012)(Kael-
+bling et al., 1996)(Niv, 2009).
+If reward is obtained then Long term potentiation happens, which can
+be termed as excitatory; whereas for a punishment, Long term depression
+occurs and may be inhibitory(Dayan and Balleine, 2002).
+There are many attempts in implementing RL in Neuronal Models.
+Temporal difference method is the crux of all RL algorithms (Morita et al.,
+2012)(Kurth-Nelson and Redish, 2009). similar type of RL algorithm was
+designed in 2002 by Dayan to mimic neural mechanisms.
+Figure 3.9: Reinforcement Learning in Biology
+Page 70
+
+Chapter 3. Learning Lessons from Biology
+An alternate approach was developed called ISO/ICO learning which
+used Correlation based differential Hebbian learning (Cuadra Troncoso
+et al., 2009)(Cuadra Troncoso et al., 2007).
+There are different strategies to achieve RL in neurons. one way of Re-
+inforcement learning is step by step approach towards goal (goal oriented)
+whichareusefulinnavigation(avoidingdisturbance: Homeostasis)(Hester
+and Stone, 2009)(Barto and Mahadevan, 2003). Time delay methods can
+be used to learn goals, ISO/ICO are well suited for attractive(food) and
+repulsive (obstacles) applications.
+3.6.4 Hebbian Learning
+Temporaldifferencelearningmethodsneedtopredictfuturerewards. An
+alternateisdifferentialHebbianlearning,wheresynapticplasticitydepends
+on correlation between input and derivative of output signals (or spikes in
+precise). in 1986 Kosco and Klopf postulated such learning rule. Hebbian
+came into limelight in 1997 when they were related to STDP by Markram
+and team. Porr and coworkers have applied it to RL control problems in
+2003 and 2006.
+Figure 3.10: Hebbian Learning
+Page 71
+
+Chapter 3. Learning Lessons from Biology
+3.6.5 Leabra Framework
+Leabra Framework combiles all proven mechanisms of neurons that have
+been developed to this point. Leabra stands for Learning in an Error-
+driven and Associative, Biologically Realistic Algorithm (O Reilly, 1997).
+Italmostsoundslike libra wherethisframeworktriestobalanceError-
+driven Learning and Hebbian based self organising Learning: represented
+by term associative6. It has to also balance the minute level details of bi-
+ology and complex level of computations. Since biological systems imple-
+menting error driven learning requires bidirectional excitation this model is
+unique in this regard. The different models have a synergistic co-existence
+in this framework. Leabra framework acts as a foundation for Cog-
+nitive neuroscience.
+Figure 3.11: Leabra Framework
+6Associative is Hebbian Learning
+Page 72
+
+Chapter 3. Learning Lessons from Biology
+3.7 Let s Learn about Learning
+LetusputeveryneurobiologyaspectinonestatementfordefiningLearn-
+ing: Learning is possible due to the plasticity exhibited by synapses, where
+synapses increase (experience LTP) and decrease (experience LTD) their
+efficacy (summation) based on the correlation between pre-synaptic input
+and post-synaptic output. This neuron s dynamic mechanism correlates
+NMDA receptor-gated channels, which need release of neurotransmitter
+i.e. glutamate (pre-synaptic input) and variance in membrane potential
+above the NMDA threshold (post-synaptic activity).
+Figure 3.12: Stdp based LTP and LTD
+How does a soma (cell body)of pre-synaptic neuron knows that
+the spike sent by it has triggered the next neuron to fire? It is
+believedthatbackpropagationofpost-synapticspikethroughdendriteswill
+aid in signaling the soma (inturn to synapse) that it s firing was successful
+or not ( or atleast some information about time causal correlation) 7.
+7Just like return 0 in our C++ program, where a 0 return value signals success and
+other values represent particular errors.
+Page 73
+
+Chapter 3. Learning Lessons from Biology
+3.7.1 Learning Systems in Hippo-campus and Neo-
+cortex
+STDP in Hippocampus: STDP is a learning protocol where if repeat-
+edly a presynaptic spike occurs before postsynaptic spike it will result in
+LTP, else if postsynaptic spike is repeatedly occuring before a presynaptic
+spike then it will result in LTD.
+The Hippocampus is noted for its role in memory 8. This was proved
+when a patient 9 who wes being treated for epilepsy underwent a surgery
+which involved removal of hippocampus and and surrounding brain tissue.
+The surgery resulted in a strange result where the patient lost the ability
+to form new memories and facts. It also erased many memories of about
+11 years before surgery. Many other cases showed that any damage to
+hippocampus resulted directly in malfunctioning of memory.
+Figure 3.13: Hippocampus size (comparative) and location in brain
+Some studies supported the notion that navigational memories can be
+stored in hippocampus. Humans with exceptional navigational memories
+have larger than average hippocampi10.
+Further studies suggest that hippocampus is capable of storing episodic
+memories by storing and recalling11.
+8especially episodic memory: which is series of related events
+9Patient is named as H.M.
+10London taxi drivers have larger hippocampi than average.
+11each event in an episode is pattern in sequence.
+Page 74
+
+Chapter 3. Learning Lessons from Biology
+3.7.2 Learning and Memory: Temporal Cortex and
+Hippo-campus
+A comparison table of various learning mechanisms along with the dy-
+namics12 across important 4 primary areas of human brain is described in
+table3.3.
+Table 3.3: Learning mechanisms across parts of brain
+Learning signal Dynamics
+Area Reward Error Self separator Integrator Attractor
+Org
+BasalGanglia +++ ++ - 
+Cerebellum +++ +++ 
+Hippocampus + + +++ +++ +++
+Neocortex ++ +++ ++ +++ +++
++++ represents area has given much property
+++ or + represents less confidence or importance to this
+feature.
+same thing implies for and few - s.
+source Computational Cognitive Neuroscience (Text
+book)
+HippocampusreliesmoreonHebbianbasedselflearning. Hippocampus
+is continuously updating its episodic memories, with a small dependance
+on Rewards and Error (O Reilly and Munakata, 2000).
+A best learning algorithm for mimicking Hippocampus type
+of learning and memory storage would be more of Self organising
+Hebbian type with a trial and error behaviour and is goverened
+by a critic who provides rewards based on the action taken. The
+Memory can be modelled with more of episodic type where stor-
+age and retrieval is the Key. One important observation is hippocam-
+pus has attractor dynamics, so as neocortex. In neocortex regarding learn-
+ing mechanisms; it has a solid blend of all three available options. This
+appears to be an integration of all learning mechanisms into one system:
+Neocortex.
+12activity or representational dynamics
+Page 75
+
+Chapter 3. Learning Lessons from Biology
+3.8 Brain Anatomy
+3.8.1 Brain Building
+3.8.1.1 Placement and Arrangement
+Brain is always placed (placement) very near to primary sensory organs
+which are used to see, smell, taste and hear. A typical operating frequency
+ofneuronsisaround100Hzasin(Perlinetal.,2008), whichismuchsmaller
+when compared to current speed of super computers. In spite of this brain
+processing outsmarts any existing computing device till date. For example:
+Visual perception is considered to happen in 200msec (Thorpe and Imbert,
+1989) and if every neuron is considered to have an individual delay of
+10msec, then it would have taken less than 20 processing steps. This shows
+the(arrangement)massivepointtopointconnectivityofneurons. Thisalso
+challenges our existing parallel processing schemes (Rau and Fisher, 1993).
+3.8.1.2 Learning and Adaptation
+Body adapts through exercise and brain adapts by learning (Blakemore
+and Frith, 2005). The most astonishing function of brain is its ability
+to learn and adapt to the existing environment. Learning is output of
+both passive experiences and active search for knowledge. Learning is
+an Emergent phenomena (Stroup and Wilensky, 2000). Learning includes
+unlearning (Hopfield et al., 1983) the previous things, updating the previ-
+ous conclusions and abstractions, understanding the best suitable decision
+i.e. Reinforcement Learning(Williams, 1992). Marvin Minsky in his book
+(Minsky et al., 1991) said The principal activities of brains are making
+changes in themselves . Learning happens by the virtue of plasticity of
+brain.
+Gopnick in his book (Gopnik et al., 1999) explains that Neural Net-
+work is like a telephone network, neurons transmit signals to target cells
+over long distances (Kandel et al., 2000). For instance the information
+sensed from eye is routed to primary visual area in occipital lobe. All
+these information processing happens through synapses which grow from
+2500 synapses/neuron to 15000 synapses/neuron from birth to early child-
+Page 76
+
+Chapter 3. Learning Lessons from Biology
+hood, which sums to 100 trillion synapse in a brain (Williams and Herrup,
+1988). Learning takes place at synapses, the junction between neurons.
+When a new information is perceived it will be stored in short term mem-
+ory which depends on chemical(Zucker and Regehr, 2002) (ion exchange)
+and electrical (spikes) events in brain (Hopfield, 1999). As time precedes
+the information will be moved to long term memory which is accomplished
+by structural changes such as formation of new synapses (Tortora and Der-
+rickson, 2014).
+Neuron is the basic component of human nervous system. Which has
+dendrites (receivers), axon (transmission line) and synapse (transmitters).
+Whenever a new learning happens there is change in synaptic activity due
+to which membrane potential changes and ion exchange happens. The
+connection will be for a long time if the learning results in Long term
+memory. This is abstraction of a neuron with a focus for learning and
+memory modelling.
+3.8.1.3 Neuroscience and Abstraction levels
+The fundamental step in designing Neuromorphic hardware is to choose
+the proper level of abstraction. The abstractions extracted from neuro-
+science about learning at the level of Neuron is explained here starting
+from Ion exchange to behaviour.
+Ion Membrane Channel Abstraction
+The Action potentials (nerve impulses) also known as spikes are short
+duration events used for cell to cell communication (RUSHTON, 1949)
+which lasts than a thousandth of a sec (William R. Amberson, Arthur
+Parpart, 1931) and travel with a speed of 120 m/sec (Undrovinas et al.,
+1972). In the short duration the electrical membrane potential suddenly
+rises to a peak and immediately falls due to opening and closing of sodium
+ion channels followed by opening and closing of potassium ion channels
+(Romey et al., 1976).
+Any resting neuron when triggered will become a spiking neuron as de-
+scribed in (Izhikevich and Izhikevich, 2003). The trigger for sensory organs
+Page 77
+
+Chapter 3. Learning Lessons from Biology
+can be corresponding stimuli (Gerstner and Kistler, 2002b), obtained from
+a presynaptic axon which emits neurotransmitters in synaptic cleft which
+in turn bind to receptors (NMDA and non-NMDA receptors) of the postsy-
+naptic neuron. Excitatory potential or inhibitory potential arises when the
+binding between two neurons opens ion channels and increases or decreases
+the ionic permeabilities of membrane and its potential respectively. Elec-
+trical synapses in (Bullock et al., 1977) may also result in transmission of
+action potential from one neuron to another by the virtue of gap potential
+and without any aid of chemicals as in (Clarke and Merrick, 1978).
+(a) Ion- (b) Ion- (c) Receptor 1
+channel 1 channel 2
+(d) Receptor 2 (e) Receptor 3 (f) NMDA re-
+ceptor
+Figure 3.14: Ion-channels and receptors
+Page 78
+
+Chapter 3. Learning Lessons from Biology
+(a) Membrane 1
+(b) Membrane 2
+Figure 3.15: Membrane types
+Synapse Abstraction
+The space between two neurons which includes presynaptic membrane,
+post synaptic membrane and synaptic cleft is called as synapse. Synapse
+plays an important role in information processing (Kandel et al., 2000)(Pe-
+ter H. Lindsay, 1977). Learning and memory are associated with changes
+in synaptic connections between neurons (Cajal, 1894), which was evident
+by long term potentiation. Synaptic connections weakens over time and
+strengthens if activity is more, this reconfiguration of synaptic connections
+is termed as synaptic plasticity (Abraham and Bear, 1996).
+According to Hebbian theory, synaptic plasticity is one of the neu-
+rochemical foundations of memory and learning. Synaptic plasticity has
+many lessons about learning and memory (Maren and Baudry, 1995).
+Adaptation in connections is postulated as learning and interconnected
+network of synapses are postulated to represent memory (Hebb, 1949).
+According to Hebbian learning theory Cells that fire together, Wire
+together , here together means which stimulate one another i.e. one cell
+has to fire and then the connected one will fire after a temporal time delay,
+Page 79
+
+Chapter 3. Learning Lessons from Biology
+hence termed as spike-timing- dependent plasticity (Caporale and Dan,
+2008). When cells fire in sync, long lasting changes of synaptic efficacies
+were found (Bliss and Gardner-Medwin, 1973) they create Long Term Po-
+tentiation (LTP) occurs which help us to remember whereas if the firing
+is out of sync then Long Term Depression (LTD) occurs which helps to
+forget (Siegelbaum and Kandel, 1991).
+The synaptic abstraction considers the phenomenological models which
+are based on simple I/O relationship between neuronal activity and synap-
+tic plasticity, which accounts for higher level phenomena such as memory
+and development of neuronal selectivity (Morrison et al., 2008).
+Single Neuron Abstraction
+Neurons are the electrically excitable brain cells which transmit infor-
+mation by electrochemical signaling (Patricia Smith Churchland, 1989).
+Neurons vary from 0.4 microns to 0.1mm in diameter and from fraction
+of inch to several feet (Michael P. Muehlenbein, 2010) in length. There
+are about 10000 types of neurons but based on functionality, neurons can
+be classified as sensory neurons which convey information from sensory
+organs to central nervous systems, motor neurons which transmit informa-
+tion from central nervous system to effector cells and interneurons which
+interconnect neurons (Bryan Kolb, 2001).
+The basic information processing unit in brain is neuron. Neurons pro-
+cess all the information flowing within, in and out of Central nervous sys-
+tem. It processes the information we receive from sensory tissues/organs,
+all the motor information and all the cognitive information through which
+we are capable of reasoning and thinking.
+Glia cells are also nerve cells which forms 90 percent of brain. They
+are not involved in signaling but responsible for maintenance of neurons,
+by creating myelin and by providing mechanical and nutritional support
+[64-66] and all housekeeping work of neurons. Types of glial cells include
+Schwann s Cells, Satellite Cells, Microglia, Oligodendroglia, and Astroglia
+(Jessen, 2004).
+Page 80
+
+Chapter 3. Learning Lessons from Biology
+Neural Network abstraction
+An average human brain contains around 100 billion neurons (Creasey
+and Rapoport, 1985). If every neuron is assumed to have 10000 synap-
+tic connections then our brain is a computer made of a processor which
+processes at least 1 trillion bit per sec (Garis, 2001)(Jacob T. Schwartz,
+1988), and the memory ranges from 1 to 1000 terabytes (Moravec, 1998).
+Obviously all neurons don t network in a same fashion as there are many
+diverse functionality to be achieved. Neural networks can be best studied
+in considering one system at a time.
+In vision system there are a series of events. Light falls on an object,
+getsreflectedandtravelsthroughcornea, passesthroughlenswhichfocuses
+light on retina (sensory tissue), where rods detect light and cones detect
+color. Rods and cones are transducers which convert light rays into electri-
+cal impulses and pass it to brain through optic nerve we then see what
+we are looking it (Mutti, 2001). Retina is the functional sensory receptor
+of eye, which contains 3 layers of interconnected neurons: rods and cones
+form the first layer which is then connected to interneurons (forms second
+layer) which relays the signals to ganglion cells (forms the third layer). The
+axons of ganglion cells form optic nerve.
+In auditory system, the sound waves perceived by outer ear are modu-
+lated by middle ear and transmitted to cochlear nerve by inner ear. The
+inner ear receives vibrations from middle and outer ear, convert them into
+nerve impulse. Within the inner ear is cochlea which acts as functional
+sensory receptor of ear. Ear is also involved in providing balance to body
+in both moving and stationary condition.
+Brain system Abstraction
+Human brain is largely divided in to 3 parts: cerebrum, cerebellum and
+brain stem.
+Brain stem controls respiration digestion heartrate etc., as in (Mazzone
+and Canning, 2002)(Jiao et al., 1992). Cerebellum known as little brain
+(Butts et al., 2014), is responsible for motor control and also involved in
+cognitive functions such as attention, language, fear regulation, pain and
+Page 81
+
+Chapter 3. Learning Lessons from Biology
+Figure 3.16: Levels of implementation
+pleasure (Kalashnikova, 2001).
+Cerebrum is the superior most part in central nervous system (Tzourio
+et al., 1997), is responsible for all voluntary actions. Cerebrum is divided
+into right and left hemisphere (which controls signal processing of left part
+and right part of the body respectively) by a longitudinal fissure (Ser-
+gent, 1987). The cerebrum has cortex and subcortical structures such as
+hippocampus, basal ganglia and olfactory bulb which are intended for in-
+formation consolidation from short term memory to long term memory ,
+decision making (Balasubramani et al., 2014)(Doya, 2000) and smell (Zhao
+et al., 2015) respectively. Cortex communicate with subcortical structures
+via thalamus (Kumari et al., 2011). Thalamus mediate all sensory infor-
+mation perceived from subcortical structures to neocortex except olfactory
+system (Isaacson et al., 2001).
+Cortex is highly interconnected and about 99% connections are be-
+tween different areas of cortex (Mayhew, 1991) only 1% is dedicated for
+communication with subcortical parts. Cortex is comprised of three parts:
+sensory, motor and association areas (Miller and Vogt, 1984). The sensory
+information received from sense organs are processed in sensory areas such
+as Visual cortex, auditory cortex and somatosensory cortex which takes
+care of vision, audition and touch (WALTER, 1964). Association areas
+play a vital role in planning, actions and abstract thinking. The orga-
+Page 82
+
+Chapter 3. Learning Lessons from Biology
+nization or networking of association areas is highly debated (Yeo et al.,
+2011)(Srivastava et al., 2015).
+Cerebralcortexisdividedintofoursections(Roland,1993)calledlobes,
+frontallobe(containsdopamine-sensitiveneuronsandinvolvedinconscious
+thought and higher mental functions such as reward, attention, decision
+making, reasoning, planning, processing short term memory and retaining
+long term memory), parietal lobe (involved in integrating sensory informa-
+tion, spatialsense, navigation, recognition, perceptionofstimuli),temporal
+lobe (involved in processing sensory information into meaningful abstrac-
+tions for retention of visual memories, speech, emotional association and
+plays a vital role in long term memory) and occipital lobe ( visual process-
+ing). The media temporal lobe present inside temporal lobe is involved in
+declarative and episodic memory (Tulving and Markowitsch, 1998).
+Hippocampus is only region which can grow new neurons (Bayer,
+1985). Long term potentiation one of the mechanism responsible for
+memorywasfirstdiscoveredinhippocampus(Bennett,2000)(Howlandand
+Wang, 2008). It is responsible for spatial memory and navigation. Due to
+the densely packed neural layers, hippocampus generate largest EEG sig-
+nals by brain. These waves not only modulate the spikes of hippocampal
+neurons but also synchronize (Lubenov and Siapas, 2009). The EEG pat-
+terniscalledthetarhythm(Buzsa ki,2002). Manytheoriessuggestthatthe
+theta rhythm has effects on learning and memory (Buzs aki, 2009). Basal
+ganglia (especially striatum) is responsible for formation and retrieval of
+procedural memory (Pittenger et al., 2006).
+Behavioral abstraction
+If a group of neurons (cell assemblies) are constantly simulating each
+other to maintain activity, so as to create a temporal representation of
+current task, then it is termed as working memory (Curtis, 2003). If new
+long lasting connections are created, so as to remember a specific event,
+then it is termed as episodic memory in (Tulving and Markowitsch, 1998),
+this is where hippocampus comes into picture. To learn and remember
+ideas, concepts and things which cannot be drawn from personnel experi-
+ence (such as sounds of letters) there need to be changes in connections
+Page 83
+
+Chapter 3. Learning Lessons from Biology
+between some cells which represent specific types of information as ex-
+plained in (Martin and Chao, 2001). This is termed as semantic memory
+where cerebral cortex come into picture. Centered around basal ganglia a
+network of brain areas implement reward and punishment based learning
+calledinstrumentallearning(Balleineetal.,2009). Motorlearninginvolves
+micro adjustments of parameters of movements for which basal ganglia and
+cerebellum are included (Doya, 2000).
+Table 3.4: Abstraction Levels
+Levels Hierarchy NeuroScience
+7 Behavior Level Mind
+6 System Level Brain System
+5 Circuit Level Local Neuronal Population
+4 Component Level Single Neuron
+3 Device Level Synapses
+2 Membrane Level Channel Ions
+1 Protein/Genetic Genes
+A comparision table showing brain s counterpart of
+computers .
+3.8.2 Brain Architecture
+The goal of Neuromorphic engineering is not only to mimic the architec-
+ture of biological nervous system but also to exploit properties of biological
+systems and mimic the human behaviour. By the existing systems we are
+unable to implement simple tasks performed by biological systems. Neu-
+romorphic engineering applies computational cognitive Neuroscience prin-
+ciples discovered in living organisms to implement such tasks in Machines
+using CMOS VLSI Technology.
+What s cognitive about Neuromorphic engineering? When do we say
+neuromorphicsystemsarecognitive? Whatarethedifferentcognitivetasks
+of our interest? Neuromorphic engineering bridges the gap between ex-
+isting engineering and Cognitive Neuroscience. Following are the hum-
+ble attempts of it towards filling the gap including Neurolinguistics, vi-
+sion and auditory systems, low power devices, locomotion, implantable
+Page 84
+
+Chapter 3. Learning Lessons from Biology
+Figure 3.17: Abstractions at various Levels of Implementation
+Page 85
+
+Chapter 3. Learning Lessons from Biology
+chips(biomedical), which exhibit cognitive behaviour such as information
+processing, pattern classification, learning and memory, decision making
+etc...
+3.9 Brain Like Computations in Hardware
+Hardwareismoreneartorealtimeapplicationbuttootoughforcarrying
+research and implementing. Software has many assumptions and there is
+alwaysalargedifferencebetweenhardwareandsoftwaresimulationresults.
+HerewecompareHardwareandSoftwareimplementations, alsoFPGAand
+VLSI implementations.
+It is possible to simulate these circuits in software.(Pecevski et al.,
+2014)(Hines et al., 2009)(Goodman and Brette, 2008)(Eppler et al., 2008)
+(Bekolayetal.,2014)(Gu rcan,2013)(Veredasetal.,2004)(Grattarolaetal.,
+1995)(Mahowald and Douglas, 1991)(Ans and Gilhodes, 1983). The high
+computational load can be taken care by parallel processing, but the real
+time environment required for experimentation is not in the grasp of simu-
+lation. FPGA has been popular in industry, education and research. The
+reasons for their overwhelming popularity is the flexibility for fast proto-
+typing for implementation of digital designs without altering the hardware.
+Chip design demands large waiting period and puts a hole in our pocket.
+FPGA is continuously evolving and are available for a reasonable price.
+Xilinx is one of the manufacturer. Achronix semiconductors are providing
+new class of FPGAs with speed up to 1.5 GHz.
+The key change is the internal logic is asynchronous (Paz-Vicente et al.,
+2011)(Teifel and Manohar, 2004)(Jones et al., 2010)(Fang et al., 2005). A
+direct transition from Simulink to FPGA circuit synthesis is possible as in
+(Sbarcea and Nicula, 2004)(Banerjee et al., 2003)(Krukowski, 1999). To
+exploit the analog computation i.e. Simulink to Analog hardware conver-
+sion is possible, now the arrays are FPAA (Schlottmann et al., 2012). More
+often Neuromorphic engineers rely on garden-variety VLSI, CMOS tech-
+nology to experiment as in (Baskaya et al., 2005b)(Baskaya et al., 2005a)
+there is much resemblance between VLSI hardware and neural wetware
+(Liu et al., 2009).
+Page 86
+
+Chapter 3. Learning Lessons from Biology
+3.10 Summary
+Thechapter provided anintroductionto bio-inspiredcomputingand essen-
+tially explained the necessary to investigate brain for inspiration towards
+intelligent machines. A comparative study of two best computing devices
+on earth: brain and supercomputers is tabulated.
+A detail investigation of neuronal types and neuron modelling is pre-
+sented. Analog and digital abstractions are discussed. Synapse, synaptic
+plasticity are reviewed with NMDA and GABA receptors.Human learning
+which is reward based, hebbian learning along with Leabra framework has
+been presented.
+It was shown that Hippo-campus type of learning and memory stor-
+age would be more of self organising hebbian type with a trial and error
+mechanism and governed by a critic (reinforcement signal).
+BrainwasabstractedintosevenlevelsofhierarchywithProtein/genetic
+level being the lowest and behaviour being the highest level of abstraction.
+It was demonstrated that going from top-to-bottom will have more as-
+sumptions and bottom-up approach will accommodate most of the minute
+details in modelling a brain. In addition it was shown that top-down is
+easy to implement but less realistic, whereas bottom-up would be more
+realistic but least realisable, especially when large-scale integration is to
+be done.
+The chapter concludes with discussion on brain architecture and brain-
+like computations in hardware.
+The next chapter envisions that if devices are built on neural archi-
+tecture, then it would be much easier to mimic brain capabilities such as
+cognitive tasks. It presents neuromorphic engineering is the only way to
+realise cognitive computations. It proposes a novel reinforcement signal
+modulated synaptic timing-dependent plasticity based hebbian learning
+rule.
+Page 87

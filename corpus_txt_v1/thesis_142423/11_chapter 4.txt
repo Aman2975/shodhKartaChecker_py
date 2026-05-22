@@ -1,0 +1,1273 @@
+Chapter 4
+Data Acquisition System For
+Relative Humidity and
+Temperature
+
+217
+Chapter-IV
+DATA ACQUISITION SYSTEM
+FOR RELATIVE HUMIDITY AND TEMPERATURE
+4.1 Introduction
+A typical data acquisition system consists of individual sensors with the necessary
+signal conditioning, multiplexing, data conversion, data processing, storage and display.
+In order to optimize the characteristics of the system in terms of performance, handling
+capacity and cost, the relevant sub-systems can be combined together. Analog data is
+generally acquired and converted into digital form for the purpose of processing, display and
+storage. In last chapter we have discussed the development of humidity sensing material
+and sensor. For the implementation of a device it is necessary to convert analog signals
+like relative humidity (%RH) and temperature in digital form. In order to process analog
+signal by a sensor the digital devices such as microcontroller or computer are useful. The
+digital data, which is received from ADC to microcontroller can be stored in binary form
+and used for further processing. ADC requires analog signal in the voltage form in the
+range of 0-5 or 0-10V. For getting such voltage range we have to use signal conditioner.
+The signal conditioner takes analog signals and gives output in the form of voltage, which
+is required for ADC. Therefore, it is proposed to process the signal with the help of
+microcontroller-based system. The details regarding hardware and software used for the
+display of relative humidity and temperature are presented in this chapter.
+4.2. Basic requirements of the system
+It is seen that the ferrites are highly resistive materials. The device having
+composition Zn09QCu010Fe2O4 doped with CaCl2 0.10% is selected in present system
+because this device gives range from 40% to 95% RH. The resistance of this device is
+about 30 KMQ for 40% relative humidity and 60 MQ for 95%RH. Firstly it is necessary to
+
+218
+convert it into the digital form for further processing. For this purpose we had chosen chip
+IVC102 (Precision Switched Integrator Trans-impedance Amplifier) which can be used
+for precision measurement of very low current with its in-chip integrator capacitors having
+gain programmed by timing. It requires very low input bias current typically 750fA. But the
+cost of IVC102 is higher (30$) and is unavailable in the local market. Therefore we have
+used IC CA3140 BiMOS operational amplifier with MOSFET input / bipolar output. The
+main reason in selecting this chip is very high input impedance (1.5 TQ) MOSFET input
+stage and requirement ofvery low input current (lOpA at 15\)with wide common mode
+input voltage range. It can be directly replaced for 741.
+For digitization of analog signal ADC is useful. It can be used to change analog
+output signal from sensor (humidity as well as temperature) into equivalent digital signals.
+ADC requires analog signal (in the voltage form) in the range of 0-5 or 0-10V. Our main
+intention is to display relative humidity within the range 40%RH to 95%RH. For this
+purpose our system required only 55 steps with 5MQ resolution. Therefore, instead of
+using 0809 (8-bit) with which got only 50MQ resolution, we used 12-bit ADC ADS574.
+It is a successive approximation analog-to-digital converter using an innovative capacitor
+array (CDAC) implemented in low-power CMOS technology, with internal sampling, much
+lower power consumption, and capability to operate from a single +5V supply. It is
+complete with internal clock, microprocessor interface, three-state outputs, and internal
+scaling resistors for input ranges from 0V to +10V, 0V to +20V, +5V, or 10V. The
+maximum execution time for 12-bit conversions is 25 (is over the full operating temperature
+range, including both acquisition and conversion. Complete user control over the internal
+sampling function facilitates, elimination of external sample/hold amplifiers. The ADS574
+requires +5V, with -12V or -15V optional, depending on usage and no +15V supply is
+required. The most important feature of this chip is guaranteed AC and DC Performance.
+As ferrites are temperature sensitive also we can develop a sensor which can be
+
+219
+used for both humidity and temperature sensing. For the composition x = 0.30 and 0.50 in
+the present ferrite system (ZnCulxFe204 doped with CaCl2and LiCl 0.01%, 0.05% and
+0.10%) are ferrimagnetic at and above room temperature, but operate in the range for 40%
+to 60%RH only. In last chapter we have seen that the resistivity of these sensors becomes
+of the order of KQ at 60%RH, That s why we have not considered these devices. The
+selected sensor device having composition Zn090Cu010Fe2O4 doped with CaCl2 0.10% is
+paramagnetic at and above room temperature. Hence for temperature sensing we have
+selected AD 590 temperature sensor because of its linear current output (1 (iA/ K) with
+wide range from -55 C to +150 C. It is probe compatible ceramic sensor package with
+two terminal device having voltage in-current out and operated with wide power supply range
+from +4 V to +30 V.
+It was proposed to show, relative humidity with corresponding temperature
+therefore it is necessary to convert the temperature also to digital signal with the help of
+ADC. As ADS574 is single channel, the humidity signal conditioner and the temperature
+signal conditioner were multiplexed with CD 4051 and coupled to ADC ADS 574. CD
+4051 is analog 8 channel multiplexer / demultiplexer. This device digitally controlled
+analog switches having low ON impedance and very low OFF leakage currents i.e.
+almost open. Analog signals from -5V to +5 V can be controlled by digital inputs of 0 or
+ 5V. The multiplexer circuits dissipate extremely low quiescent power over the full
+VDD-VSS and VDD-V^ supply voltage ranges, independent of the logic-state of the control
+signals. When a logical 1 is present at inhibit input terminal all channels are OFF .
+CD4051 has three binary control inputs. A, B, and C, and an inhibit input. The
+three binary signals select 1 of 8 channels to be turned ON .
+To make very compact and handy model, which will be battery operated we have
+used CMOS and TTL compatible selected microcontroller 89C51 because of its
+architecture is 80C51 based having 4-Kbytes of on-chip re-programmable flash memory
+
+220
+and 128 x 8 RAM, Built in Boolean processor, four 8-bit I/O ports. Most of its instructions
+are executed in 0.3 ps. It works with maximum speed of 40 MHz at 5V Vcc.
+For displaying relative humidity and temperature and power on messages, we have
+used 16x2 Liquid Crystal Display (LCD) with backlight, designed to interface with 4-bit
+and 8-bit MPU. It has built-in Dot Matrix LCD controller with 5x7 dots characters font,
+built -in character generator ROM that provides 160 Characters. As it has Both data and
+character generator RAMs can be read from the MPU. It can be used for the graphics as
+well as text user interface. It has capability of generating numeric, alphabetic, special
+characters, graphs charts etc.
+The Block diagram of present data under investigation acquisition system is shown
+in Figure 4.1. The system is mainly divided in to the following four parts and discussed in
+details
+1. Signal conditioner for humidity sensor.
+2. Signal conditioner for temperature sensor
+3. 12-bit ADC
+4. Microcontroller with LCD display
+Bellow we will see each block in detail
+4.3.1 Signal conditioner for humidity sensor
+There are instances galore wherein one has to measure the potential across two
+terminals, which offer very high resistance (e.g. 1000MQ to 1999 MQ). In fact there will
+be very little current flowing and it will be almost as an open circuit. In addition to offering
+very high impedance (resistance), the point would also be susceptible to noise pick-up,
+making measurements very difficult by ordinary means. Therefore, special techniques are
+required to measure potential across highly resistive source.
+One such example, where high impedance measurement would be required, is in
+the case of measuring emf of any electrochemical cell, which is defined as the potential
+
+221
+ N
+
+222
+difference between two half cells without any flow of current through it. Glass electrodes
+employed for these measurements have very high impedance of the order of 100 MQ or so.
+In order to measure an emf across highly resistive source electronically, the devices
+used should have much higher (10 times greater) input impedance. Further, one should take
+excellent measures to eliminate noise pick-ups and associated problems.
+Some devices (op-amps) here are ideally suited for such measurement along with
+special grounding and layout schemes.
+RCA make CA3140 op-amp has following features
+1) An input impedance of the order of 1.4Tera Q (1.5xl012 Q).
+2) The low input current of 10 pA (at +15 volts) making it ideal for such measurement.
+3) Wide operating voltage range of 4V to 3 6V(either single or dual supply)
+4) Built-in protection output stage against damage for load terminal, short-circuit to
+either supply rail or to ground with indefinite duration.
+5) The noise-free operation.
+6) The slew rate of this op-amp makes it draw slightly larger currents (about 5 to 8 mA)
+compared to other devices (e.g. AD549, TLC251/271, ICL 7621/7631/7641 etc.)
+operating on mains power.
+7) The pin-out is such as to directly replace the industry standard type IC 741
+op-amp in most applications.
+8) It combines advantages of high voltage P-MOS transistors with high voltage
+bipolar on single monolithic chip.
+An op-amp with very high input impedence in unity gain configuration can serve the
+purpose of buffering a high impedance probe to a load (output). Figure 4.2. shows the
+schematic diagram of signal conditioner for humidity sensor where the humidity sensor is
+placed in the voltage divider circuit. The divider provides input current to the op-amp within
+a range typically 10 pA. The output of voltage divider is fed to the inverting
+
+K01
+223
+SZ/PJHOT
+-If- 
+SZ/PJHOT
+O' ' ".1( - 
+||l"
+ AAA/1 < | VvVV-i-WVAA 
+ wwww ||l"
+HOC 06 SOT HI 089 HOT
+J0SU3S
+A^TPT na
+-WVv
+
+----
+475SDA
+oT
+31
+nip
+TT
+4.2P
+o
+m A" A* iwll. lsi c
+TOP
+TUO
+D 4
+0
+5
+1
+ROTCELES
+A
+g 1.n
+w CO o
+metsys
+noitisiuqca
+atad
+gniwohs
+citamehcS
+2.4
+erugiF
+
+224
+- P<3
+3
+< -
+**r\Wlr
+N >
+2
+m hi
+A
+<1
+lr*
+? 
+<} 
+Jj ^ si s| d d a| s|
+V
+/-V 
+CH.PsutatS
+V5+
+)BSXfUBD
+8/21
+01BD
+A
+SC
+
+7.2P
+9
+ox
+d
+C/R
+6T*2P
+8bd 7BD
+SC
+6BD
+5
+_
+CM
+-DH
+umst
+5B>2
+7
+L42-
+4BD
+.BOC
+ytiab
+^
+bMIJI
+3BD 2bD
+lnttaCtM
+CN
+ibd
+MlimtfH
+IT
+^
+)BSI(OBD
+ejnatVOl
+*/0
+ti-
+mn
+i.ttjM
+ejiatf
+V02
+n*cN
+morf 1504
+,
+V21+
+2187
+V52/DFM52
+^
+I
+
+ja
+V5+
+ASZ/OJH9T
+T TSV"
+OHD-'J1
+b [ f O * ' . C 
+IT>
+> > r
+ccV
+O.OP
+O.OP
+l.OP
+l.OP
+2.0P
+2.0P
+3.0P
+3.0P
+4.0P
+4.OP
+5.0P
+8
+5.OP
+6.0P
+6.0P
+9
+7.OP
+7.0P
+TSR
+C
+ppV/M
+DXR
+ELA
+5
+DXT
+NESP
+OTNI
+1
+ITNI
+7.2P 6.2P
+OT
+5.2P
+1T
+4.2P
+RN
+3.2P
+DR
+2.2P
+2LATX
+1.2P
+1LATX
+0.2P
+aaV
+:DrtF
+arMt1aT.
+*0 rt
+V9+
+yrettaB
+^
+.
+tDfmio
+v9+
+~j~yrettaB
+metsys
+noitisiuqca
+atad
+gniwohs
+citamehcS
+2.4
+erugiF
+
+225
+terminal ofIC CA3140 through 220 K resistance and 470 pF capacitor. The main purpose of
+RC combination is filtering the noise. The operational amplifier gives the output from 0.1V
+to 2.8 V for entire humidity range (40% to 95%RH). The output of this op-amp is connected
+to the non-inverting terminal of second amplifier. The gain of second amplifier is adjusted in
+such way that it gives the output in the range for 0.2 V to 10 V, which is adequate for the ADC
+input.
+Gaurding, shielding and Circuit Board Considerations
+Excellent grounding and shielding techniques have to be used while handing sources
+with very high impedance. The circuit lay out has also to be done with care. Since the
+input currents are in the range of pA to fA, parasitic leakages must be kept below these
+levels. The resistance of epoxy or phenilic PCB s is about tera Q. The contamination of the
+materials like solder flux on the board can be considerably reduces the surface resistance.
+Teflon has very low leakage (resistance exceeding 1017 Q) and is recommended for use to
+isolate high impedance input lines from adjacent lines- carrying higher voltages. The
+following methods can be usefully adopted to overcome these problems.
+1) GaurdingIn this technique metal guard surrounding the high impedance nodes is
+driven by voltage near the common-mode input potential. This can be used to retrace
+parasitic leakages. A guard pattern should completely surround the high impedance input
+leads and be connected to a low impedance point which is at the signal input potential. If
+there is guard pin is available, it should be tight to the input shield. In this way the metal
+case will be at guard potential, which insures that the amplifier it self is fully surrounded
+by guard potential, minimizing the leakage and the noise problem.
+2) Teflon StandoffsThrough gaurding reduces leakage through the circuit boards can
+still occurs. This is because the PCB s may no have high enough volume resistivity to holt
+leakages at femto Amp ( 10*15 A) levels the situation worsens under high humidity
+conditions. Teflon, Kel-F, Sapphore and other such materials have very good volume
+
+226
+resistivity, and can be considered to isolate the high impedance terminals from the boards.
+The general method is to lift up the particular pin and insert it into a Teflon lead.
+Hi) Air Insulation: - A simple method is to let the pins not have any soldering
+connection to the board and leave it in the free air. The connection can then be made directly
+on to the pin if there are no constrains, this is an excellent method to overcome the problem
+of leakage. As there is no physical contact with the board, there is no change of any leakage
+and the insulation is provided by the air.
+From above mentioned gardening technique it is clear that air insulation technique
+is simple technique. Hence we have applied this technique to our system.
+4.3.2 Temperature sensor and its signal conditioner
+The digital temperature sensing circuitry described here works over a temperature
+range of 5 C to 55 C. Usage of AD590 from analog devices as temperature transducer
+makes the design of temperature sensing simple and easy. The select ion of this
+temperature sensor has been made on account of various inherent advantages of these
+devices, which have been described in detail. The signal conditioner converts the output
+from temperature sensor to required voltage level for a meaningful display.
+AD 590 temperature sensor
+In present system the two terminal IC AD 590 used for temperature sensing gives
+current output which is directly proportional to absolute temperature variations over a
+temperature range. 5.0 C to 55.0 C. The output of AD590 varies at the rate of 1 pA/ K and
+is inherently linear, thus requiring no external linearizing circuit. The IC is pre calibrated to
+give an output of298.2 fiA at 298.2 K (25 C), however die external calibration can also be
+applied.
+The temperature sensor works over wide range of voltages from +4V to +40V,
+which adds to its versatility of application in various temperature sensing circuits. Another
+feature of this device is that, at any given temperature, it acts as a constant current source,
+
+227
+which makes this sensor suitable for remote sensing.
+The simplest way to utilize this sensor is shown in figure.4.2.
+For digital temperature display the current output of transducer needs to be
+converted to proportional to suitable voltage level. This is achieved by utilizing the IK
+preset in divider circuit as shown in figure resulting in lmV/ K drop across the resistance.
+A preset in series with 680 Q resistor facilitates the calibration of sensor. For calibration
+the sensor is placed in known temperature environment (like an oven) and preset is
+adjusted to give required proportional voltage output of that temperature.
+Signal conditioner
+The inherent feature of Ad590 makes signal conditioning relatively simple. The
+signal-conditioning unit has to act as interface between display unit and sensing section.
+The output of temperature sensor varies with change in temperature at rate of lmV/ K, but
+most commonly used temperature scale is the centigrade scale. Thus for display in
+centigrade a value of 273.2 mV needs to be subtracted from transducer output. This is
+second function to be performed by signal conditioning unit and IC LM 324 forms main
+component of this unit. The signal from transducer, after buffering is fed to differential
+amplifier where the value of 273.2 mV is subtracted from it. Now there are two analog
+inputs one from humidity sensor and another from temperature sensor. These two analog
+signals are fed to CD 4051 for alternate selection of then to single channel ADC ADS574.
+Therefore we have selected lof 8 analog data multiplexer / demultiplexer or 1 of 8 digital
+selector or distributor. One analog signal from humidity conditioner is fed to first analog
+input 0 (pin 13) and another signal from temperature conditioner to second analog input 1
+(pin 14). For the selection of particular analog input control signals; namely A select,
+ B select and C select are to be used. As here are only two input signals B select and
+ C select needs to be grounded. Depending upon high or low of A the analog signals
+will be selected. For the selection of particular signal, A select has been controlled
+through the P2.4 of 89C51. For continuous sensing analog signals we have used time
+
+223
+division technique.
+4.4.1 ADC ADC574
+The ADS574, the advantages of advanced CMOS technology high logic density,
+stable capacitors, precision analog switches and Burr-Brown s state of the art laser
+trimming techniques are combined to produce a fast, low power analog-to-digital converter
+with internal sample/hold. The ADS 574 is a complete 12-bit successive approximation
+analog-to-digital converter with 3-state output buffer circuitry for direct interface to an 8,
+12 or 16-bit microprocessor bus. The AD574 design is implemented with two LSI chips
+each contains both analog and digital circuitry, resulting in the maximum performance and
+flexibility. It contains the high-speed current output switching circuitry, low T.C. buried zener
+reference and the precision input scaling and bipolar offset resistors. This chip is
+laser-trimmed at the wafer stage (LWT) to adjust ladder network linearity, voltage reference
+tolerance and temperature coefficient, and the calibration accuracy of input scaling and
+bipolar offset resistors. The second chip uses the newly developed LCI (linear-com-por-
+table integrated injection logic) process to provide the low-power successive-approxima 
+tion register, converter control circuitry, clock, bus interface, and the high performance
+comparator. The precision, low-drift comparator is adjusted for initial input offset error at
+the wafer stage by the zener-zap technique, which trims the comparator input stage of 1/10
+LSB typical error. This form of trimming, while cumbersome for complex ladder networks,
+is an attractive alternative to thin film resistor trimming for a simple offset adjustment and
+eliminates the need for thin film processing for this portion of the circuitry.
+The ADS574 requires no external components to provide the complete successive
+approximation analog to digital conversion function. The Block diagram of ADS574 is as
+presented in Figure 4.3. It contains the precession DAC successive approximation
+register, clock, output buffers and controls circuitry.
+When the control signal is commanded to initiate a conversion, it enables the clock
+
++5VDC Supply 1 Power-Up Reset 28| Status
+(V0D) 'p
+12/8 2 DB11 (MSB)
+CS Control Hi] OB 10
+Logic
+dock
+*o 0B9
+R/C 0B8
+2I] DB7
+CE
+NC 086
+12
+2.5V Ref 2.5V 12 Bits Bits DB5
+Out Reference
+Analog
+DB4
+Common
+o
+2.5V Ref 3
+DB3
+In
+^ ivl * u/1\ V
+I (Mode Control) DB2
+ooiooi o 6, *1.11 l
+Bipolar Wr OBI
+Offset
+ ] DBO(LSB)
+10V Range -Wv ''
+.QQ .
+20V Range -A/Vv Digital
+Common
+'Not Internally Connected
+lortnoC
+dna
+sreffuB
+etatS-eerhT
+A
+elbbiN
+B
+elbbiN_________________C
+elbbiN
+Figure 4.3 Block diagram of ADC 574
+
+and resets the successive approximation register (SAR) to all zeros. The SAR, timed by
+clock will then sequence through the conversion cycle. And return and end of conversion
+flag to control section. The control section will then disable the clock, bring the output
+status flag low and enable control function to allow data read function by external
+command.
+During the conversion cycle the internal current of 12 bit output DAC is sequenced
+by SAR from the most significant to least significant bit to provide an output current
+which accurately balances the input signal through 5KQ input register. The comparator
+determines whether the addition of each successively weighted bit current causes DAC
+current some to be greater or less than input current, if the sum is less the bit is left ON, if
+more the bit is turned OFF. After testing all the bits the SAR contains 12 bit binary code
+which accurately represents input signal to within jjeast significant bit.
+The temperature compensated buried zener reference provides the primary voltage
+reference to DAC and guarantee excellent stability within both time and temperature. The
+reference is trimmed to 10 V + 1%, it is buffered and supplied up to 1.5 mA to an external
+load in addition to that required to drive the reference-input register and bipolar offset
+register. The thin film application register is trimmed to match the full scalar output current
+of the DAC. There are 2KQ inputs scaling registers to allow entire 10V or 20V span. The
+10KQ bipolar offset register is grounded for unipolar operation connected to 10V
+reference for bipolar operation.
+The charge-redistribution successive-approximation circuitry converts analog input
+voltages into digital words. A simple example of a charge-redistribution A/D converter
+with only 3 bits approximation is made by connecting S2 to the reference and S3 to GND,
+and latching S2 according to the output of the comparator. After three successive
+approximation steps have been made the voltage level at the comparator will be within
+Vi LSB of GND, and a digital word which represents the analog input can be determined from
+
+233
+the positions of Sj, S2 andS3.
+ADS574 offers four standard input ranges: OV to +10V, OV to +20V, +5V, or + 1QV. If a 1QV
+input range is required, the analog input signal should be connected to pin 13 of the
+converter. A signal requiring a 20V range should be connected to pin 14. In other case both
+pins are to be left unconnected. Pin 12 (Bipolar Offset) is connected either to Pin 9 (Analog
+Common) for unipolar operation, or to Pin 8 (2.5 V Ref Out), or the external reference.
+The input impedance of the ADC ADS574 is typically 84 kO in the 20 V ranges and
+21 kQ in the 10V ranges. This is significantly higher than that of traditional ADC ADC574
+architectures, reducing the load on the input source in most applications.
+It can be handle in the unipolar and bipolar input ranges. Here pin 7 is not
+connected internally. Pin 11, the -12V or -15V-supply input on traditional ADC574s, is
+used only as logic input on the ADS574. There is internal resistor divider on pin 11 to
+reduce that input to a correct logic level within the ADS574. This resistor will add lOmW
+to 15mW to the power consumption of the ADS574 when -15 V is supplied to pin 11. To
+minimize power consumption in a system, pin 11 can be simply grounded (for Emulation
+Mode) or tied to +5V (for Control Mode.) There are no other modifications required for
+the ADS574 to function with a single +5V supply.
+4.4.2 CONTROL SIGNALS OF THE ADS574
+The Burr-Brown ADS574 can be easily interfaced to most of the microprocessor and or
+microcontrollers systems and other digital systems. The microprocessor may take full
+control of each conversion, or the converter may operate in a stand-alone mode, controlled
+only by the R/C input. Full control consists of selecting an 8- or 12-bit conversion cycle,
+initiating the conversion, and reading the output data either 12 bits all at once, or the 8 MSB
+bits followed by the 4 LSB bits in a left-justified format. The five control inputs (12/8, CS,
+AO, R/C, and CE) are all TTL/CMOS-compatible.
+
+231
+As the microcontroller in the present system is 8-bit the data from ADC should also
+be 8-bit. For this the 8 MSB bits followed by the 4 LSB bits technique is used. The
+program flowchart is shown in Figure 4.4.
+For stand-alone operation, control of the converter is accomplished by a single
+control line connected to R/C. In this mode CS and AO are connected to digital common
+and CE and 12/8 are connected to +5V. The output data is presented as 12-bit word. The
+stand-alone mode is used in systems containing dedicated input ports, which do not
+require full bus interface capability. Precision laser-trimmed scaling resistors at the input
+divide standard input ranges (OV to +10V, OV to +20V, 5V or 10V) into levels
+compatible with the CMOS characteristics of the internal capacitor array.
+While sampling, the capacitor array switch for the MSB capacitor (SI) is in
+position S , so that the charge on the MSB capacitor is proportional to the voltage level of
+the analog input signal. The remaining array switches (S2 and S3) are set to position G .
+Switch SC is closed, setting the comparator input offset to zero.
+4.4.3 Circuit operation of ADC
+Figure 4.2 shows the minimum circuit required to operate the ADS574 in a basic
+ 10V range in the Control Mode. The falling edge of a Convert Command (a pulse taking
+pin 5 LOW for a minimum of 25ns) switches the ADS574 input to the hold state and
+initiates the conversion. Pin 28 (STATUS) will output a HIGH during the conversion, and
+falls only after the conversion is completed and the data is latched on the data output pins
+(pins 16 to 27.) Thus, the falling edge of STATUS on pin 28 can be used to read the data
+from the conversion. Also, during conversion, the STATUS signal puts the data output pins in
+a High-Z state and inhibits the input lines. This means that pulses on pin 5 are ignored, so that
+next conversion cannot be initiated during the conversion. The ADS574 will begin acquiring
+a new sample as soon as the conversion is completed, even before the STATUS output falls,
+
+232
+I
+Initialization of Port PI
+Start conversion 1
+IT
+Delay for 1 jisec 1
+... - i..... ,
+End of conversion and Read the Data 1
+.......i........ ,
+Set byte AO high 1
+7t
+I
+Read upper eight bits
+TF
+1
+Set AO low
+ a_
+Read lower four bits 1
+END
+Figure 4.4. Program flowchart of ADC 574
+
+233
+and will track the input signal until the next conversion is started. The ADS574 is designed to
+complete a conversion and accurately acquire a new signal in 25 ms max over the foil
+operating temperature range, so that conversions can take place at a foil 40kHz.
+4.5. Signal processing
+Processing may consist of large variety of operations, ranging from simple
+comparison to complicated mathematical manipulation. It can be for such posses as
+collecting information, covering the data into useable form, using data for processing
+performing repeated cycles or operations and generating information for display. For data
+processing we have selected 89C51 microcontroller in present system in which
+microcontroller read the data from ADC and give output on the LCD. After the reading of
+the data from ADC 89C51 processes the signal just like compare the incoming data with
+the values of available in lookup table and display the parameters like relative humidity as
+well as temperature. Depending upon the values of incoming data it take decision for
+ON-OFF circuitry which is used for operation of audible as well as solid state relay
+circuitry.
+4.5.1 Microcontroller 89C51
+The 89C51 is a high-performance microcontroller fabricated using high-density
+CMOS technology. The CMOS 89C51 is functionally compatible with the industry
+standard 80C51 microcontroller. The 89C51 is designed with 4-Kbytes of flash memory
+with 128 x 8 RAM, 32 programmable I/O lines, a serial I/O port for either multiprocessor
+communications. I/O expansion or foil duplex UART, two 16-bit timer/counters,
+Two-priority-level, nested interrupt structure, and an on-chip oscillator and clock circuit.
+The 89C51 devices contain a non-volatile flash program memory (4K) that is both parallel
+programmable and serial In-system programmable. In-System Programming allows
+devices to alter their own program memory, in the actual end product, under software
+
+control. This open up a range of applications that can include the ability to field updates the
+application firmware. A default serial loader (boot loader) program in ROM allows
+In-system serial programming of the FLASH memory without the need for a loader in the
+FLASH code. User programs may erase and reprogram the FLASH memory at will through
+the use of standard routines contained in ROM. These devices are Single-Chip 8-Bit
+microcontrollers manufactured in advanced CMOS process and are derivatives of the 80C51
+microcontroller family. All the devices have the same instruction set as the 80C51.
+The block diagram of 89C51 microcontroller is presented in Figure 4.5.
+The architecture of 89C51 includes Memory Map and Registers, Timer/Counters, Serial
+Interface, Interrupt System and Flash Memory etc.
+Programming Algorithm:~
+Before programming the 89C51, the control signals, the address, data should be
+setup according to the programming mode table and programming interface. To program
+the 89C51, the following sequence should be followed:
+1. Insert the desired memory location on the address bus.
+2. Insert the appropriate data byte on the data bus.
+3. Activate the correct combination of control signals.
+4. Raise EA / VPP to 12V.
+5. Pulse ALE / PROG once to program a byte in the Flash array, Encryption
+array or the lock bits.
+6. Set EA / VPP to 5 V and verify data. If the data is correct then execute
+step 7, otherwise execute steps 1-6.
+7. Repeat steps 1 through 6, changing the address and data for the entire
+array or until the end of the object file is reached.
+
+235
+P104KL7 PQ.WOJ
+P2 PO
+DRIVERS DRIVERS
+Vcc 7\ft ^
+U
+I 3 
+ONP t
+St
+AOORESS AOORESS 3 LOCK BITS
+DECODER OECOOER t
+RAM AOOR r&41 12288 TP2 PIO POr1 n4 32 BYTES
+REGISTER BYTTEESS RRAAMM LATQ1 LATLCAHT CH 4K F4LKA FSLHA SHE ENCRYPTION
+in
+JL
+PROGRAM
+ADDRESS
+REGI D STER S P T O A IN C T K ACC REGISTER
+2
+V
+PCON S T C H O O N T T M U O J O T t C H O I N TMP2 TK4P1 P O R O OG W R I A B M L N / , y K /
+Tit FT?
+SBUF IE IP
+INTERRUPT BLOCK PC K3
+SERIAL PORT BLOCK n MCREMENTER
+TIMER BLOCK
+PSW vi E "]<!=0
+ *
+PSEN -
+2Z \7 O
+AIEOT50G TIMING SS j=Dl ptr K^>
+ANO
+RST- CONTRa SO
+&WPP- z
+P3 P1
+LATCH LATCH
+OSCILLATOR
+ P3 PI
+XTALt XTA12 DRIVERS DRIVERS
+----l[]l 
+ihj-ih P3JW>3.7 P1APM
+Figure 4.5 Block diagram of Microcontroller 89C51
+
+236
+Program Verification
+If lock bits LB1, LB2 and LB3 have not been programmed; the programmed code
+data can be read back via the address and data lines for verification. The lock bits cannot
+be verified directly. Verification of lock bits is achieved by observing that their features are
+enabled. To verify the data after all addresses are programmed completely, power down
+the 89C51 and then reapply power. The programmed data can then be verified by applying
+the verify signals to the device.
+Erasing Chip
+All Flash memory cells must be programmed to 00 (including encryption array
+and lock bits) before the chip is erased. The entire Flash array is erased electrically by
+using the proper combination of control signals and by holding ALE/ PROG low for 30ms.
+After the chip is erased, the code array and lock bits are written with all l s. If any Flash
+memory cell is not V (including lock bits), repeat the chip erase again. The chip erase
+operation must be executed successfully before the code memory can be re-programmed.
+Audio indication is used for variation of humidity and temperature. Audio circuitry
+is controlled by P2.0 bit and solid state relay can be controlled with the help of P2.1 and
+P2.2. Similarly P2.6 and P2.7 are used control signal for ADC 574. Input to ADC is given
+to pin no. 13 from CD 4051. Output from analog multiplexer is directly fed to ADC. The
+8-bit output from ADC is directly fed to Port 1. One RESET switch is connected to 89C51
+through RC combination to RST (pin 9) pin. The main advantage of our present system
+that it facilitate a precision 1 jisec timer as well as counter this can be done using interrupt
+INTO (Pin 12). INTI is used for special purpose in software. PSEN (pin 29), Vpp(pin 31)
+and ALE(pin 30) pins are connected to Vcc directly. Crystal and associated capacitors are
+connected to pins 18 and 19. P2.6 is used to control signal for CD 4051.
+
+237
+4.6 Display Unit
+Liquid Crystal display
+Liquid crystals were first discovered in 1888, by Austrian botanist Friedrich Reinitzer
+are steadily developing with ingenious variations and improvements in the technology.
+They are all around us-in laptop computers, digital clocks and watches, microwave ovens,
+CD players and many other electronic devices. LCD technology is constantly evolving.
+LCDs today employ several variations of liquid crystal technology including Twisted
+Neumatics (TN), Super Twisted Neumatics (STN), Dual Scan Twisted Neumatics (DSTN),
+Ferroelectric Liquid Crystal (FLC), Surface Stabilized Ferroelectric Liquid Crystal (SSFLC),
+Colour STN, Active Matrix TFTs etc. Operation
+Liquid Crystal Displays are the best man and machine interface giving impressive
+visual information, displaying Icons, Symbols, Numerics, Alphabets and Characters. Liquid
+Crystal Display Modules (LCMs) are super improvised form of LCDs with built in LCD
+Controllers and drivers associated with electronics for easy implementation of the desired
+logic in end use application, thus saving time and cost with foremost advantage of plug
+and play features.
+Oriole 16x2 LCD display
+The LCD display used in this present system has an eight bit parallel interface,
+which is used to:
+1. Send alphanumeric characters to the display
+2. Set the cursor position to anywhere on the display
+3. Clear the display and reset the system
+4. Determine the number of lines and character font used
+5. Turn on and off blinking cursor
+The block diagram of LCD is shown in Figure 4.6..
+
+233
+COMMON 2x16 LCD Otaptoy
+7
+\
+COMMON a
+Display
+CONTROL * 4 LINES
+Driver
+LCD BackSghl
+Fig. 4.6 Block diagram of Liquid Crystal Display
+It has two basic modes of operation Instruction and Data mode. Data mode is used to
+enter in the actual data that will be displayed in ASCII format. The mode of operation is
+determined by the logic level of the RS (Register Selection) input: 0 = INSTRUCTION
+1=DATA
+Information is typically WRITTEN into the display, although information could be
+READ from the display as well if necessary. The R/W . ( 0 = Write 1 = Read ) lead
+determines which operation is to be performed. The Enable lead (E) is used to enable the
+inputs and signals the LCD when valid data or instructions are present on the Data Bus
+(DB 0-7 )
+DB 0-7 are the Data Bus inputs/outputs. Instruction information or ASCII
+character information is applied to these eight leads and will be accepted by the LCD
+controller when the W=1 and the Enable input is strobed.
+
+233
+It has in-built character generator as well as necessary divers to display the
+characters. Whatever information is to be displayed is put in the data RAM within the module.
+So display 32 character in two lines we just have to put 32 bytes at appropriate addresses in
+the data memory if 16 characters in a line are to be inserted sequentially then incrementing
+of the address is taken care automatically. Only when we have to select character position
+randomly then alone specific address is to be entered in command mode.
+Here 4-bit interface is used so store one byte (command or data) is to be entered as
+two nibbles MSB first on data lines D3-D7. By keeping appropriate delay typically 2 msec
+checking for the busy state can be void. The initialization program flowchart is shown
+in Figure 4.7.
+In present system Port 0 is used for interfacing data lines of LCD to 89C51 through
+resistor array of 10KQ, as poll ups port 2 is used for indications. Oriole LCD has facility to
+wire LCD to microcontroller by 4-bit or 8-bit. We have used the 4-bit wiring to avoid the
+complexity of the circuitry. PO.O to P0.3 are wired to LCD s data line (D4-D7). P0.6 wired
+to LCD for set/rest purpose and P0.7 is connected to enable signal (pin 4) for enabling the
+LCD. Pin 15 is nothing but the backlight pin, which is connected to the Vcc through
+4.7KQ resistor for controlling the current. Pin 1 and pin 2 are usually power supply pins,
+which are connected to Vcc and ground respectively. The schematic presentation of present
+system is shown in Figure 4.2.
+4.7 Overall system operation
+In order to explain overall system operation, we consider the 3 modes
+1. Power on
+2. Relative humidity change
+3. When temperature change.
+At power on initialization routine programmed in the microcontroller starts at
+hexadecimal 00 . It does following important tasks
+
+Wait for more than 4.1 ms
+Wait for more than 100 s
+Figure 4. 7 Inialization progam Flowchart of LCD
+V
+
+241
+1. Initialization of the stack.
+2. Selections of appropriate register bank.
+3. Initialization of the LCD as well as ADC.
+y
+It displays initial messages and enters an unending loop which poll s different
+parameters concern (temperature and humidity). Under goes look ups and if
+necessary refreshes the display to show the current value of humidity and
+temperature. Typically polling cycle takes about 1 Second within this period the
+microcontroller carries out following operations.
+y
+It selects input one from 4051 i.e. humidity and carries out ADC algorithm and
+stores the acquired two bytes at HI and H2 memory locations.
+^ It selects channel 2 (input 2) i.e. temperature and carries out ADC algorithm and
+stores the acquired two bytes at T1 and T2 memory locations.
+y
+These four bytes are compared with PHI, PH2, PT1, and PT2 memory locations
+which stores previously acquired data for humidity and temperature.
+y
+If the caparison is found equal then controller goes for next poll. If change in any
+parameter is found microcontroller investigates look up tables for humidity and
+temperature and displays the corresponding values. Change in value is audibly
+indicated by asserting and de-asserting bit P2.0 repeatedly. If either humidity or
+temperature crosses predefined value (high or low ) then controllers asserts or
+de-asserts P2.1and P2.2 (2 pins). To switch ON Temperature and humidity
+controlling devices. It also swaps PHI PH2 with PI and P2 respectively. Similarly
+PT1, PT2 with T1 and T2 respectively and goes for next poll. If the acquired values
+are found to be erroneous then provision is made to display error massage. The
+program flowchart is shown in Figure 4.8.
+
+242
+Figure 4.8 Program flowchart of present system
+\ /
+
+243
+4.8 Future developments and limitations
+4
+In the third chapter we have seen that our humidity sensor characteristics obey
+*
+exponential imperial relation. We have not implemented this relation because the
+calculations of exponential are rather critical using 89C51. Implementation of this
+will reduce program memory size and accuracy of the system.
+In the present system we have used 89C51 microcontroller having 4K internal ROM
+particular for one device system. Instead of this EPROM 27XX can be used with
+which number of programs for different humidity sensors can be stored.
+4
+Now a days systems are password protected and have extra features The system
+"
+can be implemented with the password facility in future with keyboard interface for
+the data entry and to see few parameters like resistance etc. The same system can be
+used for the high resistance meter or meggar.
+4- In the present system we have controlling the parameters like humidity and
+temperature using single bit ON-OFF technique, which is not reliable for the same.
+Therefore, for precise control of these parameters we have to use special technique.
+4
+In the present system the polling-based logic is used. To overcome this we have the
+-
+real time programming (Event driven or interrupt based) logic can be used. Simply
+we can say that ON-LINE technique. In this technique, the data is read and written
+simultaneously using 89C51 and the parameters like humidity and temperature can
+very precisely be sensed and controlled.
+4- In present system we have used ATMEL AT8951 flash-based microcontroller,
+In-circuit programmability facility of 89C51 is not used in the present system whereas
+it can be implemented in future with which the AT89C51 microcontroller can be
+reprogrammed remotely, over a commercial telephone line
+The photographs of present system (handy model) is shown in Fig.4.9.
+
+244
+4.9 Listing of Program (software)
+000001 0070 .equ hl,70h ; stores high byte of
+humidity
+000002 0071 equ h2,71h ;stores low byte of
+humidity
+000003 0072 .equ tl,72h /similar for
+temperature
+000004 0073 equ t2,73h
+000005 0074 equ phl,74h /previous values of h
+& T
+000006 0075 .equ ph2,7 5h ; i
+000007 0076 .equ ptl,76h ; 1
+000008 0077 .equ pt2,77h ; 1
+000009 0060 .equ pdl,60h ; ascii of digit one of
+humidity
+000010 0061 -equ pd2,61h
+000011 0062 equ pttl,62h ; ascii of digit one of
+temperature
+000012 0063 equ ptt2,63h
+000013 0064 .equ ptt3,64h ;ascii of digit one of
+resistivity
+000014 0065 equ prl,65h
+000015 0066 .equ pr2,66h
+000016 0067 .equ pr3,67h
+000017 0068 .equ pr4,68h
+000018 0069 .equ pr5,69h ;ascii of digit five
+of resistivity
+000019 006A .equ step,6ah ;ascii of step in
+lookup table for humidity
+000020 006B .equ stepl,6bh
+000021 006C .equ step2,6ch
+000022 0000 .org OOOOh
+000023 0000 0116 ajmp startl ; start of programme
+over interrupt vectors
+000024 0002 319A acall showres ; vector for IE0 show
+resistivity
+000025 0004 22 ret
+000026 0013 .org 0013h ; vector for IE1
+response time
+000027 0013 31CA acall respt
+000028 0015 22 ret
+000029 0016 startl:
+000030 0030 org 0030h
+000031 0030 758130 mov sp,#30h ; initialisation of
+stack pointer
+000032 0033 758800 . mov tcon,#0h ; priority & type of
+interrupts
+000033 0036 75A885 mov ie,#85h ; IE0 & IE! enabled
+000034 0039 7DF0 mov r5,#0f0h ,-means display
+routine is called for init msg
+000035 003B 75A000 mov p2,#0h ; this port provides
+controll signals
+000036 003E 119C acall delaybig ;its of about .5sec
+000037 0040 119C acall delaybig
+000038 0042 119C acall delaybig
+000039 0044 119C acall delaybig
+
+245
+/
+000040 0046 7433 mov a,#33h ;LCD configuration
+routines
+000041 0048 11 A3 acall dew
+000042 004A 7432 mov a,#32h
+000043 004C 11A3 acall dew
+000044 004E 7428 mov a,#28h
+000045 0050 11A3 acall dew
+000046 0052 740E mov a,#0eh
+000047 0054 11A3 acall dew
+000048 0056 7406 mov a,#06h
+000049 0058 11 A3 acall dew
+000050 005A start:
+000051 005A 7F0F mov r7,#0fh ;no of strings
+000052 005C 900200 mov dptr,#0200h ;start message at
+000053 005F here:
+000054 005F 7E10 mov r6,#10h ;chars per string
+000055 0061 chars:
+000056 0061 7400 mov a,#0h
+000057 0063 93 move a, @a+dptr
+000058 0064 11C2 acall dw
+000059 0066 A3 inc dptr
+000060 0067 DEF8 djnz r6,chars
+000061 0069 74C0 mov a,#0c0h ;goto the next line
+000062 006B 11A3 acall dew
+000063 006D
+000064 006D 7E10 Hcharsrmov r6,#10h
+000065 006F chars2:
+000066 006F 7400 mov a,#0h
+000067 0071 93 move a, @a+dptr
+000068 0072 11C2 acall dw
+000069 0074 A3 inc dptr
+000070 0075 DEF8 djnz r6,chars2
+000071 0077 BDF001 cjne r5,#0f0h,mukta ;if r5==0fOh
+inmsg
+000072 007A 22 ret
+000073 007B 119C mukta: acall delaybig
+000074 007D 119C acall delaybig
+000075 007F 119C acall delaybig
+000076 0081 7401 mov a,#lh ;blanks the LCD
+& sets cursor to pos 0
+000077 0083 11A3 acall dew
+000078 0085 DFD8 djnz r7,here
+000079 0087 119C acall delaybig
+000080 0089 119C acall delaybig
+000081 008B repeat: ;main
+000082 008B 7D00 mov r5,#0h
+000083 008D 11E5 acall acquire /acquire data
+000084 008F 3122 acall compare ; compare with
+prev values & if changed do the
+000085 0091 80F8 sjmp repeat /necessary
+unending
+000086 0093
+000087 0093 delay: /delay rl*r0 * tc
+approxi
+000088 0093 D8FE djnz rO,delay
+000089 0095 D901 djnz rl,next
+000090 0097 22 ret
+000091 0098 78FF next:mov r0,#0ffh
+
+246
+000092 009A 80F7 sjmp delay
+000093 009C delaybig:
+000094 009C 78FF mov r0,#0ffh ;abt .1 sec
+000095 009E 79FF mov rl,#0ffh
+000096 00AO 1193 acall delay
+000097 00A2 22 ret
+000098 00A3 COEO dew: push acc ; command
+write subroutine
+000099 00A5 54F0 anl a,#0fOh / upper nibble
+000100 00A7 C4 swap a
+000101 00A8 F580 mov pO,a
+000102 OOAA D287 setb pQ.7 ; strobe
+000103 00AC 00 nop
+000104 OOAD 00 nop
+000105 OOAE C287 clr p0.7
+000106 00B0 00 nop
+000107 00B1 00 nop
+000108 00B2 00 nop
+000109 00B3 DOEO pop acc
+000110 OOB5 540F anl a,#0fh /lower nibble
+000111 00B7 F580 mov pO,a
+000112 00B9 D287 setb p0.7 ;strobe
+000113 OOBB 00 nop
+000114 OOBC 00 nop
+000115 OOBD C287 clr p0.7
+000116 OOBF 119C acall delaybig
+000117 00C1
+000118 00C1 22 ret
+000119 00C2
+000120 00C2 COEO dw: push acc ; data
+write asserts R/S bit
+000121 00C4 54F0 anl a,#0f0h
+000122 00C6 C4 swap a
+000123 00C7 F580 mov p0,a
+000124 00C9 D286 setb p0.6 ; here
+000125 OOCB D287 setb pQ.7
+000126 OOCD 00 nop
+000127 OOCE 00 nop
+000128 OOCF C287 clr p0.7
+000129 00D1 00 nop
+000130 00D2 00 nop
+000131 00D3 00 nop
+000132 00D4 DOEO pop acc
+000133 00D6 540F anl a,#0fh
+000134 00D8 F580 mov pO,a
+000135 OODA D286 setb pO.6
+000136 OODC D287 setb p0.7
+000137 OODE 00 nop
+000138 OODF 00 nop
+000139 OOEO C287 clr pQ.7
+000140 00E2 119C acall delaybig
+000141 00E4 22 ret
+000142 00E5 acquire: /data
+acquisition
+000143 00E5 7590FF mov pi,#0f h / init port
+one for input
+000144 00E8 D2A6 setb p2.6
+
+247
+000145 00EA C2A6 clr p2.6 ;start
+conversion
+000146 00EC D2A6 setb p2.6
+000147 00EE 00 nop
+000148 00EF 00 nop
+000149 00F0 859070 mov hi,pi ;read higher
+byte
+000150 00F3 7590FF mov pi,#0ffh
+000151 00F6 D2A7 setb p2.7 ;set for lower
+four bits
+000152 00F8 00 nop
+000153 00F9 00 nop
+000154 00FA 859071 mov h2,pl ; read the lwr
+byte
+000155 00FD C2A7 clr p2.7
+000156 00FF 1193 acall delay
+000157 0101 D2A4 setb p2.4 ; select
+channel II
+000158 0103 7590FF mov pi,#0ffh
+000159 0106 D2A6 setb p2.6
+000160 0108 C2A6 clr p2.6
+000161 010A D2A6 setb p2.6
+000162 010C 00 nop
+000163 010D 00 nop
+000164 010E 859070 mov hi,pi
+000165 0111 7590FF mov pi,#0ffh
+000166 0114 D2A7 setb p2.7
+000167 0116 00 nop
+000168 0117 00 nop
+000169 0118 859071 mov h2,pl
+000170 011B C2A7 clr p2.7
+000171 011D 1193 acall delay
+000172 011F C2A4 clr p2.4
+000173 0121 22 ret
+000174 0122 compare: ;compares newly
+acquired values with previous
+000175 0122 E570 mov a,hi
+000176 0124 B57410 cjne a,phi,process
+000177 0127 E571 mov a,h2
+000178 0129 B5750B cjne a,ph2,process
+000179 012C E572 mov a,tl
+000180 012E B57606 cjne'a,ptl,process
+000181 0131 E573 mov a,t2
+000182 0133 B57701 cjne a,pt2,process
+000183 0136 22 ret
+000184 0137 process:
+000185 0137 313E acall chngp ; swaps previous
+values with recent
+000186 0139 314B acall lookup ;looks up the rh
+step
+000187 013B 3171 acall show /displays
+000188 013D 22 ret
+000189 013E chngp:
+000190 013E 857074 mov phi,hi
+000191 0141 857175 mov ph2,h2
+000192 0144 857276 mov ptl,tl
+000193 0147 857377 mov pt2,t2
+000194 014A 22 ret
+
+24 S
+000195 014B lookup:
+000196 014B 8570F0 mov b,hl
+000197 014E 900D3F mov dptr,#0d3fh /higher byte is
+compared first
+000198 0151 7400 mov a,#00h
+000199 0153 93 chk: move a,@a+dptr
+000200 0154 B5F000 cjne a,b,noteq
+000201 0157 /see for second byte
+000202 0157
+000203 0157 4003 noteq:jc found
+000204 0159 04 inc a
+000205 015A 80F7 sjmp chk
+000206 015C
+000207 015C found:
+000208 015C F56A mov step,a
+000209 015E 22 ret
+000210 015F convert: /step to ascii
+conversion ( serialisation
+000211 015F E56A mov a,step
+000212 0161 75F00A mov b,#0ah
+000213 0164 84 div ab
+000214 0165 2430 add a,#30h
+000215 0167 F560 mov pdl,a
+000216 0169 E5F0 mov a,b
+000217 016B 2430 add a,#30h
+000218 016D 85F061 mov pd2,b
+000219 0170 22 ret
+000220 0171
+000221 0171 show:
+000222 0171 74C4 mov a,#0c4h
+000223 0173 11 A3 acall dew
+000224 0175 E560 mov a,pdl
+000225 0177 11C2 acall dw
+000226 0179 74C5 mov a,#0c5h
+000227 017B 11 A3 acall dew
+000228 017D E561 mov a,pd2
+000229 017F 11C2 acall dw
+000230 0181 74C8 mov a,#0c8h
+000231 0183 11 A3 acall dew
+000232 0185 E562 mov a,pttl
+000233 0187 11C2 acall dw
+000234 0189
+000235 0189 74C9 mov a,#0c9h
+000236 018B 11A3 acall dew
+000237 018D E563 mov a,ptt2
+000238 018F 11C2 acall dw
+000239 0191
+000240 0191 74CB mov a,#0cbh
+000241 0193 11 A3 acall dew
+000242 0195 E564 mov a,ptt3
+000243 0197 11C2 acall dw
+000244 0199
+000245 0199 22 ret
+000246 019A
+000247 019A
+000248 019A showres: /IEO is
+handled here
+000249 019A 9003A1 mov dptr,#03alh
+
+000250 019D 7DF0 mov r5,#0f0h
+000251 019F 116D acall Hchars
+000252 01A1 74C4 mov a,#0c4h
+000253 01 A3 11A3 acall dew
+000254 01A5 E565 mov a,prl
+000255 01A7 11C2 acall dw
+000256 01A9 74C5 mov a,#0c5h
+000257 01AB 11 A3 acall dew
+000258 01 AD E566 mov a,pr2
+000259 01AF 11C2 acall dw
+000260 01B1 74C6 mov a,#0c6h
+000261 01B3 11A3 acall dew
+000262 01B5 E567 mov a,pr3
+000263 01B7 11C2 acall dw
+000264 01B9
+000265 01B9 74C7 mov a,#0c7h
+000266 01BB 11 A3 acall dew
+000267 01BD E568 mov a,pr4
+000268 01BF 11C2 acall dw
+000269 01C1
+000270 01C1 74C8 mov a,#0c8h
+000271 01C3 11A3 acall dew
+000272 01C5 E569 mov a,pr5
+000273 01C7 11C2 acall dw
+000274 01C9
+000275 01C9 32 reti
+000276 01CA respt: ; IE
+000277 01CA 32 reti
+000278 01CB
+000279 Q1CB 2A2A446967697461 .db "**Digital Solid*"
+01D3 6C20536F6C69642A
+000280 01DB 2A2A2A5374617465 .db "***State********"
+01E3 2A2A2A2A2A2A2A2A
+000281 01EB 2A2A485947524F2D .db "**HYGRO-THERMO**"
+01F3 544845524D4F2A2A
+000282 01FB 2020204D65746572 .db " Meter
+0203 2020202020202020
+000283 02 0B 2020202050617274 .db " Part of
+0213 206F662020202020
+000284 021B 5265736561726368 .db "Research Project"
+0223 2050726F6A656374
+000285 022B 202053796E746865 .db " Synthesis of*"
+0233 73697320206F662A
+000286 023B 20536F6674204665 .db " Soft Ferrites "
+0243 7272697465732020
+000287 024B 202020202020616E .db " and
+0253 6420202020202020
+000288 025B 20446576656C6F70 .db " Development of "
+0263 6D656E74206F6620
+000289 026B 48756D6964697479 .db "Humidity Sensing"
+0273 2053656E73696E67
+000290 027B 2020202020616E64 .db " and
+0283 2020202020202020
+000291 028B 20462E442E205377 .db " F.D. Switching "
+0293 69746368696E6720
+000292 029B 2020204465766963 .db " Devices
+02 A3 6573202020202020
+000293 02AB 466F722054686520 .db "For The Degreed "
+
+250
+02B3 4465677265656420
+000294 02BB 20202020206F6620 .db " of >
+02C3 2020202020202020
+000295 02CB 202020446F63746F .db " Doctor of I#
+02D3 72206F6620202020
+000296 02DB 2020205068696C6F .db " Philosophy If
+02E3 736F706879202020
+000297 02EB 2020202020202049 .db " In IV
+02 F3 6E20202020202020
+000298 02 FB 202020456C656374 db " Electronics If
+0303 726F6E6963732020
+000299 030B 2020202020202042 .db " By II
+0313 7920202020202020
+000300 031B 4176696E61736820 .db "Avinash Y LipareIt
+0323 59204C6970617265
+000301 032B 20556E6465722047 .db " Under Guidance II
+0333 756964616E636520
+000302 033B 2 02 02 02 02 02 02 04 F .db " Of If
+0343 6620202020202020
+000303 034B 202050726F666573 .db " Professor II
+0353 736F722020202020
+000304 035B 2041205320564149 .db " A S VAINGANKAR II
+0363 4E47414E4B415220
+000305 036B 204465706172746D .db " Department of II
+0373 656E74206F662020
+000306 037B 20456C656374726F .db " Electronics *1
+0383 6E69637320202020
+000307 038B 2020205368697661 .db " Shivaji II
+0393 6A69202020202020
+000308 039B 20556E6976657273 .db " University II
+03 A3 6974792020202020
+000309 03AB 202020204B4F4C48 .db " KOLHAPUR 1
+03B3 4150555220202020
+000310 03BB restmp:
+000311 03BB 2020202552482020 .db " %RH Temp VI
+03C3 202054656D702020
+000315 03EB inmeg:
+000316 03EB 523D2020696E204D .db "R= in M CE II
+03F3 208C202020202020
+000317 03FB
+000318 0400 .org 0400h ;lookuptable for MSbyte
+000319 0500 .org 0500h ; LSbyte
+000320 0500
+000321 0500 .end
+
+251
+References :
+1. K. J. Ayala The 8031 Microcontroller Architecture, Programming and
+Applications second edition Penram Intematioal Publishing (India),
+2. J. B. Peatman Design with Microcontrollers McGraw-Hill International
+editions computer Engineering series.
+3. Intel Microcontroller Hand Book.
+4. ATMEL 8-bit Microcontroller with flash Application Notes,
+http://www.atmel.com.
+5. Don Lancaster CMOS Cookbook second edition BPB Publications.
+6. Data Acquisition Components and Subsystems Analog devices Data Book.
+7. ADS 574 BURR-BROWN Texas Instruments http://www.ti.com.
+8. CA3140 Operational Amplifier http://www.intersil.com.

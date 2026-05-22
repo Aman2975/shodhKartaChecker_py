@@ -1,0 +1,1267 @@
+CHAPTER 3
+TECHNIQUES AND ALGORITHMS
+This chapter includes techniques and algorithms used in the proposed system.
+The explanation of traditional dyadic wavelet transforms, which has advantages over
+Fourier and STFT is provided in section 3.1. Dyadic wavelet transform has good time
+resolution at high frequencies, while good frequency resolution at low frequencies. This
+type of analysis is suitable for signals having high-frequency components with short
+duration and low frequency components with long duration, which is generally the
+nature of practical signal. However dyadic wavelet transform has low and constant Q
+factor, i.e. the Q factor is not tunable according to the frequency of the signal. To get
+better results, the Q factor of a wavelet transform should be chosen according to the
+oscillatory behavior of the signal. This problem of dyadic wavelet transform can be
+solved using Tunable Q wavelet transform (TQWT). In TQWT, Q factor can be tuned
+according to the frequency of the input signal. Theory of TQWT and selection of Q
+factor is explained in section 3.2.
+PCA is a standard technique used in statistical pattern recognition and signal
+processing for data dimensionality reduction and feature extraction, which is explained
+in section 3.3. All extracted feature vectors are not important for face recognition, and
+their selection should depend on the application and database used. In the proposed
+system, Genetic algorithm is used for selecting important features and it is explained in
+section 3.4.
+Training the system by using images of known individuals and classifying the
+test images into one of the classes is the main aim of face recognition. For classification,
+the formulas for various distance measures and a support vector machine are explained
+in section 3.5.
+24
+
+3.1 DYADIC WAVELET TRANSFORM
+Multiresolution methods provide powerful signal analysis tools, which are
+widely used in feature extraction, image compression and denoising applications.
+Wavelet decomposition is a widely used multiresolution technique in image processing.
+In the recent years, wavelet analysis has generated a great interest in both theoretical and
+applied mathematics, and the wavelet transform in particular has proven to be an
+effective tool for data analysis, numerical analysis, and image processing. Wavelets can
+serve as a basis for generation and analysis of the most natural signals and provides
+better time frequency representation than that of waves used for Fourier analysis.
+Sinusoids have compact support in frequency domain, but not in the time
+domain. They can stretch out to infinity in time; therefore, they cannot be used to
+approximate non-stationary signals. The time domain representation of a signal cannot
+provide any quantitative information about the spectral content of the signal. The
+Fourier representation only provides spectral content with no indication about the time
+localization of the spectral components. The analysis of non-stationary signals, whose
+spectral content changes in time, requires a time-frequency representation and not only a
+frequency representation. Sines and cosines are very poor in approximating sharp spikes.
+To allow analysis of non-stationary signal, the Fourier transform is modified and
+new transform is called as a short time Fourier transforms (STFT). The STFT is able to
+extract both frequency and time information from a signal. It calculates the Fourier
+transform of a windowed part of the original signal, and the window is shifted along the
+time axis. A short window gives a good time resolution, but it cannot properly identify
+different frequencies. As per the Heisenberg inequality principle, it is impossible to get
+both a good time resolution and a good frequency resolution simultaneouly. The
+Heisenberg inequality states that the product of time resolution t and frequency
+resolution f is constant, i.e. the time-frequency plane is divided into blocks with an
+equal area.
+25
+
+In STFT, the time-frequency resolution is fixed for the entire time-frequency
+plane. But in practice, low frequency components last for a long period of time, so a
+high-frequency resolution is required. High-frequency components appear as short
+bursts, hence there is a need for higher time resolution. Due to this fact, the fixed time
+frequency resolution of STFT is not satisfactory.
+Limitation of STFT i.e. fixed resolution can be overcome by varying t and f
+time-frequency plane to obtain Multiresolution analysis. The Continuous Wavelet
+Transform (CoWT) provides a flexible time-frequency window, which narrows when
+observing high-frequency behavior and widens when analyzing low frequency behavior.
+Thus, time resolution becomes good at high frequencies, while the frequency resolution
+becomes good at low frequencies. This type of analysis is suitable for signals having
+high-frequency components with short duration and low frequency components with
+long duration, which is generally the nature of practical signal [96].
+Discrete Wavelet Transform (DWT), is a composition of bandpass filters with
+constant relative bandwidth (constant Q) such that f / t is always constant. As f
+changes with frequencies, corresponding time resolution t also changes to satisfy the
+uncertainty condition.
+3.1.1. Two Dimensional Wavelet Transform
+Images are obviously two-dimensional data. To transform images generally one
+dimensional transform is applied to the rows and columns of the image successively.
+Consider a row r of a given image of size N N. After one level of transform,
+we obtain coefficients c and N/2 coefficients d with 0 l, k < N/2 [97]. Where c are
+0,l 0,k 0,l
+approximate coefficients and d are detail coefficients. These are given in interleaved
+0,k
+order as in equation 3.1.
+(c ,d ,c ,d ,.........c ,d )
+0,0 0,0 0,1 0,1 0,N 1 0,N 1 (3.1)
+26
+
+If we rearrange and store the computed coefficients in place that is in the memory space
+of the original image, then we obtain a new array with a structure as shown in equation
+3.2.
+r(0) (c ,c ,......c ,d ,d ,....d ) (3.2)
+0,0 0,1 0,N 1 0,0 0,1 0,N 1
+Figure 3.1. Low and High-Frequency Coefficient Blocks After WT on Rows.
+In figure 3.1, Low and high-frequency coefficient blocks, denoted by L and H,
+respectively, are shown after applying WT to rows of the image. One-dimensional
+wavelet transform can be applied to the columns of the already horizontal transformed
+image. The result is shown in Figure 3.2. The Image is now decomposed into four
+quadrants with different interpretations.
+(a) (b) (c)
+Figure 3.2. (a) Original Image of ORL Database (b) Image After First Level Decomposition
+(c) Frequency Subbands After First Level Decomposition.
+27
+
+The tree structure of WT applied on image is shown in figure 3.3.
+Figure 3.3. Tree Structure of 1st Level WT.
+LL: The upper left quadrant consists of all coefficients, which were filtered by the low
+pass filter again. This subband is denoted by LL and represents the approximated
+version of the original image at half the resolution.
+HL: HL subband is obtained by filtering rows using high pass filter and then filtering
+columns by using a low-pass filter. The HL block shows horizontal edges clearly.
+LH: The lower left part is filtered along the rows by lowpass filter and columns with
+high pass filter. The LH block contains vertical edges clearly.
+HH: The lower right quadrant was derived by applying high pass filter along rows and
+columns. HH subband gives the edges of the original image in diagonal direction.
+The two dimensional wavelet transform can be applied to the coarser version at half the
+resolution recursively, to further decorrelate neighboring pixels of the input image. For
+an illustration, refer to figure 3.4.
+28
+
+(a) (b) (c)
+Figure 3.4. (a) 2nd Level Subband (b) 3 rd Level Subband (c) 4th Level Subband.
+The coefficient in the upper left corner represents the average grayscale value of
+the whole image and is called the DC coefficient (DC : direct current). Many
+coefficients in the LH, HL, and HH subbands at different scales will be small because of
+local similarities between the pixels. Therefore, most of the image energy is stored in the
+LL block at the coarsest scale.
+In this thesis, WT is chosen to be used in image frequency analysis and image
+decomposition because of the reasons:
+ Decomposing an image using WT reduces the resolutions of the subband images.
+ The computational complexity will be reduced by working on a lower resolution
+image.
+29
+
+3.1.2. Wavelet Families
+There are different types of wavelet families whose qualities vary according to
+several criteria [98, 99]. The main criteria are:
+ The support of the mother wavelet ( ) and scaling function ( ): the speed of
+convergence at infinity to 0 of these functions when the time or the frequency goes to
+infinity, which quantifies both time and frequency localizations.
+ The symmetry, which is useful in avoiding dephasing in image processing.
+ The number of vanishing moments for or for (if it exists), which is useful for
+compression purpose.
+ The regularity, which is useful for getting nice features, like smoothness of the
+reconstructed signal or image.
+The simplest type of wavelet family is Haar wavelet [100]. The Haar transform
+serves as a prototype for all other wavelet transforms. Like all wavelet transforms, the
+Haar transform decomposes a discrete signal into two subsignals of half its length. One
+subsignal is a running average or trend; the other subsignal is a running difference or
+fluctuation. The Daubechies wavelets are based on the work of Ingrid Daubechies. For
+each wavelet type of this class, there is a scaling function (called the father wavelet)
+which generates an orthogonal multiresolution analysis. The Daubechies wavelet
+transforms are defined in the same way as the Haar wavelet transform by computing the
+averages and differences via scalar products with scaling signals and wavelets. The
+difference between them is in how these scaling signals and wavelets are defined. This
+wavelet type has a balanced frequency, but non-linear phase responses. Overlapping
+windows are used in Daubechies wavelets, so the high frequency coefficient spectrum
+reflects all high frequency changes. The names of Daubechie's family wavelets are dbN,
+where N is the order of the wavelet transform.
+Biorthogonal wavelet exhibits the property of linear phase, which is needed for
+signal and image reconstruction. It uses two wavelets, one for decomposition and the
+other for reconstruction instead of the same single one. Coiflets Wavelet is built by
+30
+
+I. Daubechies at the request of R. Coifman. The wavelet function has 2N moments equal
+to 0 and the scaling function has 2N-1 moments equal to 0. The two functions have a
+support of length 6N-1. The Symlets are nearly symmetrical wavelets proposed by
+Daubechies. It is modifications to the db family and the properties of the two wavelet
+families are similar. The comparison of these wavelet families is given in table 3.1.
+Table 3.1. Comparison of wavelet families.
+Property Haar dbN symN coifN biorNr.Nd
+Compactly supported orthogonal Yes Yes Yes Yes No
+Compactly supported biothogonal No No No No Yes
+Symmetry Yes No No No Yes
+Asymmetry No Yes No No No
+Near symmetry No No Yes Yes No
+Arbitrary number of vanishing No Yes Yes Yes Yes
+moments
+Vanishing moments for scaling No No No Yes No
+function 
+Existence of scaling function Yes Yes Yes Yes Yes
+Orthogonal analysis Yes Yes Yes Yes No
+Biorthogonal analysis Yes Yes Yes Yes Yes
+Exact reconstruction Yes Yes Yes Yes Yes
+31
+
+3.2. TUNABLE Q WAVELT TRANSFORM
+The Dyadic wavelet transform has low and constant Q factor, i.e. the Q factor is
+not tunable according to the frequency of the signal. To get better results, Q factor of a
+wavelet transform should be chosen according to the oscillatory behavior of the signal.
+For example, for the analysis of high frequency signals such as EEG, the wavelet
+transform should have a relatively high Q-factor and for analysis of low frequency
+signals such as a scan-line from a photographic image, the wavelet transform should
+have a low Q-factor. Because of low Q-factor, the dyadic wavelet transform is suitable
+for nonoscillatory (piecewise-smooth) signals. This problem of dyadic wavelet
+transform can be solved by tunable-Q wavelet transform (TQWT) which is proposed by
+Ivan W. Selesnick [101].
+In TQWT, Q-factor is easily tunable. The Q factor and oversampling rate
+(redundancy) are the main parameters of TQWT. It uses a perfect reconstruction
+oversampled filter banks with real-valued scaling factors. For discrete-time signals of
+finite-length, TQWT can be implemented efficiently with FFTs. The TQWT is fully
+discrete, has the perfect reconstruction property, modestly overcomplete and is
+developed in terms of iterated two-channel filter banks. The filters of TQWT are
+specified directly in the frequency domain.
+3.2.1. Scaling
+The sampling rate of the signal depends upon the selection of scaling parameter.
+Low pass and high pass scaling used in filters of TQWT are explained in this section.
+3.2.1.1. Low Pass Scaling
+Low pass scaling is a frequency domain scaling which preserves the low
+frequency contents of the signal. With sampling parameter and input signal sampling
+rate f , the output sampling rate is f . Depending on the scaling parameter, low pass
+s s
+scaling either increases or decreases the sampling rate of the signal. Low pass scaling
+block diagram is shown in figure 3.5 (a), low pass scaling with < 1 and >1 is shown
+in figure 3.5(b) and (c) respectively.
+32
+
+(a)
+(b)
+(c)
+Figure 3.5. (a) Low Pass Scaling for Block Diagram (b) Low Pass Scaling with < 1
+(c) Low Pass Scaling with > 1. [101]
+When 0 1, low pass scaling with parameter is defined as
+Y(w) = X( w) , |w| 
+33
+
+When 1, low pass scaling is defined as
+ x( w), w 
+
+Y(w) 
+ 0, w 
+
+Low pass scaling preserves the signal behavior around dc (w = 0).
+3.2.1.2. Low Pass Scaling of Discrete Finite Signal
+For low pass scaling of discrete finite signal, suppose N denotes the length of the
+input signal and N denotes the length of the output signal and let x(n) be an N point
+0
+signal for 0 n N-1.
+If N < N and N and N are both even, then the low pass scaling is defined as
+0 0
+Y(k) = X(k) 0 k N /2 - 1
+0
+Y( N /2)= X(N/2)
+0
+Y(N k)=X( N k) 1 k N /2 - 1
+0 0
+Where X (k) and Y (k) denote the DFTs of input and output signals respectively.
+When N < N, scaling reduces the sampling rate.
+0
+If N > N , then the low pass scaling is defined as
+0
+Y(k) =X(k) , 0 k N /2 - 1
+0
+Y(k)=0 , N/2 k N /2 - 1
+0
+Y(N /2) = X(N/2),
+0
+Y(N k)=0, N/2 k N /2 - 1
+0 0
+Y( N k ) = X (N-k), 1 k N/2 - 1
+0
+When N > N, scaling increases the sampling rate.
+0
+34
+
+Block diagram of low pass scaling for discrete signal is shown in figure 3.6 (a) and low
+pass scaling for N < N and N > N is shown in figure 3.6 (b) and (c) respectively.
+0 0
+(a)
+(b)
+Figure 3.6. Low Pass Scaling for Discrete Signal (a) Block Diagram
+(b) Low Pass Scaling When N < N (c) Low Pass Scaling When N > N [101].
+0 0
+35
+
+3.2.1.3. High Pass Scaling
+High pass scaling preserves the high frequency content of the signal. With high
+pass scaling parameter and input sampling rate f the output signal has sampling rate
+s ,
+of f .
+s
+When 0< 1, high pass scaling with parameter is denoted as:
+ X( w (1 ) ), 0 w 
+Y(w) 
+ X( w (1 ) ), w 0
+When 1 high pass scaling is defined as:
+ 0, w (1 1 ) 
+
+Y(w) X( w (1 ) ), (1 1 ) w 
+
+ X( w (1 ) ), w (1 1 ) 
+
+Block diagram for high pass scaling of continuous signal is shown in figure 3.7 (a). High
+pass scaling when < 1 and when >1 is shown in figure 3.7 (b) and (c) respectively.
+(a)
+(b)
+36
+
+(c)
+Figure 3.7. High Pass Scaling for Continuous Signal (a) Block Diagram of High Pass Scaling (b)
+High Pass Scaling With < 1 (c) High Scaling With > 1. [101]
+3.2.1.4. High Pass Scaling of Discrete Time Signal
+For low pass scaling of discrete finite signal, suppose N denotes the length of the
+input signal and N denotes the length of the output signal and let x (n) be an N point
+1
+signal for 0 n N - 1.
+If N < N and N and N both are even, then high pass scaling N: N is defined as
+1 1 1
+Y(0)=X(0)
+Y(N /2-k)= X (N/2 k), |k| N /2 - 1
+1 1
+Similarly, if N > N, then high pass scaling N : N is defined as
+1 1
+Y(0) =X(0)
+Y(k)=0, 1 k (N -N)/2
+1
+Y( N /2 -k) =X (N/2 - k), |k| N /2 - 1
+1
+Y(N k) =0, 1 k (N -N)/2
+1 1
+High pass scaling preserves the spectrum of the signal around the Nyquist frequency.
+For an N point signal that corresponds to the DFT coefficient with index k=N/2.
+37
+
+Block diagram of high pass scaling for a discrete signal is shown in figure 3.8 (a) and
+high pass scaling for N < N and N > N is shown in figure 3.8 (b) and (c) respectively.
+1 1
+(a)
+(b)
+(c)
+Figure 3.8. High Pass Scaling for Discrete Signal (a) Block Diagram (b) High Pass
+Scaling With N < N (c) High Pass Scaling With N > N. [101]
+1 1
+38
+
+3.2.2. Two Channel Filter Bank
+Two channel multi-rate filter bank is used in TQWT. The following section
+explains the two channel filter bank for continuous and a discrete signal.
+3.2.2.1. Two Cannel Filter Bank for Continuous Signal
+Block diagram of a two-channel filter bank for a continuous signal is shown in
+figure 3.9.
+Figure 3.9. Filter Bank of TQWT for Continuous Input Signal.
+The sampling rate for low-pass subband signal v (n) is f and high pass subband
+0 s
+signal v (n) have a sampling rate of f . Where f is the sampling rate of the input signal
+1 s s
+x(n).
+The scaling parameters and should satisfy the following condition so that the
+wavelet transform will not be overly redundant.
+0 1, 0 1
+For perfect reconstruction of the signal and for well localized filter responses, the filter
+bank should be strictly oversampled. The following condition is required for and .
+ + >1 (3.3)
+The response of a two-channel filter bank for =0.8 and =0.6 is shown in figure 3.10.
+39
+
+(a)
+(b)
+(c)
+(d)
+Figure 3.10. Response of Two Channel Filter Bank (a)Fourier Transform of Input Signal (b)
+Low Pass Frequency Response H (w) and High Pass Frequency Response H (w) (c) Fourier
+0 1
+Transform of Input Signal After Filtering (d) Fourier Transform After Scaling.[101]
+From figure 3.10 we can observe that the two frequency responses are identically
+unity in their pass-bands and identically zero in their stop-bands. But they are not ideal
+low-pass and high-pass filters because they have the transition bands over the common
+interval.
+(1 ) w 
+40
+
+The width of the transition band is
+( + -1) 
+Width is exactly the amount by which the filter bank exceeds the critical sampling rate.
+So If + =1, then filter bank is critically-sampled hence the transition-band has width
+zero and filters will be ideal filters. The time domain responses of filters are poorly
+localized. This is not the required behavior of filters. It is important that + >1 so that
+the time-domain responses are well localized. From figure 3.10, it is important to note
+that the spectra occupies the full frequency band after scaling.
+3.2.2.2. Two Channel Filter Bank for Discrete Signal
+Two channel filter bank of discrete signal is shown in figure 3.11.
+Figure 3.11. Two Channel Filter Bank For Discrete Signal.
+Signals v (n) and v (n) are of length N and N respectively. Implementation of a filter
+0 1 0 1
+bank for the signal x (n), 1 n N-1 is as follows.
+1. Compute N point DFT of the input signal x(n) to obtain DFT coefficients X(k)
+for 0 k N -1.
+1
+2. Perform point to point multiplication to get R(k) = X(k) H (k), for i=0,1.
+i i
+3. Perform low pass/ high pass scaling on R (k) to obtain the DFT coefficients
+i
+V (k), 0 k N for i=0,1.
+i i ,
+4. Compute the N point inverse DFT of v (k) to obtain v (n) for 0 n N -1 and
+0 0 0 0
+compute N point inverse DFT of v (k) to obtain v (n) for 0 n N -1 .
+1 1 1 1
+41
+
+While designing the filters, the conditions for selecting values of N and N are :
+0 1
+ N + N > N
+0 1
+ N N
+0
+ N N
+1
+The response of a two-channel filter bank for discrete signal is shown in figure 3.12.
+(a)
+(b)
+(c)
+(d)
+Figure 3.12. The Response of a Two-Channel Filter Bank for Dicrete Signal (a) DFT of Input
+Signal X(K) (b) Low Pass H (K) and High Pass Filters H (K) (c) DFT of Input Signal After
+0 1
+Filtering (d) DFT After Scaling.
+3.2.3. Wavelet Transform of Finite Length Signal
+Tunable Q wavelet transform (TQWT) of a finite length signal is implemented
+by repeatedly applying the filter bank to its low pass channel as shown in figure 3.13. In
+this case the parameters N, N , N must be specified at each level. The TQWT is fully
+0 1
+42
+
+determined by the length N of the input signal, parameters, and and the number of
+levels j.
+Figure 3.13 Three Level Wavelet Filter Bank.
+To get TQWT of the image, first TQWT is applied on rows and then on columns same
+as in dyadic wavelet transform explained in section 3.1.
+3.2.4. Parameters of TQWT
+Following parameters are used to design filters of TQWT.
+ Oversampling rate (redundancy)
+Oversampling rate or redundancy is given by following equation. The two channel filter
+bank will be oversampled by a factor ( + ).
+r = /(1- ) (3.4)
+ Center frequency
+The level j frequency response is non zero in the interval (w w ) where
+1 2
+w = (1- ) j-1 (3.5)
+1
+w = j-1 (3.6)
+2
+43
+
+The center frequency at a level j is the average of w and w
+1 2
+1 j 2 
+w (w w ) 2 (3.7)
+c 2 1 2
+The unit of w is radians per sample.
+c
+In terms of the input signal sampling rate f , the center frequency at a level j is
+s
+2 
+j f
+f 4 s (3.8)
+c
+ Bandwidth
+The bandwidth of the frequency response producing subband j is approximately half the
+width of the interval over which the frequency response is nonzero.
+1 1
+BW (w w) j 1 (3.9)
+2 2 1 2
+ Q factor
+The Q factor of the level j frequency response is given by
+w 2 
+Q c (3.10)
+BW 
+In this thesis, we used TQWT to reduce the resolution of the image and to improve
+recognition rate, Q factor of a wavelet is decided according to the frequency of image.
+3.2.5. Decision of Q Factor
+In this thesis decision of Q factor for TQWT is taken according to the frequency
+of the average image computed from training set images. For low frequency images, the
+Q factor can be used as a 1 and dyadic wavelet transform gives good results, but for high
+frequency images, Q must be greater than 1 to improve the performance of a system. So
+the decision of Q must depend upon the highest frequency component present in the
+44
+
+image. Here two dimensional FFT is used to find the highest frequency component
+present in the image; we call it the highest frequency index (Pixel position).
+One of the images from ORL database is shown in figure 3.14 (a), and its FFT
+magnitude plot shifted at a center is shown in figure 3.14 (b).
+Figure 3.14. (a) Image from ORL Database. (b) FFT Magnitude Plot Shifted at a Center.
+The scaling parameter is calculated from the highest frequency index (I ) and
+H
+total number of pixels in a row of the image (R ).
+T
+I
+ H (3.11)
+R
+T
+As explained in the above sections, to get well localized time domain response
+addition of and should be greater than 1. The redundancy r of WT should also be
+greater than 1. If r is close to unity, then the transition bands of filters will be a relatively
+narrow and time domain response will not be well localized [101]. Redundancy r is
+given by equation 3.4.
+Using equations 3.3 , 3.10 and 3.11 we can calculate and decide a Q factor,
+which depends on the highest frequency component present in the image.
+Let us consider the example of an image in ORL database. The original size of
+the image is (168 x 168), and it is resized to (100 x100), hence R = 100.
+T
+45
+
+After calculating FFT of an image, the magnitude plot of FFT is scanned to find the
+highest frequency component present in this image, and it is found to be 69.
+Therefore
+ = 69/100 = 0.69
+Let + = 1.3 ( + > 1)
+Then = 1.3-0.69 = 0.61 and
+w 2 
+Q c = 2.27 3.
+BW 
+This value of Q factor can be used to get TQWT of the given image.
+3.3. PRINCIPAL COMPONENT ANALYSIS
+Principal Component Analysis (PCA) is also known as Karhunen-Lo`eve
+transform. It is based on the second-order statistics of the input image. It is a standard
+technique used in statistical pattern recognition and signal processing for data
+dimensionality reduction and feature extraction. As the pattern often contains redundant
+information, mapping it to a feature vector can get rid of this redundancy and yet
+preserve most of the intrinsic information content of the pattern. These extracted
+features have a greater role in distinguishing input patterns. PCA is a linear
+transformation which captures the variance of the input data. The coordinate system of
+the data is rotated by PCA, so that the first-axis is parallel to the highest variance in the
+data (in a one-dimension projection). The remaining axes are parallel to the next highest
+variance of the data respectively. In other words, we can say that the first-axis will
+contain highest variance, the second-axis contain the second highest variance, etc. An
+example of two dimensional data variation is shown in Figure 3.15.
+46
+
+Figure 3.15. Example of PCA in Two Dimensions, PCA1 Is First Principal Component, PCA2
+Is Second Principal Component.
+3.3.1. Mathematics of PCA
+Principal Component Analysis (PCA) [102] has been proven to be an effective
+face-based approach. Sirovich and Kirby [32] first proposed a method using Karhunen-
+Loeve (KL) transform to represent human faces. In their method, faces are represented
+by a linear combination of weighted eigenvectors, known as eigenfaces. Turk and
+Pentland [34] developed a face recognition system using PCA.
+An image space is of very high dimensions equal to the number of pixels in the
+image. For example, for a grayscale image of size (Nx x Ny), the dimension of the image
+space is S, S being Nx times Ny. For the gray scale images, in each dimension the image
+could have a value in between 0 and 255. By converting an image into a vector, an
+image can be thought as a point in the image space. The Eigenface method finds a lower
+dimensional space for the representation of the face images. Eigenface is the
+implementation method of Principal Component Analysis (PCA) for images. In this
+method, the features of the images are obtained by finding the maximum deviation of
+each image from the mean image. This variance is obtained by eigenvectors of the
+covariance matrix of all the images. The eigenface spaces are obtained by applying
+eigenface method to the training images. Training images are then projected into the
+eigenface space. The test image is projected into this new space and the distance of the
+projected test image to the training images is obtained to classify the test image.
+47
+
+Some important details of the PCA are highlighted as follows [103].
+ Image vector
+Each image in training set of size ( N x N ) pixel is converted into a vector of size
+x y
+(S x 1) where S=N x N .
+x y
+ Image vector matrix
+Combine all training set image vectors into one matrix of size (S x N), where N is the
+number of training images.
+Training set image matrix X= [X X . . . . . . X ]
+1 2 N
+Where X X . . . . . X are image vectors of images 1, 2 . . . . .N respectively.
+1, 2 N
+ Mean Face
+The arithmetic average of the training image vectors is of size (S x1), and it is denoted
+by A
+X
+1 N
+A X (3.12)
+x N n
+n 1
+ Mean subtracted image
+After subtracting the average from each element of X, we get a modified vector of size
+(S x 1).
+X X A (3.13)
+n n x
+ Difference matrix
+The matrix is formed by all mean subtracted training image vectors. The size of this
+matrix is (S X N).
+X [X X ,.....X ] (3.14)
+1, 2 N
+ Covariance matrix
+The auto-covariance matrix M is of size (S X S) and defined by.
+48
+
+1 N
+M Cov(X) X X T X X T (3.15)
+N i i
+i 1
+In eigenface method, it is important to obtain the eigenvectors of the covariance
+matrix. These covariance matrix calculations are very hard because of higher
+dimensions. To reduce the computations eigenface method calculates the eigenvectors
+of the (N x N) matrix, where N is the number of face images, and obtain (S x S) matrix
+using the eigenvectors of the (N x N) matrix. Initially, a matrix Y has defined as:
+Y X T X 1 N X T X (3.16)
+N
+i 1
+Size of Y is (N x N).
+The eigenvectors v and the eigenvalues of Y are obtained from:
+i i
+Y v v (3.17)
+i i i
+Putting Y form equation 3.16 into the above equation gives:
+T
+X X v v (3.18)
+i i i
+Both sides of the above equation are multiplied byX .
+T
+X X X v X v
+i i i (3.19)
+After the proper arrangement of the above equation, we get:
+T
+X X X v X v
+i i i (3.20)
+49
+
+Which will give:
+M X v X v
+i i i (3.21)
+Now, after grouping X v and calling it as a variable , we can observe that
+i
+ X v
+i (3.22)
+T
+ is one of the eigenvectors of M= X X and its size is (S x 1).
+Thus, it is possible to obtain the eigenvectors of M by using the eigenvectors of
+Y. A matrix of size (S x S) is utilized instead of a matrix of size (N x N).
+Eigenvectors of the matrix M form an orthonormal basis for RS. This basis is
+called the K-L basis. Since the auto-covariance matrixes of the K-L eigenvectors are
+diagonal, it follows that the coordinates of the vectors in the sample space X with respect
+to the K-L basis are un-correlated random variables. Sample faces from ORL database
+and their average face is shown in figure 3.16 (a) and 3.16 (b) respectively.
+(a)
+(b)
+Figure 3.16. (a) Sample Faces From ORL Database (b) Average Face
+50
+
+Eigenvectors can be considered as the vectors pointing in the direction of the
+maximum variance. The value of the variance represented by eigenvector is directly
+proportional to the eigenvalue. Hence, the eigenvectors are sorted with respect to their
+corresponding eigenvalues. The eigenvector having the largest eigenvalue is marked as
+the first eigenvector, and so on. In this manner, the most generalizing eigenvector comes
+first in the eigenvector matrix. Suppose are eigenvalues of matrix M
+1, 2, . . . . . . N
+which are arranged in descending order according to their values and corresponding
+eigenvectors are u u , . . . . u respectively The size of each eigenvector is (S x 1) and
+1, 2 N .
+these are called eigenfaces. To plot these eigenfaces, eigenvectors are rearranged as
+(N x N ). Figure 3.17 shows first 8 eigenvectors computed using images of ORL
+x y
+database.
+Figure 3.17. First 8 Eigenvectors of ORL Database Images.
+It can be easily observed that most of the generalization power is contained in the first
+few eigenvectors. For example, 40 % of the total eigenvectors have 85 90 % of the
+total generalization power. Instead of using N eigenfaces , k eigenfaces can be used for
+the eigenface projections, where k < N.
+51
+
+ Projection
+PCA projects the data along the directions where the data varies the most. These
+directions are determined by the eigenvectors of the covariance matrix corresponding to
+the largest eigenvalues. The magnitude of the eigenvalues corresponds to the variance of
+the data along the eigenvector directions as shown in the figure 3.18.
+Figure 3.18. Data Spread Along PCA.
+After selecting the proper eigenvectors the training images are projected into the
+eigenface space and thus the weight of each eigenvector to represent the image in the
+eigenface spaces is calculated. This weight is simply the dot product of each image with
+each of the eigenvectors as given in equation 3.23.
+k
+X u (3.23)
+i i
+i 1
+Each face (subtracted from the mean) can be represented by a combination of eigenfaces
+which is shown in figure 3.19.
+52
+
+Figure 3.19. Face Constructed From Eigenvectors and Corresponding Weights.
+ Weight matrix
+ [ . . ]T (3.24)
+1 2 k
+Weight matrix is the projection of a training image on each of the eigenvectors. It is a
+representation of the training image in the eigenface spaces, and its size is (k x 1).
+At this point, the images are just composed of weights in the eigenface spaces,
+simply like they have pixel values in the image space. The important aspect of the
+eigenface transform lies in this property. Each image is represented by an image of
+size (N x N ) in the image space, whereas the same image is represented by a vector
+x y
+of size (k x 1) in the eigenface spaces. Moreover, having the dimension structure related
+to the variance of the data in hand makes the eigenface representations a generalized
+representation of the data. This makes the algorithm a solution to the curse of
+dimensionality problem [97] seen in the standard pattern recognition task.
+When a new test image is to be classified, it is also a mean subtracted and projected
+onto the eigenface space and Nearest Mean algorithm [34] is generally used for the
+classifycation of the test image vector in the standard eigenface method; that is, the test
+53
+
+image is assumed, belong to the nearest class by calculating the Euclidean distance of
+the test image vector to the mean of each class of the training image vectors.
+ Test image vector
+Converting a test image into vector X
+t.
+ Mean subtraction
+Subtracting test image vector from the mean vector calculated using training image set.
+X X A (3.25)
+t t x
+ Projection
+Projecting a mean subtracted test image on a eigenface space:
+ ' u X (3.26)
+i i t
+k
+X u (3.27)
+i i
+i 1
+ Weight matrix
+Weight matrix is the representation of the test image in the eigenface spaces, and its size
+is (k x1).
+ ' [ ' ' . . ']T (3.28)
+1 2 k
+ Similarity measure
+A similarity measure is defined as the distance between the test image vector and ith
+training image, i.e. ith class.
+ min ' (3.29)
+i
+54
+
+If is less than some predefined threshold , then a face is classified as belonging to
+the class i.
+A distance threshold is the maximum allowable distance from any face class,
+which is half of the distance between the two most distant classes;
+1
+Distance Threshold max( ' ) (3.30)
+2 i
+A classification procedure of the eigenface methods ensures that face image
+vectors should fall close, whereas non-face image vectors should fall far away.
+ If the image is an unknown face.
+ If the image belongs to the training face.
+To summarize, in face recognition, each training image is transformed into a
+vector by row concatenation. The covariance matrix is constructed from a set of training
+images. The significant features computed from covariance matrix are called eigenfaces.
+Basically, eigenface is the eigenvector obtained from PCA. The projection operation
+characterizes a face image by a weighted sum of eigenfaces. Recognition is performed
+by comparing the weight of each eigenface between unknown and reference faces.
+3.3.2. Limitations of PCA
+PCA has been widely adopted in human face recognition and face detection
+since 1987. However, in spite of PCA's popularity, it suffers from two major limitations:
+poor discriminatory power and large computational load. PCA gives a very good
+representation of the faces. For the two images of the same person, the similarity
+measured under PCA representation is very high. Yet, for the two images of different
+persons, the similarity measured is still high. It indicates that the PCA representation has
+a poor discriminatory power. The second problem with the PCA method is the high
+computational load for finding the eigenvectors.
+55
+
+In view of the limitations of the existing PCA-based approach, in this thesis we
+have used a method of applying PCA on wavelet subband. An image is decomposed into
+a number of subbands with different frequency components using the wavelet transform
+(WT) and then PCA is applied on the subband images.
+3.4. GENETIC ALGORITHM
+Best individuals in nature are those which are best suited to the environment.
+The survival capacity of individuals is determined by various features that characterize
+it. The features of individuals are determined by the individual's genetic content. The set
+of genes controlling features form the chromosomes, are the keys for the individuals to
+survive in a competitive environment. The joint action of nature selection and the
+recombination of genetic materials during reproduction is the driven force of evolution.
+The fittest individuals will only survive and reproduce so the genes of weaker
+individuals would die out gradually. This natural evolution process inspires the use of
+analogies of natural behavior, which led to the development of "evolutionary
+algorithms" (EAs). Genetic algorithm (GA) is one of the paradigms within EAs. Genetic
+algorithms may not reach to the global optimum solution, but they are good at finding an
+acceptable solution within an acceptable amount of time. GA is robust, and it can be
+used in a wide range of problem areas. It has a great performance when solving some
+difficult problems, which cannot solve well using specialized techniques. Improvements
+in specialized techniques could be made by combining these techniques with GAs.
+The idea of GAs was first introduced by John Holland in the 1970s and was later
+popularized by David Goldberg, who solved a difficult problem in the control of gas-
+pipeline transmission. Until the early 1980s, researches regarding GA were mainly
+theoretical, with only few real applications. De Jong and Hollstien devoted their efforts
+in bringing GA to an upper level, in hope that this approach will be able to provide a
+different perspective in solving optimization problems. De Jong's work is related to
+capturing the features of the adaptive mechanisms in the family of GAs. Hollstien s
+focused on the effect of different selection schemes and mating strategies on the
+56
+
+performance of GAs. The following years have witnessed the development of GA in the
+sciences, engineering where these algorithms are successfully applied to problems such
+as optimization, scheduling, clustering, path finding, etc.
+3.4.1. Biological Terminology
+All living organisms consist of cells. In each cell, there is a same set of one or
+more chromosomes. Chromosomes are strings of DNA. It serves as a model for the
+whole organism. A chromosome consists of genes, which are blocks of DNA. Each of
+the genes encodes a trait, for example, color of hair, color of eyes, etc. Possible setting
+for a trait (i.e. blue, brown color of eyes) is called alleles. Each gene is located at its own
+position in the chromosome. This position in the gene is called a locus. The set of all
+chromosomes is called the genome. Genotype is a particular set of genes in genomes.
+During fetal and later development, the genotype gives rise to the organism s phenotype,
+i.e. its physical and mental characteristics, such as eye color, height, brain size and
+intelligence [105-107].
+During reproduction, recombination (crossover) occurs. In recombination, genes
+are exchanged between each point of chromosomes to form a gamete (a single
+chromosome) and then gametes from the two parents, pair up to create a full set of new
+chromosomes. Offsprings (new chromosome) are then mutated. Mutation means
+changing the bit of DNA. This change is mainly due to errors in copying genes from a
+parent. The fitness of an organism is the probability that an organism is able to
+reproduce, or it is a measure of success of an organism in its life.
+3.4.2. Search Space
+When we are solving the problem, we want to find a solution of the problem.
+This solution should be the best among others. The space of all possible solutions is
+called search space. In the search space, each point represents one feasible solution.
+Each feasible solution is marked by fitness for the problem. Looking for a solution
+means looking for any minimum or maximum in the search space. Searching for best
+57
+
+solution is complicated. It is difficult to decide where to start and where to look for the
+solution. There are many methods for finding some suitable solution, not necessarily the
+best solution, for example, hill climbing, tabu search, simulated annealing and genetic
+algorithm. Genetic algorithms are based on Darwin s theory about evolution. The First
+step of an algorithm is to generate a set of solutions (chromosomes) called a population.
+To form a new population, solutions from one population are taken, with a hope that the
+new population will be better than the old one. Solutions that are selected to form
+offspring are selected according to their fitness. This process is repeated until some end
+condition is satisfied.
+3.4.3. Operators of GA
+In Genetic algorithm, different operations are used to generate new offspring
+[107]. Some of the operators are explained in the following section.
+3.4.3.1. Chromosome
+Chromosomes should contain information about the solution. Different encoding
+schemes are used for representation of chromosomes.
+ Binary Encoding Schemes
+In a binary encoding scheme, every chromosome contains a string of bits 0 and 1.
+The chromosome could then look like this:
+Chromosome 1 : 1 1 1 1 1 0 0 0 0 0 1 1 0 0
+Chromosome 2 : 1 1 0 1 1 0 1 0 0 0 1 1 0 1
+Each bit in binary string of chromosome represents some characteristic of the solution.
+ Value Encoding
+Value encoding uses real numbers, complicated values or characters to represent
+chromosomes. Examples are :
+58
+
+Chromosome 1 : 1.23 3.24 4.12 5.61 7.12 8.34 2.00
+Chromosome 2 : back right left forward top bottom
+Chromosome 3: A B E J H W P L T R S
+It is good for special problems, but it is often necessary to develop new crossover and
+mutation specific for the problem.
+ Permutation Encoding
+Permutation encoding is generally used in problems where ordering is needed,
+such as task ordering problem or travelling salesman problem. In this encoding each
+chromosome is a string of numbers, and numbers are in sequence. Examples of
+chromosome are:
+Chromosome 1: 1 3 6 8 9 2 4 6 7
+Chromosome 2: 8 6 5 4 3 2 1 8 7
+Permutation encoding is useful for ordering problems, hence in these problems, some
+types of crossover and mutation corrections (real sequence) must be made so that there
+will be consistency in the chromosome.
+ Tree Encoding
+Tree encoding is mainly used for evolving programs or expressions. In tree
+encoding each chromosome is a tree of objects, such as functions or commands in a
+programming language. Examples of tree encoding chromosomes are:
+Chromosome 1:
+59
+
+Chromosome 2:
+Tree encoding is good for programs. Programming language LISP generally uses this
+encoding scheme.
+3.4.3.2. Crossover
+Crossover is an important operator of GA. Performance of GA depends upon a
+crossover operator. The crossover operator depends upon encoding scheme of
+chromosomes. Different methods of crossover are used for different encoding schemes.
+Few methods of binary encoding schemes are given here. It is used to crossover the bits
+from the parent chromosomes.
+ Single Point Crossover
+In single point crossover, random point is selected and the string form staring part
+of chromosome up to the crossover point is copied from one parent, and the remaining
+part is copied from the second parent to get a new offspring.
+Parent 1 :
+1 1 1 1 0 0 0 0 0 1 0 1 0 0 1 0 1 0 1 0
+Parent 2 :
+1 0 0 1 0 0 0 1 1 1 1 1 1 1 1 0 0 0 1 1
+60
+
+Offspring :
+1 1 1 1 0 0 0 0 0 1 1 1 1 1 1 0 0 0 1 1
+ Two Point Crossover
+In two point crossover, to get a new offspring, two points are selected randomly
+and binary string from starting part of chromosomes to the first crossover point is copied
+from one parent, the between first and second crossover point is copied from second
+parent, and the rest is copied from the first parent.
+Parent 1 :
+1 1 1 1 0 0 0 0 0 1 0 1 0 0 1 0 1 0 1 0
+Parent 2 :
+1 0 0 1 0 0 0 1 1 1 1 1 1 1 1 0 0 0 1 1
+Offspring :
+1 1 1 1 0 0 0 0 0 1 11 1 1 1 0 1 0 1 0
+ Uniform Crossover
+In uniform crossover, bits are randomly copied from the first parent or from the
+second parent to get a new offspring.
+Parent 1 :
+1 1 1 1 0 0 0 0 0 1 0 1 0 0 1 0 1 0 1 0
+Parent 2 :
+1 0 0 1 0 0 0 1 1 1 1 1 1 1 1 0 0 0 1 1
+61
+
+Offspring:
+1 1 1 1 0 0 0 1 1 1 0 1 11 1 0 1 0 1 0
+ Arithmetic Crossover
+In arithmetic crossover arithmetic operation is performed to get a new offspring.
+Parent 1 :
+1 1 1 1 0 0 0 0 0 1 0 1 0 0 1 0 1 0 1 0
+Parent 2 :
+1 0 0 1 0 0 0 1 1 1 1 1 1 1 1 0 0 0 1 1
+Offspring :
+1 0 0 1 0 0 0 0 0 1 0 1 0 0 1 0 0 0 1 0
+(Parent 1) AND (Parent 2)
+3.4.3.3. Mutation
+Mutation is also one of the important operations in GA. Mutation generates new
+offspring from a single parent. In mutation, selected bits of chromosomes are flipped.
+The mutation rate is generally very low.
+Parent:
+1 1 1 1 0 0 0 0 0 1 0 1 0 0 1 0 1 0 1 0
+Offspring:
+1 1 1 1 0 1 0 0 1 1 0 1 0 0 0 0 1 0 1 0
+62
+
+3.4.4. Parameters of GA
+There are two basic parameters of GA - crossover probability and mutation
+probability.
+ Crossover Probability
+It is the probability of performing the crossover. If a probability of crossover is
+100%, then all offsprings are formed by crossover. If probability is 0%, whole new
+generation is formed from exact copies of chromosomes from old population.
+ Mutation Probability
+It is the probability of performing the mutation. If the mutation is not used then,
+the offspring is considered as it is after crossover. If the probability of mutation is 100%,
+whole chromosome is changed, if the probability is 0%, nothing is changed.
+ Population Size
+Population size is also one of the important parameters. It is about a number of
+chromosomes in the population. If there are very few numbers of chromosomes, a
+possibility of performing crossover is less and a small part of the search space is
+explored. On the other hand, if there are a large number of chromosomes in a
+population, GA slows down. Research shows that after a certain limit, it is not useful to
+increase population size, because the speed of solving the problem becomes slower.
+3.4.5. Selection
+Chromosomes are selected from the population as parents. According to Darwin's
+evolution theory, the best ones should survive and create new offspring. Various
+methods can be used to select the best chromosomes, for example, roulette wheel
+selection, tournament selection, Boltzmann selection, rank selection, steady-state
+selection and some others. Some of these methods are described in this section.
+63
+
+3.4.5.1. Roulette Wheel Selection
+In Roulette Wheel population s total fitness score is represented by a pie chart,
+or roulette wheel.
+To each member of the population, a slice of the wheel is assigned. The size of
+the slice is proportional to individual s fitness score. The member is selected by
+spinning the ball, and parents are selected according to their fitness. The better is a
+fitness score of chromosomes; they have more chances to be selected. Roulette wheel
+and slice assigned according to fitness score is shown in figure 3.20.
+15%
+25%
+10% 31%
+12%
+7%
+Figure 3.20. Roulette Wheel and The Fitness Score Assigned to Slice.
+3.4.5.2. Rank Selection
+Three rank selection methods are explained here.
+ Linear Ranking Selection
+In linear ranking selection, the individuals are ranked according to the fitness
+values. Individuals with high fitness values will be ranked higher and those with low
+fitness values will have lower ranks. Individuals are then selected with a probability that
+is linearly proportional to the rank of the individuals in the population. This will give the
+same chance of selection to all chromosomes. But this method will have slower
+convergence, because the best chromosomes will not differ so much from other ones.
+64
+
+ Steady-State Selection
+This selection has an idea that large part of chromosomes should survive to the
+next generation. GA selects a few good chromosomes with a high fitness score for
+creating a new offspring. Some bad chromosomes with low fitness score are removed,
+and the new offspring is placed in their place.
+ Elitism
+While creating new population by crossover and mutation, it is possible that, we
+will lose the best chromosome. First elitism, copy the best chromosome or a few best
+chromosomes to new population and then the classical way are used for selection.
+Elitism can improve performance of GA, because it prevents losing of the best found
+solution.
+3.4.6. Outline of the Basic Genetic Algorithm
+i) Population: Random population of n chromosomes (suitable solutions for the
+problem) is generated.
+ii) Fitness: The fitness f(x) of each chromosome x in the population is evaluated.
+iii) New population: A new population is created by repetition of following steps till
+the new population is completed.
+iv) Selection: Two parent chromosomes from a population are selected according to
+their fitness. The better is the fitness score of chromosome, the bigger is the chance
+to get selected.
+v) Crossover: With a crossover probability, crossover is used for parents to form a
+new offspring (children). If no crossover was performed, the offspring is an exact
+copy of parents.
+vi) Mutation: With a mutation probability, mutate a new offspring.
+vii) Accepting: Place new generated offspring in a new population.
+viii) Replace: Use new generated population for a further processing of an algorithm.
+ix) End condition: Check if the end condition is satisfied, if yes go to step 10.
+65
+
+x) Stop: stop and return the best solution in current population.
+xi) Loop: Go to step 2.
+In this thesis, Genetic algorithm is used to select a best subset of
+eigenfeatures. Best eigenfeatures improve the face recognition performance. It
+reduces computation and increases recognition rate. Moreover, selection of features
+depends upon a database used.
+3.5. CLASSIFICATION
+This section includes the discussion on various distance measures used to
+classify test images and SVM classifiers.
+3.5.1. Distance Measure
+Using PCA, as explained in section 3.4, a subset of the principal components of a
+set of training faces is computed. Training images and test image are projected into
+principal components space to get feature vectors. Comparison between images is
+performed by calculating the distance between these vectors. Generally, comparison of
+face images is performed by finding the Euclidean distance between these feature
+vectors, but many other distance measures are also used. The mathematical formulation
+of these distance measures [108] used for recognition is presented in this section.
+Let X, Y are eigenfeature vectors of length n. Then we can calculate the
+following distances between these feature vectors:
+ Manhattan distance (L1 metrics, city block distance)
+n
+d X,Y x y (3.31)
+i i
+i 1
+66
+
+ Euclidean distance (L2 metrics)
+d X,Y X Y (3.32)
+ Minkowski distance (L metrics)
+p
+n
+d(X,Y) ( |x y |p)(1/p) (3.33)
+i i
+i 1
+ Squared Euclidean distance (sum square error, SSE)
+n
+d X,Y X Y 2 x y 2 (3.34)
+i i
+i 1
+ Mean squared error (MSE)
+1 1 n
+d(X,Y) X Y 2 (x y )2 (3.35)
+n n i i
+i 1
+ Angle based distance
+n
+ x y
+i i
+d(X,Y) Cos(X,Y) i 1 (3.36)
+n n
+ x2 y2
+i i
+i 1 i 1
+67
+
+ Chi square distance
+n (x y )2
+d(X,Y) x2 i i (3.37)
+x y
+i 1 i i
+ Canberra distance
+n x y
+d(X,Y) i i (3.38)
+x y
+i 1 i i
+ Modified Manhattan distance
+n
+ x y
+i i
+d(X,Y) i 1 (3.39)
+n n
+ x y
+i i
+i 1 i 1
+ Modified SSE-based distance
+n
+ (x y )2
+i i
+d(X,Y) i 1 (3.40)
+n n
+ x2 y2
+i i
+i 1 i 1
+68
+
+3.5.2. Support Vector Machines
+Support vector machines (SVMs) are set of supervised learning algorithms. It
+was first proposed by Vapnik in mid 90 s for classification and regression [109]. SVM is
+learning algorithm based on statistical learning theory and has a strong mathematical
+foundation and applied to many real-world problems, such as text, image, voice
+categorization, handwritten character recognition, etc. Support Vector Machines (SVMs)
+were initially developed for classification, which separates the two data sets by
+searching for an optimal separating the hyperplane (OSH) between them. If data is not
+linearly separable, then it is transformed into new space using kernel and then finds the
+OSH. If data is not at all separable, then it searches the OSH, which maximizes the
+margin and minimizes the misclassifications [110].
+3.5.3. Learning Task
+SVMs are binary classifier and are used to classify two classes. Following section
+explains the classification of linearly separable data, non-linearly separable data and
+data, which is not separable.
+ Linearly Separable Data
+If data is linearly separable, then two classes can be separable by finding a linear
+hyperplane between them.
+Consider a binary classification problem with input points having l training examples
+x ( i=1,2, .l ) and corresponding class labels are y = 1, the expression for
+i i
+decision function is:
+f(x) sign(w.x b) (3.41)
+Where, w is the vector orthogonal to the hyperplane.
+Figure 3.21 shows two data sets separated by the hyperplane.
+69
+
+Figure 3.21 Data Sets Separated by Hyperplanes.
+The point which directly lies on the hyperplane satisfies the condition:
+w.x b 0 (3.42)
+The points lie on the left side of the hyperplane must satisfy following condition:
+w.x b 0 (3.43)
+The points lie on the right side of the hyperplane must satisfy following condition:
+w.x b 0 (3.44)
+Equations 3.43 and 3.44 can be formulated as:
+y (x .w b 0) (3.45)
+i i
+If all the input points to hold the above condition, then classification is correct.
+So it is necessary to optimize the parameters w and b. We get different hyperplanes for
+different values of w and b but we must find the optimal hyperplane which maximizes
+the margin between two sets. In figure 3.22 two possible hyperplanes are shown, out of
+which the hyperplane which has a larger margin width is the optimal hyperplane.
+70
+
+Figure 3.22. Possible Hyperplanes.
+2
+The width of margin is given by , The aim is to maximize a marginal width.
+w
+2
+2
+Thus, the optimum hyperplane is one, which maximizes or minimizes w subject
+w
+to constraints of equation 3.45.
+This is constrained optimization problem and can be solved by the Lagrangian
+Multiplier method. Suppose is the Lagrangin multiplier, then equation 3.45 achieves
+following Lagrangian.
+1 l l
+L w 2 y (x.w b) (3.46)
+P 2 i i i i
+i 1 i 1
+L must be minimized with respect to w and b.
+P
+Differentiation of the equation with respect to w and b should be equal to zero.
+Taking the derivative of equation 3.46 with respect to w and b and equating it to zero
+gives:
+l
+ y 0 (3.47)
+i i
+i 1
+l
+w y x (3.48)
+i i i
+i 1
+71
+
+Substituting equation 3.47 and 3.48 in 3.46 gives:
+1
+L y y x.x (3.49)
+D i 2 i j i j i j
+i i,j
+The optimization problem is maximizing L and find values of .There is one
+D
+value of associated with each support vector. Data points having > 0 are called
+i
+support vectors. Support vectors lie closest to hyperplane and are critical elements in the
+data set. Changing support vector changes a hyperplane. Data points, with = 0 do not
+i
+decide the shape of decision boundary.
+After finding optimal hyperplane, it is a time to classify the data points. An
+instant x can be classified by determining the side of the decision boundary it falls. It is
+by checking the sign of following equation.
+l
+f(x) sign(w.x b) sign( y (xx) b) (3.50)
+i i i
+i 1
+ Non Linearly Separable Data
+If data is not linearly separable, then SVM transforms this data into higher
+dimensional space using kernel function. In high dimension space, data is linearly
+separable. After transforming data in high dimension space, SVM finds optimize
+hyperplane and mapped back into the input space which gives a non linear decision
+surface.
+From the equation 3.49 we can notice that the data points x appear in the form of
+i
+inner product:
+x.x (x ). (x ) (3.51)
+i j i j
+Solving equation 3.51 is computationally expensive, so mapping can be done using
+kernel:
+K(x.x ) (x ). (x ) (3.52)
+i j i j
+72
+
+Now, the learning task involves maximization of the following objective function:
+1
+L y y k(x,x ) (3.53)
+D i 2 i j i j i j
+i i,j
+Where k (x,x) is the kernel function.
+i
+The classification depends on a sign of following function:
+l
+f(x) sign( yk(x,x) b) (3.54)
+i i i
+i 1
+ Kernel Functions
+Some important kernel functions are:
+ Linear kernel
+K(x,x) (x.x 1) (3.55)
+i i
+ Polynomial Kernel
+K(x,x) (x.x 1)p (3.56)
+i i
+Where p is the degree of polynomial.
+ Radial Basis Kernel
+2
+x x
+i j
+K(x,x) e 2 2 (3.57)
+i
+Where is the standard deviation of a Gaussian function.
+73
+
+ Non Separable Data
+Real world data sets contain noise and cannot be separated by an optimal
+hyperplane. If the data points are within the margin of separation, then it is difficult to
+find the optimal hyperplane. These points can either fall on the correct side of the
+decision surface, but within the separation region or fall on the wrong side of decision
+surface. In this case slack variable is used and constraint becomes:
+y (w.x b) 1 , x (3.58)
+i i i i
+ 0
+i
+Objective function penalizes for misclassified instances and those within the margin.
+The optimization problem now becomes:
+1
+min w 2 C (3.59)
+2 i
+i
+C is a trade off parameter between margin width and misclassification. The high
+value of C causes a margin to be hard and leads to better separation where as a low
+value of C causes a margin to be soft with lots of permitted errors, and separation will be
+fuzzy. The value of C is found during training.
+3.5.4. Multi-Class Classification
+Binary SVMs can be used for multiclass classification. One-verses-all or one-
+verses-one approaches are used for multiclass classification. The number of binary
+SVMs used to solve multi-class classification is proportional to a number of classes of
+input data.
+ One-verses-all
+In this approach k-1 classes are combined out of k classes into a single
+class and trains it against the remaining classes. To train all classes, the
+procedure is repeated for each class in k, thus the training results in k SVM s.
+74
+
+ One-verses-one
+This approach trains k(k-1)/2 classifiers. Each classifier is trained for data
+from two classes. To select the most favorable class out of k classes, a voting is
+used. If x is classified as qth class, then a vote for the qth class is increased by one
+otherwise the rth class is increased by one. If both the classes have the same
+number of votes, then the class with lower index is selected.
+75

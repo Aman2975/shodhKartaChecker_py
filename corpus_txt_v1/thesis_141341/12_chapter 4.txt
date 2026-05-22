@@ -1,0 +1,755 @@
+84
+CHAPTER 4
+MULTIRESOLUTION GABOR FEATURE EXTRACTION
+4.1 INTRODUCTION
+Atherosclerosis is a disease in which plaque gets build up inside
+carotid arteries. Plaque is formed due to the deposition of materials like fat,
+cholesterol, calcium and other substances found in the blood. Plaque hardens
+and narrows arteries that limit the flow of oxygenated blood to the brain. On
+complete blockage, it may lead to severe heart attack or stroke. This plaque
+deposition can be identified by obtaining the images by scanning and
+analyzing it. Texture classification of atherosclerotic plaque tissue is done
+using B-mode ultrasound images of common carotid artery. Using discrete
+wavelet transform the decomposition of plaque is carried out for texture
+feature analysis under various scales of Gabor orientations. The texture
+features like mean, standard deviation, entropy, contrast, correlation and
+homogeneity of the detail sub-images are extracted for five scales and seven
+orientations of the detail sub-images.
+4.2 DISCRETE WAVELET TRANSFORM
+In discrete wavelet transform (DWT), the original image is filtered
+using a low pass and a high pass filter yielding the images L and H
+respectively. The low-pass filtered image L is further low pass filtered and
+down-scaled yielding an approximation image LL. The image L is high-pass
+filtered to produce the vertical detail sub-images. Similarly, the high-pass
+
+85
+filtered image H is further low pass and high pass filtered along with down-
+sampling to yield horizontal and diagonal detail sub-images respectively. The
+detail sub-images describes local changes in brightness in the original image.
+Figure 4.1 represents the first level of decomposition where A1, H1, V1, D1
+are sub-images obtained during level 1.
+A H
+1 1
+V D
+1 1
+Figure.4.1 First level of decomposition using DWT
+The DWT of a signal x[n] is computed using the inner product of
+the signal and a family of functions, (t) and (t). The functions form an
+j,k j,k
+orthonormal set of vectors, a combination of which can completely define the
+signal, and hence, allow its analysis in many resolution levels. The functions
+ (t) and (t) consist of versions of the prototype scaling (t) and wavelet
+j,k j,k
+functions (t) that are discretized at level j and at translation k.
+( ) ( ) ( )
+( ) ( ) ( )
+For implementing the DWT, only the coefficients of the two half
+band-filters: a low pass h(k) and high pass g(k) = (-1)kh(k-1) filter are
+required.
+( ) , - ( )
+
+86
+( ) , - ( )
+Hence, the DWT is defined as follows:
+ , - ( )
+ , - ( )
+where and are the coefficients of approximation and diagonal detail
+sub-images respectively at level n and location n. The outputs and
+j
+are down-sampled by two in each level of decomposition. Hence, the time
+resolution is halved, and the frequency resolution is doubled.
+Figure 4.2 Schematic diagram of 2D DWT
+For images, the 2-D DWT can be used. 2-D DWT consists of a
+DWT on the rows of the image and a DWT on the columns of the resulting
+image. The result of each DWT is followed by down-sampling on the
+columns and rows respectively. The decomposition of the image yields four
+sub-images for every level. Each approximation sub-image (A) shown in
+j
+Figure 4.2 is decomposed into four sub-images A Dh Dv and Dd in
+j+1, j+1, j+1 j+1
+
+87
+the next level. Each detail sub-image is the result of a convolution with two
+half-band filters: a low pass and a high pass for Dh, a high pass and a low
+j
+pass for Dv, and two high pass filters for Dd The result of decomposition is
+j j.
+the detail sub-image which includes the horizontal, vertical and diagonal sub-
+image at every level. In DWT, only the approximation image is considered for
+next level of decomposition.
+4.3 GABOR FILTER
+Texture segmentation algorithm inspired by the multi-channel
+filtering theory is used. The channels are characterized by a bank of Gabor
+filters that nearly uniformly covers the spatial-frequency domain. Gabor
+filters are a group of wavelets. The basic wavelet formula is formed by
+modulating Gaussian function with complex sinusoidal function. A set of
+Gabor filtered images is obtained by convolving the image with Gabor filters.
+The filtered images represent the image information at a certain scale and
+orientation. Gabor features are calculated from each filtered image. The
+Gabor filters have an optimal localization in the joint spatial or spatial-
+frequency domain according to the uncertainty principle. This selective band
+pass filters with different radial spatial frequency, scale and orientation have
+optimum resolution in the time and frequency domains that resemble the
+simple visual cortical cell characteristics. The three major disciplines where
+the Gabor filters are used for texture segmentation are:
+ Investigating the best frequencies and orientations in an
+image according to the characteristics of a specific textured
+image.
+ Inventing robust feature extraction and feature reduction
+methods.
+
+88
+ Employing the best classification and segmentation methods,
+to the optimal extracted features.
+4.3.1 Feature Extraction using Gabor filters
+Image details at multiple resolutions are characterized using the texture
+features extracted from detail sub-images of wavelet transform applied on the
+atheromatous plaque from the carotid ultrasound images. The asymptomatic
+images are differentiated from symptomatic images using the features,
+extracted from discrete wavelet decomposition of images combined with five
+different scales and seven different orientations of Gabor transform.
+Gabor transform of the images are obtained by convolving the images with
+Gabor filters. The resultant images represent the image information at a
+certain scale and orientation. The discrete Gabor wavelet transform of the
+image, I(x,y) with size PxQ, is given by the convolution:
+( ) ( ) ( ) ( )
+where s, t are the mask size variables, generated from dilation and rotation of
+the following mother wavelet:
+( )
+( ) ( )
+where W is called the modulation frequency. ( ) is Gaussian modulated
+x
+by a complex sinusoid. The self-similar Gabor wavelets can be obtained
+through the generating function:
+( ) ( ) ( )
+
+89
+where m and n specify the scale and orientation of the wavelet respectively. In
+addition:
+ ( ) ( )
+ ( ) ( )
+where >1, = n / ,
+( ) ( )
+( )
+( ) 
+( )
+( )
+( )
+. / ( )
+Here a is the scale factor, corresponds to the highest central
+frequency and to the lowest central frequency of interest. Features are
+extracted using Gabor transform under five scales and seven orientations over
+the detail sub-images decomposed using DWT. Totally thirty five sets of
+values were evaluated for each feature of the detail sub-images. With the help
+of the features extracted, the plaque can be characterized as symptomatic or
+asymptomatic using classifiers.
+
+90
+4.4 STATISTICAL FEATURES
+Feature extraction is transforming the input data into the set of
+features. It is a form of dimensionality reduction. If the input data is too large
+to be processed and redundant then the data will be transformed into a
+reduced set of features. The extracted features that are carefully chosen are
+expected to extract the relevant from the input data to perform the desired task
+using the reduced representation. In this work, carotid plaque features were
+extracted by using the following methods:
+ Spatial gray level dependence matrices
+ Gray level difference statistics
+ Gray levels run length statistics
+4.4.1 Spatial Gray Level Dependence Matrices
+The spatial gray level dependence (co-occurrence) matrices as
+proposed by Haralick et al are based on the second-order joint conditional
+probability density functions. Assuming the two pixels (k, l) and (m,n) with
+distance d in direction of the angle , have gray level i and gray level j. The
+following texture measures are computed based on the probability density
+functions. Here G is the number of gray levels used, is the mean value,
+is the standard deviation and P( ) is the marginal probability.
+The contrast or local intensity variation measure will favor
+contributions from P(i, j) away from the diagonal, i.e. i j and is given by
+Equation (4.16).
+ { ( )} | | ( )
+
+91
+Correlation gives the measure of gray level linear dependence
+between the pixels relative to each other at the specified positions.
+* + ( ) ( )
+ ( )
+In the image, homogeneity given in equation (4.18) is a measure of
+region uniformity. Homogeneous image will contain only few gray levels,
+giving gray level co-occurrence matrices (GLCM) with relatively high values
+of P(i, j).
+ * ( )+ ( )
+The average, variance and entropy are computed as follows:
+ ( ) ( )
+For those elements that differ from the average value of P(i, j),
+variance given in Equation (4.20) puts relatively high weights on them.
+ ( ) ( ) ( )
+ ( ) ( ( )) ( )
+The average of SGLDM feature values computed for horizontal and
+vertical detail sub-images for five scales and 7 orientations are given in Table
+4.1. The features average, variance and entropy have not shown any
+
+92
+difference and only those features that showed difference between the classes
+are given in the Table 4.1.
+Table 4.1 Average of different orientation scale SGLDM feature values
+of detail sub-images
+Horizontal detail sub-image values Vertical detail sub-image values
+Image Type
+Contrast Correlation Homogeneity Contrast Correlation Homogeneity
+Symptomatic images
+Image1 0.75910 0.87855 0.88997 3.35355 0.24941 0.62091
+Image2 0.78040 0.87727 0.80770 3.25557 0.31507 0.62119
+Image3 0.72023 0.88503 0.79479 3.40740 0.24265 0.67779
+Image4 0.58667 0.85866 0.84544 2.97775 0.29595 0.63792
+Image5 0.75714 0.87077 0.87709 3.47396 0.37223 0.61626
+Asymptomatic images
+Image 1 0.97827 0.74866 0.78050 4.45918 0.21297 0.60587
+Image 2 1.08603 0.80563 0.77099 4.36674 0.17319 0.61288
+Image 3 1.62439 0.77783 0.66816 4.80604 0.17086 0.53546
+Image 4 1.07090 0.74245 0.74301 4.36149 0.19689 0.59385
+Image 5 0.86334 0.80353 0.84004 4.25736 0.18091 0.60681
+On an average, it is observed from the Table 4.1 that the contrast
+values are greater for asymptomatic images than the symptomatic images.
+Moreover, the correlation and homogeneity values are greater for
+symptomatic cases than the asymptomatic cases.
+4.4.2 Gray Level Difference Statistics
+The Gray Level Difference Statistics algorithm uses first order
+statistics values based on the absolute differences between pairs of gray levels
+or average gray levels to extract the texture features. Mean, energy, entropy
+and contrast are computed using the Equation (4.22) to Equation (4.25).
+
+93
+ ( ) ( )
+( ) | ( )| ( )
+( ) ( ) ( )
+Table 4.2 Average of different orientation scale GLDS feature values of
+detail sub-images
+Horizontal detail image values Vertical detail image values
+Image Type
+Mean Energy Entropy Mean Energy Entropy
+Symptomatic images
+Image1 0.00796 0.14478 2.55455 0.00461 0.15075 1.88948
+Image2 0.00740 0.13660 2.43846 0.00500 0.14025 2.01684
+Image3 0.00483 0.22279 1.97517 0.00450 0.15314 1.89424
+Image4 0.00621 0.16719 2.27686 0.00474 0.15027 1.97054
+Image5 0.00389 0.27145 1.71756 0.00314 0.22605 1.47966
+Asymptomatic images
+Image 1 0.01483 0.14189 1.97861 0.00874 0.03532 3.67615
+Image 2 0.01557 0.12733 2.13655 0.00824 0.03378 3.60954
+Image 3 0.02978 0.04139 4.23330 0.02968 0.05175 4.21464
+Image 4 0.01822 0.06275 3.60780 0.02529 0.07988 4.01223
+Image 5 0.00588 0.13076 2.12528 0.00941 0.10981 3.72750
+( ) ( ) ( ) ( )
+
+94
+where ( ) is the image, N and M represent the image size. Here
+represent the intensities of and element of the two dimensional image,
+and is the average intensity of all pixels in the image.
+From the Table 4.2, it was observed that the mean and entropy
+values are greater for asymptomatic images than the symptomatic images
+whereas the energy values are greater for symptomatic cases than the
+asymptomatic cases.
+4.4.3 Gray Level Run Length Statistics
+The Gray Level Run Length Statistics (GLRS) also known as
+GLRLM (Gray level Run length matrix) is based on computing the number of
+gray-level runs of various lengths. A gray level run is a set of consecutive and
+collinear pixel points having the same gray level value. The run length
+computed as the number of pixel points in the run. It is used to extract the
+following features:
+( )
+( ) ( )
+( ) ( ) ( )
+( ) ( )
+( )
+( ) [ ( )] ( )
+( ) [ ( )] ( )
+
+95
+( )
+( ) ( )
+( ) ( ) ( )
+where P(i, j) represents the run frequency with run length j having gray
+level i.
+The average GLRS feature values of different orientation scales computed for
+the horizontal and vertical detail sub-images of symptomatic and
+asymptomatic cases are given in Table 4.3 and Table 4.4 respectively.
+Table 4.3 Average of different orientation scale GLRS feature values of
+Horizontal detail sub-images
+Image Type SRE LRE GLN RP RLN LGRE HGRE
+Symptomatic images
+Image1 0.040 41874.770 294.633 0.006 123.358 0.864 1.545
+Image2 0.051 33902.077 319.906 0.007 188.924 0.929 1.285
+Image3 0.033 51187.230 276.590 0.005 165.545 0.909 1.365
+Image4 0.025 55244.235 272.509 0.005 188.802 0.928 1.289
+Image5 0.055 33616.557 312.358 0.007 172.192 0.825 1.702
+Asymptomatic images
+Image 1 0.364 42764.130 390.576 0.006 127.497 0.760 1.920
+Image 2 0.169 31594.510 332.071 0.007 78.055 0.815 1.841
+Image 3 0.165 33582.230 321.067 0.007 92.349 0.849 1.203
+Image 4 0.076 23697.760 389.979 0.010 57.722 0.776 1.895
+Image 5 0.101 16654.400 491.968 0.013 55.444 0.737 2.050
+From the Table 4.3, it is observed that the feature values SRE,
+GLN, RP and HGRE of asymptomatic horizontal detail sub-images are
+greater than the values of symptomatic horizontal detail sub-images. Further,
+the features values LRE, RLN, and LGRE are greater for symptomatic
+
+96
+horizontal detail sub-images than the horizontal detail sub-images of
+asymptomatic cases.
+Table 4.4 Average of different orientation scale GLRS feature values
+of vertical detail sub-images
+Image Type SRE LRE GLN RP RLN LGRE HGRE
+Symptomatic images
+Image1 0.437 6655.77 897.590 0.025 330.465 0.686 2.256
+Image2 0.546 553.80 96.736 0.078 57.297 0.730 2.080
+Image3 0.404 1295.56 120.233 0.044 47.065 0.751 1.994
+Image4 0.432 14039.63 158.364 0.014 188.905 0.729 2.083
+Image5 0.391 13116.08 579.267 0.015 167.938 0.717 2.132
+Asymptomatic images
+Image 1 0.032 65984.37 266.635 0.000 241.652 0.975 1.099
+Image 2 0.227 38292.17 304.582 0.006 120.144 0.846 1.618
+Image 3 0.035 67237.21 266.339 0.000 247.876 0.982 1.073
+Image 4 0.074 60454.27 269.347 0.004 205.076 0.946 1.215
+Image 5 0.114 51578.19 276.312 0.005 162.977 0.911 1.356
+The Table 4.4 clearly shows that feature values LRE, RLN and
+LGRE of asymptomatic vertical detail sub-images are greater than the values
+of symptomatic vertical detail sub-images. Further, the case is vice-versa for
+the features SRE, GLN, RP and HGRE. The computed feature values are
+applied to the classifiers for class identification of carotid images.
+4.5 RESULTS AND DISCUSSION
+The computer-aided medical decision support system for carotid
+plaque classification is implemented using MATLAB 7.0. The B-mode
+ultrasound images acquired using ATL HDI 3000 machines were normalized
+before processing. About 50 images from symptomatic and asymptomatic
+plaque subjects each were used for the plaque feature analysis. The images
+
+97
+from symptomatic and asymptomatic plaque subjects were despeckled using
+the proposed nonlinear mean filter that removes speckle noise and retains the
+fine details with maximum PSNR and SSIM values.
+[
+a) Approximation image b) Horizontal sub-image
+c) Vertical sub-image d) Diagonal sub-image
+Figure 4.3 Detail sub-images of DWT for Symptomatic plaque
+For plaque feature analysis, the ROI is cropped after identification
+using KFCM and active contour segmentation methods. The plaque portion is
+decomposed in to approximation, horizontal, vertical and diagonal detail sub-
+images using one level DWT and the results are shown in Figure 4.3 and
+Figure 4.4 for symptomatic and asymptomatic plaque images respectively.
+Gabor transform orients the detail sub-images from DWT under
+five different scales. The statistical features are extracted from Gabor filtered
+detailed sub-images of wavelet transform of plaque for five scales and seven
+orientations and are used for classification.
+
+98
+a) Approximation image b) Horizontal sub-image
+c) Vertical sub-image d) Diagonal sub-image
+Figure 4.4 Detail sub-images of DWT for Asymptomatic plaque
+Scale
+m=1
+m=2 m=3 m=4 m=5
+Orientation
+Theta=0
+Theta=30
+Theta=45
+Theta=60
+Theta=90
+Theta=120
+Theta=135
+Figure 4.5 Gabor output images of horizontal detail sub-image
+
+99
+The Gabor oriented horizontal and vertical detail sub-images of
+DWT for 5 scales and 7 orientations are shown in Figure 4.5 and
+Figure 4.6 respectively. The feature values are extracted for each of the
+images shown.
+Scale
+m=1 m=2 m=3 m=4 m=5
+Orientation
+Theta=0
+Theta=30
+Theta=45
+Theta=60
+Theta=90
+Theta=120
+Theta=135
+Figure 4.6 Gabor output images of vertical detail sub-image
+The SGLDM, GLDS and GLRS features computed for 5 scales and
+7 orientations of a sample horizontal detail sub-image are plotted in Figure
+4.7 to Figure 4.18. Similarly features extracted from a sample vertical detail
+sub-image are given in Table 4.5 and Table 4.6.The orientation angles are 0,
+30, 45, 60, 90, 120 and 135 degrees for scales 1 to 5.
+
+100
+Table 4.5 SGLDM and GLDS feature values of vertical detail sub-image
+of a symptomatic plaque computed for 5 scales and 7
+orientations
+Scale Orientation Contrast Correlation Homogeneity Mean Energy Entropy
+1 0 1.814 0.4130 0.7008 0.0032 0.1737 1.626
+1 30 0.016 0.0418 0.9921 0.0012 0.9681 0.737
+1 45 5.481 0.2356 0.5191 0.0077 0.0540 2.614
+1 60 3.180 0.4160 0.6106 0.0061 0.0770 2.334
+1 90 4.257 0.3125 0.6034 0.0007 0.0636 0.258
+1 120 5.431 0.2696 0.5098 0.0086 0.0424 2.746
+1 135 0.902 0.3959 0.7720 0.0025 0.2231 1.410
+2 0 4.123 0.3124 0.6190 0.0051 0.1051 2.116
+2 30 2.264 0.2379 0.6435 0.0038 0.1250 1.804
+2 45 5.565 0.2190 0.5159 0.0076 0.0545 2.594
+2 60 3.832 0.2700 0.5602 0.0067 0.0640 2.433
+2 90 2.831 0.2421 0.6447 0.0030 0.1705 1.556
+2 120 5.744 0.2373 0.5061 0.0079 0.0460 2.639
+2 135 3.909 0.3260 0.5953 0.0047 0.1049 2.019
+3 0 3.945 0.2383 0.5551 0.0066 0.0647 2.410
+3 30 4.175 0.2265 0.5536 0.0061 0.0680 2.323
+3 45 5.579 0.2179 0.5146 0.0076 0.0542 2.600
+3 60 5.943 0.2161 0.5100 0.0073 0.0575 2.534
+3 90 3.828 0.2360 0.5681 0.0056 0.0766 2.220
+3 120 5.589 0.2205 0.5147 0.0077 0.0537 2.613
+3 135 4.215 0.2441 0.5530 0.0064 0.0651 2.373
+4 0 6.014 0.2093 0.5080 0.0073 0.0569 2.546
+4 30 4.321 0.2122 0.5391 0.0072 0.0577 2.527
+4 45 5.573 0.2179 0.5154 0.0076 0.0544 2.597
+4 60 5.502 0.2206 0.5174 0.0075 0.0552 2.580
+4 90 4.255 0.2138 0.5414 0.0070 0.0592 2.498
+4 120 5.562 0.2195 0.5156 0.0076 0.0544 2.600
+4 135 5.993 0.2090 0.5087 0.0073 0.0573 2.536
+5 0 5.527 0.2188 0.5169 0.0075 0.0551 2.583
+5 30 5.527 0.2189 0.5169 0.0075 0.0550 2.584
+5 45 5.514 0.2192 0.5173 0.0075 0.0553 2.579
+5 60 5.524 0.2187 0.5170 0.0075 0.0552 2.581
+5 90 5.537 0.2187 0.5167 0.0076 0.0549 2.586
+5 120 5.518 0.2187 0.5171 0.0075 0.0553 2.579
+5 135 5.529 0.2186 0.5169 0.0075 0.0550 2.584
+
+101
+The Gabor features calculated from the approximation and diagonal
+detail sub-images of DWT do not show much difference between the
+symptomatic and asymptomatic cases. The details sub-images that showed
+difference between the two classes are selected and used for classification.
+Hence the horizontal and vertical detail sub-image features are used for
+analysis and classification.
+1.2
+1
+0.8
+t
+s
+a
+r t 0.6
+n
+o Symptomatic Subject
+C
+0.4
+Asymptomatic Subject
+0.2
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.7 Contrast variations of plaques
+The feature values calculated for symptomatic and asymptomatic
+plaque subjects were compared. The variations of feature values for sample
+images from horizontal detail sub-images of symptomatic and asymptomatic
+cases are given from Figure 4.7 to Figure 4.18.
+In the first order statistical measures only the contrast shown in
+Figure 4.7 and correlation shown in Figure 4.8 showed differences in values
+between the symptomatic and asymptomatic subjects under smaller scales.
+
+102
+0.92
+0.9
+0.88
+0.86
+n
+o
+it 0.84
+a
+le
+r 0.82 Symptomatic Subject
+r
+o
+C Asymptomatic Subject
+0.8
+0.78
+0.76
+0.74
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.8 Correlation variations of plaques
+The variation of homogeneity and energy for scales 1 to 5 at
+orientations angles 0, 30, 45, 60, 90, 120 and 135 degrees computed for
+horizontal detail sub-images of symptomatic and asymptomatic plaque images
+are shown in Figure 4.9 and Figure 4.10.
+1
+0.9
+0.8
+s
+e 0.7
+u
+la
+V 0.6
+y
+t
+ie 0.5
+n Symptomatic Subject
+e
+g 0.4
+o
+m Asymptomatic Subject
+o 0.3
+H
+0.2
+0.1
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.9 Homogeneity variations of plaques
+
+103
+0.6
+0.5
+0.4
+y
+g
+r e 0.3
+n Symptomatic Subject
+E
+Asymptomatic Subject
+0.2
+0.1
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.10 Energy variations of plaques
+3.5
+3
+2.5
+y 2
+p
+o
+r
+t Symptomatic Subject
+n 1.5
+E
+Asymptomatic Subject
+1
+0.5
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.11 Entropy variations for plaques
+It is observed that the homogeneity, energy, and entropy values
+given in Figure 4.9, Figure 4.10 and Figure 4.11 respectively do not show
+many differences in values between the two classes in this case.
+
+104
+0.08
+0.07
+0.06
+s
+0.05
+e
+u
+la
+0.04
+V
+E
+Symptomatic Subject
+R
+S 0.03
+Asymptomatic Subject
+0.02
+0.01
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.12 SRE variations of plaques
+The GLRS features for Gabor transformed horizontal and vertical
+detail sub-images were extracted for symptomatic and asymptomatic cases
+and they are shown in Figure 4.12 to Figure 4.18.
+70000
+60000
+50000
+s
+e 40000
+u
+la
+V
+E 30000
+Symptomatic Subject
+R
+L Asymptomatic Subject
+20000
+10000
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.13 LRE variations of plaques
+
+105
+350
+300
+250
+s
+e
+u 200
+la
+V
+N 150
+Symptomatic Subject
+L
+G
+Asymptomatic Subject
+100
+50
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.14 GLN variations of plaques
+The number of statistical features computed are seven for each scale and
+orientation of the horizontal detail sub-image.
+0.008
+0.007
+0.006
+s
+0.005
+e
+u
+la 0.004
+V Symptomatic Subject
+P
+R 0.003
+Asymptomatic Subject
+0.002
+0.001
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.15 RP variations of plaques
+
+106
+Table 4.6 GLRS feature values of vertical detail sub-image of a
+symptomatic plaque computed for 5 scales and 7 orientations
+scale orientation SRE LRE GLN RP RLN LGRE HGRE
+1 0 0.310 28692 353.372 0.008 115.174 0.795 1.819
+1 30 0.344 26469 367.878 0.009 125.235 0.785 1.859
+1 45 0.344 24331 386.961 0.009 121.811 0.774 1.903
+1 60 0.334 27653 360.573 0.009 123.728 0.790 1.839
+1 90 0.336 28704 353.372 0.008 126.805 0.795 1.819
+1 120 0.336 27198 362.188 0.009 122.701 0.789 1.844
+1 135 0.310 28592 354.167 0.008 114.813 0.795 1.821
+2 0 0.343 25261 376.935 0.009 122.345 0.780 1.880
+2 30 0.323 28030 356.559 0.008 118.838 0.793 1.828
+2 45 0.332 26641 367.878 0.009 119.199 0.785 1.859
+2 60 0.329 27673 358.963 0.008 120.287 0.791 1.835
+2 90 0.336 27470 360.573 0.009 123.911 0.790 1.839
+2 120 0.330 27332 361.380 0.009 120.000 0.790 1.842
+2 135 0.352 25093 379.428 0.009 126.766 0.778 1.886
+3 0 0.323 27808 357.359 0.008 117.913 0.792 1.831
+3 30 0.330 27436 361.380 0.009 120.083 0.790 1.842
+3 45 0.325 27305 362.997 0.009 117.397 0.789 1.846
+3 60 0.327 27515 359.767 0.009 118.678 0.791 1.837
+3 90 0.325 27593 358.963 0.008 117.750 0.791 1.835
+3 120 0.327 27372 361.380 0.009 118.185 0.790 1.842
+3 135 0.325 27711 358.161 0.008 118.749 0.792 1.833
+4 0 0.327 27698 358.963 0.008 119.140 0.791 1.835
+4 30 0.325 27575 360.573 0.009 118.728 0.790 1.839
+4 45 0.326 27499 361.380 0.009 118.360 0.790 1.842
+4 60 0.325 27513 360.573 0.009 117.954 0.790 1.839
+4 90 0.328 27328 362.188 0.009 119.099 0.789 1.844
+4 120 0.325 27455 361.380 0.009 118.366 0.790 1.842
+4 135 0.329 27606 359.767 0.009 120.010 0.791 1.837
+5 0 0.325 27455 361.380 0.009 118.366 0.790 1.842
+5 30 0.325 27455 361.380 0.009 118.366 0.790 1.842
+5 45 0.325 27455 361.380 0.009 118.366 0.790 1.842
+5 60 0.325 27455 361.380 0.009 118.366 0.790 1.842
+5 90 0.325 27455 361.380 0.009 118.366 0.790 1.842
+5 120 0.325 27455 361.380 0.009 118.366 0.790 1.842
+5 135 0.325 27455 361.380 0.009 118.366 0.790 1.842
+
+107
+250
+200
+s e 150
+u
+la
+V
+N
+Symptomatic Subject
+L 100
+R
+Asymptomatic Subject
+50
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.16 RLN variations of plaques
+1
+0.9
+0.8
+0.7
+s
+e 0.6
+u
+la
+V 0.5
+E Symptomatic Subject
+R
+G 0.4
+L Asymptomatic Subject
+0.3
+0.2
+0.1
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.17 LGRE variations of plaques
+
+108
+1.8
+1.6
+1.4
+1.2
+s
+e
+u
+la 1
+V
+E R 0.8 Symptomatic Subject
+G
+H Asymptomatic Subject
+0.6
+0.4
+0.2
+0
+1 3 5 7 9 11131517192123252729313335
+7 Orientations (0,30,45,60,90,120,135) at 5 scales (1 to 5)
+Figure 4.18 HGRE variations of plaques
+For the detail sub-images, each statistical parameter was evaluated
+at five scales and seven orientations. Hence the total number of values for
+each parameter is 35 for each deatil sub-image. In otherwords the horizontal
+and vertical detail sub-image of a plaque subject is analyzed using parameters
+at 35 different orientation scales each. This results in 70 values for each
+category of plaque for each parameter. Similarly the same feature behaviour
+was observed form vertical detail sub-images of the two classes.
+On comparing the features of horizontal and vertical detail sub-
+images of plaques most of the features like energy, contrast, SRE, RP, GLN,
+and HGRE have greater values for symptomatic cases than the asymptomatic
+cases. It was also observed that most of the asymptomatic images produced
+LRE, RLN and LGRE values greater than the symptomatic cases. So these
+features can be used for differentiating the plaque types and applied to neural
+network and support vector machine for classification.
+
+109
+4.6 CONCLUSION
+The plaque images of symptomatic and asymptomatic subjects
+were analyzed under multiresolution using DWT and Gabor transform.
+Statistical features like SGLDM, GLDS and GLRS were extracted for
+horizontal and vertical detail sub-images of DWT for five scales and seven
+orientations using Gabor transform. From the results, it was observed that
+horizontal and vertical detail sub-images showed difference in feature values
+between symptomatic and asymptomatic plaque subjects. The horizontal and
+vertical detail sub-image of a plaque subject is analyzed using parameters at
+35 orientation scales each. This results in 70 values for each category of
+plaque for each parameter. To automate the classification process, these
+features were applied to neural network and support vector machine for
+classification.

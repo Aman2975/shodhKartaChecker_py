@@ -1,0 +1,641 @@
+79
+CHAPTER 5
+AN AREA EFFICIENT AND HIGH THROUGHPUT
+MULTI-RATE QUASI-CYCLIC LDPC DECODER
+5.1 INTRODUCTION
+Among a variety of existing parity check matrices, the well
+known quasi-cyclic (QC) LDPC codes (Fossorier 2004) are preferred over
+the pseudo-random LDPC codes for high speed decoding architecture
+designs. Due to their excellent decoding performance and less memory
+requirement for efficient hardware implementation, QC-LDPC codes are
+adopted in various advanced wireless communication standards such as
+Wireless Local Area network (WLAN) (IEEE P802.11 WWiSE Proposal
+2004), Worldwide Interoperability for Microwave Access (WI-MAX)
+(IEEE P802.16e Proposal 2005) and Wireless Personal Area Network
+(WPAN) (IEEE Std. P802.15.3c proposal 2009).
+Recently a number of iterative decoding algorithms with good
+error correcting performance and varying complexity for hardware
+implementation of LDPC codes have been proposed (Mansour 2006), (Hu
+et al 2001). Among various iterative decoding algorithms the min-sum
+algorithm (MSA) (Anastasopoulos 2001) and its variants (Chen &
+Fossorier 2002) achieve a good trade-off between decoding performance
+and hardware complexity. Based on the iterative decoding algorithms
+LDPC decoding architectures can be categorized into three domains 1)
+Serial decoder (Masera et al 2007) 2) Fully Parallel decoder (Chandrasetty
+
+80
+& Aziz 2012) and 3) Partially Parallel decoder (Kang & Park 2006). For
+more efficient design of QC-LDPC codes the partially parallel decoding
+architectures are preferred over serial and fully parallel decoders.
+Compared to fully parallel decoding architecture, partially parallel
+decoders have less processing units without the requirement for additional
+memory storage blocks and can yield better decoding throughput than
+serial decoders. Therefore, due to their efficient memory usage and
+enhanced parallel level decoding and high core utilization partially
+parallel decoding architectures are widely adopted in many high speed
+wireless applications (Vaz & Gerald 2013).
+In this chapter, an area efficient and high throughput multi-rate
+QC-LDPC decoder for IEEE 802.11n (WLAN) applications is proposed.
+The proposed partially parallel decoder design is based on Normalized
+Min-Sum decoding algorithm. In the proposed decoder, four design
+techniques are employed to reduce overall decoder area and power
+dissipation. Implementation results show that the proposed QC-LDPC
+decoder features small size and achieves high throughput with low power
+dissipation.
+5.2 BACKGROUND ON QUASI-CYCLIC LDPC DECODERS
+QC LDPC is the most popular class of structured LDPC codes
+which has demonstrated appealing hardware implementation results. QC
+LDPC code is defined by a sparse parity check matrix H, which is
+composed of N (block rows) K (block columns) square sub-matrices.
+Each array of a s s square sub-matrix is cyclically shifted from identity
+matrix I by an offset factor p. The partially parallel architectures for
+LDPC decoding can be classified as: (1) block serial architecture
+(Gunnam et al 2007) and (2) direct mapping architecture (Shih et al 2008).
+In block serial architecture, all the elements in one block are processed
+
+81
+concurrently and these architectures require permutation networks. These
+block serial architectures can achieve high decoding throughput with
+comparable hardware complexity by adopting Normalized Min-Sum
+algorithm (NMSA) (Zhao et al 2005), Turbo decoding message passing
+(TDMP) algorithm (Mansour 2006) and Offset min-sum algorithm
+(OMSA) (Chen & Fossorier 2002). In direct mapping architectures, one
+element of all the blocks are updated simultaneously and these
+architectures do not require any permutation networks. Consequently, the
+direct mapping architectures can be used to implement area efficient
+decoding architectures with reduced hardware complexity by utilizing
+original two phase message passing (TPMP) algorithm (Gallager 1962)
+and Min-Sum plus correction factor algorithms (Mohsenin et al 2010). In
+this chapter, the proposed QC-LDPC decoder design is based on the
+scheduling of direct-mapping architectures. By which the consecutive data
+obtained during the during the check node and the variable node update
+process are processed simultaneously.
+5.3 LAYERED DECODING SCHEME
+In this chapter, row based layer scheduling (Mansour &
+Shanbhag 2006) is utilized to enhance the overall decoding throughput of
+the proposed QC-LDPC decoder. This scheduling method has been
+investigated in TDMP layered decoding (Mansour 2006) and extended
+layer decoding to improve the decoding throughput with faster decoding
+convergence. The row layered decoding is performed by partitioning the
+check nodes horizontally into Z layers. By employing row layered
+decoding, all the extrinsic messages required to complete a row layer can
+be updated in a single clock cycle. This in turn reduces the total number of
+decoding iterations compared to two-phase decoding approach (Gallager
+1962).
+
+82
+Let the set of variable nodes that participate in check node c is
+denoted as N(c), and set of check nodes in which variable nodes participate
+is denoted as M( ). Also N(c)\ and M( )\c denotes the set N(c) and M( )
+excluding variable node and check node c. The decoding steps of the row-
+layered normalized Min-Sum algorithm is given as:
+Step 1: Initialization
+For all the check node c and variable node set
+ (0) =0 and (0) =Q (5.1)
+c c i
+where Q is the log - likelihood ratio (LLR) information generated from
+i
+((cid:5))
+channel output and (cid:1) denotes the outgoing LLR information from check
+(cid:2)(cid:3)
+node c to variable node .
+Step 2: Iterative Decoding
+For 0 i Z i 1 , the following four steps are carried out.
+max
+Step 3: Check node to Variable node update
+ (i) = sign( (i 1)) ( min (i 1) (i) ) (5.2)
+c n' N(m)\n n'c n' N(m)\n n'c d c (m)
+where the normalized factor (i) = 0.75 (Cui et al 2011)
+d (m)
+c
+Step 4: Variable node to Check node update
+ (i) =Q + (i) (5.3)
+ c i m '
+m' M(n)\m
+
+83
+where (cid:7) ((cid:5)) denotes the outgoing LLR information from variable node to
+(cid:3)(cid:2)
+check node c.
+ (i) =Q + (i) (5.4)
+ i m '
+m' M(n)
+((cid:5))
+where (cid:7) denotes a posteriori LLR information computed at each
+(cid:3)
+iteration.
+Step 5: Hard Decision
+Let X be the nth bit of the decoded codeword.
+n
+If (i) <0, X =1else X =0 (5.5)
+ n n
+Compared to row layered decoding, column layered decoding also
+achieves similar decoding performance and convergence speed. However, due
+to its inherent computational complexity, row layered decoding is often
+preferred over column layered decoding (Radosavlijevic et al 2005).
+Therefore, in order to facilitate high speed decoding with reduced
+computational and hardware complexity row layered decoding with
+normalized min-sum algorithm (Zhao et al 2005) is used.
+5.4 DESIGN TECHNIQUES FOR THE PROPOSED QC-
+LDPC DECODER
+In this section, the four design techniques including an
+optimized base matrix reordering, overlapped message passing, an
+improved early termination scheme and non-uniform quantization scheme
+for the proposed QC-LDPC decoder is discussed.
+
+84
+5.4.1 An Optimized Base Matrix Reordering
+Figure 5.1 shows the base matrix H with a code rate of 1/2
+defined in IEEE 802.11n (WLAN) standard (IEEE P802.11 WWiSE
+Proposal 2004), the dashes in the matrix represent the null matrices and
+the shift amounts for the corresponding cyclic shifted sub-matrices are
+denoted as numbers in the matrix. The Base matrix H illustrated in
+base
+Figure 5.1 shows that the zero and non-zero sub-matrices comprising of
+12 rows and 24 columns are distributed randomly and unevenly. In
+general, the conventional message passing process consists of computing
+and passing all the updated check nodes and variable node messages
+iteratively. In this iterative message passing process, the check node
+update begins only upon the completion of all the variable node process
+and vice versa. Therefore, in order to avoid the idle time between variable
+node and check node operations, which leads to memory access conflicts
+the rows and columns of base matrix can be reordered with suitable
+folding factor. However, the conventional base matrix reordering process
+for very large codes results in memory access conflicts. This memory
+access conflict arises in multi-rate decoders when messages from different
+base matrices are required to be stored in independent block RAMs. To
+overcome this drawback, an optimized base matrix reordering technique is
+utilized. In this technique a folding scheme is utilized for base matrix
+reordering. By utilizing folding scheme the messages from different base
+matrices can be shared with same block RAM, especially for a QC-LDPC
+code with lot of circulants. This methodology, in turn reduces the overall
+memory resources required for storing and accessing operations in the
+decoding process. Furthermore, by utilizing an optimized base matrix
+reordering the data locality can be preserved without mitigating the
+decoding performance.
+
+85
+Figure 5.1 Original Base matrix for (1944, 972) WLAN standard
+In this chapter, the row layered decoding process
+(Radosavlijevic et al 2005) is carried out by partitioning the rows of a base
+matrix H into Z=3 layers. Figure 5.2 shows the reordered base matrix
+base
+with a folding factor of 243 (81 3). However, if the total number of layer
+groups is increased, the decoding throughput is affected due to decrease in
+critical path delay. Therefore, by efficiently partitioning the check nodes
+the overall gate count of the decoder can be reduced by the hardware
+sharing mechanism. The first layer Z contains the row layers that
+0
+mod(j,3)=0, where j is the layer row index. The second layer contains
+those layer rows that mod(j,3)=1. Finally, the third layer contains the layer
+rows that mod(j,3)=2. Therefore, all the non-zero sub matrices in each row
+layer is distributed into these Z=3 layers evenly. Moreover, the total
+memory bank in the partitioned layers can be easily divided into 3
+memory banks to provide 3 independent read-write ports without memory
+access conflicts. In the proposed QC-LDPC decoder, the memory access
+conflicts are averted by using row block wise scanning round (RBSR) and
+column block wise scanning round (CBSR) for whole decoding operation.
+This scanning process reduces the total number of memory accessing bits
+per iteration and in turn enhances the throughput. This scanning process
+
+86
+can be carried out within a single working frequency which is much
+applicable for high speed wireless communication systems.
+Figure 5.2 Reordered base matrix for (1944, 972) WLAN standard
+with a folding factor of 243
+5.4.2 Overlapped Message Passing Scheme
+By utilizing the systematic nature of QC-LDPC codes, the
+overlapped message passing schedule (Yongmei Dai et al 2008) can be
+used to improve the decoding throughput of the decoder. In the
+conventional non-overlapped message passing (NOVM) scheme as shown
+in Figure 5.3 the check node and variable node messages are computed
+one after the other. Therefore, total number of clock cycles required for
+the non-overlapped message passing is given by (2 Z i ), where Z is
+max
+the single block row or single block column and i is the maximum
+max
+number of decoding iterations. The overlapped message (OVM) schedule
+is shown in Figure 5.4. In the OVM schedule, instead of waiting for the
+completion of CNU message computations, the VNU message
+computations can begin after W clock cycles of CNU and vice versa,
+t
+where W is the waiting time. The waiting time decides the exact time
+t
+when the overlapping message process can begin. The total number of
+
+87
+clock cycles required for the overlapped message passing is given as
+(Z i + W ).
+max t
+Figure 5.3 Scheduling for non-overlapped message passing process
+Figure 5.4 Scheduling for overlapped message passing process
+In this work, for a (1944, 972) parity check matrix the folding
+factor is chosen to be 243 and accordingly there are only four CNUs and
+eight VNUs in the corresponding decoding architecture. For the codeword
+length of 1944 the size of one single block row and one single block
+column consist of 81 rows and 81 columns respectively. By utilizing non-
+overlapped message passing schedule a total of 243 clock cycles are
+required to complete all the check node operations. However, for variable
+node operation, 8 columns can be simultaneously completed in one clock
+cycle. In order to complete variable node operations of 8 block columns
+81 clock cycles are required. Therefore, 243 clock cycles are required to
+complete the entire column operations. By utilizing non-overlapped
+
+88
+operations alternatively results in lower hardware utilization efficiency
+(HUE) (Jie Jin, and Chi-Ying 2009) of 50% and longer decoding latencies.
+However, by using the overlapped operations each group of messages can
+be mapped into one parallel check node unit (CNU) or variable node unit
+(VNU) respectively. This process increases the hardware utilization ratio
+from 50% to 75% compared to non-overlapped message passing scheme.
+Therefore, for a (1944, 972) QC-LDPC code total number of
+clock cycles required for non-overlapped and overlapped method for 10
+decoding iterations is given as (81 6 10= 4860) and (81 (4 
+10+1)=3321). Furthermore, the overlapped message passing scheme saves
+about 31.67% of clock cycles needed for the decoding process. From
+Table 5.1 it is evident that by utilizing overlapped message passing
+scheme, the overall hardware utilization efficiency of the decoder
+increases, which in turn reduces the overall hardware complexity of the
+decoder.
+Table 5.1 Overall performance comparison between non-
+overlapped message passing scheme and overlapped
+message passing scheme
+Hardware
+HUE Total number of
+clock cycles
+Folding
+Factor Total Total
+number Number NOVM OVM
+of CNUs of VNUs
+NOVM OVM
+81 1 = 81 12 24 50% - 810 -
+81 3 = 243 4 8 50% 75% 4860 3321
+
+89
+5.4.3 Improved Early Termination Scheme
+In general, the traditional decoding process requires a fixed
+number of decoding iterations to complete the overall decoding process.
+Sometimes even if the optimal decoding performance is reached within
+fewer decoding iterations, the decoding process is terminated only after
+completing the specified number of decoding iterations. Even though this
+traditional decoding process is very easy to implement, it requires a lot of
+complex mathematical computations and statistical information on each
+decoded data bits. In general, the ET scheme (Li et al 2006) is used to
+reduce the overall power consumption of the decoder by reducing the
+unwanted total number of decoding iterations. However, during the
+iterative decoding process of the conventional ET scheme the decoding
+iterations cannot be terminated if the received codewords are highly
+corrupted due to channel noise.
+In this chapter, an improved ET scheme based on high
+throughput mode is utilized. In the proposed ET scheme, the succeeding
+codeword can be decoded immediately when the previous codeword is
+detected as a valid codeword in two successive decoding iterations.
+Moreover, by using the improved ET scheme the decoding process is
+halted if the signs of all the extrinsic messages are not altered between two
+successive decoding iterations. Figure 5.5 shows the comparison of
+average iteration termination between proposed ET scheme (PET) and
+traditional ET scheme (TET) (Li et al 2006) for a (1944, 972) parity check
+matrix of IEEE 802.11n standard.
+By utilizing the proposed ET scheme, the decoding iteration can
+be terminated in both low SNR and high SNR region as shown in
+Figure 5.5. However, the traditional ET scheme is more effective in a high
+SNR region only, which is illustrated in Fig.5.5. Moreover, the LDPC
+
+90
+codes defined in WLAN standard are systematic codes in which the
+message bits directly exist in the codeword itself. Thus, for the (1944,
+972) irregular LDPC code, it will be enough to check 972 message bits
+instead of total 1944 bits. Therefore, PET based on high throughput mode
+avoids the unnecessary decoding iterations (cycles) and in turn enhances the
+decoding throughput and reduces the overall power consumption of the
+decoder.
+Figure 5.5 Overall comparisons of average terminating iterations
+between proposed ET (PET) scheme and traditional ET
+(TET) scheme.
+5.4.4 Non-uniform Quantization
+Quantization process (Zarubica et al 2008) is a method of
+approximating the continuous set of values with a finite set of values. In
+
+91
+general, the input to the decoder remains always same as the original value,
+but the output values will always be one among the finite set of values.
+Quantization schemes can be classified as uniform and non-uniform
+quantization schemes. In uniform quantization the range of soft information is
+divided into equally spaced set of information and in non-uniform
+quantization scheme the range of soft information is divided into an unequally
+spaced set of information. Non-uniform quantization schemes can be utilized
+to reduce the total memory bits without degrading the decoding performance.
+In the proposed QC-LDPC decoding architecture by employing 5-bit non-
+uniform quantization, about 25% reduction in the total amount of memory
+bits can be achieved for a (1944, 972) irregular LDPC code of WLAN
+standard. For a 6-bit uniform quantization scheme the total variable node
+memories required are 34992 (3 24 486). However, for 5 bit
+non-uniform quantization scheme the total memories required are 29160
+(3 24 405), about 17% of variable node memories are reduced.
+Similarly, for check node memory 110808 (81 36 38) for 6-bit uniform
+quantization and for 5-bit non-uniform quantization 102060 (81 36 35)
+are required for check node memory and about 8% of check memories can
+be reduced. Table 5.2 shows the 5-bit non-uniform quantization scheme.
+Table 5.2 5-bit non-uniform quantization scheme
+Quantization Step Floating Point Number Range
+Value
+2-3 (0.125) 0 |y| 0.750
+2-2 (0.250) 0.875 |y| 1.750
+2-1 (0.500) 1.875 |y| 3.875
+
+92
+5.5 PROPOSED QC LDPC DECODER ARCHITECTURE
+The proposed decoder architecture is designed specifically for
+IEEE 802.11n (WLAN) standard applications. The overall decoder
+architecture is shown in Figure 5.6. As shown in Figure 5.6 the proposed
+decoder hardware includes 3 (24 405) variable node memories,
+2 (81 81) logarithmic barrel shifters, 81 check node memory data paths
+and 81 (36 35) check node memories, where 24 is the total number of
+block columns and (27 3=81) is the sub-matrix size of IEEE 802.11n
+LDPC block code of block length 1944. Then the check node memory
+36 35 can be written as [(12 3) (24 sign bits of 24 variable nodes + 4
+bit index of minimum + 3 bit 1st minimum + 3 bit 2nd min magnitude + 1
+bit XOR of sign variable nodes)]. For eighty one variable node messages
+(81 5 =405 bits) are stored in each variable node memory and sends 81
+variable node messages to 81 check node units in parallel.
+The overall decoding process of the proposed decoding
+architecture is carried out in two phases: 1) Check node phase and 2)
+Variable node phase. The maximum size of sub-matrices for a block
+length of 1944 LDPC code is fulfilled by using 81 processing cells in each
+cluster. Moreover, the high precision messages are routed by a two 81 81
+logarithmic barrel shifters (Brack et al 2006, Rovini et al 2007). The
+logarithmic barrel shifters are composed of multi size circular shifting
+networks consisting of several flexible adaptation networks with multi
+stage multiplexers. These logarithmic barrel shifters are designed in such a
+manner they can support predefined expansion factors for IEEE 802.11n
+(WLAN) standard and in this work it supports only cyclic shift widths
+equal to or less than 81. The corresponding channel values and exchanged
+
+93
+messages during the iterative decoding process are stored in the memory
+banks. The 81 5 =405-bit register is used to store the shift size of each
+sub-matrix.
+5.5.1 Memory Optimization
+The memory structure of the proposed decoder is comprised of
+four functional blocks. The first one is the variable node memory, which
+consists of 3 (24 405) variable node memories which are used for storing
+and updating operations. Each variable node stores 405 bits and sends 81
+variable node messages to 81 check node units in parallel. The second one
+is the check node memory which comprises of 81 (36 35) check node
+memories.
+Figure 5.6 Proposed QC-LDPC Decoder Architecture compatible
+for IEEE 802.11n applications
+
+94
+The check node memory is used to retain the decoded sum
+message from the previous decoding iteration and provides it to the next
+check node decoding phase. The third one is the min sum memory bank,
+which stores the different minimum messages generated by the check
+node process and is updated according to the variable node update
+process. In the min sum memory bank the first three memories are used to
+store 1st minimum, 2nd minimum messages and their indexes respectively.
+The remaining 24 memory slots are reserved for the minimum
+sign bit messages obtained from different columns of sparse parity check
+matrix H. The last one is the channel value memory bank, which stores 5-
+bit intrinsic channel information which is controlled by buffer
+management. The buffer management combined with address generator
+and message passing scheduler allocates the hardware resources needed
+for each iteration. The message passing scheduler controls the order of
+messages that have to be passed between the node processor and
+memories. During the iterative decoding process the 1st 81 81 logarithmic
+barrel shifting network is used to shift the variable node messages before
+sending it to check node unit for processing. Similarly, the check node
+processed messages are again stored in variable node memory after
+shifting back to their original positions.
+In general, for all the (N,K,s,p) QC LPDC code in IEEE
+802.11n standard has the following features (1) the check node degree (d )
+c
+is less than number of block columns K for irregular QC-LDPC matrix H.
+(2) The total number of non-zero sub-matrices p in the parity check matrix
+H is almost the same for various code rates i.e. (p= d N). The traditional
+c
+way of storing the valid sign bit t during each decoding iteration increases
+i
+the total number of registers which leads to high hardware complexity. To
+overcome this drawback, in this work instead of storing valid sign bits, the
+
+95
+intermediate sign bit t' =[MSB]message is stored along the sign of all the
+i i
+extrinsic messages (R). In the proposed work signs of extrinsic messages
+are updated as shown in Figure 5.7. For d =5 R =t' R for i = 1,2,3,4,5.
+c i i
+From Table 5.3 it is shown that the proposed sign storing scheme can
+reduce the 36% of memory bits and 83 % of registers required during a
+sign bit storing process.
+Table 5.3 Comparison between traditional and proposed sign
+storing schemes
+Memory bits required 5832
+Traditional sign storing
+scheme
+Registers Required 486
+Memory bits required 3732
+Proposed sign storing
+scheme
+Registers Required 81
+Figure 5.7 Proposed sign bit update process for extrinsic messages
+5.5.2 Check Node Unit (CNU) Architecture
+The proposed check node unit (CNU) architecture is shown in
+Figure 5.8. The proposed check node unit (CNU) architecture consists of
+
+96
+two main blocks, namely (1) Message computation block and (2)
+Magnitude computation block. In message computation block the high
+precision information bits (LLR) are fed as input which starts the
+decoding process. In this phase, unlike BP algorithm (Richardson &
+Urbanke 2001) the NMSA algorithm (Zhao et al 2005) converts the
+received stream of information into 1st minimum and 2nd minimum value
+by using less number of addition and comparison operations. Compared to
+BPA this phase does not require any complex arithmetic operations such
+as exponential and logarithmic computations.
+The processed data are sent to 405 bit register for further
+processing and processed data s are stored in the CNU memory bank. The
+data select block selects the required data to be processed and the
+minimum index and sign index of the processed data is also stored
+temporarily in this block. From there it is quantized in the uniform to non-
+uniform (U2NU) converter. The quantized values are then sent to the
+variable node unit as an input. The magnitude computation block
+compares the index and sign bits of the received data. Moreover, it
+ensures that the intrinsic LLR message length is equal to the extrinsic
+message length, i.e. processed data from variable node unit (VNU). The
+final sign bit values and indexes are stored in sign memory bank and their
+temporary index is stored in position block after parity calculation. The
+processed messages with errors are then corrected with normalization
+factor. In this work, the normalization factor value is set at (i) = 0.75.
+d (m)
+c
+After processing, the final values are stored in check node memory.
+
+97
+Figure 5.8 Proposed Check Node Unit (CNU) Architecture
+5.5.3 Variable Node Unit (VNU) Architecture
+The proposed VNU architecture is depicted in Figure 5.9. The
+symbol denotes the updating process for the computed variable-to-check
+VNU
+messages. The input to the variable node is obtained from the check node
+memory bank where it is converted into 2 s complement and in addition to
+the CNU values, the channel values are also applied as an input. After the
+updating process the sign values are stored in sign memory bank and the
+updated values are again converted back to initial sign magnitude which is
+then non-uniformly quantized using U2NU block. Then the processed
+value is added together with the updated channel value and the decoded
+output is obtained. If some error occurs in the output value it is then clipped
+and it will be stored in VNU memory for further processing. The final
+updated value of the sign memory bank and the VNU memory bank will
+
+98
+be given as input to CNU block for next decoding iteration. This iterative
+decoding process of computing messages between CNUs and VNUs is
+continued for 10 decoding iterations. Finally, the decoded bits are
+obtained by one final computation performed by all the corresponding
+VNUs. Moreover, the proposed decoder requires only 45 clock cycles to
+complete one decoding iteration instead of 81 clock cycles due to the
+overlapped message passing scheme.
+Figure 5.9 Proposed Variable Node Unit (VNU) Architecture
+In summary, during the initializing phase generally de-mapped
+channel demodulator output is used as an input to the decoder. By using a
+suitable modulation technique the belief value of the received sequence is
+received. The received sequence is then expressed in the form of LLR (i.e.
+intrinsic message) for further processing. At the very beginning of the
+iterative decoding process the variable nodes provide the intrinsic message
+to all the corresponding neighboring check nodes. Then each phase of
+decoding iteration comprises of check node and variable node updating
+phases. During the check node update process the magnitude of outgoing
+soft information value is the minimum of the incoming soft information
+value. Then the overall sign bit is calculated from the parity of all the
+signs of incoming soft information value. For the variable node update
+
+99
+phase, the outgoing soft information value on every edge of variable node
+is computed as the sum of all incoming soft information values from all
+the corresponding edges. Finally, the demodulated channel output (LLR
+value) is summed along with the computed sum of all incoming soft
+information values.
+5.6 RESULTS AND DISCUSSIONS
+5.6.1 Decoding Performance
+To analyze the decoding performance of NMSA algorithm an
+irregular LDPC code of rate 1/2 and block length 1944 belonging to IEEE
+802.11n (WLAN) standard with 5-bit non-uniform quantization is considered.
+Fig.5.10 shows the decoding performance of non-uniformly quantized NMSA
+with other decoding algorithms. It can be observed that NMSA with 5-bit
+non-uniform quantization achieves almost similar decoding performance in
+terms of both frame error rate (FER) of 10-4 and bit error rate (BER) of 10-6
+when compared to the Belief Propagation algorithm (BPA). Moreover,
+NMSA algorithm with non-uniform quantization achieves a code gain of 0.04
+dB, 0.06 dB and 0.14 dB at a BER of 10-6 compared to 6-bit uniformly
+quantized OMSA, TDMP and MSA. Similarly, at FER of 10-4 proposed
+algorithm achieves coding gain of 0.06 dB, 0.14 dB and 0.18 dB compared to
+OMSA, TDMP and MSA for 10 decoding iterations.
+5.6.2 Implementation Results
+The proposed multi-rate QC-LDPC decoder architecture for IEEE
+802.11n standard has been designed, simulated and implemented with Xilinx
+Virtex 6 (XC6VLX760-2FF1760) and Cadence RTL Compiler UMC
+130nm technology. The FPGA implementation results are summarized in
+Table 5.4. From the implementation results it is evident that the proposed
+
+100
+multi-rate QC-LDPC decoder can achieve high throughput by utilizing
+minimum hardware resources.
+Figure 5.10 FER and BER decoding performance comparison
+between various decoding algorithms for (1944, 972)
+irregular LDPC code for 10 decoding iterations
+Table 5.4 Hardware resource utilization for the proposed QC-
+LDPC decoder in Xilinx Virtex 6 FPGA
+Proposed QC-LDPC
+Resource
+Decoder
+Slices 27243
+LUTs 51817
+Registers 11352
+Block RAMs 166
+Clock Frequency (MHz) 574
+Logic Equivalent Gates 419.4 K
+
+101
+The proposed multi-rate QC-LDPC decoder architecture for IEEE
+802.11n standard is implemented in UMC 130 nm technology using Cadence
+RTL Compiler Ultra and the placement, routing and layout were implemented
+using Cadence EDI system. The layout view of the proposed decoder
+implementation is shown in Figure 5.11. The implementation results of the
+proposed multi-rate QC-LDPC decoder and its comparison with other state of
+art decoders are summarized in Table 5.5. From the comparison, it is evident
+that the proposed decoder with a core area of 1.42 mm2 and a maximum
+clock frequency of 587 MHz can achieve throughput in the range of
+1.27 Gb/s - 2.17 Gb/s for 10 decoding iterations. For all the QC-LDPC codes
+in IEEE 802.11n (WLAN) standard the requirement for more memory access
+to the extrinsic messages gradually decreases as the code rate increases.
+Hence, the power consumption of the decoder also varies according to the
+code rate. With a clock frequency of 587 MHz the proposed QC-LDPC
+decoder achieves maximum power dissipation in the range of 140.42 mW for
+(1944, 972) LDPC code at 1.2 V supply and T=25oC. Similarly, for a (1944,
+1296), (1944, 1458) and (1944, 1620) LDPC code the proposed decoder
+achieves power dissipation of 129.63 mW, 114.37 mW and 101.25 mW
+respectively. Finally, to validate how much throughput the proposed decoder
+can achieve per unit area, throughput-to-area ratio (TAR) is introduced. The
+implementation results summarized in Table 5.5 shows that the proposed
+decoder can provide higher decoding throughput by utilizing only few
+hardware resources when compared to other decoders (Karkooti et al 2006,
+Rovini et al 2007, Kunnam et al 2007, Shih et al 2008, Roth et al 2010 and
+Min-An Chao et al 2012). Furthermore, the proposed decoder can be
+reconfigured to support any block length and code rate of IEEE 802.11n
+standard.
+
+102
+Table 5.5 Implementation results and comparison between existing
+IEEE 802.11n LDPC decoders
+Parameters Proposed Karkooti Gunnam Rovini Shih et Roth Min an
+work et al. et.al et al. al. et al. et al.
+Code length 648,
+648,1296, 648,1296,
+1944 648 1944 1944 1296,
+1944 1944
+1944
+Code rate 1/2 5/6 1/2 5/6 1/2 5/6 1/2 5/6 1/2 5/6 1/2
+Sub-matrix 27, 54 , 27, 54 ,
+81 27, 54 ,81 27 81 81
+size 81 81
+# of
+10 2 15 5 11 13 8 10 2 8
+iterations
+Clock
+Frequency 587 412 500 240 111.1 346 125
+(MHz)
+Throughput 1.27 2.17 175 
+61.3 736 250 679 281
+(Gb/s) 1.6 (Gb/s) 410
+(Mb/s) (Mb/s) (Mb/s) (Mb/s)
+(Mb/s)
+Core Area
+1.42 3.69 1.85 0.74 3.88 1.77 1.89
+(mm2)
+Power (mW) 140.42 502 238.4 234.6 76 114.5 135.3
+TAR
+1.456 0.199 0.865 0.554 0.0644 0.384 0.149
+(Gbps/mm2)
+Technology
+130 130 130 65 130 90 90
+(nm)
+
+103
+Figure 5.11 Layout view of the proposed multi-rate decoder
+5.7 SUMMARY
+In this chapter, an area efficient and high throughput multi-rate
+QC-LDPC decoder compatible for IEEE 802.11n applications is proposed.
+In the proposed QC-LDPC decoder, to satisfy high throughput
+requirements with a small area and low power consumption, an optimized
+base-matrix reordering, overlapped message passing scheme, an improved
+Early Termination scheme and non-uniform quantization schemes are
+utilized. By efficiently utilizing these design techniques, the total number
+of memory accessing bits per iteration are reduced by 25% 36% when
+compared to uniform quantization schemes. The proposed QC-LDPC
+decoder with a core area of 1.42 mm2 attains 1.27 Gb/s 2.17 Gb/s
+throughput and consumes only 101.25 mW 140.42 mW at 574.136 MHz 
+587.458 MHz, 10 iterations and 1.2 V. Therefore, the proposed QC-LDPC
+decoder features small area and high throughput with low power
+consumption compared to other LDPC decoders compatible for IEEE
+802.11n standard.

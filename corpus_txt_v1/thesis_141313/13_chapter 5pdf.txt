@@ -1,0 +1,772 @@
+118
+CHAPTER 5
+DIGITAL UP/DOWN CONVERTER FOR MB-OFDM
+BASED PLC
+5.1 INTRODUCTION
+An MB-OFDM UWB system suitable for the data transmission
+over indoor power-line cables requires a number of hardware components.
+MB-OFDM UWB Signal Transmitter and Receiver is required to generate the
+OFDM signal according to the WiMedia UWB standard. An OFDM signal
+receiver is also needed to receive the transmitted signal and demodulate the
+original bit stream data. Frequency up converters and down converters are
+necessary to convert the radio-frequency (RF) signal to a suitable frequency
+range for transmission over the power-line cables. The output frequencies of
+up converter and down converter serve this purpose, at both ends of the
+communication system.
+DUCs and DDCs are important components of every modern PLC
+design. DUCs are typically used in digital transmitters to filter, up-sample
+and modulate signals from baseband to the carrier frequency. DDCs are to
+demodulate, filter, and down-sample the signal to baseband so that further
+processing on the received signal can be done at lower sampling frequencies.
+Intermediate frequency to baseband and vice versa, frequency translation and
+filtering operations will be digitally implemented in software defined radio
+architectures. All these operations are dependent on decimation and
+Interpolation operations.
+
+119
+The transmit side of a PLC system typically requires one or more
+modulated digital baseband signals to be up converted to Radio Frequency
+(RF) carriers for transmission. The conventional processing chain for
+modulating data usually starts with a digital signal processor to do digital
+modulation to produce a real baseband modulated signal. The digital signal is
+then converted to analog format via a digital-to-analog converter (DAC) and
+smoothing filter. The baseband analog signal is then passed to a series of
+analog IF processing strips until it reaches the desired RF. If multiple
+channels are transmitted, they too require individual amplification and power
+control and are combined using an analog combiner at an IF. Digital IF up
+conversion allows the first analog IF strip to be replaced by a digital up
+converter. Because the initial IF processing is all digital, it possesses all the
+associated benefits. This includes flexibility of design and reliability of
+manufacture.
+5.2 DIGITAL UP CONVERTER
+The Digital up convertor converts the complex digital base band
+signal to a pass band signal. The sampling rate of the base band signal is
+increased before being modulated onto a direct digitally synthesized (DDS)
+carrier frequency. The sampling rate is increased by the use of FIR filters. The
+same filters are used for pulse shaping and compensation. So DUCs can play
+a very vital part in PLC circuits also.
+
+120
+Frequency
+Mixer
+Translation
+Modulator Filters x Filters RF x DAC
+Processing
+- -
+Vector Sinusoid
+Sinusoid
+Figure 5.1 Architecture of DUC
+A generic architecture of DUC is shown in Figure 5.1. The
+modulated output (digital modulation such as QAM, QPSK) signal is pulse-
+shaped using a set of filters and interpolated to higher sampling frequency
+(filter), and the filter output is then mixed with a vector of one or more carrier
+frequencies. In an advanced system, further filtering (interpolation), RF
+processing, Digital Pre-Distortion (DPD), Modulation Correction and
+Frequency translation (to shift to a pass band center frequency) are
+performed. Finally, the up-converted signal is converted to an analog signal
+for further processing.
+The digital up converter is a digital circuit, efficiently used in the
+transmission section of a digital communication system. Digital up converter
+is widely used to convert the signals into the required sample rate of signals
+and is required to translate the frequency of the signal from baseband to
+intermediate frequency (IF) band. The input complex base band signal is
+sampled at a relatively low sampling rate (typically at the digital modulation
+symbol rate). The base band signal is filtered and converted to a higher
+sampling rate before being modulated onto a direct digitally synthesized
+(DDS) carrier frequency. The DUC typically performs pulse shaping and
+modulation of an intermediate carrier frequency for driving a final analog up
+converter and is used extensively in wire-line communication systems
+particularly in PLCs.
+
+121
+Digital up Converter is typically used in digital transmitters to filter
+up-sample and modulate signals from baseband to the carrier frequency. A
+DUC is a key component of Digital Front End (DFE) circuits for PLC. The
+function of DUC is to translate one or more channels of data from base band
+to a pass band signal comprising modulated carriers at a set of one or more
+specified radio frequency or intermediate frequencies (RF or IF). This is
+achieved by performing filtering to provide spectral shaping and rejection of
+interpolated images, interpolation to increase the sample rate and mixing to
+shift the signal spectrum to the desired carrier frequencies. Digital up
+converter typically includes sampling rate converters and frequency shifting
+using mixers. The structure of a DUC depends mainly on the conversion ratio
+that is required in the order of 8 to 10. For such low conversion rates, the
+DUC is constructed using FIR filters whereas for the higher conversion ratio,
+a cascaded Integrator-comb (CIC) filter is used in the DUC structure. DUC
+are typically used in digital transmitters to filter, up-sample, and modulate
+signals from base band to the carrier frequency.
+The DUC provides a highly flexible solution for applications such
+as, cable modems, digital transmitters, BPSK, QPSK/QAM modulators,
+spread spectrum communication systems, software defined radios and
+CDMA-2000 and 3G base stations, to improve the transmitter performance.
+Digital up converter (DUC) translates the baseband signal to a higher
+frequency band by first up sampling the baseband signal to the required
+sampling frequency and then mixing it with a high frequency carrier. The
+general block diagram of DUC is shown in Figure 5.2. The DUC has two
+identical paths, one for the I-input and the other for the Q-input.
+
+122
+i
+in
+FIR SR FIR I2 FIR I4 X
+d
+out
+NCO +
+q
+in
+FIR SR FIR I2 FIR I4 X
+Figure 5.2 General block diagram of DUC
+The first filter in the chain, FIR-SR, is a single-rate FIR filter, to
+achieve a sharp transition band. The second stage is an interpolating FIR with
+an interpolation factor of 2, with a moderately sharp transition response. The
+third stage is a factor of 4 interpolation FIR filter whose transition band is
+very wide. The up-sampled signal is mixed with the orthogonal sinusoidal
+outputs from an NCO. The sine and cosine components of the carrier signal
+are multiplied with I and Q signals respectively. The outputs of the mixers are
+added to generate the final DUC output.
+5.3 DIGITAL DOWN CONVERTER
+A Digital Down Converter (DDC) is the counterpart component to
+the DUC and is an equally important component in the communication
+systems. Its function is to translate a pass band signal comprising one or more
+radio or intermediate frequency (RF or IF) carriers to one or more baseband
+channels for demodulation and interpretation. In DUCs, the baseband signal is
+obtained by shifting the selected carrier spectrum by mixing, sample rate is
+reduced by decimation, and adjacent channels are removed by filtering,
+minimize aliasing, and maximize the received signal-to-noise ratio (SNR) by
+reduction of aliasing. The DDC input signal has a relatively high sample rate,
+compared to its output, which is at a lower rate.
+
+123
+The block diagram of DDC architecture is shown in Figure 5.3. In
+advanced systems, an initial frequency translation (to shift the center
+frequency of pass band to baseband), RF processing (channel estimation and
+carrier recovery), and additional filtering (decimation) can be performed prior
+to the base down-conversion function. A mixer is used in combination with a
+vector of one or more sinusoids to channelize the signal, then each channel is
+filtered (to provide decimation and channel selectivity), and finally
+demodulated (or interpreted). The DDC is widely used in the receiver section
+of digital communication systems for converting the sample rate of signals,
+and to convert the frequency of a signal from the intermediate frequency (IF)
+band to baseband.
+i
+d X FIR D4 FIR D2 FIR SR out
+in
+NCO
+q
+out
+X FIR D4 FIR D2 FIR SR
+Figure 5.3 General block diagram of DDC
+The structure of DDC includes frequency shifting using mixers, and
+to obtain the sampling rate conversion of 8 to 10. It is constructed using FIR
+(decimation) filters only as shown in Figure 5.3. For higher conversion ratio,
+cascaded Integrator-comb (CIC) filters are used to build the DDC structure.
+The DDC provides a highly flexible solution for applications such as PLCs,
+software defined radios, digital receivers, cable modems, BPSK, QPSK, and
+QAM demodulators, spread spectrum communication systems and CDMA-
+2000 and 3G receiver stations and also used to improve the receiver
+performance. It converts a signal from the IF band to the base band. DDC
+structure is similar to DUC structure, in which interpolation filters are
+
+124
+replaced by decimation filters and they are connected in the reverse order
+compared to the DUC. The input signal is first mixed with the IF frequencies
+of sine and cosine signals locally generated by the NCO. This results in
+replicated base band frequency spectrum.
+The filter chain that follows the mixer essentially reduces the
+sampling rate and performs low pass filtering to remove the spectral
+replications and to yield the correct base band spectrum. Single rate filters,
+decimation by 2 and decimation by 4 are represented by the notations SR, D2
+and D4 respectively.
+Power reduction techniques that can be adopted in realizing
+DUC/DDC should also need to consider aspects such as data movement
+between various blocks, number representation of input and output data,
+FPGA/ASIC implementation domains and low power techniques that can
+save power at the system level. Design and VLSI implementation of low
+power DUC/DDC is carried out optimizing area and timing performances on
+FPGA. Various building blocks of the DUC/DDC are designed and analyzed
+for its functionality and are implemented using FPGA. The overall
+functionality of the design is verified using the DUC/DDC pair for up
+conversion and down conversion of base band signal. The HDL models
+developed are simulated using Modelsim and the results are compared with
+the Mat lab reference model. The design is synthesized targeting Spartan
+FPGA. The results and power consumption of the proposed architecture are
+compared and discussed.
+5.4 CIC INTERPOLATION FILTER
+Cascaded Integrator Comb (CIC) digital filters or moving average
+dd
+oo uutt
+filters or recursive filters are mainly used in efficient implementation of an
+interpolation. CIC filters are popular in hardware devices, due to their
+d
+out
+
+125
+characteristics, that they require no multiplication. To implement these digital
+filters, the arithmetics needed are strictly additions and subtractions only. The
+two basic blocks of CIC filters are comb and Integrator. An Integrator is a
+single pole Infinite Impulse Response (IIR) filter with unity feedback. Figure
+5.4 shows the hardware implementation of the CIC Interpolation filter, as the
+number of stages increases, the number of Integrator and comb stages also
+increases. DDCs are most commonly implemented in logic in FPGA.
+Integrator Comb
+D
+D ZERO INSERT
++ D + + R D + R D
+Din Dout
+ 0
+
+Figure 5.4 Block diagram of CIC Interpolation filter
+Input stages of the low pass filters, multipliers and DDS run at the
+sampling rate of the input data, which enables software implementation. This
+data is taken directly from ADC s sampling at tens or hundreds of MHz
+(beyond the real time computational capabilities of software processors).
+5.5 CIC DECIMATION FILTER
+Cascaded Integrator Comb (or moving average filter or recursive
+filter), digital filters are mainly used in efficient implementation of
+decimation. Implementation of hardware devices without multiplication is
+possible because of the characteristics of CIC filters. Strictly additions and
+subtractions are the only arithmetic needed to implement these digital filters.
+Figure 5.5 shows the hardware implementation of the CIC decimation filter or
+accumulator; as the number of stages increases, the number of Integrator and
+
+126
+comb stages also increases. The two basic blocks of CIC filters are Integrator
+and comb.
+Integrator
+Comb
+X(n) Decimate by Y(n)
++ + R + +
+Figure 5.5 Block diagram of CIC Decimation filter
+5.6 DESIGN OF CIC INTERPOLATOR AND DECIMATOR
+Figure 5.4 & 5.5, show that CIC Interpolator and Decimator
+require an accumulator consisting of adders and registers. All accumulator
+stages accumulate the result from the previous stage and hence, the data
+growth occurs at each stage of accumulation. Having N stage of
+accumulators, increases the data bit width from M to M+N at the output of the
+CIC filter. In order to reduce the growth of data, at every stage of accumulator
+the data is rounded to 14 bit number. This introduces loss of
+information;however a careful observation of the results at every stage is
+required that would help in deciding the length of output bit that needs to be
+chosen without the loss of information. In this work, in order to minimize the
+length of the accumulator without loss of data, preferably the last LSB bits
+and first few MSB bits are discarded based on observations made. Cascaded
+Integrator-comb or Hogenauer filters, are multi-rate filters that are used for
+realizing large sample rate conversions in digital systems. The main
+advantage is only with registers, adders, and subtractors, these filters
+compute. They are typically employed in applications that have a large excess
+sample rate system, where the sample rate is much larger than the bandwidth
+of a signal. CIC filters most widely find their application in DUC/DDC,
+
+127
+channelization functions in a digital radio or MODEM and filter structures
+with a large sample rate change.
+The characteristics of CIC Filters are:
+ Linear phase response
+ Utilize only delay and sum block (multiplication less)
+ The Integrator and comb structure, which are independent of
+rate changes
+A CIC interpolation filter, as shown in Figure 5.6, has two major
+sections: a comb section, which is a cascade of N combs and an Integrator
+section, which is a cascade of N integrators. There is an interpolator or rate
+expansion switch (change by a factor R) between the two filter sections. Zero-
+stuffer is the another name for the rate change switch, as it pads zeros. The
+interpolator up samples the output of the last comb stage increasing the
+sample rate from f /R to f . One of the distinguishing factors of CIC filters is,
+s s
+the sampling rate of Comb filters is different from the sampling rate of an
+Integrator, i.e. the comb runs at a lower sampling frequency and easily
+programmable.
+Integrator section Comb section
+I I I I R C C C C
+Figure 5.6 Structure of a CIC Interpolator filter
+5.6.1 Comb Filter
+A comb filter is an odd symmetric filter, running at a low sampling
+rate f /R, for a rate change of R and it is described by Equation (5.1)
+s
+
+128
+M is the differential delay (limited to 1 or 2). Taking Z-transform,
+the transfer function of the filter is defined by the Equation (5.2)
+The comb sections are combined with a rate changer. Multirate
+analysis of Linear Time Invariant (LTI) systems can be applied, so that the
+comb sections can be pushed through the rate changer to get Equation (5.3).
+Considering the Equation (5.1), Equation (5.2) and Equation (5.3),
+it can be concluded that,
+ The numbers of delay elements required in the comb section
+have been reduced.
+ The Integrator and comb stages are independent of rate
+changer.
+The basic structure of a comb is shown in Figure 5.7
+Z
+-M
+x[n] + y[n]
+Figure 5.7 Basic structure of a Comb filter
+
+129
+5.6.2 Integrator
+An Integrator is a single pole IIR filter with unity feedback given
+by Equation (5.4)
+The transfer function for an Integrator in z-plane is given by
+Equation (5.5)
+The basic structure of an Integrator is shown in Figure 5.8
+-1
+z
+x[n] + y[n]
+Figure 5.8 Basic structure of an Integrator
+5.7 LOW POWER STRATEGY FOR CIC FILTER DESIGN
+The adder and register are the major blocks of the CIC filter design;
+power efficient adders will improve the design of CIC filter. A technique that
+is adopted in this work is the block enabling technique. In this technique, the
+delay of each accumulator stage is identified based on initial observations.
+Valid data moves from stage to stage after every accumulator delay, and the
+data rounding occurs at the output of every accumulator stage. To minimize
+power dissipation, control signals are used to enable the next stage blocks
+only after the delay of each stage. The delay of each stage of the CIC filter
+stage is 0.2 sec; control signals are applied to the next stage blocks to enable
+
+130
+the clock and power signals to the block every 0.2 sec. From the results
+obtained, it is observed that the overall power saving is 14%, due to block
+enabling technique.
+Compensation FIR (CFIR) and Programmable FIR (PFIR) Filters
+are the basic filters that are used at the transmitter and the receiver section to
+pulse shape and compensate the response of the filter outputs. PFIR filter is
+used prior to CFIR and CIC in DUC block and is used after the CFIR and CIC
+in the receiver block. PFIR and CFIR design depends upon the sampling
+frequency and down conversion rate.
+5.7.1 Pulse Shaping FIR Filter in DUC
+Pulse Shaping FIR filter P (z) provides a sampling rate increase of
+2 as shown in Figure 5.9 and thus it typically performs transmitter Nyquist
+pulse shaping. The programmable finite impulse response (PFIR) filter
+usually performs spectral shaping. FIR filter P (z) operates on the sequences
+d (j) and d (j) applied to the DUC input ports DIN_I and DIN_Q. The
+i q
+sequences, d (j) and d (j) are up-sampled by a factor of 2 by filtering with
+i q
+the pulse shaping filter coefficients p (k), with the resulting sequence, u (k)
+sampled at a rate of F = 2F _ .
+sk s in
+sampled at a rate of F = 2F _ .
+sk s in
+DIN_I
+P(z)
+d(j) u(k)
+i 2 i
+DIN_Q
+P(z)
+2
+d (j) u (k)
+q q
+Figure 5.9 Block diagram of pulse shaping block in DUC
+Figure 5.9 Block diagram of pulse shaping block in DUC
+F _in - input sampling rate
+s
+J,k -Index frequency
+The pulse shaping finite impulse response filter P (z) typically conditions the
+
+131
+F _in - input sampling rate
+s
+J,k - Index frequency
+The pulse shaping finite impulse response filter P (z) typically
+conditions the transmitter signal s channel response and inter-symbol
+interference characteristics. Pulse shaping techniques is intended to decrease
+the profile of the transmitted signal, without compromising its information
+bearing properties, so that all the system creates less overall interference with
+one another. The compensation finite impulse response (CFIR) filter is used
+to compensate for the drop in the pass band of the CIC filter.
+Pulse spreading occurs due to non-linearity in the input signal, or
+events in which an abrupt change occurs in an important signal parameter,
+tend to lead to an expansion of the output signal bandwidth. Due to the
+sudden changes in the signal bandwidth, the high frequency components will
+spread the signal in the frequency domain. This leads to inter symbol
+interference, which sharply limits the practical signaling rate and channel
+capacity. Therefore a pulse that is sharply confined in time domain will have a
+quasi infinite representation in the frequency domain, and vice-versa. This
+leads to waveform spreading, almost infinite in the occupied bandwidth
+region.
+5.7.2 Interpolating FIR Filter
+Given a signal, x (n), at a sampling frequency, Fs, the interpolation
+process increases the sampling rate by L to LFs. Figure 5.10 shows the
+interpolator with an interpolation factor. It consists of a sample rate expander,
+which indicates the rate of increase of the samples. For each sample of x (n)
+the expander inserts L-1 zero-valued samples, to form the new signal w (m) at
+the rate of LFs using equation 5.6. This signal is then low pass filtered to
+
+132
+remove image frequencies created to yield the output signal w (m). The
+insertion of L-1 zeros, attenuates all the output samples by a factor L, as it
+spreads the energy of each signal sample over L output samples.
+Interpolation process in the time domain for the simple case L=3, For each
+sample of x (n), three output samples are produced. This is due to two zero-
+valued samples inserted by the expander.
+X (f), W (f) and Y (f) are the frequency responses of the signals x
+(n), w (m) and y (m), respectively. H (m) is the amplitude response of the
+anti-imaging filter. The filter is necessary to remove the image components
+indicated by the broken lines in w (m).
+Sample rate Anti-imaging
+x (n) expander w (m) filter y (m)
+(a) L LPF
+F S LF S LF S
+Figure 5.10 Interpolation by a factor L
+
+133
+In this work, PFIR filter is designed using FDA tool, the incoming
+signal with a sampling frequency of 2.4576 MHz needs to up-converted to
+4.9152 MHz at the transmitter and vice-versa at the receiver. The transition
+bandwidth is less than 300 KHz. The filter is designed using FDA tool. The
+number of stages required to realize PFIR filter is 834, which is a very large
+number and thus consumes more area and power. In order to minimize power
+dissipation, the symmetric property of coefficients are exploited, the number
+of filters is reduced by half. Further, in order to reduce the number of taps in
+the filter, the coefficients are quantized to 10 bit number from 14 bits. This
+further increases the symmetric property, and thus the total number of stages
+are reduced further from 834 to 240. The reduced filter architecture with
+quantized filter coefficients are compared with the initial PFIR design. The bit
+reduction does not very significantly affect the performance and is well within
+the expected limits.
+The designed PFIR filter is modeled using HDL, and the filter
+architecture is shown in Figure 5.11. The incoming signal passes through all
+the 240 tap filters, at each tap the input signal is multiplied and is added, the
+output of the filter is read out at a rate less than the incoming signal and thus
+achieves down sampling. In the transmitter section, the incoming signal is
+multiplied with the filter coefficients and added, the output is read at a faster
+rate compared to incoming signal thus achieving up conversion.
+
+134
+h (n)
+0
+h (n)
+1
+x(n) + y(n)
+h (n)
+M-3
+h (n)
+M-2
+h (n)
+M-1
+Figure 5.11 Polyphase Decimator used for CFIR and PFIR
+5.7.3 Compensation Filter
+Compensation filter is a type of FIR filter used to compensate for
+losses in CIC filter. The typical decimation/interpolation filtering applications
+is applied, where filter performance like reasonably flat pass band and narrow
+transition width is required. These desirable properties are not provided by the
+CIC filters alone, with their drooping pass band gains and wide band
+transition regions and flattened the pass-band gain. This problem is
+alleviated, in the interpolation by preceding the CIC filter with compensation,
+non-recursive FIR filters, as shown in Figure 5.12 to narrow the output
+bandwidth.
+Figure 5.13 shows the block diagram of compensation filter C (z)
+with up-sampling factor of 2, and filter is intended to compensate for the roll
+off in the pass-band of the 3rd stage CIC filter. Typically, the C (z) will have a
+wide transition band to minimize the filter length. The coefficients needed to
+compensate for the CIC filter roll-off depend on the number of comb
+
+135
+(differentiator) stages implemented in the CIC filter. The coefficients used
+implement a 21-tap filter designed to compensate for a 5-stage CIC filter. If
+the CIC is to be configured with a different number of stages for which
+compensation is needed, then a new design needs to be considered for the
+compensation filter.
+Figure 5.12 Comparison between compensated and uncompensated
+frequency response
+U (k) X (m)
+i i
+C (z)
+2
+U q (k) C ( zU) q X q (m)
+2
+Figure 5.13 Compensation filter block in DUC sequence
+
+136
+Two identical FIR filters C (z) operate on the sequence U (k) the
+i
+in-phase component and U (k) the quadrature phase component of the pulse
+q
+shaping filters. The compensation filter , up-samples the input samples by a
+factor 2 and then output are passed through an FIR filter where the samples
+are convoluted by a set of filter coefficients. The impulse response of a CFIR
+filter is a sine wave and the amplitude reduces as moved away from center
+frequency. Figure 5.14 shows a typical impulse response of a compensation
+filter.
+Figure 5.15. shows the typical compensation filter with zero padded
+input spectrums and the output of pulse shaping filter up samples by a factor
+2 and the filtering response of C (z). The CFIR filter converts the incoming
+signal with a sampling frequency of 4.912 MHz to 9.8304 MHz at the
+transmitter and the receiver.
+Figure 5.14 Typical impulse responses of Compensation filter
+
+137
+Figure 5.15 Typical Compensation filter input and response
+The filter coefficients before and after quantization are as obtained
+using FDA tool. The design techniques adopted for PFIR filter are also
+extended to CFIR filter design.
+Filter architecture is modeled using HDL. Multipliers and adders
+are used in constructing the filter architecture. As the number of filter
+coefficients are reduced based on the symmetric property of the filters, area
+and power saving are achieved. The HDL model developed is simulated using
+Modelsim and compared with the results obtained using MATLAB models.
+5.8 FPGA IMPLEMENTATION OF DUC AND DDC
+DUC and DDC model designed as a transmitter and receiver pair is
+configured into a top model HDL. The HDL model is verified for its
+functionality and is compared with the results obtained using MATLAB. The
+Verilog code is developed for the design and simulated in ModelSim and
+synthesized in Xilinx ISE.
+
+138
+In this work, an attempt is made to implement both DUC and DDC
+on a single FPGA for optimizing area and power. To verify the design and to
+check the functionality of the design, an input signal in the range of 50 578
+MHz is up-converted to the frequency range of 3168 3696 MHz and again
+fed to the DDC block to down convert the signal back to 50 578 MHz range.
+For properly designed DUC and DDC block, the input signal and the output
+signal are of the same frequency with some delay. Various test cases have
+been considered to test the functionality of the design. DUC and DDC block
+at the transmitter and receiver require Direct Digital Synthesizer (DDS) or
+Digital PLL block. Digital PLL block is used to work as a DDS block for
+DUC and DDC implementation.
+50 578 MHz 50 578 MHz
+DUC DDC
+DDS DDS
+Figure 5.16 DUC and DDC implemented on FPGA.
+Figure 5.16 shows the block diagram of the proposed design
+implemented on FPGA. The input signal 50 578 MHz is fed into the DUC
+and the up-converted intermediate signal, the output of DUC is fed as input to
+DDC and down-converted to a baseband signal to obtain the original message
+signal and compared to verify the input signal used in the design.
+
+139
+5.8.1 Results and Discussion of DUC / DDC
+In this work, a reference model for decimation and interpolation
+filter is developed based upon the specification using MATLAB (Simulink).
+Hardware for FIR is modeled in HDL and simulated using Modelsim XE III
+6.3c. Functional verification is carried out using Xilinx ISE 10.1. The test
+environment is developed for verifying DUC and DDC on FPGA. The design
+is implemented on Spartan-3 FPGA starter kit.
+5.8.2 MATLAB Simulation results of DUC/ DDC
+For verification of the hardware implementation of DUC/DDC,
+software reference models are developed as reference models. In this section,
+discussions on software reference model results are presented.
+The simulation results of DUC (in time domain), modeled using
+MATLAB, is shown in Figure 5.17. An incoming signal of 50 MHz sampled
+at 500 MHz is up-converted to a higher sampling rate using PFIR, CFIR and
+CIC. The results of the same are shown graphically. The input signal has a
+number of steps that corresponds to each of the samples, the up-converted
+signal also has these steps, but is not easily recognizable as the sampling rate
+is increased. The up-converted signal is multiplied by the carrier signal also
+having the same sampling rate. The simulation result of DDC (in time
+domain) is modeled using MATLAB as shown in Figure 5.18. The up
+converted signal passes through the DDC block, signal having higher
+sampling rate is seen as a smooth sine wave. The down converted signal
+consists of a minimum number of samples and hence the individual steps are
+recognizable.
+
+140
+CIC interpolation filter output
+CIC Compensation Output
+Time
+DUC output, DSBSC Signal
+Figure 5.17 Simulation result of DUC in time-domain
+
+141
+Downconverted Output
+CIC decimation Output
+0.5 1.0 1.5 2.0 ms
+Time
+Figure 5.18 MATLAB simulation result of DDC in time-domain
+5.8.3 ModelSim Simulation results of DUC /DDC
+HDL models for the designed DUC and DDC are simulated using
+Modelsim; the results are estimated. From the results it is observed that the
+Matlab simulation results and HDL ModelSim results are the same and thus
+prove the functionality of the develop HDL model.
+The Modelsim simulation result of DUC is shown in Figure 5.19.
+The input signal of 50 578 MHz is fed into the series of the interpolation
+
+142
+filter by factor 4 and 5 respectively. Up-sampled signal is multiplied with the
+carrier signal which results in a DSBSC signal. The sine1 input signal
+frequency of 4 KHz is interpolated by factor 4 and 5, labeled as D and
+OUT1
+D respectively. The carrier signal in the frequency range of 3168 3696
+OUT2
+MHz is named as sine2 and multiplied with D signal results , which are
+OUT2
+labeled as duc_out.
+Input signal
+Interpolation by 4
+Interpolation by 5
+Carrier
+3168 MHz
+DUC output
+Figure 5.19 ModelSim Simulation result of DUC
+
+143
+The Modelsim simulation result of DDC is shown in Figure 5.20. In
+DDC, the IF signals are translated to baseband signal. DSBSC signal, taken
+as an input signal (duc_out), is multiplied with carrier (sine2) of frequency
+3168 MHz. The resultant signal (multi_op) is decimated by factor 4 (DOUT3)
+and then decimated by factor 5, which gives down-converted signal (ddc_out)
+of frequency 58 MHz.
+Input signal
+Carrier 3168 MHZ
+Input multiplied with carrier
+Decimation by 4
+DDC Output
+Figure 5.20 ModelSim Simulation result of DDC
+
+144
+5.8.4 DUC and DDC on Single Chip
+Here the main intention is to implement both DUC and DDC in a
+single FPGA. To verify the design and to check the implemented design,
+whether functioning correctly or not, the code is written in such a way that the
+output of the DUC is given as an input of DDC so that the output signal of
+DDC should be the same as input signal whatever is applied to DUC. The
+Modelsim simulation result is shown in Figure 5.21. Input and the output
+signals are compared.
+Input signal
+Carrier3243 MHz
+58 MHz
+DSBSC- DUC output
+DDC Output
+58 MHz
+Figure 5.21 ModelSim simulation result of DUC and DDC for carrier
+3243 MHz
+
+145
+In Figure 5.22, the first signal is the message signal of frequency
+range 50 578 MHz which is multiplied by the carrier 3324 MHz signal. The
+third DSBSC signal is the output of DUC which is taken as an input for DDC.
+The last signal is the output of DDC. From the figure 5.22, it is seen that the
+input of DUC and the output of DDC signal frequencies are same , which
+means, whatever the signal is sent the same signal is received. Hence, the
+design is working correctly. Similarly the above design is verified with
+different carrier frequencies as shown below.
+Input signal
+Carrier 3324 MHz
+58 MHz
+DSBSC- DUC output
+DDC Output
+58 MHz
+Figure 5.22 ModelSim simulation result of DUC and DDC for carrier
+3324 MHz.
+
+146
+Figure 5.23 shows that the input signal is multiplied with a carrier
+signal of frequency 3498 MHz.
+Input signal
+58MHz
+Carrier 3498 MHz
+DSBSC- DUC output
+DDC Output
+58MHz
+Figure 5.23 ModelSim simulation result of DUC and DDC for carrier
+3498 MHz.
+Figure 5.24 shows that the input signal is multiplied with a carrier
+signal of frequency 3596 MHz.
+
+147
+Input signal
+Carrier 3596 MHz
+58MHz
+DSBSC- DUC output
+DDC Output
+58MHz
+Figure 5.24 ModelSim simulation result of DUC and DDC for carrier
+3596 MHz
+Figure 5.25 shows that the input signal is multiplied with a carrier
+signal of frequency 3368 MHz.
+
+148
+Input signal
+58MHz Carrier 3368 MHz
+DSBSC- DUC output
+DDC Output
+58MHz
+Figure 5.25 ModelSim simulation result of DUC and DDC for carrier
+3368 MHz.
+5.8.5 Post Route Simulation Results for DUC/DDC
+The written code is synthesized in Xilinx ISE, and the post route
+simulation results are verified with Modelsim simulation results. The post
+route simulation result is shown in Figure 5.26.
+
+149
+Figure 5.26 Post synthesis simulation result
+5.8.6 FPGA Implementation
+The HDL models developed are synthesized using Xilinx ISE 10.1.
+The design is synthesized initially without any constraints. Based on the
+results obtained, the resources occupied by DUC/DDC are understood to meet
+the required design. Based on the initial set of results obtained, UCF file is
+
+150
+edited. Pin constraints are appropriately applied; area and timing constraints
+are set to optimize the design for area and power. Both the transmitter and
+receiver have been configured on a single FPGA. Due to optimization carried
+out at various levels of implementation, it is possible to map both DUC and
+DDC on single FPGA; power dissipation and area optimization are also
+achieved.
+To further reduce power dissipation, it is required to implement the
+design on ASIC. Low power techniques, such as clock gating and power
+gating are also applied to DUC/DDC design. RTL models developed are
+synthesized using Design Compiler, targeting 130 nm design library files
+from TSMC.
+The Verilog code is synthesized in Xilinx ISE 10.1, implemented
+on Spartan-3, and digital outputs are checked in CRO.
+Device utilization summary:
+Selected Device : 3s200ft256-5
+Number of Slices : 743 out of 1920 38%
+Number of Slice Flip Flops : 1200 out of 3840 31%
+Number of 4 input LUTs : 957 out of 3840 24%
+Number of IOs : 21
+Number of bonded IOBs : 21 out of 173 12%
+Number of GCLKs : 4 out of 8 50%
+Timing Summary
+Speed Grade : 5
+Minimum period : 10.564ns
+
+151
+Minimum input arrival time before clock : 9.532ns
+Maximum output required time after clock : 6.216ns
+Maximum Frequency : 94.665MHz
+5.8.7 RTL Schematic and power Analyzer
+The RTL schematic for DUC and DDC which is synthesized by the
+Xilinx ISE 10.1 is shown in Figure 5.27
+Figure 5.27 RTL schematic for DUC and DDC
+
+152
+Table 5.1 gives the comparison of performances of the reference
+design and proposed model.
+Table 5.1 Comparison of performance of the reference and proposed
+DUC / DDC
+Reference
+Device utilization Proposed DUC/DDC
+(3s50tq144-5)
+Number of Slices 1345/768 743/768 (96%)
+Number of Slice Flip Flops 2500/1536 1200/1536 (78%)
+Number of 4 input LUTs 2455/1536 957/1536 (62%)
+Number of IOs 21 21
+Min period 16.564 ns 10.564 ns
+Total estimated power 45 (mW) 35 (mW)
+consumption
+Table 5.2 shows the total power consumed by the design. The
+design consumed 40.99mW of quiescent power and 1.67mW of dynamic
+power. Hence the total power consumed by the design is 42.66mW.
+Table 5.2 Power analyzer
+
+153
+5.9 SUMMARY
+From the results obtained in this work, the following is
+summarized.
+ The proposed design of DUC filters reduces the slices to 414
+from 17535 due to a reduction in the filter coefficients.
+ Modified DUC filter achieves a 12 % reduction in area when
+compared to reference at frequencies.
+ The number of entries in LUTs is minimized by exploiting
+odd and even symmetric properties of sine and cosine signals.
+ The LUTs have been reduced to 75% and so their area on
+FPGA.
+ The proposed DUC design consumes power of 103mW
+against 200mW (reference design) and also operates at
+300MHz.
+Next chapter concentrates on the design of a wideband system for
+PLC. The modeling/integration of DUCs and DDCs in a MB-OFDM Ultra
+wideband system. with FFT and DWT architectures is highlighted.

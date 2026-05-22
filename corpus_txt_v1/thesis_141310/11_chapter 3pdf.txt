@@ -1,0 +1,771 @@
+33
+CHAPTER 3
+ELLIPTIC CURVE CRYPTOGRAPHY
+3.1 INTRODUCTION TO ELLIPTIC CURVES
+An elliptic curve is the set of points (x, y) which are solutions of a
+unvariate cubic equation over a field K. An equation of the form:
+y2+ a xy + a y = x3+ a x2 + a x + a (3.1)
+1 3 2 4 6
+where a K, defines an elliptic curve over K.
+i
+ECC requires the use of two types of mathematics
+1. Elliptic curve point arithmetic.
+2. The underlying finite field arithmetic.
+The two most common choices for the underlying finite field are
+1. GF(2m), also known as characteristic two or even (containing
+2m elements, where m is an integer greater than one).
+2. GF(P), also known as integers modulo p, odd, or odd prime
+(containing p elements, where p is an odd prime number).
+3.2 FINITE FIELDS
+Fields are abstractions of familiar number systems (such as the
+rational numbers Q, the real numbers R, and the complex numbers C) and
+
+34
+their essential properties. They consist of a set F together with two operations,
+addition (denoted by +) and multiplication (denoted by ), that satisfy the
+usual arithmetic properties.
+1. (F, +) is an Abelian group with (additive) identity denoted by O.
+2. The distributive law holds: (a+b).c =( a. c)+(b .c) for all
+a,b,c F.
+If the set F is finite, then the field is said to be finite. This illustrates
+the possible choices for selecting the underlying field.
+Figure 3.1 Finite fields over which an elliptic curve can be defined
+3.2.1 Elliptic Curve over Prime Fields (GF (p))
+Let GF(p) be a prime finite field so that p is an odd prime number
+and let a, b GF(p) satisfy 4a3+27b2 0(mod p). Then an elliptic curve
+E(GF(P)) over GF(p) defined by the parameters a, b GF(p) consists of the
+set of solutions or points P=(x, y) for x, y GF(P) to the equation:
+y2=x3+ a. x+ b (mod p) (3.2)
+
+35
+The equation y2=x3+a.x+b (mod p) is called the defining equation
+of E(GF(P)). For a given point P= (Xp, Yp), Xp is called the x- coordinate of
+P and Yp is called the y- coordinate of P.
+3.2.2 Elliptic Curve Over Binary Extension Fields (GF (2m))
+Let GF(2m) be a characteristic 2 finite field and let a, b GF(2m)
+satisfy b 0 in GF(2m).Then a (non-super singular) elliptic curve E(GF(2m)
+defined by the parameters a ,b GF(2m) consist of the set of solutions or
+points p=(x, y) for x, y GF(2m) to the equation
+y2+xy=x3+ax2+b (3.3)
+Together with an extra point O called point at infinity. It is again
+possible to define an addition rule to add points on E. The addition rule is
+specified as follows:
+1) Rule to add the point at infinity to itself:
+O+O =O
+2) The rule to add point at infinity to any other point:
+(x, y) + O = O + (x, y) = (x, y) for all (x, y) E(GF(2m)
+3) Rule to add two points with the same x-coordinates when the
+points are either distinct or have x-coordinate 0:
+(x, y) + (x, x + y) = O for all (x, y) E(GF(2m))
+4) Rule to add two points with different x-coordinates:
+Let (x , y ) E(GF(2m)) and (x ,y ) ) E(GF(2m))
+1 1 2 2
+
+36
+be two points such that x x .Then (x ,y )+ (x ,y )=(x ,y ),
+1 2 1 1 2 2 3 3
+where
+x = + +x +x +a inF m y = .(x +x )+x y inF m,
+3 2 1 2 2 , 3 1 3 3+ 1 2
+y +y
+1 2
+and = in F m
+2
+x +x
+1 2
+5) Rule to add a point to itself :Let (x ,y ) (GF(2m)) be a
+1 1
+point with x 0.Then (x ,y )+(x ,y )=(x ,y ),
+1 1 1 1 1 3 3
+where
+x = + + a in F m y =x 2+ ( +1)+X3 inF m and
+3 2 2 , 3 1 2 ,
+ =X +y in F m
+1 1 2
+x
+1
+The set of points on E (GF (2m)) forms an Abelian group under this
+addition rule .
+3.2.3 Polynomial Basis Representation
+Finite fields of order 2m are called binary fields or characteristic-
+two finite fields. One way to construct F(2m) is to use a polynomial basis
+representation. Here, the elements of GF (2m) are the binary polynomials
+(polynomials whose coefficients are in the field GF(2) = {0,1}) of degree at
+most m 1.
+GF (2m) = {a zm-1+a zm-2 + +a z2+a z1+a : a {0,1}} (3.4)
+m-1 m-2 2 1 0 i
+An irreducible binary polynomial P(x) of degree m is chosen (such
+a polynomial exists for any m and can be efficiently found). Irreducibility of
+
+37
+P(x) means that P(x) cannot be factored as a product of binary polynomials
+each of degree less than m. Addition of field elements is the usual addition of
+polynomials, with coefficient arithmetic performed modulo 2. Multiplication
+of field elements is performed modulo the reduction polynomial P(x). For any
+binary polynomial a(x), a(x) mod P (x) shall denote the unique remainder
+polynomial r(x) of degree less than m obtained upon long division of a(x) by
+P(x); this operation is called reduction modulo P(x).
+3.2.4 Normal Basis Representation
+A normal basis for a finite field GF(2m) can be constructed using an
+element GF(2m) such that every e GF(2m) can be written as
+ 1
+e = e 2i (3.5)
+ =0 i
+Where e {0,1} for 0 i<m. The field element can be represented as a bit
+i
+vector of length m.
+3.3 IMPORTANCE OF ELLIPTIC CURVE CRYPTOGRAPHY
+There are several criteria that need to be considered when selecting
+a family of public key schemes for a specific application. The principal ones
+are
+1. Functionality.
+2. Security.
+3. Performance.
+
+38
+3.4 ELLIPTIC CURVE CRYPTO PROCESSOR OVER GF(2163)
+In this proposed work, a high performance elliptic curve
+cryptographic processor over GF(2m). The proposed architecture based on a
+modified Lopez-Dahab elliptic curve point multiplication algorithm and uses
+GNB for GF(2m) field arithmetic. Three major characteristics of the proposed
+architecture are (1) It uses fast arithmetic units Chelton & Benaissa (2004)
+based on a word-level multiplier, (2) It adopts a paralleled point doubling and
+point addition unit with uniform addressing mode, and (3) It utilizes benefits
+of Gaussian Normal Basis (GNB) representation. Therefore the proposed
+architecture leads to a considerable reduction of computational delay. The
+proposed architecture has the features of modularity and a simple control
+structure, it is well suited to VLSI implementations.
+3.4.1 Arithmetic Unit For Elliptic Curve Cryptographic Processor
+3.4.1.1 Lopez-Dahab kp algorithm for GF(2m)
+Let E be an Elliptic curve over GF(2m) defined by
+E:y2+xy=x3+ax2+b, Where a,b are in GF(2m) and b 0. Let b=(x,y) be a point
+on E of large prime order in E(GF(2m)), and let k 0 be an integer. We may
+write k as a binary expansion.
+K = (k k k k ) = k 2s-1+k 2s-2+ ..+k s+k (3.6)
+s-1 s-2 1 0 2 s-1 s-2 1 0,
+where k = 0, 1 with k =1. From the above two equations, we can compute
+i s-1
+kp using the following Lopez-Dahab algorithm shown in algorithm 3.1, the
+variables X and Y correspond to the projective coordinate of Y2Z + XYZ = X3
++ aX2Z + bZ3 which can be easily translated to the (affine coordinate)
+
+expression of E in above equation by changing x= and y = .
+
+39
+Algorithm 3.1 Lopez-Dahab algorithm for point multiplication kp:
+Input: P= (x, y) E(GF(2m), an integer k 0.
+Output: kp = ( x , y ).
+0 0
+1. If k=0 or x =0, then stop and output kp= or p.
+//trivial case//
+2. k ( k , ..,k , k )
+i-1 1 0 2.
+3. (X , Z ) ( x, 1), (X , Z ) ( x4 +b, x2).
+1 1 2 2
+//initialize//
+4. For i=l-2 down to 0 do
+5. Z (X Z )(X Z )2.
+3 1 2 2 1
+6. If k = 1 then
+i
+7. X xZ +( X Z )( X Z ), Z Z
+1 3 1 2 2 1 1 3,
+X X 4 + bZ 4, Z X 2 Z 2.
+2 2 2 2 2 2
+8. Else
+9. X xZ +(X Z ) (X Z ), Z Z
+2 3 1 2 2 1 2 3,
+X X 4 + bZ 4, Z X 2 Z 2.
+1 1 1 1 1 1
+10. End if
+11. End for
+12. x x /z ,
+0 1 1
+Y 1 .(x+x /z ) { (x+x /z )( x+x /z )+x2+y}+y.
+0 1 1 1 1 2 2
+
+//coordinate conversion//
+13. Return kp = (x , y ).
+0 0
+Two main advantages of the Lopez-Dahab algorithm are (1).
+Inversions are avoided by using the projective coordinate representation with
+reduced complexity since the variable Y is not used (2). The same operations
+are performed in every iteration of the main loop. These two benefits mean
+that faster implementation is possible with potentially increasing resistance to
+timing attacks Chelton & Benaissa (2008).
+
+40
+3.4.1.2 Parallelized arithmetic unit for point doubling and addition
+By revisiting the main loop of the Lopez-Dahab point
+multiplication scheme in algorithm 3.1, both the step 7 and step 9 have the
+same operations except for input and output variables depending on the value
+of k. This condition that can construct uniform operations structure by
+i
+appropriate modifications based on these properties Ansari & Hasan (2006)
+proposed a modified version for point Doubling and Addition (DA) as
+described in Algorithm 3.2. From algorithm 3.2, if use one multiplier, six
+multiplications are required. By observing the algorithm 3.2, However, it can
+find that three multiplications are independently computed, i.e., the
+multiplications X Z (T ), X Z (T ) and X Z can be computed at the first
+1 2 1 2 1 2 1 1
+step and the multiplications T T , xZ , and bZ 4 can be computed at the
+1 2 3 1
+second step, respectively. From this observation, derive a new parallelized
+version which is described in algorithm 3.3.
+Figure 3.2 Arithmetic unit adopted three multipliers for point doubling
+and addition
+
+41
+Algorithm 3.2 Point doubling and addition with uniform addressing
+If k = 1 then
+l-2
+swap (X , X ), swap(Z , Z )
+1 2 1 2
+end if
+for i = l-2 down to 0 do
+Z ( X Z + X Z )2
+3 1 2 2 1
+X xZ + (X Z )(X Z ), Z Z ,
+2 3 1 2 2 1 2 3
+X X 4 + bZ 4 , Z X 2 Z 2
+1 1 1 1 1 1
+If (l 0 and k k ) or l = 0 and k=1 ) then
+l l-1 l
+swap (X , X ), swap(Z , Z )
+1 2 1 2
+end if
+end for
+Algorithm 3.3 Parallelized version of point doubling and addition
+If k = 1 then
+l-2
+swap (X , X ), swap(Z , Z )
+1 2 1 2
+end if
+for i = l -2 down to 0 do
+1.T (X Z ), T (X Z ), Z (T + T )2 ,
+1 1 2 2 2 1 3 1 2
+T (X Z ), Z Z
+3 1 1 2 3
+2. X T T + xZ , X bZ 4 + X 4, Z T
+2 1 2 3 1 1 1 1 3
+if (l 0 and k k ) or l = 0 and k=1 ) then
+l l-1 i
+swap (X , X ), swap(Z , Z )
+1 2 1 2
+end if
+end for
+A data dependence graph for point DA corresponding to
+algorithm 3.3 is given in Figure 3.3. Based on the data dependence graph of
+Figure 3.3, derive a new arithmetic unit as shown in Figure 3.4. As described
+in Figure 3.3, this arithmetic unit is merged version of step 1 and step 2 in the
+dependence graph of Figure 3.3. In Figure 3.2, input and output values are
+
+42
+controlled by 2-bits ctrl-A and 1-bit ctrl-B signals. This leads to very simple
+control architecture. The new arithmetic unit of Figure 3.2 consists of three
+multipliers, two adders, six 3-to-1 multiplexers, two buffer registers, and two
+swap logic blocks. Swap logic blocks are needed because the roles of X and
+1
+X (respectively, Z and Z ) are reversed in step 7 and step 9 of algorithm 3.2.
+2 1 2
+As a reference, since the A2es operations of an element A in GF(2m) are S- bits
+cyclic shift when GNB is used, any logic gates for these operations are not
+required. In Figure 3.2, X, Z, X 4, Z 4, b, and x are transferred from register
+i i 1 1
+file, and X and Z mean temporary computation results and, these results
+i i
+should be used directly used as input values for the next iteration, where i 
+1, 2. Therefore we can reduce clock cycles for data fetch from register file.
+The two buffer registers are used to adjust input timing. In other words, the
+temporary results Z and Z are computed at the first step, however at the
+1 2
+same time as inputs of the next iteration with the temporary results X and X .
+1 2
+From Figure 3.2, we can notice that (l-1).2 clock cycles are required for the
+main loop of the Lopez-Dahab algorithm, where one multiplication needs two
+clock cycles.
+Figure 3.3 Data dependence graph for DA
+
+43
+3.4.1.3 Arithmetic unit for coordinate conversion
+The Itoh-Tsujji s inversion scheme requires [log2(m-1)]+H(m-1)-1
+multiplications in GF(2m), where H denotes the hamming weight of the
+binary expansion of given integer. In case of m=163, m-1=162 =
+(10100010) . Thus, the numbers of many required multiplications are 7+3-
+2
+1=9. Therefore, compute the inverse of A in GF(2163) in the following order
+of exponents Guajardo & Paar (2002).
+A-1= A2(2e81+1)|2(2e40+1)(2e20+1)(2e10+1)(2e5+1)(2e2+10)(2+1)+1)+1)
+Based on above equation, derive a new VLSI architecture for CC
+over GF(2163) as shown in Figure 3.4.
+Figure 3.4 Arithmetic unit for coordinate conversion
+
+44
+3.4.1.4 Data path for elliptic curve point multiplication over GF(2163)
+A new ECC processor for GF(2163), proposed shown in Figure 3.5
+The ECC processor consists of eight main components. Eight components are
+host interface (HI), data memory; register file, instruction memory, control-1,
+control-2, AU-1, and AU-2. The HI communicates with host processor.
+Processor transmits all parameters for kp to HI with start signal, and receives
+ kp results and End signal. In this, I used Intel 32-bit processor as host
+processor Hankerson et al (2003).
+The HI transmits all parameters for computing elliptic curve point
+doubling and point addition to register file and receives kp results from data
+memory Sutikno & Surya (2000). The data memory consists of 8 163-bit
+dual port block RAM and the instruction memory contains 13 microcode
+sequences of 11-bits word, respectively. Thus, these two block memories are
+to compute coordinate conversion. For high performance implementation of
+point doubling and addition, 7 163-bit register file, this receives data from HI
+and transmits temporary computation results (X1, X2, Z1, Z2) to data
+memory Grabbe et al (2003). The AU-1 is used for point doubling & addition
+and controlled by control-1. The AU-2 performs the coordinate conversion.
+The control-2 receives operation code from instruction memory and generates
+control signals for AU-2, HI and Data memory. L gives the number of
+required clock cycles to perform elliptic curve point multiplication over
+GF(2163), where I assumed the digit size = 55, i.e., L =3.
+
+45
+Figure 3.5 Architecture of ECC processor over GF(2163)
+3.4.1.5 FPGA implementation and performance analysis
+The ECC processor over GF(2163) in Figure 3.5 was coded using
+VHDL and synthesized by using Spartan-3 FPGA compiler, in which Xilinx
+XC4VLX200 was used as the target device. The placement, route process,
+and timing analysis of the synthesized designs were accomplished using
+Xilinx XC4VLX200 FPGA device. This is because each design uses a
+different hardware platform, finite field, field size and multipliers.
+This work focused on high speed implementation and goal is to
+provide flexibility in terms of finite fields and its size; however the proposed
+architecture is increase the frequency and decrease the time delay in the
+previous design of 163-bit.
+
+46
+3.5 ARCHITECTURE OF THE SCALAR MULTIPLICATION
+PROCESSOR OVER GALOIS FIELD GF(2193)
+3.5.1 Existing System
+Existing system is the design of hardware that execute the ECC
+algorithm that reposes on the ability of making scalar multiplication over the
+GF(2163). The main contribution concerned the execution of any basic field
+operation in just one cycle, taking into account that lost cycles may occur,
+when the input of any component is back propagated into the itself in the next
+iteration; and the use of non-clocked components, reducing the overall
+amount of clock driving and registered inputs/outputs. The entire amount of
+cycles is equal to:
+{Total # cycles} = {#cycles startup} + {#cycles affine to projective} +
+{#cycles preliminary point doubling} + (m-1) [{#cycles counter raise} +
+{#cycles Counter Compare} + {#cycles Point Addition} + {#cycles Point
+Double}] + {# Affine to Projective}.
+= 1+1+2+ (162) [1+1+10+9] +62 = 3468 cycles
+The total duration = {Total # cycles} (Minimum Period)
+= 3468*1.782ns
+= 6.1799ns, equivalent to realize approximately: 161786
+ECC scalar multiplications per sec
+This design of elliptic curve Crypto- Hardware attained a frequency
+of 561.136 MHz which allows the execution of 161786 scalar multiplications
+per second; also the modular inverse circuit attained the frequency of
+777.341 MHz
+
+47
+3.5.2 Proposed System
+The proposed system is the design of hardware that execute the
+ECC algorithm that reposes on the ability of making the scalar multiplication
+over the GF(2193) in a restricted number of clock cycles, targeting the
+acceleration of the basic field operations, mainly the multiplication and the
+inverse process, under the constraint of hardware optimization. The research
+was based on using the efficient Montgomery add and double algorithm, the
+Karatsuba-Offman multiplier and the Itoh-Tsjuii algorithm for the inverse
+component. The main characteristics of the design concerned the elimination
+of the different internal component to component delays, the minimization of
+the global clocking resources and a strategic separation of the data path from
+the control part. The different optimizations at the hardware level improve the
+acceleration of the ECC scalar multiplication; Ansari & Hasan (2006)
+increases frequency and speed of operation such as key generation, encryption
+and decryption.
+The entire amount of cycles is equal to
+{Total # cycles} = {#cycles startup} + {#cycles affine to projective} +
+{#cycles preliminary point doubling} + (m-1) [{#cycles counter raise} +
+{#cycles Counter Compare} + {#cycles Point Addition}+ {#cycles Point
+Double}]+ {# Affine to Projective}. = 1+1+2+ (192) [1+1+7+7] +62
+= 3138 cycles
+The total duration = {Total # cycles} (Minimum Period)
+= 3138*0.518ns
+= 1.625ns, equivalent to realize approximately: 615384
+bits of ECC scalar multiplications per sec.
+
+48
+Table 3.1 Performance comparison of ECC GF(2193) with previous designs
+Design Performance [ns] Frequency [MHz] (Max)
+Sozzani et al (2005) 30.0000 416.700
+Chelton & Benaissa (2008) 19.5500 153.900
+Abdelkader et al (2009) 6.1799 561.136
+This work (Fastest) 1.625 615.384
+This system has better performance compared to existing method in terms of
+clock cycles.
+3.6 ELLIPTIC CURVE CRYPTO PROCESSOR OVER GF(2256)
+3.6.1 Existing System
+It is the design of hardware that execute the ECC algorithm that
+reposes on the ability of making the scalar multiplication over the GF (2193) in
+a restricted many clock cycles, targeting the acceleration of the basic field
+operations, mainly the multiplication and the inverse process, under the
+constraint of hardware optimization. The research was based on using the
+efficient Montgomery add and double algorithm, the Karatsuba-Offman
+multiplier and the Itoh-Tsjuii algorithm for the inverse component. The main
+characteristics of the design concerned the elimination of the different internal
+component to component delays, the minimization of the global clocking
+resources and a strategic separation of the data path from the control part. The
+different optimizations at the hardware level improve the acceleration of the
+ECC scalar multiplication; increases frequency and speed of operation such as
+key generation, encryption and decryption.
+Physical attacks, as introduced by Kocher in and, are capable of
+reducing the security level of cryptographic algorithms. One s of the almost
+important goals in a secure communication setup is data confidentiality. This
+
+49
+can be achieved by using encryption/decryption primitives. Authentication, on
+the other hand is another important issue of secure communication that is
+needed for both the entities and the data.
+The main contribution concerned the execution of any basic field
+operation in just one s cycle, taking into account, that lost cycles can occur,
+when the input of any component is back propagated into the itself in the next
+iteration; and the use of non-clocked components, reducing the overall
+amount of clock driving and registered inputs/outputs.
+3.6.2 Proposed System
+The another proposed architecture of the almost crucial component
+in ECDSA, namely the one s that implements elliptic curve operations and
+modular operations over a finite field GF(p). For this purpose, compact
+elliptic curve processor is developed for applications where speed is of minor
+importance. In that design of hardware that execute the ECC algorithm that
+responses on the ability of making the modular operation over the GF(2256) .
+The research was based on using the efficient Montgomery ladder algorithm,
+ECDSA Algorithm for EC point multiplication. In this system achieved
+compact architecture.
+3.6.3 Elliptic Curve Digital Signature Algorithm
+Signature algorithm is used for authenticating a device or a
+message sent by the device. For example consider as two devices X and Y. To
+authenticate a message sent by X, the device X signs the message using it is
+private key. The device X sends the message and the signature to the device
+Y. This signature may be verified only by using the public key of device X.
+Since the device Y knows X's public key, it can verify whether the message is
+indeed send by X or not. ECDSA is a variant of the Digital Signature
+
+50
+Algorithm (DSA) that operates Linke & Maxim (2014) on elliptic curve
+system. For sending a signed message from X to Y, both have to agree up on
+Elliptic Curve domain parameters.
+Sozzani et al (2005). Sender 'X' have a key pair consisting of a
+private key d (a randomly selected integer less than n, where n is the order of
+x
+the curve, an elliptic curve domain parameter) and a public key Q = d * G
+x x
+(G is the generator point, an elliptic curve domain parameter). The almost
+critical computation in terms of area and speed, in ECDSA. An overview of
+ECDSA process is defined below.
+Figure 3.6 Operation of ECDSA
+Signature Generation
+For signing a message m by sender X, using X's private key d
+x
+1. Estimate e = HASH (m), where HASH is a cryptographic hash
+function as SHA-1
+2. Pick a random integer k from [1, n - 1]
+3. Estimate r = a1 (mod n), where (a1, b1) = k * G. If r = 0, go to
+step 2
+
+51
+4. Estimate s = k-1(e + d r)(mod n). If s = 0, go to step 2
+x
+5. The signature is the pair (r, s)
+Signature Authentication
+For Y to authenticate X's signature, Y must have X's public key Q
+x
+1. Check whether that r and s are integers in [1, n - 1]. If not, the
+signature is invalid.
+2. Find e = HASH (m), where HASH is the same function used
+in the signature generation
+3. Find w = s-1 (mod n)
+4. Find u1 = ew (mod n) and u = rw (mod n)
+2
+5. Find (a1, b1) = u G + u Q
+1 2 x
+6. The signature is valid if a1 = r(mod n), invalid otherwise
+Algorithm 3.4 Montgomery Ladder algorithm
+Requirement: point P, non-negative integer k = (1k k k )
+l-2 1 0 2
+Confirm: Q = a (kP)
+Q P, S 2P
+for i = l -2 downto 0 do
+if ki = 1 then
+a(Q) a(Q + S), a(S) a(2S)
+else
+a(S) a(Q + S), a(Q) a(2Q)
+end if
+end for
+Return a(Q)
+
+52
+It can be used for the computation of an EC Point Multiplication.
+Another benefit of this algorithm is the fact that the branches for the key bit
+being both 0 and 1 are balanced.
+3.6.4 Modular Multiplication
+The FAP4 (Fair Access Protocol) algorithm works by computing the
+wrong answer in the hope that it will all turn out right in the end. A modular
+multiplication algorithm invented by Montgomery is even stranger: it computes
+the answer to a completely different sum to the one.
+The elaborate design of the Montgomery standard number is given in
+Fig 3.7. It uses 2 multiplexers, two adders, 2 shift registers, 3 registers and a
+controller .The first electronic device of the planned design, i.e. mux21 passes
+zero or the content of register B reckoning on whether or not bit a0 indicates
+zero or one severally. The second electronic device, i.e. mux22 passes zero or
+the content of register M reckoning on whether or not the bit r0 indicates zero
+or one severally. The primary adder, i.e. adder1, delivers the add R + ai B,
+and also the second adder, i.e. adder2, yields the add R + M (line view of an
+equivalent algorithm). The register shift register1 provides the bit a. In every
+iteration I of the number, this register is right-shifted once so a0 contains a.
+The role of the controller consists of synchronizing the shifting and
+loading operations of the shift register1 and shift register2. It conjointly
+controls the amount of iterations that have to be compelled to be performed
+by the number. For this finish, the controller uses a straightforward down
+counter. The counter is inherent to the controller.
+
+53
+Figure 3.7 Data paths of the Modular Multiplication
+The Above figure Desire (Juby Vincent 2013). Absolutely, this is
+just doing the old multiplication sum backwards, but there is one difference
+in addition, the carries always propagate from right to left, and in the original
+method this meant that we couldn't be certain of the value of any digit of the
+result until we'd finished the whole calculation. But result generating from
+the right-hand end but the carries still flow to the left, and this means that no
+digit in the result changes once it is gone past the decimal point Quan et al
+( 2005)
+
+54
+3.6.5 Modular Addition/Subtraction
+Consider C= a mod N;
+D= b mod N;
+C+D= a mod N + b mod N
+= (a+b) mod N;
+For example,
+a=7, b=13, N=2
+Now C+D= (7+13) mod 2
+= 20 mod 2 = 0
+Modular arithmetic is referenced in number theory, group theory,
+ring theory, knot theory, abstract algebra, cryptography, computer science,
+chemistry and the visual and musical arts.
+Figure 3.8 Data paths of the Modular Addition and Subtraction
+The Above figure Alberto Nannarelli et al (2003).It is one of the
+foundations of number theory, touching on almost every aspect of its study,
+
+55
+and provides key examples of group theory, ring theory and abstract algebra
+(Stallings 4th Edition).
+In cryptography, modular arithmetic directly underpins public key
+systems such as RSA and Diffie-Hellman, as well as providing finite fields
+that underlie elliptic curves, and is used in a variety of symmetric key
+algorithms including AES, IDEA, and RC4.
+In computer science, modular arithmetic is often applied in bitwise
+operations and other operations involving fixed-width, cyclic data structures.
+The modulo operation, as implemented in many programming languages and
+calculators, is an application of modular arithmetic that is often used in this
+context. XOR is the sum of 2 bits, modulo 2.modulo 9, and specifics on the
+crucial property that 10 1 (mod 9).
+3.7 RESULTS AND PERFORMANCE COMPARISONS
+3.7.1 Elliptic Curve Crypto Processor Over GF(2163)
+Figure 3.9 shows the output results of the ECC multiplication for a
+ 163 bits arbitrary value of .
+Figure 3.9 Simulation waveform of multiplexer
+
+56
+Synthesis RESULT of Multiplexer
+Speed Grade: -6
+Minimum period: No path found
+Minimum input arrival time before clock: 11.217ns
+Maximum output required time after clock: 6.514ns
+Maximum Combinational path delay: No path found
+Logic Utilization:
+Number of Slices : 466 out of 6144 7%
+Number of 4 input LUTs : 932 out of 12288 7%
+Number of bonded IOBs : 210 out of 240 87.5%
+Figure 3.10 Simulation waveform of register bank
+Figure 3.10 shows the results of the Register bank. The registers are
+used to store the results of the computations done at every clock cycle.
+
+57
+Synthesis Result of Register Bank
+Speed Grade: -6
+Minimum period: No path found
+Minimum input arrival time before clock: 10.753ns
+Maximum output required time after clock: 6.514ns
+Maximum Combinational path delay: No path found
+Design summary:
+Logic Utilization:
+Number of Slices : 233 out of 6144 3%
+Number of 4 input LUTs: 432 out of 12288 3%
+Number of bonded IOBs: 160 out of 240 58%
+Figure 3.11 Simulation waveform of squarer
+Figure 3.11 shows the squarer is capable of computing a square in
+one clock cycle. The use of reconfigurable hardware allows applications to
+use an optimized squarer for every finite field.
+
+58
+Synthesis RESULT of Squarer
+Speed Grade: -6
+Minimum period: No path found
+Minimum input arrival time before clock: 11.217ns
+Maximum output required time after clock: 6.514ns
+Maximum Combinational path delay: No path found
+Logic Utilization:
+Number of Slices : 88 out of 6144 1%
+Number of 4 input LUTs: 153 out of 12288 1%
+Number of bonded IOBs: 233 out of 240 97%
+Figure 3.12 Simulation waveform of memory module
+Figure 3.12 shows fast and energy efficient implementation of ECC
+is a very fast multiplication in the prime field.
+Synthesis RESULT of Memory module
+Speed Grade: -6
+Summary:
+
+59
+Logic Utilization:
+Number of Slices : 466 out of 6144 7%
+Number of 4 input LUTs: 466 out of 12288 3%
+Number of bonded IOBs: 236 out of 240 98%
+Number of GCLKs: 1 out of 32 3%
+3.7.2 Elliptic Curve Crypto Processor Over GF(2193)
+Figure 3.13 shows the addition of two elements is performed
+simply XOR, the vector representations of the two elements.
+Figure 3.13 Simulation waveform of field adder
+Figure 3.14 Simulation waveform of field multiplier
+Figure 3.14 shows the two 193 bit operands A and B are multiplied.
+
+60
+Figure 3.15 Simulation waveform of field squarer
+Figure 3.15 show the square can be efficiently implemented to
+generate the result in one single clock cycle without huge area requirement.
+Figure 3.16 Final result of the scalar multiplication Q= KP
+Table 3.2 The X and Y coordinates of the result Q=KP
+k= 1376F29DD55FCA07557F281055FCA07557F281D55FCA67551 
+xk= 0FFF0FFFFFFFFFFFFF0FFF0FFF0FFFFFFFF00FFFFFFFFFFFF 
+yk= 12A85D262AA5B53EAA7FD712AAF35F8AA9C28E2AA33558EAA 
+Figure 3.16 and Table 3.2 shows the output results of the ECC
+scalar multiplication for a 193 bits arbitrary value of k.
+
+61
+Figure 3.17 Simulation result of encryption operation
+Figure 3.17 shows the frequency of encryption operation is 615.384
+MHz and speed of operation also increases. It can be used in any application
+where security is needed but lacks the power, storage and computational
+power that is necessary for our current cryptosystems.
+Figure 3.18 Simulation result of decryption operation
+Figure 3.18 shows the frequency of decryption operation is 615.384
+MHz and speed of operation also increases. It can be used in any application
+where security is needed but lacks the power, storage and computational
+power that is necessary for our current cryptosystems.
+We present the respective estimated number of cycles, required for
+each part of the algorithm at each stage of FSM controller. Table 3.3 shows
+the occurrences in one field operations in 193 bits.
+
+62
+Table 3.3 Field operations required for the ECC operation
+Occurrences in one Field
+#Cycles #Cycle of the FSM
+operations
+Field multiplication(193 bits) 1 24
+Field squaring (A2)1
+1 15
+Field squaring (A2)6 1 7
+Field squaring (A2)15 1 8
+Field addition 1 11
+Field reduction (modulo) 1 24
+3.7.3 Elliptic Curve Crypto Processor Over GF(2256)
+Figure 3.19 shows the processor is optimized for compactness on
+an FPGA. The implementation uses dedicated modular addition to the FPGA.
+Figure 3.19 Simulation result of modular addition
+
+63
+Figure 3.20 Simulation result of modular subtraction
+Figure 3.20 shows the processor is optimized for compactness on
+an FPGA. The implementation uses dedicated modular subtraction on the
+FPGA
+Figure 3.21 Simulation result of modular multiplication
+Figure 3.21 shows the processor is optimized for compactness on
+an FPGA. The implementation uses dedicated multiplier on the FPGA.
+
+64
+Figure 3.22 Synthesis waveform of montgomery multiplexer
+Figure 3.22 shows the research was based on using the efficient
+Montgomery ladder algorithm, ECDSA Algorithm for EC point
+multiplication. Table 3.5 Resources needed and obtainable clock speed for a
+xc2vp30, where w is the digit length. The proposed processor in VHDL for a
+Xilinx XC4VLX200 FPGA. Three implementations were made, with different
+digit length w: 16 bits, 32 bits and 64 bits. The results of these
+implementations are presented in Table 3.4 Latencies of operations; where w
+is the digit length. Table 3.5 Cycle counts of operations. Table 3.6.
+Concludes that the maximal clock frequency decreases with an increasing
+digit size.
+Table 3.4 Latencies of operation
+Latency w = 16 w = 32 w = 64
+t [ns] 408 409.12 785.87
+MAS
+t [ s] 6 2.93 2.95
+MM
+t [ms] 2.7 1.3 1.61
+MI
+t [ s] 109 58 64
+ECPAPD
+t [ms] 31.06 16.24 19.92
+ECPM
+
+65
+t [ns] - Modular Addition/Subtraction
+MAS
+t [ s] - Modular Multiplication
+MM
+t [ms] - Modular inversion
+MI
+t [ s] - Elliptic Curve Point Addition Point Doubling (ECPA +
+ECPAPD
+ECPD)
+t [ms] - Elliptic Curve Point Multiplication
+ECPM
+Table 3.5 Cycle counts
+Operation w = 16 w = 32 w = 64
+CC 42 24 16
+MAS
+CC 636 190 69
+MM
+CC 247121 79281 31552
+MI
+CC 11640 3812 1582
+ECPAPD
+CC 3227911 1074575 451699
+ECPM
+Table 3.5 Summary of GF(2256)
+w = 16 w=32 w=64
+Number of occupied slices 1869 2085 2530
+Number of RAMB16s 9 10 10
+Number of MULT18X18s 4 13 24
+Number of MULT18X18s 9.85 15.09 40.45
+Maximal clock frequency [MHz] 111.63 70.85 26.07
+
+66
+Table 3.6 Performance comparisons
+GF(2m) Device/Size F(MHZ)/time in ns
+163-bit XC4VLX200/ 24,363 Slices 143/7
+193-bit XC4VLX200/ 6376 Slices 615.384/1.625
+256-bit XC4VLX200/ 2085 Slices 966.183/1.035
+Table 3.6, shows the comparison results in 163 bits, 193 bits and
+256 bits.
+3.8 CONCLUSION
+The design of a high performance ECC processor based on an
+efficient word-level multiplier over GF(2163) using Gaussian Normal Basis.
+This design of a high performance point Doubling Addition unit with uniform
+addressing. The design of a fast version of an ECC GF(2193) crypto-hardware
+based on a finite state machine. This design introduces more optimization at
+the level of the multiplier and the squaring components. The second main
+optimization concerned the modular inverse circuit. The main characteristics
+of the design concerned the elimination of the different internal component to
+component delays, the minimization of the global clocking resources and a
+strategic separation of the data path from the control part. The results
+indicated that using different optimizations at the design of hardware level
+improve efficiency, the acceleration of the ECC scalar multiplication, 615384
+bits of ECC scalar multiplications per sec. and increases frequency. The
+processor is optimized for compactness on an FPGA using GF(2256). The
+implementation uses dedicated multipliers and Block RAMs on the FPGA.

@@ -1,0 +1,543 @@
+107
+
+CHAPTER 4
+
+LINK QUALITY BASED CACHE REPLACEMENT
+TECHNIQUE IN MOBILE AD HOC NETWORKS
+
+4.1 OVERVIEW
+
+In this chapter, a link quality based cache replacement technique in MANETs is
+proposed. In this technique, the source node obtains multiple paths to the destination
+during the route discovery process. The paths obtained are sorted out according to their
+available bandwidth. The source chooses a path with a high available bandwidth as the
+primary path. During transmission, each intermediate node measures the Received
+Signal Strength (RSS) value of the link that connects the successive node. If the
+measured RSS is less than a threshold value, the node invokes the link quality
+
+assessment technique.
+
+The node that discovers the poor quality link transmits caution message to the
+source. Receiving the caution message, the source removes the corresponding link from
+the route cache and selects another primary path to the destination. Simultaneously,
+the source sends a caution message to its neighbors. This caution message contains the
+
+information of poor quality link.
+
+The neighbors check their route cache for the existence of poor quality links;
+if so they removed from their route cache. Every node periodically checks the routes in
+its route cache as to whether they have exceeded their expiry time. If it finds any route
+that has exceeded its timestamp, then it immediately removes the corresponding path
+
+from the route cache.
+
+108
+
+4.2 ESTIMATION OF METRICS
+
+4.2.1 Computation of Received Signal Strength (RSS)
+
+Let T, be the received power of a node and T, be the transmitted power of a node.
+Then, the received signal strength (RSS) value of a node can be measured as, [112]
+
+Th= Tit dt * Art He 0 i icceeesseceseeseveseens (4.1)
+
+where,
+d* is the distance between two nodes,
+A denotes the omni directional antenna gain of the node and
+His the height of the antenna.
+
+4.2.2 Available Bandwidth Estimation
+
+After RREQ packets are forwarded, time slots of every route between source
+and destination are collected by the destination node at the same time. Thus,
+the destination maintains the status for time slots related to every route. With the help of
+time slots in the destination, the route of maximum bandwidth can be found using
+following computation.
+
+We assume that N routes (n1, n2,...,nN) are discovered between source and destination
+nodes. Using the function Set_Tentative , bandwidth B of route ni (i=1,...,N) can be
+
+computed as follows.
+Bi = min (1/2, Thi).....ccccccscseesesesescscseeecscecsesesecevees (4.2)
+
+where:
+T = Number of total time slots in every route and
+
+Tbi = Number of free time slots in the bottleneck link of route Ni.
+
+109
+
+4.3 MULTIPATH ROUTING
+
+The following steps are involved in the multipath routing technique:
+
+Step 1:
+
+Step 2:
+
+Step 3:
+
+Step 4:
+
+Step 5:
+
+Whenever a data packet needs to be forwarded by the source node to the
+destination node and no route is found in the cache, the source floods a route
+request (RREQ) packet to the network.
+
+If the non-duplicate RREQ packet reaches the intermediate node, it attaches the
+ID of the node to the packet and rebroadcasts the packet.
+
+If duplicated packets are received, instead of dropping all duplicate packets,
+only those that are received from the longer routes are dropped, thus
+
+minimizing the packet drop.
+
+Even if, the route information to the destination is presented in the route cache
+of intermediate node, it has no permission to send RREP back to the source and
+
+permission is given only to the destination node.
+
+The destination node, upon receiving all RREQ packets, attaches the route
+code and feeds it back as RREP packets. Let n RREP packets be generated for
+the paths P1, P2,..., Pn. The route code is to recognize the available bandwidth.
+The RREP with route code RC1 has maximum available bandwidth and RREP
+with route code RC2 has next maximum bandwidth availability and so on.
+The priority condition for bandwidth selection is as follows:
+Bl >B2>B3>B4>...>Bn
+where
+B1, B2, B3,..., Bn are the available bandwidth of the routes and
+P1, P2,..., Pn are the paths in the network.
+
+110
+
+Step 6: After the intermediate node receives RREP packets, they store the routes
+P1, P2,..., Pn in their route caches and then forward them to the subsequent
+
+nodes.
+
+Step 7 : Upon receipt of RREP packets, the source node selects the primary route from
+
+the route cache based on the route code.
+
+The structure of route cache is illustrated in Table 4.1.
+Table 4.1 Route cache of a node
+Time stamp
+Destination Route information
+information
+N3 P1,P5 10.05.30
+NS P3,P4,P6 07.25.00
+N7 P4,P7 09.45.30
+N8 P6,P9 06.25.45
+
+Route cache table encompasses destination address, route information and time
+stamp details. Route information specifies the number of paths to the destination and
+time stamp information gives the details of last used time of the path. In general,
+
+the route cache is indexed using destination information.
+
+4.4 RSS BASED CACHE REPLACEMENT TECHNIQUE
+
+Once the primary path is selected by the source node, it transmits data to the
+destination through that path. While data is traversing in the primary path,
+each intermediate node measures the RSS value of the link that connects the succeeding
+intermediate node as per equation (4.1). After calculating the RSS value of the link,
+
+111
+
+the node compares the value with minThRSS. If the computed RSS value is greater than
+or equal to minThRSS, then it forwards the data packet to the next node. Otherwise,
+it invokes the link quality assessment technique.
+
+Algorithm-1:
+
+Let minThRSS, be the minimum threshold value of RSS.
+Let node i and node j be two successive nodes.
+Let Texp be the time stamp expiry time of paths.
+Let Tpi be the time stamp information of path i, where i = 1, 2, 3,....n.
+(i) If (RSS > minThpss) Then
+Node i forward data to node j.
+Else if (RSS < minThpss) Then
+Node i triggers link quality assessment technique.
+End if
+(ii) If (Toi > Texp) Then
+Node removes the path from route cache.
+Else
+Retains the path in the route cache.
+
+End if
+
+4.4.1 Link Quality Assessment Technique
+
+Since the RSS value is directly related to link quality, it can be considered as an
+ideal metric to evaluate the link state. A low RSS value indicates the poor quality
+of the link. After triggering the link quality assessment technique, the node
+
+first sends CAU-MSG (caution message) to the corresponding source node.
+
+112
+The CAU-MSG includes source id, intermediate node id, RSS and time stamp
+information of the poor quality link. The header format of CAU-MSG is shown in
+
+Table 4.2.
+
+Table 4.2 CAU- MSG Format
+
+Intermediate Time
+Source ID | Link ID | RSS of the Link
+Node ID Stamp
+
+Upon receipt of the CAU-MSG, the source checks its route cache and removes
+the corresponding link from the table. Then, it floods the caution message to all its
+neighbors. Nodes that receive the caution message check their route cache for the
+existence of the poor link. If there is a matching entry, the corresponding route is
+marked for deletion. At the same time, the source selects another path from route cache
+
+for the transmission.
+
+The method for selecting the next primary path is described in Section 4.3.
+In the diagram given in Figure 4.1, S and D denotes the source and destination nodes
+respectively. 1, 2, 3,...,11 are the mobile nodes. Initially, using multipath routing
+technique, the source finds multiple paths as P1, P2, P3 and P4. Based on bandwidth
+estimation, the source selects P2 as the primary path. During transmission of the data,
+the intermediate node 4 identifies the poor quality link by estimating its RSS value.
+Then, node 4 sends CAU-MSG to the source. Upon receipt of the message, the source
+removes the corresponding path from its route cache and floods this caution information
+to all its neighbors. The neighboring nodes check for the existence of poor quality link,
+and remove them from their route caches. The changes in route cache table of the source
+are described in Tables 4.3 and 4.4 respectively. Finally, the source chooses P3 as the
+primary path and transmits the data.
+
+113
+
+Figure 4.1 Link quality assessment technique.
+
+Table 4.3 Route cache of S before identifying poor quality link
+
+Time stamp
+
+Destination Route information . .
+information
+
+D P2 10.05.30
+
+D P3 07.25.00
+
+D P4 09.45.30
+
+D Pl 06.25.45
+
+Table 4.4 Route cache of S$ after removing poor quality link
+
+Destination Route information Time stamp information
+D P3 07.25.00
+D P4 09.45.30
+D Pl 06.25.45
+
+4.5 MAINTENANCE OF ROUTE CACHE
+
+114
+
+As described in Section 4.3, route cache includes time stamp information.
+
+Every node periodically checks the routes in its route cache as to whether it has
+
+exceeded its expiry time. Paths that have exceeded their timestamps are known as stale
+
+paths. These stale paths have to be removed from the route cache as these paths can not
+
+assure reliability and link quality owing to nodes in MANETs moving frequently.
+
+If a node finds any route that has exceeded its timestamp, it immediately removes the
+
+corresponding path from the route cache.
+
+The overall steps are described in algorithm-2 and flowchart is given in Figure 4.2.
+
+Algorithm-2:
+
+Step-1
+
+Source floods RREQ packet.
+
+Step-2
+
+Intermediate nodes estimate available bandwidth using equation-2.
+
+115
+
+Step-3
+Intermediate nodes include bandwidth information in RREQ packet and
+forwards towards destination.
+Step-4
+Destination chooses multiple paths based on bandwidth information and arrange
+paths according to their bandwidth values.
+Step-5
+Destination selects path with high bandwidth as the primary path and transmits
+reply to the source.
+Step-6
+Source transmits data in the primary path.
+Step-7
+Each intermediate node in the primary path measures the RSS value.
+7.1 If (RSS > minThpss) then
+node forwards data to the next node.
+7.2 If (RSS < minThpss) then
+node triggers link quality assessment technique.
+Step-8
+If (RSS < minThgss), then
+node transmits CAU-MSG to the source.
+Step-9
+Source removes the corresponding link from the route cache.
+Step-10
+Source floods the details of poor link quality information to all its neighbors.
+Step-11
+Neighbors check its route cache for the existence of poor quality link, if so
+
+removes there from their route cache.
+Step-12
+Source selects an alternative path from the route cache and continues the
+
+transmission.
+
+116
+
+Flowchart:
+
+Source floods RREQ packet
+v
+
+Intermediate node adds bandwidth information and forwards
+
+Destination chooses and arrange paths based on bandwidth values
+
+| Reply is sends via path with high bandwidth |
+
+Source sent data through primary path |
+
+| Each intermediate node measures RSS value
+
+Is RSS>
+minThpss ?
+
+Node forwards
+data to next node
+
+No
+| node send CAU-MSG to source
+
+| Source removes the link from route cache
+
+and broadcasts this details to all its neighbors
+
+:
+
+Neighbors check and remove the poor quality link
+
+a:
+
+Source selects alternate path and continues transmission
+
+Figure 4.2 Overall flowchart
+
+117
+
+4.6 SIMULATION RESULTS
+4.6.1 Simulation model and parameters
+
+NS-2 [110] is used to simulate our proposed Link Quality Based Cache
+Replacement (LQBCR) technique. In the simulation, the channel capacity of mobile
+hosts is set to the same value: 2 Mbps. The Distributed Coordination Function (DCF) of
+IEEE 802.11 for wireless LANs is used as the MAC layer protocol. It has the
+functionality to notify the network layer about link breakage.
+
+The simulation settings and parameters are summarized in Table 4.5.
+
+Table: 4.5 Simulation parameters
+
+Number of nodes 50
+Area Size 1000 X 1000 m
+MAC protocol 802.11
+Radio propagation model Two ray ground
+Radio Range 250m
+Antenna Omni directional antenna
+Simulation Time 50 sec
+Traffic Source CBR
+Number of Connections 4
+Packet Size 512 bytes
+Mobility Model Random) Way Pot
+Rate 100 Kb
+Maximum number of packets in 150
+queue
+
+Speed (m/sec)
+
+5,10,15,20 and 25
+
+118
+
+In this simulation, 50 mobile nodes move in a 1000x1000 m region for 50
+seconds simulation time. Each node is assumed to move independently with the same
+average speed. All nodes have the same transmission range of 250 m. In this simulation,
+the minimal speed is 5 m/sec and maximal speed is 25 m/sec. The speed is varied as 5,
+10, 15, 20 and 25 m/sec. The simulated traffic is Constant Bit Rate (CBR). In the
+simulation scenario, 5 randomly selected source nodes send data to the same
+
+destination, through different paths.
+4.6.2 Performance metrics
+We compare our LQBCR technique with the Least Recent Update (LRU)
+
+technique. We evaluate mainly the performance according to the following metrics:
+
+e Average end-to-end delay: The end-to-end-delay is averaged over all surviving
+
+data packets from the sources to the destinations.
+
+e Average packet delivery ratio: It is the ratio of the number of packets received
+
+successfully to the total number of packets sent.
+e Drop: It is the number of packets dropped during the data transmission.
+
+e Control overhead: The control overhead is defined as the total number of
+
+routing control packets normalized by the total number of received data packets.
+
+4.6.3 Results
+
+In order to analyze the effect of route disconnections and updations, the speeds
+of the mobile nodes are varied from 5m/sec to 25 m/sec. Table 4.6 summarizes the
+results obtained for both LQBCR and LRU when the speed is increased. Figures 4.3
+through 4.6 present the graphical representations of the results of the delay, packet
+
+delivery ratio, drop and overhead. The number of nodes is kept as 50.
+
+ 997 OST 0b OIE 187L 0 STSS08 0 6LbvIL 0 ST06S 0 ST
+9SST 677 6vE IL LY8ILL 0 98S7E8 0 90L9'0 L80LS 0 0@
+91be II81 67 8ST Z99TP8'0 vTE06'0 8LS859 0 L8SSS 0 SI
+8 77 67LT LET cl 8$098 0 676760 T Tz9 0 ILS8 S 0 Or
+S817 891 CET CLI v706 6'0 8L>96 0 1@6 S'0 886rSr' 0 s
+wOMOT | ANT | WAT ANT woaoT out woa0T
+(vasjm)
+poodg
+peoyi2AQ doig oney AIsATaq (gag) depg
+
+6ll
+
+poodg Surkzea soy syNSaY 9"p 29192...
+
+120
+
+Speed vs Delay
+
+3
+@
+S.
+3
+a
+
+15 20
+Speed (m/sec)
+
+Figure 4.3 Speed vs Delay
+
+When the speed of the node is increased, it induces more route disconnections
+and partitions, resulting in frequent update of route caches. Hence the delay is increased.
+Figure 4.3 shows the average end-to-end delay involved in both the techniques.
+From Figure 4.3, it is seen that LQBCR technique outperforms LRU by getting 15.6%
+
+lesser delay, since the route cache is cleared frequently.
+
+121
+
+Speed vs Packet drop
+
+Speed (m/sec)
+
+Figure 4.4 Speed vs Packet drop
+
+When the speed of the node is increased, it induces more route disconnections
+and partitions, resulting in more packet drops. Figure 4.4 presents the results of packet
+drops occurring for both the techniques, when the speed is increased from 5m/sec to
+25m/sec. From Figure 4.4, it is evident that the drop is linearly increasing as the speed is
+increasing. It also shows that LQBCR has 20% less packet drops when compared to
+
+LRU technique, since it removes the disconnected routes from the cache.
+
+122
+
+Speed vs Packet delivery ratio
+
+2
+
+5
+3
+a
+
+ EEE :
+
+15 20
+Speed (mm/sec)
+
+Figure 4.5 Speed vs Packet delivery ratio
+
+When the speed of the node is increased, it induces more route disconnections
+and partitions, resulting in increased packet drops. Hence the. packet delivery ratio tends
+to decrease, as depicted in Figure 4.5. It also shows that LQBCR has 6.75% higher
+
+packet delivery ratio, when compared to LRU, since it removes the disconnected routes
+from the cache.
+
+123
+
+Speed vs Overhead
+
+a -LOBCR
+
+ # LRU
+
+Overhead
+
+15 20
+
+Speed (m/sec)
+
+Figure 4.6 Speed vs Overhead
+
+Figure 4.6 shows the total overhead involved in both the techniques, when the
+speed is increased. Clearly the overhead increases linearly, because of the frequent route
+updates. However we can see that the overhead is 17.8% less for LQBCR when
+compared to LRU, since it selects the most consistent route from the cache, during
+
+disconnections.
+
+Table 4.7 shows the percentage wise improvement of LQBCR over LRU for all
+
+the metrics, when the speed of the nodes is varied.
+
+124
+
+Table: 4.7 Percentage improvement of LQBCR for varying speed
+
+(uses) Delay (%) | Delivery Ratio (%) won Oe
+5 17.1591 2.669624 25.86207| 23.20366
+10 13.31686 7.393817 18.98734 | 2.74352
+15 15,59542 6.817457 11.94539 | 25.04139
+20 14.87131 7.295222 2234957 | 10.28951
+25 1740093 9.610622 21.58809 | 7.998498
+4.7 CONCLUSIONS
+
+In this chapter, a link quality based cache replacement technique for MANETs is
+proposed. In this technique, the source obtains multiple paths to the destination through
+multipath routing. The acquired paths are stored in a route cache. During transmission,
+each intermediate node measures received signal strength (RSS) value of the link that
+connects the successive node. If the measured RSS is less than threshold value, the node
+invokes the link quality assessment technique. The node that discovers the poor quality
+link transmits a caution message to the source. While receiving the caution message,
+the source removes the corresponding link from the route cache and selects second
+primary path to the destination. Link that possesses low RSS value is removed from the
+route cache. Concurrently, the route cache table is maintained periodically by each node
+using their timestamp value. The efficiency of this cache replacement technique through
+simulation results is proved. Simulation results show that, compared to the existing
+technique, the proposed technique reduces the delay and overhead, while improving the
+
+packet delivery ratio at increased node speed.

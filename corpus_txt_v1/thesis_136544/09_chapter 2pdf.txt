@@ -1,0 +1,183 @@
+Chapter II
+Software Development
+The principal objective of the present research work is to develop software for
+air pollution dispersion studies. The software is developed by solving the Turner s
+equation of line source air pollution dispersion. The software can be used to estimate
+the air pollution concentration at any specified location with an input of following data:
+vehicular emission rate, vehicular density, and meteorological conditions. All these
+parameters are variable and the software accommodates the variation through input.
+The basic equation of Turner considers two cases, the infinite length source and the
+finite length source. Both these cases are considered while developing the software.
+Originally the Turner s equation is applicable for a single line source. However the reality
+may incorporate intersecting line sources also. The software developed here considers
+this aspect also. The present chapter describes the methodology of development of
+software. The salient features of software and the applicability of software have been
+described here.
+For developing the software, the basic equation is solved numerically and is
+converted to a digital code using FORTRAN compiler.
+2.1 The Basic Line Source Formulation:
+A line source resembles to several point sources in a line or a continuous line
+source like a highway. The equations describing a line source are as follows: A line source
+resembles to several point sources in a line or a continuous line source like a highway. The
+equations describing a line source are as follows:
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 1
+
+and
+Here, equation (2.1) is applicable to an infinite line source, while equation (2.2) is
+for finite point source. In the equations given above, C is the concentration of air
+pollution at distance x in the direction perpendicular to the line source. The
+concentration estimation is done at ground level hence the z coordinate is taken as
+zero. As the line source is considered as infinite, in the y direction the air pollution is
+taken to be evenly distributed. q is the average rate of emission of air pollution from
+vehicles per unit length of the line source. It is generally expressed in g/s m. H is the
+height of the line source. In case of vehicular emissions, H may be taken as zero. u is the
+wind velocity taken in m/s. is the coefficient of standard deviations in z direction. The
+z
+dispersion of air pollution is a complex function of meteorological factors. z incorporates
+the effect of the same.
+The parameters and are applicable to finite length line sources. They are defined
+as
+and
+Where y and y refer to the respective distances along line source towards
+1 2
+each end point of the finite length line source from the section on line source under
+consideration. Fig 2.1 schematically represents y and y .
+1 2
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 2
+
+Section under consideration
+Finite length line source
+y 1 y 2
+Fig. 2.1: Schematic representation of y and y .
+1 2
+Both the equations (2.1) and (2.2) consider the wind direction to be perpendicular to
+the direction of line source. When the wind direction is not perpendicular to the
+direction of line source, the equations should be divided by where is the angle
+of incidence of wind.
+2.2 The Software Modules:
+The basic formulation of Turner is for an infinite line source. The formulation
+is extended for intersecting line sources and finite length source also. In order to
+incorporate these features, following modules of the software are considered:
+2.2.1 Module I:
+It is an infinite length straight source. Wind is incident at an angle to the source.
+The module needs following input data:
+ Average rate of emission of line source (g/s m)
+ Average height of source
+ Wind velocity
+ Wind incidence angle
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 3
+
+ Meteorological conditions defined in terms of:
+ Day/night;
+ Radiation intensity (in case of day)
+ Wind velocity
+With these inputs, the software chooses the atmospheric stability (Table 1.4).
+Based upon the stability conditions, it estimates standard deviations using equation
+(1.22) and coefficients as given by table 1.5. The standard deviations are used in the
+equation (1.30 and 1.31) and air pollution concentration at desired location is
+calculated. The calculation can be done for a desired distance x from the highway in
+transverse direction. The study area with module I is shown in Fig. 2.2.
+Study area
+
+Fig 2.2: Schematic representation of case I.
+The area of interest shown in Fig.2.2 is the area where air pollution is estimated. The
+entire shaded area is subdivided into grid points of the desired size and air pollution is
+estimated by equation (2.1).
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 4
+
+2.2.2 Module II:
+This module is the extended version of module I. It is applicable to the case when
+two line sources are intersecting each other. Now, this module considers three
+possibilities as described by Fig. 2.3 Fig. 2.5.
+The case described in Fig.2.3 is considered by module II (a) of software. In this
+case, at every point in the study area, the total air pollution is the sum of air pollution
+due to line source I and line source II. For line source I, the formulation is exactly the
+same as described by Module I. However the effect of line source II is considered by
+adjustment of the coordinates. The point of intersection of both the line sources is
+taken as the origin. Let the coordinate of a point P be (x, y) with reference to the line
+source I. The corresponding coordinates of the same point (P) with respect to the line
+source II will be (x cot y sin , sin (x y tan ) + y sec ). Now, using these values of
+coordinates in equation (2.1), and adjusting the wind incidence angle appropriately, the
+air pollution effect of line source II can be calculated. The sum of the two concentrations
+is the resultant concentration at the point of consideration.
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 5
+
+Fig. 2.3: Intersecting line sources. The study area is on upper RHS.
+Take intersection of highways as origin, denoted by A. Consider a point P (x, y) in the
+area of interest. Here, x and y denote coordinates with respect to origin A. Let is the
+angle of wind with respect to highway I. angle of wind with respect to highway II = 180 
+(180 [ + ]) = + . Lets calculate AB and BP distance.
+In triangle PCD, PC = y, angle PDC = 90 .
+sin (90 ) = cos = y/PD
+PD = y sec 
+DC = (y2sec2 y2)1/2 = y tan 
+AD = x y tan 
+In triangle ABD,
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 6
+
+sin = DB/AD
+= DB/ x y tan 
+DB = sin (x y tan )
+BP = DB + DP = sin (x y tan ) + y sec 
+tan = DB/AB
+= sin (x y tan )/tan 
+AB = x cot y sin 
+Hence, the x and y coordinates of P, with respect to the second highway are x cot 
+y sin and sin (x y tan ) + y sec respectively.
+Thus, the air pollution due to the second highway on point P is estimated by
+changing the coordinates of the point as described above.
+The case described in Fig. 2.4 is considered by module II (b). Here the effect of line
+source I will be the same as calculated by equation (2.1). However, the effect of line
+source II will be carried to the wind direction that is RHS of the intersection. On
+towards the LHS, only diffusion effect will be observed and it may be ignored.
+Line source II
+Study area
+Line source I
+
+Fig. 2.4: Intersecting line sources. The study area is on upper LHS.
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 7
+
+The case described in Fig. 2.5 is considered by module II (c). Here the effect of line
+source I will be carried on the upper side of x axis. Only diffusion effect will be there
+and can be ignored. The effect of line source II will be dominating. However, it will
+have to be incorporated by adjusting the coordinates as follows: x x cot , and y 
+y sec . These coordinated will be used in equation (1.2) to estimate the air pollution.
+ B
+Line source I
+
+ A C
+
+P
+Area of interest
+D
+Line source II
+Fig. 2.5: Intersecting line sources. The study area is on lower RHS.
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 8
+
+tan = y/x
+ = tan 1y/x
+ = tan 1y/x
+AP = (x2 + y2)1/2
+PD/(x2 + y2)1/2 = sin 
+sin = sin ( tan 1y/x)
+PD = (x2 + y2)1/2 sin ( tan 1y/x)
+PD is the y coordinate of point P with respect to second highway.
+cos = AD/(x2 + y2)1/2
+AD = (x2 + y2)1/2 cos ( tan 1y/x).
+AD is the x coordinate of point P with respect to second highway.
+2.2.3 The Finite Length Line Source: Module IV
+The case of a finite length line source is typically represented by fig 2.6.
+Section under consideration
+Study area
+y1 y2
+Line source
+Fig. 2.6: Finite length line source
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 9
+
+Here, equation (2.2) is used to estimate the air pollution concentration. The software is devised
+to consider a grid over the entire study area with suitable size. In this case, the section under
+consideration as shown in the fig 2.5 will not be stationary rather it will move from one end to
+the other end of the line source. This makes the analysis tedious. It is considered by the
+software module III.
+The software modules are given in annex I.
+Ph. D. Thesis 2016, NMU, Jalgaon (MS) Page II. 10
